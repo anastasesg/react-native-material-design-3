@@ -112,7 +112,7 @@ Each value is a `SharedValue<number>` that springs between 0 (inactive) and 1 (a
 | `effects` | Effects (damped)  | Opacity, color, elevation — should settle cleanly  |
 | `spatial` | Spatial (elastic) | Shape morphing, position — can have elastic bounce |
 
-A component that renders the Pressable and needs these values itself (to drive an animation outside the Pressable tree) passes an `interactionRef` and reads the same shared values from it.
+A component that renders the Pressable and needs these values itself (to drive an animation outside the Pressable tree) passes an `interactionRef` and reads the same shared values from it. A wrapper that must own the progress of a Pressable it does not control creates it with `useInteractionProgress()` and hands it in through the `interaction` prop or the `HoistInteraction` ambient; the Pressable then drives that progress instead of its own (see [Pressable](./building-blocks/pressable.md#hoisting-progress)).
 
 #### Gesture Composition
 
@@ -501,4 +501,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 
-<!-- docs-sync: 32e19b16118d -->
+<!-- docs-sync: 18c63e6ca00a -->

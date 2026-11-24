@@ -67,6 +67,43 @@ type InteractionProgress = {
 
 const [InteractionProvider, useInteraction] = createOptionalComponentContext<InteractionProgress>('Interaction');
 
+/**
+ * Ambient that hands the nearest `Pressable` a progress object to drive instead of its own.
+ * Provide it from a wrapper that must own the press progress of a child it does not know about.
+ * `Pressable` clears it for its subtree, so a nested `Pressable` never picks up its parent's.
+ */
+const [HoistInteraction, useHoistedInteraction] =
+  createOptionalComponentContext<InteractionProgress>('HoistInteraction');
+
+/**
+ * Creates the eight spring-driven shared values a `Pressable` drives (four interactions on
+ * two channels) and returns them as one stable object.
+ *
+ * Call it in a wrapper that needs to own the progress, then pass the result to a `Pressable`
+ * through its `interaction` prop or provide it with {@link HoistInteraction}.
+ */
+function useInteractionProgress(): InteractionProgress {
+  // Effects springs — for opacity, color, elevation (no overshoot)
+  const ePress = useSharedValue(0);
+  const eHover = useSharedValue(0);
+  const eFocus = useSharedValue(0);
+  const eDrag = useSharedValue(0);
+
+  // Spatial springs — for shape morphing, position (allows overshoot)
+  const sPress = useSharedValue(0);
+  const sHover = useSharedValue(0);
+  const sFocus = useSharedValue(0);
+  const sDrag = useSharedValue(0);
+
+  return useMemo<InteractionProgress>(
+    () => ({
+      effects: { press: ePress, hover: eHover, focus: eFocus, drag: eDrag },
+      spatial: { press: sPress, hover: sHover, focus: sFocus, drag: sDrag },
+    }),
+    [ePress, eHover, eFocus, eDrag, sPress, sHover, sFocus, sDrag],
+  );
+}
+
 // ---------------------------------------------------------------------------
 // PressableProps
 // ---------------------------------------------------------------------------
@@ -157,6 +194,15 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
    * ```
    */
   interactionRef?: React.RefObject<InteractionProgress | null>;
+
+  /**
+   * Progress object to drive instead of this Pressable's own, from {@link useInteractionProgress}.
+   * Use it when a wrapper must own the press progress of a Pressable it renders.
+   * Resolution order: this prop, then the nearest {@link HoistInteraction}, then the Pressable's own.
+   * A Pressable that is handed progress still allocates its own eight shared values (hooks cannot
+   * allocate lazily); they stay unused.
+   */
+  interaction?: InteractionProgress;
 };
 
 // ---------------------------------------------------------------------------
@@ -214,21 +260,17 @@ function Pressable({
   scheme,
   gesture: externalGesture,
   interactionRef,
+  interaction,
   ...viewProps
 }: PressableProps) {
   styles.useVariants({ disabled });
 
-  // Effects springs — for opacity, color, elevation (no overshoot)
-  const ePress = useSharedValue(0);
-  const eHover = useSharedValue(0);
-  const eFocus = useSharedValue(0);
-  const eDrag = useSharedValue(0);
-
-  // Spatial springs — for shape morphing, position (allows overshoot)
-  const sPress = useSharedValue(0);
-  const sHover = useSharedValue(0);
-  const sFocus = useSharedValue(0);
-  const sDrag = useSharedValue(0);
+  // Progress this Pressable drives: the prop, then a hoisting ancestor, then its own.
+  const hoisted = useHoistedInteraction();
+  const own = useInteractionProgress();
+  const progress = interaction ?? hoisted ?? own;
+  const { press: ePress, hover: eHover, focus: eFocus, drag: eDrag } = progress.effects;
+  const { press: sPress, hover: sHover, focus: sFocus, drag: sDrag } = progress.spatial;
 
   // Guard to prevent double-firing onPress from both keyboard handler and gesture.
   // Browsers generate synthetic click events for role="button" elements on Enter/Space,
@@ -348,14 +390,6 @@ function Pressable({
     onBlur?.(e);
   }, [eFocus, sFocus, onBlur, motion.effects, motion.spatial]);
 
-  const progress = useMemo<InteractionProgress>(
-    () => ({
-      effects: { press: ePress, hover: eHover, focus: eFocus, drag: eDrag },
-      spatial: { press: sPress, hover: sHover, focus: sFocus, drag: sDrag },
-    }),
-    [ePress, eHover, eFocus, eDrag, sPress, sHover, sFocus, sDrag],
-  );
-
   // Expose interaction state to parent via ref. Uses useImperativeHandle
   // so the assignment happens during React's commit phase (safe with concurrent mode).
   useImperativeHandle(interactionRef, () => progress, [progress]);
@@ -422,7 +456,10 @@ function Pressable({
         style={[styles.root, style]}
         {...viewProps}
       >
-        <InteractionProvider value={progress}>{children}</InteractionProvider>
+        <InteractionProvider value={progress}>
+          {/* A nested Pressable drives its own progress, not the one hoisted to this one. */}
+          <HoistInteraction value={null}>{children}</HoistInteraction>
+        </InteractionProvider>
       </View>
     </GestureDetector>
   );
@@ -451,4 +488,4 @@ const styles = StyleSheet.create({
 });
 
 export type { HoverEvent, InteractionProgress, InteractionSet, LongPressEvent, MotionSpeed, PressableProps, TapEvent };
-export { Pressable, useInteraction };
+export { HoistInteraction, Pressable, useInteraction, useInteractionProgress };

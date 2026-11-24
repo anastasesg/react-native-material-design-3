@@ -44,6 +44,7 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
   scheme?: MotionScheme; // 'expressive' | 'standard'. Default: theme's active scheme
   gesture?: SingleGesture | ComposedGesture; // Additional gesture composed simultaneously (v3 hook gestures)
   interactionRef?: React.RefObject<InteractionProgress | null>; // Exposes the shared values to the parent
+  interaction?: InteractionProgress; // Drive this progress instead of the Pressable's own (see Hoisting Progress)
 };
 ```
 
@@ -98,7 +99,29 @@ const interaction = useRef<InteractionProgress>(null);
 // In a worklet or effect: interaction.current?.spatial.hover.value
 ```
 
-The ref is assigned with `useImperativeHandle`, so it is set during React's commit phase. Read `.current` in an effect or inside a worklet, not during render.
+The ref is assigned with `useImperativeHandle`, so it is set during React's commit phase. Read `.current` in an effect or inside a worklet, not during render. It exposes the progress the Pressable actually drives, so it returns the hoisted object when one was handed in.
+
+### Hoisting Progress
+
+`interactionRef` reads progress out of a Pressable. Hoisting is the opposite direction: a wrapper creates the progress and the Pressable drives it. That lets a wrapper own the press state of a child it does not know about, for example to move neighbours while a button is pressed.
+
+`useInteractionProgress()` returns the eight shared values as one stable `InteractionProgress`. Hand it to a Pressable in one of two ways:
+
+```tsx
+function Item({ children }: { children: ReactNode }) {
+  const interaction = useInteractionProgress();
+
+  // The wrapper reads interaction.spatial.press in its own worklets.
+  return <HoistInteraction value={interaction}>{children}</HoistInteraction>;
+}
+
+// Or directly, on a Pressable you render yourself:
+<Pressable interaction={interaction} onPress={handlePress} />;
+```
+
+A Pressable drives the first of these that is present: its `interaction` prop, the nearest `HoistInteraction`, its own progress. `HoistInteraction` reaches only the nearest Pressable: every Pressable clears it for its subtree, so a nested Pressable drives its own progress. `useInteraction()` in the children returns whichever object was driven, so `StateLayer` and `Surface` need no change.
+
+A Pressable always allocates its own eight shared values, because hooks cannot allocate lazily. When progress is handed in, those stay unused. With no prop and no provider, nothing differs from before.
 
 ---
 
@@ -232,8 +255,8 @@ This avoids reading nested theme properties inside worklets — Reanimated's JS/
 // Components
 export { Pressable };
 
-// Context hook
-export { useInteraction };
+// Context hook, hoisting hook and ambient
+export { useInteraction, useInteractionProgress, HoistInteraction };
 
 // Types
 export type {
@@ -268,4 +291,4 @@ import { Surface } from '@/components/custom/surface';
 
 The building blocks inside read interaction progress automatically via `useInteraction()` — no wiring needed.
 
-<!-- docs-sync: 19ceea1c783d -->
+<!-- docs-sync: 50492c2012b9 -->
