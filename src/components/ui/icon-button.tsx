@@ -5,7 +5,7 @@
 /// Accessibility: https://m3.material.io/components/icon-buttons/accessibility
 
 import React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import { Platform, type StyleProp, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
@@ -316,6 +316,24 @@ function IconButton({
   accessibilityLabel,
   ...props
 }: IconButtonProps) {
+  // -- DEV-only warnings -----------------------------------------------------
+  // Inline (not useEffect), consistent with Button's prop-misuse guards.
+  if (__DEV__ && !(accessibilityLabel ?? tooltip)) {
+    console.warn('IconButton: icon-only buttons require an accessibilityLabel (or tooltip) prop for screen readers.');
+  }
+  if (__DEV__ && !tooltip) {
+    console.warn(
+      'IconButton: M3 spec requires a tooltip describing the action. Provide a `tooltip` prop for hover/long-press affordance.',
+    );
+  }
+  if (
+    __DEV__ &&
+    !toggle &&
+    (selectedProp !== undefined || onSelectedChange !== undefined || defaultSelected !== undefined)
+  ) {
+    console.warn('IconButton: selected/defaultSelected/onSelectedChange are ignored without toggle={true}.');
+  }
+
   // -- Toggle state ----------------------------------------------------------
   const [selected, setSelected] = useControllableState({
     value: toggle ? selectedProp : undefined,
@@ -354,34 +372,18 @@ function IconButton({
 
   // -- Accessibility ---------------------------------------------------------
   // Always use 'button' — 'togglebutton' has no native equivalent on iOS/Android
-  // and silently falls back to a plain View. Toggle state is communicated via
-  // accessibilityState.selected.
-  const a11yState = React.useMemo(() => ({ disabled, ...(toggle && { selected }) }), [disabled, toggle, selected]);
+  // and silently falls back to a plain View. On web, toggle state is communicated
+  // via `aria-pressed` (set explicitly below). On native, use `checked` instead of
+  // `selected`: VoiceOver and TalkBack announce `checked` reliably on role="button",
+  // while `selected` maps to the ambiguous UIAccessibilityTraitSelected.
+  const a11yState = React.useMemo(
+    () => ({ disabled, ...(toggle && Platform.OS !== 'web' && { checked: selected }) }),
+    [disabled, toggle, selected],
+  );
 
   // Fall back to tooltip text when accessibilityLabel is not provided.
   // When both are present, tooltip becomes the accessibilityHint.
   const resolvedA11yLabel = accessibilityLabel ?? tooltip;
-
-  // -- DEV-only warnings -----------------------------------------------------
-
-  if (__DEV__) {
-    // eslint-disable-next-line react-hooks/rules-of-hooks -- __DEV__ is a build-time constant
-    React.useEffect(() => {
-      if (!resolvedA11yLabel) {
-        console.warn(
-          'IconButton: icon-only buttons require an accessibilityLabel (or tooltip) prop for screen readers.',
-        );
-      }
-      if (!tooltip) {
-        console.warn(
-          'IconButton: M3 spec requires a tooltip describing the action. Provide a `tooltip` prop for hover/long-press affordance.',
-        );
-      }
-      if (!toggle && (selectedProp !== undefined || onSelectedChange !== undefined || defaultSelected !== undefined)) {
-        console.warn('IconButton: selected/defaultSelected/onSelectedChange are ignored without toggle={true}.');
-      }
-    }, [resolvedA11yLabel, tooltip, toggle, selectedProp, onSelectedChange, defaultSelected]);
-  }
 
   // -- Render ----------------------------------------------------------------
   const button = (
@@ -395,6 +397,10 @@ function IconButton({
       accessibilityState={a11yState}
       accessibilityLabel={resolvedA11yLabel}
       accessibilityHint={accessibilityLabel && tooltip ? tooltip : undefined}
+      // Web: aria-pressed is semantically correct for toggle buttons (RN Web maps
+      // accessibilityState.selected to aria-selected, which is wrong for toggles).
+      // Ignored on native platforms.
+      {...(toggle && { 'aria-pressed': selected })}
       {...props}
     >
       <Surface

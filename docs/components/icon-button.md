@@ -294,7 +294,8 @@ A `__DEV__` warning fires when `tooltip` is omitted.
 
 - `accessibilityRole="button"` — always, even for toggle buttons (`"togglebutton"` has no native equivalent on iOS/Android and silently falls back to a plain View, losing button semantics)
 - `accessibilityState.disabled` — reflects the `disabled` prop
-- `accessibilityState.selected` — set when toggle is active, reflecting current selection, on all platforms. Unlike `Button`, `IconButton` does not yet use `checked` on native or `aria-pressed` on web.
+- `accessibilityState.checked` — native only, set when toggle is active, reflecting current selection. VoiceOver and TalkBack announce `checked` reliably on `role="button"`, while `selected` is ambiguous.
+- `aria-pressed` — web only, set when toggle is active. RN Web maps `accessibilityState.selected` to `aria-selected`, which is wrong for toggles.
 - `IconButtonIcon` is hidden from the accessibility tree (`importantForAccessibility="no"`) so screen readers don't announce the icon glyph name as a separate element alongside the button label
 
 ### Touch Targets
@@ -315,7 +316,7 @@ All of this lives in `Pressable` and `Surface`; `IconButton` adds nothing of its
 
 ### Dev Warnings
 
-In `__DEV__` mode, warnings fire for:
+In `__DEV__` mode, warnings fire for the following. They are written inline in the component body, so they repeat on every render until the prop is fixed:
 
 - Missing `accessibilityLabel` and `tooltip` (icon-only buttons need a label)
 - Missing `tooltip` (required by M3 spec)
@@ -389,7 +390,6 @@ export type { IconButtonSelection };
 | Touch target         | `hitSlop` on smaller sizes              | `minWidth`/`minHeight` on root               |
 | `restShape` override | Supported                               | Not supported                                |
 | `interactionShapes`  | Supported (pass `{}` to disable)        | Not supported                                |
-| Toggle a11y state    | `checked` (native), `aria-pressed` (web) | `selected`                                  |
 | `React.memo`         | Wrapped                                 | Not wrapped                                  |
 
 ---
@@ -471,4 +471,4 @@ import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 2d3a54f46972 -->
+<!-- docs-sync: c1c66ab7b2bb -->
