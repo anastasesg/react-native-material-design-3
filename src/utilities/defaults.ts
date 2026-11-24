@@ -24,6 +24,13 @@ type ComponentDefaults = {
      * `ButtonGroup` provides it. Unset, a long label in a narrow parent still ellipsizes.
      */
     holdWidth?: SharedValue<number>;
+    /**
+     * Style for the inner container, applied before the button's own `containerStyle`, so a prop adds to it.
+     * A split button uses it for the paddings of each half.
+     */
+    containerStyle?: StyleProp<ViewStyle>;
+    /** Touch target outside the layout box. A `hitSlop` prop on the button replaces it. */
+    hitSlop?: Insets | number;
   };
   iconButton: {
     size?: IconButtonSize;

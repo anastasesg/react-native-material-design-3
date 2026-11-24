@@ -182,7 +182,24 @@ function createScope<S extends object>(name: string) {
     };
   }
 
-  return [Scope, useScopeItem] as const;
+  /**
+   * Whether a scope provider is above. A component that is an item only inside a group reads this, then
+   * renders a child that calls `useScopeItem`, so a standalone component allocates nothing.
+   */
+  function useInScope(): boolean {
+    return useContext(Context) !== null;
+  }
+
+  /**
+   * Clears the scope for its children. A component that is an item and also holds content of its own (a
+   * button) wraps that content in it, so a nested item never registers with the scope the outer one is in.
+   */
+  function ScopeReset({ children }: { children?: ReactNode }) {
+    return <Context.Provider value={null}>{children}</Context.Provider>;
+  }
+  ScopeReset.displayName = `${name}ScopeReset`;
+
+  return [Scope, useScopeItem, useInScope, ScopeReset] as const;
 }
 
 export type { ScopeAxis, ScopeItem, ScopePosition, ScopeProps };

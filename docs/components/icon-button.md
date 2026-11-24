@@ -54,6 +54,7 @@ Sub-components **must** be used inside an `IconButton`. Using them outside throw
 | `selected`         | `boolean`                                                | —           | Controlled selected state (only when the button is a toggle)         |
 | `defaultSelected`  | `boolean`                                                | `false`     | Initial selected state for uncontrolled toggle                       |
 | `onSelectedChange` | `(selected: boolean) => void`                            | —           | Called when toggle state changes                                     |
+| `value`            | `string`                                                 | —           | Identifies the button in the selection of the `ButtonGroup` it sits in. Does nothing outside a group (dev warning) |
 | `tooltip`          | `string`                                                 | —           | Tooltip text on hover/long-press. Falls back as `accessibilityLabel` |
 | `style`            | `StyleProp<ViewStyle>`                                   | —           | Style applied to the root Pressable (margin, positioning)            |
 | `containerStyle`   | `StyleProp<ViewStyle>`                                   | —           | Style for the inner Surface (the visible container)                  |
@@ -270,6 +271,10 @@ When an `Edges` ambient marks a seam, the corners on the seam side take the inne
 ### Selection
 
 When a `Selection` ambient sets `selected`, the icon button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, and both `onSelectedChange` handlers run on a press, the button's own first. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `Button`.
+
+### Group slot
+
+`IconButton` is a thin outer component around `IconButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup`), it wraps `IconButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`, which registers the button, so it knows its position, and provides the `Edges` and `Selection` the body reads, unless an explicit `Edges` is already set above it. Outside a scope the body renders directly. `value` is read by the slot only, with the same dev warnings as `Button`. As with `Button`, the slot mounts the button one commit after the group's first render, so a consumer `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the button out of a standard group's width geometry. The button's content is wrapped in a scope reset, so a button nested inside never registers as a sibling.
 
 ### Reset for children
 
@@ -489,28 +494,22 @@ All examples assume `import { IconButton, IconButtonIcon } from 'react-native-ma
 
 ### Inside ButtonGroup
 
-Each icon button sits in a `ButtonGroupItem`. See [`button-group.md`](./button-group.md). A connected group sets `Defaults` for its icon buttons so their containers sit flush (see [Defaults](#defaults)).
+Put bare icon buttons in the group and give each a `value` when the group manages selection. See [`button-group.md`](./button-group.md). A connected group sets `Defaults` for its icon buttons so their containers sit flush (see [Defaults](#defaults)).
 
 ```tsx
-import { ButtonGroup, ButtonGroupItem } from 'react-native-material-design/ui/button-group';
+import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 
 <ButtonGroup size="small">
-  <ButtonGroupItem value="bold">
-    <IconButton variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
-      <IconButtonIcon name="format_bold" />
-    </IconButton>
-  </ButtonGroupItem>
-  <ButtonGroupItem value="italic">
-    <IconButton variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
-      <IconButtonIcon name="format_italic" />
-    </IconButton>
-  </ButtonGroupItem>
-  <ButtonGroupItem value="underline">
-    <IconButton variant="outlined" tooltip="Underline" accessibilityLabel="Underline">
-      <IconButtonIcon name="format_underlined" />
-    </IconButton>
-  </ButtonGroupItem>
+  <IconButton value="bold" variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
+    <IconButtonIcon name="format_bold" />
+  </IconButton>
+  <IconButton value="italic" variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
+    <IconButtonIcon name="format_italic" />
+  </IconButton>
+  <IconButton value="underline" variant="outlined" tooltip="Underline" accessibilityLabel="Underline">
+    <IconButtonIcon name="format_underlined" />
+  </IconButton>
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 34c2ba79d94a -->
+<!-- docs-sync: 9074de885a0a -->

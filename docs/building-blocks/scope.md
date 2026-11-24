@@ -2,7 +2,7 @@
 
 > Siblings that register themselves, so a container can tell each one where it sits without scanning its `children`.
 
-Source: [`src/utilities/create-scope.tsx`](../../src/utilities/create-scope.tsx)
+Source: [`src/utilities/create-scope.tsx`](../../src/utilities/create-scope.tsx) · The button scope: [`src/utilities/seam-scope.tsx`](../../src/utilities/seam-scope.tsx)
 
 ---
 
@@ -21,10 +21,10 @@ Use `createComponentContext` for state a component shares with its own parts. Us
 ```tsx
 import { createScope } from '@/utilities/create-scope';
 
-const [GroupScope, useGroupItem] = createScope<{ size: ButtonSize }>('ButtonGroup');
+const [GroupScope, useGroupItem, useInGroup] = createScope<{ size: ButtonSize }>('ButtonGroup');
 ```
 
-`createScope<S>(name)` returns a provider and a hook. `S` is the group state the scope passes along to its items.
+`createScope<S>(name)` returns a provider, an item hook and `useInScope`. `S` is the group state the scope passes along to its items.
 
 ### The provider
 
@@ -61,6 +61,10 @@ function GroupItem({ children }: { children: ReactNode }) {
 
 The hook throws outside the provider, like `createComponentContext`.
 
+`useInScope()` returns whether a provider is above, without registering anything. A component that is an item only inside a group reads it, then renders a child that calls the item hook, so a standalone component allocates nothing.
+
+`ScopeReset` is the fourth return value: a component that clears the scope for its children. A component that is an item and also holds content of its own (a button) wraps that content in it, so a nested item never registers with the scope the outer one is in.
+
 ---
 
 ## Ordering
@@ -75,6 +79,8 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 ## Used by
 
-[`ButtonGroup`](../components/button-group.md) is the first consumer. Each `ButtonGroupItem` reads its `position` to build the `Edges` for its corners, and the group passes its size, shape and selection as `shared`. The standard group reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
+`seam-scope.tsx` creates the one scope that buttons register in, `SeamScope`, with `shared` of `{ layout, edges, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `defaults` map (`Defaults` for the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `defaults` adds a wrapper to every slot, so it is either always or never set for the life of a scope. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, provides `Edges` and `Selection` for the button, and in a standard group animates the item's width. The containers never read their children, and the buttons never import a container.
 
-<!-- docs-sync: 629ada6125ef -->
+[`ButtonGroup`](../components/button-group.md) and [`SplitButton`](../components/split-button.md) provide it. The group passes the corners per position. The split button gives its first position the leading half's corners and paddings and its last position the trailing half's, and its trailing corner follows `open`. The standard group's slot reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
+
+<!-- docs-sync: df095ecbd133 -->

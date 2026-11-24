@@ -65,6 +65,7 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 | `style`             | `StyleProp<ViewStyle>`                                      | —           | Style applied to the root Pressable                                    |
 | `containerStyle`    | `StyleProp<ViewStyle>`                                      | —           | Style for the inner Surface (the visible button)                       |
 | `accessibilityHint` | `string`                                                    | —           | Additional context for screen readers                                  |
+| `value`             | `string`                                                    | —           | Identifies the button in the selection of the `ButtonGroup` it sits in. Does nothing outside a group (dev warning) |
 | `onPress`           | `(e: TapEvent) => void`                                     | —           | Press callback                                                         |
 
 `variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#selection) ambient. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by an `Edges` ambient when the button sits beside a sibling.
@@ -269,7 +270,7 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 
 ### Defaults
 
-`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
+`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `containerStyle` and `hitSlop` (a split button sets them per half: `containerStyle` is applied before the button's own `containerStyle`, and a `hitSlop` prop replaces the default), and `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
 
 ```tsx
 import { Defaults } from '@/utilities/defaults';
@@ -289,6 +290,14 @@ When an `Edges` ambient marks a seam, the corners on the seam side take the inne
 ### Selection
 
 When a `Selection` ambient sets `selected`, the button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, then the default, and both `onSelectedChange` handlers run on a press, the button's own first. The text variant still cannot toggle: the dev warning fires and the request is ignored. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `IconButton`.
+
+### Group slot
+
+`Button` is a thin outer component around `ButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), `Button` wraps `ButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`. The slot registers the button with the scope, so it knows its position, and provides the `Edges` and `Selection` the body reads, unless an explicit `Edges` is already set above the button. In a standard group it also animates the item's width. Outside a scope the body renders directly and nothing extra is allocated. A `style` with a `width` makes the button opt out of the width geometry. `value` is read by the slot only: it keys the button in the group's selection, and a dev warning fires when it is set outside a `ButtonGroup`, or in one that manages no selection (and when a selecting group's button has none).
+
+The slot mounts the button only once it has registered, which is one commit after the group's first render. A consumer `ref` or `interactionRef` on a button in a group is therefore `null` during the parent's mount effects, and set from the next commit. A standalone button is unaffected.
+
+The button's content is wrapped in a scope reset, so a `Button` or `IconButton` nested inside one never registers as a sibling of it.
 
 ### Reset for children
 
@@ -484,4 +493,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: 185fac4affc3 -->
+<!-- docs-sync: fc9296b2956b -->

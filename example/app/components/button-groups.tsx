@@ -2,7 +2,6 @@ import React from 'react';
 import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
 import {
   ButtonGroup,
-  ButtonGroupItem,
   type ButtonGroupSelectionMode,
   type ButtonGroupShape,
   type ButtonGroupSize,
@@ -78,9 +77,9 @@ type GroupPreviewProps = {
 };
 
 /**
- * The group the way a consumer writes it: one `ButtonGroupItem` per bare button. With a selection mode no
- * button carries a `toggle`, because the group makes each one a toggle. Selection is controlled here so the
- * demo shows the value the group reports.
+ * The group the way a consumer writes it: bare buttons, each with a `value` for the group's selection. With a
+ * selection mode no button carries a `toggle`, because the group makes each one a toggle. Selection is
+ * controlled here so the demo shows the value the group reports.
  */
 function GroupPreview({ selectionMode, required, toggle, buttonCount, content, ...group }: GroupPreviewProps) {
   const [single, setSingle] = React.useState<string | null>('item-0');
@@ -96,23 +95,21 @@ function GroupPreview({ selectionMode, required, toggle, buttonCount, content, .
 
   const items = ids.map((id, i) => {
     const variant = group.variant === 'connected' ? 'tonal' : STANDARD_VARIANTS[i % STANDARD_VARIANTS.length];
-    return (
-      <ButtonGroupItem key={id} value={id}>
-        {content === 'icon' ? (
-          <IconButton
-            variant={variant}
-            toggle={ownToggle}
-            tooltip={LABELS[i % LABELS.length]}
-            accessibilityLabel={LABELS[i % LABELS.length]}
-          >
-            <IconButtonIcon name={ICONS[i % ICONS.length]} selectedName={ICONS[i % ICONS.length]} />
-          </IconButton>
-        ) : (
-          <Button variant={variant} toggle={ownToggle}>
-            <ButtonLabel>{LABELS[i % LABELS.length]}</ButtonLabel>
-          </Button>
-        )}
-      </ButtonGroupItem>
+    return content === 'icon' ? (
+      <IconButton
+        key={id}
+        value={id}
+        variant={variant}
+        toggle={ownToggle}
+        tooltip={LABELS[i % LABELS.length]}
+        accessibilityLabel={LABELS[i % LABELS.length]}
+      >
+        <IconButtonIcon name={ICONS[i % ICONS.length]} selectedName={ICONS[i % ICONS.length]} />
+      </IconButton>
+    ) : (
+      <Button key={id} value={id} variant={variant} toggle={ownToggle}>
+        <ButtonLabel>{LABELS[i % LABELS.length]}</ButtonLabel>
+      </Button>
     );
   });
 

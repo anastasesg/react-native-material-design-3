@@ -5,7 +5,7 @@
 /// Accessibility: https://m3.material.io/components/icon-buttons/accessibility
 
 import React from 'react';
-import { Platform, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, type StyleProp, StyleSheet as NativeStyleSheet, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
@@ -18,6 +18,7 @@ import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
+import { SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { SelectionAmbient, useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
@@ -245,6 +246,12 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
    * Use `style` for the outer Pressable wrapper (margin, positioning, touch area).
    */
   containerStyle?: StyleProp<ViewStyle>;
+
+  /**
+   * Identifies the button in the selection of the `ButtonGroup` it sits in. Unique within the group.
+   * Needed only when the group manages selection (`selectionMode`); it does nothing outside a group.
+   */
+  value?: string;
 };
 
 // ---------------------------------------------------------------------------
@@ -292,6 +299,14 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * inner corner per state, and the other sides take the outer corner. A button standing alone is
  * unchanged. Its own `Edges` and `Selection` never reach its children.
  *
+ * ## Group slot
+ *
+ * Inside a `ButtonGroup`, `IconButton` wraps itself in a slot that registers it with the
+ * group, so it knows where it sits and gets the `Edges` and `Selection` it reads. `value` keys it in a
+ * group's selection and does nothing elsewhere. The slot mounts the button one commit after the first
+ * render, so a `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the
+ * button out of a standard group's width geometry. Standalone, none of this applies.
+ *
  * @example
  * ```tsx
  * // Filled icon button (default variant)
@@ -316,7 +331,27 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * </IconButton>
  * ```
  */
-function IconButton({
+function IconButton({ value, ...props }: IconButtonProps) {
+  const inScope = useInSeamScope();
+  if (__DEV__ && value !== undefined && !inScope) {
+    console.warn('IconButton: "value" has no effect outside a ButtonGroup.');
+  }
+  if (!inScope) return <IconButtonBody {...props} />;
+  // A consumer width is the button's own: it neither widens nor gives up width in a standard group.
+  const fixedWidth = NativeStyleSheet.flatten(props.style)?.width !== undefined;
+  return (
+    <SeamSlot name="IconButton" value={value} fixedWidth={fixedWidth}>
+      <IconButtonBody {...props} />
+    </SeamSlot>
+  );
+}
+
+/**
+ * The icon button without its group slot: everything {@link IconButton} documents. `IconButton` renders
+ * it directly, or inside a `SeamSlot` when it sits in a group, which provides the `Edges` and `Selection`
+ * it reads.
+ */
+function IconButtonBody({
   ref,
   size: sizeProp,
   variant: variantProp,
@@ -451,7 +486,9 @@ function IconButton({
         {/* A button's seam and selection are not its content's: reset so a nested button stands alone. */}
         <EdgesAmbient reset value={{}}>
           <SelectionAmbient reset value={{}}>
-            <IconButtonProvider value={ctx}>{children}</IconButtonProvider>
+            <SeamScopeReset>
+              <IconButtonProvider value={ctx}>{children}</IconButtonProvider>
+            </SeamScopeReset>
           </SelectionAmbient>
         </EdgesAmbient>
       </Surface>
@@ -773,6 +810,7 @@ const styles = StyleSheet.create((theme) => ({
 }));
 
 IconButton.displayName = 'IconButton';
+IconButtonBody.displayName = 'IconButtonBody';
 IconButtonIcon.displayName = 'IconButtonIcon';
 
 export type {

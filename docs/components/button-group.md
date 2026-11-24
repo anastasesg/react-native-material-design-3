@@ -10,40 +10,28 @@ M3 Spec: [Overview](https://m3.material.io/components/button-groups/overview) ·
 
 ## Composition Pattern
 
-A group holds one `ButtonGroupItem` per button, and each item holds a plain [`Button`](./button.md) or [`IconButton`](./icon-button.md):
+A group holds bare [`Button`](./button.md)s and [`IconButton`](./icon-button.md)s. Give each a `value` when the group manages selection:
 
 ```tsx
 import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
-import { ButtonGroup, ButtonGroupItem } from 'react-native-material-design/ui/button-group';
+import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 
 <ButtonGroup variant="connected" size="large" selectionMode="single" value={view} onValueChange={setView}>
-  <ButtonGroupItem value="day">
-    <Button variant="tonal">
-      <ButtonLabel>Day</ButtonLabel>
-    </Button>
-  </ButtonGroupItem>
-  <ButtonGroupItem value="week">
-    <Button variant="tonal">
-      <ButtonLabel>Week</ButtonLabel>
-    </Button>
-  </ButtonGroupItem>
+  <Button value="day" variant="tonal">
+    <ButtonLabel>Day</ButtonLabel>
+  </Button>
+  <Button value="week" variant="tonal">
+    <ButtonLabel>Week</ButtonLabel>
+  </Button>
 </ButtonGroup>;
 ```
 
-The group never reads its children. It sets what the buttons aim at through [ambients](../building-blocks/ambients.md), and each item says where it sits through a [scope](../building-blocks/scope.md). A `Button` knows nothing about the group, which is why the buttons carry no `toggle`, no `size` and no corner props.
+The group never reads its children, and they never read the group. It puts what the buttons aim at in a [scope](../building-blocks/scope.md) (`SeamScope`, in `src/utilities/seam-scope.tsx`), and each `Button` or `IconButton` inside wraps itself in a slot that registers there, so it knows where it sits. That is why the buttons carry no `toggle`, no `size` and no corner props.
 
-| Piece            | What it provides to the buttons                                                                       |
-| ---------------- | ----------------------------------------------------------------------------------------------------- |
-| `ButtonGroup`    | `Defaults` for `button` and `iconButton` (`size`, `shape`, `disabled`, and for icon buttons `style` and `hitSlop`), and for buttons in a standard group `holdWidth` from the item, and the scope the items join |
-| `ButtonGroupItem`| `Edges`: the corners for its position. `Selection`: its selected state, when the group manages one    |
+- `ButtonGroup` provides `Defaults` for `button` and `iconButton` (`size`, `shape`, `disabled`, and for icon buttons `style` and `hitSlop`), and the scope with the corners per position, the selection and the layout.
+- The slot of each button provides `Edges` (the corners for its position, unless an explicit `Edges` is already set) and `Selection` (its selected state, when the group manages one). In a standard group it also provides `holdWidth` through `Defaults`.
 
-Each item wraps its button because, without child scanning, something has to register with the scope. An item is a plain `View`, so it takes a `style` for a margin or a fixed width.
-
-`ButtonGroupItem` must be used inside a `ButtonGroup`. Using it outside throws:
-
-```
-ButtonGroup item used outside of its <ButtonGroupScope>.
-```
+Any child that is not a `Button` or `IconButton` (a `View`, a `Text`) does not register, so it does not count for position. A component of your own that renders a `Button` works.
 
 ---
 
@@ -57,7 +45,7 @@ ButtonGroup item used outside of its <ButtonGroupScope>.
 | `size`           | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'medium'` | Size of every button inside, through `Defaults`. A prop on a button wins |
 | `shape`          | `'rounded' \| 'square'`           | `'rounded'`  | Shape of every button inside, through `Defaults`. In a connected group it is also the outer corner     |
 | `disabled`       | `boolean`                         | `false`      | Disables every button inside, through `Defaults`                                                       |
-| `selectionMode`  | `'single' \| 'multi'`             | —            | The group owns selection and every item becomes a toggle. Omit it and each button owns its own state   |
+| `selectionMode`  | `'single' \| 'multi'`             | —            | The group owns selection and every button becomes a toggle. Omit it and each button owns its own state |
 | `required`       | `boolean`                         | `false`      | With a mode: pressing the last selected item does nothing                                              |
 | `value`          | `string \| null` / `string[]`     | —            | Controlled selection: one item or `null` for `'single'`, a list for `'multi'`                          |
 | `defaultValue`   | `string \| null` / `string[]`     | none         | Initial selection for uncontrolled usage                                                               |
@@ -66,13 +54,9 @@ ButtonGroup item used outside of its <ButtonGroupScope>.
 
 The selection props are a union on `selectionMode`, so `value`, `defaultValue` and `onValueChange` take the single or the multi type to match, and the compiler rejects a list for `'single'`.
 
-### ButtonGroupItemProps
+### `value` on the buttons
 
-| Prop       | Type                   | Description                                                           |
-| ---------- | ---------------------- | --------------------------------------------------------------------- |
-| `value`    | `string`               | Identifies the item in the group's selection. Unique within the group |
-| `style`    | `StyleProp<ViewStyle>` | Style for the view that holds the button                              |
-| `children` | `ReactNode`            | One `Button` or `IconButton`                                          |
+`Button` and `IconButton` take an optional `value`: a string that identifies the button in the group's selection, unique within the group. It does nothing outside a group (a `__DEV__` warning says so), and a group that manages selection warns about a button without one.
 
 ---
 
@@ -128,7 +112,7 @@ Set `selectionMode` and the group owns which items are selected, by `value`:
 <ButtonGroup variant="connected" selectionMode="multi" defaultValue={['bold']} onValueChange={setFormats}>…</ButtonGroup>
 ```
 
-Every item then provides a [`Selection`](../building-blocks/ambients.md#selection) ambient to its button, with `selected` and a handler that reports the press to the group. That is what turns a bare `Button` into a toggle, so the buttons carry no `toggle` prop. A `Button`'s own `toggle`, `selected` or `onSelectedChange` still win over the ambient, and its own `onSelectedChange` runs first, so a consumer can listen to one button.
+Every button's slot then provides a [`Selection`](../building-blocks/ambients.md#selection) ambient to its button, with `selected` and a handler that reports the press to the group. That is what turns a bare `Button` into a toggle, so the buttons carry no `toggle` prop. A `Button`'s own `toggle`, `selected` or `onSelectedChange` still win over the ambient, and its own `onSelectedChange` runs first, so a consumer can listen to one button.
 
 - **Single**: pressing an unselected item selects it and deselects the other. Pressing the selected item deselects it, unless `required`, where nothing happens. `onValueChange` receives the item, or `null`.
 - **Multi**: pressing toggles the item. With `required` the last selected item cannot be deselected. `onValueChange` receives every selected item, in the order they were selected.
@@ -147,18 +131,21 @@ A text `Button` cannot be a toggle: in a group with a mode, it warns in `__DEV__
 
 ```
 ButtonGroup                       ← size, shape, disabled as Defaults; selection state
-  └─ ButtonGroupScope             ← items register by id, so each knows its position
+  └─ SeamScope                    ← buttons register by id, so each knows its position
       └─ View (toolbar)           ← the row, with the gap
-          └─ ButtonGroupItem      ← EdgesAmbient (reset) + SelectionAmbient (reset)
-              └─ View (connected) / StandardItem (standard)   ← onLayout; the standard one also animates width
-                  └─ Button / IconButton   ← reads Defaults, Edges and Selection
+          └─ Button / IconButton  ← renders itself inside a SeamSlot when a scope is above
+              └─ SeamSlot         ← EdgesAmbient (reset) + SelectionAmbient (reset)
+                  └─ View (connected) / StandardSlot (standard)   ← onLayout; the standard one also animates width
+                      └─ ButtonBody / IconButtonBody   ← reads Defaults, Edges and Selection
 ```
+
+A standalone button renders its body directly and allocates nothing for the scope.
 
 ### Scope
 
-`createScope` (see [`scope.md`](../building-blocks/scope.md)) gives each item its `position` (`only`, `first`, `middle`, `last`) in logical order, so RTL needs no code here, and its `index` and `count` as shared values. The group passes `{ variant, size, shape, selection, grow }` as the scope's `shared`; `grow` is the group's shared list for the standard variant. The item memoizes its `Edges` on `position`, `size` and `shape`, because `Surface` keys its shape effects on object identity.
+`createScope` (see [`scope.md`](../building-blocks/scope.md)) gives each item its `position` (`only`, `first`, `middle`, `last`) in logical order, so RTL needs no code here, and its `index` and `count` as shared values. The group passes `{ layout, edges, selection }` as the scope's `shared`; `layout` is `connected` or `standard` (with the `grow` list and the neighbour slack). `edges` holds the corners per position, memoized by the group, because `Surface` keys its shape effects on object identity.
 
-An item renders its button only once it has registered (`registered` from the scope). Until then its position is `only`, and a button that mounted with all-pill corners would spring to its real seam corners as the group appeared. Registration happens in a layout effect, before the first paint, so nothing is visible in between.
+A slot renders its button only once it has registered (`registered` from the scope). Until then its position is `only`, and a button that mounted with all-pill corners would spring to its real seam corners as the group appeared. Registration happens in a layout effect, before the first paint, so nothing is visible in between.
 
 ### Edges
 
@@ -172,28 +159,30 @@ An item in a connected group provides, per state:
 
 ### Standard geometry
 
-The group creates one shared value, `grow`: a list with the dp each item is widening by right now, by index. Each `StandardItem` wraps its button in `HoistInteraction` with progress from `useInteractionProgress()`, so the `Button` inside drives progress the item can read without the button knowing it is in a group.
+The group creates one shared value, `grow`: a list with the dp each item is widening by right now, by index. Each `StandardSlot` wraps its button in `HoistInteraction` with progress from `useInteractionProgress()`, so the `Button` inside drives progress the item can read without the button knowing it is in a group.
 
 - **Publishing.** A reaction on the item's own press writes `press × 15% × natural width` into the item's slot of `grow`. Press progress is clamped at 0, so a spring's undershoot on release never makes an item narrower than it is at rest. When the item moves to another index, or unmounts, it clears the slot it leaves.
 - **Deriving.** Each item reads `grow` and its own `index` and `count` and returns its width: `natural + its own growth - what its neighbours take`. A neighbour in the middle takes half of the pressed item's growth, a pressed first or last item has one neighbour, which takes all of it. Everything else is `auto`.
 - **No owner.** Every press adds to the same list, so a second press while a release is still running blends in with it. There is no hand-over and no jump.
 - **The padding gives.** A neighbour never gives up more than its padding can lose (`NEIGHBOUR_SLACK`: 8, 8, 24, 32 and 64dp by size, the smaller of a `Button`'s and an `IconButton`'s). Each item provides a `holdWidth` to its `Button` through `Defaults`: its natural width while any item is widening, `0` at rest. The button keeps its icon and label row at that width less the padding (`minWidth`), because a label is measured against the container's inner width and would truncate before any `flexShrink` applied. The row overflows into the padding evenly, so the padding on both sides shrinks, never the content. At rest the minimum is off, so the width an item records is the content's own. An icon button has no label to squeeze, so it needs nothing of the kind. While any item is widening, every item has an explicit width, a still one included, because its content row holds a minimum then and an `auto` width would let that minimum make it wider than at rest. If the cap binds, the row grows slightly instead.
 - **Natural width.** An item records its width from `onLayout` only while every slot of `grow` is 0, because during a press the widths are the animated ones. The scope's `onLayout` is skipped then too. It is zero until the first layout, which keeps the width `auto`.
-- **A fixed width.** An item whose `style` sets a `width` keeps it: it neither widens nor gives up width, and it contributes no growth.
+- **A fixed width.** A `Button` whose `style` sets a `width` keeps it: it neither widens nor gives up width, and it contributes no growth.
 
 ### Reset
 
-Each item resets `Edges` and `Selection` before providing its own, so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. The buttons reset both for their own children. `Defaults` is not reset: subtree-wide is the point.
+Each slot resets `Edges` and `Selection` before providing its own, except that an `Edges` already set above the button wins, so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. The buttons reset both for their own children. `Defaults` is not reset: subtree-wide is the point.
 
 ---
 
 ## Known Limits
 
 - **Neighbour split.** The spec says neighbours "move and temporarily change width" without saying by how much. Half of the pressed item's growth each, with the row width constant, is this library's reading.
-- **One button per item.** An item hoists its button's interaction progress. A `SplitButton` in an item would drive that progress from both of its halves, so put only a `Button` or an `IconButton` in one.
+- **Late `ref`.** A slot mounts its button one commit after the group's first render, so a consumer `ref` or `interactionRef` on a button is `null` during the parent's mount effects. It avoids the buttons springing from pill corners to their seam corners as the group appears.
+- **A fixed width.** A `style` `width` of `'auto'` counts as fixed, a `style` that changes between renders does not reset the width the slot measured, and a fixed-width item next to a pressed one gives up nothing, so the row grows slightly.
+- **A `SplitButton` in a group.** It opens its own scope, so it does not take part in the group's positions or width geometry.
 - **Changing `variant` remounts the items.** A standard item and a connected item are different views, so switching the variant at runtime remounts the buttons and drops their uncontrolled state. Pick a variant per group.
 - **Fixed neighbours.** The cap on a neighbour's loss is the smaller of a `Button`'s and an `IconButton`'s padding, because the group cannot tell which a child is. A button with more padding gives up less than it could.
-- **`holdWidth` reaches every `Button` below the item.** `Defaults` is not reset, so a `Button` nested inside the item's button, or inline content, also holds the width. Put one button in an item.
+- **`holdWidth` reaches every `Button` below a slot.** `Defaults` is not reset, so a `Button` nested inside a group button also holds the width.
 - **Geometry is per item.** Each item derives its own width from the shared `grow` list. `motion.md` prefers one derived geometry for the group, but each item's natural width is its own measurement, so the group cannot compute every width once.
 - **Minimum width.** The spec asks for a 48dp minimum width at `xsmall` and `small`. The items do not enforce it.
 
@@ -214,16 +203,12 @@ Each item resets `Edges` and `Selection` before providing its own, so a group ne
 
 ```tsx
 <ButtonGroup size="small">
-  <ButtonGroupItem value="a">
-    <Button variant="filled">
-      <ButtonLabel>Save</ButtonLabel>
-    </Button>
-  </ButtonGroupItem>
-  <ButtonGroupItem value="b">
-    <Button variant="outlined">
-      <ButtonLabel>Cancel</ButtonLabel>
-    </Button>
-  </ButtonGroupItem>
+  <Button value="a" variant="filled">
+    <ButtonLabel>Save</ButtonLabel>
+  </Button>
+  <Button value="b" variant="outlined">
+    <ButtonLabel>Cancel</ButtonLabel>
+  </Button>
 </ButtonGroup>
 ```
 
@@ -231,16 +216,12 @@ Each item resets `Edges` and `Selection` before providing its own, so a group ne
 
 ```tsx
 <ButtonGroup size="small">
-  <ButtonGroupItem value="bold">
-    <IconButton variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
-      <IconButtonIcon name="format_bold" />
-    </IconButton>
-  </ButtonGroupItem>
-  <ButtonGroupItem value="italic">
-    <IconButton variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
-      <IconButtonIcon name="format_italic" />
-    </IconButton>
-  </ButtonGroupItem>
+  <IconButton value="bold" variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
+    <IconButtonIcon name="format_bold" />
+  </IconButton>
+  <IconButton value="italic" variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
+    <IconButtonIcon name="format_italic" />
+  </IconButton>
 </ButtonGroup>
 ```
 
@@ -248,16 +229,12 @@ Each item resets `Edges` and `Selection` before providing its own, so a group ne
 
 ```tsx
 <ButtonGroup variant="connected" selectionMode="multi" value={formats} onValueChange={setFormats}>
-  <ButtonGroupItem value="bold">
-    <Button variant="outlined">
-      <ButtonLabel>Bold</ButtonLabel>
-    </Button>
-  </ButtonGroupItem>
-  <ButtonGroupItem value="italic">
-    <Button variant="outlined">
-      <ButtonLabel>Italic</ButtonLabel>
-    </Button>
-  </ButtonGroupItem>
+  <Button value="bold" variant="outlined">
+    <ButtonLabel>Bold</ButtonLabel>
+  </Button>
+  <Button value="italic" variant="outlined">
+    <ButtonLabel>Italic</ButtonLabel>
+  </Button>
 </ButtonGroup>
 ```
 
@@ -272,4 +249,4 @@ function PillPair({ children }: { children: ReactNode }) {
 }
 ```
 
-<!-- docs-sync: 128ffa79f19c -->
+<!-- docs-sync: d1bf189b5427 -->

@@ -5,7 +5,7 @@
 /// Accessibility: https://m3.material.io/components/buttons/accessibility
 
 import React, { useMemo } from 'react';
-import { Platform, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, type StyleProp, StyleSheet as NativeStyleSheet, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -21,6 +21,7 @@ import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
+import { SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { SelectionAmbient, useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
@@ -305,6 +306,12 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
 
   /** Additional style for the inner container (the Surface). */
   containerStyle?: StyleProp<ViewStyle>;
+
+  /**
+   * Identifies the button in the selection of the `ButtonGroup` it sits in. Unique within the group.
+   * Needed only when the group manages selection (`selectionMode`); it does nothing outside a group.
+   */
+  value?: string;
 };
 
 // ---------------------------------------------------------------------------
@@ -354,6 +361,14 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * inner corner per state, and the other sides take the outer corner. A button standing alone is
  * unchanged. Its own `Edges` and `Selection` never reach its children.
  *
+ * ## Group slot
+ *
+ * Inside a `ButtonGroup` or a `SplitButton`, `Button` wraps itself in a slot that registers it with the
+ * group, so it knows where it sits and gets the `Edges` and `Selection` it reads. `value` keys it in a
+ * group's selection and does nothing elsewhere. The slot mounts the button one commit after the first
+ * render, so a `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the
+ * button out of a standard group's width geometry. Standalone, none of this applies.
+ *
  * @example
  * ```tsx
  * // Basic filled button
@@ -374,7 +389,26 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * </Button>
  * ```
  */
-const Button = React.memo(function ({
+const Button = React.memo(function ({ value, ...props }: ButtonProps) {
+  const inScope = useInSeamScope();
+  if (__DEV__ && value !== undefined && !inScope) {
+    console.warn('Button: "value" has no effect outside a ButtonGroup.');
+  }
+  if (!inScope) return <ButtonBody {...props} />;
+  // A consumer width is the button's own: it neither widens nor gives up width in a standard group.
+  const fixedWidth = NativeStyleSheet.flatten(props.style)?.width !== undefined;
+  return (
+    <SeamSlot name="Button" value={value} fixedWidth={fixedWidth}>
+      <ButtonBody {...props} />
+    </SeamSlot>
+  );
+});
+
+/**
+ * The button without its group slot: everything {@link Button} documents. `Button` renders it directly,
+ * or inside a `SeamSlot` when it sits in a group, which provides the `Edges` and `Selection` it reads.
+ */
+const ButtonBody = React.memo(function ({
   ref,
   size: sizeProp,
   shape: shapeProp,
@@ -402,6 +436,7 @@ const Button = React.memo(function ({
   const variant = firstDefined(variantProp, defaults?.variant, 'filled');
   const disabled = firstDefined(disabledProp, defaults?.disabled, false);
   const holdWidth = defaults?.holdWidth;
+  const defaultContainerStyle = defaults?.containerStyle;
   const edges = useEdges();
 
   // M3 spec: toggle is not supported on the 'text' variant. `supported` silently disables it so downstream
@@ -475,7 +510,7 @@ const Button = React.memo(function ({
 
   // Ensure minimum 48dp touch target for smaller sizes.
   // hitSlop adds to each edge: xsmall (32dp + 8+8 = 48dp), small (40dp + 4+4 = 48dp).
-  const hitSlop = hitSlopProp ?? BUTTON_HIT_SLOP[size];
+  const hitSlop = hitSlopProp ?? defaults?.hitSlop ?? BUTTON_HIT_SLOP[size];
 
   const handlePress = React.useCallback((e: TapEvent) => {
     if (disabled) return;
@@ -548,21 +583,25 @@ const Button = React.memo(function ({
         shape={restShape}
         elevation={elevationLevel}
         interactions={{ shapes, elevations: elevationInteractions }}
-        style={[styles.container, containerStyle]}
+        // A `Defaults` container style comes before the prop, so a consumer's padding adds to it.
+        style={[styles.container, defaultContainerStyle, containerStyle]}
       >
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
         {/* A button's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
         <EdgesAmbient reset value={{}}>
           <SelectionAmbient reset value={{}}>
-            <ButtonProvider value={ctx}>
-              {holdWidth === undefined ? (
-                children
-              ) : (
-                <ButtonContent size={size} holdWidth={holdWidth}>
-                  {children}
-                </ButtonContent>
-              )}
-            </ButtonProvider>
+            {/* Reset the scope too, so a button nested in this one never registers as a sibling of it. */}
+            <SeamScopeReset>
+              <ButtonProvider value={ctx}>
+                {holdWidth === undefined ? (
+                  children
+                ) : (
+                  <ButtonContent size={size} holdWidth={holdWidth}>
+                    {children}
+                  </ButtonContent>
+                )}
+              </ButtonProvider>
+            </SeamScopeReset>
           </SelectionAmbient>
         </EdgesAmbient>
       </Surface>
@@ -879,6 +918,7 @@ const styles = StyleSheet.create((theme) => ({
 }));
 
 Button.displayName = 'Button';
+ButtonBody.displayName = 'ButtonBody';
 ButtonIcon.displayName = 'ButtonIcon';
 ButtonLabel.displayName = 'ButtonLabel';
 ButtonContent.displayName = 'ButtonContent';

@@ -1,6 +1,6 @@
 import React from 'react';
-import { ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
-import { SplitButton, SplitButtonLeading, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
+import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
+import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -28,7 +28,6 @@ const schema = {
   },
   iconName: { type: 'symbol', label: 'Icon name', placeholder: 'Search icons...', default: 'add' },
   label: { type: 'text', label: 'Label', default: 'Create' },
-  toggle: { type: 'switch', label: 'Toggle mode (leading)', default: false },
   open: { type: 'switch', label: 'Controlled open (trailing)', default: false },
   shapeMorph: { type: 'switch', label: 'Shape morph on press', default: true },
 } as const satisfies ConfigSchema;
@@ -50,18 +49,12 @@ export default function SplitButtonsScreen() {
         const interactionShapes = v.shapeMorph ? undefined : NO_SHAPE_MORPH;
 
         return (
-          <SplitButton variant={v.variant} size={v.size} disabled={v.disabled}>
-            <SplitButtonLeading
-              toggle={v.toggle}
-              defaultSelected={false}
-              interactionShapes={interactionShapes}
-              accessibilityLabel={iconOnly ? v.iconName : undefined}
-            >
+          <SplitButton variant={v.variant} size={v.size} disabled={v.disabled} open={v.open || undefined}>
+            <Button interactionShapes={interactionShapes} accessibilityLabel={iconOnly ? v.iconName : undefined}>
               {showIcon && <ButtonIcon name={v.iconName} />}
               {!iconOnly && <ButtonLabel>{v.label}</ButtonLabel>}
-            </SplitButtonLeading>
+            </Button>
             <SplitButtonTrailing
-              open={v.open || undefined}
               interactionShapes={interactionShapes}
               accessibilityLabel={`More ${v.label.toLowerCase()} options`}
             />
