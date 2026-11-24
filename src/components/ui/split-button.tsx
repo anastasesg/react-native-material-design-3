@@ -338,8 +338,8 @@ type SplitButtonLeadingProps = Omit<PressableProps, 'style'> & {
   onSelectedChange?: (selected: boolean) => void;
 
   /**
-   * Override the rest (unpressed) shape. Accepts a shape token, a raw number,
-   * or a per-corner object. When omitted, computed from size (outer `full`, inner from spec).
+   * Override the rest (unpressed) shape. Accepts a shape token or a per-corner object
+   * (each corner a token or a raw number). When omitted, computed from size (outer `full`, inner from spec).
    */
   restShape?: ShapeSpec;
 
@@ -553,8 +553,8 @@ type SplitButtonTrailingProps = Omit<PressableProps, 'style'> & {
   containerStyle?: StyleProp<ViewStyle>;
 
   /**
-   * Override the rest (unpressed) shape. Accepts a shape token, a raw number,
-   * or a per-corner object. When omitted, computed from size and open state.
+   * Override the rest (unpressed) shape. Accepts a shape token or a per-corner object
+   * (each corner a token or a raw number). When omitted, computed from size and open state.
    */
   restShape?: ShapeSpec;
 

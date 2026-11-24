@@ -171,8 +171,8 @@ type ExtendedFABProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> 
   colorStyle?: ExtendedFABColorStyle;
   /**
    * Override the rest (unpressed) shape.
-   * Accepts a shape token ('full', 'medium', etc.), a raw number,
-   * or a per-corner object. When omitted, computed from size.
+   * Accepts a shape token ('full', 'medium', etc.) or a per-corner object
+   * (each corner a token or a raw number). When omitted, computed from size.
    */
   restShape?: ShapeSpec;
   /**

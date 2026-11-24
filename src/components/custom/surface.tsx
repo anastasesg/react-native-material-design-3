@@ -53,10 +53,9 @@ type PerCornerShape = {
  * // Uniform — all corners get the same radius
  * shape="full"        // pill (9999px, capped at height/2)
  * shape="medium"      // 12px corners
- * shape={16}          // 16px corners
  *
- * // Asymmetric — per-corner control
- * shape={{ topStart: 'xlarge', topEnd: 'xlarge', bottomStart: 'small', bottomEnd: 'small' }}
+ * // Asymmetric — per-corner control, each corner a token or a raw pixel number
+ * shape={{ topStart: 'xlarge', topEnd: 'xlarge', bottomStart: 'small', bottomEnd: 16 }}
  * ```
  */
 type ShapeSpec = ShapeToken | PerCornerShape;
@@ -149,8 +148,9 @@ type SurfaceProps = {
   /**
    * Rest shape — applied when no interaction is active.
    *
-   * Accepts a theme token (`'full'`, `'medium'`), a raw pixel number, or a
-   * per-corner object for asymmetric shapes. When the prop changes at runtime,
+   * Accepts a theme token (`'full'`, `'medium'`) for all four corners, or a
+   * per-corner object whose corners are each a token or a raw pixel number.
+   * A bare number is not accepted. When the prop changes at runtime,
    * the container animates between the old and new rest shape using the
    * selected `speed` tier's spatial spring.
    */
