@@ -7,15 +7,19 @@ import { TextField, TextFieldInput } from 'react-native-material-design/ui/text-
 import { StyleSheet } from 'react-native-unistyles';
 
 type IconPickerProps = {
-  value: string;
-  onChange: (name: string) => void;
+  /** The chosen symbol, or `''` when none is chosen. */
+  value: MaterialSymbol | '';
+  /** Called with the chosen symbol, or `''` when the person picks "None" (only offered when `clearable`). */
+  onChange: (name: MaterialSymbol | '') => void;
+  /** Adds a "None" entry at the top of the list so a chosen symbol can be cleared. */
+  clearable?: boolean;
   /** Placeholder text for the search field. */
   placeholder?: string;
 };
 
 const MAX_RESULTS = 30;
 
-export function IconPicker({ value, onChange, placeholder = 'Search icons...' }: IconPickerProps) {
+export function IconPicker({ value, onChange, clearable = false, placeholder = 'Search icons...' }: IconPickerProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -30,7 +34,7 @@ export function IconPicker({ value, onChange, placeholder = 'Search icons...' }:
     return results;
   }, [query]);
 
-  const handleSelect = (name: string) => {
+  const handleSelect = (name: MaterialSymbol | '') => {
     onChange(name);
     setOpen(false);
     setQuery('');
@@ -42,7 +46,7 @@ export function IconPicker({ value, onChange, placeholder = 'Search icons...' }:
       onOpenChange={setOpen}
       anchor={
         <Pressable style={styles.anchor} onPress={() => setOpen(true)}>
-          <Icon name={value as any} size={24} style={styles.anchorIcon} />
+          {value !== '' && <Icon name={value} size={24} style={styles.anchorIcon} />}
           <Text variant="body" size="medium" style={styles.anchorName} numberOfLines={1}>
             {value || 'none'}
           </Text>
@@ -57,6 +61,11 @@ export function IconPicker({ value, onChange, placeholder = 'Search icons...' }:
         </TextField>
       </View>
       <ScrollView style={styles.list} keyboardShouldPersistTaps="handled">
+        {clearable && !query && (
+          <MenuItem selected={value === ''} onPress={() => handleSelect('')}>
+            <MenuItemLabel>None</MenuItemLabel>
+          </MenuItem>
+        )}
         {filtered.map((name) => (
           <MenuItem key={name} selected={name === value} onPress={() => handleSelect(name)}>
             <MenuItemLeadingIcon name={name} />

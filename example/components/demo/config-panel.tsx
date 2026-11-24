@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
 import { Chip, ChipLabel } from 'react-native-material-design/ui/chips';
+import { isIcon } from 'react-native-material-design/ui/icon';
 import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 import { Slider } from 'react-native-material-design/ui/slider';
 import { Switch, SwitchLabel, SwitchToggle } from 'react-native-material-design/ui/switch';
@@ -9,17 +10,19 @@ import { Text } from 'react-native-material-design/ui/text';
 import { TextField, TextFieldInput } from 'react-native-material-design/ui/text-field';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
+import { IconPicker } from './icon-picker';
 import type {
   ActionField,
   ColorField,
   ConfigField,
   ConfigSchema,
-  CustomField,
   NumberField,
   SelectField,
   SliderField,
   SwitchField,
+  SymbolField,
   TextField as TextFieldType,
+  UntypedConfig,
   UseConfigReturn,
 } from './types';
 
@@ -182,8 +185,23 @@ function ActionControl({ field, onPress }: { field: ActionField; onPress: () => 
   );
 }
 
-function CustomControl({ field, value, onChange }: { field: CustomField; value: any; onChange: (v: any) => void }) {
-  return <>{field.render(value, onChange)}</>;
+function SymbolControl({
+  field,
+  value,
+  onChange,
+}: {
+  field: SymbolField;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <IconPicker
+      value={isIcon(value) ? value : ''}
+      onChange={onChange}
+      clearable={field.optional}
+      placeholder={field.placeholder}
+    />
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -199,29 +217,21 @@ export function ConfigPanel<S extends ConfigSchema>({ schema, config }: ConfigPa
   return (
     <View style={styles.container}>
       {Object.entries(schema).map(([key, field]) => (
-        <FieldRow key={key} fieldKey={key} field={field} config={config} />
+        <FieldRow key={key} fieldKey={key} field={field} config={config.untyped} />
       ))}
     </View>
   );
 }
 
-function FieldRow<S extends ConfigSchema>({
-  fieldKey,
-  field,
-  config,
-}: {
-  fieldKey: string;
-  field: ConfigField;
-  config: UseConfigReturn<S>;
-}) {
-  const value = (config.values as Record<string, any>)[fieldKey];
-  const onChange = (v: any) => config.set(fieldKey as any, v);
+function FieldRow({ fieldKey, field, config }: { fieldKey: string; field: ConfigField; config: UntypedConfig }) {
+  const value = config.values[fieldKey];
+  const onChange = (v: string | number | boolean) => config.set(fieldKey, v);
 
   // Switch renders its own label inline
   if (field.type === 'switch') {
     return (
       <View style={styles.field}>
-        <SwitchControl field={field} value={value} onChange={onChange} />
+        <SwitchControl field={field} value={Boolean(value)} onChange={onChange} />
       </View>
     );
   }
@@ -235,20 +245,18 @@ function FieldRow<S extends ConfigSchema>({
           </Text>
           {field.type === 'slider' && (
             <Text variant="label" size="medium" style={styles.sliderValue}>
-              {value}
+              {String(value)}
             </Text>
           )}
         </View>
       )}
-      {field.type === 'select' && <SelectControl field={field} value={value} onChange={onChange} />}
-      {field.type === 'text' && <TextControl field={field} value={value} onChange={onChange} />}
-      {field.type === 'slider' && <SliderControl field={field} value={value} onChange={onChange} />}
-      {field.type === 'number' && <NumberControl field={field} value={value} onChange={onChange} />}
-      {field.type === 'color' && <ColorControl field={field} value={value} onChange={onChange} />}
-      {field.type === 'action' && (
-        <ActionControl field={field} onPress={() => config.actions[fieldKey as keyof typeof config.actions]()} />
-      )}
-      {field.type === 'custom' && <CustomControl field={field} value={value} onChange={onChange} />}
+      {field.type === 'select' && <SelectControl field={field} value={String(value)} onChange={onChange} />}
+      {field.type === 'text' && <TextControl field={field} value={String(value)} onChange={onChange} />}
+      {field.type === 'slider' && <SliderControl field={field} value={String(value)} onChange={onChange} />}
+      {field.type === 'number' && <NumberControl field={field} value={Number(value)} onChange={onChange} />}
+      {field.type === 'color' && <ColorControl field={field} value={String(value)} onChange={onChange} />}
+      {field.type === 'symbol' && <SymbolControl field={field} value={String(value)} onChange={onChange} />}
+      {field.type === 'action' && <ActionControl field={field} onPress={() => config.runAction(fieldKey)} />}
     </View>
   );
 }

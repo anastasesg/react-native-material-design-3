@@ -8,7 +8,6 @@ import {
 } from 'react-native-material-design/ui/split-button';
 
 import { DemoPage } from '../../components/demo/demo-page';
-import { IconPicker } from '../../components/demo/icon-picker';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
@@ -32,14 +31,7 @@ const schema = {
     options: ['leading', 'icon-only', 'none'],
     default: 'leading',
   },
-  iconName: {
-    type: 'custom',
-    label: 'Icon name',
-    default: 'add',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search icons..." />
-    ),
-  },
+  iconName: { type: 'symbol', label: 'Icon name', placeholder: 'Search icons...', default: 'add' },
   label: { type: 'text', label: 'Label', default: 'Create' },
   toggle: { type: 'switch', label: 'Toggle mode (leading)', default: false },
   open: { type: 'switch', label: 'Controlled open (trailing)', default: false },
@@ -70,7 +62,7 @@ export default function SplitButtonsScreen() {
               interactionShapes={interactionShapes}
               accessibilityLabel={iconOnly ? v.iconName : undefined}
             >
-              {showIcon && <SplitButtonIcon name={v.iconName as any} />}
+              {showIcon && <SplitButtonIcon name={v.iconName} />}
               {!iconOnly && <SplitButtonLabel>{v.label}</SplitButtonLabel>}
             </SplitButtonLeading>
             <SplitButtonTrailing

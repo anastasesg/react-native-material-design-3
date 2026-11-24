@@ -5,7 +5,6 @@ import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
-import { IconPicker } from '../../components/demo/icon-picker';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
@@ -33,21 +32,13 @@ const schema = {
   disabled: { type: 'switch', label: 'Disabled', default: false },
   toggle: { type: 'switch', label: 'Toggle mode', default: false },
   showIcon: { type: 'switch', label: 'Show icon', default: true },
-  iconName: {
-    type: 'custom',
-    label: 'Icon name',
-    default: 'add',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search icons..." />
-    ),
-  },
+  iconName: { type: 'symbol', label: 'Icon name', placeholder: 'Search icons...', default: 'add' },
   selectedIconName: {
-    type: 'custom',
+    type: 'symbol',
     label: 'Selected icon (toggle)',
+    placeholder: 'Search selected icon...',
     default: '',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search selected icon..." />
-    ),
+    optional: true,
   },
   label: { type: 'text', label: 'Label', default: 'Create' },
   tooltip: { type: 'text', label: 'Tooltip', default: '' },
@@ -88,11 +79,7 @@ export default function ExtendedFABsScreen() {
         tooltip={v.tooltip || undefined}
       >
         {v.showIcon && (
-          <ExtendedFABIcon
-            name={v.iconName as any}
-            selectedName={v.selectedIconName ? (v.selectedIconName as any) : undefined}
-            variant="outlined"
-          />
+          <ExtendedFABIcon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
         )}
         <ExtendedFABLabel>{v.label}</ExtendedFABLabel>
       </ExtendedFAB>

@@ -60,6 +60,7 @@
     "lint:fix": "eslint --max-warnings=0 --fix \"**/*.{js,ts,tsx}\"",
     "typecheck:example": "tsc -p example/tsconfig.json --noEmit",
     "check:components": "bash scripts/check-components.sh",
+    "check:demos": "bash scripts/check-demos.sh",
     "verify": "bash scripts/verify.sh",
     "package": "npm pack",
     "example": "bun run build && bun run --cwd example start",

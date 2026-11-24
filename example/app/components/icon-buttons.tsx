@@ -2,7 +2,6 @@ import React from 'react';
 import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 
 import { DemoPage } from '../../components/demo/demo-page';
-import { IconPicker } from '../../components/demo/icon-picker';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
@@ -33,21 +32,13 @@ const schema = {
   },
   disabled: { type: 'switch', label: 'Disabled', default: false },
   toggle: { type: 'switch', label: 'Toggle mode', default: false },
-  iconName: {
-    type: 'custom',
-    label: 'Icon name',
-    default: 'stars',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search icons..." />
-    ),
-  },
+  iconName: { type: 'symbol', label: 'Icon name', placeholder: 'Search icons...', default: 'stars' },
   selectedIconName: {
-    type: 'custom',
+    type: 'symbol',
     label: 'Selected icon (toggle)',
+    placeholder: 'Search selected icon...',
     default: '',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search selected icon..." />
-    ),
+    optional: true,
   },
   tooltip: { type: 'text', label: 'Tooltip', default: '' },
 } as const satisfies ConfigSchema;
@@ -73,10 +64,7 @@ export default function IconButtonsScreen() {
           accessibilityLabel={v.iconName}
           tooltip={v.tooltip || undefined}
         >
-          <IconButtonIcon
-            name={v.iconName as any}
-            selectedName={v.selectedIconName ? (v.selectedIconName as any) : undefined}
-          />
+          <IconButtonIcon name={v.iconName} selectedName={v.selectedIconName || undefined} />
         </IconButton>
       )}
     />

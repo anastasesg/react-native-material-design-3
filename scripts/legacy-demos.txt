@@ -1,0 +1,3 @@
+# Example screens that may skip the DemoPage/ConfigPanel requirement in scripts/check-demos.sh.
+# One screen basename (without .tsx) per line. Remove an entry once its screen has a schema and config panel.
+navigation-drawer

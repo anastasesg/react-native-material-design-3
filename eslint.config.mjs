@@ -80,6 +80,10 @@ export default defineConfig([
     rules: libraryBans,
   },
   {
+    files: ['example/**/*.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-explicit-any': 'error' },
+  },
+  {
     files: legacyComponents,
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',

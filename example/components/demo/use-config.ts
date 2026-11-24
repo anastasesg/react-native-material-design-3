@@ -46,5 +46,13 @@ export function useConfig<S extends ConfigSchema>(schema: S): UseConfigReturn<S>
     }),
   ).current;
 
-  return { values, set, reset, actions, setAction };
+  const setUntyped = useCallback((key: string, value: unknown) => {
+    setValues((prev) => ({ ...prev, [key]: value }));
+  }, []);
+
+  const runAction = useCallback((key: string) => {
+    actionsRef.current[key]?.();
+  }, []);
+
+  return { values, set, reset, actions, setAction, untyped: { values, set: setUntyped, runAction } };
 }

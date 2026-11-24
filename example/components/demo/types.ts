@@ -1,4 +1,4 @@
-import type React from 'react';
+import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
 
 // ---------------------------------------------------------------------------
 // Config field definitions
@@ -51,15 +51,20 @@ export type ActionField = {
   label: string;
 };
 
-export type CustomField = {
-  type: 'custom';
+/**
+ * A Material Symbol picker. With `optional: true` the value can also be `''` (no symbol chosen);
+ * `default` is then `''` or a symbol. Without it, `default` is a symbol and the value is always one.
+ */
+export type SymbolField = {
+  type: 'symbol';
   label: string;
-  render: (value: any, onChange: (v: any) => void) => React.ReactNode;
-  default: any;
+  placeholder?: string;
+  optional?: boolean;
+  default: MaterialSymbol | '';
 };
 
 export type ConfigField =
-  SelectField | SwitchField | TextField | SliderField | NumberField | ColorField | ActionField | CustomField;
+  SelectField | SwitchField | TextField | SliderField | NumberField | ColorField | SymbolField | ActionField;
 
 export type ConfigSchema = Record<string, ConfigField>;
 
@@ -82,8 +87,10 @@ type FieldValue<F extends ConfigField> = F extends ActionField
             ? F['options'][number]
             : F extends TextField
               ? string
-              : F extends CustomField
-                ? any
+              : F extends SymbolField
+                ? F['optional'] extends true
+                  ? MaterialSymbol | ''
+                  : MaterialSymbol
                 : never;
 
 /** Keys from the schema that produce values (excludes ActionField). */
@@ -113,4 +120,13 @@ export type UseConfigReturn<S extends ConfigSchema> = {
   reset: () => void;
   actions: ConfigActions<S>;
   setAction: <K extends ActionKeys<S>>(key: K, callback: () => void) => void;
+  /** Key-by-string access for `ConfigPanel`, which iterates the schema and cannot name keys statically. */
+  untyped: UntypedConfig;
+};
+
+/** The schema-agnostic view of a config that `ConfigPanel` renders against. */
+export type UntypedConfig = {
+  values: Record<string, unknown>;
+  set: (key: string, value: unknown) => void;
+  runAction: (key: string) => void;
 };

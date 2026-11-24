@@ -5,7 +5,6 @@ import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
-import { IconPicker } from '../../components/demo/icon-picker';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
@@ -32,21 +31,13 @@ const schema = {
   },
   disabled: { type: 'switch', label: 'Disabled', default: false },
   toggle: { type: 'switch', label: 'Toggle mode', default: false },
-  iconName: {
-    type: 'custom',
-    label: 'Icon name',
-    default: 'add',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search icons..." />
-    ),
-  },
+  iconName: { type: 'symbol', label: 'Icon name', placeholder: 'Search icons...', default: 'add' },
   selectedIconName: {
-    type: 'custom',
+    type: 'symbol',
     label: 'Selected icon (toggle)',
+    placeholder: 'Search selected icon...',
     default: '',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search selected icon..." />
-    ),
+    optional: true,
   },
   tooltip: { type: 'text', label: 'Tooltip', default: '' },
   shapeMorph: { type: 'switch', label: 'Shape morph on press', default: true },
@@ -86,11 +77,7 @@ export default function FABsScreen() {
         tooltip={v.tooltip || undefined}
         accessibilityLabel={v.tooltip || v.iconName}
       >
-        <FABIcon
-          name={v.iconName as any}
-          selectedName={v.selectedIconName ? (v.selectedIconName as any) : undefined}
-          variant="outlined"
-        />
+        <FABIcon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
       </FAB>
     </View>
   );

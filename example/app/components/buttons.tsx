@@ -1,8 +1,8 @@
 import React from 'react';
+import type { ElevationLevel } from 'react-native-material-design';
 import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
 
 import { DemoPage } from '../../components/demo/demo-page';
-import { IconPicker } from '../../components/demo/icon-picker';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
@@ -33,21 +33,13 @@ const schema = {
     options: ['leading', 'icon-only', 'none'],
     default: 'leading',
   },
-  iconName: {
-    type: 'custom',
-    label: 'Icon name',
-    default: 'stars',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search icons..." />
-    ),
-  },
+  iconName: { type: 'symbol', label: 'Icon name', placeholder: 'Search icons...', default: 'stars' },
   selectedIconName: {
-    type: 'custom',
+    type: 'symbol',
     label: 'Selected icon (toggle)',
+    placeholder: 'Search selected icon...',
     default: '',
-    render: (value: string, onChange: (v: string) => void) => (
-      <IconPicker value={value} onChange={onChange} placeholder="Search selected icon..." />
-    ),
+    optional: true,
   },
   label: { type: 'text', label: 'Label', default: 'Label' },
   elevation: {
@@ -63,6 +55,21 @@ const schema = {
 
 const NO_SHAPE_MORPH = {} as const;
 
+/** The schema's number field uses -1 for "variant default"; anything else must be a level 0-5. */
+function toElevationLevel(n: number): ElevationLevel | undefined {
+  switch (n) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+      return n;
+    default:
+      return undefined;
+  }
+}
+
 export default function ButtonsScreen() {
   const config = useConfig(schema);
 
@@ -75,7 +82,7 @@ export default function ButtonsScreen() {
       renderPreview={(v) => {
         const showIcon = v.icon !== 'none';
         const iconOnly = v.icon === 'icon-only';
-        const elevation = v.elevation >= 0 ? v.elevation : undefined;
+        const elevation = toElevationLevel(v.elevation);
         const interactionShapes = v.shapeMorph ? undefined : NO_SHAPE_MORPH;
 
         return (
@@ -86,16 +93,12 @@ export default function ButtonsScreen() {
             disabled={v.disabled}
             toggle={v.toggle}
             defaultSelected={false}
-            elevation={elevation as any}
+            elevation={elevation}
             interactionShapes={interactionShapes}
             accessibilityLabel={iconOnly ? v.iconName : undefined}
           >
             {showIcon && (
-              <ButtonIcon
-                name={v.iconName as any}
-                selectedName={v.selectedIconName ? (v.selectedIconName as any) : undefined}
-                variant="outlined"
-              />
+              <ButtonIcon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
             )}
             {!iconOnly && <ButtonLabel>{v.label}</ButtonLabel>}
           </Button>
