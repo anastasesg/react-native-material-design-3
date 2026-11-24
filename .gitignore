@@ -124,5 +124,6 @@ nitrogen/
 *.backup
 .reports/
 
-# Extracted M3 docs (generated locally via material/scripts)
+# Extracted M3 docs and audit output (local reference only)
 material/docs/
+material/audits/
