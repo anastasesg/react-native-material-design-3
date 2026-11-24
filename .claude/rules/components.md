@@ -15,11 +15,11 @@ The consumer assembles a component from sub-components. The parent owns state an
 
 - Content is children, never props. No `label`, `title`, `headline`, `icon`, `leading`, `trailing`, `supportingText`, `badge` or other `ReactNode`, `string` or `MaterialSymbol` props that carry content. Write `<Button><ButtonIcon name="add" /><ButtonLabel>Add</ButtonLabel></Button>`, not `<Button icon="add" label="Add" />`.
 - Parent state reaches sub-components through `createComponentContext` (`createOptionalComponentContext` when the parent is optional), from `src/utilities/create-component-context.ts`. Each component exports its hook (`useButton`).
-- No `cloneElement`, no `forwardRef` (React 19 passes `ref` as a prop), no injected props, no `__internal__` props.
+- No `cloneElement`, no `forwardRef` (React 19 passes `ref` as a prop), no injected props, no `__internal__` props. The one exception is `Slot` (`src/utilities/slot.tsx`), which a trigger uses for `asChild`; see Composition.
 - No child-type scanning in render. A parent must not walk `children` with `child.type === X` to find slots, count children or move them. Each sub-component renders itself where the consumer put it. Scanning `children` inside an `if (__DEV__)` block to warn about bad composition is allowed (`childGuard`, `warnUnexpectedChild`).
 - A component whose layout needs a slot (a trailing area, an anchor) exposes a sub-component for that slot rather than splitting its children.
 
-`scripts/check-components.sh` enforces these, and also flags a file under `src/components/ui/` that imports a runtime `use*` hook from another `ui/` file (`cross-hook`). ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`.
+`scripts/check-components.sh` enforces these, and also flags a file under `src/components/ui/` that imports a runtime `use*` hook from another `ui/` file (`cross-hook`). ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`, and both the checker and ESLint exempt `slot.tsx` from the `cloneElement` ban.
 
 ## Composition
 
@@ -31,6 +31,7 @@ A component never knows its host, and a host never knows its children. Read `doc
 - Corners of adjacent items go through `Edges` into `Surface`'s `shape` and `interactions`, never hand-rolled. Memoize the `applySeam` and `seamInteractions` output, because `Surface` keys its effects on object identity.
 - A component resets `Edges` and `Selection` for its own children, so its seam never leaks into its content.
 - Position, index and count of an item come from a scope item, never from `Children.*` or `cloneElement`.
+- A part that opens or toggles something (a drawer, a menu, a dialog) is a trigger: `<XTrigger asChild>` wraps whatever the consumer renders and passes it `onPress` and `aria-expanded` through `Slot`, and without `asChild` it renders a plain `Pressable`. Pass ARIA props, never `accessibilityState` or `accessibilityLabel`. A component that wants to be a trigger child spreads its unknown props onto its root. Read `docs/building-blocks/slot.md`.
 
 ## Layers
 

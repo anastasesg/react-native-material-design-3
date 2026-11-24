@@ -57,7 +57,8 @@ no_header_ok='src/components/ui/icon.tsx'
 
 violations_for() {
   local f="$1" v=()
-  [ "$(count_code '\bcloneElement\b' "$f")" -gt 0 ] && v+=(cloneElement)
+  # Slot (docs/building-blocks/slot.md) is the one file allowed to clone an element; eslint.config.mjs exempts the same file.
+  [ "$f" != "$root/src/utilities/slot.tsx" ] && [ "$(count_code '\bcloneElement\b' "$f")" -gt 0 ] && v+=(cloneElement)
   [ "$(count_code '\bforwardRef\b' "$f")" -gt 0 ] && v+=(forwardRef)
   [ "$(count_code ':\s*any\b|\bas any\b|<any[,>]|\bany\[\]' "$f")" -gt 0 ] && v+=(any)
   case "$f" in "$root/src/components/"*) ;; *) local IFS=,; echo "${v[*]:-}"; return ;; esac

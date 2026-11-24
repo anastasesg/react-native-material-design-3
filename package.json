@@ -50,6 +50,11 @@
       "types": "./lib/typescript/src/utilities/edges.d.ts",
       "default": "./lib/module/utilities/edges.js"
     },
+    "./utilities/slot": {
+      "source": "./src/utilities/slot.tsx",
+      "types": "./lib/typescript/src/utilities/slot.d.ts",
+      "default": "./lib/module/utilities/slot.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

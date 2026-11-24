@@ -25,6 +25,16 @@ const legacyComponents = fs
   .split('\n')
   .filter((line) => line.trim() !== '' && !line.startsWith('#'));
 
+const cloneElementBan = {
+  selector: "ImportSpecifier[imported.name='cloneElement'], CallExpression[callee.name='cloneElement'], CallExpression[callee.property.name='cloneElement']",
+  message: 'cloneElement is banned. Pass state through component context or an ambient instead (see .claude/rules/components.md). Only Slot clones.',
+};
+
+const forwardRefBan = {
+  selector: "ImportSpecifier[imported.name='forwardRef'], CallExpression[callee.name='forwardRef'], CallExpression[callee.property.name='forwardRef']",
+  message: 'forwardRef is banned. React 19 passes ref as a prop.',
+};
+
 const libraryBans = {
   '@typescript-eslint/no-explicit-any': 'error',
   'no-restricted-imports': [
@@ -38,17 +48,7 @@ const libraryBans = {
       ],
     },
   ],
-  'no-restricted-syntax': [
-    'error',
-    {
-      selector: "ImportSpecifier[imported.name='cloneElement'], CallExpression[callee.name='cloneElement'], CallExpression[callee.property.name='cloneElement']",
-      message: 'cloneElement is banned. Pass state through component context instead (see .claude/rules/components.md).',
-    },
-    {
-      selector: "ImportSpecifier[imported.name='forwardRef'], CallExpression[callee.name='forwardRef'], CallExpression[callee.property.name='forwardRef']",
-      message: 'forwardRef is banned. React 19 passes ref as a prop.',
-    },
-  ],
+  'no-restricted-syntax': ['error', cloneElementBan, forwardRefBan],
 };
 
 export default defineConfig([
@@ -78,6 +78,12 @@ export default defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: libraryBans,
+  },
+  {
+    // Slot is the one place that clones an element: it merges a host's props into its single child
+    // (docs/building-blocks/slot.md). scripts/check-components.sh skips the same file.
+    files: ['src/utilities/slot.tsx'],
+    rules: { 'no-restricted-syntax': ['error', forwardRefBan] },
   },
   {
     files: ['example/**/*.{ts,tsx}'],
