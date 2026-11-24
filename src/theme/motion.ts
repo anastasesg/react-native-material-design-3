@@ -1,8 +1,14 @@
 export type EasingCurve = [number, number, number, number];
 
+/**
+ * Reanimated `withSpring` physics config. `mass` is required: Reanimated merges a
+ * partial config over a default of mass 4, which would silently make a
+ * `{ damping, stiffness }` pair designed for mass 1 about twice as slow and half as damped.
+ */
 export type SpringConfig = {
   damping: number;
   stiffness: number;
+  mass: number;
 };
 
 export type MotionScheme = 'expressive' | 'standard';

@@ -54,15 +54,16 @@ function resolveSpring(
 
   // M3 reduced motion: disable sliding/scaling/morphing, keep subtle fades.
   // Reanimated's `damping` is an absolute coefficient, not a ratio.
-  // Critical damping = 2 * sqrt(mass * stiffness), mass defaults to 1.
+  // Critical damping = 2 * sqrt(mass * stiffness).
+  const { mass } = config;
   if (kind === 'spatial') {
     // Near-instant snap — very high stiffness, critically damped.
     const stiffness = 1e6;
-    return { stiffness, damping: 2 * Math.sqrt(stiffness) };
+    return { stiffness, mass, damping: 2 * Math.sqrt(mass * stiffness) };
   }
   // Effects: faster fades, critically damped (no overshoot).
   const stiffness = config.stiffness * 4;
-  return { stiffness, damping: 2 * Math.sqrt(stiffness) };
+  return { stiffness, mass, damping: 2 * Math.sqrt(mass * stiffness) };
 }
 
 // ---------------------------------------------------------------------------

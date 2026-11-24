@@ -17,7 +17,7 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 
 ## Rules that apply to every pattern
 
-- Springs: always pass `mass`. `withSpring` merges your config over `GentleSpringConfig`, whose mass is 4, not 1 (installed `springConfigs.ts` and `spring.ts`). See the open decision at the end: the theme tokens are written for mass 1.
+- Springs: always carry `mass`. `withSpring` merges your config over `GentleSpringConfig`, whose mass is 4, not 1 (installed `springConfigs.ts` and `spring.ts`). The theme tokens are written for mass 1 and now include `mass: 1`; see "Spring mass fix" below.
 - JS callbacks from the UI thread: `scheduleOnRN(fn, ...args)` from `react-native-worklets`. `runOnJS` is `@deprecated` in worklets 0.13.1 and in Reanimated's re-export, and it is only a wrapper around `scheduleOnRN`. Do not add new `runOnJS` calls. `scheduleOnUI` replaces `runOnUI`; `runOnUISync` is not deprecated.
 - Animate transforms and opacity. Layout properties (`width`, `height`, `flexGrow`) in `useAnimatedStyle` force a Yoga pass every frame; use them only where the spec needs neighbours to reflow, and keep the animated view count small. `flexBasis` cannot be animated on native.
 - Keep Unistyles and Reanimated on separate style objects in an array. Never let both set the same property of the same view (see `.claude/rules/unistyles.md`).
@@ -60,7 +60,7 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 - `.delay(index * step)` on entering, exiting and layout builders, or `withDelay(index * step, withSpring(...))` for shared values. Each item keeps its own spring. Collapse the step to 0 under reduced motion.
 
 ### Gesture-driven motion
-- Use: `usePanGesture`; store the start value in `onActivate` (not `onBegin`, which fires before the dead zone), write `start + e.translationX` in `onUpdate`, release with `withSpring(target, { ...spring, mass: 1, velocity: e.velocityX })` in `onDeactivate`. Call JS with `scheduleOnRN`. Use `activeOffset*`/`failOffset*` so a vertical scroll wins until the pan is clearly horizontal.
+- Use: `usePanGesture`; store the start value in `onActivate` (not `onBegin`, which fires before the dead zone), write `start + e.translationX` in `onUpdate`, release with `withSpring(target, { ...spring, velocity: e.velocityX })` (the theme spring carries `mass`) in `onDeactivate`. Call JS with `scheduleOnRN`. Use `activeOffset*`/`failOffset*` so a vertical scroll wins until the pan is clearly horizontal.
 - Shared values in the gesture config (`enabled`, `minDistance`, offsets, `hitSlop`) bind natively with no re-render; an `enabled` shared value does re-render the detector. Spike 5 toggled `enabled` and `minDistance` this way; user report: works. Keep config objects memoized, or they rebind every render.
 - Detector rule: one `GestureDetector` takes hook gestures or legacy `Gesture.*` builders, never both, and relations between the two are unsupported. New code uses hooks only. The library has no `LegacyComposedGesture`.
 - Apply animated styles to an `Animated.View` that is a child of the detector; the detector itself is `display: contents`.
@@ -77,15 +77,15 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 ## Shared building blocks
 
 Decided from the research and the lab, to be built in the component sessions that need them, not here:
-- `usePresence` is the single presence path. Extend it to take `mass`-correct springs and consume it from the overlays that hand-roll `mounted` today.
+- `usePresence` is the single presence path. Consume it from the overlays that hand-roll `mounted` today.
 - A group-motion context, created with `createComponentContext`: one shared `progress` (or pressed index) plus a derived geometry value that items read. Needed by button groups and the rail; confirmed only by spike 4.
 - A small `useLayoutTransition(speed)` hook returning a memoized `LinearTransition` built from the theme spring with `mass(1)`. The shared values from `useMotionConfig` cannot feed builders, which need plain numbers.
 
-## Open decision: spring mass
+## Spring mass fix
 
-The theme tokens in `src/utilities/defaults/motion.ts` are written for mass 1. For example `fastSpatial` is `{ damping: 33.9, stiffness: 800 }`, which is a damping ratio of 0.6 at mass 1 (`2 * 0.6 * sqrt(800) = 33.9`). Because no call passes `mass`, all 90 `withSpring` calls in 20 files run at mass 4. At mass 4 the same pair has half the damping ratio and about half the natural frequency: roughly twice as slow and twice as bouncy as the M3 token, and the effects springs, which have a ratio of 1 and must not overshoot, do overshoot. `resolveSpring` also computes its reduced-motion damping assuming mass 1.
+The theme tokens in `src/utilities/defaults/motion.ts` are written for mass 1. For example `fastSpatial` is `{ damping: 33.9, stiffness: 800 }`, a damping ratio of 0.6 at mass 1 (`2 * 0.6 * sqrt(800) = 33.9`). Before the fix no call passed `mass`, so all 90 `withSpring` calls in 20 files ran at Reanimated's default mass of 4: about half the damping ratio and half the natural frequency, so roughly twice as slow and twice as bouncy as the M3 token, with the effects springs (ratio 1, must not overshoot) overshooting. `resolveSpring` also computed reduced-motion damping assuming mass 1.
 
-Candidate fix: add `mass: 1` to `SpringConfig` and to the token values, so every consumer is corrected in one place, and pass it through in `resolveSpring` and `usePresence`. It changes how every animation feels, so it needs a deliberate decision and an on-device comparison, not a drive-by edit.
+Fixed at the token source: `SpringConfig` now requires `mass`, every default token is built with `mass: 1`, and `resolveSpring` derives reduced-motion damping from `config.mass`. The 90 call sites pass the token through and did not change. A consumer override of `motion.springs` is deep-merged onto the defaults, so an override of `{ damping, stiffness }` keeps `mass: 1`. Spatial animations are now noticeably quicker and less bouncy than before; that is the specified M3 behaviour, confirmed by arithmetic and not yet compared on a device.
 
 ## Re-check list after a dependency bump
 

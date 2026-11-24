@@ -10,7 +10,7 @@ Full reasoning, evidence and the pattern-by-pattern guide are in `docs/stack-pla
 
 ## Always
 
-- Pass `mass` to every spring. `withSpring` defaults to mass 4 when you give only `stiffness` and `damping`, and the theme tokens assume mass 1. Until the open decision in the playbook is settled, new code resolves springs through `useMotionConfig`/`resolveSpring` and does not hand-write spring numbers.
+- Every spring carries `mass`. `withSpring` defaults to mass 4 when it gets only `stiffness` and `damping`, so the theme tokens include `mass: 1` and `SpringConfig` requires it. Take springs from the theme tokens (`useMotionConfig`, `usePresence`, or `motion.spring`), never hand-written numbers, and pass a derived config such as `{ ...spring, velocity }` with `mass` intact. Layout-transition builders need `.mass(1)` set by hand.
 - Call JS from the UI thread with `scheduleOnRN(fn, ...args)` from `react-native-worklets`. Do not add `runOnJS`; it is deprecated. Convert a `runOnJS(f)(a, b)` you touch to `scheduleOnRN(f, a, b)`.
 - Animate `transform` and `opacity`. A layout property (`width`, `height`, `flexGrow`) in `useAnimatedStyle` needs a reason, usually that neighbours must reflow, and a short comment saying so.
 - Unistyles and Reanimated never set the same property on the same view; combine them as `style={[styles.x, animatedStyle]}`.

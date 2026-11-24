@@ -1,22 +1,27 @@
-import type { Motion, MotionScheme, SpringSet } from '@/theme';
+import type { Motion, MotionScheme, SpringConfig, SpringSet } from '@/theme';
+
+// The M3 damping values below are `dampingRatio * 2 * sqrt(stiffness)`, i.e. they assume mass 1.
+function spring(damping: number, stiffness: number): SpringConfig {
+  return { damping, stiffness, mass: 1 };
+}
 
 function buildSprings(): { expressive: SpringSet; standard: SpringSet } {
   return {
     expressive: {
-      fastSpatial: { damping: 33.9, stiffness: 800 },
-      fastEffects: { damping: 123.3, stiffness: 3800 },
-      defaultSpatial: { damping: 31.2, stiffness: 380 },
-      defaultEffects: { damping: 80, stiffness: 1600 },
-      slowSpatial: { damping: 22.6, stiffness: 200 },
-      slowEffects: { damping: 56.6, stiffness: 800 },
+      fastSpatial: spring(33.9, 800),
+      fastEffects: spring(123.3, 3800),
+      defaultSpatial: spring(31.2, 380),
+      defaultEffects: spring(80, 1600),
+      slowSpatial: spring(22.6, 200),
+      slowEffects: spring(56.6, 800),
     },
     standard: {
-      fastSpatial: { damping: 67.3, stiffness: 1400 },
-      fastEffects: { damping: 123.3, stiffness: 3800 },
-      defaultSpatial: { damping: 47.6, stiffness: 700 },
-      defaultEffects: { damping: 80, stiffness: 1600 },
-      slowSpatial: { damping: 31.2, stiffness: 300 },
-      slowEffects: { damping: 56.6, stiffness: 800 },
+      fastSpatial: spring(67.3, 1400),
+      fastEffects: spring(123.3, 3800),
+      defaultSpatial: spring(47.6, 700),
+      defaultEffects: spring(80, 1600),
+      slowSpatial: spring(31.2, 300),
+      slowEffects: spring(56.6, 800),
     },
   };
 }
