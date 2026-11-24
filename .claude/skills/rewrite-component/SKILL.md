@@ -16,20 +16,22 @@ Rewrites a component listed in `scripts/legacy-components.txt`. The result is a 
 ## 1. Diagnose (read-only)
 
 1. Run `bash scripts/component-info.sh <spec-slug>`. Stop if the source is `NOT IMPLEMENTED`. If its status is "follows the standard", say so and stop; ask what the user wants changed instead.
-2. Read `.claude/rules/components.md` explicitly, `src/components/ui/button.tsx` (the reference), the whole spec, `.claude/rules/tokens.md`, `.claude/rules/motion.md`, and the `docs/stack-playbook.md` sections for this component's motion patterns. If the spec has a `<slug>.tokens.json`, query it with `jq`.
+2. Read `.claude/rules/components.md` explicitly, `src/components/ui/button.tsx` (the reference), the whole spec, `.claude/rules/tokens.md`, `.claude/rules/motion.md`, and the `docs/stack-playbook.md` sections for this component's motion patterns. Read `docs/building-blocks/ambients.md` and `docs/building-blocks/scope.md` for the composition primitives. If the spec has a `<slug>.tokens.json`, query it with `jq`.
 3. Read the legacy source in full.
 4. If `logs/audits/<slug>/report.md` exists, read its Action Items. Do not run the audit just for this; offer `/m3-audit <slug>` if the user wants the full picture.
-5. Build three lists, each with line references:
+5. Build four lists, each with line references:
    - Style deviations: the checker's violations from the script output, located in the file (`cloneElement`, `child.type` scanning, content props, `forwardRef`, `any`, missing spec header, unlisted layers).
    - Spec gaps: variants, measurements, colors or states the spec requires that the code lacks or gets wrong. Expressive values are expected.
    - Playbook gaps: hand-rolled animation where the stack provides the feature, animated layout properties without a reason, duplicate geometry sources, `runOnJS`, springs without `mass`, hand-rolled mount and exit.
+   - Composition gaps: restyling props repeated on embedded components (`variant="standard" size="small"` at each call site), an import of another component's `use*` hook, `Children.*` or `cloneElement` used for position, index or count, a hand-written `{ value, onSelect }` group, and hand-rolled corner logic for adjacent items.
 
 ## 2. Propose, then stop
 
 Present the proposal and end the turn. The message contains no Edit, Write or Agent call, and no question except whether the direction is right. It covers:
 
 - The new compound API with old and new usage side by side, as short JSX pairs, including every sub-component, its props, and the context it reads.
-- The three lists above, trimmed to what the rewrite changes.
+- The four lists above, trimmed to what the rewrite changes.
+- A composition section, with old and new JSX: which ambients and scopes the component provides, reads and resets (`Defaults`, `Edges`, `Selection`, a scope), which `Defaults` it sets for the components it embeds, and which pair-specific imports or child scanning it drops. Write "none" if there are none.
 - The motion approach per animation, from the playbook.
 - A breaking-change statement: "This is a breaking API change at `1.0.0-alpha.01`."
 - Every in-repo consumer that will be updated, from the script's consumer list (other `src/` files, the example screen, `docs/`, `README.md`), plus any file you found by reading the source.
@@ -41,12 +43,12 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 ## 3. Implement (after the yes)
 
 1. Rewrite `src/components/ui/<name>.tsx` in the file shape `components.md` defines.
-2. Update every consumer so the repo type-checks with the new API.
-3. Remove the component's line from `scripts/legacy-components.txt` (the checker fails on a clean file that is still listed). Update the "Five components follow the standard today" sentence and list in `.claude/rules/components.md` to match.
+2. Update every consumer so the repo type-checks with the new API. For a host that embeds buttons, this includes its call sites: replace the repeated restyling props with one `Defaults` provider around the subtree. An explicit prop at a call site keeps working and wins.
+3. Remove the component's line from `scripts/legacy-components.txt` (the checker fails on a clean file that is still listed). Update the sentence and list of standard-following components in `.claude/rules/components.md` to match.
 4. Run `bun run verify`. A failing check stops the work and is reported as a blocker. Read the log in `logs/tooling/` instead of re-running.
 5. Update `docs/components/<name>.md` (create it from the structure of `docs/components/button.md` if it does not exist) so it describes the new API, not the old one.
 6. Update the example screen by following `.claude/skills/new-demo/SKILL.md` for this component, in this session: the `schema` covers every public prop, variant and size of the new API, and icon-only demos carry an `accessibilityLabel`. The plan above must include that skill's plan section for the screen (schema, preview, registration), so one yes covers both. Run its `demo-reviewer` step as well.
-7. Run the `component-reviewer` agent on the rewritten file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what belongs to this component.
+7. Run the `component-reviewer` agent on the rewritten file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what belongs to this component, including its composition findings.
 
 ## 4. Report
 
