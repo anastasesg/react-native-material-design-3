@@ -59,7 +59,7 @@ Imports are specific, use the `@/` alias, and do not risk circular dependencies.
 
 ### React Native Specific
 
-Virtualized lists for long lists, `pointerEvents="none"` on non-interactive overlays, no new `<Modal>` for an animated overlay (see `CLAUDE.md`). Mark categories that do not apply as N/A.
+Virtualized lists for long lists, `pointerEvents="none"` on non-interactive overlays, no new `<Modal>` for an animated overlay (see `.claude/rules/motion.md`). Mark categories that do not apply as N/A.
 
 ## Completion message
 

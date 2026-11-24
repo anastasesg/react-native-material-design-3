@@ -28,7 +28,7 @@ Full reasoning, evidence and the pattern-by-pattern guide are in `docs/stack-pla
 ## Not in this library
 
 - Shared element transitions (off in the installed Reanimated), CSS transitions for springs, RN `Animated`, worklet runtimes, `<Activity>` for exit animations.
-- A new `<Modal>` for an animated overlay (see `CLAUDE.md`).
+- A new `<Modal>` for an animated overlay. RN `Modal` creates a native window on every mount, which causes visible animation lag. Use an always-mounted, absolutely positioned `View` with a `zIndex`, set `pointerEvents={isOpen ? 'auto' : 'none'}`, and animate opacity.
 
 ## When the stack changes
 

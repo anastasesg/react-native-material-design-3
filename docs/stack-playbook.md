@@ -47,7 +47,7 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 - Use: `usePresence` for anything orchestrated: one progress value drives several views (scrim, container, content) and completion flips the `mounted` flag. Neither React 19's `<Activity>` (no exit mechanism) nor Reanimated `exiting` (one view, no shared progress) replaces that.
 - Use `exiting`/`entering` only for leaf cases: a removed chip, a list row, a snackbar with nothing else tied to it. Custom springs go through a worklet function or `FadeOut.springify()....withCallback()`.
 - Today `usePresence` has no consumers while dialog, snackbar, menus, time-picker and bottom-sheet hand-roll the `mounted` state. Adopting it, and replacing the remaining `runOnJS(setMounted)` calls with `scheduleOnRN`, is component work for later sessions.
-- Modal: layout animation and RN `Modal` removal is a known crash area (fixed in Reanimated 4.7.2/4.8.0). `src/` still uses `<Modal>` in 11 components, against the guidance in `CLAUDE.md`.
+- Modal: layout animation and RN `Modal` removal is a known crash area (fixed in Reanimated 4.7.2/4.8.0). `src/` still uses `<Modal>` in 11 components, against the guidance in `.claude/rules/motion.md`.
 
 ### Selection indicator
 - Use: shared values for `translateX` and `scaleX`, or `width` if the pill shape must not distort, targets from `onLayout`. A layout transition cannot move a view between parents, and shared element transitions are off in 4.7.1 and meant for screen transitions.
