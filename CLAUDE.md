@@ -68,7 +68,7 @@ A `Stop` hook (`scripts/docs-stop-hook.sh`, registered in `.claude/settings.json
 
 `generateTheme(dark, sourceColor)` builds a full theme from one source color using `@material/material-color-utilities`. A theme holds `scheme`, `shape`, `pallettes` (double l, everywhere), `typography`, `elevation`, `motion` and `state`. Importing `react-native-material-design/init` configures unistyles with the default themes and loads the Material Symbols fonts.
 
-Entries: `.` (theme utilities), `./init`, `./ui/*`, `./navigation/*`, `./navigation/expo/*`. Peer dependency ranges are in `package.json`; do not copy them here.
+Entries: `.` (theme utilities), `./init`, `./ui/*`, `./navigation/*`, `./navigation/expo/*`, and four explicit utility entries (`./utilities/create-ambient`, `create-scope`, `defaults`, `edges`) for the composition primitives. Peer dependency ranges are in `package.json`; do not copy them here.
 
 ## Gotchas
 

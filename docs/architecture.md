@@ -500,5 +500,6 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/ui/*`              | Individual UI components                                                                        |
 | `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
+| `react-native-material-design/utilities/*`       | Composition primitives: `create-ambient`, `create-scope`, `defaults`, `edges` (four explicit entries) |
 
 <!-- docs-sync: 18c63e6ca00a -->

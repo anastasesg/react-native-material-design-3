@@ -1,7 +1,13 @@
 import React from 'react';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { View } from 'react-native';
+import { Button, ButtonLabel, type ButtonSize } from 'react-native-material-design/ui/button';
 import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Text } from 'react-native-material-design/ui/text';
+import { createScope, type ScopePosition } from 'react-native-material-design/utilities/create-scope';
+import { Defaults } from 'react-native-material-design/utilities/defaults';
+import { type Edges, EdgesAmbient } from 'react-native-material-design/utilities/edges';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -58,6 +64,85 @@ function renderButtons(variant: string, count: number) {
     ));
 }
 
+// -----------------------------------------------------------------------------
+// Scope prototype (B2 in docs/AMBIENTS_PLAN.md). Throwaway: B3 replaces it with the real ButtonGroup.
+// Buttons inside a scope get their corners from `Edges` by position. `Button` knows nothing about the group.
+// -----------------------------------------------------------------------------
+
+const [PrototypeScope, usePrototypeItem] = createScope<{ size: ButtonSize }>('ScopePrototype');
+
+/** Inner corner tokens of a connected group, at rest and pressed, per size (from button-group.tsx). */
+function connectedEdges(position: ScopePosition, size: ButtonSize): Edges {
+  const rest = size === 'large' ? 'large' : size === 'xlarge' ? 'largeIncreased' : 'small';
+  const press = size === 'large' ? 'medium' : size === 'xlarge' ? 'large' : 'xsmall';
+  return {
+    seam: {
+      start: position === 'middle' || position === 'last',
+      end: position === 'first' || position === 'middle',
+    },
+    inner: { rest, press },
+  };
+}
+
+function PrototypeItem({ children }: { children: React.ReactNode }) {
+  const { position, onLayout, shared } = usePrototypeItem();
+  const edges = React.useMemo(() => connectedEdges(position, shared.size), [position, shared.size]);
+  return (
+    <View onLayout={onLayout}>
+      <EdgesAmbient value={edges}>{children}</EdgesAmbient>
+    </View>
+  );
+}
+
+function ScopePrototype({ size }: { size: ButtonSize }) {
+  // Ids are keys, so a reverse moves views instead of re-creating them.
+  const [ids, setIds] = React.useState([1, 2, 3]);
+  const nextId = React.useRef(4);
+  const defaults = React.useMemo(() => ({ button: { size } }), [size]);
+  const shared = React.useMemo(() => ({ size }), [size]);
+
+  return (
+    <View style={prototypeStyles.root}>
+      <Text variant="label" size="large">
+        Scope prototype (B2)
+      </Text>
+      <Defaults value={defaults}>
+        <PrototypeScope shared={shared}>
+          <View style={prototypeStyles.row}>
+            {ids.map((id) => (
+              <PrototypeItem key={id}>
+                <Button variant="tonal">
+                  <ButtonLabel>{`Item ${id}`}</ButtonLabel>
+                </Button>
+              </PrototypeItem>
+            ))}
+          </View>
+        </PrototypeScope>
+      </Defaults>
+      <View style={prototypeStyles.controls}>
+        <Button size="xsmall" variant="outlined" onPress={() => setIds((prev) => [nextId.current++, ...prev])}>
+          <ButtonLabel>Add first</ButtonLabel>
+        </Button>
+        <Button size="xsmall" variant="outlined" onPress={() => setIds((prev) => [...prev, nextId.current++])}>
+          <ButtonLabel>Add last</ButtonLabel>
+        </Button>
+        <Button size="xsmall" variant="outlined" onPress={() => setIds((prev) => prev.slice(1))}>
+          <ButtonLabel>Remove first</ButtonLabel>
+        </Button>
+        <Button size="xsmall" variant="outlined" onPress={() => setIds((prev) => [...prev].reverse())}>
+          <ButtonLabel>Reverse</ButtonLabel>
+        </Button>
+      </View>
+    </View>
+  );
+}
+
+const prototypeStyles = StyleSheet.create({
+  root: { gap: 12, alignItems: 'flex-start' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+});
+
 export default function ButtonGroupsScreen() {
   const config = useConfig(schema);
 
@@ -68,15 +153,18 @@ export default function ButtonGroupsScreen() {
       schema={schema}
       config={config}
       renderPreview={(v) => (
-        <ButtonGroup
-          variant={v.variant}
-          size={v.size}
-          shape={v.shape}
-          disabled={v.disabled}
-          {...(v.variant === 'connected' ? { selectionMode: v.selectionMode } : {})}
-        >
-          {renderButtons(v.variant, v.buttonCount)}
-        </ButtonGroup>
+        <>
+          <ButtonGroup
+            variant={v.variant}
+            size={v.size}
+            shape={v.shape}
+            disabled={v.disabled}
+            {...(v.variant === 'connected' ? { selectionMode: v.selectionMode } : {})}
+          >
+            {renderButtons(v.variant, v.buttonCount)}
+          </ButtonGroup>
+          <ScopePrototype size={v.size} />
+        </>
       )}
     />
   );

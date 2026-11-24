@@ -30,6 +30,26 @@
       "types": "./lib/typescript/src/navigation/expo/*.d.ts",
       "default": "./lib/module/navigation/expo/*.js"
     },
+    "./utilities/create-ambient": {
+      "source": "./src/utilities/create-ambient.ts",
+      "types": "./lib/typescript/src/utilities/create-ambient.d.ts",
+      "default": "./lib/module/utilities/create-ambient.js"
+    },
+    "./utilities/create-scope": {
+      "source": "./src/utilities/create-scope.tsx",
+      "types": "./lib/typescript/src/utilities/create-scope.d.ts",
+      "default": "./lib/module/utilities/create-scope.js"
+    },
+    "./utilities/defaults": {
+      "source": "./src/utilities/defaults.ts",
+      "types": "./lib/typescript/src/utilities/defaults.d.ts",
+      "default": "./lib/module/utilities/defaults.js"
+    },
+    "./utilities/edges": {
+      "source": "./src/utilities/edges.ts",
+      "types": "./lib/typescript/src/utilities/edges.d.ts",
+      "default": "./lib/module/utilities/edges.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

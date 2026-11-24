@@ -50,7 +50,7 @@ The provider merges `value` over the parent's with `merge`. The default merge is
 
 ### Stability
 
-The merged value keeps its identity while its entries stay equal, compared two levels deep. An inline `value={{ button: { size } }}` is a new object on every render, and without this the whole subtree would re-render with it. Values that are not plain objects, such as a shared value, are compared by identity.
+The merged value keeps its identity while its entries stay equal, compared two levels deep. An inline `value={{ button: { size } }}` is a new object on every render, and without this the whole subtree would re-render with it. Values that are not plain objects, such as a shared value, are compared by identity. The hook behind this, `useStableValue`, is exported so that [a scope](./scope.md) can keep its `shared` object stable the same way.
 
 ---
 
@@ -122,4 +122,4 @@ A button's seam is not its label's, and a button nested inside another component
 
 See [Button](../components/button.md#ambients).
 
-<!-- docs-sync: cf8cc0474996 -->
+<!-- docs-sync: 7fd2f79011bc -->

@@ -7,7 +7,11 @@
       "react-native-material-design": ["../lib/typescript/src/index.d.ts"],
       "react-native-material-design/ui/*": ["../lib/typescript/src/components/ui/*.d.ts"],
       "react-native-material-design/navigation/*": ["../lib/typescript/src/navigation/*.d.ts"],
-      "react-native-material-design/navigation/expo/*": ["../lib/typescript/src/navigation/expo/*.d.ts"]
+      "react-native-material-design/navigation/expo/*": ["../lib/typescript/src/navigation/expo/*.d.ts"],
+      "react-native-material-design/utilities/create-ambient": ["../lib/typescript/src/utilities/create-ambient.d.ts"],
+      "react-native-material-design/utilities/create-scope": ["../lib/typescript/src/utilities/create-scope.d.ts"],
+      "react-native-material-design/utilities/defaults": ["../lib/typescript/src/utilities/defaults.d.ts"],
+      "react-native-material-design/utilities/edges": ["../lib/typescript/src/utilities/edges.d.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]

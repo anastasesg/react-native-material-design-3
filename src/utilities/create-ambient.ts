@@ -141,4 +141,4 @@ function createAmbient<T extends object>(name: string, merge: AmbientMerge<T> = 
 }
 
 export type { AmbientMerge, AmbientProps };
-export { createAmbient, firstDefined, mergePerKey, shallowMerge };
+export { createAmbient, firstDefined, mergePerKey, shallowMerge, useStableValue };
