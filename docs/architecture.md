@@ -501,4 +501,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 
-<!-- docs-sync: 7a648e82cef2 -->
+<!-- docs-sync: 32e19b16118d -->

@@ -212,7 +212,10 @@ type SurfaceProps = {
    * Accepts static styles, unistyles, and Reanimated animated styles.
    *
    * Note: `overflow: 'hidden'` is applied automatically by Surface for
-   * content clipping — do not set it in consumer styles.
+   * content clipping — do not set it in consumer styles. Border radii and the
+   * focus outline are owned by Surface and applied after `style`, so they
+   * always win. Change the shape with `shape` or `interactions`, not with a
+   * `borderRadius` here.
    */
   style?: StyleProp<AnimatedStyle<ViewStyle>>;
 

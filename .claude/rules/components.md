@@ -26,7 +26,7 @@ The consumer assembles a component from sub-components. The parent owns state an
 An interactive component is `Pressable` → `Surface` → `StateLayer` + provider + children. The building blocks animate shape, state layer, elevation and focus ring on the UI thread; a component never animates those itself and never hand-rolls shadow or clip views.
 
 - `Pressable` handles gestures and exposes interaction progress through context. Set `speed="fast"` for buttons. No manual `onPressIn`/`onPressOut`.
-- `Surface` must sit inside `Pressable`. It takes `shape`, `elevation` and `interactions` (target shapes and elevations per interaction). A consumer `style` passed to it wins over its own animated style.
+- `Surface` must sit inside `Pressable`. It takes `shape`, `elevation` and `interactions` (target shapes and elevations per interaction). A consumer `style` passed to it covers size, background, padding and layout. Surface owns the border radii and the focus outline and applies them after `style`, so change shape through `shape` and `interactions`, never a `borderRadius` in `style`.
 - `StateLayer` takes the `color` scheme key, `disabled` and `disabledOpacity`.
 
 ## File shape

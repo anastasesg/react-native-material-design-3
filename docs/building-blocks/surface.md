@@ -261,7 +261,7 @@ const bgStyle = useAnimatedStyle(() => ({
 
 This eliminates the need for an extra inner `Animated.View` when animating container properties like `backgroundColor` or `transform`.
 
-Surface's style array on the inner view is `[internal base, style, animated shape style]`. The animated style that sets the border radii and focus outline comes last, so it wins over a consumer `style` for those properties.
+Surface's style array on the inner view is `[internal base, style, animated shape style]`. The animated style that sets the border radii and focus outline comes last, so it wins over a consumer `style` for those properties. A consumer `style` covers size, background, padding and layout; change the shape through `shape` and `interactions`, never a `borderRadius` in `style`.
 
 ---
 
@@ -327,4 +327,4 @@ export type {
 };
 ```
 
-<!-- docs-sync: 4a18a84bd5f7 -->
+<!-- docs-sync: d4ff849cddbd -->
