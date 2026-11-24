@@ -370,7 +370,8 @@ DialogActions.displayName = DIALOG_ACTIONS;
 // DialogAction
 // =============================================================================
 
-function DialogAction({ onPress, disabled = false, children }: DialogActionProps) {
+// `disabled` has no default here, so `undefined` reaches `Button` and a `Defaults` value can apply.
+function DialogAction({ onPress, disabled, children }: DialogActionProps) {
   return (
     <Button onPress={onPress} disabled={disabled}>
       <ButtonLabel>{children}</ButtonLabel>
