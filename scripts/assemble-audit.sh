@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Assembles logs/audits/<slug>/report.md from the six axis files the /m3-audit agents wrote.
-# Usage: assemble-audit.sh <spec-slug>
+# Assembles logs/audits/<slug>/report.md from the axis files the /m3-audit agents wrote (six by default).
+# Usage: assemble-audit.sh <spec-slug> [axes]     axes is a comma list such as 1,2 for a partial audit; the report then lists only those axes
 # Computes the scorecard from each file's YAML frontmatter (pass, partial, fail, missing, na) and inlines the axis bodies.
 # Leaves two markers for Claude to replace: <!-- ACTION-ITEMS --> and <!-- CROSS-CUTTING -->.
 # Exits 1 and names the problem if an axis file is missing or has no valid frontmatter.
@@ -9,7 +9,8 @@ set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 slug="${1:-}"
-[ -n "$slug" ] || { echo "usage: assemble-audit.sh <spec-slug>" >&2; exit 2; }
+only="${2:-}"
+[ -n "$slug" ] || { echo "usage: assemble-audit.sh <spec-slug> [axes, for example 1,2]" >&2; exit 2; }
 
 dir="$root/logs/audits/$slug"
 report="$dir/report.md"
@@ -23,6 +24,16 @@ axes=(
   "5|Unistyles Usage|axis-5-unistyles.md"
   "6|Performance|axis-6-perf.md"
 )
+
+if [ -n "$only" ]; then
+  case "$only" in *[!1-6,]*|,*|*,|*,,*) echo "assemble-audit: axes must be a comma list of 1-6, got '$only'" >&2; exit 2 ;; esac
+  picked=()
+  for a in "${axes[@]}"; do
+    n="${a%%|*}"
+    case ",$only," in *",$n,"*) picked+=("$a") ;; esac
+  done
+  axes=("${picked[@]}")
+fi
 
 # Prints the value of one frontmatter key, or nothing if the file has no frontmatter or the key is absent.
 fm() {
@@ -76,6 +87,7 @@ total=$((tp + tpa + tf + tm))
   echo "> **Component**: \`$source_path\`"
   echo "> **Date**: $(date +%Y-%m-%d)"
   echo "> **Spec**: \`docs/spec/components/$slug.md\`"
+  [ -n "$only" ] && echo "> **Partial audit**: axes $only only"
   echo
   echo "---"
   echo
