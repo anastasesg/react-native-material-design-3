@@ -5,7 +5,7 @@ paths:
 
 # Component standard
 
-`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Nine components follow the standard today: `button`, `icon-button`, `split-button`, `button-group`, `fab`, `extended-fab`, `search`, `text-field`, `app-bar`. The rest are legacy and listed in `scripts/legacy-components.txt`.
+`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Ten components follow the standard today: `button`, `icon-button`, `split-button`, `button-group`, `fab`, `extended-fab`, `search`, `text-field`, `app-bar`, `dialog`. The rest are legacy and listed in `scripts/legacy-components.txt`.
 
 Building blocks have their own docs: `docs/building-blocks/pressable.md`, `surface.md`, `state-layer.md`, `context-and-hooks.md`. Animation follows `docs/stack-playbook.md` and `.claude/rules/motion.md`. Styling follows `.claude/rules/unistyles.md` and `.claude/rules/tokens.md`.
 
@@ -47,7 +47,7 @@ M3 specs are assembled from a small set of parts, and so is this library. Before
 An interactive component is `Pressable` → `Surface` → `StateLayer` + provider + children. The building blocks animate shape, state layer, elevation and focus ring on the UI thread; a component never animates those itself and never hand-rolls shadow or clip views.
 
 - `Pressable` handles gestures and exposes interaction progress through context. Set `speed="fast"` for buttons. No manual `onPressIn`/`onPressOut`.
-- `Surface` must sit inside `Pressable`. It takes `shape`, `elevation` and `interactions` (target shapes and elevations per interaction). A consumer `style` passed to it covers size, background, padding and layout. Surface owns the border radii and the focus outline and applies them after `style`, so change shape through `shape` and `interactions`, never a `borderRadius` in `style`.
+- `Surface` sits inside `Pressable` when the component is interactive. A static container (the dialog) uses it with no `Pressable` above: it then draws its rest shape and elevation, takes `focus={false}`, and a `Pressable` is not added only to satisfy this line, because it would put a gesture detector over the container's own buttons and scroll area. It takes `shape`, `elevation` and `interactions` (target shapes and elevations per interaction). A consumer `style` passed to it covers size, background, padding and layout. Surface owns the border radii and the focus outline and applies them after `style`, so change shape through `shape` and `interactions`, never a `borderRadius` in `style`.
 - `StateLayer` takes the `color` scheme key, `disabled` and `disabledOpacity`.
 - A component whose content overhangs its container cannot sit in `Surface`, which clips. `text-field.tsx` is the one case: the outlined label floats over the top edge, so its container is a plain view with a static corner radius. It has no elevation and no shape morph, so it hand-rolls neither a shadow nor a clip view. Say why in a comment, as it does.
 

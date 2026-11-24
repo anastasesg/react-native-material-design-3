@@ -7,9 +7,18 @@ import {
   updateThemeSettings,
   useThemeSettings,
 } from 'react-native-material-design';
+import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
 import { Chip, ChipLabel } from 'react-native-material-design/ui/chips';
-import { Dialog, DialogAction, DialogContent, DialogHeadline } from 'react-native-material-design/ui/dialog';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogHeadline,
+  DialogView,
+} from 'react-native-material-design/ui/dialog';
 import { Divider } from 'react-native-material-design/ui/divider';
+import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 import {
   SideSheet,
   SideSheetClose,
@@ -186,12 +195,25 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
   }
 
   return (
-    <Dialog variant="full-screen" open={open} onOpenChange={onOpenChange}>
-      <DialogHeadline>Settings</DialogHeadline>
-      <DialogAction onPress={() => onOpenChange(false)}>Done</DialogAction>
-      <DialogContent>
-        <SettingsContent />
-      </DialogContent>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogView variant="full-screen">
+        <DialogHeader>
+          <DialogClose asChild>
+            <IconButton accessibilityLabel="Close settings">
+              <IconButtonIcon name="close" />
+            </IconButton>
+          </DialogClose>
+          <DialogHeadline>Settings</DialogHeadline>
+          <DialogClose asChild>
+            <Button>
+              <ButtonLabel>Done</ButtonLabel>
+            </Button>
+          </DialogClose>
+        </DialogHeader>
+        <DialogContent>
+          <SettingsContent />
+        </DialogContent>
+      </DialogView>
     </Dialog>
   );
 }

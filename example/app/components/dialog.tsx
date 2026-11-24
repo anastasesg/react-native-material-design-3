@@ -1,15 +1,20 @@
 import React from 'react';
 import { View } from 'react-native';
+import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
 import {
   Dialog,
-  DialogAction,
   DialogActions,
+  DialogClose,
   DialogContent,
+  DialogDescription,
   DialogDivider,
+  DialogHeader,
   DialogHeadline,
   DialogIcon,
+  DialogTrigger,
+  DialogView,
 } from 'react-native-material-design/ui/dialog';
-import { Text } from 'react-native-material-design/ui/text';
+import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
@@ -23,21 +28,15 @@ const schema = {
     options: ['basic', 'full-screen'],
     default: 'basic',
   },
-  icon: { type: 'switch', label: 'Icon', default: false },
+  icon: { type: 'symbol', label: 'Icon (basic)', optional: true, default: '' },
   headline: { type: 'text', label: 'Headline', default: 'Dialog title' },
-  content: { type: 'text', label: 'Content', default: 'Dialog content goes here.' },
+  description: { type: 'text', label: 'Description', default: 'Dialog content goes here.' },
   divider: { type: 'switch', label: 'Divider', default: false },
-  show: { type: 'action', label: 'Show dialog' },
+  open: { type: 'switch', label: 'Open', default: false },
 } as const satisfies ConfigSchema;
 
 export default function DialogScreen() {
   const config = useConfig(schema);
-  const v = config.values;
-  const [visible, setVisible] = React.useState(false);
-
-  config.setAction('show', () => setVisible(true));
-
-  const isFullScreen = v.variant === 'full-screen';
 
   return (
     <View style={styles.screen}>
@@ -46,43 +45,65 @@ export default function DialogScreen() {
         description="Provide important prompts in a user flow"
         schema={schema}
         config={config}
-        renderPreview={() => (
-          <Text variant="body" size="small" style={styles.hint}>
-            Use the &quot;Show dialog&quot; button below
-          </Text>
+        renderPreview={(v) => (
+          <Dialog open={v.open} onOpenChange={(next) => config.set('open', next)}>
+            <DialogTrigger asChild>
+              <Button>
+                <ButtonLabel>Show dialog</ButtonLabel>
+              </Button>
+            </DialogTrigger>
+
+            {v.variant === 'full-screen' ? (
+              <DialogView variant="full-screen">
+                <DialogHeader>
+                  <DialogClose asChild>
+                    <IconButton accessibilityLabel="Close dialog">
+                      <IconButtonIcon name="close" />
+                    </IconButton>
+                  </DialogClose>
+                  <DialogHeadline>{v.headline}</DialogHeadline>
+                  <DialogClose asChild>
+                    <Button>
+                      <ButtonLabel>Save</ButtonLabel>
+                    </Button>
+                  </DialogClose>
+                </DialogHeader>
+                {v.divider && <DialogDivider />}
+                <DialogContent>
+                  <DialogDescription>{v.description}</DialogDescription>
+                </DialogContent>
+              </DialogView>
+            ) : (
+              <DialogView>
+                {v.icon !== '' && <DialogIcon name={v.icon} />}
+                <DialogHeadline>{v.headline}</DialogHeadline>
+                <DialogContent>
+                  <DialogDescription>{v.description}</DialogDescription>
+                </DialogContent>
+                {v.divider && <DialogDivider />}
+                <DialogActions>
+                  <DialogClose asChild>
+                    <Button>
+                      <ButtonLabel>Cancel</ButtonLabel>
+                    </Button>
+                  </DialogClose>
+                  <DialogClose asChild>
+                    <Button>
+                      <ButtonLabel>Confirm</ButtonLabel>
+                    </Button>
+                  </DialogClose>
+                </DialogActions>
+              </DialogView>
+            )}
+          </Dialog>
         )}
       />
-
-      <Dialog variant={isFullScreen ? 'full-screen' : undefined} open={visible} onOpenChange={setVisible}>
-        {v.icon && !isFullScreen && <DialogIcon name="info" />}
-        <DialogHeadline>{v.headline}</DialogHeadline>
-        {isFullScreen && <DialogAction onPress={() => setVisible(false)}>Save</DialogAction>}
-        {v.divider && <DialogDivider />}
-        <DialogContent>
-          <Text variant="body" size="medium" style={styles.dialogBody}>
-            {v.content}
-          </Text>
-        </DialogContent>
-        {!isFullScreen && (
-          <DialogActions>
-            <DialogAction onPress={() => setVisible(false)}>Cancel</DialogAction>
-            <DialogAction onPress={() => setVisible(false)}>Confirm</DialogAction>
-          </DialogActions>
-        )}
-      </Dialog>
     </View>
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
+const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },
-  hint: {
-    color: theme.scheme.onSurfaceVariant,
-    fontStyle: 'italic',
-  },
-  dialogBody: {
-    color: theme.scheme.onSurfaceVariant,
-  },
-}));
+});
