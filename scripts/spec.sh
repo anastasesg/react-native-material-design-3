@@ -6,6 +6,8 @@
 #        spec.sh tokens <slug> [filter] [--all]    token rows as TSV: set, state, element, name, token, value
 #                                                  filter is a case-insensitive regex over set, state, element, name and token
 #                                                  deprecated rows are left out unless --all is given
+#        spec.sh digest <slug> <dir>               writes <dir>/spec-axis-1.md (the sections the spec-compliance audit compares) and <dir>/spec-axis-2.md
+#                                                  (Accessibility and Measurements) for audit agents that have no shell
 # <slug> is a file in docs/spec/components/ (for example buttons), or a style (color, motion, shape, spacing, typography, elevation, icons).
 
 set -u -o pipefail
@@ -14,7 +16,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 spec_dir="$root/docs/spec"
 
 usage() {
-  sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -62,6 +64,14 @@ case "$mode" in
       | map(. // "-")
       | @tsv
     ' "$base.tokens.json"
+    ;;
+  digest)
+    dir="${3:-}"
+    [ -n "$dir" ] || usage
+    mkdir -p "$dir"
+    bash "${BASH_SOURCE[0]}" section "$slug" '^## (Variants|Configurations|Measurements|Color|Interaction states|Shape morph|Responsive|Usage)' >"$dir/spec-axis-1.md"
+    bash "${BASH_SOURCE[0]}" section "$slug" '^## (Accessibility|Measurements)' >"$dir/spec-axis-2.md"
+    echo "digest: $(wc -c <"$dir/spec-axis-1.md" | tr -d ' ') bytes in spec-axis-1.md, $(wc -c <"$dir/spec-axis-2.md" | tr -d ' ') in spec-axis-2.md ($dir)"
     ;;
   *)
     usage

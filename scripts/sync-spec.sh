@@ -5,6 +5,8 @@
 # Copies specs/components/ and specs/styles/: each <name>.md and <name>.tokens.json.
 # Leaves out <name>.rewrites.json, which is the extractor's model cache.
 # Drops the token tables from each .md, because <name>.tokens.json holds the same rows (and the deprecated ones, flagged).
+# Also writes <name>.tokens.tsv, the current rows only (set, state, element, name, token, value; `-` for an empty field), one row per line,
+# so an agent with only Grep can find a token without reading the JSON.
 # The dropped sections are `## Tokens`, `## Deprecated tokens`, `## Type scale tokens` and `## Easing and duration: Tokens specs`.
 # The heading stays, with a pointer to `bash scripts/spec.sh tokens <name>`.
 # Builds into logs/tooling/spec-stage/ first and swaps only when every file was written.
@@ -37,7 +39,7 @@ for group in components styles; do
         if ($0 == "## Tokens" || $0 == "## Type scale tokens" || $0 == "## Easing and duration: Tokens specs") {
           print
           print ""
-          print "Moved to `" name ".tokens.json`. Query it with `bash scripts/spec.sh tokens " name "`."
+          print "Moved to `" name ".tokens.json`. The current rows are in `" name ".tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens " name "`."
           print ""
           skip = 1
           next
@@ -47,6 +49,7 @@ for group in components styles; do
       !skip { print }
     ' "$md" >"$stage/$group/$name.md" || exit 1
     cp "$json" "$stage/$group/$name.tokens.json" || exit 1
+    jq -r '.[] | select(.deprecated == false) | [.set, .state, .element, .name, .token, .value] | map(. // "-") | @tsv' "$json" >"$stage/$group/$name.tokens.tsv" || exit 1
     n_md=$((n_md + 1))
     n_json=$((n_json + 1))
   done
