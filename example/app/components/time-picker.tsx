@@ -45,7 +45,7 @@ export default function TimePickerScreen() {
         description="Allow people to enter a specific time value"
         schema={schema}
         config={config}
-        preview={() => (
+        renderPreview={() => (
           <View style={styles.preview}>
             <Text variant="body" size="medium" style={styles.timeDisplay}>
               Selected: {formatTime(selectedTime)}

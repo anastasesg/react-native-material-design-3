@@ -71,13 +71,13 @@ export default function CarouselScreen() {
         description="Show a collection of items that can be scrolled on and off screen"
         schema={schema}
         config={config}
-        preview={() =>
+        renderPreview={() =>
           isFullScreen ? (
             <Button variant="tonal" onPress={() => setFullScreenVisible(true)}>
               <ButtonLabel>Open Full Screen Carousel</ButtonLabel>
             </Button>
           ) : (
-            <View style={{ alignSelf: 'stretch' }}>{carouselContent}</View>
+            <View style={styles.stretch}>{carouselContent}</View>
           )
         }
       />
@@ -101,6 +101,9 @@ export default function CarouselScreen() {
 }
 
 const styles = StyleSheet.create((_theme, rt) => ({
+  stretch: {
+    alignSelf: 'stretch',
+  },
   fullScreenOverlay: {
     flex: 1,
     justifyContent: 'center',

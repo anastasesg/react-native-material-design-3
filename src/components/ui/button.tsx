@@ -332,7 +332,7 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * </Button>
  * ```
  */
-const Button = React.memo(function Button({
+const Button = React.memo(function ({
   ref,
   size = 'small',
   shape = 'rounded',
@@ -517,7 +517,7 @@ type ButtonIconProps = IconProps & {
  * </Button>
  * ```
  */
-const ButtonIcon = React.memo(function ButtonIcon({ selectedName, name, style, ...props }: ButtonIconProps) {
+const ButtonIcon = React.memo(function ({ selectedName, name, style, ...props }: ButtonIconProps) {
   const { size, variant, selection, disabled } = useButton();
 
   // Swap icon name when toggle is selected and a selectedName is provided
@@ -572,7 +572,7 @@ type ButtonLabelProps = TextProps & {
  * </Button>
  * ```
  */
-const ButtonLabel = React.memo(function ButtonLabel({ numberOfLines = 1, style, ...props }: ButtonLabelProps) {
+const ButtonLabel = React.memo(function ({ numberOfLines = 1, style, ...props }: ButtonLabelProps) {
   const { size, variant, selection, disabled } = useButton();
 
   styles.useVariants({ variant, selection, disabled });

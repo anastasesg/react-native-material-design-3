@@ -47,7 +47,7 @@ export default function TooltipsScreen() {
       description="Display brief labels or messages"
       schema={schema}
       config={config}
-      preview={() => (
+      renderPreview={() => (
         <View style={styles.previewContent}>
           <Text variant="body" size="small" style={styles.hint}>
             Long press the icon

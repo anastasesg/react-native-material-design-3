@@ -26,7 +26,7 @@ export default function CheckboxScreen() {
       description="Select one or more items from a list, or turn an item on or off"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <Checkbox value={v.value} error={v.error} disabled={v.disabled}>
           <CheckboxToggle />
           <CheckboxLabel>{v.label}</CheckboxLabel>

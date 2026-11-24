@@ -34,7 +34,7 @@ export default function ChipsScreen() {
       description="Enter info, make selections, filter, or trigger actions"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <Chip
           type={v.type}
           elevation={v.elevation}

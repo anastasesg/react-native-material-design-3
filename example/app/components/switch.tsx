@@ -25,7 +25,7 @@ export default function SwitchScreen() {
       description="Toggle the selection of an item on or off"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <Switch defaultSelected={false} icon={v.icon} disabled={v.disabled}>
           <SwitchToggle />
           <SwitchLabel>{v.label}</SwitchLabel>

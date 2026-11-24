@@ -28,7 +28,7 @@ export default function CardsScreen() {
       description="Display content and actions about a single subject"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <Card
           variant={v.variant}
           disabled={v.disabled}

@@ -37,8 +37,8 @@ export default function SearchScreen() {
       description="Search allows users to enter a keyword or phrase to find relevant content"
       schema={schema}
       config={config}
-      preview={() => (
-        <View style={{ alignSelf: 'stretch' }}>
+      renderPreview={() => (
+        <View style={styles.stretch}>
           <Search
             key={`${v.layout}-${v.disabled}`}
             layout={v.layout}
@@ -68,6 +68,9 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create(() => ({
+  stretch: {
+    alignSelf: 'stretch',
+  },
   suggestions: {
     paddingVertical: 8,
   },

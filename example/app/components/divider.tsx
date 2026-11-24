@@ -32,7 +32,7 @@ export default function DividerScreen() {
       description="Thin lines that group content in lists or containers"
       schema={schema}
       config={config}
-      preview={(v) =>
+      renderPreview={(v) =>
         v.orientation === 'horizontal' ? (
           <View style={styles.horizontalContainer}>
             <Text variant="body" size="medium">

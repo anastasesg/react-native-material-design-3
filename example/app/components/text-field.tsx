@@ -38,7 +38,7 @@ export default function TextFieldScreen() {
       description="Text fields let users enter text into a UI"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <TextField variant={v.variant} label={v.label} error={v.error} disabled={v.disabled}>
           {v.leadingIcon && <TextFieldLeadingIcon name="search" />}
           <TextFieldInput placeholder={v.placeholder} prefix={v.prefix || undefined} suffix={v.suffix || undefined} />

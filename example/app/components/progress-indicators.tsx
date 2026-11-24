@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { CircularProgressIndicator, LinearProgressIndicator } from 'react-native-material-design/ui/progress-indicator';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -28,9 +29,9 @@ export default function ProgressIndicatorsScreen() {
       description="Show the status of a process in real time"
       schema={schema}
       config={config}
-      preview={(v) =>
+      renderPreview={(v) =>
         v.type === 'linear' ? (
-          <View style={{ width: '100%', paddingHorizontal: 24 }}>
+          <View style={styles.container}>
             <LinearProgressIndicator
               {...(v.determinate ? { progress: v.progress / 100 } : {})}
               showStopIndicator={v.showStopIndicator}
@@ -43,3 +44,10 @@ export default function ProgressIndicatorsScreen() {
     />
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    paddingHorizontal: 24,
+  },
+});

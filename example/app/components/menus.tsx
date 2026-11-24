@@ -68,7 +68,7 @@ export default function MenusScreen() {
       description="Display a list of choices on a temporary surface"
       schema={schema}
       config={config}
-      preview={() => (
+      renderPreview={() => (
         <Menu
           variant={v.variant}
           colorStyle={v.variant === 'vertical' ? v.colorStyle : undefined}

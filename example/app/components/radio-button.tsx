@@ -15,6 +15,15 @@ const schema = {
   optionCount: { type: 'number', label: 'Option count', min: 2, max: 5, default: 3 },
 } as const satisfies ConfigSchema;
 
+function renderOptions(count: number) {
+  return Array.from({ length: count }, (_, i) => (
+    <RadioButton key={i} value={`option-${i + 1}`}>
+      <RadioButtonToggle />
+      <RadioButtonLabel>{`Option ${i + 1}`}</RadioButtonLabel>
+    </RadioButton>
+  ));
+}
+
 export default function RadioButtonScreen() {
   const config = useConfig(schema);
 
@@ -24,14 +33,9 @@ export default function RadioButtonScreen() {
       description="Select one option from a set of options"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <RadioButtonGroup defaultValue="option-1" disabled={v.disabled}>
-          {Array.from({ length: v.optionCount }, (_, i) => (
-            <RadioButton key={i} value={`option-${i + 1}`}>
-              <RadioButtonToggle />
-              <RadioButtonLabel>{`Option ${i + 1}`}</RadioButtonLabel>
-            </RadioButton>
-          ))}
+          {renderOptions(v.optionCount)}
         </RadioButtonGroup>
       )}
     />

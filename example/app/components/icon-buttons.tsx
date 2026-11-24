@@ -61,7 +61,7 @@ export default function IconButtonsScreen() {
       description="Help people take minor actions with one tap"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <IconButton
           variant={v.variant}
           size={v.size}

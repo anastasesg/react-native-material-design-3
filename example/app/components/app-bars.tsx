@@ -70,7 +70,7 @@ export default function AppBarsScreen() {
       description="Display labels and navigation controls at the top of the page"
       schema={schema}
       config={config}
-      preview={() => (
+      renderPreview={() => (
         <View style={styles.mockScreen}>
           {isSearch ? (
             <Appbar variant="search" elevation={v.elevation}>

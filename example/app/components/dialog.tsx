@@ -46,7 +46,7 @@ export default function DialogScreen() {
         description="Provide important prompts in a user flow"
         schema={schema}
         config={config}
-        preview={() => (
+        renderPreview={() => (
           <Text variant="body" size="small" style={styles.hint}>
             Use the &quot;Show dialog&quot; button below
           </Text>

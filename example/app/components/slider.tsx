@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { RangeSlider, Slider } from 'react-native-material-design/ui/slider';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -47,8 +48,8 @@ export default function SliderScreen() {
       description="Let users make selections from a range of values"
       schema={schema}
       config={config}
-      preview={() => (
-        <View style={{ alignSelf: 'stretch', paddingVertical: 14 }}>
+      renderPreview={() => (
+        <View style={styles.stretch}>
           {v.type === 'range' ? (
             <RangeSlider
               key={sliderKey}
@@ -75,3 +76,10 @@ export default function SliderScreen() {
     />
   );
 }
+
+const styles = StyleSheet.create({
+  stretch: {
+    alignSelf: 'stretch',
+    paddingVertical: 14,
+  },
+});

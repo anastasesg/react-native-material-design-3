@@ -42,6 +42,16 @@ export default defineConfig([
     },
   },
   {
-    ignores: ['node_modules/', 'lib/', 'eslint.config.mjs', 'prettier-plugin.js', '**/*.js'],
+    ignores: [
+      'node_modules/',
+      'lib/',
+      'logs/',
+      '.claude/',
+      'example/.expo/',
+      'example/expo-env.d.ts',
+      'eslint.config.mjs',
+      'prettier-plugin.js',
+      '**/*.js',
+    ],
   },
 ]);

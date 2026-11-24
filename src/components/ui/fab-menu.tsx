@@ -150,7 +150,7 @@ function FABMenu({
         size={size}
         colorStyle={fabColorStyle ?? FAB_COLOR_MAP[color]}
         onPress={handleOpen}
-        style={[fabStyle, isOpen && { opacity: 0 }]}
+        style={[fabStyle, isOpen && menuStyles.hidden]}
         disabled={isOpen}
         accessibilityLabel={accessibilityLabel}
       >
@@ -273,6 +273,10 @@ function FABMenuItem({ name, label, onPress, style }: FABMenuItemProps) {
 // =============================================================================
 
 const menuStyles = StyleSheet.create((theme, rt) => ({
+  hidden: {
+    opacity: 0,
+  },
+
   scrim: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: theme.scheme.scrim,

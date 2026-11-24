@@ -82,7 +82,7 @@ export default function SideSheetsScreen() {
           description="Show secondary content anchored to the side of the screen"
           schema={schema}
           config={config}
-          preview={() => (
+          renderPreview={() => (
             <Text variant="body" size="small" style={styles.hint}>
               Use the &quot;Show side sheet&quot; button below
             </Text>

@@ -165,11 +165,7 @@ function ColorControl({ field, value, onChange }: { field: ColorField; value: st
         return (
           <View
             key={colorRole}
-            style={[
-              styles.colorSwatch,
-              { backgroundColor: color },
-              isSelected && { borderColor: theme.scheme.outline, borderWidth: 3 },
-            ]}
+            style={[styles.colorSwatch, { backgroundColor: color }, isSelected && styles.colorSwatchSelected]}
             onTouchEnd={() => onChange(colorRole)}
           />
         );
@@ -270,6 +266,11 @@ function capitalize(s: string) {
 // ---------------------------------------------------------------------------
 
 const styles = StyleSheet.create((theme) => ({
+  colorSwatchSelected: {
+    borderColor: theme.scheme.outline,
+    borderWidth: 3,
+  },
+
   container: {
     padding: 20,
     gap: 20,

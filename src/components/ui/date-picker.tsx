@@ -176,7 +176,7 @@ type DateCellProps = {
   onPress: () => void;
 };
 
-const DateCell = React.memo(function DateCell({ day, isSelected, isToday, isDisabled, onPress }: DateCellProps) {
+const DateCell = React.memo(function ({ day, isSelected, isToday, isDisabled, onPress }: DateCellProps) {
   // State layer color per M3 spec:
   // Selected: onPrimary, Today (unselected): primary, Unselected: onSurfaceVariant
   const stateLayerColor: keyof Scheme = isSelected ? 'onPrimary' : isToday ? 'primary' : 'onSurfaceVariant';
@@ -213,6 +213,7 @@ const DateCell = React.memo(function DateCell({ day, isSelected, isToday, isDisa
     </View>
   );
 });
+DateCell.displayName = 'DateCell';
 
 // =============================================================================
 // YearCell (individual year with state layer)
@@ -225,7 +226,7 @@ type YearCellProps = {
   onPress: () => void;
 };
 
-const YearCell = React.memo(function YearCell({ year, isSelected, isCurrent, onPress }: YearCellProps) {
+const YearCell = React.memo(function ({ year, isSelected, isCurrent, onPress }: YearCellProps) {
   // State layer color per M3 spec:
   // Selected: onPrimary, Unselected: onSurfaceVariant
   const stateLayerColor: keyof Scheme = isSelected ? 'onPrimary' : 'onSurfaceVariant';
@@ -259,6 +260,7 @@ const YearCell = React.memo(function YearCell({ year, isSelected, isCurrent, onP
     </Pressable>
   );
 });
+YearCell.displayName = 'YearCell';
 
 // =============================================================================
 // MonthYearButton (pressable menu button with state layer)
@@ -298,7 +300,7 @@ type CalendarGridProps = {
   onOpenYearPicker: () => void;
 };
 
-const CalendarGrid = React.memo(function CalendarGrid({
+const CalendarGrid = React.memo(function ({
   viewYear,
   viewMonth,
   selectedDate,
@@ -372,6 +374,7 @@ const CalendarGrid = React.memo(function CalendarGrid({
     </View>
   );
 });
+CalendarGrid.displayName = 'CalendarGrid';
 
 // =============================================================================
 // YearPicker
@@ -385,7 +388,7 @@ type YearPickerProps = {
   onSelectYear: (year: number) => void;
 };
 
-const YearPicker = React.memo(function YearPicker({
+const YearPicker = React.memo(function ({
   selectedYear,
   currentYear,
   minimumDate,
@@ -437,6 +440,7 @@ const YearPicker = React.memo(function YearPicker({
     </ScrollView>
   );
 });
+YearPicker.displayName = 'YearPicker';
 
 // =============================================================================
 // DatePicker

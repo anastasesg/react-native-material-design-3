@@ -16,10 +16,16 @@ type DemoPageProps<S extends ConfigSchema> = {
   description: string;
   schema: S;
   config: UseConfigReturn<S>;
-  preview: (values: ConfigValues<S>) => React.ReactNode;
+  renderPreview: (values: ConfigValues<S>) => React.ReactNode;
 };
 
-export function DemoPage<S extends ConfigSchema>({ title, description, schema, config, preview }: DemoPageProps<S>) {
+export function DemoPage<S extends ConfigSchema>({
+  title,
+  description,
+  schema,
+  config,
+  renderPreview,
+}: DemoPageProps<S>) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.header}>
@@ -31,7 +37,7 @@ export function DemoPage<S extends ConfigSchema>({ title, description, schema, c
         </Text>
       </View>
 
-      <DemoPreview>{preview(config.values)}</DemoPreview>
+      <DemoPreview>{renderPreview(config.values)}</DemoPreview>
 
       <ConfigPanel schema={schema} config={config} />
     </ScrollView>

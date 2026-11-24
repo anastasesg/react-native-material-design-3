@@ -337,7 +337,7 @@ type FABIconProps = IconProps & {
  * </FAB>
  * ```
  */
-const FAB = React.memo(function FAB({
+const FAB = React.memo(function ({
   ref,
   size = 'medium',
   colorStyle = 'primaryContainer',
@@ -522,7 +522,7 @@ const FAB = React.memo(function FAB({
  * </FAB>
  * ```
  */
-const FABIcon = React.memo(function FABIcon({ selectedName, name, style, ...props }: FABIconProps) {
+const FABIcon = React.memo(function ({ selectedName, name, style, ...props }: FABIconProps) {
   const { size, colorStyle, disabled, selected } = useFAB();
   styles.useVariants({ size, colorStyle, disabled });
   const iconSize = FAB_ICON_SIZE[size];

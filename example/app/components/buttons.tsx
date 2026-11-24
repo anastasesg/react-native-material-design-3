@@ -72,7 +72,7 @@ export default function ButtonsScreen() {
       description="Prompt most actions in a UI"
       schema={schema}
       config={config}
-      preview={(v) => {
+      renderPreview={(v) => {
         const showIcon = v.icon !== 'none';
         const iconOnly = v.icon === 'icon-only';
         const elevation = v.elevation >= 0 ? v.elevation : undefined;

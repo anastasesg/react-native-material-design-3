@@ -45,6 +45,19 @@ const ICONS = [
   'format_indent_decrease',
 ] as const;
 
+function renderButtons(variant: string, count: number) {
+  return Array.from({ length: count }, (_, i) =>
+    variant === 'connected' ? (
+      <IconButton key={i} variant="tonal" accessibilityLabel={ICONS[i % ICONS.length]}>
+        <IconButtonIcon name={ICONS[i % ICONS.length]} />
+      </IconButton>
+    ) : (
+      <Button key={i} variant={i === 0 ? 'filled' : i === 1 ? 'tonal' : 'outlined'}>
+        <ButtonLabel>{`Option ${i + 1}`}</ButtonLabel>
+      </Button>
+    ));
+}
+
 export default function ButtonGroupsScreen() {
   const config = useConfig(schema);
 
@@ -54,7 +67,7 @@ export default function ButtonGroupsScreen() {
       description="Organize buttons and add interactions between them"
       schema={schema}
       config={config}
-      preview={(v) => (
+      renderPreview={(v) => (
         <ButtonGroup
           variant={v.variant}
           size={v.size}
@@ -62,16 +75,7 @@ export default function ButtonGroupsScreen() {
           disabled={v.disabled}
           {...(v.variant === 'connected' ? { selectionMode: v.selectionMode } : {})}
         >
-          {Array.from({ length: v.buttonCount }, (_, i) =>
-            v.variant === 'connected' ? (
-              <IconButton key={i} variant="tonal" accessibilityLabel={ICONS[i % ICONS.length]}>
-                <IconButtonIcon name={ICONS[i % ICONS.length]} />
-              </IconButton>
-            ) : (
-              <Button key={i} variant={i === 0 ? 'filled' : i === 1 ? 'tonal' : 'outlined'}>
-                <ButtonLabel>{`Option ${i + 1}`}</ButtonLabel>
-              </Button>
-            ))}
+          {renderButtons(v.variant, v.buttonCount)}
         </ButtonGroup>
       )}
     />

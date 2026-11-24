@@ -331,7 +331,7 @@ type ExtendedFABLabelProps = TextProps;
  * </ExtendedFAB>
  * ```
  */
-const ExtendedFAB = React.memo(function ExtendedFAB({
+const ExtendedFAB = React.memo(function ({
   ref,
   size = 'medium',
   colorStyle = 'primaryContainer',
@@ -528,12 +528,7 @@ const ExtendedFAB = React.memo(function ExtendedFAB({
  * </ExtendedFAB>
  * ```
  */
-const ExtendedFABIcon = React.memo(function ExtendedFABIcon({
-  selectedName,
-  name,
-  style,
-  ...props
-}: ExtendedFABIconProps) {
+const ExtendedFABIcon = React.memo(function ({ selectedName, name, style, ...props }: ExtendedFABIconProps) {
   const { size, colorStyle, disabled, selected } = useExtendedFAB();
   styles.useVariants({ size, colorStyle, disabled });
   const iconSize = EFAB_ICON_SIZE[size];
@@ -565,7 +560,7 @@ const ExtendedFABIcon = React.memo(function ExtendedFABIcon({
  * </ExtendedFAB>
  * ```
  */
-const ExtendedFABLabel = React.memo(function ExtendedFABLabel({ style, ...props }: ExtendedFABLabelProps) {
+const ExtendedFABLabel = React.memo(function ({ style, ...props }: ExtendedFABLabelProps) {
   const { size, colorStyle, disabled } = useExtendedFAB();
   styles.useVariants({ size, colorStyle, disabled });
   // Spread props first, then pin variant/size so consumer overrides are ignored.

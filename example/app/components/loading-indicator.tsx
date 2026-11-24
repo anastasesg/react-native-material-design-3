@@ -19,7 +19,7 @@ export default function LoadingIndicatorScreen() {
       description="Show progress for a short wait time"
       schema={schema}
       config={config}
-      preview={(v) => <LoadingIndicator contained={v.contained} size={v.size} />}
+      renderPreview={(v) => <LoadingIndicator contained={v.contained} size={v.size} />}
     />
   );
 }

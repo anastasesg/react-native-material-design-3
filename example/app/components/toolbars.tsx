@@ -38,7 +38,7 @@ export default function ToolbarsScreen() {
       description="Display frequently used actions for the current page"
       schema={schema}
       config={config}
-      preview={(v) => {
+      renderPreview={(v) => {
         const icons = TOOLBAR_ICONS.map((name) => (
           <IconButton key={name} variant="standard" accessibilityLabel={name}>
             <IconButtonIcon name={name} />

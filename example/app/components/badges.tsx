@@ -2,6 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { Badge } from 'react-native-material-design/ui/badge';
 import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -27,8 +28,8 @@ export default function BadgesScreen() {
       description="Show notifications, counts, or status info"
       schema={schema}
       config={config}
-      preview={(v) => (
-        <View style={{ overflow: 'visible', padding: 12 }}>
+      renderPreview={(v) => (
+        <View style={styles.container}>
           <Badge size={v.size} count={v.size === 'large' ? v.count : undefined} visible={v.visible}>
             <IconButton variant="standard" accessibilityLabel="Notifications">
               <IconButtonIcon name="notifications" />
@@ -39,3 +40,10 @@ export default function BadgesScreen() {
     />
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    overflow: 'visible',
+    padding: 12,
+  },
+});

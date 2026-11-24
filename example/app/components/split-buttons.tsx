@@ -57,7 +57,7 @@ export default function SplitButtonsScreen() {
       description="Open a menu for more options related to an action"
       schema={schema}
       config={config}
-      preview={(v) => {
+      renderPreview={(v) => {
         const showIcon = v.icon !== 'none';
         const iconOnly = v.icon === 'icon-only';
         const interactionShapes = v.shapeMorph ? undefined : NO_SHAPE_MORPH;

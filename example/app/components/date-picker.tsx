@@ -32,7 +32,7 @@ export default function DatePickerScreen() {
         description="Allow people to select a date from a calendar"
         schema={schema}
         config={config}
-        preview={() => (
+        renderPreview={() => (
           <View style={styles.preview}>
             <Text variant="body" size="medium" style={styles.dateDisplay}>
               Selected: {formatDate(selectedDate)}

@@ -46,7 +46,7 @@ export default function BottomSheetsScreen() {
         description="Show secondary content anchored to the bottom of the screen"
         schema={schema}
         config={config}
-        preview={() => (
+        renderPreview={() => (
           <Text variant="body" size="small" style={styles.hint}>
             Use the &quot;Show bottom sheet&quot; button below
           </Text>

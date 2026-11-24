@@ -12,6 +12,7 @@ import {
   ListItemTrailingIcon,
   ListItemTrailingText,
 } from 'react-native-material-design/ui/lists';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -83,8 +84,8 @@ export default function ListsScreen() {
       description="Continuous, vertical indexes of text and images"
       schema={schema}
       config={config}
-      preview={(v) => (
-        <List style={{ alignSelf: 'stretch' }}>
+      renderPreview={(v) => (
+        <List style={styles.stretch}>
           {ITEMS.map((item, i) => (
             <React.Fragment key={item.label}>
               {i > 0 && v.divider !== 'none' && <ListDivider variant={v.divider} />}
@@ -107,3 +108,9 @@ export default function ListsScreen() {
     />
   );
 }
+
+const styles = StyleSheet.create({
+  stretch: {
+    alignSelf: 'stretch',
+  },
+});

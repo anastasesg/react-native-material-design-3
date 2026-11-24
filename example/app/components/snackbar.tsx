@@ -37,7 +37,7 @@ export default function SnackbarScreen() {
         description="Show short updates about app processes at the bottom of the screen"
         schema={schema}
         config={config}
-        preview={() => (
+        renderPreview={() => (
           <Text variant="body" size="small" style={styles.hint}>
             Use the &quot;Show snackbar&quot; button below
           </Text>
