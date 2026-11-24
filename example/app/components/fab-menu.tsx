@@ -64,11 +64,18 @@ export default function FABMenuScreen() {
         <ConfigPanel schema={schema} config={config} />
       </ScrollView>
 
-      <FABMenu key={`${v.color}-${v.size}-${v.itemCount}`} icon="add" color={v.color} size={v.size} style={styles.fab}>
+      <FABMenu
+        key={`${v.color}-${v.size}-${v.itemCount}`}
+        icon="add"
+        color={v.color}
+        size={v.size}
+        style={styles.fab}
+        accessibilityLabel="Open menu"
+      >
         {items.map((item) => (
           <FABMenuItem
             key={item.name}
-            name={item.name as any}
+            name={item.name}
             label={item.label}
             onPress={() => Alert.alert(`${item.label} pressed`)}
           />
