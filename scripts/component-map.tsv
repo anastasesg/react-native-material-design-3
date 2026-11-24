@@ -1,0 +1,40 @@
+# Maps each M3 spec slug (docs/spec/components/<slug>.md) to its source file and example screen. Read by scripts/component-info.sh and scripts/assemble-audit.sh.
+# source: basename in src/components/ui/ without .tsx, or "-" when the library does not implement the component. example: basename in example/app/components/ without .tsx, or "-".
+# Not mapped because they have no spec page: icon, shape, text. `bash scripts/component-info.sh --check` verifies this file against the tree.
+slug	source	example
+app-bars	app-bar	app-bars
+badges	badge	badges
+bottom-sheets	bottom-sheet	bottom-sheets
+button-groups	button-group	button-groups
+buttons	button	buttons
+cards	card	cards
+carousel	carousel	carousel
+checkbox	checkbox	checkbox
+chips	chips	chips
+date-pickers	date-picker	date-picker
+dialogs	dialog	dialog
+divider	divider	divider
+extended-fab	extended-fab	extended-fabs
+fab-menu	fab-menu	fab-menu
+floating-action-button	fab	fabs
+icon-buttons	icon-button	icon-buttons
+lists	lists	lists
+loading-indicator	loading-indicator	loading-indicator
+menus	menus	menus
+navigation-bar	navigation-bar	navigation-bar
+navigation-drawer	navigation-drawer	navigation-drawer
+navigation-rail	navigation-rail	navigation-rail
+progress-indicators	progress-indicator	progress-indicators
+radio-button	radio-button	radio-button
+search	search	search
+segmented-buttons	-	-
+side-sheets	side-sheets	side-sheets
+sliders	slider	slider
+snackbar	snackbar	snackbar
+split-button	split-button	split-buttons
+switch	switch	switch
+tabs	tabs	tabs
+text-field	text-field	text-field
+time-pickers	time-picker	time-picker
+toolbars	toolbars	toolbars
+tooltips	tooltips	tooltip

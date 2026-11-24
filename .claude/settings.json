@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun run typecheck)",
+      "Bash(bun run typecheck:example)",
+      "Bash(bun run lint)",
+      "Bash(bun run lint:fix)",
+      "Bash(bun run build)",
+      "Bash(bun run verify)",
+      "Bash(bun run check:components)",
+      "Bash(bash scripts/*.sh:*)",
+      "Bash(rg:*)",
+      "Bash(fd:*)",
+      "Bash(eza:*)",
+      "Bash(bat --plain --paging=never:*)",
+      "Bash(jq:*)"
+    ]
+  }
+}
