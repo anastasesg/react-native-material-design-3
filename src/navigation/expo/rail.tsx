@@ -8,6 +8,8 @@ import type React from 'react';
 import {
   RailAppbar,
   type RailAppbarProps,
+  RailAppbarTitle,
+  type RailAppbarTitleProps,
   type RailContextValue,
   type RailNavigationEventMap,
   type RailScreenOptions,
@@ -102,5 +104,12 @@ const Rail = createStandardRouterNavigator(RailContent, TabRouter, {
   processState: appendMissingPlaceholderTabRoutes,
 });
 
-export type { RailAppbarProps, RailContextValue, RailNavigationEventMap, RailNavigatorProps, RailScreenOptions };
-export { Rail, RailAppbar, useRail };
+export type {
+  RailAppbarProps,
+  RailAppbarTitleProps,
+  RailContextValue,
+  RailNavigationEventMap,
+  RailNavigatorProps,
+  RailScreenOptions,
+};
+export { Rail, RailAppbar, RailAppbarTitle, useRail };

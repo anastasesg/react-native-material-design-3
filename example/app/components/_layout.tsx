@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { Drawer, DrawerAppbar } from 'react-native-material-design/navigation/expo/drawer';
-import { Rail, RailAppbar } from 'react-native-material-design/navigation/expo/rail';
-import { AppbarAction, AppbarActions, AppbarTitle } from 'react-native-material-design/ui/app-bar';
+import {
+  Drawer,
+  DrawerAppbar,
+  DrawerAppbarTitle,
+  DrawerTrigger,
+} from 'react-native-material-design/navigation/expo/drawer';
+import { Rail, RailAppbar, RailAppbarTitle } from 'react-native-material-design/navigation/expo/rail';
+import { AppbarActions, AppbarContent, AppbarLeading, AppbarRow } from 'react-native-material-design/ui/app-bar';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 
 import { SettingsPanel } from '../../components/settings-panel';
 import { EXPANDED_BREAKPOINT } from '../../constants/breakpoints';
@@ -73,18 +78,26 @@ function DrawerLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
     <Drawer
       appbar={
         <DrawerAppbar>
-          <AppbarAction accessibilityLabel="Menu">
-            <IconButtonIcon name="menu" />
-          </AppbarAction>
-          <AppbarTitle title="Components" />
-          <AppbarActions>
-            <AppbarAction accessibilityLabel="Search">
-              <IconButtonIcon name="search" />
-            </AppbarAction>
-            <AppbarAction accessibilityLabel="Settings" onPress={onOpenSettings}>
-              <IconButtonIcon name="settings" />
-            </AppbarAction>
-          </AppbarActions>
+          <AppbarRow>
+            <AppbarLeading>
+              <DrawerTrigger asChild>
+                <IconButton accessibilityLabel="Menu">
+                  <IconButtonIcon name="menu" />
+                </IconButton>
+              </DrawerTrigger>
+            </AppbarLeading>
+            <AppbarContent>
+              <DrawerAppbarTitle />
+            </AppbarContent>
+            <AppbarActions>
+              <IconButton accessibilityLabel="Search">
+                <IconButtonIcon name="search" />
+              </IconButton>
+              <IconButton accessibilityLabel="Settings" onPress={onOpenSettings}>
+                <IconButtonIcon name="settings" />
+              </IconButton>
+            </AppbarActions>
+          </AppbarRow>
         </DrawerAppbar>
       }
     >
@@ -105,15 +118,19 @@ function RailLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
       mode="standard"
       appbar={
         <RailAppbar>
-          <AppbarTitle title="Components" />
-          <AppbarActions>
-            <AppbarAction accessibilityLabel="Search">
-              <IconButtonIcon name="search" />
-            </AppbarAction>
-            <AppbarAction accessibilityLabel="Settings" onPress={onOpenSettings}>
-              <IconButtonIcon name="settings" />
-            </AppbarAction>
-          </AppbarActions>
+          <AppbarRow>
+            <AppbarContent>
+              <RailAppbarTitle />
+            </AppbarContent>
+            <AppbarActions>
+              <IconButton accessibilityLabel="Search">
+                <IconButtonIcon name="search" />
+              </IconButton>
+              <IconButton accessibilityLabel="Settings" onPress={onOpenSettings}>
+                <IconButtonIcon name="settings" />
+              </IconButton>
+            </AppbarActions>
+          </AppbarRow>
         </RailAppbar>
       }
     >

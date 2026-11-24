@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { AppbarHeader, type AppbarHeaderProps } from '@/components/ui/app-bar';
+import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
 import { Divider } from '@/components/ui/divider';
 import type { MaterialSymbol } from '@/components/ui/icon';
 import {
@@ -13,7 +13,6 @@ import {
   type NavigationRailMode,
   NavigationRailSectionLabel,
 } from '@/components/ui/navigation-rail';
-import { getDisplayName } from '@/utilities/children';
 
 // =============================================================================
 // Shared Rail view
@@ -72,23 +71,21 @@ const RAIL_APPBAR = 'RailAppbar';
 
 type RailAppbarProps = AppbarHeaderProps;
 
-function RailAppbar({ children, ...props }: RailAppbarProps) {
-  const { focusedLabel } = useRail();
-
-  const enhancedChildren = React.Children.map(children, (child) => {
-    if (!React.isValidElement<{ title?: React.ReactNode }>(child)) return child;
-
-    // Auto-wire title: AppbarTitle without explicit title gets the screen label
-    if (getDisplayName(child) === 'AppbarTitle' && !child.props.title) {
-      return React.cloneElement(child, { title: focusedLabel });
-    }
-
-    return child;
-  });
-
-  return <AppbarHeader {...props}>{enhancedChildren}</AppbarHeader>;
+/** The rail's app bar. Put `RailAppbarTitle` in it to show the focused screen's label. */
+function RailAppbar(props: RailAppbarProps) {
+  return <AppbarHeader {...props} />;
 }
 RailAppbar.displayName = RAIL_APPBAR;
+
+type RailAppbarTitleProps = AppbarTitleProps;
+
+/** The app bar title, showing the label of the focused screen unless it has children. */
+function RailAppbarTitle({ children, ...props }: RailAppbarTitleProps) {
+  const { focusedLabel } = useRail();
+
+  return <AppbarTitle {...props}>{children ?? focusedLabel}</AppbarTitle>;
+}
+RailAppbarTitle.displayName = 'RailAppbarTitle';
 
 // =============================================================================
 // RailView
@@ -224,10 +221,11 @@ const styles = StyleSheet.create(() => ({
 
 export type {
   RailAppbarProps,
+  RailAppbarTitleProps,
   RailContextValue,
   RailNavigationEventMap,
   RailScreenOptions,
   RailViewItem,
   RailViewProps,
 };
-export { RailAppbar, RailView, useRail };
+export { RailAppbar, RailAppbarTitle, RailView, useRail };

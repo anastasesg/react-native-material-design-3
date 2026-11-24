@@ -8,9 +8,13 @@ import type React from 'react';
 import {
   DrawerAppbar,
   type DrawerAppbarProps,
+  DrawerAppbarTitle,
+  type DrawerAppbarTitleProps,
   type DrawerContextValue,
   type DrawerNavigationEventMap,
   type DrawerScreenOptions,
+  DrawerTrigger,
+  type DrawerTriggerProps,
   DrawerView,
   useDrawer,
 } from '@/components/custom/drawer-view';
@@ -86,9 +90,11 @@ const Drawer = createStandardRouterNavigator(DrawerContent, TabRouter, {
 
 export type {
   DrawerAppbarProps,
+  DrawerAppbarTitleProps,
   DrawerContextValue,
   DrawerNavigationEventMap,
   DrawerNavigatorProps,
   DrawerScreenOptions,
+  DrawerTriggerProps,
 };
-export { Drawer, DrawerAppbar, useDrawer };
+export { Drawer, DrawerAppbar, DrawerAppbarTitle, DrawerTrigger, useDrawer };

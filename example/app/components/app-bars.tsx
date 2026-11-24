@@ -1,11 +1,12 @@
-import React from 'react';
 import { View } from 'react-native';
 import {
   Appbar,
-  AppbarAction,
   AppbarActions,
-  AppbarHeader,
+  AppbarContent,
+  AppbarLeading,
+  AppbarRow,
   AppbarSearch,
+  AppbarSubtitle,
   AppbarTitle,
 } from 'react-native-material-design/ui/app-bar';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
@@ -27,7 +28,11 @@ import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
-const TRAILING_ICONS: MaterialSymbol[] = ['attach_file', 'today', 'more_vert'];
+const TRAILING_ACTIONS: { icon: MaterialSymbol; label: string }[] = [
+  { icon: 'attach_file', label: 'Attach file' },
+  { icon: 'today', label: 'Calendar' },
+  { icon: 'more_vert', label: 'More options' },
+];
 
 const schema = {
   variant: {
@@ -62,10 +67,6 @@ const schema = {
 
 export default function AppBarsScreen() {
   const config = useConfig(schema);
-  const v = config.values;
-  const [searchExpanded, setSearchExpanded] = React.useState(false);
-
-  const isSearch = v.variant === 'search';
 
   return (
     <DemoPage
@@ -73,70 +74,85 @@ export default function AppBarsScreen() {
       description="Display labels and navigation controls at the top of the page"
       schema={schema}
       config={config}
-      renderPreview={() => (
-        <View style={styles.mockScreen}>
-          {isSearch ? (
-            <Appbar variant="search" elevation={v.elevation}>
-              <AppbarSearch>
-                <Search open={searchExpanded} onOpenChange={setSearchExpanded} layout="docked">
-                  <SearchBar>
-                    <SearchLeadingIcon name="search" />
-                    <SearchInput placeholder="Search" />
-                    <IconButton accessibilityLabel="Voice search">
-                      <IconButtonIcon name="mic" />
-                    </IconButton>
-                  </SearchBar>
-                  <SearchView>
-                    <SearchHeader>
-                      <SearchBack />
-                      <SearchInput placeholder="Search" />
-                      <IconButton accessibilityLabel="Voice search">
-                        <IconButtonIcon name="mic" />
-                      </IconButton>
-                    </SearchHeader>
-                    <SearchContent>
-                      <View style={styles.searchPlaceholder}>
-                        <Text variant="body" size="medium" style={styles.muted}>
-                          Search suggestions appear here
-                        </Text>
-                      </View>
-                    </SearchContent>
-                  </SearchView>
-                </Search>
-              </AppbarSearch>
-              {v.trailingCount > 0 && (
-                <AppbarActions>
-                  {TRAILING_ICONS.slice(0, v.trailingCount).map((icon) => (
-                    <AppbarAction key={icon} accessibilityLabel={icon}>
-                      <IconButtonIcon name={icon} />
-                    </AppbarAction>
-                  ))}
-                </AppbarActions>
-              )}
-            </Appbar>
-          ) : (
-            <AppbarHeader variant={v.variant} elevation={v.elevation} textAlignment={v.textAlignment}>
-              {v.leadingIcon && (
-                <AppbarAction accessibilityLabel="Back">
-                  <IconButtonIcon name="arrow_back" />
-                </AppbarAction>
-              )}
-              <AppbarTitle title={v.title} supportingText={v.subtitle || undefined} />
-              {v.trailingCount > 0 && (
-                <AppbarActions>
-                  {TRAILING_ICONS.slice(0, v.trailingCount).map((icon) => (
-                    <AppbarAction key={icon} accessibilityLabel={icon}>
-                      <IconButtonIcon name={icon} />
-                    </AppbarAction>
-                  ))}
-                </AppbarActions>
-              )}
-            </AppbarHeader>
-          )}
+      renderPreview={(v) => {
+        const leading = v.leadingIcon && (
+          <AppbarLeading>
+            <IconButton accessibilityLabel="Back">
+              <IconButtonIcon name="arrow_back" />
+            </IconButton>
+          </AppbarLeading>
+        );
 
-          <View style={styles.mockBody} />
-        </View>
-      )}
+        const actions = v.trailingCount > 0 && (
+          <AppbarActions>
+            {TRAILING_ACTIONS.slice(0, v.trailingCount).map(({ icon, label }) => (
+              <IconButton key={icon} accessibilityLabel={label}>
+                <IconButtonIcon name={icon} />
+              </IconButton>
+            ))}
+          </AppbarActions>
+        );
+
+        // In `small` the title block sits in the row, in the flexible variants it sits below it.
+        const titleBlock = (
+          <AppbarContent>
+            <AppbarTitle>{v.title}</AppbarTitle>
+            {v.subtitle !== '' && <AppbarSubtitle>{v.subtitle}</AppbarSubtitle>}
+          </AppbarContent>
+        );
+
+        return (
+          <View style={styles.mockScreen}>
+            {v.variant === 'search' ? (
+              <Appbar variant="search" elevation={v.elevation}>
+                <AppbarRow>
+                  {leading}
+                  <AppbarSearch>
+                    <Search layout="docked" style={styles.searchBar}>
+                      <SearchBar>
+                        <SearchLeadingIcon name="search" />
+                        <SearchInput placeholder="Search" />
+                        <IconButton accessibilityLabel="Voice search">
+                          <IconButtonIcon name="mic" />
+                        </IconButton>
+                      </SearchBar>
+                      <SearchView>
+                        <SearchHeader>
+                          <SearchBack />
+                          <SearchInput placeholder="Search" />
+                          <IconButton accessibilityLabel="Voice search">
+                            <IconButtonIcon name="mic" />
+                          </IconButton>
+                        </SearchHeader>
+                        <SearchContent>
+                          <View style={styles.searchPlaceholder}>
+                            <Text variant="body" size="medium" style={styles.muted}>
+                              Search suggestions appear here
+                            </Text>
+                          </View>
+                        </SearchContent>
+                      </SearchView>
+                    </Search>
+                  </AppbarSearch>
+                  {actions}
+                </AppbarRow>
+              </Appbar>
+            ) : (
+              // `Appbar`, not `AppbarHeader`: the header adds the device's top inset, which does not belong in a mock card.
+              <Appbar variant={v.variant} elevation={v.elevation} textAlignment={v.textAlignment}>
+                <AppbarRow>
+                  {leading}
+                  {v.variant === 'small' && titleBlock}
+                  {actions}
+                </AppbarRow>
+                {v.variant !== 'small' && titleBlock}
+              </Appbar>
+            )}
+
+            <View style={styles.mockBody} />
+          </View>
+        );
+      }}
     />
   );
 }
@@ -157,5 +173,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   searchPlaceholder: {
     padding: 16,
+  },
+  // Search keeps an animated margin of its own; the app bar row sets the spacing. This replaces that animation.
+  searchBar: {
+    marginHorizontal: 0,
   },
 }));

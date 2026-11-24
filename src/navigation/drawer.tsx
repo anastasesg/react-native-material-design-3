@@ -16,9 +16,13 @@ import React from 'react';
 import {
   DrawerAppbar,
   type DrawerAppbarProps,
+  DrawerAppbarTitle,
+  type DrawerAppbarTitleProps,
   type DrawerContextValue,
   type DrawerNavigationEventMap,
   type DrawerScreenOptions,
+  DrawerTrigger,
+  type DrawerTriggerProps,
   DrawerView,
   useDrawer,
 } from '@/components/custom/drawer-view';
@@ -169,6 +173,7 @@ const Drawer = Object.assign(Navigator, { Screen, Group });
 
 export type {
   DrawerAppbarProps,
+  DrawerAppbarTitleProps,
   DrawerContextValue,
   DrawerNavigationEventMap,
   DrawerNavigationHelpers,
@@ -176,5 +181,6 @@ export type {
   DrawerNavigatorProps,
   DrawerScreenOptions,
   DrawerScreenProps,
+  DrawerTriggerProps,
 };
-export { Drawer, DrawerAppbar, DrawerNavigator, useDrawer };
+export { Drawer, DrawerAppbar, DrawerAppbarTitle, DrawerNavigator, DrawerTrigger, useDrawer };

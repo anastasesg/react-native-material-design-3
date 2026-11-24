@@ -16,4 +16,5 @@ docs/building-blocks/scope.md	src/utilities/create-scope.tsx src/utilities/seam-
 docs/components/button-group.md	src/components/ui/button-group.tsx
 docs/components/search.md	src/components/ui/search.tsx
 docs/components/text-field.md	src/components/ui/text-field.tsx
+docs/components/app-bar.md	src/components/ui/app-bar.tsx
 docs/building-blocks/slot.md	src/utilities/slot.tsx

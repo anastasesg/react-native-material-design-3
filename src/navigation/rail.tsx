@@ -16,6 +16,8 @@ import React from 'react';
 import {
   RailAppbar,
   type RailAppbarProps,
+  RailAppbarTitle,
+  type RailAppbarTitleProps,
   type RailContextValue,
   type RailNavigationEventMap,
   type RailScreenOptions,
@@ -179,6 +181,7 @@ const Rail = Object.assign(Navigator, { Screen, Group });
 
 export type {
   RailAppbarProps,
+  RailAppbarTitleProps,
   RailContextValue,
   RailNavigationEventMap,
   RailNavigationHelpers,
@@ -187,4 +190,4 @@ export type {
   RailScreenOptions,
   RailScreenProps,
 };
-export { Rail, RailAppbar, RailNavigator, useRail };
+export { Rail, RailAppbar, RailAppbarTitle, RailNavigator, useRail };

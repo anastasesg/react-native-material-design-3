@@ -5,7 +5,6 @@ src/components/custom/pressable.tsx
 src/components/custom/rail-view.tsx
 src/components/custom/tabs-view.tsx
 src/components/custom/top-tabs-view.tsx
-src/components/ui/app-bar.tsx
 src/components/ui/badge.tsx
 src/components/ui/bottom-sheet.tsx
 src/components/ui/chips.tsx

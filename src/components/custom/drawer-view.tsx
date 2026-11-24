@@ -2,7 +2,8 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { AppbarHeader, type AppbarHeaderProps } from '@/components/ui/app-bar';
+import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
 import { Divider } from '@/components/ui/divider';
 import type { MaterialSymbol } from '@/components/ui/icon';
 import {
@@ -13,7 +14,7 @@ import {
   NavigationDrawerSectionLabel,
   type NavigationDrawerVariant,
 } from '@/components/ui/navigation-drawer';
-import { getDisplayName } from '@/utilities/children';
+import { Slot } from '@/utilities/slot';
 
 // =============================================================================
 // Shared Drawer view
@@ -72,31 +73,68 @@ const DRAWER_APPBAR = 'DrawerAppbar';
 
 type DrawerAppbarProps = AppbarHeaderProps;
 
-function DrawerAppbar({ children, ...props }: DrawerAppbarProps) {
-  const { toggle, focusedLabel } = useDrawer();
-
-  const enhancedChildren = React.Children.map(children, (child) => {
-    if (!React.isValidElement<{ onPress?: () => void; title?: React.ReactNode }>(child)) return child;
-    const displayName = getDisplayName(child);
-
-    // Auto-wire leading action: the first AppbarAction without onPress
-    // gets the drawer toggle. With the compound API, the icon name is on
-    // the child IconButtonIcon, not on AppbarAction itself.
-    if (displayName === 'AppbarAction' && !child.props.onPress) {
-      return React.cloneElement(child, { onPress: toggle });
-    }
-
-    // Auto-wire title: AppbarTitle without explicit title gets the screen label
-    if (displayName === 'AppbarTitle' && !child.props.title) {
-      return React.cloneElement(child, { title: focusedLabel });
-    }
-
-    return child;
-  });
-
-  return <AppbarHeader {...props}>{enhancedChildren}</AppbarHeader>;
+/** The drawer's app bar. Put `DrawerAppbarTitle` in it to show the focused screen's label. */
+function DrawerAppbar(props: DrawerAppbarProps) {
+  return <AppbarHeader {...props} />;
 }
 DrawerAppbar.displayName = DRAWER_APPBAR;
+
+type DrawerTriggerProps = PressableProps & {
+  /**
+   * Renders the one child as the trigger, with the toggle and `aria-expanded` merged into it, instead of a
+   * `Pressable` around the children. The child must spread its unknown props onto its root, as `Button`
+   * and `IconButton` do.
+   * @default false
+   */
+  asChild?: boolean;
+};
+
+/**
+ * Toggles the drawer. With `asChild`, wrap the button that should do it; the child keeps its own
+ * `accessibilityLabel`, and an `onPress` on it runs before the toggle.
+ *
+ * @example
+ * ```tsx
+ * <DrawerTrigger asChild>
+ *   <IconButton accessibilityLabel="Menu">
+ *     <IconButtonIcon name="menu" />
+ *   </IconButton>
+ * </DrawerTrigger>
+ * ```
+ */
+function DrawerTrigger({ asChild = false, onPress, children, ...props }: DrawerTriggerProps) {
+  const { toggle, isOpen } = useDrawer();
+
+  const handlePress = (e: TapEvent) => {
+    onPress?.(e);
+    toggle();
+  };
+
+  if (asChild) {
+    return (
+      <Slot aria-expanded={isOpen} onPress={handlePress} {...props}>
+        {children}
+      </Slot>
+    );
+  }
+
+  return (
+    <Pressable accessibilityRole="button" aria-expanded={isOpen} onPress={handlePress} {...props}>
+      {children}
+    </Pressable>
+  );
+}
+DrawerTrigger.displayName = 'DrawerTrigger';
+
+type DrawerAppbarTitleProps = AppbarTitleProps;
+
+/** The app bar title, showing the label of the focused screen unless it has children. */
+function DrawerAppbarTitle({ children, ...props }: DrawerAppbarTitleProps) {
+  const { focusedLabel } = useDrawer();
+
+  return <AppbarTitle {...props}>{children ?? focusedLabel}</AppbarTitle>;
+}
+DrawerAppbarTitle.displayName = 'DrawerAppbarTitle';
 
 // =============================================================================
 // DrawerView
@@ -210,10 +248,12 @@ const styles = StyleSheet.create(() => ({
 
 export type {
   DrawerAppbarProps,
+  DrawerAppbarTitleProps,
   DrawerContextValue,
   DrawerNavigationEventMap,
   DrawerScreenOptions,
+  DrawerTriggerProps,
   DrawerViewItem,
   DrawerViewProps,
 };
-export { DrawerAppbar, DrawerView, useDrawer };
+export { DrawerAppbar, DrawerAppbarTitle, DrawerTrigger, DrawerView, useDrawer };
