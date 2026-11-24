@@ -16,7 +16,7 @@ Rewrites a component listed in `scripts/legacy-components.txt`. The result is a 
 ## 1. Diagnose (read-only)
 
 1. Run `bash scripts/component-info.sh <spec-slug>`. Stop if the source is `NOT IMPLEMENTED`. If its status is "follows the standard", say so and stop; ask what the user wants changed instead.
-2. Read `.claude/rules/components.md` explicitly, `src/components/ui/button.tsx` (the reference), the whole spec, `.claude/rules/tokens.md`, `.claude/rules/motion.md`, and the `docs/stack-playbook.md` sections for this component's motion patterns. Read `docs/building-blocks/ambients.md` and `docs/building-blocks/scope.md` for the composition primitives. If the spec has a `<slug>.tokens.json`, query it with `jq`.
+2. Read `.claude/rules/components.md` explicitly, `src/components/ui/button.tsx` (the reference), the spec (not whole: `bash scripts/spec.sh outline <slug>`, then `spec.sh section <slug> '<heading regex>'` for the sections the comparison needs), `.claude/rules/tokens.md`, `.claude/rules/motion.md`, and the `docs/stack-playbook.md` sections for this component's motion patterns. Read `docs/building-blocks/ambients.md` and `docs/building-blocks/scope.md` for the composition primitives. Get exact values from `bash scripts/spec.sh tokens <slug> '<filter>'`; for a style value use `spec.sh tokens <style> '<filter>'`.
 3. Read the legacy source in full.
 4. If `logs/audits/<slug>/report.md` exists, read its Action Items. Do not run the audit just for this; offer `/m3-audit <slug>` if the user wants the full picture.
 5. Build four lists, each with line references:
@@ -48,7 +48,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 4. Run `bun run verify`. A failing check stops the work and is reported as a blocker. Read the log in `logs/tooling/` instead of re-running.
 5. Update `docs/components/<name>.md` (create it from the structure of `docs/components/button.md` if it does not exist) so it describes the new API, not the old one.
 6. Update the example screen by following `.claude/skills/new-demo/SKILL.md` for this component, in this session: the `schema` covers every public prop, variant and size of the new API, and icon-only demos carry an `accessibilityLabel`. The plan above must include that skill's plan section for the screen (schema, preview, registration), so one yes covers both. Run its `demo-reviewer` step as well.
-7. Run the `component-reviewer` agent on the rewritten file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what belongs to this component, including its composition findings.
+7. Run the `component-reviewer` agent on the rewritten file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what belongs to this component, including its composition findings. The reviewer does not check the spec or accessibility; in the handoff, offer `/m3-audit <slug> --axes 1,2` for those two axes, rather than the full six-axis audit.
 
 ## 4. Report
 

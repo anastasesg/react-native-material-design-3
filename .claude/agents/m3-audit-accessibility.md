@@ -24,7 +24,7 @@ You audit a React Native component for Material Design 3 accessibility complianc
 ## Task
 
 1. Read `.claude/skills/m3-audit/output-format.md` and follow it exactly.
-2. Read the spec file, especially its Accessibility, Measurements (touch target) and Color Tokens sections.
+2. Do not read the whole spec file. Read `bash scripts/spec.sh section <slug> '^## Accessibility'` and `section <slug> '^## Measurements'` (touch target). Query color roles with `bash scripts/spec.sh tokens <slug> 'color'` only when the contrast check needs them. Run `spec.sh outline <slug>` first if a section name is not obvious.
 3. Read `.claude/rules/components.md` section "Accessibility" for the library's conventions (roles, `aria-pressed` on web, hidden decorative icons, 48dp hit slop).
 4. Read the component source and follow its imports into `src/components/custom/`, especially `pressable.tsx`. Some accessibility behavior lives in the shared building blocks; check there before flagging something as missing.
 5. Compare, grouped under these headings.

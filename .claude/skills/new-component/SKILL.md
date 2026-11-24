@@ -17,9 +17,9 @@ Builds a component that does not exist yet. For a component that exists but is l
 
 1. Run `bash scripts/component-info.sh <spec-slug>`. Stop if the slug is unknown, the spec is `MISSING`, or the source already exists (point to `/rewrite-component` or an edit instead). If the slug has no row in `scripts/component-map.tsv`, add one in the same change.
 2. Read `.claude/rules/components.md` explicitly, including its Composition section. Path-scoped rules do not reliably load for a file that does not exist yet.
-3. Read `src/components/ui/button.tsx` (the reference), the whole spec file, and the building-block docs in `docs/building-blocks/`, including `ambients.md` and `scope.md`. Read `.claude/rules/tokens.md` for the token-to-theme mapping.
+3. Read `src/components/ui/button.tsx` (the reference), the spec (not whole: `bash scripts/spec.sh outline <slug>`, then `spec.sh section <slug> '<heading regex>'` for the sections the component needs; Overview, Variants, Anatomy, Configurations, Measurements, Interaction states, Shape morph, Responsive, Usage and Accessibility, where the spec has them), and the building-block docs in `docs/building-blocks/`, including `ambients.md` and `scope.md`. Read `.claude/rules/tokens.md` for the token-to-theme mapping.
 4. Read the `docs/stack-playbook.md` sections for the motion patterns this component needs, and `.claude/rules/motion.md`.
-5. If the spec has a `<slug>.tokens.json`, query it with `jq` for exact values.
+5. Get exact values from `bash scripts/spec.sh tokens <slug> '<filter>'` (TSV of the current token rows; the spec's Tokens section is only a pointer to it). For a style value, use `spec.sh tokens <style> '<filter>'`; do not read a style file whole.
 
 ## 2. Plan, then stop
 
@@ -42,7 +42,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 2. Write `docs/components/<name>.md`, following the structure of `docs/components/button.md` (composition pattern, props, variants, internal architecture, state layer, accessibility, styling, exports, usage examples).
 3. Add the example screen by following `.claude/skills/new-demo/SKILL.md` for this component, in this session: read the example rule, build the screen from `example/app/components/buttons.tsx`, register it in `SCREENS` and `SECTIONS`. The plan above must include that skill's plan section for the screen (schema, preview, registration), so one yes covers both. Run its `demo-reviewer` step as well.
 4. Run `bun run verify` and read the log on failure (`logs/tooling/`). A failing check stops the work and is reported as a blocker, whoever caused it.
-5. Run the `component-reviewer` agent on the new file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what it finds that belongs to this component, including its composition findings.
+5. Run the `component-reviewer` agent on the new file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what it finds that belongs to this component, including its composition findings. The reviewer does not check the spec or accessibility; in the handoff, offer `/m3-audit <name> --axes 1,2` for those two axes, rather than the full six-axis audit.
 
 ## 4. Report
 

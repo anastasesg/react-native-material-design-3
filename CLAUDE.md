@@ -24,9 +24,9 @@ There is no test suite. Do not look for or suggest running tests. A green `verif
 - `src/hooks/`, `src/utilities/`, `src/theme/`: shared hooks (`use-controllable-state`, `use-motion-config`, `use-presence`), `createComponentContext` factories, `generateTheme` and `configure`, and the theme types and defaults.
 - `src/navigation/`, `src/navigation/expo/`: React Navigation and Expo Router adapters.
 - `example/`: Expo Router app with one screen per component. Reference screen: `example/app/components/buttons.tsx`.
-- `docs/spec/components/`, `docs/spec/styles/`: the M3 specs; read the component's spec before changing it. A new spec format with `tokens.json` files is being prepared elsewhere and will replace these files.
+- `docs/spec/components/`, `docs/spec/styles/`: the M3 specs, one `.md` and one `.tokens.json` each, generated from the material-spec-extractor project by `bash scripts/sync-spec.sh` (never edit them by hand). Read the component's spec before changing it, through `bash scripts/spec.sh outline|section|tokens <slug>` rather than whole.
 - `docs/stack-playbook.md`: which Reanimated, worklets, gesture-handler and RN primitive to use for each motion pattern, with evidence. `docs/architecture.md`, `docs/building-blocks/` (`pressable`, `surface`, `state-layer`, `context-and-hooks`), `docs/components/<name>.md` (consumer docs for the rewritten components), `docs/setup.md`. Files matching `docs/*_PLAN.md` are plans, not documentation.
-- `scripts/`: the checkers, `verify.sh`, `component-info.sh`, `demo-info.sh`, `assemble-audit.sh`, and the legacy lists.
+- `scripts/`: the checkers, `verify.sh`, `component-info.sh`, `demo-info.sh`, `assemble-audit.sh`, `spec.sh` (reads parts of a spec), `sync-spec.sh` (refreshes `docs/spec`), and the legacy lists.
 - `logs/` is gitignored: `logs/tooling/` (check output), `logs/audits/<component>/` (audit and review reports), `logs/claude-config/` (planning notes for this setup). Every check or script whose result you rely on writes its full output there.
 - `lib/` is build output. Do not edit it.
 

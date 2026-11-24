@@ -19,14 +19,14 @@ You audit a React Native component against its Material Design 3 spec. The spec 
 - `component-name`: the spec slug (for example `buttons`)
 - `source-file`: path to the component implementation
 - `spec-file`: `docs/spec/components/<slug>.md`
-- `styles-dir`: `docs/spec/styles/` (`color.md`, `shape.md`, `elevation.md`, `motion.md`, `typography.md`, `icons.md`)
+- `styles-dir`: `docs/spec/styles/` (`color`, `shape`, `elevation`, `motion`, `typography`, `spacing`, `icons`); read it only through `scripts/spec.sh`, never whole
 - `output-file`: where to write findings
 
 ## Task
 
 1. Read `.claude/skills/m3-audit/output-format.md` and follow it exactly.
-2. Read the whole spec file. Its sections: Variants, Anatomy, Usage, Configurations, Color Styles, Measurements, Color Tokens, Interaction States, Responsive, Accessibility. If a `<slug>.tokens.json` sits next to it, query it with `jq` for exact token values instead of reading the tables by eye.
-3. Read the style reference files you need to check token paths (shape scale, state opacities, motion springs, type scale). `.claude/rules/tokens.md` maps each M3 token to its `theme.*` path.
+2. Do not read the whole spec file. Run `bash scripts/spec.sh outline <slug>`, then read only what the comparison needs with `bash scripts/spec.sh section <slug> '<heading regex>'`: Variants, Configurations, Measurements, Color, Interaction states, Shape morph, Responsive and Usage (the do and don't rules), where the spec has them. Get exact values from `bash scripts/spec.sh tokens <slug> '<filter>'` (for example `xsmall|disabled`), which prints the current token rows as TSV; the spec file's Tokens section is only a pointer to it.
+3. For a style value (shape scale, state opacities, motion springs, type scale), run `bash scripts/spec.sh tokens <style> '<filter>'` (for example `tokens motion spring`). `.claude/rules/tokens.md` maps each M3 token to its `theme.*` path; compare against the theme source for the value the code uses. Read a style's prose with `spec.sh section` only when the tokens leave the question open.
 4. Read the component source and follow its imports into `src/components/custom/` where behavior lives there (shape morph, state layer, elevation).
 5. Compare, grouped under these headings.
 
@@ -36,11 +36,11 @@ All M3 variants and configurations (sizes, shapes, toggle) are implemented. Defa
 
 ### Tokens & Measurements
 
-Container dimensions, corner radii, typography, icon sizes and spacing match the spec's measurement tables.
+Container dimensions, corner radii, typography, icon sizes and spacing match the spec's measurement section and token rows.
 
 ### Color Tokens
 
-Container, label and icon colors per variant, state layer colors and opacities, and disabled colors and opacities match the spec's color tables.
+Container, label and icon colors per variant, state layer colors and opacities, and disabled colors and opacities match the spec's color section and token rows.
 
 ### Interaction States
 

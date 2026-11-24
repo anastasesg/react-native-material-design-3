@@ -6,7 +6,7 @@ paths:
 
 # M3 tokens in code
 
-Values live in `src/theme/*.ts` (types and defaults) and in `docs/spec/styles/` (the M3 prose and tables). Read the file for the group you are using instead of trusting a copied value; this rule only says where each token group is and how a spec token maps to it.
+Values live in `src/theme/*.ts` (types and defaults) and in `docs/spec/styles/` (the M3 prose, plus a `tokens.json` per style: `color`, `elevation`, `icons`, `motion`, `shape`, `spacing`, `typography`). Query the token rows with `bash scripts/spec.sh tokens <style> '<filter>'` instead of reading a style file whole (`color.md` and `motion.md` are large). Read the file for the group you are using instead of trusting a copied value; this rule only says where each token group is and how a spec token maps to it.
 
 ## Theme groups
 

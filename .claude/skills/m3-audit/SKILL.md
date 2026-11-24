@@ -1,7 +1,7 @@
 ---
 name: m3-audit
 description: This skill should be used when the user asks to "audit a component", "M3 audit", "check spec compliance", "audit button", "check accessibility compliance", "review component API", "spec check", or when evaluating a component against its M3 spec, accessibility requirements, the component standard, unistyles usage and performance. Reads the spec in docs/spec, runs six parallel agents and assembles a scored report in logs/audits/.
-argument-hint: spec slug as it appears in docs/spec/components (for example buttons, switch, navigation-rail)
+argument-hint: spec slug as it appears in docs/spec/components (for example buttons, switch, navigation-rail), optionally --axes 1,2
 ---
 
 # M3 Component Audit
@@ -9,10 +9,12 @@ argument-hint: spec slug as it appears in docs/spec/components (for example butt
 Evaluates one component on six axes with parallel agents and assembles a scored report. It reads; it never edits source files.
 
 ```
-/m3-audit <spec-slug>
+/m3-audit <spec-slug> [--axes 1,2]
 ```
 
 The slug is a filename in `docs/spec/components/` without `.md`. `scripts/component-map.tsv` maps each slug to its source file.
+
+`--axes` runs only the listed axes (1 spec, 2 accessibility, 3 API, 4 reuse, 5 unistyles, 6 performance). Use `--axes 1,2` after `/new-component` or `/rewrite-component`: `component-reviewer` already covers how the component is built (axes 3, 4 and 6 and the composition rules), so the audit only adds what it does not check, the spec and accessibility. The full six-axis run is for triaging a legacy component. Without `--axes`, run all six.
 
 ## Phase 1: Resolve
 
@@ -32,15 +34,17 @@ Set these variables for the agents:
 
 ## Phase 2: Prepare
 
-Remove only the previous axis files and report, so a `review.md` from `component-reviewer` survives:
+Remove only the previous axis files and report, so a `review.md` from `component-reviewer` survives. For a full run:
 
 ```bash
 mkdir -p logs/audits/<slug> && rm -f logs/audits/<slug>/axis-*.md logs/audits/<slug>/report.md
 ```
 
-## Phase 3: Launch six agents in parallel
+For `--axes`, remove only the report and the files of the requested axes (`axis-1-spec.md`, `axis-2-a11y.md`, `axis-3-api.md`, `axis-4-reuse.md`, `axis-5-unistyles.md`, `axis-6-perf.md`).
 
-One message, six Agent calls, each with `model: "sonnet"` set explicitly (a hook blocks launches without a model). Each prompt gives the variables above plus its `output-file`:
+## Phase 3: Launch the agents in parallel
+
+One message, one Agent call per requested axis (six without `--axes`), each with `model: "sonnet"` set explicitly (a hook blocks launches without a model). Each prompt gives the variables above plus its `output-file`:
 
 - `m3-audit-spec-compliance` → `<output-dir>/axis-1-spec.md` (also `spec-file`, `styles-dir`)
 - `m3-audit-accessibility` → `<output-dir>/axis-2-a11y.md` (also `spec-file`)
@@ -53,7 +57,7 @@ The agents know the output format (`output-format.md` in this skill's directory)
 
 ## Phase 4: Assemble
 
-Run `bash scripts/assemble-audit.sh <slug>`. It checks that all six files exist with valid frontmatter, computes the scorecard, and writes `logs/audits/<slug>/report.md` with the axis bodies inline. If it reports a problem, re-launch only the failing agent.
+Run `bash scripts/assemble-audit.sh <slug>`, or `bash scripts/assemble-audit.sh <slug> 1,2` for `--axes 1,2`. It checks that every requested axis file exists with valid frontmatter, computes the scorecard, and writes `logs/audits/<slug>/report.md` with the axis bodies inline. If it reports a problem, re-launch only the failing agent.
 
 Then read the report and replace the two markers with Edit:
 
@@ -69,6 +73,6 @@ Show the user the scorecard and the Priority 1 list, and give the report path. D
 
 ## Notes
 
-- The spec is the source of truth for axes 1 and 2. The component standard (`.claude/rules/components.md`) and `src/components/ui/button.tsx` are the source for axes 3 and 4. `.claude/rules/unistyles.md` and `tokens.md` are the source for axis 5. `.claude/rules/motion.md` and `docs/stack-playbook.md` are the source for axis 6.
+- The spec is the source of truth for axes 1 and 2. The agents read it in parts (`scripts/spec.sh outline|section|tokens`), never whole; the `.md` carries prose and measurements, and the exact token values come from `<slug>.tokens.json`. The component standard (`.claude/rules/components.md`) and `src/components/ui/button.tsx` are the source for axes 3 and 4. `.claude/rules/unistyles.md` and `tokens.md` are the source for axis 5. `.claude/rules/motion.md` and `docs/stack-playbook.md` are the source for axis 6.
 - Never propose changes to the building blocks (`Pressable`, `Surface`, `StateLayer`) or the shared hooks as audit action items. Report building-block problems as cross-cutting observations.
-- The spec format is changing (a `tokens.json` per component is being prepared in another project). The spec agent already queries a `<slug>.tokens.json` with `jq` when one exists next to the spec.
+- `docs/spec/` is generated by `bash scripts/sync-spec.sh` from the material-spec-extractor project. Never edit it by hand.
