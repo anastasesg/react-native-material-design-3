@@ -2,7 +2,7 @@
 
 > M3 FABs represent the most important action on a screen. This document describes the library's icon-only `FAB` implementation, its API surface, internal architecture, and how it maps to the M3 Expressive spec. For labeled FABs, see `ExtendedFAB`.
 
-Source: [`src/components/ui/fab.tsx`](../../src/components/ui/fab.tsx)
+Source: [`src/components/ui/fab.tsx`](../../src/components/ui/fab.tsx) · Example screen: [`example/app/components/fabs.tsx`](../../example/app/components/fabs.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/floating-action-button/overview) · [Specs](https://m3.material.io/components/floating-action-button/specs) · [Guidelines](https://m3.material.io/components/floating-action-button/guidelines) · [Accessibility](https://m3.material.io/components/floating-action-button/accessibility)
 
@@ -20,13 +20,13 @@ import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
 </FAB>;
 ```
 
-State flows from `FAB` to sub-components via React Context (`createComponentContext`). Sub-components call `useFAB()` to read parent state — no prop injection or `cloneElement`.
+State flows from `FAB` to sub-components via React Context (`createComponentContext` from `@/utilities/create-component-context`). Sub-components call `useFAB()` to read parent state — no prop injection or `cloneElement`.
 
 ### Sub-components
 
 | Component | Purpose                                                              |
 | --------- | -------------------------------------------------------------------- |
-| `FAB`     | Root — manages state, renders Pressable + building block layer stack |
+| `FAB`     | Root — manages state, renders Pressable + Surface + StateLayer       |
 | `FABIcon` | Icon — auto-sizes based on parent `size`, swaps on toggle selection  |
 
 Sub-components **must** be used inside a `FAB`. Using them outside throws:
@@ -52,16 +52,16 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 | `onSelectedChange`           | `(selected: boolean) => void`           | —                    | Called when toggle state changes                                                |
 | `selectedAccessibilityLabel` | `string`                                | —                    | Accessibility label for selected toggle state                                   |
 | `selectedTooltip`            | `string`                                | —                    | Tooltip text for selected toggle state                                          |
-| `restShape`                  | `ShapeSpec`                             | auto (from `size`)   | Override the rest (unpressed) shape token or value                              |
-| `interactionShapes`          | `InteractionShapes`                     | auto (press morph)   | Override per-interaction target shapes. Pass `{}` to disable all shape morphing |
+| `restShape`                  | `ShapeSpec`                             | auto (from `size`)   | Override the rest (unpressed) shape token or per-corner object                  |
+| `interactionShapes`          | `SurfaceInteractions['shapes']`         | auto (press morph)   | Override per-interaction target shapes. Pass `{}` to disable all shape morphing |
 | `elevation`                  | `ElevationLevel \| SharedValue<number>` | `3`                  | Elevation level (0–5). `SharedValue` enables smooth animated transitions        |
 | `tooltip`                    | `string`                                | —                    | Tooltip text. Also used as fallback `accessibilityLabel`                        |
 | `accessibilityLabel`         | `string`                                | —                    | Screen reader label. At least one of `accessibilityLabel` or `tooltip` required |
 | `style`                      | `StyleProp<ViewStyle>`                  | —                    | Style applied to the root Pressable wrapper                                     |
-| `containerStyle`             | `StyleProp<ViewStyle>`                  | —                    | Style for the inner ShapeContainer (the visible FAB)                            |
+| `containerStyle`             | `StyleProp<ViewStyle>`                  | —                    | Style for the inner Surface (the visible FAB)                                   |
 | `onPress`                    | `(e: TapEvent) => void`                 | —                    | Press callback                                                                  |
 
-Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`) except `disabled`, `style`, `children`, and `accessibilityLabel` (which are declared explicitly).
+Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`) except `disabled`, `style`, `children`, and `accessibilityLabel` (which are declared explicitly).
 
 ### FABIconProps
 
@@ -116,7 +116,7 @@ M3 Expressive deprecates the `surface` style — "No longer recommended." Use a 
 | State    | Level | Notes                                                    |
 | -------- | ----- | -------------------------------------------------------- |
 | Enabled  | 3     | Default resting elevation                                |
-| Hover    | 4     | Animated via `ElevationContainer` interaction elevations |
+| Hover    | 4     | Animated via `Surface` `interactions.elevations`         |
 | Focus    | 3     | No elevation change on focus                             |
 | Pressed  | 3     | No elevation change on press                             |
 | Disabled | 0     | Flat, no shadow                                          |
@@ -144,7 +144,7 @@ On press, the FAB's border radius animates from its rest shape toward a smaller 
 
 > Note: Pressed shape targets are inferred from M3 spec videos — no published tokens exist.
 
-Shape morphing is handled by `ShapeContainer`, which reads the spatial press progress from `Pressable` context and spring-animates each corner radius individually.
+Shape morphing is handled by `Surface`, which reads the spatial press progress from `Pressable` context and spring-animates each corner radius individually (see [`surface.md`](../building-blocks/surface.md)).
 
 ---
 
@@ -154,7 +154,7 @@ Toggle mode turns the FAB into a binary selection control. Enable with `toggle={
 
 ### Controlled vs Uncontrolled
 
-Powered by `useControllableState`:
+Powered by `useControllableState` (`@/hooks/use-controllable-state`):
 
 ```tsx
 // Uncontrolled — manages its own state
@@ -185,31 +185,31 @@ Toggle currently drives **icon glyph swap only** (`FABIcon.selectedName`). Conta
 ### Layer Stack
 
 ```
-Pressable                       ← RNGH gesture tracking, interaction progress context
-  └─ ElevationContainer         ← platform shadow, hover elevation animation (level 3 → 4)
-      └─ ShapeContainer         ← animated borderRadius (shape morphing + focus ring)
-          ├─ StateLayer          ← interaction feedback overlay (press/hover/focus tint)
-          │                        + disabled container overlay (onSurface @ 12% opacity)
-          └─ FABProvider         ← FAB context (size, colorStyle, disabled, selected)
-              └─ FABIcon         ← auto-sized Material Symbol icon
+Pressable                       ← gesture tracking (speed="fast"), interaction progress context
+  └─ Surface                    ← animated borderRadius + elevation shadow (3, hover 4) + focus ring
+      ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint)
+      │                            + disabled container overlay (onSurface @ 12% opacity)
+      └─ FABProvider             ← FAB context (size, colorStyle, disabled, selected)
+          └─ FABIcon             ← auto-sized Material Symbol icon
 ```
 
 ### Building Block Responsibilities
 
-| Component            | Responsibility                                                                                                                                  |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Pressable`          | RNGH gesture tracking. Emits spring-animated `InteractionProgress` via context. All gestures run on UI thread.                                  |
-| `ElevationContainer` | Platform shadows. Hover elevation animation (level 3→4). Reads interaction progress from Pressable context.                                     |
-| `ShapeContainer`     | Animated `borderRadius` morphing between rest and interaction shapes. Renders keyboard focus ring (3dp outline, `secondary` color, 2dp offset). |
-| `StateLayer`         | Absolute overlay for interaction tint. Also renders the disabled container overlay (`onSurface` at `theme.state.disabledContainer` = 12%).      |
+See [`docs/building-blocks/`](../building-blocks/) for the full docs: [`pressable.md`](../building-blocks/pressable.md), [`surface.md`](../building-blocks/surface.md), [`state-layer.md`](../building-blocks/state-layer.md).
+
+| Component    | Responsibility                                                                                                                                                                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Pressable`  | Gesture-handler based gesture tracking (hook gestures). Emits spring-animated `InteractionProgress` via context; `interactionRef` exposes it to a parent. All gestures run on the UI thread. |
+| `Surface`    | Animated `borderRadius` morphing between rest and interaction shapes, platform shadow with hover elevation animation (level 3→4), and the keyboard focus ring (3dp outline, `secondary` color, 2dp offset). |
+| `StateLayer` | Absolute overlay for interaction tint. Also renders the disabled container overlay (`onSurface` at `theme.state.disabledContainer` = 12%).                                           |
 
 ### How Interaction Flows
 
-1. User presses → RNGH tap gesture fires `onBegin` on UI thread
+1. User presses → the tap gesture fires `onBegin` on UI thread
 2. `Pressable` spring-animates `press` progress from 0 → 1
-3. `ShapeContainer` reads spatial press progress, interpolates corners toward pressed shape
+3. `Surface` reads spatial press progress, interpolates corners toward pressed shape
 4. `StateLayer` reads effects press progress, applies 10% opacity tint
-5. `ElevationContainer` reads effects hover progress, interpolates elevation level
+5. `Surface` reads effects hover progress, interpolates elevation level
 6. User releases → all progress values spring back to 0
 
 No React re-renders occur during the interaction. All animation is driven by Reanimated SharedValues on the UI thread.
@@ -266,7 +266,7 @@ The root `Pressable` has `minWidth`/`minHeight` set per size variant to guarante
 
 - **Tab** navigates to the FAB (`tabIndex={0}`; disabled FABs get `tabIndex={-1}`)
 - **Space / Enter** activates the FAB. A shared-value guard prevents the double-fire issue where browsers generate a synthetic click after `keyup` on `role="button"` elements.
-- **Focus ring** is rendered by `ShapeContainer` as a 3dp `secondary`-colored outline with 2dp offset, shown only for keyboard focus (suppressed during press/drag interactions)
+- **Focus ring** is rendered by `Surface` as a 3dp `secondary`-colored outline with 2dp offset (web only), shown only for keyboard focus (suppressed during press/drag interactions)
 
 ### Runtime Warnings
 
@@ -298,7 +298,7 @@ styles.useVariants({ size, colorStyle, disabled });
 | Prop                 | Target                                   |
 | -------------------- | ---------------------------------------- |
 | `style`              | Root `Pressable` wrapper                 |
-| `containerStyle`     | Inner `ShapeContainer` (the visible FAB) |
+| `containerStyle`     | Inner `Surface` (the visible FAB)        |
 | `style` on `FABIcon` | Icon sub-component                       |
 
 ---
@@ -320,7 +320,7 @@ export type {
   FABSize,
   FABColorStyle,
   FABShapeSpec, // Re-export of ShapeSpec
-  FABInteractionShapes, // Re-export of InteractionShapes
+  FABSurfaceInteractions, // Re-export of SurfaceInteractions
 };
 ```
 
@@ -414,3 +414,5 @@ const elevation = useSharedValue(3);
   <FABIcon name="add" />
 </FAB>;
 ```
+
+<!-- docs-sync: 7cdcd67a01e5 -->

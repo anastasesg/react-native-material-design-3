@@ -2,7 +2,9 @@
 
 > M3 Icon Buttons enable actions with a single icon tap. This document describes the library's `IconButton` implementation, its API surface, internal architecture, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/icon-button.tsx`](../../src/components/ui/icon-button.tsx)
+Source: [`src/components/ui/icon-button.tsx`](../../src/components/ui/icon-button.tsx) · Example screen: [`example/app/components/icon-buttons.tsx`](../../example/app/components/icon-buttons.tsx) · Local spec: [`docs/spec/components/icon-buttons.md`](../spec/components/icon-buttons.md)
+
+Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`context-and-hooks`](../building-blocks/context-and-hooks.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md). See also the [Button doc](./button.md).
 
 M3 Spec: [Overview](https://m3.material.io/components/icon-buttons/overview) · [Specs](https://m3.material.io/components/icon-buttons/specs) · [Guidelines](https://m3.material.io/components/icon-buttons/guidelines) · [Accessibility](https://m3.material.io/components/icon-buttons/accessibility)
 
@@ -20,7 +22,7 @@ import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon
 </IconButton>;
 ```
 
-State flows from `IconButton` to sub-components via React Context (`createComponentContext`). Sub-components call `useIconButton()` to read parent state — no prop injection or `cloneElement`.
+State flows from `IconButton` to sub-components via React Context (`createComponentContext`, see [context-and-hooks](../building-blocks/context-and-hooks.md)). Sub-components call `useIconButton()` to read parent state — no prop injection or `cloneElement`.
 
 ### Sub-components
 
@@ -54,10 +56,10 @@ Sub-components **must** be used inside an `IconButton`. Using them outside throw
 | `onSelectedChange` | `(selected: boolean) => void`                            | —           | Called when toggle state changes                                     |
 | `tooltip`          | `string`                                                 | —           | Tooltip text on hover/long-press. Falls back as `accessibilityLabel` |
 | `style`            | `StyleProp<ViewStyle>`                                   | —           | Style applied to the root Pressable (margin, positioning)            |
-| `containerStyle`   | `StyleProp<ViewStyle>`                                   | —           | Style for the inner ShapeContainer (the visible container)           |
+| `containerStyle`   | `StyleProp<ViewStyle>`                                   | —           | Style for the inner Surface (the visible container)                  |
 | `onPress`          | `(e: TapEvent) => void`                                  | —           | Press callback                                                       |
 
-Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`).
+`IconButtonProps` extends `Omit<PressableProps, 'disabled'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `IconButton` sets `speed="fast"` before spreading, so a consumer `speed` overrides it.
 
 ### IconButtonIconProps
 
@@ -144,14 +146,14 @@ Powered by `useControllableState`, toggle supports both patterns:
 
 ```tsx
 // Uncontrolled — manages its own state
-<IconButton toggle defaultSelected={false} variant="tonal" accessibilityLabel="Bookmark">
-  <IconButtonIcon name="bookmark_border" selectedName="bookmark" />
+<IconButton toggle defaultSelected={false} variant="tonal" tooltip="Bookmark" accessibilityLabel="Bookmark">
+  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 
 // Controlled — parent manages state
 <IconButton toggle selected={isBookmarked} onSelectedChange={setIsBookmarked}
-  variant="outlined" accessibilityLabel="Bookmark">
-  <IconButtonIcon name="bookmark_border" selectedName="bookmark" />
+  variant="outlined" tooltip="Bookmark" accessibilityLabel="Bookmark">
+  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 ```
 
@@ -161,7 +163,7 @@ When toggled, the component changes:
 
 1. **Container color** — e.g., filled unselected uses `surfaceContainer` instead of `primary`
 2. **Icon color** — changes to match the new container
-3. **Shape** — inverts between rounded and square (animated via ShapeContainer)
+3. **Shape** — inverts between rounded and square (animated by `Surface`)
 4. **State layer color** — switches to the selected variant
 5. **Icon name** — swaps to `selectedName` (if provided via IconButtonIcon)
 
@@ -182,28 +184,28 @@ The IconButton renders this component tree:
 
 ```
 Pressable                       ← gesture handling, interaction progress context
-  └─ ShapeContainer             ← animated border radius (shape morphing + focus ring)
-      ├─ StateLayer             ← interaction feedback overlay (press/hover/focus tint)
+  └─ Surface                    ← animated corner radii (shape morphing) + focus ring
+      ├─ StateLayer             ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
       └─ IconButtonProvider     ← IconButton context (size, shape, variant, selection, disabled)
           └─ IconButtonIcon     ← auto-sized icon
 ```
 
-Unlike `Button`, `IconButton` does not use `ElevationContainer` — the M3 spec does not define elevation tiers for icon buttons.
+Unlike `Button`, `IconButton` passes no `elevation` to `Surface` and no `interactions.elevations` — the M3 spec does not define elevation tiers for icon buttons. `Surface` is the only container for shape and focus ring, and it must sit inside the `Pressable` because it reads interaction progress from it.
 
 ### Building Block Responsibilities
 
-| Component        | What It Does                                                                                                                                                                              |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Pressable`      | RNGH-based gesture tracking. Emits spring-animated `InteractionProgress` (press/hover/focus/drag) via context. All gestures run on UI thread — zero JS bridge crossings.                  |
-| `ShapeContainer` | Animates `borderRadius` between rest shape and interaction target shapes. Reads spatial interaction progress for spring-based corner morphing. Renders keyboard focus ring.               |
-| `StateLayer`     | Absolute-positioned overlay that tints based on interaction state. Opacity follows M3 state opacities: hover 8%, focus 10%, press 10%, drag 16%. Also renders disabled container overlay. |
+- `Pressable` ([doc](../building-blocks/pressable.md)): gesture tracking built on the gesture-handler v3 hooks (`useTapGesture`, `useHoverGesture`, `useLongPressGesture`). It emits spring-animated `InteractionProgress` (press/hover/focus/drag, split into `effects` and `spatial`) through context, and exposes the same values to a parent through `interactionRef`. Gesture callbacks run on the UI thread. It also handles web keyboard activation.
+- `Surface` ([doc](../building-blocks/surface.md)): animates corner radii between the rest shape and the `interactions.shapes` targets using spatial progress, and draws the keyboard focus ring (3dp outline, `secondary` color, 2dp offset; web only). It also clips content to the rounded shape.
+- `StateLayer` ([doc](../building-blocks/state-layer.md)): absolute-positioned overlay that tints based on interaction state. Opacity follows the M3 state opacities: hover 8%, focus 10%, press 10%, drag 16%. Also renders the disabled container overlay.
+
+For the spring tiers and why they are chosen, see [`docs/stack-playbook.md`](../stack-playbook.md) rather than this doc.
 
 ### How Interaction Flows
 
-1. User presses → RNGH tap gesture fires `onBegin` on UI thread
-2. `Pressable` spring-animates `press` progress from 0 → 1
-3. `ShapeContainer` reads spatial press progress, interpolates corners toward pressed shape
-4. `StateLayer` reads effects press progress, applies 10% opacity tint
+1. User presses → the tap gesture fires `onBegin` on the UI thread
+2. `Pressable` spring-animates `press` progress from 0 → 1 (both `effects` and `spatial`)
+3. `Surface` reads spatial press progress and interpolates corners toward the pressed shape
+4. `StateLayer` reads effects press progress and applies a 10% opacity tint
 5. User releases → progress springs back to 0
 
 No React re-renders occur during the interaction. All animation is driven by Reanimated SharedValues on the UI thread.
@@ -212,15 +214,15 @@ No React re-renders occur during the interaction. All animation is driven by Rea
 
 ## Shape Morphing
 
-Icon buttons animate their border radius during press interactions (the M3 "squish" effect).
+Icon buttons animate their border radius during press interactions (the M3 "squish" effect). `IconButton` passes the rest shape to `Surface` as `shape` and the pressed shape as `interactions.shapes.press`; `Surface` does the animating, including the spring from the old rest shape to the new one when `shape`, `size` or the selection changes.
 
 ### Rest Shape Resolution
 
-The rest shape is computed by `getIconButtonRestShapeToken(size, shape, selection)`:
+The rest shape is computed by the module-level helper `getIconButtonRestShapeToken(size, shape, selection)` in `icon-button.tsx`:
 
-| Configuration             | Rest Shape Token | dp Value                           |
-| ------------------------- | ---------------- | ---------------------------------- |
-| `rounded` (any size)      | `full`           | pill (capped at containerHeight/2) |
+| Configuration             | Rest Shape Token | dp Value                                  |
+| ------------------------- | ---------------- | ----------------------------------------- |
+| `rounded` (any size)      | `full`           | pill (`Surface` caps corners at height/2) |
 | `square` + `xsmall/small` | `medium`         | 12dp                               |
 | `square` + `medium`       | `large`          | 16dp                               |
 | `square` + `large/xlarge` | `xlarge`         | 28dp                               |
@@ -229,7 +231,7 @@ Selected toggle buttons invert the shape: `rounded` becomes `square` and vice ve
 
 ### Pressed Shape Targets
 
-The pressed shape is computed by `getIconButtonPressedShapeToken(size)`:
+The pressed shape is computed by the module-level helper `getIconButtonPressedShapeToken(size)`:
 
 | Size               | Pressed Shape Token | dp Value |
 | ------------------ | ------------------- | -------- |
@@ -239,7 +241,7 @@ The pressed shape is computed by `getIconButtonPressedShapeToken(size)`:
 
 ### ButtonGroup Suppression
 
-When used inside a `ButtonGroup`, the pressed shape morph is suppressed via `useButtonGroupItem().suppressCornerAnimation` to prevent adjacent button corners from fighting.
+When used inside a `ButtonGroup` (`react-native-material-design/ui/button-group`, a legacy component not yet rewritten to the compound pattern), `IconButton` reads `useButtonGroupItem()`. If `suppressCornerAnimation` is true, it omits `interactions` from `Surface`, so there is no pressed shape morph and adjacent button corners don't fight. The group's `connected` variant sets this flag.
 
 ---
 
@@ -247,14 +249,14 @@ When used inside a `ButtonGroup`, the pressed shape morph is suppressed via `use
 
 The state layer color depends on variant and selection state:
 
-| Variant    | None / Unselected      | Selected           |
-| ---------- | ---------------------- | ------------------ |
-| `filled`   | `onPrimary` / `onSVar` | `onPrimary`        |
-| `tonal`    | `onSecondaryContainer` | `onSecondary`      |
-| `outlined` | `onSurfaceVariant`     | `inverseOnSurface` |
-| `standard` | `onSurfaceVariant`     | `primary`          |
+| Variant    | None (non-toggle)      | Unselected             | Selected           |
+| ---------- | ---------------------- | ---------------------- | ------------------ |
+| `filled`   | `onPrimary`            | `onSurfaceVariant`     | `onPrimary`        |
+| `tonal`    | `onSecondaryContainer` | `onSecondaryContainer` | `onSecondary`      |
+| `outlined` | `onSurfaceVariant`     | `onSurfaceVariant`     | `inverseOnSurface` |
+| `standard` | `onSurfaceVariant`     | `onSurfaceVariant`     | `primary`          |
 
-For non-toggle buttons (`selection = 'none'`), filled uses `onPrimary` and tonal uses `onSecondaryContainer`. For toggle unselected, filled uses `onSurfaceVariant` and tonal uses `onSecondaryContainer`.
+The color is chosen by the module-level helper `getIconButtonStateLayerColor(variant, selection)` and passed to `StateLayer`.
 
 State layer opacities follow the M3 system tokens: hover 8% (`theme.state.hover`), focus 10% (`theme.state.focus`), press 10% (`theme.state.pressed`), drag 16% (`theme.state.dragged`).
 
@@ -292,7 +294,7 @@ A `__DEV__` warning fires when `tooltip` is omitted.
 
 - `accessibilityRole="button"` — always, even for toggle buttons (`"togglebutton"` has no native equivalent on iOS/Android and silently falls back to a plain View, losing button semantics)
 - `accessibilityState.disabled` — reflects the `disabled` prop
-- `accessibilityState.selected` — set when toggle is active, reflecting current selection
+- `accessibilityState.selected` — set when toggle is active, reflecting current selection, on all platforms. Unlike `Button`, `IconButton` does not yet use `checked` on native or `aria-pressed` on web.
 - `IconButtonIcon` is hidden from the accessibility tree (`importantForAccessibility="no"`) so screen readers don't announce the icon glyph name as a separate element alongside the button label
 
 ### Touch Targets
@@ -305,9 +307,11 @@ Minimum 48dp touch target ensured via `minWidth`/`minHeight` on the root:
 
 ### Keyboard Navigation (Web)
 
-- **Tab** navigates to the button (`tabIndex={0}`; disabled buttons get `tabIndex={-1}`)
-- **Space / Enter** activates the button. A shared-value guard prevents the double-fire issue where browsers generate a synthetic click after `keyup` on `role="button"` elements.
-- **Focus ring** is rendered by `ShapeContainer` as a 3dp `secondary`-colored outline with 2dp offset. The browser's native focus outline is suppressed (set to `transparent`, not `none`, so Windows High Contrast mode can still override it).
+All of this lives in `Pressable` and `Surface`; `IconButton` adds nothing of its own.
+
+- **Tab** navigates to the button (`Pressable` sets `tabIndex={0}`; disabled buttons get `tabIndex={-1}`)
+- **Space / Enter** activates the button. A shared-value guard in `Pressable` prevents the double-fire issue where browsers generate a synthetic click after `keyup` on `role="button"` elements.
+- **Focus ring** is rendered by `Surface` as a 3dp `secondary`-colored outline with 2dp offset. The browser's native focus outline is suppressed (set to `transparent`, not `none`, so Windows High Contrast mode can still override it).
 
 ### Dev Warnings
 
@@ -341,7 +345,7 @@ This activates the matching variant styles from the `root`, `content`, and `icon
 | Prop                        | Target                                      |
 | --------------------------- | ------------------------------------------- |
 | `style`                     | Root `Pressable` wrapper                    |
-| `containerStyle`            | Inner `ShapeContainer` (the visible button) |
+| `containerStyle`            | Inner `Surface` (the visible button)        |
 | `style` on `IconButtonIcon` | Individual icon sub-component               |
 
 ---
@@ -379,22 +383,25 @@ export type { IconButtonSelection };
 | Aspect               | Button                                  | IconButton                                   |
 | -------------------- | --------------------------------------- | -------------------------------------------- |
 | Sub-components       | `ButtonIcon` + `ButtonLabel`            | `IconButtonIcon` only                        |
-| Elevation            | `ElevationContainer` with hover lift    | No elevation layer                           |
+| Elevation            | `Surface` `elevation` with hover lift   | None (no `elevation` passed to `Surface`)    |
 | Variants             | filled, elevated, tonal, outlined, text | filled, outlined, standard, tonal            |
 | Width                | N/A (content-driven)                    | narrow / regular / wide (padding-controlled) |
 | Touch target         | `hitSlop` on smaller sizes              | `minWidth`/`minHeight` on root               |
-| `restShape` override | Supported                               | Not yet supported                            |
-| `interactionShapes`  | Supported (pass `{}` to disable)        | Not yet supported                            |
+| `restShape` override | Supported                               | Not supported                                |
+| `interactionShapes`  | Supported (pass `{}` to disable)        | Not supported                                |
+| Toggle a11y state    | `checked` (native), `aria-pressed` (web) | `selected`                                  |
 | `React.memo`         | Wrapped                                 | Not wrapped                                  |
 
 ---
 
 ## Usage Examples
 
+All examples assume `import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';`.
+
 ### Basic Variants
 
 ```tsx
-<IconButton variant="filled" onPress={handleClose} accessibilityLabel="Close">
+<IconButton variant="filled" onPress={handleClose} tooltip="Close" accessibilityLabel="Close">
   <IconButtonIcon name="close" />
 </IconButton>
 
@@ -415,14 +422,14 @@ export type { IconButtonSelection };
 
 ```tsx
 // Uncontrolled
-<IconButton toggle defaultSelected={false} variant="filled" accessibilityLabel="Favorite">
-  <IconButtonIcon name="favorite_border" selectedName="favorite" />
+<IconButton toggle defaultSelected={false} variant="filled" tooltip="Bookmark" accessibilityLabel="Bookmark">
+  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 
 // Controlled
-<IconButton toggle selected={isFavorite} onSelectedChange={setIsFavorite}
-  variant="outlined" accessibilityLabel="Favorite">
-  <IconButtonIcon name="favorite_border" selectedName="favorite" />
+<IconButton toggle selected={isBookmarked} onSelectedChange={setIsBookmarked}
+  variant="outlined" tooltip="Bookmark" accessibilityLabel="Bookmark">
+  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 ```
 
@@ -449,15 +456,19 @@ export type { IconButtonSelection };
 ### Inside ButtonGroup
 
 ```tsx
+import { ButtonGroup } from 'react-native-material-design/ui/button-group';
+
 <ButtonGroup>
-  <IconButton variant="outlined" accessibilityLabel="Bold">
+  <IconButton variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
     <IconButtonIcon name="format_bold" />
   </IconButton>
-  <IconButton variant="outlined" accessibilityLabel="Italic">
+  <IconButton variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
     <IconButtonIcon name="format_italic" />
   </IconButton>
-  <IconButton variant="outlined" accessibilityLabel="Underline">
+  <IconButton variant="outlined" tooltip="Underline" accessibilityLabel="Underline">
     <IconButtonIcon name="format_underlined" />
   </IconButton>
 </ButtonGroup>
 ```
+
+<!-- docs-sync: 2d3a54f46972 -->

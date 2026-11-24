@@ -2,7 +2,9 @@
 
 > M3 Buttons prompt most actions in a UI. This document describes the library's `Button` implementation, its API surface, internal architecture, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/button.tsx`](../src/components/ui/button.tsx)
+Source: [`src/components/ui/button.tsx`](../../src/components/ui/button.tsx) · Example screen: [`example/app/components/buttons.tsx`](../../example/app/components/buttons.tsx) · Local spec: [`docs/spec/components/buttons.md`](../spec/components/buttons.md)
+
+Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`context-and-hooks`](../building-blocks/context-and-hooks.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
 
 M3 Spec: [Overview](https://m3.material.io/components/buttons/overview) · [Specs](https://m3.material.io/components/buttons/specs) · [Guidelines](https://m3.material.io/components/buttons/guidelines) · [Accessibility](https://m3.material.io/components/buttons/accessibility)
 
@@ -21,7 +23,7 @@ import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui
 </Button>;
 ```
 
-State flows from `Button` to sub-components via React Context (`createComponentContext`). Sub-components call `useButton()` to read parent state — no prop injection or `cloneElement`.
+State flows from `Button` to sub-components via React Context (`createComponentContext`, see [context-and-hooks](../building-blocks/context-and-hooks.md)). Sub-components call `useButton()` to read parent state — no prop injection or `cloneElement`. `Button`, `ButtonIcon` and `ButtonLabel` are each wrapped in `React.memo`.
 
 ### Sub-components
 
@@ -53,19 +55,19 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 | `size`              | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'`    | `'small'`   | Size tier — controls padding, gap, typography, corner radii            |
 | `shape`             | `'rounded' \| 'square'`                                     | `'rounded'` | Shape style — pill or size-dependent corner radius                     |
 | `disabled`          | `boolean`                                                   | `false`     | Disables press events, dims content, removes elevation                 |
-| `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Not supported on `'text'` variant |
+| `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Ignored on `'text'` variant (dev warning) |
 | `selected`          | `boolean`                                                   | —           | Controlled selected state (only when `toggle={true}`)                  |
 | `defaultSelected`   | `boolean`                                                   | `false`     | Initial selected state for uncontrolled toggle                         |
 | `onSelectedChange`  | `(selected: boolean) => void`                               | —           | Called when toggle state changes                                       |
-| `restShape`         | `ShapeSpec`                                                 | auto        | Override the rest (unpressed) shape token or value                     |
+| `restShape`         | `ShapeSpec`                                                 | auto        | Override the rest (unpressed) shape: a shape token or a per-corner object |
 | `interactionShapes` | `InteractionShapes`                                         | auto        | Override per-interaction target shapes. Pass `{}` to disable morphing  |
 | `elevation`         | `ElevationLevel \| SharedValue<number>`                     | auto        | Elevation level (0–5). SharedValue enables smooth animation            |
 | `style`             | `StyleProp<ViewStyle>`                                      | —           | Style applied to the root Pressable                                    |
-| `containerStyle`    | `StyleProp<ViewStyle>`                                      | —           | Style for the inner ShapeContainer                                     |
+| `containerStyle`    | `StyleProp<ViewStyle>`                                      | —           | Style for the inner Surface (the visible button)                       |
 | `accessibilityHint` | `string`                                                    | —           | Additional context for screen readers                                  |
 | `onPress`           | `(e: TapEvent) => void`                                     | —           | Press callback                                                         |
 
-Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`).
+`ButtonProps` extends `Omit<PressableProps, 'disabled' | 'style'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `Button` sets `speed="fast"` before spreading, so a consumer `speed` overrides it. The `elevation` default is level 1 for `elevated` and 0 otherwise, and a disabled `elevated` button defaults to 0.
 
 ### ButtonIconProps
 
@@ -136,7 +138,7 @@ When `toggle` is active and selection is `'selected'`, the shape **inverts**: ro
 
 ## Toggle Mode
 
-Toggle mode turns the button into a binary selection control. Enable with `toggle={true}`.
+Toggle mode turns the button into a binary selection control. Enable with `toggle={true}`. It is not supported on the `text` variant: a `__DEV__` warning fires and toggle is ignored, so selection stays `'none'`.
 
 ### Controlled vs Uncontrolled
 
@@ -145,14 +147,14 @@ Powered by `useControllableState`, toggle supports both patterns:
 ```tsx
 // Uncontrolled — manages its own state
 <Button toggle defaultSelected={false}>
-  <ButtonIcon name="favorite" selectedName="favorite_filled" />
-  <ButtonLabel>Like</ButtonLabel>
+  <ButtonIcon name="bookmark_add" selectedName="bookmark_added" />
+  <ButtonLabel>Save</ButtonLabel>
 </Button>
 
 // Controlled — parent manages state
-<Button toggle selected={isLiked} onSelectedChange={setIsLiked}>
-  <ButtonIcon name="favorite" selectedName="favorite_filled" />
-  <ButtonLabel>Like</ButtonLabel>
+<Button toggle selected={isSaved} onSelectedChange={setIsSaved}>
+  <ButtonIcon name="bookmark_add" selectedName="bookmark_added" />
+  <ButtonLabel>Save</ButtonLabel>
 </Button>
 ```
 
@@ -183,30 +185,30 @@ The Button renders this component tree:
 
 ```
 Pressable                       ← gesture handling, interaction progress context
-  └─ ElevationContainer         ← shadow rendering, hover elevation animation
-      └─ ShapeContainer         ← animated border radius (shape morphing)
-          ├─ StateLayer          ← interaction feedback overlay (press/hover/focus tint)
-          └─ ButtonProvider      ← Button context (size, variant, selection, disabled)
-              ├─ ButtonIcon      ← auto-sized icon
-              └─ ButtonLabel     ← auto-typed text label
+  └─ Surface                    ← animated corner radii (shape morphing), elevation shadow, focus ring
+      ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
+      └─ ButtonProvider          ← Button context (size, shape, variant, selection, disabled)
+          ├─ ButtonIcon          ← auto-sized icon
+          └─ ButtonLabel         ← auto-typed text label
 ```
+
+`Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
 
 ### Building Block Responsibilities
 
-| Component            | What It Does                                                                                                                                                                                                                      |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Pressable`          | RNGH-based gesture tracking. Emits spring-animated `InteractionProgress` (press/hover/focus/drag) via context. All gestures run on UI thread — zero JS bridge crossings for interaction state.                                    |
-| `ElevationContainer` | Renders platform shadows. Animates elevation level on hover (e.g., level 1→2 for elevated variant). Reads interaction progress from Pressable context.                                                                            |
-| `ShapeContainer`     | Animates `borderRadius` between rest shape and interaction target shapes. Reads spatial interaction progress for spring-based corner morphing. Also renders the keyboard focus ring (3dp outline, `secondary` color, 2dp offset). |
-| `StateLayer`         | Absolute-positioned overlay that tints based on interaction state. Opacity follows M3 state opacities: hover 8%, focus 10%, press 10%, drag 16%. Also renders disabled container overlay.                                         |
+- `Pressable` ([doc](../building-blocks/pressable.md)): gesture tracking built on the gesture-handler v3 hooks (`useTapGesture`, `useHoverGesture`, `useLongPressGesture`). It emits spring-animated `InteractionProgress` (press/hover/focus/drag, split into `effects` and `spatial`) through context, and exposes the same values to a parent through `interactionRef`. Gesture callbacks run on the UI thread. It also handles web keyboard activation.
+- `Surface` ([doc](../building-blocks/surface.md)): renders two views, an outer one that casts the platform shadow and an inner one that clips content. Both animate the same corner radii. It morphs corners between the rest shape and the `interactions.shapes` targets using spatial progress, blends `interactions.elevations` using effects progress, and draws the keyboard focus ring (3dp outline, `secondary` color, 2dp offset; web only).
+- `StateLayer` ([doc](../building-blocks/state-layer.md)): absolute-positioned overlay that tints based on interaction state. Opacity follows the M3 state opacities: hover 8%, focus 10%, press 10%, drag 16%. Also renders the disabled container overlay.
+
+For the spring tiers and why they are chosen, see [`docs/stack-playbook.md`](../stack-playbook.md) rather than this doc.
 
 ### How Interaction Flows
 
-1. User presses → RNGH tap gesture fires `onBegin` on UI thread
-2. `Pressable` spring-animates `press` progress from 0 → 1
-3. `ShapeContainer` reads spatial press progress, interpolates corners toward pressed shape
-4. `StateLayer` reads effects press progress, applies 10% opacity tint
-5. `ElevationContainer` reads effects hover progress (if configured), interpolates elevation
+1. User presses → the tap gesture fires `onBegin` on the UI thread
+2. `Pressable` spring-animates `press` progress from 0 → 1 (both `effects` and `spatial`)
+3. `Surface` reads spatial press progress and interpolates corners toward the pressed shape
+4. `StateLayer` reads effects press progress and applies a 10% opacity tint
+5. `Surface` reads effects hover progress (and press progress for `elevated`) and interpolates elevation per `interactions.elevations`
 6. User releases → progress springs back to 0
 
 No React re-renders occur during the interaction. All animation is driven by Reanimated SharedValues on the UI thread.
@@ -215,15 +217,15 @@ No React re-renders occur during the interaction. All animation is driven by Rea
 
 ## Shape Morphing
 
-Buttons animate their border radius during press interactions (the M3 "squish" effect).
+Buttons animate their border radius during press interactions (the M3 "squish" effect). `Button` passes the rest shape to `Surface` as `shape` and the pressed shape as `interactions.shapes.press`; `Surface` does the animating. When `shape`, `size` or the selection changes, `Surface` springs from the old rest shape to the new one.
 
 ### Rest Shape Resolution
 
-The rest shape is computed by `getRestShapeToken(size, shape, selection)`:
+The rest shape is computed by the module-level helper `getRestShapeToken(size, shape, selection)` in `button.tsx`:
 
-| Configuration             | Rest Shape Token | dp Value                           |
-| ------------------------- | ---------------- | ---------------------------------- |
-| `rounded` (any size)      | `full`           | pill (capped at containerHeight/2) |
+| Configuration             | Rest Shape Token | dp Value                                       |
+| ------------------------- | ---------------- | ---------------------------------------------- |
+| `rounded` (any size)      | `full`           | pill (`Surface` caps corners at height/2)      |
 | `square` + `xsmall/small` | `medium`         | 12dp                               |
 | `square` + `medium`       | `large`          | 16dp                               |
 | `square` + `large/xlarge` | `xlarge`         | 28dp                               |
@@ -232,7 +234,7 @@ Selected toggle buttons invert the shape: `rounded` becomes `square` and vice ve
 
 ### Pressed Shape Targets
 
-The pressed shape is computed by `getPressedShapeToken(size)`:
+The pressed shape is computed by the module-level helper `getPressedShapeToken(size)`:
 
 | Size               | Pressed Shape Token | dp Value |
 | ------------------ | ------------------- | -------- |
@@ -246,10 +248,10 @@ The pressed shape is computed by `getPressedShapeToken(size)`:
 // Custom rest shape
 <Button restShape="medium">...</Button>
 
-// Custom press shape
+// Custom press and hover shapes
 <Button interactionShapes={{ press: 'small', hover: 'large' }}>...</Button>
 
-// Disable all shape morphing (e.g., inside ButtonGroup)
+// Disable all shape morphing
 <Button interactionShapes={{}}>...</Button>
 ```
 
@@ -307,9 +309,11 @@ Consumer-supplied `hitSlop` overrides these defaults — the library never fight
 
 ### Keyboard Navigation (Web)
 
-- **Tab** navigates to the button (`tabIndex={0}`; disabled buttons get `tabIndex={-1}`)
-- **Space / Enter** activates the button. A shared-value guard prevents the double-fire issue where browsers generate a synthetic click after `keyup` on `role="button"` elements.
-- **Focus ring** is rendered by `ShapeContainer` as a 3dp `secondary`-colored outline with 2dp offset. The browser's native focus outline is suppressed (set to `transparent`, not `none`, so Windows High Contrast mode can still override it).
+All of this lives in `Pressable` and `Surface`; `Button` adds nothing of its own.
+
+- **Tab** navigates to the button (`Pressable` sets `tabIndex={0}`; disabled buttons get `tabIndex={-1}`)
+- **Space / Enter** activates the button. A shared-value guard in `Pressable` prevents the double-fire issue where browsers generate a synthetic click after `keyup` on `role="button"` elements.
+- **Focus ring** is rendered by `Surface` as a 3dp `secondary`-colored outline with 2dp offset. The browser's native focus outline is suppressed (set to `transparent`, not `none`, so Windows High Contrast mode can still override it).
 
 ### Dev Warnings
 
@@ -327,10 +331,14 @@ In `__DEV__` mode, warnings fire for:
 
 ### Unistyles Variants
 
-The stylesheet uses unistyles variants for conditional styling. All three components (`Button`, `ButtonIcon`, `ButtonLabel`) call `useVariants` with the same complete set of axes:
+The stylesheet uses unistyles variants for conditional styling. `Button` and `ButtonIcon` call `useVariants` with the full set of axes, and `ButtonLabel` calls it without `size` (it only reads `label`, which has no size axis; typography comes from the size lookup tables):
 
 ```tsx
+// Button, ButtonIcon
 styles.useVariants({ size, variant, selection, disabled });
+
+// ButtonLabel
+styles.useVariants({ variant, selection, disabled });
 ```
 
 This activates the matching variant styles from the `container` and `label` style definitions. Compound variants handle cross-variant combinations (e.g., outlined border width scaling with size, toggle selection colors).
@@ -344,7 +352,7 @@ The `styles.label` object is shared between `ButtonIcon` and `ButtonLabel`. It c
 | Prop                                    | Target                                      |
 | --------------------------------------- | ------------------------------------------- |
 | `style`                                 | Root `Pressable` wrapper                    |
-| `containerStyle`                        | Inner `ShapeContainer` (the visible button) |
+| `containerStyle`                        | Inner `Surface` (the visible button)        |
 | `style` on `ButtonIcon` / `ButtonLabel` | Individual sub-component                    |
 
 ---
@@ -356,8 +364,7 @@ The `styles.label` object is shared between `ButtonIcon` and `ButtonLabel`. It c
 export { Button, ButtonIcon, ButtonLabel };
 
 // Context hook — allows custom sub-components to read parent Button state.
-// Used by ButtonGroup and SplitButton to access variant/size/selection from
-// an ancestor Button. Returns { size, shape, variant, selection, disabled }.
+// Returns { size, shape, variant, selection, disabled } and throws outside a Button.
 export { useButton };
 
 // Types
@@ -372,6 +379,8 @@ export type { ButtonSelection };
 ---
 
 ## Usage Examples
+
+All examples assume `import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';`.
 
 ### Basic Variants
 
@@ -402,7 +411,7 @@ export type { ButtonSelection };
 
 ```tsx
 <Button toggle defaultSelected={false} variant="outlined">
-  <ButtonIcon name="bookmark_border" selectedName="bookmark" />
+  <ButtonIcon name="bookmark_add" selectedName="bookmark_added" />
   <ButtonLabel>Save</ButtonLabel>
 </Button>
 ```
@@ -416,7 +425,7 @@ export type { ButtonSelection };
 </Button>
 ```
 
-### Custom Shape Override (e.g., in ButtonGroup)
+### Custom Shape Override
 
 ```tsx
 <Button restShape="medium" interactionShapes={{}}>
@@ -427,9 +436,13 @@ export type { ButtonSelection };
 ### Animated Elevation
 
 ```tsx
+import { useSharedValue } from 'react-native-reanimated';
+
 const elevation = useSharedValue(1);
 
 <Button variant="elevated" elevation={elevation}>
   <ButtonLabel>Hoverable</ButtonLabel>
 </Button>;
 ```
+
+<!-- docs-sync: 386d35b3eaa8 -->
