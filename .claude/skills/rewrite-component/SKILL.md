@@ -45,7 +45,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 3. Remove the component's line from `scripts/legacy-components.txt` (the checker fails on a clean file that is still listed). Update the "Five components follow the standard today" sentence and list in `.claude/rules/components.md` to match.
 4. Run `bun run verify`. A failing check stops the work and is reported as a blocker. Read the log in `logs/tooling/` instead of re-running.
 5. Update `docs/components/<name>.md` (create it from the structure of `docs/components/button.md` if it does not exist) so it describes the new API, not the old one.
-6. Update the example screen `example/app/components/<example>.tsx`: the `schema` covers every public prop, variant and size, and icon-only demos carry an `accessibilityLabel`. (When `/new-demo` exists it takes over this step.)
+6. Update the example screen by following `.claude/skills/new-demo/SKILL.md` for this component, in this session: the `schema` covers every public prop, variant and size of the new API, and icon-only demos carry an `accessibilityLabel`. The plan above must include that skill's plan section for the screen (schema, preview, registration), so one yes covers both. Run its `demo-reviewer` step as well.
 7. Run the `component-reviewer` agent on the rewritten file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what belongs to this component.
 
 ## 4. Report

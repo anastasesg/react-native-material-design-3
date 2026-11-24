@@ -39,7 +39,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 
 1. Write `src/components/ui/<name>.tsx` in the file shape `components.md` defines, starting with the five-line M3 spec link block. Do not add the file to `scripts/legacy-components.txt`.
 2. Write `docs/components/<name>.md`, following the structure of `docs/components/button.md` (composition pattern, props, variants, internal architecture, state layer, accessibility, styling, exports, usage examples).
-3. Add the example screen `example/app/components/<example>.tsx` following `example/app/components/buttons.tsx` (`DemoPage`, a `schema` that covers every public prop, variant and size, `useConfig`). Register it in `SCREENS` in `example/app/components/_layout.tsx` and on the landing page `example/app/components/index.tsx`. Icon-only demos carry an `accessibilityLabel`. (When `/new-demo` exists it takes over this step.)
+3. Add the example screen by following `.claude/skills/new-demo/SKILL.md` for this component, in this session: read the example rule, build the screen from `example/app/components/buttons.tsx`, register it in `SCREENS` and `SECTIONS`. The plan above must include that skill's plan section for the screen (schema, preview, registration), so one yes covers both. Run its `demo-reviewer` step as well.
 4. Run `bun run verify` and read the log on failure (`logs/tooling/`). A failing check stops the work and is reported as a blocker, whoever caused it.
 5. Run the `component-reviewer` agent on the new file (`model: "sonnet"`), read `logs/audits/<name>/review.md`, and fix what it finds that belongs to this component.
 

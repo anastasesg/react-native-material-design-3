@@ -8,6 +8,7 @@
       "Bash(bun run build)",
       "Bash(bun run verify)",
       "Bash(bun run check:components)",
+      "Bash(bun run check:demos)",
       "Bash(bash scripts/*.sh:*)",
       "Bash(rg:*)",
       "Bash(fd:*)",
