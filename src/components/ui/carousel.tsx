@@ -39,12 +39,7 @@ const LABEL_HIDE_THRESHOLD = 120;
 // =============================================================================
 
 type CarouselLayout =
-  | 'hero'
-  | 'center-aligned-hero'
-  | 'uncontained'
-  | 'full-screen'
-  | 'uncontained-multi-aspect'
-  | 'multi-browse';
+  'hero' | 'center-aligned-hero' | 'uncontained' | 'full-screen' | 'uncontained-multi-aspect' | 'multi-browse';
 
 type CarouselProps = {
   layout?: CarouselLayout;

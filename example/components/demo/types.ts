@@ -59,14 +59,7 @@ export type CustomField = {
 };
 
 export type ConfigField =
-  | SelectField
-  | SwitchField
-  | TextField
-  | SliderField
-  | NumberField
-  | ColorField
-  | ActionField
-  | CustomField;
+  SelectField | SwitchField | TextField | SliderField | NumberField | ColorField | ActionField | CustomField;
 
 export type ConfigSchema = Record<string, ConfigField>;
 

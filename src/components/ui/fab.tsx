@@ -38,8 +38,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './tooltips';
  * - `'large'`  — 96×96dp
  */
 type FABSize =
-  /** @deprecated M3 Expressive: "Not recommended — use a larger size." */
-  'small' | 'regular' | 'medium' | 'large';
+
+    /** @deprecated M3 Expressive: "Not recommended — use a larger size." */
+    'small' | 'regular' | 'medium' | 'large';
 
 /**
  * M3 FAB color styles. Each determines the container, icon, and state layer colors.
@@ -58,14 +59,15 @@ type FABSize =
  * | surface            | surfaceContainerHigh    | primary                 | primary                |
  */
 type FABColorStyle =
-  | 'primaryContainer'
-  | 'secondaryContainer'
-  | 'tertiaryContainer'
-  | 'primary'
-  | 'secondary'
-  | 'tertiary'
-  /** @deprecated M3 Expressive: "No longer recommended." Use a container variant instead. */
-  | 'surface';
+
+    | 'primaryContainer'
+    | 'secondaryContainer'
+    | 'tertiaryContainer'
+    | 'primary'
+    | 'secondary'
+    | 'tertiary'
+    /** @deprecated M3 Expressive: "No longer recommended." Use a container variant instead. */
+    | 'surface';
 
 /** Icon dp size per FAB size (M3 spec: small 24dp, regular 24dp, medium 28dp, large 36dp). */
 const FAB_ICON_SIZE: Record<FABSize, number> = { small: 24, regular: 24, medium: 28, large: 36 };
