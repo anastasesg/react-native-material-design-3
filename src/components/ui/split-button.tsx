@@ -9,29 +9,15 @@ import { Platform, type StyleProp, View, type ViewProps, type ViewStyle } from '
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
-import { StateLayer } from '@/components/custom/state-layer';
-import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { Icon, type IconProps } from '@/components/ui/icon';
-import { Text, type TextProps, type TextSize, type TextVariant } from '@/components/ui/text';
+import type { TapEvent } from '@/components/custom/pressable';
+import type { ShapeToken } from '@/components/custom/surface';
+import { Button, ButtonIcon, type ButtonProps } from '@/components/ui/button';
+import type { IconProps } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
-import type { ElevationLevel } from '@/theme/elevation';
-import type { Scheme } from '@/theme/scheme';
 import { createComponentContext } from '@/utilities/create-component-context';
-
-// ---------------------------------------------------------------------------
-// Internal context — shared between SplitButton and its sub-components
-// ---------------------------------------------------------------------------
-
-/** @internal State passed from SplitButton to its sub-components via context. */
-type SplitButtonCtx = {
-  size: SplitButtonSize;
-  variant: SplitButtonVariant;
-  disabled: boolean;
-};
-
-const [SplitButtonProvider, useSplitButton] = createComponentContext<SplitButtonCtx>('SplitButton');
+import { Defaults } from '@/utilities/defaults';
+import { type Edges, EdgesAmbient, seamInteractions } from '@/utilities/edges';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -72,15 +58,25 @@ type SplitButtonProps = Omit<ViewProps, 'style'> & {
 };
 
 // ---------------------------------------------------------------------------
-// Shape resolution helpers
+// Internal context — shared between SplitButton and its sub-components
+// ---------------------------------------------------------------------------
+
+/** @internal State passed from SplitButton to its sub-components via context. */
+type SplitButtonCtx = {
+  size: SplitButtonSize;
+  variant: SplitButtonVariant;
+  disabled: boolean;
+};
+
+const [SplitButtonProvider, useSplitButton] = createComponentContext<SplitButtonCtx>('SplitButton');
+
+// ---------------------------------------------------------------------------
+// Seam helpers
 // ---------------------------------------------------------------------------
 
 /**
- * Computes the inner corner shape token at rest for the split seam.
- *
- * The inner corners (where leading and trailing halves meet) use smaller
- * radii than the outer corners ('full'), creating the visual "split" effect.
- * Larger sizes get proportionally larger inner corners.
+ * Inner corner token at rest. The inner corners (where the halves meet) are smaller than the outer
+ * pill corners, which creates the "split" effect. Larger sizes get larger inner corners.
  */
 function getSplitInnerRestToken(size: SplitButtonSize): ShapeToken {
   if (size === 'large') return 'small';
@@ -89,11 +85,8 @@ function getSplitInnerRestToken(size: SplitButtonSize): ShapeToken {
 }
 
 /**
- * Computes the inner corner shape token when pressed.
- *
- * During a press interaction, inner corners round outward (toward larger radii),
- * creating the M3 "squish" effect at the split seam. This mirrors the
- * press shape morph behavior of {@link Button}.
+ * Inner corner token on press, hover and focus. The inner corners round outward, the same squish
+ * {@link Button} applies to all four corners.
  */
 function getSplitInnerPressedToken(size: SplitButtonSize): ShapeToken {
   if (size === 'xsmall') return 'small';
@@ -101,11 +94,26 @@ function getSplitInnerPressedToken(size: SplitButtonSize): ShapeToken {
   return 'medium';
 }
 
+/**
+ * The `Edges` a half provides to its `Button`. The leading half touches the trailing one on its end
+ * side, the trailing half on its start side, and logical sides keep RTL working. Split halves morph
+ * on hover and focus as well as press, per the M3 spec. When the trailing half is open, its inner
+ * corner is `full` in every state, which makes a complete pill.
+ */
+function splitEdges(side: 'leading' | 'trailing', size: SplitButtonSize, open: boolean): Edges {
+  const rest = open ? 'full' : getSplitInnerRestToken(size);
+  const pressed = open ? 'full' : getSplitInnerPressedToken(size);
+  return {
+    seam: side === 'leading' ? { end: true } : { start: true },
+    inner: { rest, press: pressed, hover: pressed, focus: pressed },
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Size token tables (from M3 spec)
 // ---------------------------------------------------------------------------
 
-/** Trailing button chevron icon size per size (dp). */
+/** Trailing chevron icon size per size (dp). */
 const TRAILING_ICON_SIZE: Record<SplitButtonSize, number> = {
   xsmall: 22,
   small: 22,
@@ -114,80 +122,33 @@ const TRAILING_ICON_SIZE: Record<SplitButtonSize, number> = {
   xlarge: 50,
 };
 
-/** Leading icon size per size (dp) — matches Button's BUTTON_ICON_SIZE table. */
-const LEADING_ICON_SIZE: Record<SplitButtonSize, number> = {
-  xsmall: 20,
-  small: 20,
-  medium: 24,
-  large: 32,
-  xlarge: 40,
-};
-
-/** Label typography variant per size — matches Button's BUTTON_TEXT_VARIANT table. */
-const LABEL_TEXT_VARIANT: Record<SplitButtonSize, TextVariant> = {
-  xsmall: 'label',
-  small: 'label',
-  medium: 'title',
-  large: 'headline',
-  xlarge: 'headline',
-};
-
-/** Label typography size per size — matches Button's BUTTON_TEXT_SIZE table. */
-const LABEL_TEXT_SIZE: Record<SplitButtonSize, TextSize> = {
-  xsmall: 'large',
-  small: 'large',
-  medium: 'medium',
-  large: 'small',
-  xlarge: 'large',
-};
-
 /**
- * Returns the M3 state layer color for a given variant.
- *
- * Unlike {@link Button}, split buttons have no toggle/selection state,
- * so the mapping is simpler — one color per variant:
- *
- *   Variant   | State layer color
- *   ----------|------------------
- *   filled    | onPrimary
- *   elevated  | primary
- *   tonal     | onSecondaryContainer
- *   outlined  | onSurfaceVariant
+ * Leading half padding. The outer (start) side is the pill end and needs more padding than the inner
+ * (end) side. No vertical padding: `minHeight` sets the height, as in the M3 split button spec.
  */
-function getSplitButtonStateLayerColor(variant: SplitButtonVariant): keyof Scheme {
-  if (variant === 'filled') return 'onPrimary';
-  if (variant === 'tonal') return 'onSecondaryContainer';
-  if (variant === 'outlined') return 'onSurfaceVariant';
-  return 'primary'; // elevated
-}
+const LEADING_CONTAINER: Record<SplitButtonSize, ViewStyle> = {
+  xsmall: { paddingStart: 12, paddingEnd: 10, paddingVertical: 0 },
+  small: { paddingStart: 16, paddingEnd: 12, paddingVertical: 0 },
+  medium: { paddingStart: 24, paddingEnd: 24, paddingVertical: 0 },
+  large: { paddingStart: 48, paddingEnd: 48, paddingVertical: 0 },
+  xlarge: { paddingStart: 64, paddingEnd: 64, paddingVertical: 0 },
+};
 
 /**
- * M3 disabled container overlay opacity for non-outlined variants.
- * Differs from the system default `theme.state.disabledContainer` (0.12).
+ * Trailing half padding. Symmetric, and slightly more than half the chevron size to give the M3
+ * proportions.
  */
-const SPLIT_BUTTON_DISABLED_CONTAINER_OPACITY = 0.1;
-
-/** M3 filled/tonal: hover lifts from level 0 → level 1. */
-const SURFACE_HOVER: SurfaceInteractions['elevations'] = { hover: 1 };
-/** M3 elevated: hover lifts from level 1 → level 2, press stays at level 1. */
-const ELEVATED_HOVER: SurfaceInteractions['elevations'] = { hover: 2, press: 1 };
-
-/** Resolves elevation level and interaction elevations for a given variant + disabled state. */
-function resolveElevation(variant: SplitButtonVariant, disabled: boolean) {
-  const level: ElevationLevel = variant === 'elevated' && !disabled ? 1 : 0;
-  const interactions = !disabled
-    ? variant === 'elevated'
-      ? ELEVATED_HOVER
-      : variant === 'filled' || variant === 'tonal'
-        ? SURFACE_HOVER
-        : undefined
-    : undefined;
-  return { level, interactions };
-}
+const TRAILING_CONTAINER: Record<SplitButtonSize, ViewStyle> = {
+  xsmall: { paddingHorizontal: 13, paddingVertical: 0 },
+  small: { paddingHorizontal: 13, paddingVertical: 0 },
+  medium: { paddingHorizontal: 15, paddingVertical: 0 },
+  large: { paddingHorizontal: 29, paddingVertical: 0 },
+  xlarge: { paddingHorizontal: 43, paddingVertical: 0 },
+};
 
 /**
- * Vertical hitSlop to extend touch target to the M3-required 48dp minimum
- * for smaller sizes. Each half gets its own hitSlop.
+ * Vertical-only hit slop that extends each half to the 48dp minimum touch target. `Button`'s numeric
+ * hit slop would also extend sideways, so the two halves' touch areas would overlap across the 2dp gap.
  */
 const TOUCH_TARGET_HIT_SLOP: Partial<Record<SplitButtonSize, { top: number; bottom: number }>> = {
   xsmall: { top: 8, bottom: 8 }, // (48 - 32) / 2
@@ -195,11 +156,8 @@ const TOUCH_TARGET_HIT_SLOP: Partial<Record<SplitButtonSize, { top: number; bott
 };
 
 /**
- * Menu icon vertical offset when not expanded (dp).
- *
- * The chevron icon sits slightly above center when pointing down (collapsed state)
- * for optical balance. When expanded (rotated 180°), the offset animates to 0
- * since the upward-pointing chevron looks centered without adjustment.
+ * Chevron vertical offset when collapsed (dp). The chevron sits slightly above center when pointing
+ * down for optical balance. When expanded (rotated 180°) the offset animates to 0.
  */
 const TRAILING_ICON_OFFSET: Record<SplitButtonSize, number> = {
   xsmall: -1,
@@ -217,46 +175,44 @@ const TRAILING_ICON_OFFSET: Record<SplitButtonSize, number> = {
  * M3 Split Button — a two-part action component with a primary action and a
  * secondary menu trigger.
  *
- * Unlike {@link Button}, the root element is a non-pressable `View` that lays
- * out two independently pressable halves side-by-side with a 2dp gap between them.
- * State (size, variant, disabled) flows to sub-components via context.
+ * The root is a non-pressable `View` that lays out two independently pressable
+ * halves side by side with a 2dp gap. Each half is a {@link Button}: the root sets
+ * `size` and `variant` for them through a `Defaults` ambient, and each half provides
+ * an `Edges` ambient that marks the seam. State (size, variant, disabled) also flows
+ * to the split sub-components through context.
  *
  * ## Composition
  *
  * Assemble using {@link SplitButtonLeading} (primary action) and
- * {@link SplitButtonTrailing} (menu trigger). Place {@link SplitButtonIcon}
- * and {@link SplitButtonLabel} inside the leading half.
+ * {@link SplitButtonTrailing} (menu trigger). Place {@link ButtonIcon}
+ * and {@link ButtonLabel} inside the leading half, as in a plain Button.
  *
- * ## Layer Stack
+ * ## Layer stack
  *
  * ```
- * View (root)                           ← non-pressable layout container
- *   ├─ Pressable                        ← leading half gesture handling
- *   │    └─ Surface              ← animated borderRadius + elevation shadow + focus ring
- *   │        ├─ StateLayer              ← press/hover/focus tint overlay
- *   │        ├─ SplitButtonIcon         ← auto-sized icon
- *   │        └─ SplitButtonLabel        ← auto-typed text label
- *   │
- *   └─ Pressable                        ← trailing half gesture handling
- *        └─ Surface              ← animated borderRadius + elevation shadow + focus ring
- *            ├─ StateLayer              ← press/hover/focus tint overlay
- *            └─ Animated.View           ← chevron rotation animation
- *                └─ SplitButtonTrailingIcon
+ * View (root)                           ← non-pressable layout container, Defaults for button
+ *   ├─ EdgesAmbient (seam: end)
+ *   │    └─ Button                      ← leading half
+ *   │         ├─ ButtonIcon
+ *   │         └─ ButtonLabel
+ *   └─ EdgesAmbient (seam: start)
+ *        └─ Button                      ← trailing half
+ *             └─ Animated.View          ← chevron rotation
+ *                  └─ SplitButtonTrailingIcon
  * ```
  *
  * ## Shape
  *
- * Outer corners use `'full'` (pill shape). Inner corners (at the split seam)
- * use size-dependent tokens that morph on press interaction, creating the
- * M3 "squish" effect at the junction.
+ * Outer corners are always `'full'` (pill). Inner corners (at the seam) use size-dependent tokens
+ * that morph on press, hover and focus.
  *
  * @example
  * ```tsx
  * // Basic split button
  * <SplitButton variant="filled" size="medium">
  *   <SplitButtonLeading onPress={handleSave}>
- *     <SplitButtonIcon name="save" />
- *     <SplitButtonLabel>Save</SplitButtonLabel>
+ *     <ButtonIcon name="save" />
+ *     <ButtonLabel>Save</ButtonLabel>
  *   </SplitButtonLeading>
  *   <SplitButtonTrailing onOpenChange={setMenuOpen} />
  * </SplitButton>
@@ -264,7 +220,7 @@ const TRAILING_ICON_OFFSET: Record<SplitButtonSize, number> = {
  * // Outlined variant, controlled trailing state
  * <SplitButton variant="outlined">
  *   <SplitButtonLeading onPress={handleAction}>
- *     <SplitButtonLabel>Options</SplitButtonLabel>
+ *     <ButtonLabel>Options</ButtonLabel>
  *   </SplitButtonLeading>
  *   <SplitButtonTrailing open={menuOpen} onOpenChange={setMenuOpen} />
  * </SplitButton>
@@ -279,9 +235,10 @@ function SplitButton({
   children,
   ...viewProps
 }: SplitButtonProps) {
-  styles.useVariants({ size, variant, disabled });
-
   const ctx = useMemo<SplitButtonCtx>(() => ({ size, variant, disabled }), [size, variant, disabled]);
+  // `shape` is pinned too: the halves' outer corners are always pills, so an ancestor `Defaults` asking for
+  // square buttons must not reach them (the interaction shapes below assume a pill).
+  const defaults = useMemo(() => ({ button: { size, variant, shape: 'rounded' as const } }), [size, variant]);
 
   // TODO: M3 spec requires RTL keyboard focus order to reverse (trailing first,
   // then leading). CSS direction:rtl mirrors visual order via flexDirection but
@@ -292,7 +249,9 @@ function SplitButton({
     // accessibilityRole="none" — the root View is a layout container, not an
     // interactive element. Each half (leading/trailing) has its own role="button".
     <View ref={ref} style={[styles.root, style]} accessibilityRole="none" {...viewProps}>
-      <SplitButtonProvider value={ctx}>{children}</SplitButtonProvider>
+      <SplitButtonProvider value={ctx}>
+        <Defaults value={defaults}>{children}</Defaults>
+      </SplitButtonProvider>
     </View>
   );
 }
@@ -301,15 +260,10 @@ function SplitButton({
 // SplitButtonLeading
 // ---------------------------------------------------------------------------
 
-type SplitButtonLeadingProps = Omit<PressableProps, 'style'> & {
-  ref?: React.Ref<React.ComponentRef<typeof View>>;
-
-  /** Additional style for the outer Pressable wrapper. */
-  style?: StyleProp<ViewStyle>;
-
-  /** Additional style for the inner Surface. */
-  containerStyle?: StyleProp<ViewStyle>;
-
+type SplitButtonLeadingProps = Omit<
+  ButtonProps,
+  'size' | 'variant' | 'shape' | 'elevation' | 'toggle' | 'selected' | 'defaultSelected' | 'onSelectedChange'
+> & {
   /**
    * Enables toggle mode. When true, the leading button alternates between
    * 'selected' and 'unselected' states on each press.
@@ -336,41 +290,19 @@ type SplitButtonLeadingProps = Omit<PressableProps, 'style'> & {
    * Ignored unless `toggle={true}`.
    */
   onSelectedChange?: (selected: boolean) => void;
-
-  /**
-   * Override the rest (unpressed) shape. Accepts a shape token or a per-corner object
-   * (each corner a token or a raw number). When omitted, computed from size (outer `full`, inner from spec).
-   */
-  restShape?: ShapeSpec;
-
-  /**
-   * Per-interaction target shapes. Overrides the default press/hover/focus shape morph.
-   * Pass `{}` to disable all interaction shape morphing.
-   */
-  interactionShapes?: SurfaceInteractions['shapes'];
 };
 
 /**
  * Leading (primary action) half of a {@link SplitButton}. Must be used inside
  * a SplitButton.
  *
- * This is the main pressable area where the user triggers the primary action.
- * Place {@link SplitButtonIcon} and {@link SplitButtonLabel} as children.
+ * A {@link Button} that touches the trailing half on its end side. Place
+ * {@link ButtonIcon} and {@link ButtonLabel} as children.
  *
- * ## Layer Stack
- *
- * ```
- * Pressable                    ← RNGH gesture tracking, interaction progress context
- *   └─ Surface          ← animated borderRadius + elevation shadow + focus ring
- *       ├─ StateLayer          ← press/hover/focus tint overlay + disabled container overlay
- *       ├─ SplitButtonIcon     ← auto-sized Material Symbol icon
- *       └─ SplitButtonLabel    ← auto-typed Text label
- * ```
- *
- * ## Toggle Mode
+ * ## Toggle mode
  *
  * The leading half supports toggle mode via `toggle={true}`. Unlike
- * {@link Button}, toggle only affects `accessibilityState.selected` — it does
+ * {@link Button}, toggle only affects the accessibility state — it does
  * not change container color, shape inversion, or label color (the M3 split
  * button spec does not define visual toggle states). Supports both controlled
  * (`selected` + `onSelectedChange`) and uncontrolled (`defaultSelected`) modes
@@ -378,7 +310,7 @@ type SplitButtonLeadingProps = Omit<PressableProps, 'style'> & {
  *
  * ## Shape
  *
- * Outer corners (start side) are always `'full'` (pill). Inner corners
+ * Outer corners (start side) are always `'full'` (pill), also while pressed. Inner corners
  * (end side, toward the trailing half) use size-dependent tokens that morph
  * on press/hover/focus interactions.
  *
@@ -386,28 +318,26 @@ type SplitButtonLeadingProps = Omit<PressableProps, 'style'> & {
  * ```tsx
  * <SplitButton variant="tonal">
  *   <SplitButtonLeading onPress={handleAction}>
- *     <SplitButtonIcon name="edit" />
- *     <SplitButtonLabel>Edit</SplitButtonLabel>
+ *     <ButtonIcon name="edit" />
+ *     <ButtonLabel>Edit</ButtonLabel>
  *   </SplitButtonLeading>
  *   <SplitButtonTrailing />
  * </SplitButton>
  * ```
  */
 function SplitButtonLeading({
-  ref,
-  style,
-  containerStyle,
-  children,
   toggle = false,
   selected: selectedProp,
   defaultSelected,
   onSelectedChange,
-  restShape: restShapeProp,
   interactionShapes: interactionShapesProp,
+  containerStyle,
+  hitSlop,
   onPress,
+  children,
   ...props
 }: SplitButtonLeadingProps) {
-  const { size, variant, disabled } = useSplitButton();
+  const { size, disabled } = useSplitButton();
 
   // -- DEV-only prop-misuse guards --
   // Inline (not useEffect) — consistent with Button's approach and avoids
@@ -422,111 +352,53 @@ function SplitButtonLeading({
     console.warn('SplitButtonLeading: "onSelectedChange" prop has no effect without toggle={true}.');
   }
 
-  // DEV-only: icon-only leading buttons need an accessibilityLabel for
-  // screen readers since there's no visible text to derive a label from.
-  if (__DEV__ && !props.accessibilityLabel) {
-    let hasLabel = false;
-    React.Children.forEach(children, (child) => {
-      if (React.isValidElement(child) && child.type === SplitButtonLabel) hasLabel = true;
-    });
-    if (!hasLabel) {
-      console.warn(
-        'SplitButtonLeading: no SplitButtonLabel child and no accessibilityLabel prop. ' +
-          'Icon-only leading buttons must provide an accessibilityLabel for screen readers.',
-      );
-    }
-  }
-
   const [selected, setSelected] = useControllableState({
     value: toggle ? selectedProp : undefined,
     defaultValue: toggle ? (defaultSelected ?? false) : false,
     onChange: toggle ? onSelectedChange : undefined,
   });
 
-  styles.useVariants({ size, variant, disabled });
-
-  // -- Shape resolution --
-  // Leading half: outer corners (start side) are always pill-shaped ('full').
-  // Inner corners (end side, toward the trailing half) use size-dependent tokens
-  // that morph outward during press/hover/focus interactions.
-  const defaultRestShape = useMemo(
-    () => ({
-      topStart: 'full' as const,
-      bottomStart: 'full' as const,
-      topEnd: getSplitInnerRestToken(size),
-      bottomEnd: getSplitInnerRestToken(size),
-    }),
-    [size],
+  // Memoized: Surface keys its shape effects on object identity.
+  const edges = useMemo(() => splitEdges('leading', size, false), [size]);
+  // Button morphs all four corners on press. A split half keeps its outer corners `full`, so it passes
+  // its own interaction shapes, built from the same seam: only the inner corners change.
+  const interactionShapes = useMemo(
+    () => interactionShapesProp ?? seamInteractions('full', 'full', edges),
+    [interactionShapesProp, edges],
   );
-  const defaultInteractionShape = useMemo(
-    () => ({
-      topStart: 'full' as const,
-      bottomStart: 'full' as const,
-      topEnd: getSplitInnerPressedToken(size),
-      bottomEnd: getSplitInnerPressedToken(size),
-    }),
-    [size],
-  );
-  const restShape = restShapeProp ?? defaultRestShape;
-  // Unlike Button (which only morphs on press), split button halves morph on
-  // all three interaction states — press, hover, and focus — per M3 spec.
-  const shapes = useMemo(
-    () =>
-      interactionShapesProp ?? {
-        press: defaultInteractionShape,
-        hover: defaultInteractionShape,
-        focus: defaultInteractionShape,
-      },
-    [interactionShapesProp, defaultInteractionShape],
-  );
-
-  const stateLayerColor = getSplitButtonStateLayerColor(variant);
-  const elevation = resolveElevation(variant, disabled);
+  const mergedContainerStyle = useMemo(() => [LEADING_CONTAINER[size], containerStyle], [size, containerStyle]);
 
   const handlePress = React.useCallback((e: TapEvent) => {
-    if (disabled) return;
     if (toggle) setSelected((prev) => !prev);
     onPress?.(e);
-  }, [disabled, toggle, setSelected, onPress]);
+  }, [toggle, setSelected, onPress]);
+
+  // On native, use `checked` — VoiceOver announces "checked/not checked" and
+  // TalkBack announces toggle state reliably. `selected` maps to
+  // UIAccessibilityTraitSelected which is ambiguous for toggles. Button spreads its props after its
+  // own accessibilityState, so this object replaces it and must carry `disabled`.
+  const accessibilityState = useMemo(
+    () => ({ disabled, ...(toggle && Platform.OS !== 'web' && { checked: selected }) }),
+    [disabled, toggle, selected],
+  );
 
   return (
-    <Pressable
-      ref={ref}
-      style={[styles.leadingRoot, style]}
-      onPress={handlePress}
-      disabled={disabled}
-      hitSlop={TOUCH_TARGET_HIT_SLOP[size]}
-      // Always 'button' — toggle state is communicated via accessibilityState.
-      // 'togglebutton' has no native equivalent on iOS/Android.
-      accessibilityRole="button"
-      // On native, use `checked` — VoiceOver announces "checked/not checked" and
-      // TalkBack announces toggle state reliably. `selected` maps to
-      // UIAccessibilityTraitSelected which is ambiguous for toggles.
-      accessibilityState={{
-        disabled,
-        ...(toggle && Platform.OS !== 'web' && { checked: selected }),
-      }}
-      // Web: aria-pressed is semantically correct for toggle buttons (RN Web maps
-      // accessibilityState.selected to aria-selected, which is wrong for toggles).
-      {...(toggle && { 'aria-pressed': selected })}
-      {...props}
-    >
-      <Surface
-        shape={restShape}
-        elevation={elevation.level}
-        interactions={{ shapes, elevations: elevation.interactions }}
-        style={[styles.leadingContainer, containerStyle]}
+    <EdgesAmbient reset value={edges}>
+      <Button
+        disabled={disabled}
+        hitSlop={hitSlop ?? TOUCH_TARGET_HIT_SLOP[size]}
+        interactionShapes={interactionShapes}
+        containerStyle={mergedContainerStyle}
+        onPress={handlePress}
+        accessibilityState={accessibilityState}
+        // Web: aria-pressed is semantically correct for toggle buttons (RN Web maps
+        // accessibilityState.selected to aria-selected, which is wrong for toggles).
+        {...(toggle && { 'aria-pressed': selected })}
+        {...props}
       >
-        {/* Outlined disabled: no container tint — spec only shows retained border + dimmed content.
-            Other variants: 0.1 matches md.comp.split-button.disabled.container.opacity. */}
-        <StateLayer
-          color={stateLayerColor}
-          disabled={disabled}
-          disabledOpacity={variant === 'outlined' ? 0 : SPLIT_BUTTON_DISABLED_CONTAINER_OPACITY}
-        />
         {children}
-      </Surface>
-    </Pressable>
+      </Button>
+    </EdgesAmbient>
   );
 }
 
@@ -534,9 +406,10 @@ function SplitButtonLeading({
 // SplitButtonTrailing
 // ---------------------------------------------------------------------------
 
-type SplitButtonTrailingProps = Omit<PressableProps, 'style'> & {
-  ref?: React.Ref<React.ComponentRef<typeof View>>;
-
+type SplitButtonTrailingProps = Omit<
+  ButtonProps,
+  'size' | 'variant' | 'shape' | 'elevation' | 'toggle' | 'selected' | 'defaultSelected' | 'onSelectedChange'
+> & {
   /** Controlled open state. When provided, the component is fully controlled. */
   open?: boolean;
 
@@ -545,47 +418,20 @@ type SplitButtonTrailingProps = Omit<PressableProps, 'style'> & {
 
   /** Called when the open state changes (on each press). */
   onOpenChange?: (open: boolean) => void;
-
-  /** Additional style for the outer Pressable wrapper. */
-  style?: StyleProp<ViewStyle>;
-
-  /** Additional style for the inner Surface. */
-  containerStyle?: StyleProp<ViewStyle>;
-
-  /**
-   * Override the rest (unpressed) shape. Accepts a shape token or a per-corner object
-   * (each corner a token or a raw number). When omitted, computed from size and open state.
-   */
-  restShape?: ShapeSpec;
-
-  /**
-   * Per-interaction target shapes. Overrides the default press/hover/focus shape morph.
-   * Pass `{}` to disable all interaction shape morphing.
-   */
-  interactionShapes?: SurfaceInteractions['shapes'];
 };
 
 /**
  * Trailing (menu trigger) half of a {@link SplitButton}. Must be used inside
  * a SplitButton.
  *
- * Renders a chevron icon (`keyboard_arrow_down`) that rotates 180° when toggled
- * open. Supports both controlled (`open` + `onOpenChange`) and uncontrolled
- * (`defaultOpen`) modes via {@link useControllableState}.
- *
- * ## Layer Stack
- *
- * ```
- * Pressable                       ← RNGH gesture tracking, interaction progress context
- *   └─ Surface              ← animated borderRadius + elevation shadow + focus ring
- *       ├─ StateLayer              ← press/hover/focus tint overlay + disabled container overlay
- *       └─ Animated.View           ← chevron rotation animation (independent of shape)
- *           └─ children            ← SplitButtonTrailingIcon (default) or custom content
- * ```
+ * An icon-only {@link Button} that touches the leading half on its start side. It renders a
+ * chevron icon (`keyboard_arrow_down`) that rotates 180° when toggled open. Supports both
+ * controlled (`open` + `onOpenChange`) and uncontrolled (`defaultOpen`) modes via
+ * {@link useControllableState}.
  *
  * ## Shape
  *
- * Outer corners (end side) are always `'full'` (pill). Inner corners
+ * Outer corners (end side) are always `'full'` (pill), also while pressed. Inner corners
  * (start side, toward the leading half) morph between rest and pressed tokens
  * on interaction. When `open` is true, inner corners expand to `'full'` to
  * visually indicate the expanded state.
@@ -607,14 +453,12 @@ type SplitButtonTrailingProps = Omit<PressableProps, 'style'> & {
  * ```
  */
 function SplitButtonTrailing({
-  ref,
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  style,
-  containerStyle,
-  restShape: restShapeProp,
   interactionShapes: interactionShapesProp,
+  containerStyle,
+  hitSlop,
   onPress,
   accessibilityLabel,
   children,
@@ -628,14 +472,21 @@ function SplitButtonTrailing({
     );
   }
 
-  const { size, variant, disabled } = useSplitButton();
+  const { size, disabled } = useSplitButton();
   const [open, setOpen] = useControllableState({
     value: openProp,
     defaultValue: defaultOpen,
     onChange: onOpenChange,
   });
 
-  styles.useVariants({ size, variant, disabled });
+  // Memoized: Surface keys its shape effects on object identity.
+  const edges = useMemo(() => splitEdges('trailing', size, open), [size, open]);
+  // See SplitButtonLeading: outer corners stay `full` on every interaction.
+  const interactionShapes = useMemo(
+    () => interactionShapesProp ?? seamInteractions('full', 'full', edges),
+    [interactionShapesProp, edges],
+  );
+  const mergedContainerStyle = useMemo(() => [TRAILING_CONTAINER[size], containerStyle], [size, containerStyle]);
 
   // iconOffset must be a SharedValue — plain JS values captured in useAnimatedStyle
   // worklets are frozen at definition time and won't update if `size` changes.
@@ -643,51 +494,10 @@ function SplitButtonTrailing({
   const iconOffsetSV = useSharedValue(TRAILING_ICON_OFFSET[size]);
   iconOffsetSV.value = TRAILING_ICON_OFFSET[size];
 
-  // -- Shape resolution --
-  // Trailing half: outer corners (end side) are always pill-shaped ('full').
-  // Inner corners (start side, toward the leading half) morph on interaction.
-  // When expanded (open=true), inner corners become 'full' — creating a complete
-  // pill shape to visually indicate the expanded state.
-  const innerRestToken = open ? ('full' as const) : getSplitInnerRestToken(size);
-  const defaultRestShape = useMemo(
-    () => ({
-      topEnd: 'full' as const,
-      bottomEnd: 'full' as const,
-      topStart: innerRestToken,
-      bottomStart: innerRestToken,
-    }),
-    [innerRestToken],
-  );
-  const innerInteractionToken = open ? ('full' as const) : getSplitInnerPressedToken(size);
-  const defaultInteractionShape = useMemo(
-    () => ({
-      topEnd: 'full' as const,
-      bottomEnd: 'full' as const,
-      topStart: innerInteractionToken,
-      bottomStart: innerInteractionToken,
-    }),
-    [innerInteractionToken],
-  );
-  const restShape = restShapeProp ?? defaultRestShape;
-  const shapes = useMemo(
-    () =>
-      interactionShapesProp ?? {
-        press: defaultInteractionShape,
-        hover: defaultInteractionShape,
-        focus: defaultInteractionShape,
-      },
-    [interactionShapesProp, defaultInteractionShape],
-  );
-
-  const stateLayerColor = getSplitButtonStateLayerColor(variant);
-  const elevation = resolveElevation(variant, disabled);
-
   // -- Chevron rotation animation --
-  // This animation is independent from the shape morphing (which is driven by
-  // Pressable interaction progress). The chevron rotates 180° on open/close
-  // using a spring with 'fast' speed and 'standard' easing from the theme's
-  // motion config. The vertical offset correction is animated in sync with the
-  // rotation to maintain optical centering throughout the transition.
+  // Independent from the shape morph, which Pressable's interaction progress drives. The chevron
+  // rotates 180° on open/close with the theme's fast spring, and the vertical offset correction
+  // animates in sync to keep optical centering throughout.
   const motion = useMotionConfig('fast', 'standard');
   const expandProgress = useSharedValue(open ? 1 : 0);
   const isFirstRender = useRef(true);
@@ -712,49 +522,36 @@ function SplitButtonTrailing({
     ],
   }));
 
-  // -- Handlers --
   const handlePress = React.useCallback((e: TapEvent) => {
-    if (disabled) return;
     setOpen((prev) => !prev);
     onPress?.(e);
-  }, [disabled, setOpen, onPress]);
+  }, [setOpen, onPress]);
+
+  // expanded: tells screen readers this is a disclosure control. Button spreads its props after its
+  // own accessibilityState, so this object replaces it and must carry `disabled`.
+  const accessibilityState = useMemo(() => ({ expanded: open, disabled }), [open, disabled]);
 
   return (
-    <Pressable
-      ref={ref}
-      style={[styles.trailingRoot, style]}
-      onPress={handlePress}
-      disabled={disabled}
-      hitSlop={TOUCH_TARGET_HIT_SLOP[size]}
-      // Always 'button' — expanded/collapsed state is communicated via
-      // accessibilityState.expanded, not the role.
-      accessibilityRole="button"
-      // expanded: tells screen readers this is a disclosure control.
-      // VoiceOver: "More options, collapsed/expanded, button".
-      accessibilityState={{ expanded: open, disabled }}
-      accessibilityLabel={accessibilityLabel ?? 'More options'}
-      // iOS VoiceOver doesn't always announce `expanded` for role="button".
-      // Supplement with a hint so the state is communicated.
-      {...(Platform.OS === 'ios' && { accessibilityHint: open ? 'Expanded' : 'Collapsed' })}
-      {...props}
-    >
-      <Surface
-        shape={restShape}
-        elevation={elevation.level}
-        interactions={{ shapes, elevations: elevation.interactions }}
-        style={[styles.trailingContainer, containerStyle]}
+    <EdgesAmbient reset value={edges}>
+      <Button
+        disabled={disabled}
+        hitSlop={hitSlop ?? TOUCH_TARGET_HIT_SLOP[size]}
+        interactionShapes={interactionShapes}
+        containerStyle={mergedContainerStyle}
+        onPress={handlePress}
+        accessibilityLabel={accessibilityLabel ?? 'More options'}
+        accessibilityState={accessibilityState}
+        // iOS VoiceOver doesn't always announce `expanded` for role="button".
+        // Supplement with a hint so the state is communicated.
+        {...(Platform.OS === 'ios' && { accessibilityHint: open ? 'Expanded' : 'Collapsed' })}
+        {...props}
       >
-        <StateLayer
-          color={stateLayerColor}
-          disabled={disabled}
-          disabledOpacity={variant === 'outlined' ? 0 : SPLIT_BUTTON_DISABLED_CONTAINER_OPACITY}
-        />
         {/* Default children: SplitButtonTrailingIcon renders the chevron.
             Consumers can override children to wrap the icon (e.g., with Badge)
             while the Animated.View handles the rotation animation. */}
         <Animated.View style={animatedIconStyle}>{children ?? <SplitButtonTrailingIcon />}</Animated.View>
-      </Surface>
-    </Pressable>
+      </Button>
+    </EdgesAmbient>
   );
 }
 
@@ -790,7 +587,7 @@ type SplitButtonTrailingIconProps = Omit<IconProps, 'size' | 'name'> & {
  * </SplitButtonTrailing>
  * ```
  */
-function SplitButtonTrailingIcon({ name = 'keyboard_arrow_down', style, ...props }: SplitButtonTrailingIconProps) {
+function SplitButtonTrailingIcon({ name = 'keyboard_arrow_down', ...props }: SplitButtonTrailingIconProps) {
   if (__DEV__ && name !== 'keyboard_arrow_down') {
     console.warn(
       'SplitButtonTrailingIcon: M3 spec requires the trailing icon to be "keyboard_arrow_down". ' +
@@ -798,261 +595,32 @@ function SplitButtonTrailingIcon({ name = 'keyboard_arrow_down', style, ...props
     );
   }
 
-  const { size, variant, disabled } = useSplitButton();
-  styles.useVariants({ size, variant, disabled });
+  const { size } = useSplitButton();
 
-  return <Icon name={name} size={TRAILING_ICON_SIZE[size]} style={[styles.trailingIcon, style]} {...props} />;
-}
-
-// ---------------------------------------------------------------------------
-// SplitButtonIcon
-// ---------------------------------------------------------------------------
-
-type SplitButtonIconProps = IconProps;
-
-/**
- * Icon sub-component for {@link SplitButtonLeading}. Must be used inside a
- * SplitButton (reads size/variant/disabled from context).
- *
- * Automatically sizes the icon based on the parent SplitButton's size and
- * applies variant-appropriate coloring via unistyles variants.
- *
- * @example
- * ```tsx
- * <SplitButtonLeading onPress={handleSave}>
- *   <SplitButtonIcon name="save" />
- *   <SplitButtonLabel>Save</SplitButtonLabel>
- * </SplitButtonLeading>
- * ```
- */
-function SplitButtonIcon({ style, ...props }: SplitButtonIconProps) {
-  const { size, variant, disabled } = useSplitButton();
-  styles.useVariants({ size, variant, disabled });
-
-  // styles.label contains color/opacity variants only (no typography) — shared
-  // between SplitButtonIcon and SplitButtonLabel, same pattern as Button.
-  return <Icon size={LEADING_ICON_SIZE[size]} style={[styles.label, style]} {...props} />;
-}
-
-// ---------------------------------------------------------------------------
-// SplitButtonLabel
-// ---------------------------------------------------------------------------
-
-type SplitButtonLabelProps = TextProps;
-
-/**
- * Text label sub-component for {@link SplitButtonLeading}. Must be used inside
- * a SplitButton (reads size/variant/disabled from context).
- *
- * Automatically selects typography variant and size based on the parent
- * SplitButton's size, and applies variant-appropriate coloring.
- *
- * @example
- * ```tsx
- * <SplitButtonLeading onPress={handleAction}>
- *   <SplitButtonLabel>Click me</SplitButtonLabel>
- * </SplitButtonLeading>
- * ```
- */
-function SplitButtonLabel({ style, ...props }: SplitButtonLabelProps) {
-  const { size, variant, disabled } = useSplitButton();
-  styles.useVariants({ size, variant, disabled });
-
-  // Typography variant/size are applied directly (not via unistyles variants)
-  // to ensure they always match the M3 spec. Consumer-supplied variant/size
-  // props inherited from TextProps are overridden by the spread order.
-  return (
-    <Text style={[styles.label, style]} variant={LABEL_TEXT_VARIANT[size]} size={LABEL_TEXT_SIZE[size]} {...props} />
-  );
+  // ButtonIcon takes color and opacity from the Button around it; the chevron only needs its own size.
+  return <ButtonIcon name={name} size={TRAILING_ICON_SIZE[size]} {...props} />;
 }
 
 // ---------------------------------------------------------------------------
 // Styles
 // ---------------------------------------------------------------------------
-//
-// Layout model:
-//
-//   View (root)                          ← non-pressable row container with 2dp gap
-//     ├─ Pressable (leadingRoot)         ← RNGH gesture tracking for the primary action
-//     │    └─ Surface              ← animated borderRadius + elevation shadow + focus ring
-//     │        ├─ StateLayer              ← press/hover/focus tint + disabled overlay
-//     │        ├─ SplitButtonIcon         ← auto-sized Material Symbol icon
-//     │        └─ SplitButtonLabel        ← auto-typed Text label
-//     │
-//     └─ Pressable (trailingRoot)        ← RNGH gesture tracking for the menu trigger
-//          └─ Surface              ← animated borderRadius + elevation shadow + focus ring
-//              ├─ StateLayer              ← press/hover/focus tint + disabled overlay
-//              └─ Animated.View           ← chevron rotation animation
-//                  └─ SplitButtonTrailingIcon ← keyboard_arrow_down chevron
-//
-// Key difference from Button/IconButton: the root is a plain View (not a Pressable),
-// so each half manages its own independent gesture handling and interaction animations.
-// The 2dp gap between halves is a fixed value per M3 spec (not size-dependent).
-//
-// Leading padding uses paddingStart/paddingEnd (not paddingHorizontal) because the
-// start side (outer) typically needs more padding than the end side (inner, adjacent
-// to the gap). Trailing uses symmetric paddingHorizontal since it only contains
-// a centered icon.
-//
 
-const styles = StyleSheet.create((theme) => ({
-  // Outer row container. gap:2 creates the M3-spec 2dp split seam between halves.
-  // alignSelf:'flex-start' prevents the split button from stretching to fill width
-  // in flex containers (matches Button behavior — intrinsic sizing by default).
-  // Variant placeholders are required by unistyles — useVariants() must find all
-  // variant keys in every style object that participates.
+const styles = StyleSheet.create({
+  // Outer row container. gap:2 is the M3-spec 2dp seam between the halves, fixed for every size.
+  // No alignSelf, like Button: the parent decides placement, so a centered parent centers it.
   root: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 2,
-    alignSelf: 'flex-start',
-
-    variants: {
-      size: {
-        xsmall: {},
-        small: {},
-        medium: {},
-        large: {},
-        xlarge: {},
-      },
-      variant: {
-        filled: {},
-        elevated: {},
-        tonal: {},
-        outlined: {},
-      },
-      disabled: {
-        true: {},
-        false: {},
-      },
-    },
   },
-
-  // -- Leading button --
-  // Empty root — exists as the anchor for consumer `style` prop overrides.
-  leadingRoot: {},
-  // The visible leading container. Rendered inside Surface (which clips to
-  // animated borderRadius). Uses paddingStart/paddingEnd rather than paddingHorizontal
-  // because the outer edge (start) is the pill end and needs different visual weight
-  // from the inner edge (end) adjacent to the split gap.
-  leadingContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    // No dedicated split-button token for icon-label gap — inferred from Button spec
-    // (md.comp.button.icon-label-space = 8dp across all sizes).
-    gap: 8,
-
-    variants: {
-      size: {
-        xsmall: { minHeight: 32, paddingStart: 12, paddingEnd: 10 },
-        small: { minHeight: 40, paddingStart: 16, paddingEnd: 12 },
-        medium: { minHeight: 56, paddingStart: 24, paddingEnd: 24 },
-        large: { minHeight: 96, paddingStart: 48, paddingEnd: 48 },
-        xlarge: { minHeight: 136, paddingStart: 64, paddingEnd: 64 },
-      },
-      variant: {
-        filled: { backgroundColor: theme.scheme.primary },
-        elevated: { backgroundColor: theme.scheme.surfaceContainerLow },
-        tonal: { backgroundColor: theme.scheme.secondaryContainer },
-        outlined: { borderWidth: 1, borderColor: theme.scheme.outlineVariant },
-      },
-      disabled: {
-        // Clear variant-applied backgroundColor so the StateLayer disabled overlay
-        // is the sole container fill (onSurface at 10% opacity).
-        true: { backgroundColor: undefined },
-        false: {},
-      },
-    },
-    // Disabled outlined: retain the border at full outlineVariant opacity (per M3 spec).
-    // Without this, the disabled:true variant above would leave no visual boundary.
-    compoundVariants: [{ disabled: true, variant: 'outlined', styles: { borderColor: theme.scheme.outlineVariant } }],
-  },
-
-  // -- Trailing button --
-  // Empty root — exists as the anchor for consumer `style` prop overrides.
-  trailingRoot: {},
-  // The visible trailing container. Uses symmetric paddingHorizontal since it only
-  // contains a centered chevron icon. Padding values are slightly larger than half
-  // the icon size to create the M3-spec proportions.
-  trailingContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-
-    variants: {
-      size: {
-        xsmall: { minHeight: 32, paddingHorizontal: 13 },
-        small: { minHeight: 40, paddingHorizontal: 13 },
-        medium: { minHeight: 56, paddingHorizontal: 15 },
-        large: { minHeight: 96, paddingHorizontal: 29 },
-        xlarge: { minHeight: 136, paddingHorizontal: 43 },
-      },
-      variant: {
-        filled: { backgroundColor: theme.scheme.primary },
-        elevated: { backgroundColor: theme.scheme.surfaceContainerLow },
-        tonal: { backgroundColor: theme.scheme.secondaryContainer },
-        outlined: { borderWidth: 1, borderColor: theme.scheme.outlineVariant },
-      },
-      disabled: {
-        true: { backgroundColor: undefined },
-        false: {},
-      },
-    },
-    compoundVariants: [{ disabled: true, variant: 'outlined', styles: { borderColor: theme.scheme.outlineVariant } }],
-  },
-
-  // Trailing chevron icon color — separate from `label` because the trailing icon
-  // sits in a different sub-component (SplitButtonTrailingIcon) than the leading
-  // content (SplitButtonIcon/SplitButtonLabel). Same color mapping though.
-  trailingIcon: {
-    variants: {
-      variant: {
-        filled: { color: theme.scheme.onPrimary },
-        elevated: { color: theme.scheme.primary },
-        tonal: { color: theme.scheme.onSecondaryContainer },
-        outlined: { color: theme.scheme.onSurfaceVariant },
-      },
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
-  },
-
-  // Shared color/opacity style applied to both SplitButtonIcon and SplitButtonLabel.
-  // Named "label" because the M3 spec calls the text+icon content layer the
-  // "label layer". Contains only `color` and `opacity` — no typography props,
-  // which is why it works safely for both Icon (TextStyle color) and Text.
-  // Same pattern as Button's shared `label` style.
-  label: {
-    variants: {
-      variant: {
-        filled: { color: theme.scheme.onPrimary },
-        elevated: { color: theme.scheme.primary },
-        tonal: { color: theme.scheme.onSecondaryContainer },
-        outlined: { color: theme.scheme.onSurfaceVariant },
-      },
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
-  },
-}));
-
-// ---------------------------------------------------------------------------
-// Exports
-// ---------------------------------------------------------------------------
+});
 
 SplitButton.displayName = 'SplitButton';
 SplitButtonLeading.displayName = 'SplitButtonLeading';
 SplitButtonTrailing.displayName = 'SplitButtonTrailing';
-SplitButtonIcon.displayName = 'SplitButtonIcon';
-SplitButtonLabel.displayName = 'SplitButtonLabel';
+SplitButtonTrailingIcon.displayName = 'SplitButtonTrailingIcon';
 
 export type {
-  SplitButtonIconProps,
-  SplitButtonLabelProps,
   SplitButtonLeadingProps,
   SplitButtonProps,
   SplitButtonSize,
@@ -1060,12 +628,4 @@ export type {
   SplitButtonTrailingProps,
   SplitButtonVariant,
 };
-export {
-  SplitButton,
-  SplitButtonIcon,
-  SplitButtonLabel,
-  SplitButtonLeading,
-  SplitButtonTrailing,
-  SplitButtonTrailingIcon,
-  useSplitButton,
-};
+export { SplitButton, SplitButtonLeading, SplitButtonTrailing, SplitButtonTrailingIcon, useSplitButton };

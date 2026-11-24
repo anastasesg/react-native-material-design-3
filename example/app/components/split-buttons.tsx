@@ -1,11 +1,6 @@
 import React from 'react';
-import {
-  SplitButton,
-  SplitButtonIcon,
-  SplitButtonLabel,
-  SplitButtonLeading,
-  SplitButtonTrailing,
-} from 'react-native-material-design/ui/split-button';
+import { ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
+import { SplitButton, SplitButtonLeading, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -62,8 +57,8 @@ export default function SplitButtonsScreen() {
               interactionShapes={interactionShapes}
               accessibilityLabel={iconOnly ? v.iconName : undefined}
             >
-              {showIcon && <SplitButtonIcon name={v.iconName} />}
-              {!iconOnly && <SplitButtonLabel>{v.label}</SplitButtonLabel>}
+              {showIcon && <ButtonIcon name={v.iconName} />}
+              {!iconOnly && <ButtonLabel>{v.label}</ButtonLabel>}
             </SplitButtonLeading>
             <SplitButtonTrailing
               open={v.open || undefined}
