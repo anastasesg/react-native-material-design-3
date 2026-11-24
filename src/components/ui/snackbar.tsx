@@ -7,7 +7,7 @@
 import React from 'react';
 import type { LayoutChangeEvent, StyleProp, TextLayoutEvent, ViewStyle } from 'react-native';
 import { View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -200,19 +200,22 @@ function Snackbar({
   // Swipe-to-dismiss via RNGH (runs on UI thread)
   const dragStartY = useSharedValue(0);
 
-  const dismissGesture = Gesture.Pan()
-    .activeOffsetY(10)
-    .onStart(() => {
+  const dismissGesture = usePanGesture({
+    activeOffsetY: 10,
+    onActivate: () => {
+      'worklet';
       dragStartY.value = translateY.value;
-    })
-    .onUpdate((e) => {
+    },
+    onUpdate: (e) => {
+      'worklet';
       // Only allow dragging downward (positive translationY)
       if (e.translationY > 0) {
         translateY.value = dragStartY.value + e.translationY;
         opacity.value = Math.max(0, 1 - e.translationY / 200);
       }
-    })
-    .onEnd((e) => {
+    },
+    onDeactivate: (e) => {
+      'worklet';
       if (e.translationY > SWIPE_DISMISS_THRESHOLD || e.velocityY > SWIPE_VELOCITY_THRESHOLD) {
         // Dismiss — trigger via onDismiss which sets visible=false
         runOnJS(dismiss)();
@@ -221,7 +224,8 @@ function Snackbar({
         translateY.value = withSpring(0, { ...motion.effects.value, velocity: e.velocityY });
         opacity.value = withSpring(1, motion.effects.value);
       }
-    });
+    },
+  });
 
   // Animated styles
   const animatedContainerStyle = useAnimatedStyle(() => ({

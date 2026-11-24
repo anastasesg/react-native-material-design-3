@@ -7,7 +7,8 @@
 import React from 'react';
 import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import type { PanGestureConfig, TapGestureConfig } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
 import Animated, {
   runOnJS,
   type SharedValue,
@@ -260,31 +261,37 @@ function Slider({
     return valueToFraction(currentValue.value, min, max);
   });
 
-  // Gesture: Tap (pressed state) + Pan (value tracking), composed simultaneously
-  const gesture = React.useMemo(() => {
-    const tap = Gesture.Tap()
-      .enabled(!disabled)
-      .maxDuration(10_000)
-      .onBegin(() => {
+  // Gesture: Tap (pressed state) + Pan (value tracking), composed simultaneously.
+  // Hooks read the config by identity, so the configs are memoized on the same
+  // dependencies the gesture objects used to be.
+  const tapConfig = React.useMemo<TapGestureConfig>(
+    () => ({
+      enabled: !disabled,
+      maxDuration: 10_000,
+      onBegin: () => {
         'worklet';
         isPressed.value = true;
         handleWidthAnim.value = withSpring(HANDLE_WIDTH_PRESSED, motion.effects.value);
-      })
-      .onEnd(() => {
+      },
+      onDeactivate: () => {
         'worklet';
         isPressed.value = false;
         handleWidthAnim.value = withSpring(HANDLE_WIDTH_DEFAULT, motion.effects.value);
-      })
-      .onFinalize(() => {
+      },
+      onFinalize: () => {
         'worklet';
         isPressed.value = false;
         handleWidthAnim.value = withSpring(HANDLE_WIDTH_DEFAULT, motion.effects.value);
-      });
+      },
+    }),
+    [disabled, isPressed, handleWidthAnim, motion.effects],
+  );
 
-    const pan = Gesture.Pan()
-      .enabled(!disabled)
-      .minDistance(0)
-      .onBegin((e) => {
+  const panConfig = React.useMemo<PanGestureConfig>(
+    () => ({
+      enabled: !disabled,
+      minDistance: 0,
+      onBegin: (e) => {
         'worklet';
         // Jump to position on begin
         const pos = isVertical ? trackLength.value - e.y : e.x;
@@ -292,30 +299,22 @@ function Slider({
         newVal = snapToStep(newVal, min, max, steps);
         currentValue.value = newVal;
         runOnJS(emitValue)(newVal);
-      })
-      .onUpdate((e) => {
+      },
+      onUpdate: (e) => {
         'worklet';
         const pos = isVertical ? trackLength.value - e.y : e.x;
         let newVal = positionToValue(pos, trackLength.value, min, max);
         newVal = snapToStep(newVal, min, max, steps);
         currentValue.value = newVal;
         runOnJS(emitValue)(newVal);
-      });
+      },
+    }),
+    [disabled, isVertical, min, max, steps, trackLength, currentValue, emitValue],
+  );
 
-    return Gesture.Simultaneous(tap, pan);
-  }, [
-    disabled,
-    isVertical,
-    min,
-    max,
-    steps,
-    trackLength,
-    currentValue,
-    isPressed,
-    handleWidthAnim,
-    motion.effects,
-    emitValue,
-  ]);
+  const tap = useTapGesture(tapConfig);
+  const pan = usePanGesture(panConfig);
+  const gesture = useSimultaneousGestures(tap, pan);
 
   // Animated styles for active track
   const activeTrackStyle = useAnimatedStyle(() => {
@@ -666,31 +665,37 @@ function RangeSlider({
   const fractionLow = useDerivedValue(() => valueToFraction(valueLow.value, min, max));
   const fractionHigh = useDerivedValue(() => valueToFraction(valueHigh.value, min, max));
 
-  // Gesture: Tap (pressed state) + Pan (value tracking), composed simultaneously
-  const gesture = React.useMemo(() => {
-    const tap = Gesture.Tap()
-      .enabled(!disabled)
-      .maxDuration(10_000)
-      .onBegin(() => {
+  // Gesture: Tap (pressed state) + Pan (value tracking), composed simultaneously.
+  // Hooks read the config by identity, so the configs are memoized on the same
+  // dependencies the gesture objects used to be.
+  const tapConfig = React.useMemo<TapGestureConfig>(
+    () => ({
+      enabled: !disabled,
+      maxDuration: 10_000,
+      onBegin: () => {
         'worklet';
         isPressed.value = true;
         handleWidthAnim.value = withSpring(HANDLE_WIDTH_PRESSED, motion.effects.value);
-      })
-      .onEnd(() => {
+      },
+      onDeactivate: () => {
         'worklet';
         isPressed.value = false;
         handleWidthAnim.value = withSpring(HANDLE_WIDTH_DEFAULT, motion.effects.value);
-      })
-      .onFinalize(() => {
+      },
+      onFinalize: () => {
         'worklet';
         isPressed.value = false;
         handleWidthAnim.value = withSpring(HANDLE_WIDTH_DEFAULT, motion.effects.value);
-      });
+      },
+    }),
+    [disabled, isPressed, handleWidthAnim, motion.effects],
+  );
 
-    const pan = Gesture.Pan()
-      .enabled(!disabled)
-      .minDistance(0)
-      .onBegin((e) => {
+  const panConfig = React.useMemo<PanGestureConfig>(
+    () => ({
+      enabled: !disabled,
+      minDistance: 0,
+      onBegin: (e) => {
         'worklet';
         const pos = isVertical ? trackLength.value - e.y : e.x;
         const touchFraction = clampValue(pos / trackLength.value, 0, 1);
@@ -707,8 +712,8 @@ function RangeSlider({
           valueHigh.value = clampValue(newVal, valueLow.value, max);
         }
         runOnJS(emitValue)(valueLow.value, valueHigh.value);
-      })
-      .onUpdate((e) => {
+      },
+      onUpdate: (e) => {
         'worklet';
         const pos = isVertical ? trackLength.value - e.y : e.x;
         let newVal = positionToValue(pos, trackLength.value, min, max);
@@ -719,24 +724,14 @@ function RangeSlider({
           valueHigh.value = clampValue(newVal, valueLow.value, max);
         }
         runOnJS(emitValue)(valueLow.value, valueHigh.value);
-      });
+      },
+    }),
+    [disabled, isVertical, min, max, steps, trackLength, valueLow, valueHigh, activeHandle, emitValue],
+  );
 
-    return Gesture.Simultaneous(tap, pan);
-  }, [
-    disabled,
-    isVertical,
-    min,
-    max,
-    steps,
-    trackLength,
-    valueLow,
-    valueHigh,
-    isPressed,
-    activeHandle,
-    handleWidthAnim,
-    motion.effects,
-    emitValue,
-  ]);
+  const tap = useTapGesture(tapConfig);
+  const pan = usePanGesture(panConfig);
+  const gesture = useSimultaneousGestures(tap, pan);
 
   // Active track between the two handles
   const activeTrackStyle = useAnimatedStyle(() => {

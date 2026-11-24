@@ -7,7 +7,8 @@
 import React from 'react';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import { Modal, TextInput, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import type { PanGestureConfig, TapGestureConfig } from 'react-native-gesture-handler';
+import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import Animated, {
   runOnJS,
   useAnimatedStyle,
@@ -623,8 +624,10 @@ function ClockDial({ value, selectionMode, is24Hour, onHourSelect, onMinuteSelec
   });
 
   // Touch gesture
-  const gesture = React.useMemo(() => {
-    const processTouch = (x: number, y: number, autoAdvance: boolean) => {
+  // Hooks read the config by identity, so the configs are memoized on the same
+  // dependencies the gesture objects used to be.
+  const processTouch = React.useMemo(
+    () => (x: number, y: number, autoAdvance: boolean) => {
       'worklet';
       const dx = x - DIAL_RADIUS;
       const dy = y - DIAL_RADIUS;
@@ -649,26 +652,38 @@ function ClockDial({ value, selectionMode, is24Hour, onHourSelect, onMinuteSelec
           runOnJS(onHourSelect)(hour12, autoAdvance);
         }
       }
-    };
+    },
+    [selectionMode, is24Hour, currentAngle, isInnerRing, onHourSelect, onMinuteSelect],
+  );
 
-    const tap = Gesture.Tap().onEnd((e) => {
-      'worklet';
-      processTouch(e.x, e.y, true);
-    });
-
-    const pan = Gesture.Pan()
-      .minDistance(0)
-      .onUpdate((e) => {
-        'worklet';
-        processTouch(e.x, e.y, false);
-      })
-      .onEnd((e) => {
+  const tapConfig = React.useMemo<TapGestureConfig>(
+    () => ({
+      onDeactivate: (e) => {
         'worklet';
         processTouch(e.x, e.y, true);
-      });
+      },
+    }),
+    [processTouch],
+  );
 
-    return Gesture.Race(tap, pan);
-  }, [selectionMode, is24Hour, currentAngle, isInnerRing, onHourSelect, onMinuteSelect]);
+  const panConfig = React.useMemo<PanGestureConfig>(
+    () => ({
+      minDistance: 0,
+      onUpdate: (e) => {
+        'worklet';
+        processTouch(e.x, e.y, false);
+      },
+      onDeactivate: (e) => {
+        'worklet';
+        processTouch(e.x, e.y, true);
+      },
+    }),
+    [processTouch],
+  );
+
+  const tap = useTapGesture(tapConfig);
+  const pan = usePanGesture(panConfig);
+  const gesture = useCompetingGestures(tap, pan);
 
   // Generate number labels
   type DialNumber = { label: string; x: number; y: number; value: number; isInner: boolean };

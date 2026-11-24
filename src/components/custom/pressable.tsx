@@ -2,13 +2,21 @@ import React, { useImperativeHandle, useMemo } from 'react';
 import type { Insets, NativeSyntheticEvent, StyleProp, TargetedEvent, ViewProps, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import type {
-  GestureStateChangeEvent,
-  GestureType,
-  LegacyComposedGesture,
-  LongPressGestureHandlerEventPayload,
-  TapGestureHandlerEventPayload,
+  ComposedGesture,
+  HoverGestureEvent,
+  LongPressGestureEvent,
+  SingleGesture,
+  TapGestureEvent,
 } from 'react-native-gesture-handler';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  useExclusiveGestures,
+  useHoverGesture,
+  useLongPressGesture,
+  usePanGesture,
+  useSimultaneousGestures,
+  useTapGesture,
+} from 'react-native-gesture-handler';
 import { type SharedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -22,14 +30,14 @@ import { type MotionSpeed, useMotionConfig } from '../../hooks';
 // Event types — re-exported for consumers
 // ---------------------------------------------------------------------------
 
-/** Tap gesture state change event (press, pressIn, pressOut). */
-type TapEvent = GestureStateChangeEvent<TapGestureHandlerEventPayload>;
+/** Tap gesture event (press, pressIn, pressOut). */
+type TapEvent = TapGestureEvent;
 
-/** Hover gesture state change event (hoverIn, hoverOut). */
-type HoverEvent = GestureStateChangeEvent<{ x: number; y: number; absoluteX: number; absoluteY: number }>;
+/** Hover gesture event (hoverIn, hoverOut). */
+type HoverEvent = HoverGestureEvent;
 
-/** Long press gesture state change event. */
-type LongPressEvent = GestureStateChangeEvent<LongPressGestureHandlerEventPayload>;
+/** Long press gesture event. */
+type LongPressEvent = LongPressGestureEvent;
 
 // ---------------------------------------------------------------------------
 // Interaction context
@@ -119,11 +127,15 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
    *
    * @example
    * ```tsx
-   * const swipe = Gesture.Pan().onEnd(() => { ... });
+   * const swipe = usePanGesture({ onDeactivate: () => { 'worklet'; ... } });
    * <Pressable gesture={swipe} onPress={handlePress}>
    * ```
+   *
+   * Accepts gestures created with the react-native-gesture-handler v3 hooks
+   * (`useTapGesture`, `usePanGesture`, `useSimultaneousGestures`, …). The legacy
+   * `Gesture.*` builder objects are not supported.
    */
-  gesture?: GestureType;
+  gesture?: SingleGesture | ComposedGesture;
 
   /**
    * Ref to expose interaction shared values to the parent component.
@@ -235,86 +247,89 @@ function Pressable({
 
   // --- Tap gesture ---
   // onBegin: finger down → press springs to 1
-  // onEnd: successful tap → fires onPress callback
+  // onDeactivate: successful tap → fires onPress callback
   // onFinalize: any completion → press springs to 0
-  const tap = Gesture.Tap()
-    .enabled(!disabled)
-    .hitSlop(hitSlopInsets ?? 0)
-    .onBegin((e) => {
+  const tap = useTapGesture({
+    enabled: !disabled,
+    hitSlop: hitSlopInsets ?? 0,
+    onBegin: (e) => {
       'worklet';
       ePress.value = withSpring(1, motion.effects.value);
       sPress.value = withSpring(1, motion.spatial.value);
       if (onPressIn) scheduleOnRN(onPressIn, e);
-    })
-    .onEnd((e) => {
+    },
+    onDeactivate: (e) => {
       'worklet';
       // Skip if keyboard handler already fired onPress (prevents double-toggle)
       if (keyboardActive.value > 0) return;
       if (onPress) scheduleOnRN(onPress, e);
-    })
-    .onFinalize((e) => {
+    },
+    onFinalize: (e) => {
       'worklet';
       ePress.value = withSpring(0, motion.effects.value);
       sPress.value = withSpring(0, motion.spatial.value);
       if (onPressOut) scheduleOnRN(onPressOut, e);
-    });
+    },
+  });
 
   // --- Long press gesture ---
-  // Takes priority over tap via Gesture.Exclusive(longPress, tap)
-  const longPress = Gesture.LongPress()
-    .enabled(!disabled && !!onLongPress)
-    .minDuration(delayLongPress ?? 500)
-    .onStart((e) => {
+  // Takes priority over tap via useExclusiveGestures(longPress, tap)
+  const longPress = useLongPressGesture({
+    enabled: !disabled && !!onLongPress,
+    minDuration: delayLongPress ?? 500,
+    onActivate: (e) => {
       'worklet';
       if (onLongPress) scheduleOnRN(onLongPress, e);
-    });
+    },
+  });
 
   // --- Hover gesture ---
   // Tracks pointer enter/leave for web and desktop platforms
-  const hoverGesture = Gesture.Hover()
-    .enabled(!disabled)
-    .onBegin((e) => {
+  const hoverGesture = useHoverGesture({
+    enabled: !disabled,
+    onBegin: (e) => {
       'worklet';
       eHover.value = withSpring(1, motion.effects.value);
       sHover.value = withSpring(1, motion.spatial.value);
       if (onHoverIn) scheduleOnRN(onHoverIn, e);
-    })
-    .onFinalize((e) => {
+    },
+    onFinalize: (e) => {
       'worklet';
       eHover.value = withSpring(0, motion.effects.value);
       sHover.value = withSpring(0, motion.spatial.value);
       if (onHoverOut) scheduleOnRN(onHoverOut, e);
-    });
+    },
+  });
 
   // --- Drag gesture (opt-in) ---
   // Only tracks drag state (0/1) for state layer opacity.
   // Does not move the view — consumers handle translation via the `gesture` prop.
-  const dragGesture = Gesture.Pan()
-    .enabled(!disabled && draggable)
-    .onStart(() => {
+  const dragGesture = usePanGesture({
+    enabled: !disabled && draggable,
+    onActivate: () => {
       'worklet';
       eDrag.value = withSpring(1, motion.effects.value);
       sDrag.value = withSpring(1, motion.spatial.value);
-    })
-    .onFinalize(() => {
+    },
+    onFinalize: () => {
       'worklet';
       eDrag.value = withSpring(0, motion.effects.value);
       sDrag.value = withSpring(0, motion.spatial.value);
-    });
+    },
+  });
 
   // --- Compose gestures ---
-  // Only include gestures that are actually needed to avoid RNGH recognition latency.
-  // Disabled gestures in Simultaneous/Exclusive trees can still add processing overhead.
-  let pressGesture: GestureType | LegacyComposedGesture = tap;
-  if (onLongPress) {
-    pressGesture = Gesture.Exclusive(longPress, tap);
-  }
+  // Hooks must run unconditionally, but only gestures that are actually needed are
+  // placed in the tree to avoid RNGH recognition latency. Gestures that are created
+  // but left out of the composition are never attached to the detector.
+  const longPressOverTap = useExclusiveGestures(longPress, tap);
+  const pressGesture = onLongPress ? longPressOverTap : tap;
 
-  const parts: (GestureType | LegacyComposedGesture)[] = [pressGesture, hoverGesture];
+  const parts: (SingleGesture | ComposedGesture)[] = [pressGesture, hoverGesture];
   if (draggable) parts.push(dragGesture);
   if (externalGesture) parts.push(externalGesture);
 
-  const composed = parts.length === 1 ? parts[0]! : Gesture.Simultaneous(...(parts as [GestureType, ...GestureType[]]));
+  const composed = useSimultaneousGestures(...parts);
 
   // --- Focus / blur (JS thread — no RNGH equivalent) ---
   const handleFocus = React.useCallback((e: NativeSyntheticEvent<TargetedEvent>) => {

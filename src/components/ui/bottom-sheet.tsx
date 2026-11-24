@@ -7,7 +7,7 @@
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Modal, ScrollView, useWindowDimensions, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
@@ -160,16 +160,19 @@ function BottomSheet({
   }, [isOpen]);
 
   // Pan gesture for drag handle (runs on UI thread via RNGH)
-  const panGesture = Gesture.Pan()
-    .onStart(() => {
+  const panGesture = usePanGesture({
+    onActivate: () => {
+      'worklet';
       dragStartHeight.value = sheetHeight.value;
-    })
-    .onUpdate((e) => {
+    },
+    onUpdate: (e) => {
+      'worklet';
       const newHeight = Math.max(0, dragStartHeight.value - e.translationY);
       const maxHeight = screenHeight - topMargin;
       sheetHeight.value = Math.min(newHeight, maxHeight);
-    })
-    .onEnd((e) => {
+    },
+    onDeactivate: (e) => {
+      'worklet';
       const currentHeight = sheetHeight.value;
       const velocityY = e.velocityY;
 
@@ -209,7 +212,8 @@ function BottomSheet({
         velocity: -velocityY,
       });
       runOnJS(setCurrentSnapIndex)(nearestIndex);
-    });
+    },
+  });
 
   // Toggle through snap points when drag handle is tapped
   const handleDragHandleToggle = React.useCallback(() => {
