@@ -13,8 +13,8 @@ import {
   type RailScreenOptions,
   RailView,
   useRail,
-} from '../../components/custom/rail-view';
-import type { NavigationRailMode } from '../../components/ui/navigation-rail';
+} from '@/components/custom/rail-view';
+import type { NavigationRailMode } from '@/components/ui/navigation-rail';
 
 type RailNavigatorProps = {
   /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'modal'. */

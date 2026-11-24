@@ -21,8 +21,8 @@ import {
   type RailScreenOptions,
   RailView,
   useRail,
-} from '../components/custom/rail-view';
-import type { NavigationRailMode } from '../components/ui/navigation-rail';
+} from '@/components/custom/rail-view';
+import type { NavigationRailMode } from '@/components/ui/navigation-rail';
 
 // =============================================================================
 // Types

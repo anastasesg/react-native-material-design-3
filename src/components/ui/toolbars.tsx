@@ -9,7 +9,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { getDisplayName } from '../../utilities';
+import { getDisplayName } from '@/utilities/children';
 
 // =============================================================================
 // Types

@@ -2,10 +2,9 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { getDisplayName } from '../../utilities/children';
-import { AppbarHeader, type AppbarHeaderProps } from '../ui/app-bar';
-import { Divider } from '../ui/divider';
-import type { MaterialSymbol } from '../ui/icon';
+import { AppbarHeader, type AppbarHeaderProps } from '@/components/ui/app-bar';
+import { Divider } from '@/components/ui/divider';
+import type { MaterialSymbol } from '@/components/ui/icon';
 import {
   NavigationRail as NavigationRailComponent,
   NavigationRailIcon,
@@ -13,7 +12,8 @@ import {
   NavigationRailLabel,
   type NavigationRailMode,
   NavigationRailSectionLabel,
-} from '../ui/navigation-rail';
+} from '@/components/ui/navigation-rail';
+import { getDisplayName } from '@/utilities/children';
 
 // =============================================================================
 // Shared Rail view

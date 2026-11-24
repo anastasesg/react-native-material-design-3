@@ -10,14 +10,14 @@ import { Modal, ScrollView, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { FAB, type FABColorStyle, FABIcon, type FABSize } from '@/components/ui/fab';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
-
-import { useControllableState } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { FAB, type FABColorStyle, FABIcon, type FABSize } from './fab';
-import { Icon, type MaterialSymbol } from './icon';
-import { Text } from './text';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

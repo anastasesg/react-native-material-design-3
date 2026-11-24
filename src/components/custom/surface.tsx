@@ -11,10 +11,11 @@ import Animated, {
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
-import type { ElevationLevel, Scheme, Shape } from '@/theme';
-
-import { type MotionSpeed, useMotionConfig } from '../../hooks';
-import { useInteraction } from './pressable';
+import { useInteraction } from '@/components/custom/pressable';
+import { type MotionSpeed, useMotionConfig } from '@/hooks/use-motion-config';
+import type { ElevationLevel } from '@/theme/elevation';
+import type { Scheme } from '@/theme/scheme';
+import type { Shape } from '@/theme/shape';
 
 // =============================================================================
 // Shape types

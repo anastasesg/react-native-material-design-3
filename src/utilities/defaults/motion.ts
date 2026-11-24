@@ -1,4 +1,4 @@
-import type { Motion, MotionScheme, SpringConfig, SpringSet } from '@/theme';
+import type { Motion, MotionScheme, SpringConfig, SpringSet } from '@/theme/motion';
 
 // The M3 damping values below are `dampingRatio * 2 * sqrt(stiffness)`, i.e. they assume mass 1.
 function spring(damping: number, stiffness: number): SpringConfig {

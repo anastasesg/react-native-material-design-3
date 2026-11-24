@@ -20,9 +20,9 @@ import Animated, {
 import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
-import { useMotionConfig } from '../../hooks';
-import { Icon, type MaterialSymbol } from './icon';
-import { Text } from './text';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { useMotionConfig } from '@/hooks/use-motion-config';
 
 const UniIcon = withUnistyles(Icon);
 

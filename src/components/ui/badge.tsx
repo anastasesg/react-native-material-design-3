@@ -9,7 +9,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Text } from './text';
+import { Text } from '@/components/ui/text';
 
 // =============================================================================
 // Types

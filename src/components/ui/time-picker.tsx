@@ -19,13 +19,14 @@ import Animated, {
 import { StyleSheet } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Button, ButtonLabel } from '@/components/ui/button';
+import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
-
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { Pressable, StateLayer } from '../custom';
-import { Button, ButtonLabel } from './button';
-import { IconButton, IconButtonIcon } from './icon-button';
-import { Text } from './text';
 
 // =============================================================================
 // Types

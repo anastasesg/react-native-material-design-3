@@ -10,7 +10,8 @@ The library's additions and exceptions to the global TypeScript rules.
 ## Imports
 
 - Import through the `@/` alias (`@/*` maps to `src/*`), never a relative path. Siblings count: `import { Icon } from '@/components/ui/icon'`, not `./icon`. This covers `import`, `export … from`, `import()` types and `require`.
-- Import from the file that declares the symbol, never from a barrel. The only entry files are the package entry points `src/index.ts` and `src/init.ts`; `src/index.ts` re-exports explicit files, not directories.
+- Import from the file that declares the symbol, never from a barrel. The only entry files are the package entry points `src/index.ts` and `src/init.ts`; `src/index.ts` re-exports explicit files, not directories. ESLint errors on a relative import in `src/`, and `scripts/check-components.sh` flags any other `index.ts`.
+- `@/` works in the built JavaScript through Babel's module resolver, and in the declarations through `scripts/fix-dts-aliases.mjs`, which `bun run build` runs after `bob build`. Do not drop that step: `tsc` leaves `@/` in `lib/typescript`, where consumers cannot resolve it.
 
 ## Types
 

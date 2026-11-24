@@ -27,6 +27,17 @@ const legacyComponents = fs
 
 const libraryBans = {
   '@typescript-eslint/no-explicit-any': 'error',
+  'no-restricted-imports': [
+    'error',
+    {
+      patterns: [
+        {
+          group: ['./*', '../*'],
+          message: "Use the '@/' alias, not a relative path (see .claude/rules/library-typescript.md).",
+        },
+      ],
+    },
+  ],
   'no-restricted-syntax': [
     'error',
     {

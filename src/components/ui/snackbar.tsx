@@ -11,11 +11,14 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { createComponentContext, getDisplayName } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { Icon } from './icon';
-import { Text } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
+import { getDisplayName } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

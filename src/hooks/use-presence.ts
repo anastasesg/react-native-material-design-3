@@ -3,7 +3,7 @@ import { type SharedValue, useSharedValue, withSpring } from 'react-native-reani
 import { UnistylesRuntime } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { MotionScheme, SpringSet } from '@/theme';
+import type { MotionScheme, SpringSet } from '@/theme/motion';
 
 type SpringType = keyof SpringSet;
 

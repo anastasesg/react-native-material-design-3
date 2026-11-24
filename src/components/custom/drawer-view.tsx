@@ -2,10 +2,9 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { getDisplayName } from '../../utilities/children';
-import { AppbarHeader, type AppbarHeaderProps } from '../ui/app-bar';
-import { Divider } from '../ui/divider';
-import type { MaterialSymbol } from '../ui/icon';
+import { AppbarHeader, type AppbarHeaderProps } from '@/components/ui/app-bar';
+import { Divider } from '@/components/ui/divider';
+import type { MaterialSymbol } from '@/components/ui/icon';
 import {
   NavigationDrawer as NavigationDrawerComponent,
   NavigationDrawerIcon,
@@ -13,7 +12,8 @@ import {
   NavigationDrawerLabel,
   NavigationDrawerSectionLabel,
   type NavigationDrawerVariant,
-} from '../ui/navigation-drawer';
+} from '@/components/ui/navigation-drawer';
+import { getDisplayName } from '@/utilities/children';
 
 // =============================================================================
 // Shared Drawer view

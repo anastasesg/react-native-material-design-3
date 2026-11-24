@@ -9,14 +9,14 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
-import { useControllableState } from '@/hooks';
+import { StateLayer } from '@/components/custom/state-layer';
+import { type ShapeToken, Surface } from '@/components/custom/surface';
+import { useButtonGroupItem } from '@/components/ui/button-group';
+import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltips';
+import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
-import { createComponentContext } from '@/utilities';
-
-import { type ShapeToken, StateLayer, Surface } from '../custom';
-import { useButtonGroupItem } from './button-group';
-import { Icon, type IconProps, type MaterialSymbol } from './icon';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltips';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between IconButton and IconButtonIcon

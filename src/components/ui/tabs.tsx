@@ -10,11 +10,12 @@ import { ScrollView, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
-import { useControllableState } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

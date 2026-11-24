@@ -1,6 +1,5 @@
 # Files allowed to break the component standard (.claude/rules/components.md) until they are rewritten.
 # Read by scripts/check-components.sh and eslint.config.mjs. Remove an entry when its file is clean; the checker fails on a clean file that is still listed.
-# Barrels: src/hooks, src/theme, src/utilities and src/components/custom index files stay until the barrel removal is done.
 src/components/custom/drawer-view.tsx
 src/components/custom/pressable.tsx
 src/components/custom/rail-view.tsx
@@ -26,8 +25,3 @@ src/components/ui/text-field.tsx
 src/components/ui/time-picker.tsx
 src/components/ui/toolbars.tsx
 src/components/ui/tooltips.tsx
-src/components/custom/index.ts
-src/hooks/index.ts
-src/theme/index.ts
-src/utilities/defaults/index.ts
-src/utilities/index.ts

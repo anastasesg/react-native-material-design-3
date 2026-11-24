@@ -1,4 +1,4 @@
-import type { Typography } from '@/theme';
+import type { Typography } from '@/theme/typography';
 
 const f = 'Roboto';
 

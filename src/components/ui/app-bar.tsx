@@ -8,10 +8,11 @@ import React from 'react';
 import { type StyleProp, type TextStyle, View, type ViewProps, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { childGuard, createComponentContext, getDisplayName } from '../../utilities';
-import { IconButton, type IconButtonProps } from './icon-button';
-import type { SearchProps } from './search';
-import { Text } from './text';
+import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
+import type { SearchProps } from '@/components/ui/search';
+import { Text } from '@/components/ui/text';
+import { childGuard, getDisplayName } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

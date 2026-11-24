@@ -19,13 +19,13 @@ import Animated, {
 import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
+import { Text } from '@/components/ui/text';
+import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { TypographyStyle } from '@/theme/typography';
-
-import { useMotionConfig } from '../../hooks';
-import { createComponentContext, getDisplayName } from '../../utilities';
-import { Icon, type MaterialSymbol } from './icon';
-import { IconButton, IconButtonIcon } from './icon-button';
-import { Text } from './text';
+import { getDisplayName } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Themed TextInput — cursor/selection/placeholder colors react to theme changes

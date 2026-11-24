@@ -8,8 +8,8 @@ import {
   type TopTabsNavigationEventMap,
   type TopTabsScreenOptions,
   TopTabsView,
-} from '../../components/custom/top-tabs-view';
-import type { TabVariant } from '../../components/ui/tabs';
+} from '@/components/custom/top-tabs-view';
+import type { TabVariant } from '@/components/ui/tabs';
 
 type TopTabsNavigatorProps = {
   /** Tab bar variant: 'primary' or 'secondary'. */

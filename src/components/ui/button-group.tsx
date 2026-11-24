@@ -9,8 +9,8 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { createComponentContext, createOptionalComponentContext } from '../../utilities';
-import { type PerCornerShape, type ShapeCorner, type ShapeToken, Surface } from '../custom';
+import { type PerCornerShape, type ShapeCorner, type ShapeToken, Surface } from '@/components/custom/surface';
+import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Cross-component context: consumed by Button / IconButton to suppress corners

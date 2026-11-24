@@ -21,8 +21,8 @@ import {
   type DrawerScreenOptions,
   DrawerView,
   useDrawer,
-} from '../components/custom/drawer-view';
-import type { NavigationDrawerVariant } from '../components/ui/navigation-drawer';
+} from '@/components/custom/drawer-view';
+import type { NavigationDrawerVariant } from '@/components/ui/navigation-drawer';
 
 // =============================================================================
 // Types

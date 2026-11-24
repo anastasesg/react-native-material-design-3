@@ -2,14 +2,14 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { MaterialSymbol } from '../ui/icon';
+import type { MaterialSymbol } from '@/components/ui/icon';
 import {
   NavigationBar,
   NavigationBarIcon,
   NavigationBarItem,
   type NavigationBarItemLayout,
   NavigationBarLabel,
-} from '../ui/navigation-bar';
+} from '@/components/ui/navigation-bar';
 
 // =============================================================================
 // Shared Tabs view

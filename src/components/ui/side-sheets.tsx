@@ -17,12 +17,14 @@ import Animated, {
 import { StyleSheet } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { createComponentContext, getDisplayName } from '../../utilities';
-import { Pressable } from '../custom';
-import { Divider } from './divider';
-import { IconButton, IconButtonIcon } from './icon-button';
-import { Text } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { Divider } from '@/components/ui/divider';
+import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
+import { getDisplayName } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

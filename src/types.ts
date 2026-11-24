@@ -17,7 +17,8 @@
  * }
  * ```
  */
-import type { Breakpoints, Themes } from './theme';
+import type { Breakpoints } from '@/theme/breakpoints';
+import type { Themes } from '@/theme/theme';
 
 declare module 'react-native-unistyles' {
   export interface UnistylesThemes extends Themes {}

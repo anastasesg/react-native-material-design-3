@@ -1,4 +1,4 @@
-import type { State } from '@/theme';
+import type { State } from '@/theme/state';
 
 export function buildState(): State {
   return {

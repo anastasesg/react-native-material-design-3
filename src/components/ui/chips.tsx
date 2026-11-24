@@ -8,13 +8,14 @@ import React, { useMemo } from 'react';
 import { Image, type ImageSourcePropType, type StyleProp, View, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Surface } from '@/components/custom/surface';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
-
-import { useControllableState } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, type PressableProps, StateLayer, Surface, type TapEvent } from '../custom';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps } from './text';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

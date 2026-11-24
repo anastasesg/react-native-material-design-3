@@ -21,10 +21,9 @@ import { type SharedValue, useSharedValue, withSpring } from 'react-native-reani
 import { StyleSheet } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { MotionScheme } from '@/theme';
-import { createOptionalComponentContext } from '@/utilities';
-
-import { type MotionSpeed, useMotionConfig } from '../../hooks';
+import { type MotionSpeed, useMotionConfig } from '@/hooks/use-motion-config';
+import type { MotionScheme } from '@/theme/motion';
+import { createOptionalComponentContext } from '@/utilities/create-component-context';
 
 // ---------------------------------------------------------------------------
 // Event types — re-exported for consumers

@@ -10,12 +10,14 @@ import { Dimensions, Modal, View } from 'react-native';
 import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
-import { useControllableState } from '../../hooks';
-import { createComponentContext, getDisplayName } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { Divider } from './divider';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Divider } from '@/components/ui/divider';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { getDisplayName } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

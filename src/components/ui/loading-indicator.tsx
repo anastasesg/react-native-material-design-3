@@ -20,7 +20,7 @@ import { Path, Svg } from 'react-native-svg';
 import { StyleSheet, UnistylesRuntime, withUnistyles } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { SHAPES } from './shape';
+import { SHAPES } from '@/components/ui/shape';
 
 const ThemedPath = withUnistyles(Path);
 

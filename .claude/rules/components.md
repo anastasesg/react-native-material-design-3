@@ -37,7 +37,7 @@ Order in a component file, with the 75-character `// ----` section dividers `but
 - Types are union literals named `{Component}Size`, `{Component}Shape`, `{Component}Variant`. A toggle component derives an internal `{Component}Selection` (`'none' | 'selected' | 'unselected'`) from `toggle` and `selected`; it is not a consumer input.
 - Props extend `Omit<PressableProps, 'disabled' | 'style'>` and re-declare `disabled` and `style` with JSDoc. Every public prop carries JSDoc with `@default`.
 - Size-dependent values are module-level `Record<Size, …>` tables, not switch chains. Shape and state-layer color come from pure helper functions, not hooks.
-- Controlled and uncontrolled state use `useControllableState` from `@/hooks`.
+- Controlled and uncontrolled state use `useControllableState` from `@/hooks/use-controllable-state`.
 - Export types separately: `export type { … }` then `export { … }`. Set `displayName` on every component and sub-component.
 - `React.memo` is optional. Use it on sub-components with primitive props where it helps; a parent that takes `children` rarely benefits.
 - Comment why, not what: the M3 token path behind a value, a platform quirk, the intent of a compound variant.

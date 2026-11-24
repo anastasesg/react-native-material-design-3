@@ -21,11 +21,12 @@ import Animated, {
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, useInteraction } from '../custom';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps } from './text';
+import { Pressable, useInteraction } from '@/components/custom/pressable';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

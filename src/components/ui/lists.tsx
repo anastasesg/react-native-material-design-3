@@ -8,10 +8,12 @@ import React, { useMemo } from 'react';
 import { Image, type ImageSourcePropType, type ImageStyle, type StyleProp, View, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { createComponentContext, getDisplayName } from '../../utilities';
-import { Pressable, type PressableProps, StateLayer } from '../custom';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps } from './text';
+import { Pressable, type PressableProps } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { getDisplayName } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 type ListItemCtx = {
   selected: boolean;

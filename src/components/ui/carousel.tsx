@@ -17,9 +17,10 @@ import Animated, {
 } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { createComponentContext } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { Text } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Text } from '@/components/ui/text';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Constants (M3 specs)

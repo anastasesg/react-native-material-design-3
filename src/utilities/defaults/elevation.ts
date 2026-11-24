@@ -1,4 +1,4 @@
-import type { Elevation } from '@/theme';
+import type { Elevation } from '@/theme/elevation';
 
 export function buildElevation(): Elevation {
   return {

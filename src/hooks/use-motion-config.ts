@@ -2,7 +2,7 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { useReducedMotion, useSharedValue } from 'react-native-reanimated';
 import { UnistylesRuntime } from 'react-native-unistyles';
 
-import type { Motion, MotionScheme, SpringConfig, SpringSet } from '@/theme';
+import type { Motion, MotionScheme, SpringConfig, SpringSet } from '@/theme/motion';
 import { getThemeSettings, subscribeThemeSettings } from '@/theme/settings';
 
 // ---------------------------------------------------------------------------

@@ -9,23 +9,16 @@ import { Platform, type StyleProp, View, type ViewProps, type ViewStyle } from '
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps, type TextSize, type TextVariant } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
-
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import {
-  Pressable,
-  type PressableProps,
-  type ShapeSpec,
-  type ShapeToken,
-  StateLayer,
-  Surface,
-  type SurfaceInteractions,
-  type TapEvent,
-} from '../custom';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps, type TextSize, type TextVariant } from './text';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between SplitButton and its sub-components

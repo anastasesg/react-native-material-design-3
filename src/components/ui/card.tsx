@@ -8,7 +8,9 @@ import React from 'react';
 import { type StyleProp, View, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Pressable, type PressableProps, StateLayer, Surface } from '../custom';
+import { Pressable, type PressableProps } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Surface } from '@/components/custom/surface';
 
 // =============================================================================
 // Types

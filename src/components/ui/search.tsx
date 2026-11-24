@@ -10,12 +10,14 @@ import { Modal, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { Icon, type MaterialSymbol } from './icon';
-import { IconButton, IconButtonIcon } from './icon-button';
-import { Text } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

@@ -1,4 +1,4 @@
-import type { Shape } from '@/theme';
+import type { Shape } from '@/theme/shape';
 
 export function buildShape(): Shape {
   return {

@@ -1,4 +1,4 @@
-import type { Breakpoints } from '@/theme';
+import type { Breakpoints } from '@/theme/breakpoints';
 
 /** M3 window size classes. */
 export function buildBreakpoints(): Breakpoints {

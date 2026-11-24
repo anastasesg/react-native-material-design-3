@@ -9,23 +9,17 @@ import { type StyleProp, type View, type ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { ElevationLevel, Scheme } from '@/theme';
-
-import { useControllableState } from '../../hooks';
-import { childGuard, createComponentContext, warnUnexpectedChild } from '../../utilities';
-import {
-  Pressable,
-  type PressableProps,
-  type ShapeSpec,
-  type ShapeToken,
-  StateLayer,
-  Surface,
-  type SurfaceInteractions,
-  type TapEvent,
-} from '../custom';
-import { Icon, type IconProps, type MaterialSymbol } from './icon';
-import { Text, type TextProps } from './text';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltips';
+import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
+import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltips';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import type { ElevationLevel } from '@/theme/elevation';
+import type { Scheme } from '@/theme/scheme';
+import { childGuard, warnUnexpectedChild } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types & Constants

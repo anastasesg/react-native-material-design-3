@@ -18,10 +18,10 @@ import Animated, {
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
-import { useControllableState } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, useInteraction } from '../custom';
-import { Text, type TextProps } from './text';
+import { Pressable, useInteraction } from '@/components/custom/pressable';
+import { Text, type TextProps } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

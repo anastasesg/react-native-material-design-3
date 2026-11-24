@@ -4,8 +4,8 @@ import {
   appendMissingPlaceholderTabRoutes,
 } from 'expo-router/build/standard-navigation/appendMissingPlaceholderTabRoutes';
 
-import { type TabsNavigationEventMap, type TabsScreenOptions, TabsView } from '../../components/custom/tabs-view';
-import type { NavigationBarItemLayout } from '../../components/ui/navigation-bar';
+import { type TabsNavigationEventMap, type TabsScreenOptions, TabsView } from '@/components/custom/tabs-view';
+import type { NavigationBarItemLayout } from '@/components/ui/navigation-bar';
 
 type TabsNavigatorProps = {
   /** Item layout direction passed to NavigationBar. */

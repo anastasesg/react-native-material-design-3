@@ -19,11 +19,13 @@ import Animated, {
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { useControllableState, useMotionConfig } from '../../hooks';
-import { createComponentContext } from '../../utilities';
-import { Pressable, StateLayer } from '../custom';
-import { Icon, type IconProps } from './icon';
-import { Text, type TextProps } from './text';
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Icon, type IconProps } from '@/components/ui/icon';
+import { Text, type TextProps } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { useMotionConfig } from '@/hooks/use-motion-config';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // =============================================================================
 // Types

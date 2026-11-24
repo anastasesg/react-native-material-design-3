@@ -8,6 +8,6 @@
  *   import { configure } from 'react-native-material-design';
  *   configure({ sourceColor: '#1B6B52' });
  */
-import { configure } from './configure';
+import { configure } from '@/configure';
 
 configure();

@@ -2,9 +2,8 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
-import type { Scheme } from '@/theme';
-
-import { useInteraction } from './pressable';
+import { useInteraction } from '@/components/custom/pressable';
+import type { Scheme } from '@/theme/scheme';
 
 type StateLayerProps = {
   /**

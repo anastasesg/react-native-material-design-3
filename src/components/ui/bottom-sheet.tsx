@@ -11,8 +11,8 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
-import { useControllableState } from '../../hooks';
-import { Pressable } from '../custom';
+import { Pressable } from '@/components/custom/pressable';
+import { useControllableState } from '@/hooks/use-controllable-state';
 
 // =============================================================================
 // Types

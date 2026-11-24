@@ -52,7 +52,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "build": "bob build",
+    "build": "bob build && node scripts/fix-dts-aliases.mjs",
     "clean": "del-cli lib",
     "watch": "nodemon --watch src --ext ts,tsx --exec 'bun run build'",
     "typecheck": "tsc",

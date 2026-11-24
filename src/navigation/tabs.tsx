@@ -12,8 +12,8 @@ import {
   useNavigationBuilder,
 } from '@react-navigation/native';
 
-import { type TabsNavigationEventMap, type TabsScreenOptions, TabsView } from '../components/custom/tabs-view';
-import type { NavigationBarItemLayout } from '../components/ui/navigation-bar';
+import { type TabsNavigationEventMap, type TabsScreenOptions, TabsView } from '@/components/custom/tabs-view';
+import type { NavigationBarItemLayout } from '@/components/ui/navigation-bar';
 
 // =============================================================================
 // Types

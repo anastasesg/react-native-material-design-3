@@ -12,12 +12,13 @@ import { StyleSheet } from 'react-native-unistyles';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { useControllableState } from '@/hooks';
-import type { ElevationLevel, Scheme } from '@/theme';
-import { childGuard, createComponentContext } from '@/utilities';
-
-import { Icon, type IconProps, type MaterialSymbol } from './icon';
-import { Text, type TextProps, type TextSize, type TextVariant } from './text';
+import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
+import { Text, type TextProps, type TextSize, type TextVariant } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import type { ElevationLevel } from '@/theme/elevation';
+import type { Scheme } from '@/theme/scheme';
+import { childGuard } from '@/utilities/children';
+import { createComponentContext } from '@/utilities/create-component-context';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between Button, ButtonIcon, ButtonLabel

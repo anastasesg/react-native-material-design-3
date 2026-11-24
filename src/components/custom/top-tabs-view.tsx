@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { MaterialSymbol } from '../ui/icon';
-import { Tab, TabIcon, TabLabel, Tabs as TabsComponent, type TabVariant } from '../ui/tabs';
+import type { MaterialSymbol } from '@/components/ui/icon';
+import { Tab, TabIcon, TabLabel, Tabs as TabsComponent, type TabVariant } from '@/components/ui/tabs';
 
 // =============================================================================
 // Shared TopTabs view
