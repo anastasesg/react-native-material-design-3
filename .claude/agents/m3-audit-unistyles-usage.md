@@ -20,7 +20,7 @@ You audit whether a component uses react-native-unistyles correctly. Incorrect u
 
 - `component-name`: the spec slug
 - `source-file`: path to the component implementation
-- `styles-dir`: `docs/spec/styles/` (read through `scripts/spec.sh`, never whole)
+- `styles-dir`: `docs/spec/styles/` (never Read a style file whole; Grep its `<style>.tokens.tsv`)
 - `output-file`: where to write findings
 
 ## Task
@@ -28,7 +28,7 @@ You audit whether a component uses react-native-unistyles correctly. Incorrect u
 1. Read `.claude/skills/m3-audit/output-format.md` and follow it exactly.
 2. Read `.claude/rules/unistyles.md` (pitfalls, theme access per context, `withUnistyles`, `useUnistyles`, `ScopedTheme`) and `.claude/rules/tokens.md` (the theme groups and the M3-token-to-`theme.*` mapping). They are the standard. For anything they do not settle, use the preloaded `unistyles` skill's lookup script rather than guessing.
 3. Read the component source and trace imports to any file holding its styles or sub-components. Read `src/components/ui/button.tsx` for the reference usage of variants and compound variants.
-4. Check token paths against `src/theme/*.ts` and, for an M3 value, `bash scripts/spec.sh tokens <style> '<filter>'`.
+4. Check token paths against `src/theme/*.ts` and, for an M3 value, Grep `docs/spec/styles/<style>.tokens.tsv` (one row per line: set, state, element, name, token, value).
 5. Compare, grouped under these headings.
 
 ### Theme Access

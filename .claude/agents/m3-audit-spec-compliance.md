@@ -19,16 +19,17 @@ You audit a React Native component against its Material Design 3 spec. The spec 
 - `component-name`: the spec slug (for example `buttons`)
 - `source-file`: path to the component implementation
 - `spec-file`: `docs/spec/components/<slug>.md`
-- `styles-dir`: `docs/spec/styles/` (`color`, `shape`, `elevation`, `motion`, `typography`, `spacing`, `icons`); read it only through `scripts/spec.sh`, never whole
+- `styles-dir`: `docs/spec/styles/` (`color`, `shape`, `elevation`, `motion`, `typography`, `spacing`, `icons`); never Read a style file whole (Grep its `<style>.tokens.tsv`)
 - `output-file`: where to write findings
 
 ## Task
 
 1. Read `.claude/skills/m3-audit/output-format.md` and follow it exactly.
-2. Do not read the whole spec file. Run `bash scripts/spec.sh outline <slug>`, then read only what the comparison needs with `bash scripts/spec.sh section <slug> '<heading regex>'`: Variants, Configurations, Measurements, Color, Interaction states, Shape morph, Responsive and Usage (the do and don't rules), where the spec has them. Get exact values from `bash scripts/spec.sh tokens <slug> '<filter>'` (for example `xsmall|disabled`), which prints the current token rows as TSV; the spec file's Tokens section is only a pointer to it.
-3. For a style value (shape scale, state opacities, motion springs, type scale), run `bash scripts/spec.sh tokens <style> '<filter>'` (for example `tokens motion spring`). `.claude/rules/tokens.md` maps each M3 token to its `theme.*` path; compare against the theme source for the value the code uses. Read a style's prose with `spec.sh section` only when the tokens leave the question open.
-4. Read the component source and follow its imports into `src/components/custom/` where behavior lives there (shape morph, state layer, elevation).
-5. Compare, grouped under these headings.
+2. Do not read the whole spec file. Read `spec-axis-1.md` in the same folder as `output-file`: the skill prepared it from the spec (Variants, Configurations, Measurements, Color, Interaction states, Shape morph, Responsive and Usage, with image links shown as `[image: alt]`). If the comparison needs a section it lacks, Grep `^## ` with line numbers in `spec-file` and Read only that range.
+3. Get exact values by Grepping `docs/spec/components/<slug>.tokens.tsv` (one row per line: set, state, element, name, token, value; a `-` is an empty field), for example `xsmall|disabled`. Never Read the `.tokens.json` or the whole `.tsv`: a large component has hundreds of rows. The spec file's Tokens section is only a pointer.
+4. For a style value (shape scale, state opacities, motion springs, type scale), Grep `docs/spec/styles/<style>.tokens.tsv` (for example `spring` in `motion`). `.claude/rules/tokens.md` maps each M3 token to its `theme.*` path; compare against the theme source for the value the code uses. Read a style's prose only by Grepping a heading and Reading that range, and only when the tokens leave the question open.
+5. Read the component source and follow its imports into `src/components/custom/` where behavior lives there (shape morph, state layer, elevation).
+6. Compare, grouped under these headings.
 
 ### Variants & Configurations
 
