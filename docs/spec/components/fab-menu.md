@@ -1,543 +1,463 @@
-# FAB Menu — M3 Component Reference
-
-> The floating action button (FAB) menu opens from a FAB to display multiple related actions.
-
-Sources: [Overview](https://m3.material.io/components/fab-menu/overview) · [Specs](https://m3.material.io/components/fab-menu/specs) · [Guidelines](https://m3.material.io/components/fab-menu/guidelines) · [Accessibility](https://m3.material.io/components/fab-menu/accessibility)
-
 ---
+name: fab-menu
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in fab-menu.rewrites.json
+sources:
+  - page: components/fab-menu/overview.md
+    url: https://m3.material.io/components/fab-menu/overview
+    lastmod: 2026-07-17
+  - page: components/fab-menu/guidelines.md
+    url: https://m3.material.io/components/fab-menu/guidelines
+    lastmod: 2026-07-17
+  - page: components/fab-menu/specs.md
+    url: https://m3.material.io/components/fab-menu/specs
+    lastmod: 2026-07-17
+  - page: components/fab-menu/accessibility.md
+    url: https://m3.material.io/components/fab-menu/accessibility
+    lastmod: 2026-07-17
+---
+
+# FAB menu
+
+Sources: [Overview](https://m3.material.io/components/fab-menu/overview) · [Guidelines](https://m3.material.io/components/fab-menu/guidelines) · [Specs](https://m3.material.io/components/fab-menu/specs) · [Accessibility](https://m3.material.io/components/fab-menu/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Variants
+- Anatomy
+- Adaptive layout
+- Usage
+- Configurations
+- Behavior
+- Measurements
+- Color
+- Tokens
+- Interaction states
+- Accessibility
+- M2 to M3 differences
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+A floating action button (FAB) menu provides a prominent and expressive way to present two–6 related actions that float on the screen. This component opens from a floating action button, though it is not used with extended FABs. There is one FAB menu size regardless of the FAB size used. It is available in tertiary, secondary, and primary color sets.
+
+![3 FAB menus in different color schemes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj37mw-01.png?alt=media)
+
+![On a page of music albums, a FAB menu shows options to make a new playlist, collection, or station.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al2scq-01.png?alt=media)
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Jetpack Compose: Expressive](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#FloatingActionButtonMenu(kotlin.Boolean,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.ui.Alignment.Horizontal,kotlin.Function1)>) | Available |
+|  | Android Views (MDC-Android): Expressive | Unavailable |
+|  | Web: Expressive | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+**May 2025**
+
+Additional choices are provided by the FAB menu. This component is intended to substitute stacked small FABs and the speed dial. [Further details regarding M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+The catalog now includes a fresh component:
+
+- A single menu dimension compatible with every FAB
+- Substitutes all instances of small FABs that are stacked
+
+Color:
+
+- Item and close button hues that contrast
+- Dynamic color is supported
+- Works with every FAB color style
+
+![4 screens. The FAB menu is on the first, and 3 FABs of different sizes are on the others.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj3ip6-02.png?alt=media)
+
+To draw the eye, the FAB menu employs big elements and colors that contrast. Any FAB size can trigger it.
 
 ## Variants
 
-![1 FAB menu](https://lh3.googleusercontent.com/aEJrDU0HXKoBxMGFWOq1I7O6QB2fl6EPJGEDSP0L7CVDgvAjMdaM_LX10txGb1GDquvp0R-IiszOHSY23xw1qRcCit1YcAxSgB4P3HKa4wGs=s0)
+<!-- sources: specs (single-source) -->
+
+![The FAB menu in its single variant.](https://lh3.googleusercontent.com/aEJrDU0HXKoBxMGFWOq1I7O6QB2fl6EPJGEDSP0L7CVDgvAjMdaM_LX10txGb1GDquvp0R-IiszOHSY23xw1qRcCit1YcAxSgB4P3HKa4wGs=s0)
+
+A single FAB menu version exists
 
 | Variant  | M3  | M3 Expressive |
 | -------- | --- | ------------- |
-| FAB menu | —   | Available     |
-
-This is an **M3 Expressive** component. It replaces the M2 speed dial and any usage of stacked small FABs.
-
-### Color configurations
-
-![3 color configurations of FAB menus](https://lh3.googleusercontent.com/ysJ9Ea896_EYwed_YofScZMv_HuE8BH4IJVkWyw4v2Xw-KInaEtXmOyWaaQNTTAZw0oLB9neXbgOnHTv2rPWRCii81v_hwh0ZkDiyQp2seY=s0)
-
-| #   | Color set | Close button                 | Menu items                                       |
-| --- | --------- | ---------------------------- | ------------------------------------------------ |
-| 1   | Primary   | `primary` / `on-primary`     | `primary-container` / `on-primary-container`     |
-| 2   | Secondary | `secondary` / `on-secondary` | `secondary-container` / `on-secondary-container` |
-| 3   | Tertiary  | `tertiary` / `on-tertiary`   | `tertiary-container` / `on-tertiary-container`   |
-
-Match the color set to the FAB color style — primary set with primary/primary-container FABs, etc.
-
-![3 FAB menus in different color schemes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj37mw-01.png?alt=media&token=1ac9e775-2541-4a63-8818-d76cf8570699=s0)
-
-![A primary FAB paired with a primary FAB menu](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al91ki-08.png?alt=media&token=ef35ad96-9369-44fa-8547-d3df63456e56=s0)
-
-![A secondary FAB paired with a secondary FAB menu](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alljh0-09.png?alt=media&token=ed402cb2-4a9b-4116-9562-9e3805d5d8f6=s0)
-
-![A tertiary FAB paired with a tertiary FAB menu](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0almfyg-10.png?alt=media&token=67b04c16-7eeb-47fa-86c1-4ed567e43115=s0)
-
----
+| FAB menu | --  | Available     |
 
 ## Anatomy
 
-![2 elements of a FAB menu](https://lh3.googleusercontent.com/CsC2u7L3QL6svcrFzmZM2foCzJxzUjF93lwZuZ-oJW7RK-lKsp4Ei0iNdLiNhbFST2y9U34PClKaRDJVJK8dT582gl98nYYhiCGKAwXNSKO6=s0)
+<!-- sources: guidelines, specs (multi-source) -->
 
-1. **Close button** — replaces the FAB when menu opens; dismisses the menu
-2. **Menu item** — pill-shaped item with icon + label text
+![2 elements of a FAB menu.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alqq5m-11.png?alt=media)
 
-![5 FAB menus showing the range of 2–6 items](https://lh3.googleusercontent.com/KIWWfbv6JG0LIK8rzUSHcalH5BrNbW8_o8_U3uLqVkUDcdZNw4VS_nwoQ33DaomQXt95s6R_EY49aEQsWTQhxxDn2aYrDvU4ZSv4_arxasPc=s0)
+1. Close button
+2. List item
 
-FAB menus can contain **2–6 items**.
+A FAB menu may contain as many as six items.
 
----
+- Every item must include label text and an icon to ensure they are distinguishable, though the icon may be omitted if it is essential.
+- Maintain uniform padding among the container, icon, and text.
+- Ensure all FAB menu components are rounded and that the list item fits its content closely.
+- Avoid the following:
+  - Removing labels
+  - Modifying FAB menu shapes
+  - Increasing the size of containers
+  - Using fixed widths or truncating text
 
-## Usage & When to Use
+![A FAB menu with 3 options for selecting Food, People, or Nature. There are no icons next to the text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alqzgn-12.png?alt=media)
 
-![FAB menu showing options on a music albums page](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al2scq-01.png?alt=media&token=933b5d53-2e43-42c9-8f5b-6dd54b507ed1=s0)
+![A FAB menu with 3 options for selecting Food, People, or Nature. The options are only icons, no text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0feodak-13.png?alt=media)
 
-- Opens from a **FAB** (any size) to show **2–6 related actions**
-- Actions should be closely related under a single concept (e.g. "Share" variants)
-- Makes actions immediately accessible while keeping the UI clean when not needed
-- Available in primary, secondary, and tertiary color sets
+![A FAB menu used out of the box with no configurations.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alssof-14.png?alt=media)
 
-The FAB menu should always appear in the same place as the FAB that opened it, aligned to the **trailing edge** of the window.
+![FAB menu items are equal width despite having different lengths of text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alt3lp-15.png?alt=media)
 
-![FAB and FAB menu both right-aligned](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al39xa-02.png?alt=media&token=8593c439-72f3-4e9a-bab4-31fb9b508f96=s0)
+![FAB menu items are square instead of round.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0altd3s-16.png?alt=media)
 
-### When NOT to use
+![2 elements of a FAB menu.](https://lh3.googleusercontent.com/CsC2u7L3QL6svcrFzmZM2foCzJxzUjF93lwZuZ-oJW7RK-lKsp4Ei0iNdLiNhbFST2y9U34PClKaRDJVJK8dT582gl98nYYhiCGKAwXNSKO6=s0)
 
-| Scenario                                    | Use instead                            |
-| ------------------------------------------- | -------------------------------------- |
-| Only 1 action                               | Regular FAB (no menu needed)           |
-| More than 6 actions                         | Different pattern (menu, bottom sheet) |
-| Opening from an extended FAB                | Not supported — use regular FAB        |
-| FAB is next to a toolbar or navigation rail | Regular FAB without menu               |
-| Unrelated actions                           | Don't group in same FAB menu           |
+1. Close button
+2. Menu item
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al46l0-04.png?alt=media&token=99e07baf-b16a-429a-8bd2-f577e1f0ab03=s0" /><br/><b>Do:</b> 2-6 related items</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al4jux-05.png?alt=media&token=4c31fc95-1876-44d9-bd9a-74dfa92d7e4e=s0" /><br/><b>Don't:</b> Single item — just use the FAB</td>
-</tr></table>
+![5 FAB menus showing the range of 2–6 items.](https://lh3.googleusercontent.com/KIWWfbv6JG0LIK8rzUSHcalH5BrNbW8_o8_U3uLqVkUDcdZNw4VS_nwoQ33DaomQXt95s6R_EY49aEQsWTQhxxDn2aYrDvU4ZSv4_arxasPc=s0)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al73q3-06.png?alt=media&token=7530f997-8c27-4487-b57b-d0257454ef76=s0" /><br/><b>Do:</b> FABs can sit next to toolbars</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al7run-07.png?alt=media&token=35de4220-c99b-4cdf-9903-cd4c4df92f87=s0" /><br/><b>Don't:</b> FAB menu next to a toolbar</td>
-</tr></table>
+## Adaptive layout
 
-### RTL support
+<!-- sources: guidelines (single-source) -->
 
-In right-to-left languages, the FAB menu should be **left-aligned** with icon and text placement **mirrored**.
+Regardless of the FAB size, the FAB menu is capable of opening. Select a FAB size that fits the window size class. As an illustration, bigger windows suggest using larger FABs.
 
-![FAB and FAB menu left-aligned and mirrored for RTL](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al3tfx-03.png?alt=media&token=5f6b948a-7cfb-433e-b36c-e6039479f05f=s0)
+[Video: The FAB menu works in any window size. Pair it with the FAB suitable for that window size.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmc0tzxol-GM3_Expressive_FAB_Guidelines_FAB-Menu%20D_v01.mp4?alt=media)
 
----
+No matter the dimensions of the window, the FAB menu must stay fixed to that specific edge or corner.
 
-## Sub-elements
+For windows that are extra large or large, the margins for the FAB menu and FAB must grow from 16dp to 24dp.
 
-### Menu items
+![A FAB menu with 24dp margins from the edge of the window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alwg82-18.png?alt=media)
 
-- Must always have **label text** — don't remove labels
-- Should always have **icons** — they differentiate items (remove only if necessary)
-- Items **hug their content** — avoid truncating text or setting fixed widths
-- All items must be **rounded** (`md.sys.shape.corner.full`)
+Employ expanded margins and FABs when on desktop
 
-![FAB menu without icons — caution](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alqzgn-12.png?alt=media&token=9f30f3f1-7e25-49f9-be70-457be0bed35f=s0)
+To ensure it feels like other desktop apps, the FAB menu employs a menu component when on web.
 
-**Caution:** Only remove icons if absolutely necessary. Icons differentiate items at a glance.
+![A FAB menu using menu component on web and traditional FAB menu on compact screen.](https://lh3.googleusercontent.com/JR39TV-vwPs6mYgmYNupLSLvGTNxo5S0wG8x-r0qVa89Q8qAGCVWxuhQLATpYedNHvIvXtfJrhfK7HIHn99Hr2LR1_hqchcKnNdofvRXj2lL=s0)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alssof-14.png?alt=media&token=83c41c88-207b-4692-b117-89a41eb96f38=s0" /><br/><b>Do:</b> Consistent padding, hug content</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alt3lp-15.png?alt=media&token=f8796c60-e6ec-48f7-9ff9-255bb1a6fa66=s0" /><br/><b>Don't:</b> Expand container sizes to equal widths</td>
-</tr></table>
+Identical FAB menu choices displayed on a large window (left) as well as an Android compact window (right)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0feodak-13.png?alt=media&token=eec6074a-71e9-47d1-96ad-fea96e8f63a7=s0" /><br/><b>Don't:</b> Remove the label text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0altd3s-16.png?alt=media&token=911d5b4e-aa6b-4f62-a85c-b64c402bb265=s0" /><br/><b>Don't:</b> Change to non-round shapes</td>
-</tr></table>
+## Usage
 
----
+<!-- sources: guidelines (single-source) -->
+
+To display several connected tasks, a FAB menu emerges from a FAB. This menu must consistently be positioned where the FAB that triggered it is located.
+
+By hiding functions until they are required, the UI remains tidy while ensuring tasks are instantly available.
+
+Avoid launching a FAB menu using an extended FAB or different components.
+
+![1 mobile screen with a FAB, 1 with a FAB menu. Both are right aligned.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al39xa-02.png?alt=media)
+
+A FAB must always be the origin of the FAB menu
+
+Position the FAB menu along the window's trailing edge.
+
+For languages that read from right to left (RTL), the FAB menu and FAB must be positioned against the left border, while the arrangement of components is flipped.
+
+![1 mobile screen with a FAB, 1 with a FAB menu. Both are left aligned and mirrored for a right-to-left language.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al3tfx-03.png?alt=media)
+
+For RTL languages, mirror the position of text and icons, and align the FAB menu to the left.
+
+Between two and six items may be held within FAB menus. A single action, such as **Share**, should unify these closely linked options.
+
+Do not put disconnected tasks together within a single FAB menu.
+
+![A FAB menu with 5 options on a photo gallery UI.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al46l0-04.png?alt=media)
+
+✓ **Do:** Between two and six items may be included in FAB menus
+
+![A FAB menu with 1 option on a photo gallery UI.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al4jux-05.png?alt=media)
+
+✗ **Don’t:** Avoid employing a FAB menu that contains only one item
+
+Avoid employing the FAB menu if a FAB is combined with components such as the navigation rail or floating toolbar. Doing so reduces interface clutter and cognitive overload.
+
+![A toolbar with a FAB directly next to it.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al73q3-06.png?alt=media)
+
+✓ **Do:** You may position FABs beside other components or toolbars
+
+![A toolbar with a FAB menu next to it.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al7run-07.png?alt=media)
+
+✗ **Don’t:** Avoid pairing a navigation rail or toolbar with a FAB menu
+
+### Color sets
+
+Three color sets—tertiary, secondary, and primary—are available for FAB menus. Select the set that most closely aligns with the FAB color style.
+
+Apply the **primary container** or **primary** FAB color styles when utilizing the primary FAB menu color set.
+
+![A FAB menu using the primary color set. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0al91ki-08.png?alt=media)
+
+A primary FAB menu is coupled with a primary FAB
+
+Apply the secondary FAB menu color set when utilizing **secondary container** or **secondary** FAB color styles.
+
+![A FAB menu using the secondary color set.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alljh0-09.png?alt=media)
+
+A secondary FAB menu is coupled with a secondary FAB
+
+Apply the tertiary FAB menu color set when utilizing **tertiary container** or **tertiary** FAB color styles.
+
+![A FAB menu using the tertiary color set.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0almfyg-10.png?alt=media)
+
+A tertiary FAB menu accompanies a tertiary FAB
+
+## Configurations
+
+<!-- sources: specs (single-source) -->
+
+![3 color configurations of FAB menus.](https://lh3.googleusercontent.com/ysJ9Ea896_EYwed_YofScZMv_HuE8BH4IJVkWyw4v2Xw-KInaEtXmOyWaaQNTTAZw0oLB9neXbgOnHTv2rPWRCii81v_hwh0ZkDiyQp2seY=s0)
+
+1. Primary
+2. Secondary
+3. Tertiary
+
+| Category | Configuration                            | M3  | M3 Expressive |
+| -------- | ---------------------------------------- | --- | ------------- |
+| Color    | Primary set, secondary set, tertiary set | --  | Available     |
 
 ## Behavior
 
-### Opening
+<!-- sources: guidelines (single-source) -->
 
-- FAB **transforms into** the close button
-- Menu items appear using an **enter/exit transition**
-- Transition originates from the FAB's **top trailing corner**
-- The close button and FAB share the same **top trailing corner as anchor**
+### Appearing
+
+The FAB menu's close button should be the result of the FAB transforming. Use the [enter and exit](https://m3.material.io/m3/pages/motion-transitions/transition-patterns#e1c2a650-d7a4-4a6d-9025-e6b7845291ed) transition for the appearance of menu items.
+
+Start the animation at a trailing corner of the FAB, ideally the one aligned to the top.
+
+[Video: Animate FAB menus from the top-aligned corner of FABs](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm23g9t73-FAB-Menu-A-1.mp4?alt=media)
+
+Prevent the FAB menu from fully hiding the focus indicator of an interactive item to maintain web accessibility for those using a keyboard. It is acceptable to overlap the element slightly, provided that the focus indicator remains seen.
+
+![FAB menu doesn’t obscure actionable element and its focus indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4hkgdmm-21.png?alt=media)
+
+✓ **Do:** Make sure that the FAB menu does not hide the focus indicator or the actionable element
+
+![FAB menu obscures both an actionable element and its focus indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4hkgqnr-22.png?alt=media)
+
+✗ **Don’t:** Ensure the FAB menu does not fully obscure a focus indicator or any actionable element
 
 ### Scrolling
 
-- When window height is limited (e.g. landscape), menu items **can scroll**
-- Items scroll **behind the close button** — the close button must always remain accessible
+FAB menu items may be scrollable if the window height is restricted, such as during horizontal phone usage.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am8l9a-02.png?alt=media&token=989423d2-f7cd-4b11-8ac1-115565b2ccc2=s0" /><br/><b>Do:</b> Items scroll behind close button</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am8ym2-03.png?alt=media&token=5fa58f68-9fae-4806-8754-4fe611b73f45=s0" /><br/><b>Don't:</b> Items scrolling in front of close button</td>
-</tr></table>
+The close button should remain on top as items scroll underneath it.
+
+[Video: FAB menus can scroll if the window height is too short to contain all the options](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fevuhp-FAB-Menu-B.mp4?alt=media)
 
 ### Expanding
 
-- Any menu item can **expand** into any shape using a **container transform** transition
-- This includes in-app surfaces or full-screen surfaces
+A [container transform](https://m3.material.io/m3/pages/motion-transitions/transition-patterns#b67cba74-6240-4663-a423-d537b6d21187) transition pattern allows every FAB menu item to adjust and grow into any form. This applies to surfaces covering the whole screen or those integrated into the app structure.
 
----
+[Video: FAB menu items can transition into any kind of shape when selected](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0few8ot-FAB-Menu-C.mp4?alt=media)
 
 ## Measurements
 
-![FAB menu size measurements](https://lh3.googleusercontent.com/6K5OibGh_d83LTRduhambKrHPD8JMVCHm19eHlen8e58fVWnoLyh8wWGZyLrdCPSO8Q3m01icndNcp7uuA0LLzeHzKWk60mGzGS3wrlB78o=s0)
+<!-- sources: specs (single-source) -->
+
+The dimensions for medium button specs are also used by FAB menu items.
+
+Maintain a 56dp size for the close button.
+
+![FAB menu size measurements.](https://lh3.googleusercontent.com/6K5OibGh_d83LTRduhambKrHPD8JMVCHm19eHlen8e58fVWnoLyh8wWGZyLrdCPSO8Q3m01icndNcp7uuA0LLzeHzKWk60mGzGS3wrlB78o=s0)
+
+Dimensions for the FAB menu size
+
+To provide a fluid transition, the FAB menu emerges from the FAB's top trailing edge.
+
+![FAB on a mobile screen with 16dp margins annotated.](https://lh3.googleusercontent.com/WhBYTHZseZ9EfjdiU3CqPLeEC36wFENc3fV_9h5eR9T5ze6ooQya6w3-f1JWj7bBOkJnQHFL3LpbcmG_N1zDZC9RT3dkok2EOHrbxNP5-rQ=s0)
+
+Maintain 16dp margins around the FAB at all times
+
+![FAB menu opened from a FAB has matching margins of 16dp.](https://lh3.googleusercontent.com/HWYLNxfsd_aBEZRMazrMRxUthRgVqeA8_evmV1IZrkKg878uq7DK0dg5EZaR8q7n-QP_kLrEaYALuBpmKtQjnBiVXhjfz_1-yYZw-CG0MTQ=s0)
+
+Both the FAB and the close button are positioned in the same spot, using the top trailing corner for anchoring.
+
+The FAB menu is positioned a bit higher when using larger FABs, which increases the bottom margins.
+
+![Medium FAB on a mobile screen with 16dp margins annotated.](https://lh3.googleusercontent.com/gce3Kgv0OcZSOCiWq672oYOzAE9YJhGCC0oGLAcdxJ59BPnVhlV3HdjJPyrHiJy1LgUNnQkTKyOc9d6e2N7EL7hyrzOoMq8kRrAZwtFYUDJz=s0)
+
+Margins of 16dp are used for the medium FAB placement
+
+![FAB menu opened from the medium FAB has a 40dp margin from bottom of screen.](https://lh3.googleusercontent.com/kfovl3xRwL77xd7_XYJlFsLMybMdv16Nd0U9T5f87iZTyW3lo8gU72nkr81ZLumjSbxXIYnkvJX7ea84B8WmUtmukv4fhG1Wppp4IGnOgENn=s0)
+
+To match the medium FAB top edge, the close button is positioned further up.
+
+![Large FAB on a mobile screen with 16dp margins annotated.](https://lh3.googleusercontent.com/_9hh4PDq9vnfiJ2AAOX8VKeIFe9De47Av_acmKjjFbTkWQOGjZTLOqGY5cWqLsxkDLWjG4bgquVe81njJP9pL12nQlj_F7iNMl7KTugTGLWP=s0)
+
+Margins of 16dp are used for the large FAB placement
+
+![FAB menu opened from the large FAB has a 56dp margin from bottom of screen.](https://lh3.googleusercontent.com/zGkr1v4xtHihId5hAGO-4ESfqwzsweXE2xqXba2w8m0zl9Hswn3RWimV53apAvslPo7y0G2yrUchBqCB8sR1_96IAzSaJyALM8gE8GshfO85=s0)
+
+To match the large FAB top edge, the close button is positioned further up.
+
+For web, the FAB menu is triggered by the FAB, utilizing the baseline menu component for its specs and states.
+
+A 4dp distance is suggested, although the space separating the menu and the FAB may differ.
+
+![FAB menu on web states and specifications.](https://lh3.googleusercontent.com/EvVSXxIPCIQmi5H_Tf238AlVWE4QCT1NNKDXE9IYMtRbF3FF7S-t0Y_sxaQ1dCGsRSQGM6EkWT2LI5yHx3lpiF-agl1JQ8D670U0NjvwG8Jd=s0)
+
+1. Enabled
+2. Hovered
+3. Selected
+
+## Color
+
+<!-- sources: specs (single-source) -->
+
+Design tokens are used to apply color values. This requires designers to utilize values linked to tokens. During development, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
+
+![12 colors of the FAB menu.](https://lh3.googleusercontent.com/tZxH6WCjbJBIqPlpd4_nt_npacUlh9WWyrIqJWs6Z1BCdGKbGFPt_BaW0CrG9HHNVQzBFYxxGU4hYm8LnEeWldCP9dezTNn3BwRy0uvJR2FoEw=s0)
+
+1. On primary container
+2. Primary container
+3. On primary
+4. Primary
+5. On secondary container
+6. Secondary container
+7. On secondary
+8. Secondary
+9. On tertiary container
+10. Tertiary container
+11. On tertiary
+12. Tertiary
+
+## Tokens
+
+Moved to `fab-menu.tokens.json`. Query it with `bash scripts/spec.sh tokens fab-menu`.
+
+## Interaction states
+
+<!-- sources: specs (single-source) -->
+
+To convey the current condition of an interactive element or component, visual representations called states are employed. [Read further on interaction states](https://m3.material.io/m3/pages/interaction-states)
 
 ### Close button
 
-| Attribute                   | Value                      |
-| --------------------------- | -------------------------- |
-| Container height            | 56dp                       |
-| Container width             | 56dp                       |
-| Icon size                   | 20dp                       |
-| Container elevation         | `md.sys.elevation.level3`  |
-| Container shape             | `md.sys.shape.corner.full` |
-| Space below (to first item) | 8dp                        |
+![4 states of the FAB menu close button.](https://lh3.googleusercontent.com/IBxWcDPavbWf55MsedxQZnCouJM3OZfbOudsfZQNrILcXhsyU_EI9iIEZ1UeKo-BwB7btsT0_0ZApQFHjZA4TOMjuOaY7TDtozX-qV09ssI=s0)
+
+1. Enabled
+2. Hovered
+3. Focused
+4. Pressed
 
 ### Menu item
 
-| Attribute           | Value                      |
-| ------------------- | -------------------------- |
-| Container height    | 56dp                       |
-| Label text          | Aa                         |
-| Icon size           | 24dp                       |
-| Container elevation | `md.sys.elevation.level0`  |
-| Container shape     | `md.sys.shape.corner.full` |
-| Leading space       | 24dp                       |
-| Icon-to-label space | 8dp                        |
-| Trailing space      | 24dp                       |
-| Space between items | 4dp                        |
-
-Menu items share the same measurements as the medium button specs.
-
-### FAB-to-menu alignment
-
-The close button and FAB share the **top trailing corner** as an anchor point, appearing in the same place.
-
-| FAB size | FAB margins | Menu bottom margin |
-| -------- | ----------- | ------------------ |
-| Standard | 16dp        | 16dp               |
-| Medium   | 16dp        | 40dp               |
-| Large    | 16dp        | 56dp               |
-
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/WhBYTHZseZ9EfjdiU3CqPLeEC36wFENc3fV_9h5eR9T5ze6ooQya6w3-f1JWj7bBOkJnQHFL3LpbcmG_N1zDZC9RT3dkok2EOHrbxNP5-rQ=s0" /><br/>Standard FAB with 16dp margins</td>
-<td><img src="https://lh3.googleusercontent.com/HWYLNxfsd_aBEZRMazrMRxUthRgVqeA8_evmV1IZrkKg878uq7DK0dg5EZaR8q7n-QP_kLrEaYALuBpmKtQjnBiVXhjfz_1-yYZw-CG0MTQ=s0" /><br/>Close button anchored to FAB's top trailing corner</td>
-</tr></table>
-
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/gce3Kgv0OcZSOCiWq672oYOzAE9YJhGCC0oGLAcdxJ59BPnVhlV3HdjJPyrHiJy1LgUNnQkTKyOc9d6e2N7EL7hyrzOoMq8kRrAZwtFYUDJz=s0" /><br/>Medium FAB with 16dp margins</td>
-<td><img src="https://lh3.googleusercontent.com/kfovl3xRwL77xd7_XYJlFsLMybMdv16Nd0U9T5f87iZTyW3lo8gU72nkr81ZLumjSbxXIYnkvJX7ea84B8WmUtmukv4fhG1Wppp4IGnOgENn=s0" /><br/>Close button placed higher to align with medium FAB top (40dp bottom margin)</td>
-</tr></table>
-
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/_9hh4PDq9vnfiJ2AAOX8VKeIFe9De47Av_acmKjjFbTkWQOGjZTLOqGY5cWqLsxkDLWjG4bgquVe81njJP9pL12nQlj_F7iNMl7KTugTGLWP=s0" /><br/>Large FAB with 16dp margins</td>
-<td><img src="https://lh3.googleusercontent.com/zGkr1v4xtHihId5hAGO-4ESfqwzsweXE2xqXba2w8m0zl9Hswn3RWimV53apAvslPo7y0G2yrUchBqCB8sR1_96IAzSaJyALM8gE8GshfO85=s0" /><br/>Close button placed higher to align with large FAB top (56dp bottom margin)</td>
-</tr></table>
-
----
-
-## Color Tokens
-
-![12 color roles of the FAB menu](https://lh3.googleusercontent.com/tZxH6WCjbJBIqPlpd4_nt_npacUlh9WWyrIqJWs6Z1BCdGKbGFPt_BaW0CrG9HHNVQzBFYxxGU4hYm8LnEeWldCP9dezTNn3BwRy0uvJR2FoEw=s0)
-
-1. On primary container — 2. Primary container — 3. On primary — 4. Primary — 5. On secondary container — 6. Secondary container — 7. On secondary — 8. Secondary — 9. On tertiary container — 10. Tertiary container — 11. On tertiary — 12. Tertiary
-
-The FAB menu has **6 color token sets** — one per element (close button, menu item) × color configuration (primary, secondary, tertiary). Each set has the same structure; only the color family changes.
-
-### Primary — Close button
-
-#### Enabled
-
-| Element         | Token                                                          | Value                     |
-| --------------- | -------------------------------------------------------------- | ------------------------- |
-| Container color | `md.comp.fab-menu.primary.close-button.container.color`        | `md.sys.color.primary`    |
-| Shadow color    | `md.comp.fab-menu.primary.close-button.container.shadow-color` | `md.sys.color.shadow`     |
-| Icon color      | `md.comp.fab-menu.primary.close-button.icon.color`             | `md.sys.color.on-primary` |
-
-#### Hovered
-
-| Element             | Token                                                               | Value                                    |
-| ------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.primary.close-button.hovered.container.elevation` | `md.sys.elevation.level4`                |
-| State layer color   | `md.comp.fab-menu.primary.close-button.hovered.state-layer.color`   | `md.sys.color.on-primary`                |
-| State layer opacity | `md.comp.fab-menu.primary.close-button.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.primary.close-button.hovered.icon.color`          | `md.sys.color.on-primary`                |
-
-#### Focused
-
-| Element             | Token                                                               | Value                                    |
-| ------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.primary.close-button.focused.container.elevation` | `md.sys.elevation.level3`                |
-| State layer color   | `md.comp.fab-menu.primary.close-button.focused.state-layer.color`   | `md.sys.color.on-primary`                |
-| State layer opacity | `md.comp.fab-menu.primary.close-button.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.primary.close-button.focused.icon.color`          | `md.sys.color.on-primary`                |
-
-#### Pressed
-
-| Element             | Token                                                               | Value                                      |
-| ------------------- | ------------------------------------------------------------------- | ------------------------------------------ |
-| Container elevation | `md.comp.fab-menu.primary.close-button.pressed.container.elevation` | `md.sys.elevation.level3`                  |
-| State layer color   | `md.comp.fab-menu.primary.close-button.pressed.state-layer.color`   | `md.sys.color.on-primary`                  |
-| State layer opacity | `md.comp.fab-menu.primary.close-button.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.primary.close-button.pressed.icon.color`          | `md.sys.color.on-primary`                  |
-
-### Primary — Menu items
-
-#### Enabled
-
-| Element          | Token                                                                 | Value                               |
-| ---------------- | --------------------------------------------------------------------- | ----------------------------------- |
-| Container color  | `md.comp.fab-menu.primary-container.list-item.container.color`        | `md.sys.color.primary-container`    |
-| Shadow color     | `md.comp.fab-menu.primary-container.list-item.container.shadow-color` | `md.sys.color.shadow`               |
-| Icon color       | `md.comp.fab-menu.primary-container.list-item.icon.color`             | `md.sys.color.on-primary-container` |
-| Label text color | `md.comp.fab-menu.primary-container.list-item.label-text.color`       | `md.sys.color.on-primary-container` |
-
-#### Hovered
-
-| Element             | Token                                                                      | Value                                    |
-| ------------------- | -------------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.primary-container.list-item.hovered.container.elevation` | `md.sys.elevation.level4`                |
-| State layer color   | `md.comp.fab-menu.primary-container.list-item.hovered.state-layer.color`   | `md.sys.color.on-primary-container`      |
-| State layer opacity | `md.comp.fab-menu.primary-container.list-item.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.primary-container.list-item.hovered.icon.color`          | `md.sys.color.on-primary-container`      |
-| Label text color    | `md.comp.fab-menu.primary-container.list-item.hovered.label-text.color`    | `md.sys.color.on-primary-container`      |
-
-#### Focused
-
-| Element             | Token                                                                      | Value                                    |
-| ------------------- | -------------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.primary-container.list-item.focused.container.elevation` | `md.sys.elevation.level3`                |
-| State layer color   | `md.comp.fab-menu.primary-container.list-item.focused.state-layer.color`   | `md.sys.color.on-primary-container`      |
-| State layer opacity | `md.comp.fab-menu.primary-container.list-item.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.primary-container.list-item.focused.icon.color`          | `md.sys.color.on-primary-container`      |
-| Label text color    | `md.comp.fab-menu.primary-container.list-item.focused.label-text.color`    | `md.sys.color.on-primary-container`      |
-
-#### Pressed
-
-| Element             | Token                                                                      | Value                                      |
-| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
-| Container elevation | `md.comp.fab-menu.primary-container.list-item.pressed.container.elevation` | `md.sys.elevation.level3`                  |
-| State layer color   | `md.comp.fab-menu.primary-container.list-item.pressed.state-layer.color`   | `md.sys.color.on-primary-container`        |
-| State layer opacity | `md.comp.fab-menu.primary-container.list-item.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.primary-container.list-item.pressed.icon.color`          | `md.sys.color.on-primary-container`        |
-| Label text color    | `md.comp.fab-menu.primary-container.list-item.pressed.label-text.color`    | `md.sys.color.on-primary-container`        |
-
-### Secondary — Close button
-
-#### Enabled
-
-| Element         | Token                                                            | Value                       |
-| --------------- | ---------------------------------------------------------------- | --------------------------- |
-| Container color | `md.comp.fab-menu.secondary.close-button.container.color`        | `md.sys.color.secondary`    |
-| Shadow color    | `md.comp.fab-menu.secondary.close-button.container.shadow-color` | `md.sys.color.shadow`       |
-| Icon color      | `md.comp.fab-menu.secondary.close-button.icon.color`             | `md.sys.color.on-secondary` |
-
-#### Hovered
-
-| Element             | Token                                                                 | Value                                    |
-| ------------------- | --------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.secondary.close-button.hovered.container.elevation` | `md.sys.elevation.level4`                |
-| State layer color   | `md.comp.fab-menu.secondary.close-button.hovered.state-layer.color`   | `md.sys.color.on-secondary`              |
-| State layer opacity | `md.comp.fab-menu.secondary.close-button.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.secondary.close-button.hovered.icon.color`          | `md.sys.color.on-secondary`              |
-
-#### Focused
-
-| Element             | Token                                                                 | Value                                    |
-| ------------------- | --------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.secondary.close-button.focused.container.elevation` | `md.sys.elevation.level3`                |
-| State layer color   | `md.comp.fab-menu.secondary.close-button.focused.state-layer.color`   | `md.sys.color.on-secondary`              |
-| State layer opacity | `md.comp.fab-menu.secondary.close-button.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.secondary.close-button.focused.icon.color`          | `md.sys.color.on-secondary`              |
-
-#### Pressed
-
-| Element             | Token                                                                 | Value                                      |
-| ------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
-| Container elevation | `md.comp.fab-menu.secondary.close-button.pressed.container.elevation` | `md.sys.elevation.level3`                  |
-| State layer color   | `md.comp.fab-menu.secondary.close-button.pressed.state-layer.color`   | `md.sys.color.on-secondary`                |
-| State layer opacity | `md.comp.fab-menu.secondary.close-button.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.secondary.close-button.pressed.icon.color`          | `md.sys.color.on-secondary`                |
-
-### Secondary — Menu items
-
-#### Enabled
-
-| Element          | Token                                                                   | Value                                 |
-| ---------------- | ----------------------------------------------------------------------- | ------------------------------------- |
-| Container color  | `md.comp.fab-menu.secondary-container.list-item.container.color`        | `md.sys.color.secondary-container`    |
-| Shadow color     | `md.comp.fab-menu.secondary-container.list-item.container.shadow-color` | `md.sys.color.shadow`                 |
-| Icon color       | `md.comp.fab-menu.secondary-container.list-item.icon.color`             | `md.sys.color.on-secondary-container` |
-| Label text color | `md.comp.fab-menu.secondary-container.list-item.label-text.color`       | `md.sys.color.on-secondary-container` |
-
-#### Hovered
-
-| Element             | Token                                                                        | Value                                    |
-| ------------------- | ---------------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.secondary-container.list-item.hovered.container.elevation` | `md.sys.elevation.level4`                |
-| State layer color   | `md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| State layer opacity | `md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.secondary-container.list-item.hovered.icon.color`          | `md.sys.color.on-secondary-container`    |
-| Label text color    | `md.comp.fab-menu.secondary-container.list-item.hovered.label-text.color`    | `md.sys.color.on-secondary-container`    |
-
-#### Focused
-
-| Element             | Token                                                                        | Value                                    |
-| ------------------- | ---------------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.secondary-container.list-item.focused.container.elevation` | `md.sys.elevation.level3`                |
-| State layer color   | `md.comp.fab-menu.secondary-container.list-item.focused.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| State layer opacity | `md.comp.fab-menu.secondary-container.list-item.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.secondary-container.list-item.focused.icon.color`          | `md.sys.color.on-secondary-container`    |
-| Label text color    | `md.comp.fab-menu.secondary-container.list-item.focused.label-text.color`    | `md.sys.color.on-secondary-container`    |
-
-#### Pressed
-
-| Element             | Token                                                                        | Value                                      |
-| ------------------- | ---------------------------------------------------------------------------- | ------------------------------------------ |
-| Container elevation | `md.comp.fab-menu.secondary-container.list-item.pressed.container.elevation` | `md.sys.elevation.level3`                  |
-| State layer color   | `md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.color`   | `md.sys.color.on-secondary-container`      |
-| State layer opacity | `md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.secondary-container.list-item.pressed.icon.color`          | `md.sys.color.on-secondary-container`      |
-| Label text color    | `md.comp.fab-menu.secondary-container.list-item.pressed.label-text.color`    | `md.sys.color.on-secondary-container`      |
-
-### Tertiary — Close button
-
-#### Enabled
-
-| Element         | Token                                                           | Value                      |
-| --------------- | --------------------------------------------------------------- | -------------------------- |
-| Container color | `md.comp.fab-menu.tertiary.close-button.container.color`        | `md.sys.color.tertiary`    |
-| Shadow color    | `md.comp.fab-menu.tertiary.close-button.container.shadow-color` | `md.sys.color.shadow`      |
-| Icon color      | `md.comp.fab-menu.tertiary.close-button.icon.color`             | `md.sys.color.on-tertiary` |
-
-#### Hovered
-
-| Element             | Token                                                                | Value                                    |
-| ------------------- | -------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.tertiary.close-button.hovered.container.elevation` | `md.sys.elevation.level4`                |
-| State layer color   | `md.comp.fab-menu.tertiary.close-button.hovered.state-layer.color`   | `md.sys.color.on-tertiary`               |
-| State layer opacity | `md.comp.fab-menu.tertiary.close-button.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.tertiary.close-button.hovered.icon.color`          | `md.sys.color.on-tertiary`               |
-
-#### Focused
-
-| Element             | Token                                                                | Value                                    |
-| ------------------- | -------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.tertiary.close-button.focused.container.elevation` | `md.sys.elevation.level3`                |
-| State layer color   | `md.comp.fab-menu.tertiary.close-button.focused.state-layer.color`   | `md.sys.color.on-tertiary`               |
-| State layer opacity | `md.comp.fab-menu.tertiary.close-button.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.tertiary.close-button.focused.icon.color`          | `md.sys.color.on-tertiary`               |
-
-#### Pressed
-
-| Element             | Token                                                                | Value                                      |
-| ------------------- | -------------------------------------------------------------------- | ------------------------------------------ |
-| Container elevation | `md.comp.fab-menu.tertiary.close-button.pressed.container.elevation` | `md.sys.elevation.level3`                  |
-| State layer color   | `md.comp.fab-menu.tertiary.close-button.pressed.state-layer.color`   | `md.sys.color.on-tertiary`                 |
-| State layer opacity | `md.comp.fab-menu.tertiary.close-button.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.tertiary.close-button.pressed.icon.color`          | `md.sys.color.on-tertiary`                 |
-
-### Tertiary — Menu items
-
-#### Enabled
-
-| Element          | Token                                                                  | Value                                |
-| ---------------- | ---------------------------------------------------------------------- | ------------------------------------ |
-| Container color  | `md.comp.fab-menu.tertiary-container.list-item.container.color`        | `md.sys.color.tertiary-container`    |
-| Shadow color     | `md.comp.fab-menu.tertiary-container.list-item.container.shadow-color` | `md.sys.color.shadow`                |
-| Icon color       | `md.comp.fab-menu.tertiary-container.list-item.icon.color`             | `md.sys.color.on-tertiary-container` |
-| Label text color | `md.comp.fab-menu.tertiary-container.list-item.label-text.color`       | `md.sys.color.on-tertiary-container` |
-
-#### Hovered
-
-| Element             | Token                                                                       | Value                                    |
-| ------------------- | --------------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.tertiary-container.list-item.hovered.container.elevation` | `md.sys.elevation.level4`                |
-| State layer color   | `md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.color`   | `md.sys.color.on-tertiary-container`     |
-| State layer opacity | `md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.tertiary-container.list-item.hovered.icon.color`          | `md.sys.color.on-tertiary-container`     |
-| Label text color    | `md.comp.fab-menu.tertiary-container.list-item.hovered.label-text.color`    | `md.sys.color.on-tertiary-container`     |
-
-#### Focused
-
-| Element             | Token                                                                       | Value                                    |
-| ------------------- | --------------------------------------------------------------------------- | ---------------------------------------- |
-| Container elevation | `md.comp.fab-menu.tertiary-container.list-item.focused.container.elevation` | `md.sys.elevation.level3`                |
-| State layer color   | `md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.color`   | `md.sys.color.on-tertiary-container`     |
-| State layer opacity | `md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.tertiary-container.list-item.focused.icon.color`          | `md.sys.color.on-tertiary-container`     |
-| Label text color    | `md.comp.fab-menu.tertiary-container.list-item.focused.label-text.color`    | `md.sys.color.on-tertiary-container`     |
-
-#### Pressed
-
-| Element             | Token                                                                       | Value                                      |
-| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------ |
-| Container elevation | `md.comp.fab-menu.tertiary-container.list-item.pressed.container.elevation` | `md.sys.elevation.level3`                  |
-| State layer color   | `md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.color`   | `md.sys.color.on-tertiary-container`       |
-| State layer opacity | `md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Icon color          | `md.comp.fab-menu.tertiary-container.list-item.pressed.icon.color`          | `md.sys.color.on-tertiary-container`       |
-| Label text color    | `md.comp.fab-menu.tertiary-container.list-item.pressed.label-text.color`    | `md.sys.color.on-tertiary-container`       |
-
----
-
-## Interaction States
-
-### Close button
-
-![4 states of the FAB menu close button](https://lh3.googleusercontent.com/IBxWcDPavbWf55MsedxQZnCouJM3OZfbOudsfZQNrILcXhsyU_EI9iIEZ1UeKo-BwB7btsT0_0ZApQFHjZA4TOMjuOaY7TDtozX-qV09ssI=s0)
-
-### Menu item
-
-![4 states of the FAB menu items](https://lh3.googleusercontent.com/GHST3WLAtYjpsKWjXfoTtSy1pybwjIFPYgrw1GBjynLRHHSxmZWT-t8VhnSMGbOvYWG0O65po5ceeOVrqt5KKtMzyxazm1PLFiTj4KMgg-CB=s0)
-
-| #   | State       | Visual changes                                            |
-| --- | ----------- | --------------------------------------------------------- |
-| 1   | **Enabled** | Default appearance                                        |
-| 2   | **Hovered** | State layer; elevation increases to level4                |
-| 3   | **Focused** | State layer; elevation stays at level3                    |
-| 4   | **Pressed** | State layer at pressed opacity; elevation stays at level3 |
-
----
-
-## Adaptive Layout
-
-- FAB menu can open from **any sized FAB** — use the FAB size appropriate for the window
-- Larger FABs are recommended for **larger windows**
-- FAB menu should remain **anchored to the same corner/edge** regardless of window size
-- In **large/extra-large windows**, FAB and FAB menu margins increase from **16dp to 24dp**
-
-![FAB menu with 24dp margins on desktop](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0alwg82-18.png?alt=media&token=4fbeae7c-3a0b-43ab-9dde-fa6fdaf5fa93=s0)
-
----
+![4 states of the FAB menu items.](https://lh3.googleusercontent.com/GHST3WLAtYjpsKWjXfoTtSy1pybwjIFPYgrw1GBjynLRHHSxmZWT-t8VhnSMGbOvYWG0O65po5ceeOVrqt5KKtMzyxazm1PLFiTj4KMgg-CB=s0)
+
+1. Enabled
+2. Hovered
+3. Focused
+4. Pressed
 
 ## Accessibility
 
-### Touch targets
+<!-- sources: accessibility (single-source) -->
 
-- All FAB menu elements meet the **minimum 48dp** target size by default
-- Sufficient spacing between items is built in
+### Use cases
 
-![FAB menu elements with 48dp minimum target annotations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am5xpn-01.png?alt=media&token=537719c2-9f5f-4d5d-ba85-2b59cdcd2c5b=s0)
+Assistive technology must enable users to perform these actions:
 
-### Focus order
+- Use the FAB menu to move around and engage
+- Verify that focus remains accurate while browsing the menu
 
-![Focus order in FAB menu](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaejeaf9-04.png?alt=media&token=d8a732b5-ad7b-4566-a92d-eccca8795f38=s0)
+### Interaction & style
 
-1. **Close button** (initial focus — replaces the FAB)
-2. First menu item (top)
+A minimum target size of 48dp is met by FAB menu elements.
+
+![FAB menu measurement annotations. All elements are larger than the minimum target size.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am5xpn-01.png?alt=media)
+
+By default, FAB menus possess a minimum width of 48x48dp and adequate spacing
+
+Ensure that the close button stays on top of the items if the FAB menu is scrollable.
+
+Ensure the close button remains unobstructed and simple to reach at all times.
+
+![FAB menu items are scrolling behind the close button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am8l9a-02.png?alt=media)
+
+✓ **Do:** Let the close button stay on top as menu items scroll underneath it
+
+![FAB menu items are scrolling in front of the close button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0am8ym2-03.png?alt=media)
+
+✗ **Don’t:** Avoid blocking the close button when using short screens, such as in horizontal orientation
+
+### Initial focus
+
+Once a user selects the FAB, the FAB menu appears; the close button replaces the FAB and retains the starting focus.
+
+Afterward, the focus shifts from the upper menu item toward the lower one.
+
+![4 FAB menus with the focus order labelled. Focus moves from the close button at the bottom to the topmost menu item next.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaejeaf9-04.png?alt=media)
+
+1. Close button
+2. First menu item
 3. Second menu item
-4. Third menu item (bottom)
+4. Third menu item
 
-Focus moves from the close button at the bottom to the topmost menu item, then downward.
+### Keyboard navigation
 
-### Keyboard Navigation
+| Keys           | Actions                                       |
+| -------------- | --------------------------------------------- |
+| Tab            | Move toward the following interactive element |
+| Space or Enter | Trigger the item or button that has focus     |
 
-| Key           | Action                                   |
-| ------------- | ---------------------------------------- |
-| Tab           | Navigate to the next interactive element |
-| Space / Enter | Activate the focused button or item      |
+### Labeling elements
 
-### Labeling
+#### Android
 
-- Close button: role `button`, label `"close"`
-- Menu items: role `menuitem` (on mobile web), labels match UI text
+For Android, the close button of a FAB menu needs a state that informs screen readers about the result of toggling it. Use this label for the close button:
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0amemaw-05.png?alt=media&token=c723fed3-2d4d-4ca1-a34a-14899768c332=s0" /><br/>Close button: role "button", label "close"</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0ameviv-06.png?alt=media&token=861c3c91-6513-44ec-877a-bfa7c4cfc2ec=s0" /><br/>Menu items: role "menuitem", label from UI text</td>
-</tr></table>
+- Label: Toggle menu
+- Role: Button
+- State: Expanded or collapsed
 
-### Web focus visibility
+![Accessibility labels for the close button on an Android device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmmksaup-05.png?alt=media)
 
-- Don't let the FAB menu **completely obscure** actionable elements and their focus indicators
-- Partially covering is acceptable as long as the focus indicator remains visible
+For Android, accessibility labels for the close button must contain a button role, a toggle menu label, and whether the state is collapsed or expanded
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4hkgdmm-21.png?alt=media&token=f82bf9f8-0945-44a8-b5b9-644fecd6c509=s0" /><br/><b>Do:</b> Element and focus indicator visible behind menu</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm4hkgqnr-22.png?alt=media&token=c61ae0da-15e0-4c67-8ed2-e27877fd51d5=s0" /><br/><b>Don't:</b> Completely blocking element and focus indicator</td>
-</tr></table>
+Labels are required for FAB menu items:
 
----
+- Label: Use the UI text of the item, for example **Reply all**
+- Role: Button
 
-## M2 → M3 Differences
+![Accessibility labels for a FAB menu item on an Android device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmmksh30-06.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj3w24-Diff%20GM2.png?alt=media&token=e358569f-0a63-4ead-a844-ad98804cee2d=s0" /><br/>M2: Speed dial with small round FABs</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj42vs-Diff%20GM3%20Expressive.png?alt=media&token=b0d9f87d-66c0-48f4-9a11-e312b5b207ef=s0" /><br/>M3: FAB menu with dynamic color and larger items</td>
-</tr></table>
+Assign the button role to FAB menu items and ensure their labels correspond to the UI text, such as "Reply all".
 
-![FAB menu uses contrasting color and large items; opens from any size FAB](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj3ip6-02.png?alt=media&token=fde56cc4-c285-45ef-9019-faa06da95454=s0)
+#### Web
 
-| Aspect | M2 (Speed dial)                     | M3 (FAB menu)                                            |
-| ------ | ----------------------------------- | -------------------------------------------------------- |
-| Name   | Speed dial                          | FAB menu                                                 |
-| Items  | Small round FABs stacked vertically | Pill-shaped items with icon + label                      |
-| Color  | Single color                        | Dynamic color, 3 color sets (primary/secondary/tertiary) |
-| Close  | FAB icon rotates                    | Dedicated close button replaces FAB                      |
-| Labels | Optional tooltips                   | Always-visible label text required                       |
-| Sizing | One size                            | One menu size, pairs with any FAB size                   |
+A FAB menu on web merges a menu component with a FAB. The menu is triggered by the FAB. Adhere to the [accessibility guidelines for FABs](https://m3.material.io/m3/pages/fab/accessibility) as well as those for [menus](https://m3.material.io/m3/pages/menus/accessibility).
+
+A description of the menu opened by the FAB should be used for its accessibility label.
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+![M2 speed dial.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj3w24-Diff%20GM2.png?alt=media)
+
+M2: small round FABs were utilized for the speed dial
+
+![GM3 FAB menu.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0aj42vs-Diff%20GM3%20Expressive.png?alt=media)
+
+M3: A bigger size for items and dynamic color are utilized by the FAB menu

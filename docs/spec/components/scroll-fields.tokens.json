@@ -1,0 +1,254 @@
+[
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container height",
+    "token": "md.comp.scroll-field.container.height",
+    "value": "200dp",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container min height",
+    "token": "md.comp.scroll-field.container.min-height",
+    "value": "120dp",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container 2 digits min width",
+    "token": "md.comp.scroll-field.container-2-digits.min-width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container 3 digits min width",
+    "token": "md.comp.scroll-field.container-3-digits.min-width",
+    "value": "120dp",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container 4 digits min width",
+    "token": "md.comp.scroll-field.container-4-digits.min-width",
+    "value": "186dp",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field items gap",
+    "token": "md.comp.scroll-field.items.gap",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container shape",
+    "token": "md.comp.scroll-field.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field container color",
+    "token": "md.comp.scroll-field.container.color",
+    "value": "md.sys.color.surface-container-lowest",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field item unselected color",
+    "token": "md.comp.scroll-field.item.unselected.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field item unselected label text type",
+    "token": "md.comp.scroll-field.item.unselected.label-text.type",
+    "value": "md.sys.typescale.display-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field item selected color",
+    "token": "md.comp.scroll-field.item.selected.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field item selected label text type",
+    "token": "md.comp.scroll-field.item.selected.label-text.type",
+    "value": "md.sys.typescale.emphasized.display-large",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field selection transition",
+    "token": "md.comp.scroll-field.selection.transition",
+    "value": "md.sys.motion.spring.fast.spatial",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field state layer color",
+    "token": "md.comp.scroll-field.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field active container outline color",
+    "token": "md.comp.scroll-field.active.container.outline.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field active container outline width",
+    "token": "md.comp.scroll-field.active.container.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field active item selected color",
+    "token": "md.comp.scroll-field.active.item.selected.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Enabled",
+    "element": null,
+    "name": "Scroll field active caret color",
+    "token": "md.comp.scroll-field.active.caret.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Disabled",
+    "element": null,
+    "name": "Scroll field disabled container opacity",
+    "token": "md.comp.scroll-field.container.disabled.opacity",
+    "value": "md.sys.state.disabled.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Disabled",
+    "element": null,
+    "name": "Scroll field disabled item opacity",
+    "token": "md.comp.scroll-field.item.disabled.opacity",
+    "value": "md.sys.state.disabled.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Disabled",
+    "element": null,
+    "name": "Scroll field disabled active container outline color",
+    "token": "md.comp.scroll-field.active.container.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Disabled",
+    "element": null,
+    "name": "Scroll field disabled active container outline opacity",
+    "token": "md.comp.scroll-field.active.container.disabled.outline.opacity",
+    "value": "md.sys.state.disabled.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Disabled",
+    "element": null,
+    "name": "Scroll field disabled active selected item color",
+    "token": "md.comp.scroll-field.active.item.selected.disabled.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Hovered",
+    "element": null,
+    "name": "Scroll field hovered state layer opacity",
+    "token": "md.comp.scroll-field.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Focused",
+    "element": null,
+    "name": "Scroll field focused state layer opacity",
+    "token": "md.comp.scroll-field.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Focused",
+    "element": null,
+    "name": "Scroll field focused indicator color",
+    "token": "md.comp.scroll-field.focused.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Focused",
+    "element": null,
+    "name": "Scroll field focused indicator thickness",
+    "token": "md.comp.scroll-field.focused.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Scroll field",
+    "state": "Focused",
+    "element": null,
+    "name": "Scroll field focused indicator outline outer offset",
+    "token": "md.comp.scroll-field.focused.indicator.outline.outer-offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  }
+]

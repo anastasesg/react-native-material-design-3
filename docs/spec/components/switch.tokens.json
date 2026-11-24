@@ -1,0 +1,704 @@
+[
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Switch selected icon color",
+    "token": "md.comp.switch.selected.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Switch selected icon size",
+    "token": "md.comp.switch.selected.icon.size",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Switch unselected icon color",
+    "token": "md.comp.switch.unselected.icon.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Switch unselected icon size",
+    "token": "md.comp.switch.unselected.icon.size",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch track height",
+    "token": "md.comp.switch.track.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch track width",
+    "token": "md.comp.switch.track.width",
+    "value": "52dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch track outline color",
+    "token": "md.comp.switch.unselected.track.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch track outline width",
+    "token": "md.comp.switch.track.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch track shape",
+    "token": "md.comp.switch.track.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch selected track color",
+    "token": "md.comp.switch.selected.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Switch unselected track color",
+    "token": "md.comp.switch.unselected.track.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch unselected handle height",
+    "token": "md.comp.switch.unselected.handle.height",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch with icon handle height",
+    "token": "md.comp.switch.with-icon.handle.height",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch selected handle height",
+    "token": "md.comp.switch.selected.handle.height",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch pressed handle height",
+    "token": "md.comp.switch.pressed.handle.height",
+    "value": "28dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch unselected handle width",
+    "token": "md.comp.switch.unselected.handle.width",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch with icon handle width",
+    "token": "md.comp.switch.with-icon.handle.width",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch selected handle width",
+    "token": "md.comp.switch.selected.handle.width",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch pressed handle width",
+    "token": "md.comp.switch.pressed.handle.width",
+    "value": "28dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch handle shape",
+    "token": "md.comp.switch.handle.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch selected handle color",
+    "token": "md.comp.switch.selected.handle.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch unselected handle color",
+    "token": "md.comp.switch.unselected.handle.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch handle shadow color",
+    "token": "md.comp.switch.handle.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch handle elevation",
+    "token": "md.comp.switch.handle.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch handle height",
+    "token": "md.comp.switch.handle.height",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Switch handle width",
+    "token": "md.comp.switch.handle.width",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Switch state layer size",
+    "token": "md.comp.switch.state-layer.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Switch state layer shape",
+    "token": "md.comp.switch.state-layer.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Switch disabled selected icon color",
+    "token": "md.comp.switch.disabled.selected.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Switch disabled selected icon opacity",
+    "token": "md.comp.switch.disabled.selected.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Switch disabled unselected icon color",
+    "token": "md.comp.switch.disabled.unselected.icon.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Switch disabled unselected icon opacity",
+    "token": "md.comp.switch.disabled.unselected.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Switch disabled track opacity",
+    "token": "md.comp.switch.disabled.track.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Switch disabled selected track color",
+    "token": "md.comp.switch.disabled.selected.track.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Switch disabled unselected track color",
+    "token": "md.comp.switch.disabled.unselected.track.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Switch disabled unselected track outline color",
+    "token": "md.comp.switch.disabled.unselected.track.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Switch disabled unselected handle opacity",
+    "token": "md.comp.switch.disabled.unselected.handle.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Switch disabled selected handle opacity",
+    "token": "md.comp.switch.disabled.selected.handle.opacity",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Switch disabled selected handle color",
+    "token": "md.comp.switch.disabled.selected.handle.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Switch disabled unselected handle color",
+    "token": "md.comp.switch.disabled.unselected.handle.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Switch disabled handle opacity",
+    "token": "md.comp.switch.disabled.handle.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Switch disabled handle elevation",
+    "token": "md.comp.switch.disabled.handle.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Switch selected hover icon color",
+    "token": "md.comp.switch.selected.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Switch unselected hover icon color",
+    "token": "md.comp.switch.unselected.hover.icon.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch selected hover track color",
+    "token": "md.comp.switch.selected.hover.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch selected hover state layer color",
+    "token": "md.comp.switch.selected.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch selected hover state layer opacity",
+    "token": "md.comp.switch.selected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch unselected hover track color",
+    "token": "md.comp.switch.unselected.hover.track.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch unselected hover track outline color",
+    "token": "md.comp.switch.unselected.hover.track.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch unselected hover state layer color",
+    "token": "md.comp.switch.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Track",
+    "name": "Switch unselected hover state layer opacity",
+    "token": "md.comp.switch.unselected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Handle",
+    "name": "Switch selected hover handle color",
+    "token": "md.comp.switch.selected.hover.handle.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Hovered",
+    "element": "Handle",
+    "name": "Switch unselected hover handle color",
+    "token": "md.comp.switch.unselected.hover.handle.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Switch focus indicator color",
+    "token": "md.comp.switch.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Switch focus indicator thickness",
+    "token": "md.comp.switch.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Switch focus indicator offset",
+    "token": "md.comp.switch.focus.indicator.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Switch selected focus icon color",
+    "token": "md.comp.switch.selected.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Switch unselected focus icon color",
+    "token": "md.comp.switch.unselected.focus.icon.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch selected focus track color",
+    "token": "md.comp.switch.selected.focus.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch selected focus state layer color",
+    "token": "md.comp.switch.selected.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch selected focus state layer opacity",
+    "token": "md.comp.switch.selected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch unselected focus track color",
+    "token": "md.comp.switch.unselected.focus.track.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch unselected focus track outline color",
+    "token": "md.comp.switch.unselected.focus.track.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch unselected focus state layer color",
+    "token": "md.comp.switch.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Switch unselected focus state layer opacity",
+    "token": "md.comp.switch.unselected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Handle",
+    "name": "Switch selected focus handle color",
+    "token": "md.comp.switch.selected.focus.handle.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Focused",
+    "element": "Handle",
+    "name": "Switch unselected focus handle color",
+    "token": "md.comp.switch.unselected.focus.handle.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Switch selected pressed icon color",
+    "token": "md.comp.switch.selected.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Switch unselected pressed icon color",
+    "token": "md.comp.switch.unselected.pressed.icon.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch selected pressed track color",
+    "token": "md.comp.switch.selected.pressed.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch selected pressed state layer color",
+    "token": "md.comp.switch.selected.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch selected pressed state layer opacity",
+    "token": "md.comp.switch.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch unselected pressed track color",
+    "token": "md.comp.switch.unselected.pressed.track.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch unselected pressed track outline color",
+    "token": "md.comp.switch.unselected.pressed.track.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch unselected pressed state layer color",
+    "token": "md.comp.switch.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Switch unselected pressed state layer opacity",
+    "token": "md.comp.switch.unselected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Handle",
+    "name": "Switch selected pressed handle color",
+    "token": "md.comp.switch.selected.pressed.handle.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Switch",
+    "state": "Pressed (ripple)",
+    "element": "Handle",
+    "name": "Switch unselected pressed handle color",
+    "token": "md.comp.switch.unselected.pressed.handle.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  }
+]

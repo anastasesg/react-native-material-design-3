@@ -1,34 +1,90 @@
-# Date Pickers — M3 Component Reference
-
-> Date pickers let people select a date, or a range of dates, via a calendar view or keyboard input.
-
-Sources: [Overview](https://m3.material.io/components/date-pickers/overview) · [Specs](https://m3.material.io/components/date-pickers/specs) · [Guidelines](https://m3.material.io/components/date-pickers/guidelines) · [Accessibility](https://m3.material.io/components/date-pickers/accessibility)
-
+---
+name: date-pickers
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in date-pickers.rewrites.json
+sources:
+  - page: components/date-pickers/overview.md
+    url: https://m3.material.io/components/date-pickers/overview
+    lastmod: 2026-10-22
+  - page: components/date-pickers/guidelines.md
+    url: https://m3.material.io/components/date-pickers/guidelines
+    lastmod: 2026-10-22
+  - page: components/date-pickers/specs.md
+    url: https://m3.material.io/components/date-pickers/specs
+    lastmod: 2026-10-22
+  - page: components/date-pickers/accessibility.md
+    url: https://m3.material.io/components/date-pickers/accessibility
+    lastmod: 2026-10-22
 ---
 
-## Variants
+# Date pickers
 
-![3 variants of date pickers side-by-side. The docked date picker has an outlined text field above a calendar view. The modal date picker allows people to select a date from a calendar view. The modal date input lets someone type in a date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5mxu7o-01.png?alt=media&token=14c0b956-fdb9-439e-a756-23f4628ecc57=s0)
+Sources: [Overview](https://m3.material.io/components/date-pickers/overview) · [Guidelines](https://m3.material.io/components/date-pickers/guidelines) · [Specs](https://m3.material.io/components/date-pickers/specs) · [Accessibility](https://m3.material.io/components/date-pickers/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- Anatomy
+- Docked date picker
+- Modal date picker
+- Modal date input
+- Usage
+- Tokens
+- Docked date picker
+- Modal date picker
+- Modal date input
+- Interaction states
+- Accessibility
+- Date entry methods
+- Accessible date input
+- Optional **Clear** button
+- Affordance for keyboard shortcuts
+- Truncated labels & tooltips
+- Color contrast between dates
+- Screen reader verbalizations
+- M2 to M3 differences
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Users employ date pickers to choose a single date or a span of dates. These components can show dates from the future, present, or past.
+
+- They come in three versions: docked, modal, and modal input.
+- Use a calendar view to adhere to standard patterns.
+- Make sure selected days and the current day are clearly marked.
+
+On desktop, use a docked date picker.
+
+![3 variants of date pickers side-by-side. The docked date picker has an outlined text field above a calendar view. The modal date picker allows people to select a date from a calendar view. The modal date input lets someone type in a date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5mxu7o-01.png?alt=media)
 
 1. Docked date picker
 2. Modal date picker
 3. Modal date input
 
-| Variant          | Description                                                                                                                                                             |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Docked           | Displays an outlined text field with a dropdown calendar beneath it; both keyboard entry and calendar UI are immediately available. Suited for medium/expanded windows. |
-| Modal            | Full calendar view inside a dialog above a scrim; supports single date and date range selection. Ideal for compact/mobile contexts.                                     |
-| Modal date input | Keyboard-only date entry inside a dialog; accessible from the modal date picker via the edit icon. Best for distant past/future dates (e.g. date of birth).             |
+![A date picker opens in a form UI.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5o0x3j-01.png?alt=media)
 
-Date pickers can display past, present, or future dates. They clearly indicate important dates such as today and the selected day, and follow conventional calendar patterns.
+## Availability & resources
 
----
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/DatePickerDialog-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/datepickers) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/DatePicker.md) | Available |
+|  | Web | Unavailable |
 
 ## Anatomy
 
+<!-- sources: guidelines (single-source) -->
+
 ### Docked date picker
 
-![7 elements of a docked date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5skthv-06.png?alt=media&token=4ef9f1b3-6e99-4787-8150-6c64b1808315=s0)
+![7 elements of a docked date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5skthv-06.png?alt=media)
 
 1. Text field
 2. Menu button
@@ -38,40 +94,15 @@ Date pickers can display past, present, or future dates. They clearly indicate i
 6. Text buttons
 7. Container
 
-![3 elements of a docked date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5slanf-07.png?alt=media&token=fbc898d0-972d-46fb-a595-ecb0db8f514c=s0)
+![3 elements of a docked date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5slanf-07.png?alt=media)
 
 1. Text field
 2. Menu button
 3. Menu
 
-![Diagram indicating the 11 elements of a docked date picker.](https://lh3.googleusercontent.com/tETsEHo8OLEiIv-Aaw1wjb742B5Thac-7QZTp95nvITcOKMWXrSKJTl0gTnbAwyOiSl9EvWo8aMtz52MJtC8vm1VZx6EaOgPVWoP7AaDkvjs=s0)
-
-1. **Outlined text field**
-2. **Menu button: Month selection**
-3. **Menu button: Year selection**
-4. **Icon button**
-5. **Weekdays label text**
-6. **Unselected date**
-7. **Today's date**
-8. **Outside month date**
-9. **Text buttons**
-10. **Selected date**
-11. **Container**
-
-![Diagram indicating 8 elements of a docked date picker with an open dropdown menu showing the months May to November.](https://lh3.googleusercontent.com/MKNjpAopgtytl_kFpz85rnKyX4WdXng4gAvBAcQPMcDKWYzvwPrFzXEaKJoof31oj0KDhcCZLG0nBVwAlvpPlXrUf3UljRtKNCAjO4sC2K4w=s0)
-
-1. **Outlined text field**
-2. **Menu button: Month selection (pressed)**
-3. **Menu button: Year selection (disabled)**
-4. **Header**
-5. **Menu**
-6. **Selected list item**
-7. **Unselected menu list item**
-8. **Container**
-
 ### Modal date picker
 
-![12 elements of a modal date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sma00-08.png?alt=media&token=1723a5d5-4cdc-4758-a1bc-bb362780ad84=s0)
+![12 elements of a modal date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sma00-08.png?alt=media)
 
 1. Headline
 2. Supporting text
@@ -79,14 +110,14 @@ Date pickers can display past, present, or future dates. They clearly indicate i
 4. Icon button
 5. Previous/next month buttons
 6. Day of week labels
-7. Today's date
+7. Today’s date
 8. Unselected date
 9. Text buttons
 10. Selected date
 11. Menu button
 12. Divider
 
-![9 elements of a modal date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5smpl6-09.png?alt=media&token=e4cbb084-d156-4210-a569-37fcda9a9ad4=s0)
+![9 elements of a modal date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5smpl6-09.png?alt=media)
 
 1. Headline
 2. Supporting text
@@ -98,56 +129,9 @@ Date pickers can display past, present, or future dates. They clearly indicate i
 8. Divider
 9. Menu button
 
-![Diagram indicating the 13 elements of a modal date picker in the day selection view.](https://lh3.googleusercontent.com/lTTHd1QoFOtnUn9kre2Ifx3m8tZlBEcNzwIbibxsbeIo3srW5t25mBOewAYkO5fFIFLzW4JA0uiDk-0srfUGaXKuUhnyTB29Xvx3prdUIZE=s0)
-
-1. **Headline**
-2. **Supporting text**
-3. **Header**
-4. **Container**
-5. **Icon button**
-6. **Icon buttons** (previous/next month)
-7. **Weekdays**
-8. **Today's date**
-9. **Unselected date**
-10. **Text buttons**
-11. **Selected date**
-12. **Menu button**
-13. **Divider**
-
-![10 elements of a modal date picker menu.](https://lh3.googleusercontent.com/MEsCpopd1hOL195tikhDp1oekUbo_Dgjj3C8uO-1DuhPneuxpqu6Rntq6FMue_xJj6Bg0cvUFGBr3nSvdonOPiJ2nLFHghJ9rUc_uLz--W3p=s0)
-
-1. **Headline**
-2. **Supporting text**
-3. **Header**
-4. **Container**
-5. **Icon button**
-6. **Unselected year**
-7. **Selected year**
-8. **Text buttons**
-9. **Divider**
-10. **Menu button**
-
-![Diagram indicating the 15 elements of a modal date picker when selecting a range of dates.](https://lh3.googleusercontent.com/VAgYqCiSgxR776ucqoudANiddYBjkUwzrtQPxdVWC3vLAjapPUH0OjC_aHhHU1gX-a7jAtlSdyfL6nZ8zZTRi9UggwYWdkEnMXOdZfA-5Fk=s0)
-
-1. **Headline**
-2. **Supporting text**
-3. **Icon button**
-4. **Header**
-5. **Text button**
-6. **Icon button**
-7. **Weekdays label text**
-8. **Container**
-9. **Today's date**
-10. **Unselected date**
-11. **In-range active indicator**
-12. **In-range date**
-13. **Month subhead**
-14. **Selected date**
-15. **Divider**
-
 ### Modal date input
 
-![7 elements of a modal date input.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sng56-10.png?alt=media&token=5d099ed8-e13b-4f7d-8148-7564dd7c636e=s0)
+![7 elements of a modal date input.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sng56-10.png?alt=media)
 
 1. Headline
 2. Supporting text
@@ -157,280 +141,235 @@ Date pickers can display past, present, or future dates. They clearly indicate i
 6. Text buttons
 7. Divider
 
-![Diagram indicating the 8 elements of a modal date input.](https://lh3.googleusercontent.com/y_Bb20CqP7MSVjr8eJmNwxui08VclLGtULHxuZijAxVbdPmwcdepZbOoM1dKSK0YSXbOaKhGQqangV1Ol662UAR5TsDqKH0zzYB2hoLmkktz=s0)
-
-1. **Headline**
-2. **Supporting text**
-3. **Header**
-4. **Container**
-5. **Icon button**
-6. **Outlined text field**
-7. **Text buttons**
-8. **Divider**
-
 ### Full-screen date picker
 
-![14 elements of a full-screen date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5srxxg-11.png?alt=media&token=342f4eea-5c39-4b69-b4f5-32d5ae50042b=s0)
+![14 elements of a full-screen date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5srxxg-11.png?alt=media)
 
-1. **Headline**
-2. **Supporting text**
-3. **Icon button**
-4. **Container**
-5. **Text button**
-6. **Icon button**
-7. **Divider**
-8. **Day of week labels**
-9. **Today's date**
-10. **Selected date range**
-11. **Unselected date**
-12. **Text buttons**
-13. **Selected date range start date**
-14. **Month label**
+1. Headline
+2. Supporting text
+3. Icon button
+4. Container
+5. Text button
+6. Icon button
+7. Divider
+8. Day of week labels
+9. Today’s date
+10. Selected date range
+11. Unselected date
+12. Text buttons
+13. Selected date range start date
+14. Month label
 
----
+## Docked date picker
 
-## Usage & When to Use
-
-Date pickers let people select a date or range of dates. They should be appropriate for the context in which they appear. Date pickers can be embedded into:
-
-1. Dialogs on compact window sizes (e.g. mobile)
-2. Text field drop-downs on medium and expanded window sizes (e.g. tablet and desktop)
-
-![2 date picker variations: a dialog on mobile and a dropdown within a text field on desktop.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sha07-02.png?alt=media&token=4d9b7796-166a-4e83-8a17-abf61a83c6ae=s0)
-
-1. Date picker dialog on mobile
-2. Date picker text field dropdown on desktop
-
-There are three variants of date pickers:
-
-![A docked date picker component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5si8zx-03.png?alt=media&token=84db16d1-ec55-415e-b2d1-76214fa1336a=s0)
-
-1. Docked date picker
-
-![A modal date picker component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sj3v5-04.png?alt=media&token=9c5f5c53-5d9c-4fc0-98ec-417a001994a1=s0)
-
-2. Modal date picker
-
-![A modal date input component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme1yy2eb-05.png?alt=media&token=eb5f6437-120f-4436-8382-78df0df143f8=s0)
-
-3. Modal date input
-
----
-
-## Docked Date Picker
+<!-- sources: guidelines (single-source) -->
 
 ### Usage
 
-Docked date pickers allow selection of a specific date and year. They display a date input field by default, with a dropdown calendar that appears when the user taps the input field. Both keyboard and calendar-based entry are immediately available. Docked date pickers work well for navigating dates in both the near and distant future or past, since they provide multiple ways to select dates.
+Users can choose a particular year and date using docked date pickers. A date input field is shown initially, but tapping it reveals a calendar dropdown. Both methods of entering dates are functional. Because they offer various selection options, docked date pickers work well for picking dates whether they are far away or close in time.
 
-![Docked date picker on a desktop screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhhvs4s-12.png?alt=media&token=b3de10d4-789a-4203-b950-97a19de11e56=s0)
+![Docked date picker on a desktop screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhhvs4s-12.png?alt=media)
 
-Docked date picker on desktop
+Desktop view of a docked date picker
 
 ### Behavior
 
-Dates can be entered by typing on the keyboard or by interacting with the calendar UI; both options are available as soon as the docked date picker opens.
+Users may input dates via the calendar UI or a keyboard; these two methods are ready as soon as the docked date picker opens.
 
-![Docked date picker with a text field and the UI picker showing the selected date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5swv36-13.png?alt=media&token=e9e8a585-7d28-4714-b57c-8ad56ad35932=s0)
+![Docked date picker with a text field and the UI picker showing the selected date. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5swv36-13.png?alt=media)
 
-Docked date picker
+Date picker in docked mode
 
-The docked date picker adjusts its size dynamically as the user interacts with it. When the year selection menu opens, it replaces the calendar view within the same container.
+[Video: Docked date pickers adjust size dynamically](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhi1ze1-GM3-Components-DatePickers-Guidelines-1-v01.mp4?alt=media)
+
+[Video: The year selection menu replaces the calendar view](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhi7618-GM3-Components-DatePickers-Guidelines-1-2-v01.mp4?alt=media)
 
 ### Month selection
 
-Month selection can be navigated with the back/next arrows or by tapping the dropdown menu.
+Users may move through month selection by using the dropdown menu or the associated next and back arrows.
 
-![Docked date picker with a list of months May through September. August is selected.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sxs60-16.png?alt=media&token=8e25c888-0ff4-41b3-bc49-bcb15ee42958=s0)
+![Docked date picker with a list of months May through September. August is selected.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sxs60-16.png?alt=media)
 
-Docked date picker month selection
+Month picking in a docked date picker
 
 ### Year selection
 
-Year selection can be navigated with the back/next arrows or by tapping the dropdown menu.
+Users may move through year selection by using the dropdown menu or the associated next and back arrows.
 
-![Docked date picker with a list of years 2025 to 2029. 2025 is selected.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t0t93-17.png?alt=media&token=62987e8d-906f-4598-bc57-2b24c75d6f99=s0)
+![Docked date picker with a list of years 2025 to 2029. 2025 is selected.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t0t93-17.png?alt=media)
 
-Docked date picker year selection
+Year picking in a docked date picker
 
----
+## Modal date picker
 
-## Modal Date Picker
+<!-- sources: guidelines (single-source) -->
 
 ### Behavior
 
-Modal date pickers support several navigation methods:
+There are various methods for navigating dates within Modal date pickers:
 
-- **Swipe horizontally** to navigate across months
-- **Scroll vertically** to navigate across years
-- **Tap the year** to open the year picker
+- Swipe in a horizontal direction to move between months
+- Scroll in a vertical direction to move between years
+- Tap the year to open the year picker
 
-Avoid using a modal date picker to prompt for dates in the distant past or future (e.g. date of birth). In those cases, use a modal date input or docked date picker instead.
+Avoid employing a modal date picker when requesting dates far in the future or past, like a date of birth. Opt for a docked date picker or a modal input picker for such scenarios.
 
-Swiping horizontally cycles through months; tapping the year opens a vertically scrollable year picker.
+[Video: To navigate across months, swipe horizontally](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhkhvz2-GM3-Components-DatePickers-Guidelines-2-v01.mp4?alt=media)
+
+[Video: To navigate across years, tap the year picker and scroll vertically](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhkizck-GM3-Components-DatePickers-Guidelines-2-1-v01.mp4?alt=media)
 
 ### Date range selection
 
-Date range selection provides a start and end date. Common use cases include booking flights and reserving hotels.
+A beginning and concluding date are offered via date range selection. Typical scenarios involve:
 
-Modal date pickers support range selection in several ways:
+- Booking a flight
+- Reserving a hotel
 
-- **Tap the start and end dates** on the calendar to define the range
-- **Scroll vertically** to navigate across months in range mode
+There are various methods for navigating date ranges within Modal date pickers:
 
-The modal date range picker shows a continuous vertical scrolling calendar. Users tap start and end dates, and dates in between receive a subtle range highlight.
+- Tap the calendar's end and start dates for selecting a date range
+- Scroll in a vertical direction to move between months
 
----
+[Video: Modal date range picker](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhklm21-GM3-Components-DatePickers-Guidelines-3-1-v01.mp4?alt=media)
 
-## Modal Date Input
+[Video: Modal date range picker with vertical scroll](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhkmci9-GM3-Components-DatePickers-Guidelines-3-2-v01.mp4?alt=media)
+
+## Modal date input
+
+<!-- sources: guidelines (single-source) -->
 
 ### Usage
 
-Modal date inputs allow manual entry of dates via the keyboard. Users can input a single date or a range of dates inside a dialog.
+Users may manually type dates via a keyboard within modal date inputs. A dialog enables the entry of a single date or a date range.
 
-![A modal date input component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t2vbx-22.png?alt=media&token=c323b202-962d-44d8-b4b5-fd7e3c3cf2f6=s0)
+![A modal date input component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t2vbx-22.png?alt=media)
 
-Modal date with manual input
+Manual entry for a Modal date
 
-<table>
-<tr>
-<td>
+![A modal date input component showing a day in 1979, which would be difficult to choose using UI.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t44vn-23-do.png?alt=media)
 
-![A modal date input component showing a day in 1979, which would be difficult to choose using UI.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t44vn-23-do.png?alt=media&token=ef86d677-f014-4215-877c-dc501c32eae2=s0)
+✓ **Do:** Use the modal date input as your primary view when a calendar display is not necessary for dates.
 
-**Do:** For dates that don't require a calendar view (e.g. distant past dates like a date of birth), the modal date input can serve as the default view.
+![A modal date input with hint text for entering the date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t675k-24-do.png?alt=media)
 
-</td>
-<td>
-
-![A modal date input with hint text for entering the date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t675k-24-do.png?alt=media&token=335d8130-c5c5-4080-a5c4-ba8454108840=s0)
-
-**Do:** Alternatively, an inline text field with appropriate hint text can prompt for dates, such as in a form.
-
-</td>
-</tr>
-</table>
+✓ **Do:** You might instead use a text field containing suitable hint text to ask for dates, for example within a form
 
 ### Behavior
 
-Users can switch between the modal date picker and modal date input using the edit (pencil) or calendar icon. This works for both single-date and date-range selection modes.
+By selecting the calendar or edit icon, you may switch from the modal date input to the modal date picker and vice versa.
 
----
+[Video: Switching from a modal date picker to a mobile date input for selecting ranges](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhkrz7i-GM3-Components-DatePickers-Guidelines-4-1-v01.mp4?alt=media)
 
-## Behavior
+[Video: Switching from a modal date picker to a modal date input for selecting a single date](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhksla9-GM3-Components-DatePickers-Guidelines-4-2-v01.mp4?alt=media)
 
-### Appearing and disappearing
+### Compact breakpoint
 
-Like other dialogs, modal date pickers use enter and exit transitions. To dismiss a date picker, the user can confirm (**OK**), cancel (**Cancel**), or interact outside the dialog. Until one of these actions is taken, the date picker retains focus. Full-screen mobile pickers also include a close (x) icon button and a **Save** confirmation button. Docked date pickers appear directly below their input field.
+For mobile and other compact [breakpoints](https://m3.material.io/m3/pages/breakpoints/overview), using a full-screen modal date picker is advised to improve touch target size and readability. This component may occupy the whole screen.
+
+![A full-screen view of modal date picker on a mobile device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t84q0-27.png?alt=media)
+
+Mobile view of a date picker modal filling the screen
+
+### Medium and expanded breakpoints
+
+For expanded and medium breakpoints, the docked date picker is most effective. By default, it shows a date input field; tapping this field triggers a calendar dropdown. Users may utilize either method for entering dates. Because they offer various selection options, docked date pickers are well-suited for choosing dates whether they are far away or close in the past or future.
+
+![A docked date picker displaying a full calendar view on a large screen device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t9e1o-28.png?alt=media)
+
+For bigger devices, it is ideal to employ a docked date picker that displays a full calendar view.
 
 ### Selection
 
-Selection is communicated through color. In date ranges, start and end dates receive a selected state while in-between dates are connected with a subtle highlight. The difference between the selected range and today's date is communicated through distinct color and fill treatments.
+Color signals selection to attract the eye. For date ranges, the initial and final dates are picked, and a soft glow links the dates in-between.
+
+[Video: Differences between selected the selected date range (August 17–23) and today's date (August 5) are shown through color and fill](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhkykpc-GM3-Components-DatePickers-Guidelines-5-v01.mp4?alt=media)
+
+### Appearing and disappearing
+
+Similar to various dialog types, modal date pickers employ a pattern for entering and exiting when showing on screen. A date picker is closed by either confirming the input ( **OK** ) or dismissing it ( **Cancel** ). The time picker also closes if the user interacts beyond the dialog. Focus remains on a time picker until one of these steps occurs. For mobile full-screen pickers, a **Save** confirmation and an extra close affordance (x) icon button are provided. Date pickers that are docked are positioned directly underneath the input field.
+
+[Video: Modal date pickers can be dismissed through interacting with content outside the dialog, or with the action buttons in the lower right](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhl1ir9-GM3-Components-DatePickers-Guidelines-6-1-v01.mp4?alt=media)
+
+[Video: Interacting with the input for a docked date picker makes the calendar view appear below](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhl2xgp-GM3-Components-DatePickers-Guidelines-6-2-v01.mp4?alt=media)
 
 ### Responsive layout
 
-The docked and modal date picker components do not scale responsively to different window sizes.
+Date picker components in modal and docked styles do not adjust their size responsively across various breakpoints.
 
-![Docked date picker enlarged on a large screen responsively.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tb2d5-32.png?alt=media&token=ab567470-5b68-45ed-a913-8c80288f7894=s0)
+![Docked date picker enlarged on a large screen responsively.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tb2d5-32.png?alt=media)
 
-**Don't:** Don't scale the date picker responsively to a larger size.
+✗ **Don’t:** Avoid making the date picker grow responsively to a bigger size
 
----
+## Usage
 
-## Adaptive Design
+<!-- sources: guidelines (single-source) -->
 
-### Compact window size
+Users can choose a single date or a span of dates using Date pickers. These must fit the environment where they are used.
 
-On compact window sizes (e.g. mobile), a full-screen modal date picker is recommended to maximize readability and touch target size. It can cover the entire screen.
+You can integrate Date pickers within:
 
-![A full-screen view of modal date picker on a mobile device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t84q0-27.png?alt=media&token=05e79f57-4608-4f32-96b6-3731d33645ee=s0)
+1. Mobile and other compact [breakpoints](https://m3.material.io/m3/pages/breakpoints) use Dialogs
+2. Tablet and desktop, or medium and expanded breakpoints, use Text field drop-downs
 
-A full-screen modal date picker on mobile
+![2 date picker variations: a dialog on mobile and a dropdown within a text field on desktop.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sha07-02.png?alt=media)
 
-### Medium and expanded window sizes
+1. Mobile device Date picker dialog
+2. Desktop Date picker text field dropdown
 
-The docked date picker is the recommended variant for medium and expanded window sizes. It displays a date input field by default, with a dropdown calendar that appears when the user taps the input field. Both keyboard and calendar entry are available. The docked variant works well for both near and distant date selection.
+Date pickers come in three variants:
 
-![A docked date picker displaying a full calendar view on a large screen device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5t9e1o-28.png?alt=media&token=b002f7a4-2450-47c1-bba0-3475b334d19b=s0)
+1. Docked date picker
+2. Modal date picker
+3. Modal date input
 
-A docked date picker with a full calendar view on a larger device
+![A docked date picker component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5si8zx-03.png?alt=media)
 
-### Density note
+1. Docked date picker
 
-Interactive targets for all elements meet Material's 48x48dp minimum touch target requirement. Increasing density would negatively impact accessibility by limiting tappable/clickable targets.
+![A modal date picker component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5sj3v5-04.png?alt=media)
 
----
+2. Modal date picker
 
-## Configurations
+![A modal date input component.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme1yy2eb-05.png?alt=media)
 
-### Docked date picker
+3. Modal date input
 
-![3 configurations of docked date picker.](https://lh3.googleusercontent.com/LpdT8F1acz-J6VISmCSL1-BMFHSFrOP0Ey9WkdUVp0xjdG_8xA4mWV3fz2aSuws2Sjq5YllidbsViN5M2T3XsG2mmOXzJAMlEwySnUG-GYY=s0)
+## Tokens
 
-1. Day selection
-2. Month selection
-3. Year selection
+Moved to `date-pickers.tokens.json`. Query it with `bash scripts/spec.sh tokens date-pickers`.
 
-### Modal date picker
+## Docked date picker
 
-![3 configurations of a modal date picker shown in dark mode.](https://lh3.googleusercontent.com/X5qMWXDD7RFiXL6-gzkVulqL9pNGDfUX0efsHAsahVvpsZYW9bLkl-4UyWkXho6YWmAxoVSpz3dhhve7Rw_bFdsVFtCwp29xfoGlKrZlanIy=s0)
+<!-- sources: specs (single-source) -->
 
-1. Single date selection
-2. Date range selection
-3. Year selection
+![Diagram indicating the 11 elements of a docked date picker.](https://lh3.googleusercontent.com/tETsEHo8OLEiIv-Aaw1wjb742B5Thac-7QZTp95nvITcOKMWXrSKJTl0gTnbAwyOiSl9EvWo8aMtz52MJtC8vm1VZx6EaOgPVWoP7AaDkvjs=s0)
 
-### Modal date input
+1. Outlined text field
+2. Menu button: Month selection
+3. Menu button: Year selection
+4. Icon button
+5. Weekdays label text
+6. Unselected date
+7. Today’s date
+8. Outside month date
+9. Text buttons
+10. Selected date
+11. Container
 
-![2 configurations of modal date input.](https://lh3.googleusercontent.com/dL3RrXAFk0yAelVnpdVtEswLMzDgTjbDjVW1Ws00MppaklNXca5Dwx0PDdWkU6pc7SYy9I0xUXQ1ttwm38Oh7d5XCSTr6Kbph0EqGtMMgKtWbA=s0)
+![Diagram indicating 8 elements of a docked date picker with an open dropdown menu showing the months May to November.](https://lh3.googleusercontent.com/MKNjpAopgtytl_kFpz85rnKyX4WdXng4gAvBAcQPMcDKWYzvwPrFzXEaKJoof31oj0KDhcCZLG0nBVwAlvpPlXrUf3UljRtKNCAjO4sC2K4w=s0)
 
-1. Single date input
-2. Date range input
-
----
-
-## Measurements
-
-### Docked date picker
-
-![Diagram of padding, size, and layout measurements.](https://lh3.googleusercontent.com/PTixdykCflNGubuMrHJpl5MMA4Gg3W9U8LDFn2SjrMoswSQ2F_uJAVkm8NtkjoxRvJbQsyUev55lyKIPDhTcgFQlGsMlruJKGYNfdOH9Lu0e1Q=s0)
-
-Docked date picker padding and size measurements
-
-### Docked date picker menu
-
-![Diagram of padding, size, and layout measurements.](https://lh3.googleusercontent.com/MTNVLCkRAS7bSuaXx8wcn3u_6dmltsszWRSC3Qo7cnc_G2Lk1K_QkeULzwaGWNidXlO12HIxRvKnYspR2Z5ae9WC-V87xrRK6I9JqpwjnZOd=s0)
-
-Docked date picker month menu padding and size measurements
-
-### Modal date picker — day selection
-
-![Diagram of size and padding measurements in day selection view.](https://lh3.googleusercontent.com/Qe-iPyRhBKhCxHScEGB4S8BssYvRdETO_pEbYIPRrGLewt2ObrK4fEJXcRN7DnsWZeAWSlL0J1fXPjVuBSfxUt3ZgeFKXuRIojAVlEClcuw=s0)
-
-Modal date picker padding and size measurements
-
-### Modal date picker — year selection
-
-![Diagram of size and padding measurements in year selection view.](https://lh3.googleusercontent.com/LkaUY6KA1A3o2AsE0U9A8Yka862hS-QLjbWWC7etGxAi8UU55KnFHwor3AeHy814pTq_IJgpND4k_UN-UPlc8cRhALLZIh6tP88xh6Lneb0s=s0)
-
-Modal date picker year selector padding and size measurements
-
-### Modal date picker — date range
-
-![Diagram of size and padding measurements when selecting a range of dates.](https://lh3.googleusercontent.com/-H_XlEpqZPu5-zavBZl448ZPXeg3RwDWwmtidrkSwPBcUKrXk0b_4uZrjvsdt-chOrMLLquYznzK0jWn8iZ_L4zJ3lR1zTkBIXwJrv3M283H=s0)
-
-Modal date picker date range selector padding and size measurements
-
-### Modal date input
-
-![Diagram of the padding and size measurements of a modal date input.](https://lh3.googleusercontent.com/M_rfbkLJHuLrKAZGQQmuEVaZMyte_u_3ybmULmG8aiNvTnIcB9OmLtKv9dswOeVNC0NML5TtfQVSUop_Q9vz5pLqrwp9Xchth7vF4cumQCuN=s0)
-
-Modal date input padding and size measurements
-
----
-
-## Color Tokens
+1. Outlined text field
+2. Menu button: Month selection (pressed)
+3. Menu button: Year selection (disabled)
+4. Header
+5. Menu
+6. Selected list item
+7. Unselected menu list item
+8. Container
 
 ### Docked date picker color
+
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview/)
 
 ![11 color roles of a docked date picker in light and dark themes.](https://lh3.googleusercontent.com/t5niu5LsIjOjw0wey4JXXcQ9J0PQuCxTW7cXasgVguRXLf1Sjuuv7VDs81XvQvD9GfrYj9CXwjPpij_rLi-ylLRJt6BIiv-Io_jGktOkZzY=s0)
 
@@ -456,205 +395,78 @@ Modal date input padding and size measurements
 6. Surface variant
 7. On surface
 
-#### Docked — Enabled / Container
+### Docked date picker measurements
 
-| Name                                    | Token                                                                | Value                                 |
-| --------------------------------------- | -------------------------------------------------------------------- | ------------------------------------- |
-| Container color                         | `md.comp.date-picker.docked.container.color`                         | `md.sys.color.surface-container-high` |
-| Container elevation                     | `md.comp.date-picker.docked.container.elevation`                     | `md.sys.elevation.level3`             |
-| Container surface tint layer color      | `md.comp.date-picker.docked.container.surface-tint-layer.color`      | `md.sys.color.surface-tint`           |
-| Container shape                         | `md.comp.date-picker.docked.container.shape`                         | `md.sys.shape.corner.large`           |
-| Date container shape                    | `md.comp.date-picker.docked.date.container.shape`                    | `md.sys.shape.corner.full`            |
-| Date today container outline color      | `md.comp.date-picker.docked.date.today.container.outline.color`      | `md.sys.color.primary`                |
-| Date today container outline width      | `md.comp.date-picker.docked.date.today.container.outline.width`      | 1dp                                   |
-| Date selected container color           | `md.comp.date-picker.docked.date.selected.container.color`           | `md.sys.color.primary`                |
-| Menu button container shape             | `md.comp.date-picker.docked.menu-button.container.shape`             | `md.sys.shape.corner.full`            |
-| Menu list item selected container color | `md.comp.date-picker.docked.menu.list-item.selected.container.color` | `md.sys.color.surface-variant`        |
-| Container width                         | `md.comp.date-picker.docked.container.width`                         | 360dp                                 |
-| Container height                        | `md.comp.date-picker.docked.container.height`                        | 456dp                                 |
-| Date container width                    | `md.comp.date-picker.docked.date.container.width`                    | 48dp                                  |
-| Date container height                   | `md.comp.date-picker.docked.date.container.height`                   | 48dp                                  |
-| Menu button container height            | `md.comp.date-picker.docked.menu-button.container.height`            | 40dp                                  |
-| Menu list item container height         | `md.comp.date-picker.docked.menu.list-item.container.height`         | 48dp                                  |
+![Diagram of padding, size, and layout measurements.](https://lh3.googleusercontent.com/PTixdykCflNGubuMrHJpl5MMA4Gg3W9U8LDFn2SjrMoswSQ2F_uJAVkm8NtkjoxRvJbQsyUev55lyKIPDhTcgFQlGsMlruJKGYNfdOH9Lu0e1Q=s0)
 
-#### Docked — Enabled / Label text
+Dimensions for size and padding of the Docked date picker
 
-| Name                                             | Token                                                                         | Value                                      |
-| ------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------ |
-| Weekdays label text color                        | `md.comp.date-picker.docked.weekdays.label-text.color`                        | `md.sys.color.on-surface`                  |
-| Weekdays label text font                         | `md.comp.date-picker.docked.weekdays.label-text.font`                         | `md.sys.typescale.body-large.font`         |
-| Weekdays label text line height                  | `md.comp.date-picker.docked.weekdays.label-text.line-height`                  | `md.sys.typescale.body-large.line-height`  |
-| Weekdays label text size                         | `md.comp.date-picker.docked.weekdays.label-text.size`                         | `md.sys.typescale.body-large.size`         |
-| Weekdays label text weight                       | `md.comp.date-picker.docked.weekdays.label-text.weight`                       | `md.sys.typescale.body-large.weight`       |
-| Weekdays label text tracking                     | `md.comp.date-picker.docked.weekdays.label-text.tracking`                     | `md.sys.typescale.body-large.tracking`     |
-| Weekdays label text type style                   | `md.comp.date-picker.docked.weekdays.label-text.type`                         | Aa                                         |
-| Date label text font                             | `md.comp.date-picker.docked.date.label-text.font`                             | `md.sys.typescale.body-large.font`         |
-| Date label text line height                      | `md.comp.date-picker.docked.date.label-text.line-height`                      | `md.sys.typescale.body-large.line-height`  |
-| Date label text size                             | `md.comp.date-picker.docked.date.label-text.size`                             | `md.sys.typescale.body-large.size`         |
-| Date label text weight                           | `md.comp.date-picker.docked.date.label-text.weight`                           | `md.sys.typescale.body-large.weight`       |
-| Date label text tracking                         | `md.comp.date-picker.docked.date.label-text.tracking`                         | `md.sys.typescale.body-large.tracking`     |
-| Date label text type style                       | `md.comp.date-picker.docked.date.label-text.type`                             | Aa                                         |
-| Date unselected label text color                 | `md.comp.date-picker.docked.date.unselected.label-text.color`                 | `md.sys.color.on-surface`                  |
-| Date unselected outside month label text color   | `md.comp.date-picker.docked.date.unselected.outside-month.label-text.color`   | `md.sys.color.on-surface`                  |
-| Date unselected outside month label text opacity | `md.comp.date-picker.docked.date.unselected.outside-month.label-text.opacity` | 0.38                                       |
-| Date today label text color                      | `md.comp.date-picker.docked.date.today.label-text.color`                      | `md.sys.color.primary`                     |
-| Date selected label text color                   | `md.comp.date-picker.docked.date.selected.label-text.color`                   | `md.sys.color.on-primary`                  |
-| Menu button label text color                     | `md.comp.date-picker.docked.menu-button.label-text.color`                     | `md.sys.color.on-surface-variant`          |
-| Menu button label text font                      | `md.comp.date-picker.docked.menu-button.label-text.font`                      | `md.sys.typescale.label-large.font`        |
-| Menu button label text line height               | `md.comp.date-picker.docked.menu-button.label-text.line-height`               | `md.sys.typescale.label-large.line-height` |
-| Menu button label text size                      | `md.comp.date-picker.docked.menu-button.label-text.size`                      | `md.sys.typescale.label-large.size`        |
-| Menu button label text weight                    | `md.comp.date-picker.docked.menu-button.label-text.weight`                    | `md.sys.typescale.label-large.weight`      |
-| Menu button label text tracking                  | `md.comp.date-picker.docked.menu-button.label-text.tracking`                  | `md.sys.typescale.label-large.tracking`    |
-| Menu button label text type style                | `md.comp.date-picker.docked.menu-button.label-text.type`                      | Aa                                         |
-| Menu list item label text color                  | `md.comp.date-picker.docked.menu.list-item.label-text.color`                  | `md.sys.color.on-surface`                  |
-| Menu list item label text font                   | `md.comp.date-picker.docked.menu.list-item.label-text.font`                   | `md.sys.typescale.body-large.font`         |
-| Menu list item label text line height            | `md.comp.date-picker.docked.menu.list-item.label-text.line-height`            | `md.sys.typescale.body-large.line-height`  |
-| Menu list item label text size                   | `md.comp.date-picker.docked.menu.list-item.label-text.size`                   | `md.sys.typescale.body-large.size`         |
-| Menu list item label text tracking               | `md.comp.date-picker.docked.menu.list-item.label-text.tracking`               | `md.sys.typescale.body-large.tracking`     |
-| Menu list item label text weight                 | `md.comp.date-picker.docked.menu.list-item.label-text.weight`                 | `md.sys.typescale.body-large.weight`       |
-| Menu list item label text type style             | `md.comp.date-picker.docked.menu.list-item.label-text.type`                   | Aa                                         |
+![Diagram of padding, size, and layout measurements.](https://lh3.googleusercontent.com/MTNVLCkRAS7bSuaXx8wcn3u_6dmltsszWRSC3Qo7cnc_G2Lk1K_QkeULzwaGWNidXlO12HIxRvKnYspR2Z5ae9WC-V87xrRK6I9JqpwjnZOd=s0)
 
-#### Docked — Enabled / Icon
+Dimensions for size and padding of the month menu in a Docked date picker
 
-| Name                   | Token                                               | Value                             |
-| ---------------------- | --------------------------------------------------- | --------------------------------- |
-| Menu button icon color | `md.comp.date-picker.docked.menu-button.icon.color` | `md.sys.color.on-surface-variant` |
-| Menu button icon size  | `md.comp.date-picker.docked.menu-button.icon.size`  | 18dp                              |
+### Docked date picker configurations
 
-#### Docked — Enabled / Leading icon
+![3 configurations of docked date picker.](https://lh3.googleusercontent.com/LpdT8F1acz-J6VISmCSL1-BMFHSFrOP0Ey9WkdUVp0xjdG_8xA4mWV3fz2aSuws2Sjq5YllidbsViN5M2T3XsG2mmOXzJAMlEwySnUG-GYY=s0)
 
-| Name                                       | Token                                                                   | Value                     |
-| ------------------------------------------ | ----------------------------------------------------------------------- | ------------------------- |
-| Menu list item selected leading icon color | `md.comp.date-picker.docked.menu.list-item.selected.leading-icon.color` | `md.sys.color.on-surface` |
-| Menu list item selected leading icon size  | `md.comp.date-picker.docked.menu.list-item.selected.leading-icon.size`  | 24dp                      |
+1. Day selection
+2. Month selection
+3. Year selection
 
-#### Docked — Enabled / State layer
+## Modal date picker
 
-| Name                    | Token                                                | Value                      |
-| ----------------------- | ---------------------------------------------------- | -------------------------- |
-| Date state layer shape  | `md.comp.date-picker.docked.date.state-layer.shape`  | `md.sys.shape.corner.full` |
-| Date state layer width  | `md.comp.date-picker.docked.date.state-layer.width`  | 40dp                       |
-| Date state layer height | `md.comp.date-picker.docked.date.state-layer.height` | 40dp                       |
+<!-- sources: specs (single-source) -->
 
-#### Docked — Enabled / Header
+![Diagram indicating the 13 elements of a modal date picker in the day selection view.](https://lh3.googleusercontent.com/lTTHd1QoFOtnUn9kre2Ifx3m8tZlBEcNzwIbibxsbeIo3srW5t25mBOewAYkO5fFIFLzW4JA0uiDk-0srfUGaXKuUhnyTB29Xvx3prdUIZE=s0)
 
-| Name          | Token                                      | Value |
-| ------------- | ------------------------------------------ | ----- |
-| Header height | `md.comp.date-picker.docked.header.height` | 64dp  |
+1. Headline
+2. Supporting text
+3. Header
+4. Container
+5. Icon button
+6. Icon buttons
+7. Weekdays
+8. Today’s date
+9. Unselected date
+10. Text buttons
+11. Selected date
+12. Menu button
+13. Divider
 
-#### Docked — Disabled / Label text
+![10 elements of a modal date picker menu.](https://lh3.googleusercontent.com/MEsCpopd1hOL195tikhDp1oekUbo_Dgjj3C8uO-1DuhPneuxpqu6Rntq6FMue_xJj6Bg0cvUFGBr3nSvdonOPiJ2nLFHghJ9rUc_uLz--W3p=s0)
 
-| Name                                    | Token                                                                | Value                     |
-| --------------------------------------- | -------------------------------------------------------------------- | ------------------------- |
-| Menu button disabled label text color   | `md.comp.date-picker.docked.menu-button.disabled.label-text.color`   | `md.sys.color.on-surface` |
-| Menu button disabled label text opacity | `md.comp.date-picker.docked.menu-button.disabled.label-text.opacity` | 0.38                      |
+1. Headline
+2. Supporting text
+3. Header
+4. Container
+5. Icon button
+6. Unselected year
+7. Selected year
+8. Text buttons
+9. Divider
+10. Menu button
 
-#### Docked — Disabled / Icon
+![Diagram indicating the 15 elements of a modal date picker when selecting a range of dates.](https://lh3.googleusercontent.com/VAgYqCiSgxR776ucqoudANiddYBjkUwzrtQPxdVWC3vLAjapPUH0OjC_aHhHU1gX-a7jAtlSdyfL6nZ8zZTRi9UggwYWdkEnMXOdZfA-5Fk=s0)
 
-| Name                              | Token                                                          | Value                     |
-| --------------------------------- | -------------------------------------------------------------- | ------------------------- |
-| Menu button disabled icon color   | `md.comp.date-picker.docked.menu-button.disabled.icon.color`   | `md.sys.color.on-surface` |
-| Menu button disabled icon opacity | `md.comp.date-picker.docked.menu-button.disabled.icon.opacity` | 0.38                      |
+1. Headline
+2. Supporting text
+3. Icon button
+4. Header
+5. Text button
+6. Icon button
+7. Weekdays label text
+8. Container
+9. Today’s date
+10. Unselected date
+11. In-range active indicator
+12. In-range date
+13. Month subhead
+14. Selected date
+15. Divider
 
-#### Docked — Hovered / Label text
+### Modal date picker color
 
-| Name                                  | Token                                                              | Value                             |
-| ------------------------------------- | ------------------------------------------------------------------ | --------------------------------- |
-| Menu button hover label text color    | `md.comp.date-picker.docked.menu-button.hover.label-text.color`    | `md.sys.color.on-surface-variant` |
-| Menu list item hover label text color | `md.comp.date-picker.docked.menu.list-item.hover.label-text.color` | `md.sys.color.on-surface`         |
-
-#### Docked — Hovered / State layer
-
-| Name                                     | Token                                                                 | Value                                    |
-| ---------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------- |
-| Date unselected hover state layer color  | `md.comp.date-picker.docked.date.unselected.hover.state-layer.color`  | `md.sys.color.on-surface-variant`        |
-| Date selected hover state layer color    | `md.comp.date-picker.docked.date.selected.hover.state-layer.color`    | `md.sys.color.on-primary`                |
-| Date today hover state layer color       | `md.comp.date-picker.docked.date.today.hover.state-layer.color`       | `md.sys.color.primary`                   |
-| Date hover state layer opacity           | `md.comp.date-picker.docked.date.hover.state-layer.opacity`           | `md.sys.state.hover.state-layer-opacity` |
-| Menu button hover state layer color      | `md.comp.date-picker.docked.menu-button.hover.state-layer.color`      | `md.sys.color.on-surface-variant`        |
-| Menu button hover state layer opacity    | `md.comp.date-picker.docked.menu-button.hover.state-layer.opacity`    | `md.sys.state.hover.state-layer-opacity` |
-| Menu list item hover state layer color   | `md.comp.date-picker.docked.menu.list-item.hover.state-layer.color`   | `md.sys.color.on-surface`                |
-| Menu list item hover state layer opacity | `md.comp.date-picker.docked.menu.list-item.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-
-#### Docked — Hovered / Icon
-
-| Name                         | Token                                                     | Value                             |
-| ---------------------------- | --------------------------------------------------------- | --------------------------------- |
-| Menu button hover icon color | `md.comp.date-picker.docked.menu-button.hover.icon.color` | `md.sys.color.on-surface-variant` |
-
-#### Docked — Hovered / Leading icon
-
-| Name                                             | Token                                                                         | Value                             |
-| ------------------------------------------------ | ----------------------------------------------------------------------------- | --------------------------------- |
-| Menu list item selected hover leading icon color | `md.comp.date-picker.docked.menu.list-item.selected.hover.leading-icon.color` | `md.sys.color.on-surface-variant` |
-
-#### Docked — Focused / Label text
-
-| Name                                  | Token                                                              | Value                             |
-| ------------------------------------- | ------------------------------------------------------------------ | --------------------------------- |
-| Menu button focus label text color    | `md.comp.date-picker.docked.menu-button.focus.label-text.color`    | `md.sys.color.on-surface-variant` |
-| Menu list item focus label text color | `md.comp.date-picker.docked.menu.list-item.focus.label-text.color` | `md.sys.color.on-surface`         |
-
-#### Docked — Focused / State layer
-
-| Name                                     | Token                                                                 | Value                                    |
-| ---------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------- |
-| Date unselected focus state layer color  | `md.comp.date-picker.docked.date.unselected.focus.state-layer.color`  | `md.sys.color.on-surface-variant`        |
-| Date selected focus state layer color    | `md.comp.date-picker.docked.date.selected.focus.state-layer.color`    | `md.sys.color.on-primary`                |
-| Date today focus state layer color       | `md.comp.date-picker.docked.date.today.focus.state-layer.color`       | `md.sys.color.primary`                   |
-| Date focus state layer opacity           | `md.comp.date-picker.docked.date.focus.state-layer.opacity`           | `md.sys.state.focus.state-layer-opacity` |
-| Menu button focus state layer color      | `md.comp.date-picker.docked.menu-button.focus.state-layer.color`      | `md.sys.color.on-surface-variant`        |
-| Menu button focus state layer opacity    | `md.comp.date-picker.docked.menu-button.focus.state-layer.opacity`    | `md.sys.state.focus.state-layer-opacity` |
-| Menu list item focus state layer color   | `md.comp.date-picker.docked.menu.list-item.focus.state-layer.color`   | `md.sys.color.on-surface`                |
-| Menu list item focus state layer opacity | `md.comp.date-picker.docked.menu.list-item.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-
-#### Docked — Focused / Icon
-
-| Name                         | Token                                                     | Value                             |
-| ---------------------------- | --------------------------------------------------------- | --------------------------------- |
-| Menu button focus icon color | `md.comp.date-picker.docked.menu-button.focus.icon.color` | `md.sys.color.on-surface-variant` |
-
-#### Docked — Focused / Leading icon
-
-| Name                                             | Token                                                                         | Value                             |
-| ------------------------------------------------ | ----------------------------------------------------------------------------- | --------------------------------- |
-| Menu list item selected focus leading icon color | `md.comp.date-picker.docked.menu.list-item.selected.focus.leading-icon.color` | `md.sys.color.on-surface-variant` |
-
-#### Docked — Pressed / Label text
-
-| Name                                    | Token                                                                | Value                             |
-| --------------------------------------- | -------------------------------------------------------------------- | --------------------------------- |
-| Menu button pressed label text color    | `md.comp.date-picker.docked.menu-button.pressed.label-text.color`    | `md.sys.color.on-surface-variant` |
-| Menu list item pressed label text color | `md.comp.date-picker.docked.menu.list-item.pressed.label-text.color` | `md.sys.color.on-surface`         |
-
-#### Docked — Pressed / State layer
-
-| Name                                       | Token                                                                   | Value                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
-| Date unselected pressed state layer color  | `md.comp.date-picker.docked.date.unselected.pressed.state-layer.color`  | `md.sys.color.on-surface-variant`          |
-| Date selected pressed state layer color    | `md.comp.date-picker.docked.date.selected.pressed.state-layer.color`    | `md.sys.color.on-primary`                  |
-| Date today pressed state layer color       | `md.comp.date-picker.docked.date.today.pressed.state-layer.color`       | `md.sys.color.primary`                     |
-| Date pressed state layer opacity           | `md.comp.date-picker.docked.date.pressed.state-layer.opacity`           | `md.sys.state.pressed.state-layer-opacity` |
-| Menu button pressed state layer color      | `md.comp.date-picker.docked.menu-button.pressed.state-layer.color`      | `md.sys.color.on-surface-variant`          |
-| Menu button pressed state layer opacity    | `md.comp.date-picker.docked.menu-button.pressed.state-layer.opacity`    | `md.sys.state.pressed.state-layer-opacity` |
-| Menu list item pressed state layer color   | `md.comp.date-picker.docked.menu.list-item.pressed.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Menu list item pressed state layer opacity | `md.comp.date-picker.docked.menu.list-item.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-
-#### Docked — Pressed / Icon
-
-| Name                           | Token                                                       | Value                             |
-| ------------------------------ | ----------------------------------------------------------- | --------------------------------- |
-| Menu button pressed icon color | `md.comp.date-picker.docked.menu-button.pressed.icon.color` | `md.sys.color.on-surface-variant` |
-
-#### Docked — Pressed / Leading icon
-
-| Name                                               | Token                                                                           | Value                             |
-| -------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------- |
-| Menu list item selected pressed leading icon color | `md.comp.date-picker.docked.menu.list-item.selected.pressed.leading-icon.color` | `md.sys.color.on-surface-variant` |
-
----
-
-### Modal date picker color
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview/)
 
 ![12 color roles of a modal date picker day selection view.](https://lh3.googleusercontent.com/KtGAhuY4gAAooTlzNro5r28R-JqaNn-GIuLF784YUnV4r9xuN73HBLIGoK2ngiHQTkEBH3-Pv5i_KhcGI86MpUTOFXtNXKl44_CULQTkD_Acjw=s0)
 
@@ -700,167 +512,46 @@ Modal date input padding and size measurements
 13. On surface variant
 14. Primary
 
-#### Modal — Enabled / Container
+### Modal date picker measurements
 
-| Name                                              | Token                                                                         | Value                                 |
-| ------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------- |
-| Container color                                   | `md.comp.date-picker.modal.container.color`                                   | `md.sys.color.surface-container-high` |
-| Container elevation                               | `md.comp.date-picker.modal.container.elevation`                               | `md.sys.elevation.level3`             |
-| Container surface tint layer color                | `md.comp.date-picker.modal.container.surface-tint-layer.color`                | `md.sys.color.surface-tint`           |
-| Container shape                                   | `md.comp.date-picker.modal.container.shape`                                   | `md.sys.shape.corner.extra-large`     |
-| Range selection container elevation               | `md.comp.date-picker.modal.range-selection.container.elevation`               | `md.sys.elevation.level0`             |
-| Range selection container shape                   | `md.comp.date-picker.modal.range-selection.container.shape`                   | `md.sys.shape.corner.none`            |
-| Date container shape                              | `md.comp.date-picker.modal.date.container.shape`                              | `md.sys.shape.corner.full`            |
-| Date today container outline color                | `md.comp.date-picker.modal.date.today.container.outline.color`                | `md.sys.color.primary`                |
-| Date today container outline width                | `md.comp.date-picker.modal.date.today.container.outline.width`                | 1dp                                   |
-| Date selected container color                     | `md.comp.date-picker.modal.date.selected.container.color`                     | `md.sys.color.primary`                |
-| Range selection active indicator container color  | `md.comp.date-picker.modal.range-selection.active-indicator.container.color`  | `md.sys.color.secondary-container`    |
-| Range selection active indicator container shape  | `md.comp.date-picker.modal.range-selection.active-indicator.container.shape`  | `md.sys.shape.corner.full`            |
-| Year selection year selected container color      | `md.comp.date-picker.modal.year-selection.year.selected.container.color`      | `md.sys.color.primary`                |
-| Container width                                   | `md.comp.date-picker.modal.container.width`                                   | 360dp                                 |
-| Container height                                  | `md.comp.date-picker.modal.container.height`                                  | 524dp                                 |
-| Header container width                            | `md.comp.date-picker.modal.header.container.width`                            | 360dp                                 |
-| Header container height                           | `md.comp.date-picker.modal.header.container.height`                           | 120dp                                 |
-| Range selection header container height           | `md.comp.date-picker.modal.range-selection.header.container.height`           | 128dp                                 |
-| Date container width                              | `md.comp.date-picker.modal.date.container.width`                              | 40dp                                  |
-| Date container height                             | `md.comp.date-picker.modal.date.container.height`                             | 40dp                                  |
-| Year selection year container width               | `md.comp.date-picker.modal.year-selection.year.container.width`               | 72dp                                  |
-| Year selection year container height              | `md.comp.date-picker.modal.year-selection.year.container.height`              | 36dp                                  |
-| Range selection active indicator container height | `md.comp.date-picker.modal.range-selection.active-indicator.container.height` | 40dp                                  |
+![Diagram of size and padding measurements in day selection view.](https://lh3.googleusercontent.com/Qe-iPyRhBKhCxHScEGB4S8BssYvRdETO_pEbYIPRrGLewt2ObrK4fEJXcRN7DnsWZeAWSlL0J1fXPjVuBSfxUt3ZgeFKXuRIojAVlEClcuw=s0)
 
-#### Modal — Enabled / Label text
+Dimensions and padding for the Modal date picker
 
-| Name                                            | Token                                                                       | Value                                     |
-| ----------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------- |
-| Weekdays label text color                       | `md.comp.date-picker.modal.weekdays.label-text.color`                       | `md.sys.color.on-surface`                 |
-| Weekdays label text font                        | `md.comp.date-picker.modal.weekdays.label-text.font`                        | `md.sys.typescale.body-large.font`        |
-| Weekdays label text line height                 | `md.comp.date-picker.modal.weekdays.label-text.line-height`                 | `md.sys.typescale.body-large.line-height` |
-| Weekdays label text size                        | `md.comp.date-picker.modal.weekdays.label-text.size`                        | `md.sys.typescale.body-large.size`        |
-| Weekdays label text weight                      | `md.comp.date-picker.modal.weekdays.label-text.weight`                      | `md.sys.typescale.body-large.weight`      |
-| Weekdays label text tracking                    | `md.comp.date-picker.modal.weekdays.label-text.tracking`                    | `md.sys.typescale.body-large.tracking`    |
-| Weekdays label text type style                  | `md.comp.date-picker.modal.weekdays.label-text.type`                        | Aa                                        |
-| Date label text font                            | `md.comp.date-picker.modal.date.label-text.font`                            | `md.sys.typescale.body-large.font`        |
-| Date label text line height                     | `md.comp.date-picker.modal.date.label-text.line-height`                     | `md.sys.typescale.body-large.line-height` |
-| Date label text size                            | `md.comp.date-picker.modal.date.label-text.size`                            | `md.sys.typescale.body-large.size`        |
-| Date label text weight                          | `md.comp.date-picker.modal.date.label-text.weight`                          | `md.sys.typescale.body-large.weight`      |
-| Date label text tracking                        | `md.comp.date-picker.modal.date.label-text.tracking`                        | `md.sys.typescale.body-large.tracking`    |
-| Date label text type style                      | `md.comp.date-picker.modal.date.label-text.type`                            | Aa                                        |
-| Date unselected label text color                | `md.comp.date-picker.modal.date.unselected.label-text.color`                | `md.sys.color.on-surface`                 |
-| Date today label text color                     | `md.comp.date-picker.modal.date.today.label-text.color`                     | `md.sys.color.primary`                    |
-| Date selected label text color                  | `md.comp.date-picker.modal.date.selected.label-text.color`                  | `md.sys.color.on-primary`                 |
-| Range selection date in range label text color  | `md.comp.date-picker.modal.range-selection.date.in-range.label-text.color`  | `md.sys.color.on-secondary-container`     |
-| Year selection year label text font             | `md.comp.date-picker.modal.year-selection.year.label-text.font`             | `md.sys.typescale.body-large.font`        |
-| Year selection year label text line height      | `md.comp.date-picker.modal.year-selection.year.label-text.line-height`      | `md.sys.typescale.body-large.line-height` |
-| Year selection year label text size             | `md.comp.date-picker.modal.year-selection.year.label-text.size`             | `md.sys.typescale.body-large.size`        |
-| Year selection year label text weight           | `md.comp.date-picker.modal.year-selection.year.label-text.weight`           | `md.sys.typescale.body-large.weight`      |
-| Year selection year label text tracking         | `md.comp.date-picker.modal.year-selection.year.label-text.tracking`         | `md.sys.typescale.body-large.tracking`    |
-| Year selection year label text type style       | `md.comp.date-picker.modal.year-selection.year.label-text.type`             | Aa                                        |
-| Year selection year selected label text color   | `md.comp.date-picker.modal.year-selection.year.selected.label-text.color`   | `md.sys.color.on-primary`                 |
-| Year selection year unselected label text color | `md.comp.date-picker.modal.year-selection.year.unselected.label-text.color` | `md.sys.color.on-surface-variant`         |
+![Diagram of size and padding measurements in year selection view.](https://lh3.googleusercontent.com/LkaUY6KA1A3o2AsE0U9A8Yka862hS-QLjbWWC7etGxAi8UU55KnFHwor3AeHy814pTq_IJgpND4k_UN-UPlc8cRhALLZIh6tP88xh6Lneb0s=s0)
 
-#### Modal — Enabled / Subhead
+Dimensions for size and padding of the Modal date picker year selector
 
-| Name                                      | Token                                                                 | Value                                      |
-| ----------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
-| Range selection month subhead color       | `md.comp.date-picker.modal.range-selection.month.subhead.color`       | `md.sys.color.on-surface-variant`          |
-| Range selection month subhead font        | `md.comp.date-picker.modal.range-selection.month.subhead.font`        | `md.sys.typescale.title-small.font`        |
-| Range selection month subhead line height | `md.comp.date-picker.modal.range-selection.month.subhead.line-height` | `md.sys.typescale.title-small.line-height` |
-| Range selection month subhead size        | `md.comp.date-picker.modal.range-selection.month.subhead.size`        | `md.sys.typescale.title-small.size`        |
-| Range selection month subhead weight      | `md.comp.date-picker.modal.range-selection.month.subhead.weight`      | `md.sys.typescale.title-small.weight`      |
-| Range selection month subhead tracking    | `md.comp.date-picker.modal.range-selection.month.subhead.tracking`    | `md.sys.typescale.title-small.tracking`    |
-| Range selection month subhead type style  | `md.comp.date-picker.modal.range-selection.month.subhead.type`        | Aa                                         |
+![Diagram of size and padding measurements when selecting a range of dates.](https://lh3.googleusercontent.com/-H_XlEpqZPu5-zavBZl448ZPXeg3RwDWwmtidrkSwPBcUKrXk0b_4uZrjvsdt-chOrMLLquYznzK0jWn8iZ_L4zJ3lR1zTkBIXwJrv3M283H=s0)
 
-#### Modal — Enabled / Headline
+Dimensions and padding for the date range selector within the Modal date picker
 
-| Name                                        | Token                                                                   | Value                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------- |
-| Header headline color                       | `md.comp.date-picker.modal.header.headline.color`                       | `md.sys.color.on-surface-variant`             |
-| Header headline font                        | `md.comp.date-picker.modal.header.headline.font`                        | `md.sys.typescale.headline-large.font`        |
-| Header headline line height                 | `md.comp.date-picker.modal.header.headline.line-height`                 | `md.sys.typescale.headline-large.line-height` |
-| Header headline size                        | `md.comp.date-picker.modal.header.headline.size`                        | `md.sys.typescale.headline-large.size`        |
-| Header headline weight                      | `md.comp.date-picker.modal.header.headline.weight`                      | `md.sys.typescale.headline-large.weight`      |
-| Header headline tracking                    | `md.comp.date-picker.modal.header.headline.tracking`                    | `md.sys.typescale.headline-large.tracking`    |
-| Header headline type style                  | `md.comp.date-picker.modal.header.headline.type`                        | Aa                                            |
-| Range selection header headline font        | `md.comp.date-picker.modal.range-selection.header.headline.font`        | `md.sys.typescale.title-large.font`           |
-| Range selection header headline line height | `md.comp.date-picker.modal.range-selection.header.headline.line-height` | `md.sys.typescale.title-large.line-height`    |
-| Range selection header headline size        | `md.comp.date-picker.modal.range-selection.header.headline.size`        | `md.sys.typescale.title-large.size`           |
-| Range selection header headline weight      | `md.comp.date-picker.modal.range-selection.header.headline.weight`      | `md.sys.typescale.title-large.weight`         |
-| Range selection header headline tracking    | `md.comp.date-picker.modal.range-selection.header.headline.tracking`    | `md.sys.typescale.title-large.tracking`       |
-| Range selection header headline type style  | `md.comp.date-picker.modal.range-selection.header.headline.type`        | Aa                                            |
+### Modal date picker configurations
 
-#### Modal — Enabled / Supporting text
+![3 configurations of a modal date picker shown in dark mode.](https://lh3.googleusercontent.com/X5qMWXDD7RFiXL6-gzkVulqL9pNGDfUX0efsHAsahVvpsZYW9bLkl-4UyWkXho6YWmAxoVSpz3dhhve7Rw_bFdsVFtCwp29xfoGlKrZlanIy=s0)
 
-| Name                              | Token                                                   | Value |
-| --------------------------------- | ------------------------------------------------------- | ----- |
-| Header supporting text type style | `md.comp.date-picker.modal.header.supporting-text.type` | Aa    |
+1. Single date selection
+2. Date range selection
+3. Year selection
 
-#### Modal — Enabled / State layer
+## Modal date input
 
-| Name                                   | Token                                                              | Value                      |
-| -------------------------------------- | ------------------------------------------------------------------ | -------------------------- |
-| Date state layer shape                 | `md.comp.date-picker.modal.date.state-layer.shape`                 | `md.sys.shape.corner.full` |
-| Year selection year state layer shape  | `md.comp.date-picker.modal.year-selection.year.state-layer.shape`  | `md.sys.shape.corner.full` |
-| Date state layer width                 | `md.comp.date-picker.modal.date.state-layer.width`                 | 40dp                       |
-| Date state layer height                | `md.comp.date-picker.modal.date.state-layer.height`                | 40dp                       |
-| Year selection year state layer width  | `md.comp.date-picker.modal.year-selection.year.state-layer.width`  | 72dp                       |
-| Year selection year state layer height | `md.comp.date-picker.modal.year-selection.year.state-layer.height` | 36dp                       |
+<!-- sources: specs (single-source) -->
 
-#### Modal — Enabled / Header
+![Diagram indicating the 8 elements of a modal date input.](https://lh3.googleusercontent.com/y_Bb20CqP7MSVjr8eJmNwxui08VclLGtULHxuZijAxVbdPmwcdepZbOoM1dKSK0YSXbOaKhGQqangV1Ol662UAR5TsDqKH0zzYB2hoLmkktz=s0)
 
-| Name                               | Token                                                          | Value                                      |
-| ---------------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| Header supporting text color       | `md.comp.date-picker.modal.header.supporting-text.color`       | `md.sys.color.on-surface-variant`          |
-| Header supporting text font        | `md.comp.date-picker.modal.header.supporting-text.font`        | `md.sys.typescale.label-large.font`        |
-| Header supporting text line height | `md.comp.date-picker.modal.header.supporting-text.line-height` | `md.sys.typescale.label-large.line-height` |
-| Header supporting text size        | `md.comp.date-picker.modal.header.supporting-text.size`        | `md.sys.typescale.label-large.size`        |
-| Header supporting text weight      | `md.comp.date-picker.modal.header.supporting-text.weight`      | `md.sys.typescale.label-large.weight`      |
-| Header supporting text tracking    | `md.comp.date-picker.modal.header.supporting-text.tracking`    | `md.sys.typescale.label-large.tracking`    |
+1. Headline
+2. Supporting text
+3. Header
+4. Container
+5. Icon button
+6. Outlined text field
+7. Text buttons
+8. Divider
 
-#### Modal — Hovered / State layer
+### Modal date input color
 
-| Name                                                    | Token                                                                               | Value                                    |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------- |
-| Date unselected hover state layer color                 | `md.comp.date-picker.modal.date.unselected.hover.state-layer.color`                 | `md.sys.color.on-surface-variant`        |
-| Date selected hover state layer color                   | `md.comp.date-picker.modal.date.selected.hover.state-layer.color`                   | `md.sys.color.on-primary`                |
-| Date today hover state layer color                      | `md.comp.date-picker.modal.date.today.hover.state-layer.color`                      | `md.sys.color.primary`                   |
-| Date hover state layer opacity                          | `md.comp.date-picker.modal.date.hover.state-layer.opacity`                          | `md.sys.state.hover.state-layer-opacity` |
-| Range selection date in range hover state layer color   | `md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.color`   | `md.sys.color.on-primary-container`      |
-| Range selection date in range hover state layer opacity | `md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Year selection year unselected hover state layer color  | `md.comp.date-picker.modal.year-selection.year.unselected.hover.state-layer.color`  | `md.sys.color.on-surface-variant`        |
-| Year selection year selected hover state layer color    | `md.comp.date-picker.modal.year-selection.year.selected.hover.state-layer.color`    | `md.sys.color.on-primary`                |
-| Year selection year hover state layer opacity           | `md.comp.date-picker.modal.year-selection.year.hover.state-layer.opacity`           | `md.sys.state.hover.state-layer-opacity` |
-
-#### Modal — Focused / State layer
-
-| Name                                                    | Token                                                                               | Value                                    |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------- |
-| Date unselected focus state layer color                 | `md.comp.date-picker.modal.date.unselected.focus.state-layer.color`                 | `md.sys.color.on-surface-variant`        |
-| Date selected focus state layer color                   | `md.comp.date-picker.modal.date.selected.focus.state-layer.color`                   | `md.sys.color.on-primary`                |
-| Date today focus state layer color                      | `md.comp.date-picker.modal.date.today.focus.state-layer.color`                      | `md.sys.color.primary`                   |
-| Date focus state layer opacity                          | `md.comp.date-picker.modal.date.focus.state-layer.opacity`                          | `md.sys.state.focus.state-layer-opacity` |
-| Range selection date in range focus state layer color   | `md.comp.date-picker.modal.range-selection.date.in-range.focus.state-layer.color`   | `md.sys.color.on-primary-container`      |
-| Range selection date in range focus state layer opacity | `md.comp.date-picker.modal.range-selection.date.in-range.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Year selection year unselected focus state layer color  | `md.comp.date-picker.modal.year-selection.year.unselected.focus.state-layer.color`  | `md.sys.color.on-surface-variant`        |
-| Year selection year selected focus state layer color    | `md.comp.date-picker.modal.year-selection.year.selected.focus.state-layer.color`    | `md.sys.color.on-primary`                |
-| Year selection year focus state layer opacity           | `md.comp.date-picker.modal.year-selection.year.focus.state-layer.opacity`           | `md.sys.state.focus.state-layer-opacity` |
-
-#### Modal — Pressed / State layer
-
-| Name                                                      | Token                                                                                 | Value                                      |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Date unselected pressed state layer color                 | `md.comp.date-picker.modal.date.unselected.pressed.state-layer.color`                 | `md.sys.color.on-surface-variant`          |
-| Date selected pressed state layer color                   | `md.comp.date-picker.modal.date.selected.pressed.state-layer.color`                   | `md.sys.color.on-primary`                  |
-| Date today pressed state layer color                      | `md.comp.date-picker.modal.date.today.pressed.state-layer.color`                      | `md.sys.color.primary`                     |
-| Date pressed state layer opacity                          | `md.comp.date-picker.modal.date.pressed.state-layer.opacity`                          | `md.sys.state.pressed.state-layer-opacity` |
-| Range selection date in range pressed state layer color   | `md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.color`   | `md.sys.color.on-primary-container`        |
-| Range selection date in range pressed state layer opacity | `md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Year selection year unselected pressed state layer color  | `md.comp.date-picker.modal.year-selection.year.unselected.pressed.state-layer.color`  | `md.sys.color.on-surface-variant`          |
-| Year selection year selected pressed state layer color    | `md.comp.date-picker.modal.year-selection.year.selected.pressed.state-layer.color`    | `md.sys.color.on-primary`                  |
-| Year selection year pressed state layer opacity           | `md.comp.date-picker.modal.year-selection.year.pressed.state-layer.opacity`           | `md.sys.state.pressed.state-layer-opacity` |
-
----
-
-### Modal date input color
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview/)
 
 ![Diagram indicating the 7 color roles of a modal date input.](https://lh3.googleusercontent.com/iefNrcoiuJ0ugSFq7Sr-IDU2JcAbmJPJqObTZJRuoEd3MIKOdAZZuy2PBx-hnXJEYrmXuN-BwMsIVLtdS2gzzaZrN9L_kfy-PyUDrocRjsNoYw=s0)
 
@@ -872,181 +563,172 @@ Modal date input padding and size measurements
 6. Primary
 7. Outline variant
 
-#### Modal input — Enabled / Container
+### Modal date input measurements
 
-| Name                               | Token                                                         | Value                                 |
-| ---------------------------------- | ------------------------------------------------------------- | ------------------------------------- |
-| Container color                    | `md.comp.date-input.modal.container.color`                    | `md.sys.color.surface-container-high` |
-| Container elevation                | `md.comp.date-input.modal.container.elevation`                | `md.sys.elevation.level3`             |
-| Container surface tint layer color | `md.comp.date-input.modal.container.surface-tint-layer.color` | `md.sys.color.surface-tint`           |
-| Container shape                    | `md.comp.date-input.modal.container.shape`                    | `md.sys.shape.corner.extra-large`     |
-| Container width                    | `md.comp.date-input.modal.container.width`                    | 328dp                                 |
-| Container height                   | `md.comp.date-input.modal.container.height`                   | 512dp                                 |
-| Header container width             | `md.comp.date-input.modal.header.container.width`             | 328dp                                 |
-| Header container height            | `md.comp.date-input.modal.header.container.height`            | 120dp                                 |
+![Diagram of the padding and size measurements of a modal date input.](https://lh3.googleusercontent.com/M_rfbkLJHuLrKAZGQQmuEVaZMyte_u_3ybmULmG8aiNvTnIcB9OmLtKv9dswOeVNC0NML5TtfQVSUop_Q9vz5pLqrwp9Xchth7vF4cumQCuN=s0)
 
-#### Modal input — Enabled / Headline
+Dimensions for size and padding of the Modal date input
 
-| Name                        | Token                                                  | Value                                         |
-| --------------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| Header headline color       | `md.comp.date-input.modal.header.headline.color`       | `md.sys.color.on-surface-variant`             |
-| Header headline font        | `md.comp.date-input.modal.header.headline.font`        | `md.sys.typescale.headline-large.font`        |
-| Header headline line height | `md.comp.date-input.modal.header.headline.line-height` | `md.sys.typescale.headline-large.line-height` |
-| Header headline size        | `md.comp.date-input.modal.header.headline.size`        | `md.sys.typescale.headline-large.size`        |
-| Header headline weight      | `md.comp.date-input.modal.header.headline.weight`      | `md.sys.typescale.headline-large.weight`      |
-| Header headline tracking    | `md.comp.date-input.modal.header.headline.tracking`    | `md.sys.typescale.headline-large.tracking`    |
-| Header headline type style  | `md.comp.date-input.modal.header.headline.type`        | Aa                                            |
+### Modal date input configurations
 
-#### Modal input — Enabled / Supporting text
+![2 configurations of modal date input.](https://lh3.googleusercontent.com/dL3RrXAFk0yAelVnpdVtEswLMzDgTjbDjVW1Ws00MppaklNXca5Dwx0PDdWkU6pc7SYy9I0xUXQ1ttwm38Oh7d5XCSTr6Kbph0EqGtMMgKtWbA=s0)
 
-| Name                               | Token                                                         | Value                                      |
-| ---------------------------------- | ------------------------------------------------------------- | ------------------------------------------ |
-| Header supporting text color       | `md.comp.date-input.modal.header.supporting-text.color`       | `md.sys.color.on-surface-variant`          |
-| Header supporting text font        | `md.comp.date-input.modal.header.supporting-text.font`        | `md.sys.typescale.label-large.font`        |
-| Header supporting text line height | `md.comp.date-input.modal.header.supporting-text.line-height` | `md.sys.typescale.label-large.line-height` |
-| Header supporting text size        | `md.comp.date-input.modal.header.supporting-text.size`        | `md.sys.typescale.label-large.size`        |
-| Header supporting text weight      | `md.comp.date-input.modal.header.supporting-text.weight`      | `md.sys.typescale.label-large.weight`      |
-| Header supporting text tracking    | `md.comp.date-input.modal.header.supporting-text.tracking`    | `md.sys.typescale.label-large.tracking`    |
-| Header supporting text type style  | `md.comp.date-input.modal.header.supporting-text.type`        | Aa                                         |
+1. Single date input
+2. Date range input
 
----
+## Interaction states
 
-## Interaction States
+<!-- sources: specs (single-source) -->
 
 ![Diagram of 5 various states for date and year elements within date pickers.](https://lh3.googleusercontent.com/6XspP-OQE7aCNEQ93nEte0mKmgkyvY2j9jfFYbQHtiUK-tfwKvK1ncuufXe5RMFHSrGkqZSvzbPTExmW-sakoDgzKxiN0ebx-ZlcVaS_afDe=s0)
 
-1. **Default (enabled)** — resting state with no interaction
-2. **Disabled** — non-interactive, reduced opacity
-3. **Hovered** — pointer is over the element
-4. **Focused** — element has keyboard focus
-5. **Pressed (ripple)** — element is being actively pressed
-
----
+1. Default (enabled)
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed (ripple)
 
 ## Accessibility
 
+<!-- sources: accessibility (single-source) -->
+
 ### Use cases
 
-People should be able to:
+Users must have the capacity to:
 
-- Enter dates manually by typing text, without using the picker
-- Use multiple input methods, making the component accessible to those using assistive technology
+- Type in dates by using the Enter key, bypassing the picker
+- Support various ways of inputting data to ensure accessibility for assistive technology users
 
-On the docked date picker, the text field can be used for direct input. On the modal date picker, the date input option should be available via the edit icon.
+Input is possible via the text field when using the docked date picker. For the modal date picker, the edit icon should provide access to the date input option.
 
-### Interaction and style
+### Interaction & style
 
-The edit icon indicates the ability to switch to the modal date input. All interactive targets meet Material's 48x48dp minimum touch target requirement.
+Users can tell they can change to the modal date input by the edit icon. Every element's interactive target adheres to the 48x48dp minimum touch target standard of Material. Accessibility would suffer if density increased, as it would restrict clickable/tappable targets.
 
-![Date picker with the edit icon focused.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tcq2g-01.png?alt=media&token=c53d3a22-1ce5-4bfb-bf36-77548890bd4a=s0)
+![Date picker with the edit icon focused.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tcq2g-01.png?alt=media)
 
-The edit icon indicates the ability to switch to the modal date input
+The modal date input can be accessed via the edit icon
 
-![Touch target used to select September 17 to 23 on a date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tdrn3-02.png?alt=media&token=2770d845-5def-4bc1-a7a9-22b8d83f43ef=s0)
+![Touch target used to select September 17 to 23 on a date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tdrn3-02.png?alt=media)
 
-Touch targets are 48x48dp
-
-### Date entry methods
-
-The date entry component offers two ways to enter a date:
-
-- Direct text entry into a text field
-- Through the date picker calendar
-
-The calendar icon is the exclusive entry point for the date picker. This improves efficiency for screen reader and keyboard users by making the calendar interaction optional and reducing the number of key presses needed. Each input is a separate tab stop, improving discoverability.
-
-![Text input field next to a date picker icon provides a choice of how to enter the date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhl9jct-3.png?alt=media&token=ec79be27-46b7-4560-8c67-2ff253e3b94d=s0)
-
-Entering a date either through direct text entry or the date picker
-
-### Accessible date input
-
-Format the date automatically only after the user hits Enter or navigates out of the text field. Do not use input masks (auto-inserting slashes or special characters while the user types), as this causes confusion for screen reader users by altering what they typed mid-entry.
-
-To reduce errors, accept a range of formats including dashes, spaces, slashes, dots, and a leading zero before single-digit month/day values. This is especially helpful for assistive technology users who may be more prone to errors with complex inputs.
-
-![Numeric entry 08172323 automatically formatted to 08/17/2023.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tjcxl-04.png?alt=media&token=5fa49d5e-5f45-4258-b90e-390d8e9aa4ed=s0)
-
-The text field logic adapts to the user's actual input format, applying correct formatting after entry is complete
-
-### Optional Clear button
-
-If not needed for a given use case, remove the **Clear** button from the screen to reduce the number of tab stops for keyboard users.
-
-![Optional clear button on lower left corner of a date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tl1kf-05.png?alt=media&token=2c6fd134-3e07-439b-a93f-1ae9cec2a1bf=s0)
-
-Remove non-critical actions to reduce the number of tab stops for keyboard users
-
-### Keyboard shortcuts with tooltips
-
-Keyboard shortcuts should be readily discoverable for keyboard and screen reader users by including the shortcut key in the tooltip. The shortcut should also be included in the hint description to be read aloud by screen readers. When a navigation button receives focus, its tooltip displays the associated shortcut.
-
-![Shift + Page up is the keyboard shortcut to go to the previous year on a date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tmhkf-06.png?alt=media&token=78a780bd-c455-4e42-a20d-fcb0ef5b1e3f=s0)
-
-Keyboard tooltip example for date picker
-
-### Truncated labels
-
-Truncating labels is not ideal, but tooltips allow full text to be shown on hover or keyboard focus. Day-of-week labels are non-interactive and therefore not focusable via keyboard, so their tooltips appear only on pointer hover. The date picker relies on the conventionality of these abbreviations for assistive technology users.
-
-![A pointer hover over the "T" day on a date picker produces the tooltip "Tuesday."](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tnt2t-07.png?alt=media&token=af48202f-5abc-49e2-8988-43052d0c84e0=s0)
-
-Days of the week are not navigable via keyboard; the tooltip is shown only on pointer hover
-
-### Color contrast
-
-Dates should have a contrast ratio of at least 4.5:1 between link text colors and the background.
-
-![A date picker's label text passes the color contrast minimum of 4.5:1.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tp1fs-08.png?alt=media&token=f5cf6a07-9a3b-400a-9cc6-7183fdc69832=s0)
-
-Dates pass the 4.5:1 contrast minimum
+Targets for touch measure 48x48dp
 
 ### Keyboard navigation
 
-| Keys                 | Actions                                          |
-| -------------------- | ------------------------------------------------ |
-| Enter/return         | Closes the calendar and saves the selected date  |
-| Page up/down         | Move to the same date on next/previous month     |
-| Home/End             | Move to the first day of the month               |
-| Shift + Page up/down | Moves to the same date in the next/previous year |
-| Shift + M            | Moves to the month list dropdown                 |
-| Shift + Y            | Moves to the year list dropdown                  |
+| Keys | Actions |
+| --- | --- |
+| Enter/return | Enter/return |
+| Enter/return | Saves the chosen date and shuts the calendar |
+| Page up/down | Shift to the identical day of the following or preceding month |
+| Home/End | Jump to the month's initial day |
+| Shift + Page up/down | Shifts to the identical day of the following/prior year |
+| Shift + M | Shifts focus toward the month list dropdown |
+| Shift + Y | Shifts focus toward the year list dropdown |
 
 ### Labeling elements
 
-The text field's accessibility label should clearly state the purpose of the input (e.g. "event date" or "reservation date") and should match the placeholder text when the field is empty. The helper text below the text field should specify the date format (e.g. MM/DD/YYYY or YYYY/MM/DD) and act as a description for the text field. The default helper text is "MM/DD/YYYY" but can be customized.
+An accessibility label for the text field must explicitly describe what the input is for (such as reservation date or event date) and align with the placeholder text while the field remains blank. Positioned underneath the text field, the helper text serves as a description and defines the required date format (such as YYYY/MM/DD or MM/DD/YYYY). While "MM/DD/YYYY" is the default helper text, users may modify it.
 
-![Text field accessibility labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tqs6i-09.png?alt=media&token=b7d6086d-5892-421e-96ed-a8da8de62ec7=s0)
+![Text field accessibility labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tqs6i-09.png?alt=media)
 
-The accessibility label clearly states the kind of input as an event date
+An event date is explicitly identified by the accessibility label as the input type
 
 | Element                        | A11y label    | Role   |
 | ------------------------------ | ------------- | ------ |
-| Previous / next month and year | "{label}"     | Button |
-| Month and year dropdowns       | "{label}"     | Button |
+| Previous / next month and year | “{label}”     | Button |
+| Month and year dropdowns       | “{label}”     | Button |
 | Days of the week               | Column header |        |
 | Month grid                     | Grid          |        |
 
-### Screen reader verbalizations
+## Date entry methods
 
-Labels enumerate the complete date so screen reader users hear the full context (e.g. "Monday, August 17") rather than just the number.
+<!-- sources: accessibility (single-source) -->
 
-![Current date label providing day, month, and year for screen reader accessibility.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tw17z-10.png?alt=media&token=43c1af13-8f5b-439f-b238-443d703699d5=s0)
+Two methods for inputting a date are provided by the date entry component:
 
-Screen readers will state the full day, month, date, and year instead of just the number 17
+- Typing straight into a text field
+- Using the date picker
 
----
+Users access the date picker solely through the calendar icon. This design boosts productivity for those using keyboard navigation or screen readers by making the date picker's use optional and lowering the number of key presses needed for date entry. Because every input acts as an individual tab stop, the control is easier to find.
 
-## M2 to M3 Differences
+![Text input field next to a date picker icon provides a choice of how to enter the date.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhl9jct-3.png?alt=media)
 
-- **Typography and spacing:** Titles and labels are larger with increased spacing to accommodate the 48dp minimum touch target size.
-- **Color:** New color mappings with full compatibility with dynamic color.
-- **Variant renaming:** The three variants have been renamed to remove device-specific language. The former "desktop date picker" is now **docked date picker**. The former "mobile date picker" and "date input" are now **modal date picker** and **modal date input** to reinforce that the user must take an action.
+Inputting a date via the date picker or by typing text directly
 
-![Old version of a date picker with a white background and shadows.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fle4qmou9-1P-datepicker_whatsnew_1.png?alt=media&token=771d7d4e-4ed2-4492-915e-9b82218f4848=s0)
+## Accessible date input
 
-M2: Date pickers had a drop shadow and different color mappings
+<!-- sources: accessibility (single-source) -->
+
+Once the user presses “Enter“ or leaves the text field, apply date formatting automatically. Avoid using input masks that insert slashes or different special characters during the typing process. Since this alters the entered text, it may confuse individuals who rely on screen readers.
+
+Allow various styles like dots, slashes, spaces, dashes, and a 0 before a one digit day/month to minimize mistakes. People utilizing assistive technology, who may struggle more with intricate input fields, find this particularly beneficial.
+
+![Numeric entry 08172323 automatically formatted to 08/17/2023.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tjcxl-04.png?alt=media)
+
+Formatting can be applied by the text field's logic based on how the user enters data, once the input process is finished.
+
+## Optional **Clear** button
+
+<!-- sources: accessibility (single-source) -->
+
+To decrease the amount of tab stops for people using keyboards, delete the **Clear** button if your specific use case does not require it.
+
+![Optional clear button on lower left corner of a date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tl1kf-05.png?alt=media)
+
+Decrease the quantity of tab stops for people using keyboards by deleting actions that are not essential
+
+## Affordance for keyboard shortcuts
+
+<!-- sources: accessibility (single-source) -->
+
+Make shortcut keys visible within the tooltip so that people using screen readers and keyboards can find them easily. To ensure screen readers announce this information, put it in the hint description. The button for the previous year is focusable through the keyboard because it is interactive, as demonstrated here. When focused, the tooltip displays the key shortcut and describes what the button does.
+
+![Shift + Page up is the keyboard shortcut to go to the previous year on a date picker.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tmhkf-06.png?alt=media)
+
+An illustration of a date picker's Keyboard tooltip
+
+## Truncated labels & tooltips
+
+<!-- sources: accessibility (single-source) -->
+
+While cutting off labels is suboptimal, tooltips enable the complete string to appear during keyboard focus or hover. Because days of the week lack interactivity, they cannot be focused by keyboard, though hover still triggers the tooltip. For certain users of assistive technology, the date picker depends on these standard abbreviations.
+
+![A pointer hover over the “T” day on a date picker produces the tooltip “Tuesday.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tnt2t-07.png?alt=media)
+
+Because keyboard navigation is unavailable for days of the week, the tooltip appears solely during pointer hover.
+
+## Color contrast between dates
+
+<!-- sources: accessibility (single-source) -->
+
+A contrast ratio of 4.5:1 or more is required for date link text relative to its background.
+
+![A date picker’s label text passes the color contrast minimum of 4.5:1.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tp1fs-08.png?alt=media)
+
+The 4.5:1 contrast threshold is met by dates
+
+## Screen reader verbalizations
+
+<!-- sources: accessibility (single-source) -->
+
+Labels provide the entire date for screen reader users. This ensures they perceive the whole context, such as "Monday, August 17", rather than only a fragment.
+
+![Current date label providing day, month, and year for screen reader accessibility.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmd5tw17z-10.png?alt=media)
+
+Rather than only saying the number 17, screen readers announce the complete date, including the year, month, and day.
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- Spacing and typography: To fit a 48dp target size, labels and titles feature more space and larger sizes
+- Color: Dynamic color support and updated color mappings
+- Variants: To remove device-specific naming, the three date picker versions were renamed. The docked date picker replaces the old desktop date picker. To emphasize required user interaction, the mobile date picker and date input are now called the modal date picker and modal date input.
+
+![Old version of a date picker with a white background and shadows.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fle4qmou9-1P-datepicker_whatsnew_1.png?alt=media)
+
+M2: Color assignments varied and a drop shadow was present on Date pickers
 
 ![New version of date picker with a colorful background, rounded corners, and no shadows.](https://lh3.googleusercontent.com/HWA4owUgCVU0oIuTW-9x1wyLuHIA6m_aaks97Ih_BEz-wvMRKQqmb8-FsElnU5Jxck9-Hi-br9L52IDZBwYY22tVVJyY8NtOKnsOlqxB8gJdpQ=s0)
 
-M3: Date pickers have larger typography, no shadow, and new color mappings compatible with dynamic color
+M3: Dynamic color is supported by updated color mappings, bigger typography, and a lack of shadow in Date pickers

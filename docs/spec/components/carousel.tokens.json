@@ -1,0 +1,245 @@
+[
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Carousel item outline color",
+    "token": "md.comp.carousel-item.with-outline.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Carousel item outline width",
+    "token": "md.comp.carousel-item.with-outline.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Carousel item container color",
+    "token": "md.comp.carousel-item.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Carousel item container elevation",
+    "token": "md.comp.carousel-item.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Carousel item container shadow color",
+    "token": "md.comp.carousel-item.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Carousel item container surface tint layer color",
+    "token": "md.comp.carousel-item.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Carousel item container shape",
+    "token": "md.comp.carousel-item.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Hover",
+    "element": "Container",
+    "name": "Carousel item hover container elevation",
+    "token": "md.comp.carousel-item.hover.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Hover",
+    "element": "State layer",
+    "name": "Carousel item hover state layer color",
+    "token": "md.comp.carousel-item.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Hover",
+    "element": "State layer",
+    "name": "Carousel item hover state layer opacity",
+    "token": "md.comp.carousel-item.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Hover",
+    "element": "Outline",
+    "name": "Carousel item hover outline color",
+    "token": "md.comp.carousel-item.with-outline.hover.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "Focus indicator",
+    "name": "Carousel item focus indicator color",
+    "token": "md.comp.carousel-item.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "Focus indicator",
+    "name": "Carousel item focus indicator thickness",
+    "token": "md.comp.carousel-item.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "Focus indicator",
+    "name": "Carousel focus indicator offset",
+    "token": "md.comp.carousel-item.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "Outline",
+    "name": "Carousel item focus outline color",
+    "token": "md.comp.carousel-item.with-outline.focus.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "Container",
+    "name": "Carousel item focus container elevation",
+    "token": "md.comp.carousel-item.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "State layer",
+    "name": "Carousel item focus state layer color",
+    "token": "md.comp.carousel-item.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Focus",
+    "element": "State layer",
+    "name": "Carousel item focus state layer opacity",
+    "token": "md.comp.carousel-item.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Pressed (ripple)",
+    "element": "Outline",
+    "name": "Carousel item pressed outline color",
+    "token": "md.comp.carousel-item.with-outline.pressed.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Carousel item pressed container elevation",
+    "token": "md.comp.carousel-item.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Carousel item pressed state layer color",
+    "token": "md.comp.carousel-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Carousel item pressed state layer opacity",
+    "token": "md.comp.carousel-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Carousel item disabled container elevation",
+    "token": "md.comp.carousel-item.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Carousel item disabled container opacity",
+    "token": "md.comp.carousel-item.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Carousel item disabled container color",
+    "token": "md.comp.carousel-item.disabled.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Carousel item disabled outline color",
+    "token": "md.comp.carousel-item.with-outline.disabled.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Carousel item",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Carousel item disabled outline opacity",
+    "token": "md.comp.carousel-item.with-outline.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  }
+]

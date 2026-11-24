@@ -1,0 +1,218 @@
+[
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Fully rounded",
+    "token": "md.sys.shape.corner.full",
+    "value": "Circular",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra large top rounding",
+    "token": "md.sys.shape.corner.extra-large.top",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra large rounding",
+    "token": "md.sys.shape.corner.extra-large",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large top rounding",
+    "token": "md.sys.shape.corner.large.top",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large end rounding",
+    "token": "md.sys.shape.corner.large.end",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large start rounding",
+    "token": "md.sys.shape.corner.large.start",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large rounding",
+    "token": "md.sys.shape.corner.large",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Medium rounding",
+    "token": "md.sys.shape.corner.medium",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Small rounding",
+    "token": "md.sys.shape.corner.small",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra small top rounding",
+    "token": "md.sys.shape.corner.extra-small.top",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra small rounding",
+    "token": "md.sys.shape.corner.extra-small",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "No rounding",
+    "token": "md.sys.shape.corner.none",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large increased rounding",
+    "token": "md.sys.shape.corner.large-increased",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra large increased rounding",
+    "token": "md.sys.shape.corner.extra-large-increased",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra extra large rounding",
+    "token": "md.sys.shape.corner.extra-extra-large",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "No corner value",
+    "token": "md.sys.shape.corner-value.none",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra small corner value",
+    "token": "md.sys.shape.corner-value.extra-small",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Small corner value",
+    "token": "md.sys.shape.corner-value.small",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Medium corner value",
+    "token": "md.sys.shape.corner-value.medium",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large corner value",
+    "token": "md.sys.shape.corner-value.large",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Large increased corner value",
+    "token": "md.sys.shape.corner-value.large-increased",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra large corner value",
+    "token": "md.sys.shape.corner-value.extra-large",
+    "value": "28dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra large increased corner value",
+    "token": "md.sys.shape.corner-value.extra-large-increased",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Shape",
+    "state": null,
+    "element": null,
+    "name": "Extra extra large corner value",
+    "token": "md.sys.shape.corner-value.extra-extra-large",
+    "value": "48dp",
+    "deprecated": false
+  }
+]

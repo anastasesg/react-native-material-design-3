@@ -1,0 +1,2837 @@
+[
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button filled container color",
+    "token": "md.comp.icon-button.filled.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button filled container color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button filled container color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button filled icon color",
+    "token": "md.comp.icon-button.filled.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button filled icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button filled icon color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button filled disabled container color",
+    "token": "md.comp.icon-button.filled.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button filled disabled container opacity",
+    "token": "md.comp.icon-button.filled.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button filled disabled icon color",
+    "token": "md.comp.icon-button.filled.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button filled disabled icon opacity",
+    "token": "md.comp.icon-button.filled.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered state layer color",
+    "token": "md.comp.icon-button.filled.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered state layer opacity",
+    "token": "md.comp.icon-button.filled.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered icon color",
+    "token": "md.comp.icon-button.filled.hovered.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button filled hovered icon color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.hovered.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused state layer color",
+    "token": "md.comp.icon-button.filled.focused.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused state layer opacity",
+    "token": "md.comp.icon-button.filled.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused icon color",
+    "token": "md.comp.icon-button.filled.focused.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button filled focused icon color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.focused.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed state layer color",
+    "token": "md.comp.icon-button.filled.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed state layer opacity",
+    "token": "md.comp.icon-button.filled.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed icon color",
+    "token": "md.comp.icon-button.filled.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.filled.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button filled pressed icon color - toggle (selected)",
+    "token": "md.comp.icon-button.filled.selected.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button tonal container color",
+    "token": "md.comp.icon-button.tonal.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button tonal container color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button tonal container color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.container.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button tonal icon color",
+    "token": "md.comp.icon-button.tonal.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button tonal icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button tonal icon color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button tonal disabled container color",
+    "token": "md.comp.icon-button.tonal.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button tonal disabled container opacity",
+    "token": "md.comp.icon-button.tonal.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button tonal disabled icon color",
+    "token": "md.comp.icon-button.tonal.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button tonal disabled icon opacity",
+    "token": "md.comp.icon-button.tonal.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered state layer color",
+    "token": "md.comp.icon-button.tonal.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered state layer opacity",
+    "token": "md.comp.icon-button.tonal.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered icon color",
+    "token": "md.comp.icon-button.tonal.hovered.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button tonal hovered icon color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.hovered.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused state layer color",
+    "token": "md.comp.icon-button.tonal.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused state layer opacity",
+    "token": "md.comp.icon-button.tonal.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused icon color",
+    "token": "md.comp.icon-button.tonal.focused.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.focused.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button tonal focused icon color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.focused.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed state layer color",
+    "token": "md.comp.icon-button.tonal.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed state layer opacity",
+    "token": "md.comp.icon-button.tonal.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed icon color",
+    "token": "md.comp.icon-button.tonal.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.tonal.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button tonal pressed icon color - toggle (selected)",
+    "token": "md.comp.icon-button.tonal.selected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button outlined color",
+    "token": "md.comp.icon-button.outlined.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button outlined color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button outlined container color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.container.color",
+    "value": "md.sys.color.inverse-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button outlined icon color",
+    "token": "md.comp.icon-button.outlined.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button outlined icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button outlined icon color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button outlined disabled outline color",
+    "token": "md.comp.icon-button.outlined.disabled.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button outlined disabled outline color (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.disabled.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button outlined disabled container color (selected)",
+    "token": "md.comp.icon-button.outlined.selected.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button outlined disabled container opacity (selected)",
+    "token": "md.comp.icon-button.outlined.selected.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button outlined disabled icon color",
+    "token": "md.comp.icon-button.outlined.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button outlined disabled icon opacity",
+    "token": "md.comp.icon-button.outlined.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered state layer color",
+    "token": "md.comp.icon-button.outlined.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.hovered.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered state layer opacity",
+    "token": "md.comp.icon-button.outlined.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered icon color",
+    "token": "md.comp.icon-button.outlined.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button outlined hovered icon color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.hovered.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused state layer color",
+    "token": "md.comp.icon-button.outlined.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.focused.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused state layer opacity",
+    "token": "md.comp.icon-button.outlined.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused icon color",
+    "token": "md.comp.icon-button.outlined.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button outlined focused icon color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.focused.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed state layer color",
+    "token": "md.comp.icon-button.outlined.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.pressed.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed state layer opacity",
+    "token": "md.comp.icon-button.outlined.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed icon color",
+    "token": "md.comp.icon-button.outlined.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.outlined.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button outlined pressed icon color - toggle (selected)",
+    "token": "md.comp.icon-button.outlined.selected.pressed.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button icon color",
+    "token": "md.comp.icon-button.standard.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Icon button icon color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button disabled icon color",
+    "token": "md.comp.icon-button.standard.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Icon button disabled opacity",
+    "token": "md.comp.icon-button.standard.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered state layer color",
+    "token": "md.comp.icon-button.standard.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.hovered.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered state layer opacity",
+    "token": "md.comp.icon-button.standard.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered icon color",
+    "token": "md.comp.icon-button.standard.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Icon button hovered icon color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.hovered.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused state layer color",
+    "token": "md.comp.icon-button.standard.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.focused.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused state layer opacity",
+    "token": "md.comp.icon-button.standard.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused icon color",
+    "token": "md.comp.icon-button.standard.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Icon button focused icon color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.focused.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed state layer color",
+    "token": "md.comp.icon-button.standard.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed state layer color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed state layer color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed state layer opacity",
+    "token": "md.comp.icon-button.standard.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed icon color",
+    "token": "md.comp.icon-button.standard.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed icon color - toggle (unselected)",
+    "token": "md.comp.icon-button.standard.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Icon button pressed icon color - toggle (selected)",
+    "token": "md.comp.icon-button.standard.selected.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall container height",
+    "token": "md.comp.icon-button.xsmall.container.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall icon size",
+    "token": "md.comp.icon-button.xsmall.icon.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall narrow leading space",
+    "token": "md.comp.icon-button.xsmall.narrow.leading-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall narrow trailing space",
+    "token": "md.comp.icon-button.xsmall.narrow.trailing-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall default leading space",
+    "token": "md.comp.icon-button.xsmall.default.leading-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall default trailing space",
+    "token": "md.comp.icon-button.xsmall.default.trailing-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall wide leading space",
+    "token": "md.comp.icon-button.xsmall.wide.leading-space",
+    "value": "md.sys.measurement.space125",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall wide trailing space",
+    "token": "md.comp.icon-button.xsmall.wide.trailing-space",
+    "value": "md.sys.measurement.space125",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall container shape round",
+    "token": "md.comp.icon-button.xsmall.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall container shape square",
+    "token": "md.comp.icon-button.xsmall.container.shape.square",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall outline width",
+    "token": "md.comp.icon-button.xsmall.outlined.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall shape pressed morph",
+    "token": "md.comp.icon-button.xsmall.pressed.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall shape spring animation damping",
+    "token": "md.comp.icon-button.xsmall.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall shape spring animation stiffness",
+    "token": "md.comp.icon-button.xsmall.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall selected container shape round",
+    "token": "md.comp.icon-button.xsmall.selected.container.shape.round",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Icon button xsmall selected container shape square",
+    "token": "md.comp.icon-button.xsmall.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small container height",
+    "token": "md.comp.icon-button.small.container.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small icon size",
+    "token": "md.comp.icon-button.small.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small narrow leading space",
+    "token": "md.comp.icon-button.small.narrow.leading-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small narrow trailing space",
+    "token": "md.comp.icon-button.small.narrow.trailing-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small default leading space",
+    "token": "md.comp.icon-button.small.default.leading-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small default trailing space",
+    "token": "md.comp.icon-button.small.default.trailing-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small wide leading space",
+    "token": "md.comp.icon-button.small.wide.leading-space",
+    "value": "md.sys.measurement.space175",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small wide trailing space",
+    "token": "md.comp.icon-button.small.wide.trailing-space",
+    "value": "md.sys.measurement.space175",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small container shape round",
+    "token": "md.comp.icon-button.small.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small container shape square",
+    "token": "md.comp.icon-button.small.container.shape.square",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small outline width",
+    "token": "md.comp.icon-button.small.outlined.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small shape pressed morph",
+    "token": "md.comp.icon-button.small.pressed.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small shape spring animation damping",
+    "token": "md.comp.icon-button.small.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small shape spring animation stiffness",
+    "token": "md.comp.icon-button.small.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small selected container shape round",
+    "token": "md.comp.icon-button.small.selected.container.shape.round",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Icon button small selected container shape square",
+    "token": "md.comp.icon-button.small.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium container height",
+    "token": "md.comp.icon-button.medium.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium icon size",
+    "token": "md.comp.icon-button.medium.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium narrow leading space",
+    "token": "md.comp.icon-button.medium.narrow.leading-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium narrow trailing space",
+    "token": "md.comp.icon-button.medium.narrow.trailing-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium default leading space",
+    "token": "md.comp.icon-button.medium.default.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium default trailing space",
+    "token": "md.comp.icon-button.medium.default.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium wide leading space",
+    "token": "md.comp.icon-button.medium.wide.leading-space",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium wide trailing space",
+    "token": "md.comp.icon-button.medium.wide.trailing-space",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium container shape round",
+    "token": "md.comp.icon-button.medium.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium container shape square",
+    "token": "md.comp.icon-button.medium.container.shape.square",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium outline width",
+    "token": "md.comp.icon-button.medium.outlined.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium shape pressed morph",
+    "token": "md.comp.icon-button.medium.pressed.container.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium shape spring animation damping",
+    "token": "md.comp.icon-button.medium.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium shape spring animation stiffness",
+    "token": "md.comp.icon-button.medium.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium selected container shape round",
+    "token": "md.comp.icon-button.medium.selected.container.shape.round",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Icon button medium selected container shape square",
+    "token": "md.comp.icon-button.medium.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large container height",
+    "token": "md.comp.icon-button.large.container.height",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large icon size",
+    "token": "md.comp.icon-button.large.icon.size",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large narrow leading space",
+    "token": "md.comp.icon-button.large.narrow.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large narrow trailing space",
+    "token": "md.comp.icon-button.large.narrow.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large default leading space",
+    "token": "md.comp.icon-button.large.default.leading-space",
+    "value": "md.sys.measurement.space400",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large default trailing space",
+    "token": "md.comp.icon-button.large.default.trailing-space",
+    "value": "md.sys.measurement.space400",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large wide leading space",
+    "token": "md.comp.icon-button.large.wide.leading-space",
+    "value": "md.sys.measurement.space600",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large wide trailing space",
+    "token": "md.comp.icon-button.large.wide.trailing-space",
+    "value": "md.sys.measurement.space600",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large container shape round",
+    "token": "md.comp.icon-button.large.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large container shape square",
+    "token": "md.comp.icon-button.large.container.shape.square",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large outline width",
+    "token": "md.comp.icon-button.large.outlined.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large shape pressed morph",
+    "token": "md.comp.icon-button.large.pressed.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large shape spring animation damping",
+    "token": "md.comp.icon-button.large.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large shape spring animation stiffness",
+    "token": "md.comp.icon-button.large.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large selected container shape round",
+    "token": "md.comp.icon-button.large.selected.container.shape.round",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Icon button large selected container shape square",
+    "token": "md.comp.icon-button.large.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge container height",
+    "token": "md.comp.icon-button.xlarge.container.height",
+    "value": "136dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge icon size",
+    "token": "md.comp.icon-button.xlarge.icon.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge narrow leading space",
+    "token": "md.comp.icon-button.xlarge.narrow.leading-space",
+    "value": "md.sys.measurement.space400",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge narrow trailing space",
+    "token": "md.comp.icon-button.xlarge.narrow.trailing-space",
+    "value": "md.sys.measurement.space400",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge default leading space",
+    "token": "md.comp.icon-button.xlarge.default.leading-space",
+    "value": "md.sys.measurement.space600",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge default trailing space",
+    "token": "md.comp.icon-button.xlarge.default.trailing-space",
+    "value": "md.sys.measurement.space600",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge wide leading space",
+    "token": "md.comp.icon-button.xlarge.wide.leading-space",
+    "value": "md.sys.measurement.space900",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge wide trailing space",
+    "token": "md.comp.icon-button.xlarge.wide.trailing-space",
+    "value": "md.sys.measurement.space900",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge container shape round",
+    "token": "md.comp.icon-button.xlarge.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge container shape square",
+    "token": "md.comp.icon-button.xlarge.container.shape.square",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge outline width",
+    "token": "md.comp.icon-button.xlarge.outlined.outline.width",
+    "value": "3dp",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge shape pressed morph",
+    "token": "md.comp.icon-button.xlarge.pressed.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge shape spring animation damping",
+    "token": "md.comp.icon-button.xlarge.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge shape spring animation stiffness",
+    "token": "md.comp.icon-button.xlarge.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge selected container shape round",
+    "token": "md.comp.icon-button.xlarge.selected.container.shape.round",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Icon button xlarge selected container shape square",
+    "token": "md.comp.icon-button.xlarge.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button container size",
+    "token": "md.comp.filled-icon-button.container.size",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button container width",
+    "token": "md.comp.filled-icon-button.container.width",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button container height",
+    "token": "md.comp.filled-icon-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button container shape",
+    "token": "md.comp.filled-icon-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button container color",
+    "token": "md.comp.filled-icon-button.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button unselected container color",
+    "token": "md.comp.filled-icon-button.unselected.container.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled icon button selected container color",
+    "token": "md.comp.filled-icon-button.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled icon button icon size",
+    "token": "md.comp.filled-icon-button.icon.size",
+    "value": "24dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled icon button icon color",
+    "token": "md.comp.filled-icon-button.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled icon button toggle unselected icon color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled icon button toggle selected icon color",
+    "token": "md.comp.filled-icon-button.toggle.selected.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled icon button disabled container color",
+    "token": "md.comp.filled-icon-button.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled icon button disabled container opacity",
+    "token": "md.comp.filled-icon-button.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled icon button disabled icon color",
+    "token": "md.comp.filled-icon-button.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled icon button disabled icon color",
+    "token": "md.comp.filled-icon-button.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled icon button hover state layer opacity",
+    "token": "md.comp.filled-icon-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled icon button hover state layer color",
+    "token": "md.comp.filled-icon-button.hover.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled icon button hover state layer color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled icon button hover state layer color",
+    "token": "md.comp.filled-icon-button.toggle.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled icon button hover icon color",
+    "token": "md.comp.filled-icon-button.hover.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled icon button toggle unselected hover icon color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled icon button toggle selected hover icon color",
+    "token": "md.comp.filled-icon-button.toggle.selected.hover.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled icon button focus indicator color",
+    "token": "md.comp.filled-icon-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled icon button focus indicator thickness",
+    "token": "md.comp.filled-icon-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled icon button focus indicator offset",
+    "token": "md.comp.filled-icon-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled icon button focus state layer opacity",
+    "token": "md.comp.filled-icon-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled icon button focus state layer color",
+    "token": "md.comp.filled-icon-button.focus.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled icon button toggle unselected focus state layer color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled icon button toggle selected focus state layer color",
+    "token": "md.comp.filled-icon-button.toggle.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled icon button focus icon color",
+    "token": "md.comp.filled-icon-button.focus.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled icon button toggle unselected focus icon color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled icon button toggle selected focus icon color",
+    "token": "md.comp.filled-icon-button.toggle.selected.focus.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled icon button pressed state layer opacity",
+    "token": "md.comp.filled-icon-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled icon button pressed state layer color",
+    "token": "md.comp.filled-icon-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled icon button toggle unselected pressed state layer color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled icon button toggle selected pressed state layer color",
+    "token": "md.comp.filled-icon-button.toggle.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled icon button pressed icon color",
+    "token": "md.comp.filled-icon-button.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled icon button toggle unselected pressed icon color",
+    "token": "md.comp.filled-icon-button.toggle.unselected.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled icon button toggle selected pressed icon color",
+    "token": "md.comp.filled-icon-button.toggle.selected.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button container size",
+    "token": "md.comp.filled-tonal-icon-button.container.size",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button container width",
+    "token": "md.comp.filled-tonal-icon-button.container.width",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button container height",
+    "token": "md.comp.filled-tonal-icon-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button container shape",
+    "token": "md.comp.filled-tonal-icon-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button container color",
+    "token": "md.comp.filled-tonal-icon-button.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button unselected container color",
+    "token": "md.comp.filled-tonal-icon-button.unselected.container.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal icon button selected container color",
+    "token": "md.comp.filled-tonal-icon-button.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled tonal icon button icon size",
+    "token": "md.comp.filled-tonal-icon-button.icon.size",
+    "value": "24dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled tonal icon button icon color",
+    "token": "md.comp.filled-tonal-icon-button.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle unselected icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle selected icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled tonal icon button disabled container color",
+    "token": "md.comp.filled-tonal-icon-button.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled tonal icon button disabled container opacity",
+    "token": "md.comp.filled-tonal-icon-button.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled tonal icon button disabled icon color",
+    "token": "md.comp.filled-tonal-icon-button.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled tonal icon button disabled icon opacity",
+    "token": "md.comp.filled-tonal-icon-button.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled tonal icon button hover state layer color",
+    "token": "md.comp.filled-tonal-icon-button.hover.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled tonal icon button toggle unselected hover state layer color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled tonal icon button toggle selected hover state layer color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled tonal icon button hover state layer opacity",
+    "token": "md.comp.filled-tonal-icon-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled tonal icon button hover icon color",
+    "token": "md.comp.filled-tonal-icon-button.hover.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle unselected hover icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.hover.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle selected hover icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.hover.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled tonal icon button focus indicator color",
+    "token": "md.comp.filled-tonal-icon-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled tonal icon button focus indicator thickness",
+    "token": "md.comp.filled-tonal-icon-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled tonal icon button focus indicator offset",
+    "token": "md.comp.filled-tonal-icon-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled tonal icon button focus state layer opacity",
+    "token": "md.comp.filled-tonal-icon-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled tonal icon button focus state layer color",
+    "token": "md.comp.filled-tonal-icon-button.focus.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled tonal icon button toggle unselected focus state layer color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled tonal icon button toggle selected focus state layer color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled tonal icon button focus icon color",
+    "token": "md.comp.filled-tonal-icon-button.focus.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle unselected focus icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.focus.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle selected focus icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.focus.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled tonal icon button pressed state layer opacity",
+    "token": "md.comp.filled-tonal-icon-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled tonal icon button pressed state layer color",
+    "token": "md.comp.filled-tonal-icon-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled tonal icon button toggle unselected pressed state layer color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled tonal icon button toggle selected pressed state layer color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled tonal icon button pressed icon color",
+    "token": "md.comp.filled-tonal-icon-button.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle unselected pressed icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled tonal icon button toggle selected pressed icon color",
+    "token": "md.comp.filled-tonal-icon-button.toggle.selected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined icon button container size",
+    "token": "md.outlined-icon-button.container.size",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined icon button container width",
+    "token": "md.outlined-icon-button.container.width",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined icon button container height",
+    "token": "md.outlined-icon-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined icon button container shape",
+    "token": "md.outlined-icon-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined icon button selected container color",
+    "token": "md.outlined-icon-button.selected.container.color",
+    "value": "md.sys.color.inverse-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined icon button unselected outline color",
+    "token": "md.outlined-icon-button.unselected.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined icon button unselected outline width",
+    "token": "md.outlined-icon-button.unselected.outline.width",
+    "value": "1dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined icon button icon size",
+    "token": "md.outlined-icon-button.icon.size",
+    "value": "24dp",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined icon button unselected icon color",
+    "token": "md.outlined-icon-button.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined icon button selected icon color",
+    "token": "md.outlined-icon-button.selected.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Outlined icon button disabled selected container color",
+    "token": "md.outlined-icon-button.disabled.selected.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Outlined icon button disabled selected container opacity",
+    "token": "md.outlined-icon-button.disabled.selected.container.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Outlined icon button disabled icon color",
+    "token": "md.outlined-icon-button.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Outlined icon button disabled icon opacity",
+    "token": "md.outlined-icon-button.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined icon button disabled unselected outline color",
+    "token": "md.outlined-icon-button.disabled.unselected.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined icon button disabled unselected outline opacity",
+    "token": "md.outlined-icon-button.disabled.unselected.outline.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined icon button disabled outline color",
+    "token": "md.outlined-icon-button.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined icon button disabled outline opacity",
+    "token": "md.outlined-icon-button.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined icon button hover state layer opacity",
+    "token": "md.outlined-icon-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined icon button unselected hover state layer color",
+    "token": "md.outlined-icon-button.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined icon button selected hover state layer color",
+    "token": "md.outlined-icon-button.selected.hover.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Outlined icon button unselected hover icon color",
+    "token": "md.outlined-icon-button.unselected.hover.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Outlined icon button selected hover icon color",
+    "token": "md.outlined-icon-button.selected.hover.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined icon button focus indicator color",
+    "token": "md.outlined-icon-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined icon button focus indicator thickness",
+    "token": "md.outlined-icon-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined icon button focus indicator offset",
+    "token": "md.outlined-icon-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined icon button focus state layer opacity",
+    "token": "md.outlined-icon-button.focus.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined icon button unselected focus state layer color",
+    "token": "md.outlined-icon-button.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined icon button selected focus state layer color",
+    "token": "md.outlined-icon-button.selected.focus.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Outlined icon button focus icon color",
+    "token": "md.outlined-icon-button.unselected.focus.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Outlined icon button focus icon color",
+    "token": "md.outlined-icon-button.selected.focus.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined icon button pressed state layer opacity",
+    "token": "md.outlined-icon-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined icon button unselected pressed state layer color",
+    "token": "md.outlined-icon-button.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined icon button selected pressed state layer color",
+    "token": "md.outlined-icon-button.selected.pressed.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Outlined icon button unselected pressed icon color",
+    "token": "md.outlined-icon-button.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Icon button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Outlined icon button selected pressed icon color",
+    "token": "md.outlined-icon-button.selected.pressed.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  }
+]

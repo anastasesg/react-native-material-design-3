@@ -1,0 +1,1595 @@
+[
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item active indicator color",
+    "token": "md.comp.nav-rail.item.active.indicator.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item active label text color",
+    "token": "md.comp.nav-rail.item.active.label-text.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item inactive label text color",
+    "token": "md.comp.nav-rail.item.inactive.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item active icon color",
+    "token": "md.comp.nav-rail.item.active.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item inactive icon color",
+    "token": "md.comp.nav-rail.item.inactive.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Hovered",
+    "element": null,
+    "name": "Nav rail item active hovered state layer color",
+    "token": "md.comp.nav-rail.item.active.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Hovered",
+    "element": null,
+    "name": "Nav rail item active hovered state layer opacity",
+    "token": "md.comp.nav-rail.item.active.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Hovered",
+    "element": null,
+    "name": "Nav rail item inactive hovered state layer color",
+    "token": "md.comp.nav-rail.item.inactive.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Focused",
+    "element": null,
+    "name": "Nav rail item active focused state layer color",
+    "token": "md.comp.nav-rail.item.active.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Focused",
+    "element": null,
+    "name": "Nav rail item active focused state layer opacity",
+    "token": "md.comp.nav-rail.item.active.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Focused",
+    "element": null,
+    "name": "Nav rail item inactive focused state layer color",
+    "token": "md.comp.nav-rail.item.inactive.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Pressed",
+    "element": null,
+    "name": "Nav rail item active pressed state layer color",
+    "token": "md.comp.nav-rail.item.active.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Pressed",
+    "element": null,
+    "name": "Nav rail item active pressed state layer opacity",
+    "token": "md.comp.nav-rail.item.active.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Pressed",
+    "element": null,
+    "name": "Nav rail item inactive pressed state layer color",
+    "token": "md.comp.nav-rail.item.inactive.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container width",
+    "token": "md.comp.nav-rail.collapsed.container.width",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed narrow container width",
+    "token": "md.comp.nav-rail.collapsed.narrow.container.width",
+    "value": "80dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container elevation",
+    "token": "md.comp.nav-rail.collapsed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container shape",
+    "token": "md.comp.nav-rail.collapsed.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container color",
+    "token": "md.comp.nav-rail.collapsed.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed item vertical space",
+    "token": "md.comp.nav-rail.collapsed.item.vertical-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed item top space",
+    "token": "md.comp.nav-rail.collapsed.top-space",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container width minimum",
+    "token": "md.comp.nav-rail.expanded.container.width.minimum",
+    "value": "220dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container width maximum",
+    "token": "md.comp.nav-rail.expanded.container.width.maximum",
+    "value": "360dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded top space",
+    "token": "md.comp.nav-rail.expanded.top-space",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container elevation",
+    "token": "md.comp.nav-rail.expanded.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded modal container elevation",
+    "token": "md.comp.nav-rail.expanded.modal.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container color",
+    "token": "md.comp.nav-rail.expanded.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded modal container color",
+    "token": "md.comp.nav-rail.expanded.modal.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container shape",
+    "token": "md.comp.nav-rail.expanded.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded modal container shape",
+    "token": "md.comp.nav-rail.expanded.modal.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded between item space",
+    "token": "md.comp.nav-rail.expanded.between-item-space",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded vertical trailing space",
+    "token": "md.comp.nav-rail.expanded.vertical.trailing-space",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item icon size",
+    "token": "md.comp.nav-rail.item.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator shape",
+    "token": "md.comp.nav-rail.item.active-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator leading space",
+    "token": "md.comp.nav-rail.item.active-indicator.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator icon label space",
+    "token": "md.comp.nav-rail.item.active-indicator.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator trailing space",
+    "token": "md.comp.nav-rail.item.active-indicator.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item container height",
+    "token": "md.comp.nav-rail.item.container.height",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item short container height",
+    "token": "md.comp.nav-rail.item.short.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item container shape",
+    "token": "md.comp.nav-rail.item.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item container vertical space",
+    "token": "md.comp.nav-rail.item.container.vertical-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item header space minimum",
+    "token": "md.comp.nav-rail.item.header-space-minimum",
+    "value": "md.sys.measurement.space500",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical active indicator height",
+    "token": "md.comp.nav-rail.item.vertical.active-indicator.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical active indicator width",
+    "token": "md.comp.nav-rail.item.vertical.active-indicator.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical label text",
+    "token": "md.comp.nav-rail.item.vertical.label-text.font",
+    "value": "md.sys.typescale.label-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical icon label space",
+    "token": "md.comp.nav-rail.item.vertical.icon-label-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical icon leading-space",
+    "token": "md.comp.nav-rail.item.vertical.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical icon trailing space",
+    "token": "md.comp.nav-rail.item.vertical.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal label text",
+    "token": "md.comp.nav-rail.item.horizontal.label-text.font",
+    "value": "md.sys.typescale.label-large",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal active indicator height",
+    "token": "md.comp.nav-rail.item.horizontal.active-indicator.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal full width leading space",
+    "token": "md.comp.nav-rail.item.horizontal.full-width.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal full width trailing space",
+    "token": "md.comp.nav-rail.item.horizontal.full-width.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal icon-label-space",
+    "token": "md.comp.nav-rail.item.horizontal.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Navigation rail container color",
+    "token": "md.comp.navigation-rail.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Navigation rail container shape",
+    "token": "md.comp.navigation-rail.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Navigation rail container width",
+    "token": "md.comp.navigation-rail.container.width",
+    "value": "80dp",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Navigation rail container elevation",
+    "token": "md.comp.navigation-rail.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label font",
+    "token": "md.comp.navigation-rail.label-text.font",
+    "value": "md.sys.typescale.label-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label line height",
+    "token": "md.comp.navigation-rail.label-text.line-height",
+    "value": "md.sys.typescale.label-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label size",
+    "token": "md.comp.navigation-rail.label-text.size",
+    "value": "md.sys.typescale.label-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label weight",
+    "token": "md.comp.navigation-rail.label-text.weight",
+    "value": "md.sys.typescale.label-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail active label weight",
+    "token": "md.comp.navigation-rail.active.label-text.weight",
+    "value": "md.sys.typescale.label-medium.weight.prominent",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label tracking",
+    "token": "md.comp.navigation-rail.label-text.tracking",
+    "value": "md.sys.typescale.label-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Label text type style",
+    "token": "md.comp.navigation-rail.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label active text color",
+    "token": "md.comp.navigation-rail.active.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label inactive text color",
+    "token": "md.comp.navigation-rail.inactive.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label font family",
+    "token": "md.comp.navigation-rail.label-text.font-family",
+    "value": "md.sys.typescale.label-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label font size",
+    "token": "md.comp.navigation-rail.label-text.font-size",
+    "value": "md.sys.typescale.label-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Navigation rail label letter spacing",
+    "token": "md.comp.navigation-rail.label-text.letter-spacing",
+    "value": "md.sys.typescale.label-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Navigation rail icon size",
+    "token": "md.comp.navigation-rail.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Navigation rail active icon color",
+    "token": "md.comp.navigation-rail.active.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Navigation rail inactive icon color",
+    "token": "md.comp.navigation-rail.inactive.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Navigation rail menu icon color",
+    "token": "md.comp.navigation-rail.menu.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Navigation rail menu icon size",
+    "token": "md.comp.navigation-rail.menu.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Badge",
+    "name": "Navigation rail badge color",
+    "token": "md.comp.navigation-rail.badge.color",
+    "value": "md.sys.color.error",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Badge",
+    "name": "Navigation rail badge size",
+    "token": "md.comp.navigation-rail.badge.size",
+    "value": "6dp",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Badge",
+    "name": "Navigation rail badge shape",
+    "token": "md.comp.navigation-rail.badge.shape",
+    "value": "Rounded corners",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Navigation rail active indicator color",
+    "token": "md.comp.navigation-rail.active-indicator.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Navigation rail active indicator height",
+    "token": "md.comp.navigation-rail.active-indicator.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Navigation rail no label active indicator height",
+    "token": "md.comp.navigation-rail.no-label.active-indicator.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Navigation rail active indicator shape",
+    "token": "md.comp.navigation-rail.active-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Navigation rail no label active indicator shape",
+    "token": "md.comp.navigation-rail.no-label.active-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Navigation rail active indicator width",
+    "token": "md.comp.navigation-rail.active-indicator.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge",
+    "name": "Navigation rail large badge size",
+    "token": "md.comp.navigation-rail.large-badge.size",
+    "value": "16dp",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge",
+    "name": "Navigation rail large badge shape",
+    "token": "md.comp.navigation-rail.large-badge.shape",
+    "value": "Rounded corners",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge",
+    "name": "Navigation rail large badge color",
+    "token": "md.comp.navigation-rail.large-badge.color",
+    "value": "md.sys.color.error",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label font family",
+    "token": "md.comp.navigation-rail.large-badge-label.font-family",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label font",
+    "token": "md.comp.navigation-rail.large-badge-label.font",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label line height",
+    "token": "md.comp.navigation-rail.large-badge-label.line-height",
+    "value": "md.sys.typescale.label-small.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label size",
+    "token": "md.comp.navigation-rail.large-badge-label.size",
+    "value": "md.sys.typescale.label-small.size",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label weight",
+    "token": "md.comp.navigation-rail.large-badge-label.weight",
+    "value": "md.sys.typescale.label-small.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label tracking",
+    "token": "md.comp.navigation-rail.large-badge-label.tracking",
+    "value": "md.sys.typescale.label-small.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label type style",
+    "token": "md.comp.navigation-rail.large-badge-label.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Enabled",
+    "element": "Large badge label",
+    "name": "Navigation rail large badge label color",
+    "token": "md.comp.navigation-rail.large-badge-label.color",
+    "value": "md.sys.color.on-error",
+    "deprecated": true
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Navigation rail active hover label text color",
+    "token": "md.comp.navigation-rail.active.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Navigation rail inactive hover label text color",
+    "token": "md.comp.navigation-rail.inactive.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Navigation rail active hover state layer color",
+    "token": "md.comp.navigation-rail.active.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Navigation rail inactive hover state layer color",
+    "token": "md.comp.navigation-rail.inactive.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Navigation rail hover state layer opacity",
+    "token": "md.comp.navigation-rail.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Navigation rail menu hover state layer color",
+    "token": "md.comp.navigation-rail.menu.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Navigation rail menu hover state layer opacity",
+    "token": "md.comp.navigation-rail.menu.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Navigation rail active hover icon color",
+    "token": "md.comp.navigation-rail.active.hover.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Navigation rail inactive hover icon color",
+    "token": "md.comp.navigation-rail.inactive.hover.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Navigation rail menu hover icon color",
+    "token": "md.comp.navigation-rail.menu.hover.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Navigation rail focus label text color",
+    "token": "md.comp.navigation-rail.active.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Navigation rail inactive focus label text color",
+    "token": "md.comp.navigation-rail.inactive.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Navigation rail active focus state layer color",
+    "token": "md.comp.navigation-rail.active.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Navigation rail inactive focus state layer color",
+    "token": "md.comp.navigation-rail.inactive.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Navigation rail active focus state layer color",
+    "token": "md.comp.navigation-rail.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Navigation rail menu focus state layer color",
+    "token": "md.comp.navigation-rail.menu.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Navigation rail menu focus state layer opacity",
+    "token": "md.comp.navigation-rail.menu.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Navigation rail active focus icon color",
+    "token": "md.comp.navigation-rail.active.focus.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Navigation rail inactive focus icon color",
+    "token": "md.comp.navigation-rail.inactive.focus.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Navigation rail menu focus icon color",
+    "token": "md.comp.navigation-rail.menu.focus.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Navigation rail active pressed label text color",
+    "token": "md.comp.navigation-rail.active.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Navigation rail inactive pressed label text color",
+    "token": "md.comp.navigation-rail.inactive.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Navigation rail active pressed state layer color",
+    "token": "md.comp.navigation-rail.active.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Navigation rail inactive pressed state layer color",
+    "token": "md.comp.navigation-rail.inactive.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Navigation rail pressed state layer opacity",
+    "token": "md.comp.navigation-rail.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Navigation rail menu pressed state layer color",
+    "token": "md.comp.navigation-rail.menu.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Navigation rail menu pressed state layer opacity",
+    "token": "md.comp.navigation-rail.menu.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Navigation rail active pressed icon color",
+    "token": "md.comp.navigation-rail.active.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Navigation rail inactive pressed icon color",
+    "token": "md.comp.navigation-rail.inactive.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Navigation rail (baseline)",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Navigation rail menu pressed icon color",
+    "token": "md.comp.navigation-rail.menu.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal label text",
+    "token": "md.comp.nav-rail.item.horizontal.label-text.font",
+    "value": "md.sys.typescale.label-large",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal active indicator height",
+    "token": "md.comp.nav-rail.item.horizontal.active-indicator.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal full width leading space",
+    "token": "md.comp.nav-rail.item.horizontal.full-width.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal full width trailing space",
+    "token": "md.comp.nav-rail.item.horizontal.full-width.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Horizontal",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item horizontal icon-label-space",
+    "token": "md.comp.nav-rail.item.horizontal.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item icon size",
+    "token": "md.comp.nav-rail.item.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator shape",
+    "token": "md.comp.nav-rail.item.active-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator leading space",
+    "token": "md.comp.nav-rail.item.active-indicator.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator icon label space",
+    "token": "md.comp.nav-rail.item.active-indicator.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item active indicator trailing space",
+    "token": "md.comp.nav-rail.item.active-indicator.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item container height",
+    "token": "md.comp.nav-rail.item.container.height",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item short container height",
+    "token": "md.comp.nav-rail.item.short.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item container shape",
+    "token": "md.comp.nav-rail.item.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item container vertical space",
+    "token": "md.comp.nav-rail.item.container.vertical-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Common",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item header space minimum",
+    "token": "md.comp.nav-rail.item.header-space-minimum",
+    "value": "md.sys.measurement.space500",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item active indicator color",
+    "token": "md.comp.nav-rail.item.active.indicator.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item active label text color",
+    "token": "md.comp.nav-rail.item.active.label-text.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item inactive label text color",
+    "token": "md.comp.nav-rail.item.inactive.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item active icon color",
+    "token": "md.comp.nav-rail.item.active.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Enabled",
+    "element": null,
+    "name": "Nav rail item inactive icon color",
+    "token": "md.comp.nav-rail.item.inactive.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Hovered",
+    "element": null,
+    "name": "Nav rail item active hovered state layer color",
+    "token": "md.comp.nav-rail.item.active.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Hovered",
+    "element": null,
+    "name": "Nav rail item active hovered state layer opacity",
+    "token": "md.comp.nav-rail.item.active.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Hovered",
+    "element": null,
+    "name": "Nav rail item inactive hovered state layer color",
+    "token": "md.comp.nav-rail.item.inactive.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Focused",
+    "element": null,
+    "name": "Nav rail item active focused state layer color",
+    "token": "md.comp.nav-rail.item.active.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Focused",
+    "element": null,
+    "name": "Nav rail item active focused state layer opacity",
+    "token": "md.comp.nav-rail.item.active.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Focused",
+    "element": null,
+    "name": "Nav rail item inactive focused state layer color",
+    "token": "md.comp.nav-rail.item.inactive.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Pressed",
+    "element": null,
+    "name": "Nav rail item active pressed state layer color",
+    "token": "md.comp.nav-rail.item.active.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Pressed",
+    "element": null,
+    "name": "Nav rail item active pressed state layer opacity",
+    "token": "md.comp.nav-rail.item.active.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Common",
+    "state": "Pressed",
+    "element": null,
+    "name": "Nav rail item inactive pressed state layer color",
+    "token": "md.comp.nav-rail.item.inactive.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container width",
+    "token": "md.comp.nav-rail.collapsed.container.width",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed narrow container width",
+    "token": "md.comp.nav-rail.collapsed.narrow.container.width",
+    "value": "80dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container elevation",
+    "token": "md.comp.nav-rail.collapsed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container shape",
+    "token": "md.comp.nav-rail.collapsed.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed container color",
+    "token": "md.comp.nav-rail.collapsed.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed item vertical space",
+    "token": "md.comp.nav-rail.collapsed.item.vertical-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Collapsed",
+    "state": null,
+    "element": null,
+    "name": "Nav rail collapsed item top space",
+    "token": "md.comp.nav-rail.collapsed.top-space",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container width minimum",
+    "token": "md.comp.nav-rail.expanded.container.width.minimum",
+    "value": "220dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container width maximum",
+    "token": "md.comp.nav-rail.expanded.container.width.maximum",
+    "value": "360dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded top space",
+    "token": "md.comp.nav-rail.expanded.top-space",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container elevation",
+    "token": "md.comp.nav-rail.expanded.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded modal container elevation",
+    "token": "md.comp.nav-rail.expanded.modal.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container color",
+    "token": "md.comp.nav-rail.expanded.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded modal container color",
+    "token": "md.comp.nav-rail.expanded.modal.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded container shape",
+    "token": "md.comp.nav-rail.expanded.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded modal container shape",
+    "token": "md.comp.nav-rail.expanded.modal.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded between item space",
+    "token": "md.comp.nav-rail.expanded.between-item-space",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail - Expanded",
+    "state": null,
+    "element": null,
+    "name": "Nav rail expanded vertical trailing space",
+    "token": "md.comp.nav-rail.expanded.vertical.trailing-space",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical active indicator height",
+    "token": "md.comp.nav-rail.item.vertical.active-indicator.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical active indicator width",
+    "token": "md.comp.nav-rail.item.vertical.active-indicator.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical label text",
+    "token": "md.comp.nav-rail.item.vertical.label-text.font",
+    "value": "md.sys.typescale.label-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical icon label space",
+    "token": "md.comp.nav-rail.item.vertical.icon-label-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical icon leading-space",
+    "token": "md.comp.nav-rail.item.vertical.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Nav rail item - Vertical",
+    "state": null,
+    "element": null,
+    "name": "Nav rail item vertical icon trailing space",
+    "token": "md.comp.nav-rail.item.vertical.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  }
+]

@@ -18,6 +18,7 @@ if [ "${1:-}" = "--check" ]; then
   bad=0
   while IFS=$'\t' read -r slug source example; do
     [ -f "$root/docs/spec/components/$slug.md" ] || { echo "map: no spec file for slug '$slug'"; bad=$((bad + 1)); }
+    [ -f "$root/docs/spec/components/$slug.tokens.json" ] || { echo "map: no tokens.json for slug '$slug'"; bad=$((bad + 1)); }
     if [ "$source" != "-" ]; then
       [ -f "$root/src/components/ui/$source.tsx" ] || { echo "map: no source src/components/ui/$source.tsx for '$slug'"; bad=$((bad + 1)); }
     fi
@@ -65,8 +66,13 @@ log="$logs/component-info-$slug.txt"
   else
     echo "spec:        MISSING ($spec)"
   fi
-  [ -f "$root/docs/spec/components/$slug.tokens.json" ] && echo "tokens:      docs/spec/components/$slug.tokens.json"
-  echo "styles:      docs/spec/styles/"
+  if [ -f "$root/docs/spec/components/$slug.tokens.json" ]; then
+    echo "tokens:      docs/spec/components/$slug.tokens.json ($(jq 'map(select(.deprecated == false)) | length' "$root/docs/spec/components/$slug.tokens.json") current rows)"
+  else
+    echo "tokens:      MISSING (docs/spec/components/$slug.tokens.json)"
+  fi
+  echo "read spec:   bash scripts/spec.sh outline $slug | section $slug <heading> | tokens $slug [filter]"
+  echo "styles:      docs/spec/styles/ (read through scripts/spec.sh, not whole)"
 
   if [ "$source" = "-" ]; then
     echo "source:      NOT IMPLEMENTED (no file in src/components/ui/)"

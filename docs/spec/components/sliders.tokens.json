@@ -1,0 +1,1145 @@
+[
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Stop indicator",
+    "name": "Slider stop indicator size",
+    "token": "md.comp.slider.stop-indicator.size",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Stop indicator",
+    "name": "Slider stop indicator shape",
+    "token": "md.comp.slider.stop-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Stop indicator",
+    "name": "Slider stop indicator trailing space",
+    "token": "md.comp.slider.stop-indicator.trailing-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Stop indicator",
+    "name": "Slider stop indicator color",
+    "token": "md.comp.slider.stop-indicator.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Stop indicator",
+    "name": "Slider stop indicator color selected",
+    "token": "md.comp.slider.stop-indicator.color-selected",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider with tick marks container size",
+    "token": "md.comp.slider.with-tick-marks.container.size",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider with tick marks container shape",
+    "token": "md.comp.slider.with-tick-marks.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider with tick marks active container color",
+    "token": "md.comp.slider.with-tick-marks.active.container.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider active stop indicator container color",
+    "token": "md.comp.slider.active.stop-indicator.container.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider with tick marks active container opacity",
+    "token": "md.comp.slider.with-tick-marks.active.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider active stop indicator container opacity",
+    "token": "md.comp.slider.active.stop-indicator.container.opacity",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider with tick marks inactive container color",
+    "token": "md.comp.slider.with-tick-marks.inactive.container.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider inactive stop indicator container color",
+    "token": "md.comp.slider.inactive.stop-indicator.container.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider with tick marks inactive container opacity",
+    "token": "md.comp.slider.with-tick-marks.inactive.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider inactive stop indicator container opacity",
+    "token": "md.comp.slider.inactive.stop-indicator.container.opacity",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider label container height",
+    "token": "md.comp.slider.label.container.height",
+    "value": "28dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider label container color",
+    "token": "md.comp.slider.label.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider label container elevation",
+    "token": "md.comp.slider.label.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider active container opacity",
+    "token": "md.comp.slider.active.container.opacity",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Slider inactive container opacity",
+    "token": "md.comp.slider.inactive.container.opacity",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text font",
+    "token": "md.comp.slider.label.label-text.font",
+    "value": "md.sys.typescale.label-medium.font",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text font size",
+    "token": "md.comp.slider.label.label-text.size",
+    "value": "md.sys.typescale.label-medium.size",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text line height",
+    "token": "md.comp.slider.label.label-text.line-height",
+    "value": "md.sys.typescale.label-medium.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text weight",
+    "token": "md.comp.slider.label.label-text.weight",
+    "value": "md.sys.typescale.label-medium.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text tracking",
+    "token": "md.comp.slider.label.label-text.tracking",
+    "value": "md.sys.typescale.label-medium.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text color",
+    "token": "md.comp.slider.label.label-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Slider label label text font size",
+    "token": "md.comp.slider.label.label-text.font-size",
+    "value": "md.sys.typescale.label-medium.size",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider active track height",
+    "token": "md.comp.slider.active.track.height",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider inactive track height",
+    "token": "md.comp.slider.inactive.track.height",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider active track shape",
+    "token": "md.comp.slider.active.track.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider active track outer corner size",
+    "token": "md.comp.slider.active.track.outer-corner.corner-size",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider active track inner corner size",
+    "token": "md.comp.slider.active.track.inner-corner.corner-size",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider inactive track shape",
+    "token": "md.comp.slider.inactive.track.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider track elevation",
+    "token": "md.comp.slider.track.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider active track color",
+    "token": "md.comp.slider.active.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Slider inactive track color",
+    "token": "md.comp.slider.inactive.track.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider handle height",
+    "token": "md.comp.slider.handle.height",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider handle width",
+    "token": "md.comp.slider.handle.width",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider handle shape",
+    "token": "md.comp.slider.handle.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider handle elevation",
+    "token": "md.comp.slider.handle.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider handle shadow color",
+    "token": "md.comp.slider.handle.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider handle color",
+    "token": "md.comp.slider.handle.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle color",
+    "token": "md.comp.slider.active.handle.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle height",
+    "token": "md.comp.slider.active.handle.height",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle width",
+    "token": "md.comp.slider.active.handle.width",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider with overlap handle outline color",
+    "token": "md.comp.slider.with-overlap.handle.outline.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider with overlap handle outline width",
+    "token": "md.comp.slider.with-overlap.handle.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle shape",
+    "token": "md.comp.slider.active.handle.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle leading space",
+    "token": "md.comp.slider.active.handle.leading-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle trailing space",
+    "token": "md.comp.slider.active.handle.trailing-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Handle",
+    "name": "Slider active handle padding",
+    "token": "md.comp.slider.active.handle.padding",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Type style",
+    "token": "md.comp.slider.label.label-text.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Slider state layer size",
+    "token": "md.comp.slider.state-layer.size",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Stop indicator",
+    "name": "Slider disabled stop color inactive track",
+    "token": "md.comp.slider.disabled.stop-indicator.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Stop indicator",
+    "name": "Slider disabled stop color active track",
+    "token": "md.comp.slider.disabled.stop-indicator.color-selected",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Stop indicator",
+    "name": "Slider disabled active stop indicator container color",
+    "token": "md.comp.slider.disabled.active.stop-indicator.container.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Stop indicator",
+    "name": "Slider disabled inactive stop indicator container color",
+    "token": "md.comp.slider.disabled.inactive.stop-indicator.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Slider with tick marks disabled container color",
+    "token": "md.comp.slider.with-tick-marks.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Slider disabled stop indicator container color",
+    "token": "md.comp.slider.disabled.stop-indicator.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Slider with tick marks disabled container opacity",
+    "token": "md.comp.slider.with-tick-marks.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Slider disabled stop indicator container opacity",
+    "token": "md.comp.slider.disabled.stop-indicator.container.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Slider disabled active track color",
+    "token": "md.comp.slider.disabled.active.track.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Slider disabled active track opacity",
+    "token": "md.comp.slider.disabled.active.track.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Slider disabled inactive track color",
+    "token": "md.comp.slider.disabled.inactive.track.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Track",
+    "name": "Slider disabled inactive track opacity",
+    "token": "md.comp.slider.disabled.inactive.track.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Slider disabled handle color",
+    "token": "md.comp.slider.disabled.handle.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Slider disabled handle elevation",
+    "token": "md.comp.slider.disabled.handle.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Slider disabled handle opacity",
+    "token": "md.comp.slider.disabled.handle.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Disabled",
+    "element": "Handle",
+    "name": "Slider disabled handle width",
+    "token": "md.comp.slider.disabled.handle.width",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Hovered",
+    "element": "Stop",
+    "name": "Slider hover stop color",
+    "token": "md.comp.slider.hover.stop.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Slider hover state layer color",
+    "token": "md.comp.slider.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Slider hover state layer opacity",
+    "token": "md.comp.slider.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Hovered",
+    "element": "Handle",
+    "name": "Slider hover handle color",
+    "token": "md.comp.slider.hover.handle.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Hovered",
+    "element": "Handle",
+    "name": "Slider hover handle width",
+    "token": "md.comp.slider.hover.handle.width",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "Stop",
+    "name": "Slider focus stop color",
+    "token": "md.comp.slider.focus.stop.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Slider focus active track color",
+    "token": "md.comp.slider.focus.active.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "Track",
+    "name": "Slider focus inactive track color",
+    "token": "md.comp.slider.focus.inactive.track.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Slider focus state layer color",
+    "token": "md.comp.slider.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Slider focus state layer opacity",
+    "token": "md.comp.slider.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "Handle",
+    "name": "Slider focus handle color",
+    "token": "md.comp.slider.focus.handle.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Focused",
+    "element": "Handle",
+    "name": "Slider focus handle width",
+    "token": "md.comp.slider.focus.handle.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Slider pressed state layer color",
+    "token": "md.comp.slider.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Slider pressed state layer opacity",
+    "token": "md.comp.slider.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Handle",
+    "name": "Slider pressed handle color",
+    "token": "md.comp.slider.pressed.handle.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Handle",
+    "name": "Slider pressed handle width",
+    "token": "md.comp.slider.pressed.handle.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Slider pressed active track color",
+    "token": "md.comp.slider.pressed.active.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Track",
+    "name": "Slider pressed inactive track color",
+    "token": "md.comp.slider.pressed.inactive.track.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Stop",
+    "name": "Slider pressed stop color",
+    "token": "md.comp.slider.pressed.stop.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator container color",
+    "token": "md.comp.slider.value-indicator.container.color",
+    "value": "md.sys.color.inverse-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator label font",
+    "token": "md.comp.slider.value-indicator.label.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator label font color",
+    "token": "md.comp.slider.value-indicator.label.label-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator label line height",
+    "token": "md.comp.slider.value-indicator.label.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator label size",
+    "token": "md.comp.slider.value-indicator.label.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator label tracking",
+    "token": "md.comp.slider.value-indicator.label.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator label weight",
+    "token": "md.comp.slider.value-indicator.label.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Slider",
+    "state": "Pressed (ripple)",
+    "element": "Value indicator",
+    "name": "Slider value indicator active bottom space",
+    "token": "md.comp.slider.value-indicator.active.bottom-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xsmall",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider xsmall active track height",
+    "token": "md.comp.slider.xsmall.active.track.height",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xsmall",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider xsmall active track leading shape",
+    "token": "md.comp.slider.xsmall.active.track.shape.leading",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xsmall",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider xsmall inactive track height",
+    "token": "md.comp.slider.xsmall.inactive.track.height",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xsmall",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider xsmall inactive track trailing shape",
+    "token": "md.comp.slider.xsmall.inactive.track.shape.trailing",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xsmall",
+    "state": "Handle",
+    "element": null,
+    "name": "Slider xsmall active handle height",
+    "token": "md.comp.slider.xsmall.active.handle.height",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Small",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider small active track height",
+    "token": "md.comp.slider.small.active.track.height",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Small",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider small active track leading shape",
+    "token": "md.comp.slider.small.active.track.shape.leading",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Small",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider small inactive track height",
+    "token": "md.comp.slider.small.inactive.track.height",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Small",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider small inactive track trailing shape",
+    "token": "md.comp.slider.small.inactive.track.shape.trailing",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Small",
+    "state": "Handle",
+    "element": null,
+    "name": "Slider small active handle height",
+    "token": "md.comp.slider.small.active.handle.height",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider medium active track height",
+    "token": "md.comp.slider.medium.active.track.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider medium active track leading shape",
+    "token": "md.comp.slider.medium.active.track.shape.leading",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider medium inactive track height",
+    "token": "md.comp.slider.medium.inactive.track.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider medium inactive track trailing shape",
+    "token": "md.comp.slider.medium.inactive.track.shape.trailing",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Handle",
+    "element": null,
+    "name": "Slider medium active handle height",
+    "token": "md.comp.slider.medium.active.handle.height",
+    "value": "52dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Icon",
+    "element": null,
+    "name": "Slider medium icon padding",
+    "token": "md.comp.slider.medium.icon.padding",
+    "value": "6dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Medium",
+    "state": "Icon",
+    "element": null,
+    "name": "Slider medium icon size",
+    "token": "md.comp.slider.medium.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider large active track height",
+    "token": "md.comp.slider.large.active.track.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider large active track leading shape",
+    "token": "md.comp.slider.large.active.track.shape.leading",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider large inactive track trailing shape",
+    "token": "md.comp.slider.large.inactive.track.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider large inactive track trailing shape",
+    "token": "md.comp.slider.large.inactive.track.shape.trailing",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Handle",
+    "element": null,
+    "name": "Slider large active handle height",
+    "token": "md.comp.slider.large.active.handle.height",
+    "value": "68dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Icon",
+    "element": null,
+    "name": "Slider large icon padding",
+    "token": "md.comp.slider.large.icon.padding",
+    "value": "6dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Large",
+    "state": "Icon",
+    "element": null,
+    "name": "Slider large icon size",
+    "token": "md.comp.slider.large.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider xlarge active track height",
+    "token": "md.comp.slider.xlarge.active.track.height",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Active track",
+    "element": null,
+    "name": "Slider xlarge active track leading shape",
+    "token": "md.comp.slider.xlarge.active.track.shape.leading",
+    "value": "28dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider xlarge inactive track height",
+    "token": "md.comp.slider.xlarge.inactive.track.height",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Inactive track",
+    "element": null,
+    "name": "Slider xlarge inactive track trailing shape",
+    "token": "md.comp.slider.xlarge.inactive.track.shape.trailing",
+    "value": "28dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Handle",
+    "element": null,
+    "name": "Slider xlarge active handle height",
+    "token": "md.comp.slider.xlarge.active.handle.height",
+    "value": "108dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Icon",
+    "element": null,
+    "name": "Slider xlarge icon padding",
+    "token": "md.comp.slider.xlarge.icon.padding",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Slider - Size - Xlarge",
+    "state": "Icon",
+    "element": null,
+    "name": "Slider xlarge icon size",
+    "token": "md.comp.slider.xlarge.icon.size",
+    "value": "32dp",
+    "deprecated": false
+  }
+]

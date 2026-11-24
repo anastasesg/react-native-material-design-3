@@ -1,0 +1,2063 @@
+[
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container color",
+    "token": "md.comp.date-picker.docked.container.color",
+    "value": "md.sys.color.surface-container-high",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container elevation",
+    "token": "md.comp.date-picker.docked.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container surface tint layer color",
+    "token": "md.comp.date-picker.docked.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container shape",
+    "token": "md.comp.date-picker.docked.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date container shape",
+    "token": "md.comp.date-picker.docked.date.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date today container outline color",
+    "token": "md.comp.date-picker.docked.date.today.container.outline.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date today container outline width",
+    "token": "md.comp.date-picker.docked.date.today.container.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date selected container color",
+    "token": "md.comp.date-picker.docked.date.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu button container shape",
+    "token": "md.comp.date-picker.docked.menu-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item selected container color",
+    "token": "md.comp.date-picker.docked.menu.list-item.selected.container.color",
+    "value": "md.sys.color.surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container width",
+    "token": "md.comp.date-picker.docked.container.width",
+    "value": "360dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container height",
+    "token": "md.comp.date-picker.docked.container.height",
+    "value": "456dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date container width",
+    "token": "md.comp.date-picker.docked.date.container.width",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date container height",
+    "token": "md.comp.date-picker.docked.date.container.height",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu button container height",
+    "token": "md.comp.date-picker.docked.menu-button.container.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item container height",
+    "token": "md.comp.date-picker.docked.menu.list-item.container.height",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text color",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text font",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text line height",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text size",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text weight",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text tracking",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text type style",
+    "token": "md.comp.date-picker.docked.weekdays.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text font",
+    "token": "md.comp.date-picker.docked.date.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text line height",
+    "token": "md.comp.date-picker.docked.date.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text size",
+    "token": "md.comp.date-picker.docked.date.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text weight",
+    "token": "md.comp.date-picker.docked.date.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text tracking",
+    "token": "md.comp.date-picker.docked.date.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text type style",
+    "token": "md.comp.date-picker.docked.date.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date unselected label text color",
+    "token": "md.comp.date-picker.docked.date.unselected.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date unselected outside month label text color",
+    "token": "md.comp.date-picker.docked.date.unselected.outside-month.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date unselected outside month label text opacity",
+    "token": "md.comp.date-picker.docked.date.unselected.outside-month.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date today label text color",
+    "token": "md.comp.date-picker.docked.date.today.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date selected label text color",
+    "token": "md.comp.date-picker.docked.date.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text color",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text font",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text line height",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text size",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text weight",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text tracking",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu button label text type style",
+    "token": "md.comp.date-picker.docked.menu-button.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text color",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text font",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text line height",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text size",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text tracking",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text weight",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text type style",
+    "token": "md.comp.date-picker.docked.menu.list-item.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Menu button icon color",
+    "token": "md.comp.date-picker.docked.menu-button.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Menu button icon size",
+    "token": "md.comp.date-picker.docked.menu-button.icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Menu list item selected leading icon color",
+    "token": "md.comp.date-picker.docked.menu.list-item.selected.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Menu list item selected leading icon size",
+    "token": "md.comp.date-picker.docked.menu.list-item.selected.leading-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Date state layer shape",
+    "token": "md.comp.date-picker.docked.date.state-layer.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Date state layer width",
+    "token": "md.comp.date-picker.docked.date.state-layer.width",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Date state layer height",
+    "token": "md.comp.date-picker.docked.date.state-layer.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header height",
+    "token": "md.comp.date-picker.docked.header.height",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Menu button disabled label text color",
+    "token": "md.comp.date-picker.docked.menu-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Menu button disabled label text opacity",
+    "token": "md.comp.date-picker.docked.menu-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Menu button disabled icon color",
+    "token": "md.comp.date-picker.docked.menu-button.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Menu button disabled icon opacity",
+    "token": "md.comp.date-picker.docked.menu-button.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Menu button hover label text color",
+    "token": "md.comp.date-picker.docked.menu-button.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Menu list item hover label text color",
+    "token": "md.comp.date-picker.docked.menu.list-item.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date unselected hover state layer color",
+    "token": "md.comp.date-picker.docked.date.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date selected hover state layer color",
+    "token": "md.comp.date-picker.docked.date.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date today hover state layer color",
+    "token": "md.comp.date-picker.docked.date.today.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date hover state layer opacity",
+    "token": "md.comp.date-picker.docked.date.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Menu button hover state layer color",
+    "token": "md.comp.date-picker.docked.menu-button.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Menu button hover state layer opacity",
+    "token": "md.comp.date-picker.docked.menu-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Menu list item hover state layer color",
+    "token": "md.comp.date-picker.docked.menu.list-item.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Menu list item hover state layer opacity",
+    "token": "md.comp.date-picker.docked.menu.list-item.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Menu button hover icon color",
+    "token": "md.comp.date-picker.docked.menu-button.hover.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Hovered",
+    "element": "Leading icon",
+    "name": "Menu list item selected hover leading icon color",
+    "token": "md.comp.date-picker.docked.menu.list-item.selected.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Menu button focus label text color",
+    "token": "md.comp.date-picker.docked.menu-button.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Menu list item focus label text color",
+    "token": "md.comp.date-picker.docked.menu.list-item.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date unselected focus state layer color",
+    "token": "md.comp.date-picker.docked.date.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date selected focus state layer color",
+    "token": "md.comp.date-picker.docked.date.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date today focus state layer color",
+    "token": "md.comp.date-picker.docked.date.today.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date focus state layer opacity",
+    "token": "md.comp.date-picker.docked.date.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Menu button focus state layer color",
+    "token": "md.comp.date-picker.docked.menu-button.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Menu button focus state layer opacity",
+    "token": "md.comp.date-picker.docked.menu-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Menu list item focus state layer color",
+    "token": "md.comp.date-picker.docked.menu.list-item.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Menu list item focus state layer opacity",
+    "token": "md.comp.date-picker.docked.menu.list-item.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Menu button focus icon color",
+    "token": "md.comp.date-picker.docked.menu-button.focus.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Focused",
+    "element": "Leading icon",
+    "name": "Menu list item selected focus leading icon color",
+    "token": "md.comp.date-picker.docked.menu.list-item.selected.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Menu button pressed label text color",
+    "token": "md.comp.date-picker.docked.menu-button.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Menu list item pressed label text color",
+    "token": "md.comp.date-picker.docked.menu.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date unselected pressed state layer color",
+    "token": "md.comp.date-picker.docked.date.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date selected pressed state layer color",
+    "token": "md.comp.date-picker.docked.date.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date today pressed state layer color",
+    "token": "md.comp.date-picker.docked.date.today.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date pressed state layer opacity",
+    "token": "md.comp.date-picker.docked.date.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Menu button pressed state layer color",
+    "token": "md.comp.date-picker.docked.menu-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Menu button pressed state layer opacity",
+    "token": "md.comp.date-picker.docked.menu-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Menu list item pressed state layer color",
+    "token": "md.comp.date-picker.docked.menu.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Menu list item pressed state layer opacity",
+    "token": "md.comp.date-picker.docked.menu.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Menu button pressed icon color",
+    "token": "md.comp.date-picker.docked.menu-button.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Docked",
+    "state": "Pressed (ripple)",
+    "element": "Leading icon",
+    "name": "Menu list item selected pressed leading icon color",
+    "token": "md.comp.date-picker.docked.menu.list-item.selected.pressed.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container color",
+    "token": "md.comp.date-picker.modal.container.color",
+    "value": "md.sys.color.surface-container-high",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container elevation",
+    "token": "md.comp.date-picker.modal.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container surface tint layer color",
+    "token": "md.comp.date-picker.modal.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container shape",
+    "token": "md.comp.date-picker.modal.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Range selection container elevation",
+    "token": "md.comp.date-picker.modal.range-selection.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Range selection container shape",
+    "token": "md.comp.date-picker.modal.range-selection.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date container shape",
+    "token": "md.comp.date-picker.modal.date.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date today container outline color",
+    "token": "md.comp.date-picker.modal.date.today.container.outline.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date today container outline width",
+    "token": "md.comp.date-picker.modal.date.today.container.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date selected container color",
+    "token": "md.comp.date-picker.modal.date.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Range selection active indicator container color",
+    "token": "md.comp.date-picker.modal.range-selection.active-indicator.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Range selection active indicator container shape",
+    "token": "md.comp.date-picker.modal.range-selection.active-indicator.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Year selection year selected container color",
+    "token": "md.comp.date-picker.modal.year-selection.year.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container width",
+    "token": "md.comp.date-picker.modal.container.width",
+    "value": "360dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container height",
+    "token": "md.comp.date-picker.modal.container.height",
+    "value": "524dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Header container width",
+    "token": "md.comp.date-picker.modal.header.container.width",
+    "value": "360dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Header container height",
+    "token": "md.comp.date-picker.modal.header.container.height",
+    "value": "120dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Range selection header container height",
+    "token": "md.comp.date-picker.modal.range-selection.header.container.height",
+    "value": "128dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date container width",
+    "token": "md.comp.date-picker.modal.date.container.width",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Date container height",
+    "token": "md.comp.date-picker.modal.date.container.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Year selection year container width",
+    "token": "md.comp.date-picker.modal.year-selection.year.container.width",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Year selection year container height",
+    "token": "md.comp.date-picker.modal.year-selection.year.container.height",
+    "value": "36dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Range selection active indicator container height",
+    "token": "md.comp.date-picker.modal.range-selection.active-indicator.container.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text color",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text font",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text line height",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text size",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text weight",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text tracking",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Weekdays label text type style",
+    "token": "md.comp.date-picker.modal.weekdays.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text font",
+    "token": "md.comp.date-picker.modal.date.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text line height",
+    "token": "md.comp.date-picker.modal.date.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text size",
+    "token": "md.comp.date-picker.modal.date.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text weight",
+    "token": "md.comp.date-picker.modal.date.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text tracking",
+    "token": "md.comp.date-picker.modal.date.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date label text type style",
+    "token": "md.comp.date-picker.modal.date.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date unselected label text color",
+    "token": "md.comp.date-picker.modal.date.unselected.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date today label text color",
+    "token": "md.comp.date-picker.modal.date.today.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Date selected label text color",
+    "token": "md.comp.date-picker.modal.date.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Range selection date in range label text color",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year label text font",
+    "token": "md.comp.date-picker.modal.year-selection.year.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year label text line height",
+    "token": "md.comp.date-picker.modal.year-selection.year.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year label text size",
+    "token": "md.comp.date-picker.modal.year-selection.year.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year label text weight",
+    "token": "md.comp.date-picker.modal.year-selection.year.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year label text tracking",
+    "token": "md.comp.date-picker.modal.year-selection.year.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year label text type style",
+    "token": "md.comp.date-picker.modal.year-selection.year.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year selected label text color",
+    "token": "md.comp.date-picker.modal.year-selection.year.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Year selection year unselected label text color",
+    "token": "md.comp.date-picker.modal.year-selection.year.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead color",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead font",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.font",
+    "value": "md.sys.typescale.title-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead line height",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.line-height",
+    "value": "md.sys.typescale.title-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead size",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.size",
+    "value": "md.sys.typescale.title-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead weight",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.weight",
+    "value": "md.sys.typescale.title-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead tracking",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.tracking",
+    "value": "md.sys.typescale.title-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Range selection month subhead type style",
+    "token": "md.comp.date-picker.modal.range-selection.month.subhead.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline color",
+    "token": "md.comp.date-picker.modal.header.headline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline font",
+    "token": "md.comp.date-picker.modal.header.headline.font",
+    "value": "md.sys.typescale.headline-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline line height",
+    "token": "md.comp.date-picker.modal.header.headline.line-height",
+    "value": "md.sys.typescale.headline-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline size",
+    "token": "md.comp.date-picker.modal.header.headline.size",
+    "value": "md.sys.typescale.headline-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline weight",
+    "token": "md.comp.date-picker.modal.header.headline.weight",
+    "value": "md.sys.typescale.headline-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline tracking",
+    "token": "md.comp.date-picker.modal.header.headline.tracking",
+    "value": "md.sys.typescale.headline-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline type style",
+    "token": "md.comp.date-picker.modal.header.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Range selection header headline font",
+    "token": "md.comp.date-picker.modal.range-selection.header.headline.font",
+    "value": "md.sys.typescale.title-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Range selection header headline line height",
+    "token": "md.comp.date-picker.modal.range-selection.header.headline.line-height",
+    "value": "md.sys.typescale.title-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Range selection header headline size",
+    "token": "md.comp.date-picker.modal.range-selection.header.headline.size",
+    "value": "md.sys.typescale.title-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Range selection header headline weight",
+    "token": "md.comp.date-picker.modal.range-selection.header.headline.weight",
+    "value": "md.sys.typescale.title-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Range selection header headline tracking",
+    "token": "md.comp.date-picker.modal.range-selection.header.headline.tracking",
+    "value": "md.sys.typescale.title-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Range selection header headline type style",
+    "token": "md.comp.date-picker.modal.range-selection.header.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text type style",
+    "token": "md.comp.date-picker.modal.header.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Date state layer shape",
+    "token": "md.comp.date-picker.modal.date.state-layer.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Year selection year state layer shape",
+    "token": "md.comp.date-picker.modal.year-selection.year.state-layer.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Date state layer width",
+    "token": "md.comp.date-picker.modal.date.state-layer.width",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Date state layer height",
+    "token": "md.comp.date-picker.modal.date.state-layer.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Year selection year state layer width",
+    "token": "md.comp.date-picker.modal.year-selection.year.state-layer.width",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Year selection year state layer height",
+    "token": "md.comp.date-picker.modal.year-selection.year.state-layer.height",
+    "value": "36dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header supporting text color",
+    "token": "md.comp.date-picker.modal.header.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header supporting text font",
+    "token": "md.comp.date-picker.modal.header.supporting-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header supporting text line height",
+    "token": "md.comp.date-picker.modal.header.supporting-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header supporting text size",
+    "token": "md.comp.date-picker.modal.header.supporting-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header supporting text weight",
+    "token": "md.comp.date-picker.modal.header.supporting-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Enabled",
+    "element": "Header",
+    "name": "Header supporting text tracking",
+    "token": "md.comp.date-picker.modal.header.supporting-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date unselected hover state layer color",
+    "token": "md.comp.date-picker.modal.date.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date selected hover state layer color",
+    "token": "md.comp.date-picker.modal.date.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date today hover state layer color",
+    "token": "md.comp.date-picker.modal.date.today.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Date hover state layer opacity",
+    "token": "md.comp.date-picker.modal.date.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Range selection date in range hover state layer color",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Range selection date in range hover state layer opacity",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Range selection date in range hover state layer opcaity",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.opcaity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Year selection year unselected hover state layer color",
+    "token": "md.comp.date-picker.modal.year-selection.year.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Year selection year selected hover state layer color",
+    "token": "md.comp.date-picker.modal.year-selection.year.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Year selection year hover state layer opacity",
+    "token": "md.comp.date-picker.modal.year-selection.year.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Range selection date in range focus state layer opacity",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date unselected focus state layer color",
+    "token": "md.comp.date-picker.modal.date.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date selected focus state layer color",
+    "token": "md.comp.date-picker.modal.date.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date today focus state layer color",
+    "token": "md.comp.date-picker.modal.date.today.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Date focus state layer opacity",
+    "token": "md.comp.date-picker.modal.date.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Range selection date in range focus state layer color",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.focus.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Range selection date in range focus state layer opcaity",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.focus.state-layer.opcaity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Year selection year unselected focus state layer color",
+    "token": "md.comp.date-picker.modal.year-selection.year.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Year selection year selected focus state layer color",
+    "token": "md.comp.date-picker.modal.year-selection.year.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Year selection year focus state layer opacity",
+    "token": "md.comp.date-picker.modal.year-selection.year.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Range selection date in range pressed state layer opacity",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date unselected pressed state layer color",
+    "token": "md.comp.date-picker.modal.date.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date selected pressed state layer color",
+    "token": "md.comp.date-picker.modal.date.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date today pressed state layer color",
+    "token": "md.comp.date-picker.modal.date.today.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Date pressed state layer opacity",
+    "token": "md.comp.date-picker.modal.date.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Range selection date in range pressed state layer color",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Range selection date in range pressed state layer opcaity",
+    "token": "md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.opcaity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Year selection year unselected pressed state layer color",
+    "token": "md.comp.date-picker.modal.year-selection.year.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Year selection year selected pressed state layer color",
+    "token": "md.comp.date-picker.modal.year-selection.year.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Year selection year pressed state layer opacity",
+    "token": "md.comp.date-picker.modal.year-selection.year.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container color",
+    "token": "md.comp.date-input.modal.container.color",
+    "value": "md.sys.color.surface-container-high",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container elevation",
+    "token": "md.comp.date-input.modal.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container surface tint layer color",
+    "token": "md.comp.date-input.modal.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container shape",
+    "token": "md.comp.date-input.modal.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container width",
+    "token": "md.comp.date-input.modal.container.width",
+    "value": "328dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Container height",
+    "token": "md.comp.date-input.modal.container.height",
+    "value": "512dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Header container width",
+    "token": "md.comp.date-input.modal.header.container.width",
+    "value": "328dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Header container height",
+    "token": "md.comp.date-input.modal.header.container.height",
+    "value": "120dp",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline color",
+    "token": "md.comp.date-input.modal.header.headline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline font",
+    "token": "md.comp.date-input.modal.header.headline.font",
+    "value": "md.sys.typescale.headline-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline line height",
+    "token": "md.comp.date-input.modal.header.headline.line-height",
+    "value": "md.sys.typescale.headline-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline size",
+    "token": "md.comp.date-input.modal.header.headline.size",
+    "value": "md.sys.typescale.headline-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline weight",
+    "token": "md.comp.date-input.modal.header.headline.weight",
+    "value": "md.sys.typescale.headline-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline tracking",
+    "token": "md.comp.date-input.modal.header.headline.tracking",
+    "value": "md.sys.typescale.headline-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header headline type style",
+    "token": "md.comp.date-input.modal.header.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text color",
+    "token": "md.comp.date-input.modal.header.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text font",
+    "token": "md.comp.date-input.modal.header.supporting-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text line height",
+    "token": "md.comp.date-input.modal.header.supporting-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text size",
+    "token": "md.comp.date-input.modal.header.supporting-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text weight",
+    "token": "md.comp.date-input.modal.header.supporting-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text tracking",
+    "token": "md.comp.date-input.modal.header.supporting-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Date picker - Modal input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Header supporting text type style",
+    "token": "md.comp.date-input.modal.header.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  }
+]

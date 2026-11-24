@@ -1,0 +1,2360 @@
+[
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item label text font",
+    "token": "md.comp.menus.menu-item.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item label text line height",
+    "token": "md.comp.menus.menu-item.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item label text size",
+    "token": "md.comp.menus.menu-item.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item label text tracking",
+    "token": "md.comp.menus.menu-item.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item label text weight",
+    "token": "md.comp.menus.menu-item.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item supporting text font",
+    "token": "md.comp.menus.menu-item.supporting-text.font",
+    "value": "md.sys.typescale.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item supporting text line height",
+    "token": "md.comp.menus.menu-item.supporting-text.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item supporting text size",
+    "token": "md.comp.menus.menu-item.supporting-text.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item supporting text tracking",
+    "token": "md.comp.menus.menu-item.supporting-text.tracking",
+    "value": "md.sys.typescale.body-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item supporting text weight",
+    "token": "md.comp.menus.menu-item.supporting-text.weight",
+    "value": "md.sys.typescale.body-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item trailing supporting text font",
+    "token": "md.comp.menus.menu-item.trailing-supporting-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item trailing supporting text line height",
+    "token": "md.comp.menus.menu-item.trailing-supporting-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item trailing supporting text size",
+    "token": "md.comp.menus.menu-item.trailing-supporting-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item trailing supporting text tracking",
+    "token": "md.comp.menus.menu-item.trailing-supporting-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Typography",
+    "element": null,
+    "name": "Menu item trailing supporting text weight",
+    "token": "md.comp.menus.menu-item.trailing-supporting-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu container shape",
+    "token": "md.comp.menus.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu active container shape",
+    "token": "md.comp.menus.active.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu inactive container shape",
+    "token": "md.comp.menus.inactive.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu group shape",
+    "token": "md.comp.menus.group.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu item shape",
+    "token": "md.comp.menus.menu-item.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu item first child shape",
+    "token": "md.comp.menus.menu-item.first-child.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu item first child inner corner corner size",
+    "token": "md.comp.menus.menu-item.first-child.inner-corner.corner-size",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu item last child shape",
+    "token": "md.comp.menus.menu-item.last-child.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Default",
+    "name": "Menu item last child inner corner corner size",
+    "token": "md.comp.menus.menu-item.last-child.inner-corner.corner-size",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Selected",
+    "name": "Menu item selected shape",
+    "token": "md.comp.menus.menu-item.selected.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Default",
+    "name": "Menu horizontal container shape",
+    "token": "md.comp.menus.horizontal.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Default",
+    "name": "Menu horizontal menu item hovered shape",
+    "token": "md.comp.menus.horizontal.menu-item.hovered.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Default",
+    "name": "Menu horizontal menu item focused shape",
+    "token": "md.comp.menus.horizontal.menu-item.focused.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Default",
+    "name": "Menu horizontal menu item pressed shape",
+    "token": "md.comp.menus.horizontal.menu-item.pressed.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Selected",
+    "name": "Menu horizontal menu item selected hovered shape",
+    "token": "md.comp.menus.horizontal.menu-item.selected.hovered.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Selected",
+    "name": "Menu horizontal menu item selected focused shape",
+    "token": "md.comp.menus.horizontal.menu-item.selected.focused.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal, Selected",
+    "name": "Menu horizontal menu item selected pressed shape",
+    "token": "md.comp.menus.horizontal.menu-item.selected.pressed.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Shape",
+    "element": "Horizontal icon-only, selected",
+    "name": "Menu horizontal icon only menu item selected shape",
+    "token": "md.comp.menus.horizontal.icon-only.menu-item.selected.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu gap",
+    "token": "md.comp.menus.gap",
+    "value": "md.sys.measurement.space25",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu group padding",
+    "token": "md.comp.menus.group.padding",
+    "value": "md.sys.measurement.space25",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu container elevation",
+    "token": "md.comp.menus.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item height",
+    "token": "md.comp.menus.menu-item.height",
+    "value": "44dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item top space",
+    "token": "md.comp.menus.menu-item.top-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item bottom space",
+    "token": "md.comp.menus.menu-item.bottom-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item leading space",
+    "token": "md.comp.menus.menu-item.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item trailing space",
+    "token": "md.comp.menus.menu-item.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item between space",
+    "token": "md.comp.menus.menu-item.between-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item leading icon size",
+    "token": "md.comp.menus.menu-item.leading-icon.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Default",
+    "name": "Menu item trailing icon size",
+    "token": "md.comp.menus.menu-item.trailing-icon.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal container top space",
+    "token": "md.comp.menus.horizontal.container.top-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal container bottom space",
+    "token": "md.comp.menus.horizontal.container.bottom-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal menu item leading space",
+    "token": "md.comp.menus.horizontal.menu-item.leading-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal menu item trailing space",
+    "token": "md.comp.menus.horizontal.menu-item.trailing-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal menu item between space",
+    "token": "md.comp.menus.horizontal.menu-item.between-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal menu item top space",
+    "token": "md.comp.menus.horizontal.menu-item.top-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal",
+    "name": "Menu horizontal menu item bottom space",
+    "token": "md.comp.menus.horizontal.menu-item.bottom-space",
+    "value": "md.sys.measurement.space75",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal icon-only",
+    "name": "Menu horizontal icon only menu item leading space",
+    "token": "md.comp.menus.horizontal.icon-only.menu-item.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal icon-only",
+    "name": "Menu horizontal icon only menu item trailing space",
+    "token": "md.comp.menus.horizontal.icon-only.menu-item.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal icon-only",
+    "name": "Menu horizontal icon only menu item top space",
+    "token": "md.comp.menus.horizontal.icon-only.menu-item.top-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal icon-only",
+    "name": "Menu horizontal icon only menu item bottom space",
+    "token": "md.comp.menus.horizontal.icon-only.menu-item.bottom-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Layout",
+    "element": "Horizontal icon-only",
+    "name": "Menu horizontal icon only gap",
+    "token": "md.comp.menus.horizontal.icon-only.gap",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Focus ring",
+    "element": null,
+    "name": "Menu item focus indicator color",
+    "token": "md.comp.menus.menu-item.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Focus ring",
+    "element": null,
+    "name": "Menu item focus indicator thickness",
+    "token": "md.comp.menus.menu-item.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Common",
+    "state": "Focus ring",
+    "element": null,
+    "name": "Menu item focus indicator outline offset",
+    "token": "md.comp.menus.menu-item.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.inner-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant container color",
+    "token": "md.comp.menus.vibrant.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant menu item color",
+    "token": "md.comp.menus.vibrant.menu-item.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant section label text color",
+    "token": "md.comp.menus.vibrant.section-label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant menu item label text color",
+    "token": "md.comp.menus.vibrant.menu-item.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant menu item supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant menu item trailing supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant menu item leading icon color",
+    "token": "md.comp.menus.vibrant.menu-item.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant menu item trailing icon color",
+    "token": "md.comp.menus.vibrant.menu-item.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant icon button container color",
+    "token": "md.comp.menus.vibrant.icon-button.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu vibrant icon button icon color",
+    "token": "md.comp.menus.vibrant.icon-button.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled label text color",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled label text opacity",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled supporting text opacity",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled trailing supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled trailing supporting text opacity",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.trailing-supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled leading icon color",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled leading icon opacity",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled trailing icon color",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant menu item disabled trailing icon opacity",
+    "token": "md.comp.menus.vibrant.menu-item.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu vibrant icon button disabled icon color",
+    "token": "md.comp.menus.vibrant.icon-button.disabled.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered label text color",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered trailing supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered leading icon color",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.leading-icon.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant menu item hovered trailing icon color",
+    "token": "md.comp.menus.vibrant.menu-item.hovered.trailing-icon.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu vibrant icon button hovered state layer color",
+    "token": "md.comp.menus.vibrant.icon-button.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused label text color",
+    "token": "md.comp.menus.vibrant.menu-item.focused.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.focused.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused trailing supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.focused.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused leading icon color",
+    "token": "md.comp.menus.vibrant.menu-item.focused.leading-icon.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant menu item focused trailing icon color",
+    "token": "md.comp.menus.vibrant.menu-item.focused.trailing-icon.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu vibrant icon button focused state layer color",
+    "token": "md.comp.menus.vibrant.icon-button.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed label text color",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed trailing supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed leading icon color",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.leading-icon.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant menu item pressed trailing icon color",
+    "token": "md.comp.menus.vibrant.menu-item.pressed.trailing-icon.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu vibrant icon button pressed state layer color",
+    "token": "md.comp.menus.vibrant.icon-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Active",
+    "element": null,
+    "name": "Menu vibrant menu item active state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.active.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Active",
+    "element": null,
+    "name": "Menu vibrant menu item active state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.active.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected container color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.container.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.supporting-text.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected trailing supporting text color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected label text color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.label-text.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected leading icon color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.leading-icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected trailing icon color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant icon button selected container color",
+    "token": "md.comp.menus.vibrant.icon-button.selected.container.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu vibrant icon button selected icon color",
+    "token": "md.comp.menus.vibrant.icon-button.selected.icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected disabled label text opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected disabled supporting text opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected disabled trailing supporting text opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.disabled.trailing-supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected disabled leading icon opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected disabled trailing icon opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu vibrant icon button selected disabled icon color",
+    "token": "md.comp.menus.vibrant.icon-button.selected.disabled.icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected hovered state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected hovered state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected hovered label text color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.hovered.label-text.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected focused state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected focused state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected focused label text color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.focused.label-text.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected pressed state layer color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected pressed state layer opacity",
+    "token": "md.comp.menus.vibrant.menu-item.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Vibrant",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu vibrant menu item selected pressed label text color",
+    "token": "md.comp.menus.vibrant.menu-item.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard container color",
+    "token": "md.comp.menus.standard.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard section label text color",
+    "token": "md.comp.menus.standard.section-label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard menu item container color",
+    "token": "md.comp.menus.standard.menu-item.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard menu item label text color",
+    "token": "md.comp.menus.standard.menu-item.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard menu item supporting text color",
+    "token": "md.comp.menus.standard.menu-item.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard container shadow color",
+    "token": "md.comp.menus.standard.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard menu item leading icon color",
+    "token": "md.comp.menus.standard.menu-item.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard menu item trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard menu item trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.trailing-supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard icon button container color",
+    "token": "md.comp.menus.standard.icon-button.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu standard icon button icon color",
+    "token": "md.comp.menus.standard.icon-button.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled label text color",
+    "token": "md.comp.menus.standard.menu-item.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled label text opacity",
+    "token": "md.comp.menus.standard.menu-item.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled supporting text color",
+    "token": "md.comp.menus.standard.menu-item.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled supporting text opacity",
+    "token": "md.comp.menus.standard.menu-item.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.disabled.trailing-supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled trailing supporting text opacity",
+    "token": "md.comp.menus.standard.menu-item.disabled.trailing-supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled leading icon color",
+    "token": "md.comp.menus.standard.menu-item.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled leading icon opacity",
+    "token": "md.comp.menus.standard.menu-item.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard menu item disabled trailing icon opacity",
+    "token": "md.comp.menus.standard.menu-item.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled",
+    "element": null,
+    "name": "Menu standard disabled icon button icon color",
+    "token": "md.comp.menus.standard.disabled.icon-button.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu standard menu item hovered state layer color",
+    "token": "md.comp.menus.standard.menu-item.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu standard menu item hovered state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu standard menu item hovered label text color",
+    "token": "md.comp.menus.standard.menu-item.hovered.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu standard menu item hovered leading icon color",
+    "token": "md.comp.menus.standard.menu-item.hovered.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu standard menu item hovered trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.hovered.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered",
+    "element": null,
+    "name": "Menu standard icon button hovered state layer color",
+    "token": "md.comp.menus.standard.icon-button.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu standard menu item focused state layer color",
+    "token": "md.comp.menus.standard.menu-item.focused.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu standard menu item focused state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu standard menu item focused label text color",
+    "token": "md.comp.menus.standard.menu-item.focused.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu standard menu item focused leading icon color",
+    "token": "md.comp.menus.standard.menu-item.focused.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu standard menu item focused trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.focused.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused",
+    "element": null,
+    "name": "Menu standard icon button focused state layer color",
+    "token": "md.comp.menus.standard.icon-button.focused.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu standard menu item pressed state layer color",
+    "token": "md.comp.menus.standard.menu-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu standard menu item pressed state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu standard menu item pressed label text color",
+    "token": "md.comp.menus.standard.menu-item.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu standard menu item pressed leading icon color",
+    "token": "md.comp.menus.standard.menu-item.pressed.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu standard menu item pressed trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed",
+    "element": null,
+    "name": "Menu standard icon button pressed state layer color",
+    "token": "md.comp.menus.standard.icon-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Active",
+    "element": null,
+    "name": "Menu standard menu item active state layer color",
+    "token": "md.comp.menus.standard.menu-item.active.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Active",
+    "element": null,
+    "name": "Menu standard menu item active state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.active.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected container color",
+    "token": "md.comp.menus.standard.menu-item.selected.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected label text color",
+    "token": "md.comp.menus.standard.menu-item.selected.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected leading icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard icon button selected container color",
+    "token": "md.comp.menus.standard.icon-button.selected.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Enabled, Selected",
+    "element": null,
+    "name": "Menu standard icon button selected icon color",
+    "token": "md.comp.menus.standard.icon-button.selected.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled container color",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled container opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled label text color",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled label text opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled leading icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled leading icon opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled trailing icon opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected disabled trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.disabled.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Disabled, Selected",
+    "element": null,
+    "name": "Menu standard icon button disabled icon color",
+    "token": "md.comp.menus.standard.icon-button.disabled.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered state layer color",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered label text color",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered leading icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected hovered trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.hovered.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Hovered, Selected",
+    "element": null,
+    "name": "Menu standard icon button selected hovered state layer color",
+    "token": "md.comp.menus.standard.icon-button.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused state layer color",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused label text color",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused leading icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected focused trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.focused.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Focused, Selected",
+    "element": null,
+    "name": "Menu standard icon button selected focused state layer color",
+    "token": "md.comp.menus.standard.icon-button.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed state layer color",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed state layer opacity",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed label text color",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed trailing supporting text color",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.trailing-supporting-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed leading icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.leading-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard menu item selected pressed trailing icon color",
+    "token": "md.comp.menus.standard.menu-item.selected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menus - Color - Standard",
+    "state": "Pressed, Selected",
+    "element": null,
+    "name": "Menu standard icon button selected pressed state layer color",
+    "token": "md.comp.menus.standard.icon-button.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu container color",
+    "token": "md.comp.menu.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu container shape",
+    "token": "md.comp.menu.container.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu container shadow color",
+    "token": "md.comp.menu.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": null,
+    "name": "Menu container elevation",
+    "token": "md.comp.menu.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item selected label text color",
+    "token": "md.comp.menu.list-item.selected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item with leading icon - icon color",
+    "token": "md.comp.menu.list-item.selected.with-leading-icon.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item with trailing icon - icon color",
+    "token": "md.comp.menu.list-item.selected.with-leading-icon.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu container surface tint layer color",
+    "token": "md.comp.menu.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item container height",
+    "token": "md.comp.menu.list-item.container.height",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Menu list item selected container color",
+    "token": "md.comp.menu.list-item.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text color",
+    "token": "md.comp.menu.list-item.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text font",
+    "token": "md.comp.menu.list-item.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text line height",
+    "token": "md.comp.menu.list-item.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text size",
+    "token": "md.comp.menu.list-item.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text tracking",
+    "token": "md.comp.menu.list-item.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Menu list item label text weight",
+    "token": "md.comp.menu.list-item.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Label text type style",
+    "token": "md.comp.menu.list-item.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Menu icon color",
+    "token": "md.comp.menu.cascading-menu-indicator.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Menu icon size",
+    "token": "md.comp.menu.cascading-menu-indicator.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Menu list item leading icon size",
+    "token": "md.comp.menu.list-item.with-leading-icon.leading-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Menu list item leading icon color",
+    "token": "md.comp.menu.list-item.with-leading-icon.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Menu list item trailing icon size",
+    "token": "md.comp.menu.list-item.with-trailing-icon.trailing-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Menu list item trailing icon color",
+    "token": "md.comp.menu.list-item.with-trailing-icon.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Menu divider color",
+    "token": "md.comp.menu.divider.color",
+    "value": "md.sys.color.surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Menu divider height",
+    "token": "md.comp.menu.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Menu list item disabled label text color",
+    "token": "md.comp.menu.list-item.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Menu list item disabled label text opacity",
+    "token": "md.comp.menu.list-item.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Menu list item disabled leading icon color",
+    "token": "md.comp.menu.list-item.with-leading-icon.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Menu list item disabled leading icon opacity",
+    "token": "md.comp.menu.list-item.with-leading-icon.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Menu list item disabled trailing icon color",
+    "token": "md.comp.menu.list-item.with-trailing-icon.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Menu list item disabled trailing icon opacity",
+    "token": "md.comp.menu.list-item.with-trailing-icon.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Hover",
+    "element": "Label text",
+    "name": "Menu list item hover label text color",
+    "token": "md.comp.menu.list-item.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Hover",
+    "element": "Leading icon",
+    "name": "Menu list item hover leading icon color",
+    "token": "md.comp.menu.list-item.with-leading-icon.hover.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Hover",
+    "element": "Trailing icon",
+    "name": "Menu list item hover trailing icon color",
+    "token": "md.comp.menu.list-item.with-trailing-icon.hover.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Hover",
+    "element": "State layer",
+    "name": "Menu list item hover state layer color",
+    "token": "md.comp.menu.list-item.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Hover",
+    "element": "State layer",
+    "name": "Menu list item hover state layer opacity",
+    "token": "md.comp.menu.list-item.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus",
+    "element": "Label text",
+    "name": "Menu list item focus label text color",
+    "token": "md.comp.menu.list-item.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus",
+    "element": "Leading icon",
+    "name": "Menu list item focus leading icon color",
+    "token": "md.comp.menu.list-item.with-leading-icon.focus.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus",
+    "element": "Trailing icon",
+    "name": "Menu list item focus trailing icon color",
+    "token": "md.comp.menu.list-item.with-trailing-icon.focus.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus",
+    "element": "State layer",
+    "name": "Menu list item focus state layer color",
+    "token": "md.comp.menu.list-item.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus",
+    "element": "State layer",
+    "name": "Menu list item focus state layer opacity",
+    "token": "md.comp.menu.list-item.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Pressed",
+    "element": "Label text",
+    "name": "Menu list item pressed label text color",
+    "token": "md.comp.menu.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Pressed",
+    "element": "Leading icon",
+    "name": "Menu list item pressed leading icon color",
+    "token": "md.comp.menu.list-item.with-leading-icon.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Pressed",
+    "element": "Trailing icon",
+    "name": "Menu list item pressed trailing icon color",
+    "token": "md.comp.menu.list-item.with-trailing-icon.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Pressed",
+    "element": "State layer",
+    "name": "Menu list item pressed state layer color",
+    "token": "md.comp.menu.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Pressed",
+    "element": "State layer",
+    "name": "Menu list item pressed state layer opacity",
+    "token": "md.comp.menu.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus indicator",
+    "element": null,
+    "name": "Menu item focus indicator color",
+    "token": "md.comp.menu.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus indicator",
+    "element": null,
+    "name": "Menu item focus indicator thickness",
+    "token": "md.comp.menu.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Menu (baseline)",
+    "state": "Focus indicator",
+    "element": null,
+    "name": "Menu item focus indicator offset",
+    "token": "md.comp.menu.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.inner-offset",
+    "deprecated": false
+  }
+]

@@ -1,291 +1,382 @@
-# Cards — M3 Component Reference
-
-> Cards display content and actions about a single subject.
-
-Sources: [Overview](https://m3.material.io/components/cards/overview) · [Specs](https://m3.material.io/components/cards/specs) · [Guidelines](https://m3.material.io/components/cards/guidelines) · [Accessibility](https://m3.material.io/components/cards/accessibility)
-
+---
+name: cards
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in cards.rewrites.json
+sources:
+  - page: components/cards/overview.md
+    url: https://m3.material.io/components/cards/overview
+    lastmod: 2026-07-24
+  - page: components/cards/guidelines.md
+    url: https://m3.material.io/components/cards/guidelines
+    lastmod: 2026-07-24
+  - page: components/cards/specs.md
+    url: https://m3.material.io/components/cards/specs
+    lastmod: 2026-07-24
+  - page: components/cards/accessibility.md
+    url: https://m3.material.io/components/cards/accessibility
+    lastmod: 2026-07-24
 ---
 
-## Variants
+# Cards
 
-![3 variants of cards](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuilyza-1.png?alt=media&token=f4bfb5e7-e96f-41b7-8c6e-e00ab2260001=s0)
+Sources: [Overview](https://m3.material.io/components/cards/overview) · [Guidelines](https://m3.material.io/components/cards/guidelines) · [Specs](https://m3.material.io/components/cards/specs) · [Accessibility](https://m3.material.io/components/cards/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- Anatomy
+- Cards in a collection
+- Usage
+- Behavior
+- Measurements
+- Tokens
+- Elevated card
+- Filled card
+- Outlined card
+- Responsive
+- Accessibility
+- Focus
+- M2 to M3 differences
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+A single topic's actions and content are shown by Cards
+
+- Group connected items using cards
+- Available in three styles: elevated , filled , and outlined
+- Elements like headlines, images, lists, buttons , and supporting text may be inside
+- Other components can be placed within them
+- Depending on what is inside, cards possess adaptable sizes and layouts
+
+![3 variants of cards](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuilyza-1.png?alt=media)
 
 1. Elevated card
 2. Filled card
 3. Outlined card
 
-All three variants offer the same legibility and functionality; the choice between them is purely stylistic.
+![3 variants of cards: elevated, filled, and outlined.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujy207-1.png?alt=media)
 
-![3 variants of cards](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk16p3-7.png?alt=media&token=4bbc3151-4713-4962-85d3-2655c3656413=s0)
+## Availability & resources
 
-![Example elevated card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk25nc-8.png?alt=media&token=c16cb758-7e06-4e65-a635-1d19c85413c7=s0)
+<!-- sources: overview (single-source) -->
 
-**Elevated** cards have a drop shadow, providing more separation from the background than filled cards but less than outlined cards.
-
-![Example filled card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk2m44-9.png?alt=media&token=874c860e-a76b-47c2-a6b8-e1b9bee9354a=s0)
-
-**Filled** cards use a tonal surface fill for subtle separation from the background. This has less visual emphasis than the other two variants.
-
-![Example outlined card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk337j-10.png?alt=media&token=94eedf65-056a-4352-a906-601748f7e531=s0)
-
-**Outlined** cards use a visual border around the container, which can provide greater emphasis than the other variants.
-
----
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/Card-class.html) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/Card.md) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/card) | Available |
+|  | Web | Unavailable |
 
 ## Anatomy
 
-The card container is the only required element. All other elements are optional. Card layouts vary to support the kinds of content they contain.
+<!-- sources: guidelines (single-source) -->
 
-![Diagram labeling the 6 parts of card anatomy](https://lh3.googleusercontent.com/-eiTnWJl-s5HUIjPs1tfHU9HJp4izquC1-CiHPmdGA3Eq1YAw82dWNDHWYoQN1aUiXKSQm1jkq8uHW8i2aR_xg8kUxVMmHW-tyV93R8gmc0=s0)
+A card needs only its card container to function. Depending on the content, card layouts may change. A typical arrangement of elements is shown below.
 
-1. **Container** — holds all card elements; its size is determined by the space those elements occupy; elevation is expressed by the container
-2. **Image** — photos, illustrations, or other graphics
-3. **Button** — actions such as "Learn more" or "Add to cart"
-4. **Supporting text** — body content such as an article summary or description
-5. **Subhead** — smaller text element such as a byline or tagged location
-6. **Headline** — communicates the subject of the card (e.g. album name, article title)
+![Diagram labeling the 6 parts of card anatomy.](https://lh3.googleusercontent.com/-eiTnWJl-s5HUIjPs1tfHU9HJp4izquC1-CiHPmdGA3Eq1YAw82dWNDHWYoQN1aUiXKSQm1jkq8uHW8i2aR_xg8kUxVMmHW-tyV93R8gmc0=s0)
 
-![Card size is determined by the elements it contains](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk4ddn-12.png?alt=media&token=3466c990-89bc-4904-9379-b926506469f6=s0)
+1. Container
+2. Image
+3. Button
+4. Supporting text
+5. Subhead
+6. Headline
 
----
+### Container
 
-## Usage & When to Use
+All card elements are housed within Card containers. The area these components take up defines their dimensions. The container conveys the Card elevation.
 
-Use a card to display content and actions on a single topic. Cards should be easy to scan for relevant and actionable information. Place elements like text and images so that hierarchy is clear.
+Only the card container must be present in a card. Every other part is optional.
 
-![Example card containing an image, title, text, and button](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujyk5p-2.png?alt=media&token=27bccb24-2751-42f5-9ed6-a573c9637b1e=s0)
+![3 card containers with various elements: 1 with all elements except a button. 1 with a container, headline, supporting text, button. 1 with a container, headline, supporting text, 2 buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk4ddn-12.png?alt=media)
 
-Cards can serve as entry points into deeper levels of detail or navigation, such as a music album or details on an upcoming vacation.
-
-![Example world tour card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujz8zw-3.png?alt=media&token=f8b81a9b-d1c1-4104-b827-de3275cc35d7=s0)
-
-![Card displaying connected details about a world tour](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujzmmd-4.png?alt=media&token=03f44ff5-55ce-437d-b8e7-c956f44d54f5=s0)
-
-Cards can be displayed together in a grid, vertical list, or carousel.
-
-<table>
-<tr>
-<td>
-
-![4 cards together in a grid layout](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk08jk-5.png?alt=media&token=f64f5002-eb4a-4af2-bf74-481bd4c3e36c=s0)
-
-**Do:** Cards can be shown together in grids, lists, or carousels.
-
-</td>
-<td>
-
-![5 albums in a vertical list of cards](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk0pob-6.png?alt=media&token=17c72a08-afc1-4ed3-afa6-cb04a3d880a1=s0)
-
-**Don't:** Don't force content into cards when spacing, headlines, or dividers would create a simpler visual hierarchy.
-
-</td>
-</tr>
-</table>
-
----
-
-## Sub-elements
+The contents of a Card dictate its size
 
 ### Content blocks
 
-Card contents are grouped into blocks. Content can have different levels of visual emphasis depending on importance.
+Items within a Card are organized in blocks. Based on their significance, content may exhibit varying degrees of visual prominence.
 
-![Diagram of card content blocks](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk4w24-13.png?alt=media&token=922c8fc3-b6be-443f-b583-307b41c04549=s0)
+Depending on the content they hold, Card layouts differ.
+
+![Diagram of card content blocks.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk4w24-13.png?alt=media)
+
+<!-- incomplete: components/cards/guidelines#23 -->
 
 ### Dividers
 
-Dividers can separate regions in cards or indicate areas that can expand.
+Use [Dividers](https://m3.material.io/m3/pages/divider/specs) to mark expandable sections of a card or to partition its different zones.
 
-![A divider running the entire width of the card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk5dl8-14.png?alt=media&token=167906e1-0d38-4e3b-9b6a-ae34e30896c8=s0)
+![A divider running the entire width of the card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk5dl8-14.png?alt=media)
 
-1. Use full-width dividers for content that can be expanded.
+1. For material that is expandable, employ dividers that span the entire width
 
-![An inset divider indented from the edge of card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk5r9g-15.png?alt=media&token=9fe4e4eb-940d-4879-b72a-5326475e2ad1=s0)
+![An inset divider indented from the edge of card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk5r9g-15.png?alt=media)
 
-1. Use inset dividers (not running the full width) to separate related content.
+1. To partition connected information, employ inset dividers that avoid spanning the entire card width
 
 ### Media
 
-- **Thumbnail** — Cards can include thumbnails for an avatar or logo.
-- **Image** — Cards can include photos, illustrations, and other graphics (e.g. weather icons).
-- **Video** — Cards can include video content.
+**Thumbnail** Cards may feature logos or avatars as thumbnails.
 
-![Cards with thumbnails, images, and video](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk7ixf-16.png?alt=media&token=8be9c48a-b857-4251-be30-27fb662351f7=s0)
+**Image** Cards may feature graphics like weather icons, as well as illustrations and photos.
+
+**Video** Cards may contain video.
+
+![A mobile chat app with: 5 cards with images, 1 card with a thumbnail avatar, and 1 card with a video. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk7ixf-16.png?alt=media)
+
+Video, images, and thumbnails may be included in Cards
 
 ### Text
 
-- **Headline** — Communicates the card's subject (album name, article title).
-- **Subhead** — Smaller text element (byline, tagged location).
-- **Supporting text** — Body content (article summary, restaurant description).
+**Headline** The subject of a card, like an article or photo album title, is frequently conveyed by Headline text.
 
-![Headline, subhead, and supporting text in a card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukrum6-17.png?alt=media&token=6a042f0c-08aa-4406-83ca-3ad8ed923fc7=s0)
+**Subhead** These are compact text components, like a location tag or a byline for an article.
+
+**Supporting text** This category encompasses body material, like a description of a restaurant or a summary of an article.
+
+![card container with several elementsA tablet email app with an email summary card with multiple text elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukrum6-17.png?alt=media)
+
+Supporting text, subhead, and headline within a card
 
 #### Layering text, icons, and images
 
-Placing text or icons directly on images is not recommended. If necessary, ensure the background image provides sufficient contrast to meet accessibility standards. Add a translucent scrim or bounding shape beneath the text or icon for proper contrast.
+Avoid putting icons or text over images. Should you need to, verify that the image in the background has enough contrast so that accessibility standards for the text are satisfied.
 
-![Layered text contrasts with the background image](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuke2rr-18.png?alt=media&token=1678fd07-8e19-478e-a63f-7c6883e05769=s0)
+To guarantee adequate contrast, place a bounding shape or translucent scrim under the icon or text.
 
-Caution: Ensure that text on images meets accessible contrast standards.
+![Layered text contrasts with the background image.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuke2rr-18.png?alt=media)
 
-![Icon within a bounding shape placed on an image](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukejwa-19.png?alt=media&token=e1f6b168-b200-4c74-b4db-6f14d5c9130a=s0)
+exclamation Caution Make sure image text follows accessibility rules for contrast
 
-Caution: When placing text or icons on images, consider using a bounding shape to ensure proper contrast.
+![Icon within a bounding shape, placed on an image.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukejwa-19.png?alt=media)
+
+exclamation Caution To maintain adequate contrast, think about employing a bounding shape if you put icons or text over images
 
 ### Actions
 
-#### Primary action area
+#### **Primary action area**
 
-Cards can be one large touch target that triggers an expanded detail screen.
+A single large touch target can be a Card that opens a detailed expanded screen.
 
-![The action area of a card contains rich media and supporting text](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukf67i-20.png?alt=media&token=2b6fc020-ea02-4eeb-b689-9dde4ba174d8=s0)
+![The action area of a card contains rich media and supporting text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukf67i-20.png?alt=media)
 
-- **Buttons** — for actions like "Learn more" or "Add to cart".
-- **Icon buttons** — for actions like "Save", "Heart", or "Rate".
-- **Selection controls** — chips, sliders, checkboxes, and other controls.
-- **Linked text** — a link within the card's supporting text.
+A primary action area may be part of Cards, which can grow to a full-screen view
 
-![Supplemental text and actions at the top and bottom of the card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukfjtw-21.png?alt=media&token=b45cbe2c-3206-4d87-b552-3919097b31cc=s0)
+**Buttons** For tasks like **Add to cart** or **Learn more**, Cards may feature buttons.
 
-![Album card with star rating](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukg62l-22.png?alt=media&token=68263c29-c142-4fb6-b01b-0f0e53a5d7b9=s0)
+**Icon buttons** For tasks like **Save**, **Heart**, or **Leave a 4-star review**, cards may feature icon buttons.
 
-![Card with choice chips for 3 event times](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukgix5-23.png?alt=media&token=05e68c11-3d87-4fea-9614-2e9815698e43=s0)
+**Selection controls** Other selection controls, such as checkboxes, sliders, and chips, may be part of Cards.
 
-![Card with slider to control volume](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukgu3i-24.png?alt=media&token=1429bc3e-e20e-45f3-9d55-8a889683204a=s0)
+**Linked text** A card's supporting text may contain a link.
 
-#### Overflow menu
+![Supplemental text and actions at the top and bottom of the card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukfjtw-21.png?alt=media)
 
-Overflow menus contain related actions and are typically placed in the upper-right or lower-right corner of a card.
+Various controls, links, and buttons may be placed within several action areas in Cards
 
-![2 cards with overflow menus in different corners](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukh83p-25.png?alt=media&token=b0bcfe54-83e6-4668-b466-d4fba42975b9=s0)
+![Album card with an option to give a star rating.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukg62l-22.png?alt=media)
 
----
+Icon buttons, such as stars for content rating, may be placed inside Cards
 
-## Placement
+![Card to purchase tickets with choice chips for 3 event times.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukgix5-23.png?alt=media)
 
-### Cards in a collection
+Choice chips may be placed within the action area of Cards
 
-Multiple cards can be grouped into collections displayed in a grid, list, or carousel. Cards in a collection are coplanar by default — they share the same resting elevation unless picked up or dragged.
+![Card with slider to control a song’s volume.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukgu3i-24.png?alt=media)
 
-![9 cards in a grid layout](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukhv18-26.png?alt=media&token=db2e3965-ccbc-474e-bbba-22ad76c67a3b=s0)
+A slider control may be placed within the action area of Cards
 
-### Filtering and sorting
+**Overflow menu** Grouped actions are held within overflow menus. Usually, these are located at the bottom-right or top-right of a card.
 
-Card collections can be filtered by date, alphabetical order, etc. Filter or sorting options should be placed outside of the card collection.
+![2 cards: 1 with an overflow menu in the upper-right corner, the other with it in the lower right.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukh83p-25.png?alt=media)
 
-![A sort-by-date option placed above a card collection](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukig38-27.png?alt=media&token=0bbb40be-5f28-4052-bdcb-ef201193bf6a=s0)
+Typically, a card's top-right or bottom-right area contains the Overflow menus.
 
-![Template for an 8-card collection layout](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukiwuu-28.png?alt=media&token=140d478a-a331-4060-9e2a-f3c1c0b6eb37=s0)
+## Cards in a collection
+
+<!-- sources: guidelines (single-source) -->
+
+Collections can hold several cards, which are then shown as a carousel, list, or grid.
+
+Cards within a group are coplanar normally. Unless they are dragged or picked up, they maintain an identical resting elevation.
+
+![9 cards in a grid layout.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukhv18-26.png?alt=media)
+
+A common resting elevation can be used to group several cards into collections
+
+#### Filtering and sorting
+
+You can sort Card collections using different methods, such as alphabetical order or date. Every card within a collection must be affected by the filter if one is available.
+
+Position choices for sorting or filtering beyond the card collection.
+
+![A sort-by-date option placed above a card collection.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukig38-27.png?alt=media)
+
+There are several methods to filter Card collections, such as using dates:1. Position a sort-by-date choice external to the card collection
+
+Arrange groups of card components to ensure usability. The way they are positioned influences user perception.
+
+![A template for an 8-card collection layout.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukiwuu-28.png?alt=media)
+
+Arrange cards within a group using a simple, intuitive method
 
 ### Grid
 
-Cards can be displayed in a grid. The default grid can be customized to show staggered or mosaic layouts.
+A grid may be used to show Cards collectively.
 
-![5 menu item cards in a mosaic grid](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukjfiq-30.png?alt=media&token=7c16205a-8284-4b8d-98d5-8cbb7eb0027d=s0)
+[Video: Cards displayed in a grid](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumleea-GM3-Components-Cards-Guidelines-1-v01.mp4?alt=media)
 
-![4 menu item cards in a staggered grid](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukk75c-31.png?alt=media&token=e4ead563-bccd-411b-9868-5710a67d212f=s0)
+You can modify the standard grid via code so that cards appear in mosaic or staggered grids.
+
+![5 menu item cards in a mosaic grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukjfiq-30.png?alt=media)
+
+A personalized mosaic grid
+
+![4 menu item cards in a staggered grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukk75c-31.png?alt=media)
+
+A staggered grid that is custom
 
 ### Vertical list
 
-Cards can be arranged in a vertical list.
+A vertical list may be used to show Cards together.
+
+[Video: Cards can be shown in a vertical list](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwummhcq-GM3-Components-Cards-Guidelines-2-v01.mp4?alt=media)
 
 ### Carousel
 
-Cards can be arranged in a horizontal row or carousel.
+A carousel or a horizontal row can be used to show Cards together.
 
----
+[Video: Cards displayed together in a horizontal row or carousel](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumodmh-GM3-Components-Cards-Guidelines-3-v01.mp4?alt=media)
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+Employ a card for showing actions and content related to one topic.
+
+Relevant and actionable data should be simple to scan within Cards.
+
+Arrange components such as images and text on cards to make the hierarchy obvious.
+
+![Example card containing an image, title, text, and button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujyk5p-2.png?alt=media)
+
+A single subject's actions and content may be shown using Cards
+
+Acting as gateways to further navigation or more extensive information, Cards might represent things like a music album or specifics regarding a future vacation.
+
+![Example world tour card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujz8zw-3.png?alt=media)
+
+A distinct order is visible in Card text and image
+
+![Card displaying connected details about a world tour.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwujzmmd-4.png?alt=media)
+
+Employ cards for showing connected data about one topic
+
+You can arrange Cards within a carousel, a vertical list, or a grid.
+
+![4 cards together in a grid layout.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk08jk-5.png?alt=media)
+
+✓ **Do:** You may display Cards in groups
+
+![5 albums in a vertical list of cards.  ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk0pob-6.png?alt=media)
+
+✗ **Don’t:** Avoid using cards to contain content if dividers, headlines, or spacing could establish a more straightforward visual hierarchy
+
+Three versions of the card exist:
+
+- Elevated
+- Filled
+- Outlined
+
+Since they offer identical utility and clarity, your choice of variant is based solely on style.
+
+![3 variants of cards.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk16p3-7.png?alt=media)
+
+1. Elevated card
+2. Filled card
+3. Outlined card
+
+![Example elevated card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk25nc-8.png?alt=media)
+
+A drop shadow is present on Elevated cards, which creates a greater distance from the backdrop compared to filled cards, though not as much as outlined cards.
+
+![Example filled card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk2m44-9.png?alt=media)
+
+A slight distinction from the backdrop is offered by filled cards. Compared to outlined or elevated cards, these possess lower prominence.
+
+![Example outlined card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk337j-10.png?alt=media)
+
+A visual border surrounds Outlined cards. This style may offer more prominence than alternative versions.
 
 ## Behavior
 
+<!-- sources: guidelines (single-source) -->
+
 ### Expanding
 
-Cards can use a container transform transition to reveal additional content. Reserve this pattern for hero moments meant to be expressive. Expand the card to reveal information rather than scrolling within it.
+To show more information, Cards may employ a [container transform](https://m3.material.io/m3/pages/motion-transitions/transition-patterns#b67cba74-6240-4663-a423-d537b6d21187) transition. Use this approach only for expressive, hero moments.
 
-<table>
-<tr>
-<td>
+[Video: A card expands to fill the full screen using a parent-child transition](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwunn86t-GM3-Components-Cards-Guidelines-6-v01.mp4?alt=media)
 
-**Do:** Expand a card to reveal information.
+[Video: check Do Expand a card to reveal information](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumvwvk-GM3-Components-Cards-Guidelines-7-1-v01.mp4?alt=media)
 
-</td>
-<td>
-
-**Don't:** Don't scroll within a card to reveal information.
-
-</td>
-</tr>
-</table>
+[Video: close Don’t Don’t scroll within a card to reveal information](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumwjkp-GM3-Components-Cards-Guidelines-7-2-v01.mp4?alt=media)
 
 ### Navigation
 
-Cards can use a forward-and-backward transition pattern to navigate between screens at consecutive levels of hierarchy. This pattern has a simpler motion style compared to container transform, making it suitable for common navigation transitions.
+To move across screens in sequential hierarchical levels, Cards may employ a [forward and backward](https://m3.material.io/m3/pages/motion-transitions/transition-patterns#df9c7d76-1454-47f3-ad1c-268a31f58bad) transition. Because its motion style is less complex than container transform, this approach is ideal for typical navigation transitions.
+
+[Video: Cards can use a forward and backward transition pattern to navigate between screens](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumxklj-GM3-Components-Cards-Guidelines-8-v01.mp4?alt=media)
 
 ### Gestures
 
 #### Swipe
 
-A swipe gesture can be performed on a single card at a time, anywhere on that card. Swipe can dismiss a card or change its state (e.g. flag or archive).
+Users may execute a swipe gesture on any part of one card at a time.
 
-<table>
-<tr>
-<td>
+Its purposes include:
 
-**Do:** A card should only have one swipe action assigned to it.
+- Remove a card
+- Modify a card's status, for example by archiving or flagging it
 
-</td>
-<td>
+[Video: check Do A card should only have one swipe action assigned to it](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumypwh-GM3-Components-Cards-Guidelines-9-1-v01.mp4?alt=media)
 
-**Don't:** Cards shouldn't contain content that can be swiped (e.g. image carousel or pagination). Swipe gestures shouldn't cause portions of cards to detach.
+[Video: close Don’t Cards shouldn’t contain content that can be swiped, such as an image carousel or pagination. Also, swipe gestures shouldn’t cause portions of cards to detach upon swiping.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumzbld-GM3-Components-Cards-Guidelines-9-2-v01.mp4?alt=media)
 
-</td>
-</tr>
-</table>
+#### Pick up & move
 
-#### Pick up and move
+By using the pick-up-and-move gesture, people can rearrange or shift cards within a collection.
 
-The pick-up-and-move gesture lets users reorder cards in a collection.
+[Video: check Do When moving a card, increase its elevation](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwun0601-GM3-Components-Cards-Guidelines-10-1-v01.mp4?alt=media)
 
-<table>
-<tr>
-<td>
-
-**Do:** When moving a card, increase its elevation.
-
-</td>
-<td>
-
-**Don't:** Don't let cards bump other elements out of the way. A picked-up card appears in front of all elements except app bars and navigation.
-
-</td>
-</tr>
-</table>
+[Video: close Don’t Don’t let cards bump other elements out of the way. When a card is picked up, it appears in front of all elements, except app bars and navigation.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwun0v03-GM3-Components-Cards-Guidelines-10-2-v01.mp4?alt=media)
 
 #### Scrolling
 
-Card content taller than the maximum card height is truncated and does not scroll internally. Content can be revealed by expanding the card's height. A card can expand beyond the screen height, in which case the card scrolls within the screen.
+If the material inside a Card exceeds the maximum card height, it is cut off rather than scrolling, though increasing the card's height reveals it. When a card grows larger than the maximum height of the screen, the card itself becomes scrollable on that screen.
 
-<table>
-<tr>
-<td>
+[Video: check Do On a mobile device, cards can expand to reveal more content, scrolling within the screen. Content within cards doesn’t scroll.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwun21j4-GM3-Components-Cards-Guidelines-11-1-v01.mp4?alt=media)
 
-**Do:** On mobile, cards can expand to reveal more content, scrolling within the screen. Content within cards does not scroll.
+[Video: close Don’t On a mobile device, cards can't internally scroll, as it could cause two scroll bars to be displayed](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwun2kqe-GM3-Components-Cards-Guidelines-11-2-v01.mp4?alt=media)
 
-</td>
-<td>
+#### Scrolling on desktop
 
-**Don't:** On mobile, cards can't internally scroll, as it could cause two scroll bars to appear.
+Content inside a card may scroll and grow when viewed on a desktop device.
 
-</td>
-</tr>
-</table>
-
-On desktop devices, card content can expand and scroll within a card.
-
----
+[Video: On a desktop, content can expand and scroll within a card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwun3hn1-GM3-Components-Cards-Guidelines-12-v01.mp4?alt=media)
 
 ## Measurements
 
-![Diagram with card layout measurements](https://lh3.googleusercontent.com/el_YhKWDFNMsVV51gm6oChPgPeNh4NiZU7_jdajUv38w5rT3nVlzDXfArepuPH38d1er7SCslFJyrf-KaBtIap102w7_CFnOj_BVu43S-ds=s0)
+<!-- sources: specs (single-source) -->
+
+![Diagram with card layout measurements.](https://lh3.googleusercontent.com/el_YhKWDFNMsVV51gm6oChPgPeNh4NiZU7_jdajUv38w5rT3nVlzDXfArepuPH38d1er7SCslFJyrf-KaBtIap102w7_CFnOj_BVu43S-ds=s0)
+
+Dimensions for Card size and padding
 
 | Attribute             | Value              |
 | --------------------- | ------------------ |
@@ -294,122 +385,31 @@ On desktop devices, card content can expand and scroll within a card.
 | Padding between cards | 8dp max            |
 | Label text alignment  | Start-aligned      |
 
----
+## Tokens
 
-## Color Tokens
+Moved to `cards.tokens.json`. Query it with `bash scripts/spec.sh tokens cards`.
 
-### Elevated card
+## Elevated card
 
-![Diagram indicating elevated card container](https://lh3.googleusercontent.com/E3Vi9qZnejfvkANGxN7TTmb5Utn3gzxXo8tbngvR9A83WXhpvV-mK_p9erAn4wBXMFmFRXpw2SmD7N-mIEq_5nOkXuKc8LOzoFXj6Oa8G1lv=s0)
+<!-- sources: specs (single-source) -->
 
-![Color diagram indicating elevated card surface color](https://lh3.googleusercontent.com/gOvzxWalOCyRSRq6I8AqYgS6Y-XJlhBZ7VW82pxtb3dFUccU5LHnNcaccQ4BVnHcQflh6KOXqswxajoIj-v_9S6huJlw4kvNscb4UZN6Zb0=s0)
+![Diagram indicating elevated card container.](https://lh3.googleusercontent.com/E3Vi9qZnejfvkANGxN7TTmb5Utn3gzxXo8tbngvR9A83WXhpvV-mK_p9erAn4wBXMFmFRXpw2SmD7N-mIEq_5nOkXuKc8LOzoFXj6Oa8G1lv=s0)
 
-**Enabled / Container**
+1. Container
 
-| Name                                             | Token                                                      | Value                                |
-| ------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------ |
-| Elevated card container color                    | `md.comp.elevated-card.container.color`                    | `md.sys.color.surface-container-low` |
-| Elevated card container elevation                | `md.comp.elevated-card.container.elevation`                | `md.sys.elevation.level1`            |
-| Elevated card container surface tint layer color | `md.comp.elevated-card.container.surface-tint-layer.color` | `md.sys.color.surface-tint`          |
-| Elevated card container shape                    | `md.comp.elevated-card.container.shape`                    | `md.sys.shape.corner.medium`         |
-| Elevated card container shadow color             | `md.comp.elevated-card.container.shadow-color`             | `md.sys.color.shadow`                |
+### Elevated card color
 
-**Enabled / Icon**
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview/)
 
-| Name                     | Token                              | Value                  |
-| ------------------------ | ---------------------------------- | ---------------------- |
-| Elevated card icon color | `md.comp.elevated-card.icon.color` | `md.sys.color.primary` |
-| Elevated card icon size  | `md.comp.elevated-card.icon.size`  | 24dp                   |
+![Color diagram indicating elevated card surface color.](https://lh3.googleusercontent.com/gOvzxWalOCyRSRq6I8AqYgS6Y-XJlhBZ7VW82pxtb3dFUccU5LHnNcaccQ4BVnHcQflh6KOXqswxajoIj-v_9S6huJlw4kvNscb4UZN6Zb0=s0)
 
-**Disabled / Container**
-
-| Name                                       | Token                                                | Value                     |
-| ------------------------------------------ | ---------------------------------------------------- | ------------------------- |
-| Elevated card disabled container elevation | `md.comp.elevated-card.disabled.container.elevation` | `md.sys.elevation.level1` |
-| Elevated card disabled container opacity   | `md.comp.elevated-card.disabled.container.opacity`   | 0.38                      |
-| Elevated card disabled container color     | `md.comp.elevated-card.disabled.container.color`     | `md.sys.color.surface`    |
-
-### Filled card
-
-![Diagram indicating filled card container](https://lh3.googleusercontent.com/RbaHdHqyYyeHjx_eq4Kbjc4e3WWtYoHRrwqEg2mnQUhLVLjtwyp3KtjjaHrV6kdyFRPu5O26lbeXiQwSA3kQSGeiiggAit3rHjrWhadLuwCU=s0)
-
-![Color diagram indicating filled card surface color](https://lh3.googleusercontent.com/28sRV5HrMfndGdrvcX_VHMHcm9rf_kk7W_LC3Jom8_R9rtsrEJAMjjPVT552KXBmxiaMKszeZ5QenLT1ejk3anom5NgsKHr-02mDyG4VEuzl=s0)
-
-**Enabled / Container**
-
-| Name                                           | Token                                                    | Value                                    |
-| ---------------------------------------------- | -------------------------------------------------------- | ---------------------------------------- |
-| Filled card container color                    | `md.comp.filled-card.container.color`                    | `md.sys.color.surface-container-highest` |
-| Filled card container elevation                | `md.comp.filled-card.container.elevation`                | `md.sys.elevation.level0`                |
-| Filled card container shape                    | `md.comp.filled-card.container.shape`                    | `md.sys.shape.corner.medium`             |
-| Filled card container shadow color             | `md.comp.filled-card.container.shadow-color`             | `md.sys.color.shadow`                    |
-| Filled card container surface tint layer color | `md.comp.filled-card.container.surface-tint-layer.color` | `md.sys.color.surface-tint`              |
-
-**Enabled / Icon**
-
-| Name                   | Token                            | Value                  |
-| ---------------------- | -------------------------------- | ---------------------- |
-| Filled card icon color | `md.comp.filled-card.icon.color` | `md.sys.color.primary` |
-| Filled card icon size  | `md.comp.filled-card.icon.size`  | 24dp                   |
-
-**Disabled / Container**
-
-| Name                                     | Token                                              | Value                          |
-| ---------------------------------------- | -------------------------------------------------- | ------------------------------ |
-| Filled card disabled container elevation | `md.comp.filled-card.disabled.container.elevation` | `md.sys.elevation.level0`      |
-| Filled card disabled container opacity   | `md.comp.filled-card.disabled.container.opacity`   | 0.38                           |
-| Filled card disabled container color     | `md.comp.filled-card.disabled.container.color`     | `md.sys.color.surface-variant` |
-
-### Outlined card
-
-![Diagram indicating outlined card container and outline](https://lh3.googleusercontent.com/mwuwAzgNXs1xArEeUNQ5ayKXGbsLGzverYdD2EPiqL9Nk2EoZb5LEVop_RyeltCreY-py6o6B5Ry1lndyG6bQ-7p8AvUYtNNmlu1D10dwqSU=s0)
-
-![Outlined card color roles in light and dark themes](https://lh3.googleusercontent.com/X8jbeHzsvv736FiatKGB2IOlsdiGVljvmrVCHUTgi0Au8RPx_aVvF1UMhbbjcAu--WnKD3LAWI4hLZiLmW9Q4oO0BkuSR4HpsAmpqleifMA=s0)
-
-**Enabled / Container**
-
-| Name                                             | Token                                                      | Value                        |
-| ------------------------------------------------ | ---------------------------------------------------------- | ---------------------------- |
-| Outlined card container color                    | `md.comp.outlined-card.container.color`                    | `md.sys.color.surface`       |
-| Outlined card container elevation                | `md.comp.outlined-card.container.elevation`                | `md.sys.elevation.level0`    |
-| Outlined card container surface tint layer color | `md.comp.outlined-card.container.surface-tint-layer.color` | `md.sys.color.surface-tint`  |
-| Outlined card container shape                    | `md.comp.outlined-card.container.shape`                    | `md.sys.shape.corner.medium` |
-
-**Enabled / Outline**
-
-| Name                                 | Token                                          | Value                          |
-| ------------------------------------ | ---------------------------------------------- | ------------------------------ |
-| Outlined card container shadow color | `md.comp.outlined-card.container.shadow-color` | `md.sys.color.shadow`          |
-| Outlined card outline width          | `md.comp.outlined-card.outline.width`          | 1dp                            |
-| Outlined card outline color          | `md.comp.outlined-card.outline.color`          | `md.sys.color.outline-variant` |
-
-**Enabled / Icon**
-
-| Name                     | Token                              | Value                  |
-| ------------------------ | ---------------------------------- | ---------------------- |
-| Outlined card icon color | `md.comp.outlined-card.icon.color` | `md.sys.color.primary` |
-| Outlined card icon size  | `md.comp.outlined-card.icon.size`  | 24dp                   |
-
-**Disabled / Container**
-
-| Name                                       | Token                                                | Value                     |
-| ------------------------------------------ | ---------------------------------------------------- | ------------------------- |
-| Outlined card disabled container elevation | `md.comp.outlined-card.disabled.container.elevation` | `md.sys.elevation.level0` |
-
-**Disabled / Outline**
-
-| Name                                   | Token                                            | Value                  |
-| -------------------------------------- | ------------------------------------------------ | ---------------------- |
-| Outlined card disabled outline color   | `md.comp.outlined-card.disabled.outline.color`   | `md.sys.color.outline` |
-| Outlined card disabled outline opacity | `md.comp.outlined-card.disabled.outline.opacity` | 0.12                   |
-
----
-
-## Interaction States
+1. Surface container low
 
 ### Elevated card states
 
-![Diagram of 5 elevated card states](https://lh3.googleusercontent.com/8OD9zWeF6hOtcHP-XQEqSVrCYSmtOFcwnb19h4zkqIDtpszCMXho0opgebc5B_ukqbsOiK-Q_iMQoDf1Iz94KTS5kg3zH3qXyF8Ki9kZAo0_=s0)
+To convey the current condition of an interactive element or component, visual representations called states are employed. [Read further on interaction states](https://m3.material.io/m3/pages/interaction-states)
+
+![Diagram of 5 elevated card states.](https://lh3.googleusercontent.com/8OD9zWeF6hOtcHP-XQEqSVrCYSmtOFcwnb19h4zkqIDtpszCMXho0opgebc5B_ukqbsOiK-Q_iMQoDf1Iz94KTS5kg3zH3qXyF8Ki9kZAo0_=s0)
 
 1. Hovered
 2. Focused
@@ -417,69 +417,27 @@ On desktop devices, card content can expand and scroll within a card.
 4. Dragged
 5. Disabled
 
-**Hovered / Container**
+## Filled card
 
-| Name                                    | Token                                             | Value                     |
-| --------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Elevated card hover container elevation | `md.comp.elevated-card.hover.container.elevation` | `md.sys.elevation.level2` |
+<!-- sources: specs (single-source) -->
 
-**Hovered / State layer**
+![Diagram indicating filled card container.](https://lh3.googleusercontent.com/RbaHdHqyYyeHjx_eq4Kbjc4e3WWtYoHRrwqEg2mnQUhLVLjtwyp3KtjjaHrV6kdyFRPu5O26lbeXiQwSA3kQSGeiiggAit3rHjrWhadLuwCU=s0)
 
-| Name                                    | Token                                             | Value                                    |
-| --------------------------------------- | ------------------------------------------------- | ---------------------------------------- |
-| Elevated card hover state layer color   | `md.comp.elevated-card.hover.state-layer.color`   | `md.sys.color.on-surface`                |
-| Elevated card hover state layer opacity | `md.comp.elevated-card.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
+1. Container
 
-**Focused / Focus indicator**
+### Filled card color
 
-| Name                                    | Token                                                  | Value                                       |
-| --------------------------------------- | ------------------------------------------------------ | ------------------------------------------- |
-| Elevated card focus indicator color     | `md.comp.elevated-card.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Elevated card focus indicator thickness | `md.comp.elevated-card.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Elevated card focus indicator offset    | `md.comp.elevated-card.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.outer-offset` |
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview/)
 
-**Focused / Container**
+![Color diagram indicating filled card surface color.](https://lh3.googleusercontent.com/28sRV5HrMfndGdrvcX_VHMHcm9rf_kk7W_LC3Jom8_R9rtsrEJAMjjPVT552KXBmxiaMKszeZ5QenLT1ejk3anom5NgsKHr-02mDyG4VEuzl=s0)
 
-| Name                                    | Token                                             | Value                     |
-| --------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Elevated card focus container elevation | `md.comp.elevated-card.focus.container.elevation` | `md.sys.elevation.level1` |
-
-**Focused / State layer**
-
-| Name                                    | Token                                             | Value                                    |
-| --------------------------------------- | ------------------------------------------------- | ---------------------------------------- |
-| Elevated card focus state layer color   | `md.comp.elevated-card.focus.state-layer.color`   | `md.sys.color.on-surface`                |
-| Elevated card focus state layer opacity | `md.comp.elevated-card.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-
-**Pressed (ripple) / Container**
-
-| Name                                      | Token                                               | Value                     |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------- |
-| Elevated card pressed container elevation | `md.comp.elevated-card.pressed.container.elevation` | `md.sys.elevation.level1` |
-
-**Pressed (ripple) / State layer**
-
-| Name                                      | Token                                               | Value                                      |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
-| Elevated card pressed state layer color   | `md.comp.elevated-card.pressed.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Elevated card pressed state layer opacity | `md.comp.elevated-card.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-
-**Dragged / Container**
-
-| Name                                      | Token                                               | Value                     |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------- |
-| Elevated card dragged container elevation | `md.comp.elevated-card.dragged.container.elevation` | `md.sys.elevation.level4` |
-
-**Dragged / State layer**
-
-| Name                                      | Token                                               | Value                                      |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
-| Elevated card dragged state layer color   | `md.comp.elevated-card.dragged.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Elevated card dragged state layer opacity | `md.comp.elevated-card.dragged.state-layer.opacity` | `md.sys.state.dragged.state-layer-opacity` |
+1. Surface container highest
 
 ### Filled card states
 
-![Diagram of 5 filled card states](https://lh3.googleusercontent.com/dyvw6FZH2BO4dAPsybP7VtJyu3dvPM_SK6YtHcXcFOSbUXx2KFiOganJcT29S4R85p3ZNem11PKaAFjRQLg4nGHjca0CLE2MF2N4t9vUn0E=s0)
+To convey the current condition of an interactive element or component, visual representations called states are employed. [Read further on interaction states](https://m3.material.io/m3/pages/interaction-states)
+
+![Diagram of 5 filled card states.](https://lh3.googleusercontent.com/dyvw6FZH2BO4dAPsybP7VtJyu3dvPM_SK6YtHcXcFOSbUXx2KFiOganJcT29S4R85p3ZNem11PKaAFjRQLg4nGHjca0CLE2MF2N4t9vUn0E=s0)
 
 1. Hovered
 2. Focused
@@ -487,69 +445,29 @@ On desktop devices, card content can expand and scroll within a card.
 4. Dragged
 5. Disabled
 
-**Hovered / Container**
+## Outlined card
 
-| Name                                  | Token                                           | Value                     |
-| ------------------------------------- | ----------------------------------------------- | ------------------------- |
-| Filled card hover container elevation | `md.comp.filled-card.hover.container.elevation` | `md.sys.elevation.level1` |
+<!-- sources: specs (single-source) -->
 
-**Hovered / State layer**
+![Diagram indicating outlined card container and outline.](https://lh3.googleusercontent.com/mwuwAzgNXs1xArEeUNQ5ayKXGbsLGzverYdD2EPiqL9Nk2EoZb5LEVop_RyeltCreY-py6o6B5Ry1lndyG6bQ-7p8AvUYtNNmlu1D10dwqSU=s0)
 
-| Name                                  | Token                                           | Value                                    |
-| ------------------------------------- | ----------------------------------------------- | ---------------------------------------- |
-| Filled card hover state layer color   | `md.comp.filled-card.hover.state-layer.color`   | `md.sys.color.on-surface`                |
-| Filled card hover state layer opacity | `md.comp.filled-card.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
+1. Container
+2. Outline
 
-**Focused / Focus indicator**
+### Outlined card color
 
-| Name                                  | Token                                                | Value                                       |
-| ------------------------------------- | ---------------------------------------------------- | ------------------------------------------- |
-| Filled card focus indicator color     | `md.comp.filled-card.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Filled card focus indicator thickness | `md.comp.filled-card.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Filled card focus indicator offset    | `md.comp.filled-card.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.outer-offset` |
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview/)
 
-**Focused / Container**
+![Outlined card color roles in light and dark themes.](https://lh3.googleusercontent.com/X8jbeHzsvv736FiatKGB2IOlsdiGVljvmrVCHUTgi0Au8RPx_aVvF1UMhbbjcAu--WnKD3LAWI4hLZiLmW9Q4oO0BkuSR4HpsAmpqleifMA=s0)
 
-| Name                                  | Token                                           | Value                     |
-| ------------------------------------- | ----------------------------------------------- | ------------------------- |
-| Filled card focus container elevation | `md.comp.filled-card.focus.container.elevation` | `md.sys.elevation.level0` |
-
-**Focused / State layer**
-
-| Name                                  | Token                                           | Value                                    |
-| ------------------------------------- | ----------------------------------------------- | ---------------------------------------- |
-| Filled card focus state layer color   | `md.comp.filled-card.focus.state-layer.color`   | `md.sys.color.on-surface`                |
-| Filled card focus state layer opacity | `md.comp.filled-card.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-
-**Pressed (ripple) / Container**
-
-| Name                                    | Token                                             | Value                     |
-| --------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Filled card pressed container elevation | `md.comp.filled-card.pressed.container.elevation` | `md.sys.elevation.level0` |
-
-**Pressed (ripple) / State layer**
-
-| Name                                    | Token                                             | Value                                      |
-| --------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
-| Filled card pressed state layer color   | `md.comp.filled-card.pressed.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Filled card pressed state layer opacity | `md.comp.filled-card.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-
-**Dragged / Container**
-
-| Name                                    | Token                                             | Value                     |
-| --------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Filled card dragged container elevation | `md.comp.filled-card.dragged.container.elevation` | `md.sys.elevation.level3` |
-
-**Dragged / State layer**
-
-| Name                                    | Token                                             | Value                                      |
-| --------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
-| Filled card dragged state layer color   | `md.comp.filled-card.dragged.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Filled card dragged state layer opacity | `md.comp.filled-card.dragged.state-layer.opacity` | `md.sys.state.dragged.state-layer-opacity` |
+1. Surface
+2. Outline variant
 
 ### Outlined card states
 
-![Diagram of 5 outlined card states](https://lh3.googleusercontent.com/knnDmfc6SIH-85gkuLOhQRHJhvHpPRGu_OzMgaQMMtDnloC-fCR1jJl1PGG0AP72kt6sqmBKlZgIbQ80HKeubSnxa5_zUOYcA0-Ip1hiQV4=s0)
+To convey the current condition of an interactive element or component, visual representations called states are employed. [Read further on interaction states](https://m3.material.io/m3/pages/interaction-states)
+
+![Diagram of 5 outlined card states.](https://lh3.googleusercontent.com/knnDmfc6SIH-85gkuLOhQRHJhvHpPRGu_OzMgaQMMtDnloC-fCR1jJl1PGG0AP72kt6sqmBKlZgIbQ80HKeubSnxa5_zUOYcA0-Ip1hiQV4=s0)
 
 1. Hovered
 2. Focused
@@ -557,173 +475,134 @@ On desktop devices, card content can expand and scroll within a card.
 4. Dragged
 5. Disabled
 
-**Hovered / Container**
+## Responsive
 
-| Name                                    | Token                                             | Value                     |
-| --------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Outlined card hover container elevation | `md.comp.outlined-card.hover.container.elevation` | `md.sys.elevation.level1` |
+<!-- sources: guidelines (single-source) -->
 
-**Hovered / State layer**
+Their alignment and placement might shift as cards resize for various [breakpoints](https://m3.material.io/m3/pages/breakpoints).
 
-| Name                                    | Token                                             | Value                                    |
-| --------------------------------------- | ------------------------------------------------- | ---------------------------------------- |
-| Outlined card hover state layer color   | `md.comp.outlined-card.hover.state-layer.color`   | `md.sys.color.on-surface`                |
-| Outlined card hover state layer opacity | `md.comp.outlined-card.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
+Depending on how the layout expands, elements within Cards and the Cards themselves may be centered, right-aligned, or left-aligned.
 
-**Hovered / Outline**
+![2 cards on a mobile screen row expand to 4 cards on a tablet screen row. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukkvy8-34.png?alt=media)
 
-| Name                              | Token                                       | Value                          |
-| --------------------------------- | ------------------------------------------- | ------------------------------ |
-| Outlined card hover outline color | `md.comp.outlined-card.hover.outline.color` | `md.sys.color.outline-variant` |
-
-**Focused / Focus indicator**
-
-| Name                                    | Token                                                  | Value                                       |
-| --------------------------------------- | ------------------------------------------------------ | ------------------------------------------- |
-| Outlined card focus indicator thickness | `md.comp.outlined-card.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Outlined card focus indicator offset    | `md.comp.outlined-card.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.outer-offset` |
-| Outlined card focus indicator color     | `md.comp.outlined-card.focus.indicator.color`          | `md.sys.color.secondary`                    |
-
-**Focused / Container**
-
-| Name                                    | Token                                             | Value                     |
-| --------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Outlined card focus container elevation | `md.comp.outlined-card.focus.container.elevation` | `md.sys.elevation.level0` |
-
-**Focused / State layer**
-
-| Name                                    | Token                                             | Value                                    |
-| --------------------------------------- | ------------------------------------------------- | ---------------------------------------- |
-| Outlined card focus state layer color   | `md.comp.outlined-card.focus.state-layer.color`   | `md.sys.color.on-surface`                |
-| Outlined card focus state layer opacity | `md.comp.outlined-card.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-
-**Focused / Outline**
-
-| Name                              | Token                                       | Value                     |
-| --------------------------------- | ------------------------------------------- | ------------------------- |
-| Outlined card focus outline color | `md.comp.outlined-card.focus.outline.color` | `md.sys.color.on-surface` |
-
-**Pressed (ripple) / Container**
-
-| Name                                      | Token                                               | Value                     |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------- |
-| Outlined card pressed container elevation | `md.comp.outlined-card.pressed.container.elevation` | `md.sys.elevation.level0` |
-
-**Pressed (ripple) / State layer**
-
-| Name                                      | Token                                               | Value                                      |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
-| Outlined card pressed state layer color   | `md.comp.outlined-card.pressed.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Outlined card pressed state layer opacity | `md.comp.outlined-card.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-
-**Pressed (ripple) / Outline**
-
-| Name                                | Token                                         | Value                          |
-| ----------------------------------- | --------------------------------------------- | ------------------------------ |
-| Outlined card pressed outline color | `md.comp.outlined-card.pressed.outline.color` | `md.sys.color.outline-variant` |
-
-**Dragged / Container**
-
-| Name                                      | Token                                               | Value                     |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------- |
-| Outlined card dragged container elevation | `md.comp.outlined-card.dragged.container.elevation` | `md.sys.elevation.level3` |
-
-**Dragged / State layer**
-
-| Name                                      | Token                                               | Value                                      |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
-| Outlined card dragged state layer color   | `md.comp.outlined-card.dragged.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Outlined card dragged state layer opacity | `md.comp.outlined-card.dragged.state-layer.opacity` | `md.sys.state.dragged.state-layer-opacity` |
-
-**Dragged / Outline**
-
-| Name                                | Token                                         | Value                          |
-| ----------------------------------- | --------------------------------------------- | ------------------------------ |
-| Outlined card dragged outline color | `md.comp.outlined-card.dragged.outline.color` | `md.sys.color.outline-variant` |
-
----
-
-## Responsive/Adaptive Design
-
-As cards scale to adapt to different window size classes, their position and alignment can change. Cards and their elements can align left, right, or center as the layout scales.
-
-![2 cards on mobile expand to 4 cards on tablet](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukkvy8-34.png?alt=media&token=92195d5b-d44d-434e-98d5-dbe6c60d798b=s0)
+As screen dimensions shift, the alignment and position of the Card adjust
 
 ### Ergonomics
 
-Adjust card layout to meet the ergonomic needs of large screens. A horizontally-oriented card in a compact window may become a larger, vertically-oriented card in an expanded window, with more space for images and text.
+Modify card arrangements to suit the ergonomic requirements of big displays. As an illustration, a card oriented horizontally at a compact breakpoint might transform into a bigger, vertically-oriented card at an expanded breakpoint, providing additional room for text and images on the larger screen.
 
-![Card sizes change from mobile to tablet](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuklb57-35.png?alt=media&token=888f14f9-99d5-4ab6-8dae-282257f1f47e=s0)
+![Card sizes change from mobile to tablet, with larger images in the tablet layout.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuklb57-35.png?alt=media)
+
+Modify the card layout to ensure that content stays the primary emphasis on large screens
 
 ### Visual presentation
 
-Allow components like lists, cards, and images to optimize space while filling the region suitable for a device breakpoint's ergonomic needs.
+Start by modifying spacing to change how content-focused components are displayed.
 
-![2 cards with optimized space: 1 narrow rectangle, 1 wide square](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukluzj-36.png?alt=media&token=ecf624d2-b9a0-4222-8159-044022c2bce0=s0)
+Enable images, cards, and lists to make the most of available area by occupying screen sections that align with the ergonomic requirements of a device breakpoint.
 
-![Same card with two different orientations and element positioning](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukmfqz-37.png?alt=media&token=b5f7ca2b-ac45-47fe-832f-0fe359568750=s0)
+![2 cards with optimized space: 1 narrow rectangle, 1 wide square.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukluzj-36.png?alt=media)
+
+For elements like images, lists, and cards, spacing is modified
+
+![2 examples of the same card: 1 vertical with an image at the top, 1 horizontal with an image on the left.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukmfqz-37.png?alt=media)
+
+A card shown in two distinct layouts and orientations as an example
 
 ### Column-based layouts
 
-On mobile, cards stretch to fill the full screen width. On larger screens with expanded window sizes, use multiple columns. Rearrange related cards into horizontal rows or carousels for better content organization.
+For mobile layouts, items like cards or lists expand to occupy the entire screen width while maintaining user experience and visual quality. Utilize several columns for content presentation when creating for an expanded breakpoint on large screens.
 
-![3 related cards in a carousel](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukn6ma-38.png?alt=media&token=98eabd10-f4cd-457d-a7fc-d4767ce3ef57=s0)
+Try not to stretch UI elements across the entire display. For bigger screens, organize sets of linked cards into carousels or horizontal rows to improve how content is structured.
+
+![3 related cards in a carousel.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukn6ma-38.png?alt=media)
+
+Employ several columns for content presentation when creating layouts for large screens
 
 ### Small screens
 
-On smaller screens (compact window size), consider swapping cards for lists, which display images and text in a more compact form. Ensure that controls, actions, and other component-specific elements are maintained.
+When using the compact breakpoint on tiny displays, you might replace cards with lists to show text and images in a tighter layout.
 
----
+Ensure you preserve actions, controls, and various elements specific to the component.
+
+[Video: Certain devices or user contexts require different components to meet platform expectations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwumrs3a-GM3-Components-Cards-Guidelines-4-v01.mp4?alt=media)
 
 ## Accessibility
 
-### Interaction model
+<!-- sources: accessibility (single-source) -->
 
-A card can be either a non-actionable container that holds actionable elements (buttons, links), or a directly actionable element with no nested actions. Avoid stacking actionable elements on an actionable surface.
+### Use cases
 
-![2 possible card interaction behaviors](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuobzmz-1.png?alt=media&token=43522d6c-0a33-4b98-8cf8-3e7db99cd337=s0)
+Assistive technology must enable users to perform these actions:
 
-1. Non-actionable card with buttons
-2. Directly actionable card with no buttons
+- Move through a card and its internal components
+- Receive the correct response according to the input variety described in [Interaction & style](https://m3.material.io/m3/pages/cards/accessibility#ce764d54-6b59-42db-807f-b3cb370eecdb)
 
-### Touch
+### Interaction & style
 
-Tapping a directly actionable card produces a ripple across the card as feedback. Non-actionable cards do not ripple.
+Either a card serves as a passive shell for links and buttons, or the entire component is interactive on its own. This prevents the layering of interactive parts. Do not put an action atop a surface that is already actionable.
 
-### Dragging and dismissing
+![2 possible card interaction behaviors.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuobzmz-1.png?alt=media)
 
-Any dragging and swiping interactions need a single-pointer alternative to meet accessibility standards. For example, tapping or pressing-and-holding should open a menu to change position in a list or delete the card.
+1. A card containing buttons that is not actionable
+2. A card that is actionable directly and lacks buttons
 
-![A menu over a card that doesn't totally obscure the card](https://lh3.googleusercontent.com/UtnmXzj_hGKzI5R_xHaZroWQFz8QVFP84FZQS0iNVQIeJqE0-5q6CQGAszShyOylV59mHPIT3kyfXHFxAmJ34OD3CcE0yO1anFh0UoEwXXo=s0)
+#### Touch
 
-Caution: Ensure that the menu doesn't cover the card.
+A touch ripple spreads over a card that a user taps to perform an action, providing visual feedback.
 
-### Cursor
+Cards without actions lack ripples.
 
-When a directly actionable card is hovered, the hover state provides a visual cue that the element is interactive. Non-actionable cards do not have a hover state. Clicking a directly actionable card produces a ripple.
+[Video: Touch: Tap](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuonrmp-GM3-Components-Cards-Accessibility-1-v01%203.21.14%E2%80%AFPM.mp4?alt=media)
 
-### Focus
+#### Dragging and dismissing
 
-All interactive elements of cards need a tab stop so they can be focused. Directly actionable cards are themselves tab stops. For non-actionable cards, the card itself is not a tab stop, but every actionable element within it is.
+A single-pointer option, such as picking identical tasks via a menu, is required for all swiping and dragging behaviors to satisfy Material accessibility rules. For instance, a menu for adjusting a card's list placement should appear when the user holds it down or taps it. This same menu might include a way to remove the card.
 
-![The focus areas of a card with interactive elements](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuodgu3-5.png?alt=media&token=3f2cf54f-c991-49bf-bf2a-447a25e2657a=s0)
+[Video: Use containers like bottom sheets or menus to show single-pointer options](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm6gok77f-Components-Cards-Accessibility-1-v01%20(1).mp4?alt=media>)
 
-![Card layouts can change on different devices](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuoeob6-6.png?alt=media&token=be7c42c2-1676-4bb7-a654-8bdfcc83691b=s0)
+Avoid putting menus over a card while it is in the draggable state. Should you need to, make sure the interaction remains possible.
+
+![A menu over a card that doesn't totally obscure the card.](https://lh3.googleusercontent.com/UtnmXzj_hGKzI5R_xHaZroWQFz8QVFP84FZQS0iNVQIeJqE0-5q6CQGAszShyOylV59mHPIT3kyfXHFxAmJ34OD3CcE0yO1anFh0UoEwXXo=s0)
+
+exclamation Caution Make sure the card is not obscured by the menu
+
+#### Cursor
+
+A visual signal indicates interactivity to users when they hover over a card that can be acted upon directly. Cards that are non-actionable lack this hover state.
+
+A ripple shows up to give feedback once a user clicks a directly actionable card.
+
+[Video: Cursor: Hover, Click](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuoolew-GM3-Components-Cards-Accessibility-2-v01%203.24.03%E2%80%AFPM.mp4?alt=media)
+
+#### Keyboard
+
+When navigating cards via the Tab key, a focus indicator surrounds interactive items. This signals visually to the user that the current element is selected and ready for interaction.
+
+Users may use **Tab** for moving through interactive card parts. When cards lack actionability, **Tab** jumps straight to the links or actionable buttons inside them.
+
+Pressing **Enter** or **Space** while a focused element or actionable card is active triggers an action or opens a secondary option, like a menu.
+
+Users can navigate menu items using **Arrow**, choose one via **Space** or **Enter**, or leave the menu by pressing **Tab**.
+
+[Video: Keyboard: Tab, Arrows](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuop9fg-GM3-Components-Cards-Accessibility-3-v01.mp4?alt=media)
 
 ### Keyboard navigation
 
-| Keys              | Actions                                                                                                                                                                                 |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tab**           | Move to the next actionable element. Directly actionable cards: move to next card container. Non-actionable cards with actionable elements: move to next actionable element within card |
-| **Space / Enter** | Confirm action                                                                                                                                                                          |
+| Keys | Actions |
+| --- | --- |
+| Tab | Shift focus to the following interactive item; for cards that are directly actionable: jump to the subsequent card container; for cards that are not actionable but contain interactive parts: shift to the next actionable element |
+| Space or Enter | Confirm action |
 
 ### Labeling elements
 
-Informative card contents are verbalized by screen readers when navigated to. Purely decorative images should be hidden from screen readers. All actionable elements must receive both screen reader and keyboard focus.
+Screen readers speak the descriptive data of a card during navigation. You should conceal images from screen readers if they serve only as decoration. Every actionable element needs to be reachable via keyboard focus and screen reader focus.
 
-Directly actionable cards can have the **button** or **link** role, depending on usage. Non-actionable cards are purely containers and do not need a role.
+Depending on their application, cards that are directly actionable may function as a **link** or a **button**.
 
-![Card elements annotated in screen reader tab order](https://lh3.googleusercontent.com/kRZc33v7W2dec-MuK-hHKuYiBNxg2bd94Nl5lLgVpvf6JgZqUcU41USNzujmZqRUy3FjNddyFflMj37GqpyDMartw2BuUumFsfwjSxepog_T=s0)
+Because cards that cannot be acted upon serve only as containers, a role is not required.
+
+![Card elements annotated in the order that a screen reader tabs through them.](https://lh3.googleusercontent.com/kRZc33v7W2dec-MuK-hHKuYiBNxg2bd94Nl5lLgVpvf6JgZqUcU41USNzujmZqRUy3FjNddyFflMj37GqpyDMartw2BuUumFsfwjSxepog_T=s0)
 
 1. Heading
 2. Image
@@ -731,12 +610,30 @@ Directly actionable cards can have the **button** or **link** role, depending on
 4. Primary button
 5. Secondary button
 
----
+## Focus
 
-## M2 to M3 Differences
+<!-- sources: accessibility (single-source) -->
 
-- **Color**: New color mappings and compatibility with dynamic color.
-- **Elevation**: Lower elevation and no shadow by default.
-- **Variants**: Three official card variants -- elevated, filled, and outlined.
+Every card element that is interactive must have a tab stop to allow focusing. Cards that are directly actionable serve as tab stops.
 
-![M3-style card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuimnd8-2.png?alt=media&token=c9ef2b3a-985a-487b-b521-de02ce44c8e0=s0)
+Cards that lack actions are not tab stops. Conversely, each actionable element within a card serves as a tab stop, ensuring they are all accessed prior to the focus moving to the following card.
+
+![The focus areas of a card with interactive elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuodgu3-5.png?alt=media)
+
+Cycle across every button within a card by pressing Tab
+
+![Cards forming a list on mobile and cards forming a gallery on tablet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuoeob6-6.png?alt=media)
+
+Depending on the device, Card layouts may vary
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- Color: Updated color associations and support for dynamic color
+- Elevation: Reduced elevation and a default lack of shadow
+- Variants: Three formal card variants – elevated , filled , and outlined
+
+![M3-style card](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuimnd8-2.png?alt=media)
+
+Revised variants, elevation, and colors are used for Cards

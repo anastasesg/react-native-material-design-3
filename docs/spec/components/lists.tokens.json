@@ -1,0 +1,3152 @@
+[
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item container color",
+    "token": "md.comp.list.list-item.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item segmented container color",
+    "token": "md.comp.list.list-item.segmented.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item label text color",
+    "token": "md.comp.list.list-item.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item supporting text color",
+    "token": "md.comp.list.list-item.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item overline color",
+    "token": "md.comp.list.list-item.overline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item divider color",
+    "token": "md.comp.list.divider.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item divider height",
+    "token": "md.comp.list.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item container height",
+    "token": "md.comp.list.list-item.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "One line list item container height",
+    "token": "md.comp.list.md.comp.list.list-item.one-line.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "Three lines list item container height",
+    "token": "md.comp.list.md.comp.list.list-item.three-line.container.height",
+    "value": "88dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "Two lines list item container height",
+    "token": "md.comp.list.md.comp.list.list-item.two-line.container.height",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item leading icon color",
+    "token": "md.comp.list.list-item.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item trailing icon color",
+    "token": "md.comp.list.list-item.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item unselected trailing icon color",
+    "token": "md.comp.list.list-item.unselected.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item trailing supporting text color",
+    "token": "md.comp.list.list-item.trailing-supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item leading avatar color",
+    "token": "md.comp.list.list-item.leading-avatar.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item leading avatar label color",
+    "token": "md.comp.list.list-item.leading-avatar-label.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item container elevation",
+    "token": "md.comp.list.list-item.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected container color",
+    "token": "md.comp.list.list-item.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected label text color",
+    "token": "md.comp.list.list-item.selected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected supporting text color",
+    "token": "md.comp.list.list-item.selected.supporting-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected trailing supporting text color",
+    "token": "md.comp.list.list-item.selected.trailing-supporting-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected leading icon color",
+    "token": "md.comp.list.list-item.selected.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected trailing icon color",
+    "token": "md.comp.list.list-item.selected.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected overline color",
+    "token": "md.comp.list.list-item.selected.overline.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled state layer color",
+    "token": "md.comp.list.list-item.disabled.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled state layer opacity",
+    "token": "md.comp.list.list-item.disabled.state-layer.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled label text color",
+    "token": "md.comp.list.list-item.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled label text opacity",
+    "token": "md.comp.list.list-item.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled supporting text color",
+    "token": "md.comp.list.list-item.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled supporting text opacity",
+    "token": "md.comp.list.list-item.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled overline color",
+    "token": "md.comp.list.list-item.disabled.overline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled overline opacity",
+    "token": "md.comp.list.list-item.disabled.overline.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled leading icon color",
+    "token": "md.comp.list.list-item.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled leading icon opacity",
+    "token": "md.comp.list.list-item.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled trailing icon color",
+    "token": "md.comp.list.list-item.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled trailing icon opacity",
+    "token": "md.comp.list.list-item.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled container color",
+    "token": "md.comp.list.list-item.selected.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled container opacity",
+    "token": "md.comp.list.list-item.selected.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled label text color",
+    "token": "md.comp.list.list-item.selected.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled label text opacity",
+    "token": "md.comp.list.list-item.selected.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled supporting text color",
+    "token": "md.comp.list.list-item.selected.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled supporting text opacity",
+    "token": "md.comp.list.list-item.selected.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing supporting text color",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing supporting text opacity",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled overline color",
+    "token": "md.comp.list.list-item.selected.disabled.overline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled overline opacity",
+    "token": "md.comp.list.list-item.selected.disabled.overline.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled state layer color",
+    "token": "md.comp.list.list-item.selected.disabled.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled state layer opacity",
+    "token": "md.comp.list.list-item.selected.disabled.state-layer.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled leading icon color",
+    "token": "md.comp.list.list-item.selected.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled leading icon opacity",
+    "token": "md.comp.list.list-item.selected.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing icon color",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing icon opacity",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover state layer color",
+    "token": "md.comp.list.list-item.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover state layer opacity",
+    "token": "md.comp.list.list-item.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover label text color",
+    "token": "md.comp.list.list-item.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover leading icon color",
+    "token": "md.comp.list.list-item.hover.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover trailing icon color",
+    "token": "md.comp.list.list-item.hover.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover state layer color",
+    "token": "md.comp.list.list-item.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover state layer opacity",
+    "token": "md.comp.list.list-item.selected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover label text color",
+    "token": "md.comp.list.list-item.selected.hover.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover leading icon color",
+    "token": "md.comp.list.list-item.selected.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover trailing icon color",
+    "token": "md.comp.list.list-item.selected.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus state layer color",
+    "token": "md.comp.list.list-item.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus state layer opacity",
+    "token": "md.comp.list.list-item.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus label text color",
+    "token": "md.comp.list.list-item.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus leading icon color",
+    "token": "md.comp.list.list-item.focus.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus trailing icon color",
+    "token": "md.comp.list.list-item.focus.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused / Focus indicator",
+    "name": "List list item focus indicator color",
+    "token": "md.comp.list.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused / Focus indicator",
+    "name": "List list item focus indicator thickness",
+    "token": "md.comp.list.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused / Focus indicator",
+    "name": "List list item focus indicator offset",
+    "token": "md.comp.list.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.inner-offset",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus state layer color",
+    "token": "md.comp.list.list-item.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus state layer opacity",
+    "token": "md.comp.list.list-item.selected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus label text color",
+    "token": "md.comp.list.list-item.selected.focus.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus leading icon color",
+    "token": "md.comp.list.list-item.selected.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus trailing icon color",
+    "token": "md.comp.list.list-item.selected.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed state layer color",
+    "token": "md.comp.list.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed state layer opacity",
+    "token": "md.comp.list.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed label text color",
+    "token": "md.comp.list.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed leading icon color",
+    "token": "md.comp.list.list-item.pressed.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed trailing icon color",
+    "token": "md.comp.list.list-item.pressed.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed state layer color",
+    "token": "md.comp.list.list-item.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed state layer opacity",
+    "token": "md.comp.list.list-item.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed label text color",
+    "token": "md.comp.list.list-item.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed trailing icon color",
+    "token": "md.comp.list.list-item.selected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed leading icon color",
+    "token": "md.comp.list.list-item.selected.pressed.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged container color",
+    "token": "md.comp.list.list-item.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged label text color",
+    "token": "md.comp.list.list-item.dragged.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged label text color",
+    "token": "md.comp.list.list-item.selected.dragged.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged state layer color",
+    "token": "md.comp.list.list-item.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged state layer opacity",
+    "token": "md.comp.list.list-item.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged state layer color",
+    "token": "md.comp.list.list-item.selected.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged state layer opacity",
+    "token": "md.comp.list.list-item.selected.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged leading icon color",
+    "token": "md.comp.list.list-item.dragged.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged leading icon color",
+    "token": "md.comp.list.list-item.selected.dragged.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged trailing icon color",
+    "token": "md.comp.list.list-item.dragged.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged trailing icon color",
+    "token": "md.comp.list.list-item.selected.dragged.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item leading space",
+    "token": "md.comp.list.list-item.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item trailing space",
+    "token": "md.comp.list.list-item.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item top space",
+    "token": "md.comp.list.list-item.top-space",
+    "value": "md.sys.measurement.space125",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item bottom space",
+    "token": "md.comp.list.list-item.bottom-space",
+    "value": "md.sys.measurement.space125",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item between space",
+    "token": "md.comp.list.list-item.between-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider leading space",
+    "token": "md.comp.list.divider.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider trailing space",
+    "token": "md.comp.list.divider.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider top space",
+    "token": "md.comp.list.divider.top-space",
+    "value": "md.sys.measurement.space0",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider bottom space",
+    "token": "md.comp.list.divider.bottom-space",
+    "value": "md.sys.measurement.space0",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List segment gap",
+    "token": "md.comp.list.segmented.gap",
+    "value": "md.sys.measurement.space25",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List container shape",
+    "token": "md.comp.list.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container shape",
+    "token": "md.comp.list.list-item.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container expressive shape",
+    "token": "md.comp.list.list-item.container.expressive.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container disabled expressive shape",
+    "token": "md.comp.list.list-item.disabled.container.expressive.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container hovered expressive shape",
+    "token": "md.comp.list.list-item.hovered.container.expressive.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container focused expressive shape",
+    "token": "md.comp.list.list-item.focused.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container pressed expressive shape",
+    "token": "md.comp.list.list-item.pressed.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container dragged expressive shape",
+    "token": "md.comp.list.list-item.dragged.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected expressive shape",
+    "token": "md.comp.list.list-item.selected.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected disabled expressive shape",
+    "token": "md.comp.list.list-item.selected.disabled.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected hovered expressive shape",
+    "token": "md.comp.list.list-item.selected.hovered.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected focsued expressive shape",
+    "token": "md.comp.list.list-item.selected.focused.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected pressed expressive shape",
+    "token": "md.comp.list.list-item.selected.pressed.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected dragged expressive shape",
+    "token": "md.comp.list.list-item.selected.dragged.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading avatar shape",
+    "token": "md.comp.list.list-item.leading-avatar.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading video shape",
+    "token": "md.comp.list.list-item.leading-video.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading image shape",
+    "token": "md.comp.list.list-item.leading-image.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading image expressive shape",
+    "token": "md.comp.list.list-item.leading-image.expressive.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item selected container shape",
+    "token": "md.comp.list.list-item.selected.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label type",
+    "token": "md.comp.list.list-item.leading-avatar-label.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar size",
+    "token": "md.comp.list.list-item.leading-avatar.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label font",
+    "token": "md.comp.list.list-item.leading-avatar-label.font",
+    "value": "md.sys.typescale.title-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label line height",
+    "token": "md.comp.list.list-item.leading-avatar-label.line-height",
+    "value": "md.sys.typescale.title-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label size",
+    "token": "md.comp.list.list-item.leading-avatar-label.size",
+    "value": "md.sys.typescale.title-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label tracking",
+    "token": "md.comp.list.list-item.leading-avatar-label.tracking",
+    "value": "md.sys.typescale.title-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label weight",
+    "token": "md.comp.list.list-item.leading-avatar-label.weight",
+    "value": "md.sys.typescale.title-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading icon size",
+    "token": "md.comp.list.list-item.leading-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading icon expressive size",
+    "token": "md.comp.list.list-item.leading-icon.expressive.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading image width",
+    "token": "md.comp.list.list-item.leading-image.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading image height",
+    "token": "md.comp.list.list-item.leading-image.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading video width",
+    "token": "md.comp.list.list-item.leading-video.width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item small leading video width",
+    "token": "md.comp.list.list-item.small.leading-video.width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item small leading video height",
+    "token": "md.comp.list.list-item.small.leading-video.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item large leading video width",
+    "token": "md.comp.list.list-item.large.leading-video.width",
+    "value": "114dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item large leading video height",
+    "token": "md.comp.list.list-item.large.leading-video.height",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "One line list item container height",
+    "token": "md.comp.list.list-item.one-line.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "Two lines list item container height",
+    "token": "md.comp.list.list-item.two-line.container.height",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "Three lines list item container height",
+    "token": "md.comp.list.list-item.three-line.container.height",
+    "value": "88dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing icon size",
+    "token": "md.comp.list.list-item.trailing-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing icon expressive size",
+    "token": "md.comp.list.list-item.trailing-icon.expressive.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text type",
+    "token": "md.comp.list.list-item.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text font",
+    "token": "md.comp.list.list-item.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text line height",
+    "token": "md.comp.list.list-item.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text size",
+    "token": "md.comp.list.list-item.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text tracking",
+    "token": "md.comp.list.list-item.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text weight",
+    "token": "md.comp.list.list-item.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text type",
+    "token": "md.comp.list.list-item.trailing-supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text font",
+    "token": "md.comp.list.list-item.trailing-supporting-text.font",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text line height",
+    "token": "md.comp.list.list-item.trailing-supporting-text.line-height",
+    "value": "md.sys.typescale.label-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text size",
+    "token": "md.comp.list.list-item.trailing-supporting-text.size",
+    "value": "md.sys.typescale.label-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text tracking",
+    "token": "md.comp.list.list-item.trailing-supporting-text.tracking",
+    "value": "md.sys.typescale.label-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text weight",
+    "token": "md.comp.list.list-item.trailing-supporting-text.weight",
+    "value": "md.sys.typescale.label-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text type",
+    "token": "md.comp.list.list-item.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text font",
+    "token": "md.comp.list.list-item.supporting-text.font",
+    "value": "md.sys.typescale.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text line height",
+    "token": "md.comp.list.list-item.supporting-text.line-height",
+    "value": "md.sys.typescale.body-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text size",
+    "token": "md.comp.list.list-item.supporting-text.size",
+    "value": "md.sys.typescale.body-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text tracking",
+    "token": "md.comp.list.list-item.supporting-text.tracking",
+    "value": "md.sys.typescale.body-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text weight",
+    "token": "md.comp.list.list-item.supporting-text.weight",
+    "value": "md.sys.typescale.body-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline type",
+    "token": "md.comp.list.list-item.overline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline font",
+    "token": "md.comp.list.list-item.overline.font",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline line height",
+    "token": "md.comp.list.list-item.overline.line-height",
+    "value": "md.sys.typescale.label-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline size",
+    "token": "md.comp.list.list-item.overline.size",
+    "value": "md.sys.typescale.label-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline tracking",
+    "token": "md.comp.list.list-item.overline.tracking",
+    "value": "md.sys.typescale.label-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline weight",
+    "token": "md.comp.list.list-item.overline.weight",
+    "value": "md.sys.typescale.label-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Color",
+    "element": null,
+    "name": "List expand expanded list item container color",
+    "token": "md.comp.list.expand.expanded.list-item.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Color",
+    "element": null,
+    "name": "List expand expanded list item segmented container color",
+    "token": "md.comp.list.expand.expanded.list-item.segmented.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Color",
+    "element": null,
+    "name": "List expand collapsed list item trailing icon container color",
+    "token": "md.comp.list.expand.collapsed.list-item.trailing-icon.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Color",
+    "element": null,
+    "name": "List expand collapsed list item trailing icon icon color",
+    "token": "md.comp.list.expand.collapsed.list-item.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Color",
+    "element": null,
+    "name": "List expand expanded list item trailing icon container color",
+    "token": "md.comp.list.expand.expanded.list-item.trailing-icon.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Color",
+    "element": null,
+    "name": "List expand expanded list item trailing icon icon color",
+    "token": "md.comp.list.expand.expanded.list-item.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Shape",
+    "element": null,
+    "name": "List expand container shape",
+    "token": "md.comp.list.expand.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Expand",
+    "state": "Shape",
+    "element": null,
+    "name": "List expand trailing icon shape",
+    "token": "md.comp.list.expand.trailing-icon.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item container color",
+    "token": "md.comp.list.list-item.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item segmented container color",
+    "token": "md.comp.list.list-item.segmented.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item label text color",
+    "token": "md.comp.list.list-item.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item supporting text color",
+    "token": "md.comp.list.list-item.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item overline color",
+    "token": "md.comp.list.list-item.overline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item divider color",
+    "token": "md.comp.list.divider.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item divider height",
+    "token": "md.comp.list.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item container height",
+    "token": "md.comp.list.list-item.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "One line list item container height",
+    "token": "md.comp.list.md.comp.list.list-item.one-line.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "Three lines list item container height",
+    "token": "md.comp.list.md.comp.list.list-item.three-line.container.height",
+    "value": "88dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "Two lines list item container height",
+    "token": "md.comp.list.md.comp.list.list-item.two-line.container.height",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item leading icon color",
+    "token": "md.comp.list.list-item.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item trailing icon color",
+    "token": "md.comp.list.list-item.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item unselected trailing icon color",
+    "token": "md.comp.list.list-item.unselected.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item trailing supporting text color",
+    "token": "md.comp.list.list-item.trailing-supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item leading avatar color",
+    "token": "md.comp.list.list-item.leading-avatar.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item leading avatar label color",
+    "token": "md.comp.list.list-item.leading-avatar-label.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled",
+    "name": "List list item container elevation",
+    "token": "md.comp.list.list-item.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected container color",
+    "token": "md.comp.list.list-item.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected label text color",
+    "token": "md.comp.list.list-item.selected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected supporting text color",
+    "token": "md.comp.list.list-item.selected.supporting-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected trailing supporting text color",
+    "token": "md.comp.list.list-item.selected.trailing-supporting-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected leading icon color",
+    "token": "md.comp.list.list-item.selected.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected trailing icon color",
+    "token": "md.comp.list.list-item.selected.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Enabled - Selected",
+    "name": "List list item selected overline color",
+    "token": "md.comp.list.list-item.selected.overline.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled state layer color",
+    "token": "md.comp.list.list-item.disabled.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled state layer opacity",
+    "token": "md.comp.list.list-item.disabled.state-layer.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled label text color",
+    "token": "md.comp.list.list-item.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled label text opacity",
+    "token": "md.comp.list.list-item.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled supporting text color",
+    "token": "md.comp.list.list-item.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled supporting text opacity",
+    "token": "md.comp.list.list-item.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled overline color",
+    "token": "md.comp.list.list-item.disabled.overline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled overline opacity",
+    "token": "md.comp.list.list-item.disabled.overline.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled leading icon color",
+    "token": "md.comp.list.list-item.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled leading icon opacity",
+    "token": "md.comp.list.list-item.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled trailing icon color",
+    "token": "md.comp.list.list-item.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled",
+    "name": "List list item disabled trailing icon opacity",
+    "token": "md.comp.list.list-item.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled container color",
+    "token": "md.comp.list.list-item.selected.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled container opacity",
+    "token": "md.comp.list.list-item.selected.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled label text color",
+    "token": "md.comp.list.list-item.selected.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled label text opacity",
+    "token": "md.comp.list.list-item.selected.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled supporting text color",
+    "token": "md.comp.list.list-item.selected.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled supporting text opacity",
+    "token": "md.comp.list.list-item.selected.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing supporting text color",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing supporting text opacity",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled overline color",
+    "token": "md.comp.list.list-item.selected.disabled.overline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled overline opacity",
+    "token": "md.comp.list.list-item.selected.disabled.overline.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled state layer color",
+    "token": "md.comp.list.list-item.selected.disabled.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled state layer opacity",
+    "token": "md.comp.list.list-item.selected.disabled.state-layer.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled leading icon color",
+    "token": "md.comp.list.list-item.selected.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled leading icon opacity",
+    "token": "md.comp.list.list-item.selected.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing icon color",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Disabled - Selected",
+    "name": "List list item selected disabled trailing icon opacity",
+    "token": "md.comp.list.list-item.selected.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover state layer color",
+    "token": "md.comp.list.list-item.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover state layer opacity",
+    "token": "md.comp.list.list-item.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover label text color",
+    "token": "md.comp.list.list-item.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover leading icon color",
+    "token": "md.comp.list.list-item.hover.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered",
+    "name": "List list item hover trailing icon color",
+    "token": "md.comp.list.list-item.hover.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover state layer color",
+    "token": "md.comp.list.list-item.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover state layer opacity",
+    "token": "md.comp.list.list-item.selected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover label text color",
+    "token": "md.comp.list.list-item.selected.hover.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover leading icon color",
+    "token": "md.comp.list.list-item.selected.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Hovered - Selected",
+    "name": "List list item selected hover trailing icon color",
+    "token": "md.comp.list.list-item.selected.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus state layer color",
+    "token": "md.comp.list.list-item.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus state layer opacity",
+    "token": "md.comp.list.list-item.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus label text color",
+    "token": "md.comp.list.list-item.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus leading icon color",
+    "token": "md.comp.list.list-item.focus.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused",
+    "name": "List list item focus trailing icon color",
+    "token": "md.comp.list.list-item.focus.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused / Focus indicator",
+    "name": "List list item focus indicator color",
+    "token": "md.comp.list.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused / Focus indicator",
+    "name": "List list item focus indicator thickness",
+    "token": "md.comp.list.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused / Focus indicator",
+    "name": "List list item focus indicator offset",
+    "token": "md.comp.list.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.inner-offset",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus state layer color",
+    "token": "md.comp.list.list-item.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus state layer opacity",
+    "token": "md.comp.list.list-item.selected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus label text color",
+    "token": "md.comp.list.list-item.selected.focus.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus leading icon color",
+    "token": "md.comp.list.list-item.selected.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Focused - Selected",
+    "name": "List list item selected focus trailing icon color",
+    "token": "md.comp.list.list-item.selected.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed state layer color",
+    "token": "md.comp.list.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed state layer opacity",
+    "token": "md.comp.list.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed label text color",
+    "token": "md.comp.list.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed leading icon color",
+    "token": "md.comp.list.list-item.pressed.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed (ripple)",
+    "name": "List list item pressed trailing icon color",
+    "token": "md.comp.list.list-item.pressed.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed state layer color",
+    "token": "md.comp.list.list-item.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed state layer opacity",
+    "token": "md.comp.list.list-item.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed label text color",
+    "token": "md.comp.list.list-item.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed trailing icon color",
+    "token": "md.comp.list.list-item.selected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Pressed - Selected",
+    "name": "List list item selected pressed leading icon color",
+    "token": "md.comp.list.list-item.selected.pressed.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged container color",
+    "token": "md.comp.list.list-item.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged label text color",
+    "token": "md.comp.list.list-item.dragged.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged label text color",
+    "token": "md.comp.list.list-item.selected.dragged.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged state layer color",
+    "token": "md.comp.list.list-item.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged state layer opacity",
+    "token": "md.comp.list.list-item.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged state layer color",
+    "token": "md.comp.list.list-item.selected.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged state layer opacity",
+    "token": "md.comp.list.list-item.selected.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged leading icon color",
+    "token": "md.comp.list.list-item.dragged.leading-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged leading icon color",
+    "token": "md.comp.list.list-item.selected.dragged.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item dragged trailing icon color",
+    "token": "md.comp.list.list-item.dragged.trailing-icon.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Color",
+    "element": "Dragged (baseline only)",
+    "name": "List list item selected dragged trailing icon color",
+    "token": "md.comp.list.list-item.selected.dragged.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item leading space",
+    "token": "md.comp.list.list-item.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item trailing space",
+    "token": "md.comp.list.list-item.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item top space",
+    "token": "md.comp.list.list-item.top-space",
+    "value": "md.sys.measurement.space125",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item bottom space",
+    "token": "md.comp.list.list-item.bottom-space",
+    "value": "md.sys.measurement.space125",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item between space",
+    "token": "md.comp.list.list-item.between-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider leading space",
+    "token": "md.comp.list.divider.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider trailing space",
+    "token": "md.comp.list.divider.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider top space",
+    "token": "md.comp.list.divider.top-space",
+    "value": "md.sys.measurement.space0",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List list item divider bottom space",
+    "token": "md.comp.list.divider.bottom-space",
+    "value": "md.sys.measurement.space0",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Spacing",
+    "element": null,
+    "name": "List segment gap",
+    "token": "md.comp.list.segmented.gap",
+    "value": "md.sys.measurement.space25",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List container shape",
+    "token": "md.comp.list.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container shape",
+    "token": "md.comp.list.list-item.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container expressive shape",
+    "token": "md.comp.list.list-item.container.expressive.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container disabled expressive shape",
+    "token": "md.comp.list.list-item.disabled.container.expressive.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container hovered expressive shape",
+    "token": "md.comp.list.list-item.hovered.container.expressive.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container focused expressive shape",
+    "token": "md.comp.list.list-item.focused.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container pressed expressive shape",
+    "token": "md.comp.list.list-item.pressed.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container dragged expressive shape",
+    "token": "md.comp.list.list-item.dragged.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected expressive shape",
+    "token": "md.comp.list.list-item.selected.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected disabled expressive shape",
+    "token": "md.comp.list.list-item.selected.disabled.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected hovered expressive shape",
+    "token": "md.comp.list.list-item.selected.hovered.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected focsued expressive shape",
+    "token": "md.comp.list.list-item.selected.focused.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected pressed expressive shape",
+    "token": "md.comp.list.list-item.selected.pressed.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item container selected dragged expressive shape",
+    "token": "md.comp.list.list-item.selected.dragged.container.expressive.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading avatar shape",
+    "token": "md.comp.list.list-item.leading-avatar.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading video shape",
+    "token": "md.comp.list.list-item.leading-video.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading image shape",
+    "token": "md.comp.list.list-item.leading-image.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item leading image expressive shape",
+    "token": "md.comp.list.list-item.leading-image.expressive.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "List list item selected container shape",
+    "token": "md.comp.list.list-item.selected.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label type",
+    "token": "md.comp.list.list-item.leading-avatar-label.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar size",
+    "token": "md.comp.list.list-item.leading-avatar.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label font",
+    "token": "md.comp.list.list-item.leading-avatar-label.font",
+    "value": "md.sys.typescale.title-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label line height",
+    "token": "md.comp.list.list-item.leading-avatar-label.line-height",
+    "value": "md.sys.typescale.title-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label size",
+    "token": "md.comp.list.list-item.leading-avatar-label.size",
+    "value": "md.sys.typescale.title-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label tracking",
+    "token": "md.comp.list.list-item.leading-avatar-label.tracking",
+    "value": "md.sys.typescale.title-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading avatar label weight",
+    "token": "md.comp.list.list-item.leading-avatar-label.weight",
+    "value": "md.sys.typescale.title-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading icon size",
+    "token": "md.comp.list.list-item.leading-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading icon expressive size",
+    "token": "md.comp.list.list-item.leading-icon.expressive.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading image width",
+    "token": "md.comp.list.list-item.leading-image.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading image height",
+    "token": "md.comp.list.list-item.leading-image.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item leading video width",
+    "token": "md.comp.list.list-item.leading-video.width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item small leading video width",
+    "token": "md.comp.list.list-item.small.leading-video.width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item small leading video height",
+    "token": "md.comp.list.list-item.small.leading-video.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item large leading video width",
+    "token": "md.comp.list.list-item.large.leading-video.width",
+    "value": "114dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item large leading video height",
+    "token": "md.comp.list.list-item.large.leading-video.height",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "One line list item container height",
+    "token": "md.comp.list.list-item.one-line.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "Two lines list item container height",
+    "token": "md.comp.list.list-item.two-line.container.height",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "Three lines list item container height",
+    "token": "md.comp.list.list-item.three-line.container.height",
+    "value": "88dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing icon size",
+    "token": "md.comp.list.list-item.trailing-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing icon expressive size",
+    "token": "md.comp.list.list-item.trailing-icon.expressive.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text type",
+    "token": "md.comp.list.list-item.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text font",
+    "token": "md.comp.list.list-item.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text line height",
+    "token": "md.comp.list.list-item.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text size",
+    "token": "md.comp.list.list-item.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text tracking",
+    "token": "md.comp.list.list-item.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item label text weight",
+    "token": "md.comp.list.list-item.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text type",
+    "token": "md.comp.list.list-item.trailing-supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text font",
+    "token": "md.comp.list.list-item.trailing-supporting-text.font",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text line height",
+    "token": "md.comp.list.list-item.trailing-supporting-text.line-height",
+    "value": "md.sys.typescale.label-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text size",
+    "token": "md.comp.list.list-item.trailing-supporting-text.size",
+    "value": "md.sys.typescale.label-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text tracking",
+    "token": "md.comp.list.list-item.trailing-supporting-text.tracking",
+    "value": "md.sys.typescale.label-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item trailing supporting text weight",
+    "token": "md.comp.list.list-item.trailing-supporting-text.weight",
+    "value": "md.sys.typescale.label-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text type",
+    "token": "md.comp.list.list-item.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text font",
+    "token": "md.comp.list.list-item.supporting-text.font",
+    "value": "md.sys.typescale.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text line height",
+    "token": "md.comp.list.list-item.supporting-text.line-height",
+    "value": "md.sys.typescale.body-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text size",
+    "token": "md.comp.list.list-item.supporting-text.size",
+    "value": "md.sys.typescale.body-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text tracking",
+    "token": "md.comp.list.list-item.supporting-text.tracking",
+    "value": "md.sys.typescale.body-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item supporting text weight",
+    "token": "md.comp.list.list-item.supporting-text.weight",
+    "value": "md.sys.typescale.body-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline type",
+    "token": "md.comp.list.list-item.overline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline font",
+    "token": "md.comp.list.list-item.overline.font",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline line height",
+    "token": "md.comp.list.list-item.overline.line-height",
+    "value": "md.sys.typescale.label-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline size",
+    "token": "md.comp.list.list-item.overline.size",
+    "value": "md.sys.typescale.label-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline tracking",
+    "token": "md.comp.list.list-item.overline.tracking",
+    "value": "md.sys.typescale.label-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "List - Common",
+    "state": "Size and typography",
+    "element": null,
+    "name": "List list item overline weight",
+    "token": "md.comp.list.list-item.overline.weight",
+    "value": "md.sys.typescale.label-small.weight",
+    "deprecated": false
+  }
+]

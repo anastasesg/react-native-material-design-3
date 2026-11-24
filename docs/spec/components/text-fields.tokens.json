@@ -1,0 +1,1559 @@
+[
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled text field container color",
+    "token": "md.comp.filled-text-field.container.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled text field container height",
+    "token": "md.comp.filled-text-field.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled text field container shape",
+    "token": "md.comp.filled-text-field.container.shape",
+    "value": "md.sys.shape.corner.extra-small.top",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text color",
+    "token": "md.comp.filled-text-field.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text font",
+    "token": "md.comp.filled-text-field.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text line height",
+    "token": "md.comp.filled-text-field.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text size",
+    "token": "md.comp.filled-text-field.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text weight",
+    "token": "md.comp.filled-text-field.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text tracking",
+    "token": "md.comp.filled-text-field.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text type",
+    "token": "md.comp.filled-text-field.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text populated line height",
+    "token": "md.comp.filled-text-field.label-text.populated.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled text field label text populated size",
+    "token": "md.comp.filled-text-field.label-text.populated.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Filled text field leading icon color",
+    "token": "md.comp.filled-text-field.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Filled text field leading icon size",
+    "token": "md.comp.filled-text-field.leading-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Filled text field trailing icon color",
+    "token": "md.comp.filled-text-field.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Filled text field trailing icon size",
+    "token": "md.comp.filled-text-field.trailing-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Filled text field active indicator height",
+    "token": "md.comp.filled-text-field.active-indicator.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Filled text field active indicator color",
+    "token": "md.comp.filled-text-field.active-indicator.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text type",
+    "token": "md.comp.filled-text-field.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text color",
+    "token": "md.comp.filled-text-field.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text font",
+    "token": "md.comp.filled-text-field.supporting-text.font",
+    "value": "md.sys.typescale.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text line height",
+    "token": "md.comp.filled-text-field.supporting-text.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text size",
+    "token": "md.comp.filled-text-field.supporting-text.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text weight",
+    "token": "md.comp.filled-text-field.supporting-text.weight",
+    "value": "md.sys.typescale.body-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Filled text field supporting text tracking",
+    "token": "md.comp.filled-text-field.supporting-text.tracking",
+    "value": "md.sys.typescale.body-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text color",
+    "token": "md.comp.filled-text-field.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text font",
+    "token": "md.comp.filled-text-field.input-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text line height",
+    "token": "md.comp.filled-text-field.input-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text size",
+    "token": "md.comp.filled-text-field.input-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text weight",
+    "token": "md.comp.filled-text-field.input-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text tracking",
+    "token": "md.comp.filled-text-field.input-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text type",
+    "token": "md.comp.filled-text-field.input-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text prefix color",
+    "token": "md.comp.filled-text-field.input-text.prefix.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text suffix color",
+    "token": "md.comp.filled-text-field.input-text.suffix.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Filled text field input text placeholder color",
+    "token": "md.comp.filled-text-field.input-text.placeholder.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Enabled",
+    "element": "Caret",
+    "name": "Filled text field caret color",
+    "token": "md.comp.filled-text-field.caret.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled text field disabled container color",
+    "token": "md.comp.filled-text-field.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled text field disabled container opacity",
+    "token": "md.comp.filled-text-field.disabled.container.opacity",
+    "value": "0.04",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filled text field disabled label text color",
+    "token": "md.comp.filled-text-field.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filled text field disabled label text opacity",
+    "token": "md.comp.filled-text-field.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Filled text field disabled leading icon color",
+    "token": "md.comp.filled-text-field.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Filled text field disabled leading icon opacity",
+    "token": "md.comp.filled-text-field.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Filled text field disabled trailing icon color",
+    "token": "md.comp.filled-text-field.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Filled text field disabled trailing icon opacity",
+    "token": "md.comp.filled-text-field.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Supporting text",
+    "name": "Filled text field disabled supporting text color",
+    "token": "md.comp.filled-text-field.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Supporting text",
+    "name": "Filled text field disabled supporting text opacity",
+    "token": "md.comp.filled-text-field.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Input text",
+    "name": "Filled text field disabled input text color",
+    "token": "md.comp.filled-text-field.disabled.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Input text",
+    "name": "Filled text field disabled input text opacity",
+    "token": "md.comp.filled-text-field.disabled.input-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Active indicator",
+    "name": "Filled text field disabled active indicator height",
+    "token": "md.comp.filled-text-field.disabled.active-indicator.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Active indicator",
+    "name": "Filled text field disabled active indicator color",
+    "token": "md.comp.filled-text-field.disabled.active-indicator.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Disabled",
+    "element": "Active indicator",
+    "name": "Filled text field disabled active indicator opacity",
+    "token": "md.comp.filled-text-field.disabled.active-indicator.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Filled text field hover label text color",
+    "token": "md.comp.filled-text-field.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled text field hover state layer color",
+    "token": "md.comp.filled-text-field.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled text field hover state layer opacity",
+    "token": "md.comp.filled-text-field.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Leading icon",
+    "name": "Filled text field hover leading icon color",
+    "token": "md.comp.filled-text-field.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Trailing icon",
+    "name": "Filled text field hover trailing icon color",
+    "token": "md.comp.filled-text-field.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Input text",
+    "name": "Filled text field hover input text color",
+    "token": "md.comp.filled-text-field.hover.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Supporting text",
+    "name": "Filled text field hover supporting text color",
+    "token": "md.comp.filled-text-field.hover.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Active indicator",
+    "name": "Filled text field hover active indicator height",
+    "token": "md.comp.filled-text-field.hover.active-indicator.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Hovered",
+    "element": "Active indicator",
+    "name": "Filled text field hover active indicator color",
+    "token": "md.comp.filled-text-field.hover.active-indicator.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Filled text field focus label text color",
+    "token": "md.comp.filled-text-field.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Leading icon",
+    "name": "Filled text field focus leading icon color",
+    "token": "md.comp.filled-text-field.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Trailing icon",
+    "name": "Filled text field focus trailing icon color",
+    "token": "md.comp.filled-text-field.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Input text",
+    "name": "Filled text field focus input text color",
+    "token": "md.comp.filled-text-field.focus.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Supporting text",
+    "name": "Filled text field focus supporting text color",
+    "token": "md.comp.filled-text-field.focus.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Active indicator",
+    "name": "Filled text field focus active indicator height",
+    "token": "md.comp.filled-text-field.focus.active-indicator.height",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Active indicator",
+    "name": "Filled text field focus active indicator color",
+    "token": "md.comp.filled-text-field.focus.active-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Focused",
+    "element": "Active indicator",
+    "name": "Filled text field focus active indicator thickness",
+    "token": "md.comp.filled-text-field.focus.active-indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": null,
+    "name": "Filled text field error active indicator color",
+    "token": "md.comp.filled-text-field.error.active-indicator.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": null,
+    "name": "Filled text field error label text color",
+    "token": "md.comp.filled-text-field.error.label-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": null,
+    "name": "Filled text field error input text color",
+    "token": "md.comp.filled-text-field.error.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": null,
+    "name": "Filled text field error supporting text color",
+    "token": "md.comp.filled-text-field.error.supporting-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": null,
+    "name": "Filled text field error leading icon color",
+    "token": "md.comp.filled-text-field.error.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": null,
+    "name": "Filled text field error trailing icon color",
+    "token": "md.comp.filled-text-field.error.trailing-icon.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus active indicator color",
+    "token": "md.comp.filled-text-field.error.focus.active-indicator.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus label text color",
+    "token": "md.comp.filled-text-field.error.focus.label-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus input text color",
+    "token": "md.comp.filled-text-field.error.focus.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus supporting text color",
+    "token": "md.comp.filled-text-field.error.focus.supporting-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus leading icon color",
+    "token": "md.comp.filled-text-field.error.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus trailing icon color",
+    "token": "md.comp.filled-text-field.error.focus.trailing-icon.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Filled text field error focus caret color",
+    "token": "md.comp.filled-text-field.error.focus.caret.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover active indicator color",
+    "token": "md.comp.filled-text-field.error.hover.active-indicator.color",
+    "value": "md.sys.color.on-error-container",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover label text color",
+    "token": "md.comp.filled-text-field.error.hover.label-text.color",
+    "value": "md.sys.color.on-error-container",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover input text color",
+    "token": "md.comp.filled-text-field.error.hover.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover supporting text color",
+    "token": "md.comp.filled-text-field.error.hover.supporting-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover leading icon color",
+    "token": "md.comp.filled-text-field.error.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover trailing icon color",
+    "token": "md.comp.filled-text-field.error.hover.trailing-icon.color",
+    "value": "md.sys.color.on-error-container",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover state layer color",
+    "token": "md.comp.filled-text-field.error.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Filled",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Filled text field error hover state layer opacity",
+    "token": "md.comp.filled-text-field.error.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined text field container height",
+    "token": "md.comp.outlined-text-field.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined text field container shape",
+    "token": "md.comp.outlined-text-field.container.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined text field outline width",
+    "token": "md.comp.outlined-text-field.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined text field outline color",
+    "token": "md.comp.outlined-text-field.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text color",
+    "token": "md.comp.outlined-text-field.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text font",
+    "token": "md.comp.outlined-text-field.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text line height",
+    "token": "md.comp.outlined-text-field.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text size",
+    "token": "md.comp.outlined-text-field.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text weight",
+    "token": "md.comp.outlined-text-field.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text tracking",
+    "token": "md.comp.outlined-text-field.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text type",
+    "token": "md.comp.outlined-text-field.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text populated line height",
+    "token": "md.comp.outlined-text-field.label-text.populated.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined text field label text populated size",
+    "token": "md.comp.outlined-text-field.label-text.populated.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Outlined text field leading icon color",
+    "token": "md.comp.outlined-text-field.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Outlined text field leading icon size",
+    "token": "md.comp.outlined-text-field.leading-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Outlined text field trailing icon color",
+    "token": "md.comp.outlined-text-field.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Outlined text field trailing icon size",
+    "token": "md.comp.outlined-text-field.trailing-icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text color",
+    "token": "md.comp.outlined-text-field.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text font",
+    "token": "md.comp.outlined-text-field.supporting-text.font",
+    "value": "md.sys.typescale.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text line height",
+    "token": "md.comp.outlined-text-field.supporting-text.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text size",
+    "token": "md.comp.outlined-text-field.supporting-text.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text weight",
+    "token": "md.comp.outlined-text-field.supporting-text.weight",
+    "value": "md.sys.typescale.body-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text tracking",
+    "token": "md.comp.outlined-text-field.supporting-text.tracking",
+    "value": "md.sys.typescale.body-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Outlined text field supporting text type",
+    "token": "md.comp.outlined-text-field.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text color",
+    "token": "md.comp.outlined-text-field.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text font",
+    "token": "md.comp.outlined-text-field.input-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text line height",
+    "token": "md.comp.outlined-text-field.input-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text size",
+    "token": "md.comp.outlined-text-field.input-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text weight",
+    "token": "md.comp.outlined-text-field.input-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text tracking",
+    "token": "md.comp.outlined-text-field.input-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text type",
+    "token": "md.comp.outlined-text-field.input-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text suffix color",
+    "token": "md.comp.outlined-text-field.input-text.suffix.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text prefix color",
+    "token": "md.comp.outlined-text-field.input-text.prefix.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Input text",
+    "name": "Outlined text field input text placeholder color",
+    "token": "md.comp.outlined-text-field.input-text.placeholder.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Caret",
+    "name": "Outlined text field caret color",
+    "token": "md.comp.outlined-text-field.caret.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Enabled",
+    "element": "Caret",
+    "name": "Outlined text field error focus caret color",
+    "token": "md.comp.outlined-text-field.error.focus.caret.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Outlined text field disabled label text color",
+    "token": "md.comp.outlined-text-field.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Outlined text field disabled label text opacity",
+    "token": "md.comp.outlined-text-field.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Outlined text field disabled leading icon color",
+    "token": "md.comp.outlined-text-field.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Outlined text field disabled leading icon opacity",
+    "token": "md.comp.outlined-text-field.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Outlined text field disabled trailing-icon color",
+    "token": "md.comp.outlined-text-field.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Outlined text field disabled trailing-icon opacity",
+    "token": "md.comp.outlined-text-field.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined text field disabled outline width",
+    "token": "md.comp.outlined-text-field.disabled.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined text field disabled outline color",
+    "token": "md.comp.outlined-text-field.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined text field disabled outline opacity",
+    "token": "md.comp.outlined-text-field.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Supporting text",
+    "name": "Outlined text field disabled supporting text color",
+    "token": "md.comp.outlined-text-field.disabled.supporting-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Supporting text",
+    "name": "Outlined text field disabled supporting text opacity",
+    "token": "md.comp.outlined-text-field.disabled.supporting-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Input text",
+    "name": "Outlined text field disabled input text color",
+    "token": "md.comp.outlined-text-field.disabled.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Disabled",
+    "element": "Input text",
+    "name": "Outlined text field disabled input text opacity",
+    "token": "md.comp.outlined-text-field.disabled.input-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Outlined text field hover label text color",
+    "token": "md.comp.outlined-text-field.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Leading icon",
+    "name": "Outlined text field hover leading icon color",
+    "token": "md.comp.outlined-text-field.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Trailing icon",
+    "name": "Outlined text field hover trailing icon color",
+    "token": "md.comp.outlined-text-field.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Outline",
+    "name": "Outlined text field hover outline width",
+    "token": "md.comp.outlined-text-field.hover.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Outline",
+    "name": "Outlined text field hover outline color",
+    "token": "md.comp.outlined-text-field.hover.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Input text",
+    "name": "Outlined text field hover input text color",
+    "token": "md.comp.outlined-text-field.hover.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Hovered",
+    "element": "Supporting text",
+    "name": "Outlined text field hover supporting text color",
+    "token": "md.comp.outlined-text-field.hover.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Outlined text field focus label text color",
+    "token": "md.comp.outlined-text-field.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Leading icon",
+    "name": "Outlined text field focus leading icon color",
+    "token": "md.comp.outlined-text-field.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Trailing icon",
+    "name": "Outlined text field focus trailing icon color",
+    "token": "md.comp.outlined-text-field.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Outline",
+    "name": "Outlined text field focus outline width",
+    "token": "md.comp.outlined-text-field.focus.outline.width",
+    "value": "3dp",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Outline",
+    "name": "Outlined text field focus outline color",
+    "token": "md.comp.outlined-text-field.focus.outline.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Input text",
+    "name": "Outlined text field focus input text color",
+    "token": "md.comp.outlined-text-field.focus.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Supporting text",
+    "name": "Outlined text field focus supporting text color",
+    "token": "md.comp.outlined-text-field.focus.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined text field focus indicator color",
+    "token": "md.comp.outlined-text-field.focus.indicator.outline.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined text field focus indicator color - error",
+    "token": "md.comp.outlined-text-field.error.focus.indicator.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined text field focus indicator thickness",
+    "token": "md.comp.outlined-text-field.focus.indicator.outline.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": null,
+    "name": "Outlined text field error outline color",
+    "token": "md.comp.outlined-text-field.error.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": null,
+    "name": "Outlined text field error label text color",
+    "token": "md.comp.outlined-text-field.error.label-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": null,
+    "name": "Outlined text field error input text color",
+    "token": "md.comp.outlined-text-field.error.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": null,
+    "name": "Outlined text field error supporting text color",
+    "token": "md.comp.outlined-text-field.error.supporting-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": null,
+    "name": "Outlined text field error leading icon color",
+    "token": "md.comp.outlined-text-field.error.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": null,
+    "name": "Outlined text field error trailing icon color",
+    "token": "md.comp.outlined-text-field.error.trailing-icon.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Outlined text field error focus outline color",
+    "token": "md.comp.outlined-text-field.error.focus.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Outlined text field error focus label text color",
+    "token": "md.comp.outlined-text-field.error.focus.label-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Outlined text field error focus input text color",
+    "token": "md.comp.outlined-text-field.error.focus.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Outlined text field error focus supporting text color",
+    "token": "md.comp.outlined-text-field.error.focus.supporting-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Outlined text field error focus leading icon color",
+    "token": "md.comp.outlined-text-field.error.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Focus",
+    "name": "Outlined text field error focus trailing icon color",
+    "token": "md.comp.outlined-text-field.error.focus.trailing-icon.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Outlined text field error hover outline color",
+    "token": "md.comp.outlined-text-field.error.hover.outline.color",
+    "value": "md.sys.color.on-error-container",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Outlined text field error hover label text color",
+    "token": "md.comp.outlined-text-field.error.hover.label-text.color",
+    "value": "md.sys.color.on-error-container",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Outlined text field error hover input text color",
+    "token": "md.comp.outlined-text-field.error.hover.input-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Outlined text field error hover supporting text color",
+    "token": "md.comp.outlined-text-field.error.hover.supporting-text.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Outlined text field error hover leading icon color",
+    "token": "md.comp.outlined-text-field.error.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Text field - Outlined",
+    "state": "Error",
+    "element": "Hover",
+    "name": "Outlined text field error hover trailing icon color",
+    "token": "md.comp.outlined-text-field.error.hover.trailing-icon.color",
+    "value": "md.sys.color.on-error-container",
+    "deprecated": false
+  }
+]

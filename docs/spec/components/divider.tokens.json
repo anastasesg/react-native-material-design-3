@@ -1,0 +1,20 @@
+[
+  {
+    "set": "Divider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Divider thickness",
+    "token": "md.comp.divider.thickness",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Divider",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Divider color",
+    "token": "md.comp.divider.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  }
+]

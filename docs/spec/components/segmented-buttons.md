@@ -1,314 +1,299 @@
-# Segmented Buttons — M3 Component Reference
-
-> Segmented buttons help people select options, switch views, or sort elements.
-
-Sources: [Overview](https://m3.material.io/components/segmented-buttons/overview) · [Specs](https://m3.material.io/components/segmented-buttons/specs) · [Guidelines](https://m3.material.io/components/segmented-buttons/guidelines) · [Accessibility](https://m3.material.io/components/segmented-buttons/accessibility)
-
-> **Note:** Segmented buttons are no longer recommended in the M3 Expressive update. Use the [connected button group](https://m3.material.io/m3/pages/button-groups/overview/) instead, which offers the same functionality with an updated visual design.
-
+---
+name: segmented-buttons
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in segmented-buttons.rewrites.json
+sources:
+  - page: components/segmented-buttons/overview.md
+    url: https://m3.material.io/components/segmented-buttons/overview
+    lastmod: 2026-09-16
+  - page: components/segmented-buttons/guidelines.md
+    url: https://m3.material.io/components/segmented-buttons/guidelines
+    lastmod: 2026-09-16
+  - page: components/segmented-buttons/specs.md
+    url: https://m3.material.io/components/segmented-buttons/specs
+    lastmod: 2026-09-16
+  - page: components/segmented-buttons/accessibility.md
+    url: https://m3.material.io/components/segmented-buttons/accessibility
+    lastmod: 2026-09-16
 ---
 
-## Variants
+# Segmented buttons
 
-![Two variants of segmented buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7qvais-1.png?alt=media&token=52a09b72-85ab-4f14-93a4-0738235fef83=s0)
+Sources: [Overview](https://m3.material.io/components/segmented-buttons/overview) · [Guidelines](https://m3.material.io/components/segmented-buttons/guidelines) · [Specs](https://m3.material.io/components/segmented-buttons/specs) · [Accessibility](https://m3.material.io/components/segmented-buttons/accessibility)
 
-1. **Single-select** — Only one segment can be selected at a time. Behaves like radio buttons.
-2. **Multi-select** — Any number of segments can be selected simultaneously. Behaves like checkboxes.
+Contents:
 
-![Side by side view of single and multi-select segmented buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7mz9ev-3.png?alt=media&token=6ac60657-7e18-4b03-81cb-23e97d4596c0=s0)
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Anatomy
+- Single-select
+- Multi-select
+- Usage
+- Placement
+- Behavior
+- Measurements
+- Color
+- Tokens
+- Interaction states
+- Accessibility
+- M2 to M3 differences
 
-1. Single-select: only one segment selected at a time
-2. Multi-select: multiple segments may be selected concurrently
+## Overview
 
----
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
 
-## Anatomy
+Users can utilize Segmented buttons to choose between alternatives, change their perspective, or organize items.
 
-![Diagram of segmented button indicating 5 parts of its anatomy](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7n59nt-4.png?alt=media&token=42169c2e-9e9e-45a1-b3a7-44b5354fcddd=s0)
+> ★ **Note:** Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the [connected button group](https://m3.material.io/m3/pages/button-groups/overview/) instead, which has mostly the same functionality but with an updated visual design.
 
-1. **Segment** — an individual selectable section within the group
-2. **Container** — the outer wrapper with fully rounded corners (uses `md.sys.shape.corner.full`)
-3. **Icon** (optional) — can serve as the label by itself or appear alongside text
-4. **Label text** (optional) — short, descriptive text for each segment
-5. **Selected icon** — a checkmark that appears on selected segments
+- Icons, text labels, or a combination of both may be used in Segmented buttons
+- Available in two versions: multi-select and single-select
+- Apply these for basic selections of two to five options (opt for chips when choices are complex or more numerous)
 
-![Specs anatomy diagram](https://lh3.googleusercontent.com/C6AHlXtNzhGMs8gghgCKSba6mwIpYO0fiDnecohrFF3YJraSvBsQL-eXZnCvQJIU9AqRNgtrrvetX0I4UXwI1JyPxy4_rLYmSlkmsr73D_o=s0)
+![Two variants of segmented buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7qvais-1.png?alt=media)
+
+1. Single-select segmented button
+2. Multi-select segmented button
+
+![Two types of segmented buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7mlxdq-1.png?alt=media)
+
+1. Single-select
+2. Multi-select
+
+![Diagram of segmented button indicating 3 parts of its anatomy.](https://lh3.googleusercontent.com/C6AHlXtNzhGMs8gghgCKSba6mwIpYO0fiDnecohrFF3YJraSvBsQL-eXZnCvQJIU9AqRNgtrrvetX0I4UXwI1JyPxy4_rLYmSlkmsr73D_o=s0)
 
 1. Container
 2. Icon (optional for unselected state)
 3. Label text
 
----
+## Availability & resources
 
-## Usage & When to Use
+<!-- sources: overview (single-source) -->
 
-Segmented buttons let users choose from a small set of options, switch between views, or sort elements. They can contain icons, label text, or both.
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/SegmentedButton-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/segmented-button) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md#toggle-button) | Available |
+|  | Web | Unavailable |
 
-- Use for simple choices between **2 to 5 items**
-- For more items or complex choices, use **chips** instead
-- **Single-select** — choose one option from a set (e.g., beverage size selector)
-- **Multi-select** — filter or toggle multiple options (e.g., price range filter); selection is not required, and the user may select all, some, or none
+## M3 Expressive update
 
-![A segmented button for switching between restaurants and bar options](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7mnnk2-2.png?alt=media&token=0621a46b-ddcb-4ee9-b3de-b1b7be908b9d=s0)
+<!-- sources: overview (single-source) -->
 
-### Single-select example
+**May 2025**
 
-![Beverage size selector using single-select segmented button](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7puwq3-16.png?alt=media&token=523ecc2f-a2df-4442-8e24-cf65c64c83d7=s0)
+Avoid using the segmented button. Instead, employ the [connected button group](https://m3.material.io/m3/pages/button-groups/overview/). [Further details regarding M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
-A single-select segmented button for choosing beverage size — only one option can be active.
+## Anatomy
 
-### Multi-select example
+<!-- sources: guidelines (single-source) -->
 
-![Restaurant price range filter using multi-select segmented button](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pvpf7-17.png?alt=media&token=3aa4f45c-50e9-4de0-a6c1-6325df4a89a1=s0)
+![Diagram of segmented button indicating 5 parts of its anatomy](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7n59nt-4.png?alt=media)
 
-A multi-select segmented button for filtering restaurants by price range.
-
-### When NOT to use
-
-| Scenario                        | Use instead       |
-| ------------------------------- | ----------------- |
-| More than 5 choices             | Chips             |
-| Complex or hierarchical options | Chips or dropdown |
-
----
-
-## Sub-elements
+1. Segment
+2. Container
+3. Icon (optional)
+4. Label text (optional)
+5. Selected icon
 
 ### Segments
 
-Segmented buttons support 2 to 5 segments. Each segment is clearly divided and contains label text, an icon, or both.
+Between 2 and 5 segments may be used in Segmented buttons. Every segment is distinct and holds an icon, label text, or a combination of the two.
 
-![Segmented buttons with 2 to 5 segments](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7nap4m-5.png?alt=media&token=0561fbc5-65b2-4d96-a0de-8f4ec03c3431=s0)
+![Side by side view of segmented buttons each with additional segment starting from 2 to 5](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7nap4m-5.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7ngd39-6_do.png?alt=media&token=17b77bb9-147e-4b1a-b0fb-8e4ea445e7a0=s0" /><br/><b>Do:</b> Use 2 to 5 segments</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7o4u2i-7_dont.png?alt=media&token=75e065ae-9d24-4a76-9261-7db3988ff869=s0" /><br/><b>Don't:</b> Use more than five segments. If you need more choices, use chips.</td>
-</tr></table>
+Segmented buttons, whether multi-select or single-select, may contain between two and 5 segments.
+
+![Mobile UI of data usage screen with segmented button](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7ngd39-6_do.png?alt=media)
+
+✓ **Do:** For picking among two to 5 options, Segmented buttons are the ideal choice
+
+![Incorrect use of segmented button with 6 segments](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7o4u2i-7_dont.png?alt=media)
+
+✗ **Don’t:** Avoid putting more than five segments inside one segmented button. Keep options limited. When you need more than five choices, think about employing a different component, like chips.
 
 ### Container
 
-The container has fully rounded corners by default, consistent with other M3 buttons.
+Segmented buttons, similar to standard buttons, feature completely circular corners as their default state.
 
-![Segmented button with fully rounded corners](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7o7un8-8.png?alt=media&token=0ccf0509-584f-437c-8a5f-dbfb97aae0ed=s0)
+![Close up detail of segmented button with fully rounded corners](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7o7un8-8.png?alt=media)
+
+Corners of Segmented buttons are completely rounded
 
 ### Icons
 
-Icons may be used as labels by themselves or alongside text. When used without label text, each icon must clearly communicate the option it represents.
+Text can accompany icons, or icons can function as standalone labels.
 
-![Segmented buttons with different icon and label text configurations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7okkk9-9.png?alt=media&token=b185e6ab-2a5e-4d29-9989-52b66176df7b=s0)
+When no label text accompanies an icon, that icon needs to convey its intended option unambiguously.
+
+![Side by side view of segmented buttons with different configurations of icons and label text](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7okkk9-9.png?alt=media)
+
+Icons may be part of Segmented buttons
 
 ### Label text
 
-Labels should be short and concise. If a label is too long for its segment, consider using an icon-only approach.
+Keep labels brief and concise. When a label exceeds the space of its segment, think about employing only an icon.
 
-![Music app with short segment labels](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7omu8a-10.png?alt=media&token=a0044742-6660-4d12-b7eb-c168a9e4ea3a=s0)
+![Mobile UI of music app showing a segmented button with options for music, albums, podcasts](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7omu8a-10.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pqz1e-11_do.png?alt=media&token=5f954b64-e2d8-4fef-a0a5-e56c9fba0bd3=s0" /><br/><b>Do:</b> Keep labels short and consistent in length</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7prory-12_dont.png?alt=media&token=72743d41-4ba5-48b8-a3eb-0c386ab4ac66=s0" /><br/><b>Don't:</b> Allow segments to wrap onto a new line</td>
-</tr></table>
+Keep labels brief and easy to understand
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7psieh-13_do.png?alt=media&token=30b7bff6-d892-4765-93c8-a4712aaf1cd3=s0" /><br/><b>Do:</b> Use consistent label types across all segments</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7ptzzf-15_dont.png?alt=media&token=bbfbde3d-e104-4cd8-9aae-6a7e3aed50e9=s0" /><br/><b>Don't:</b> Mix icon-only labels with text labels — pick one type and use it throughout</td>
-</tr></table>
+![Segmented button with options for day, week, month](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pqz1e-11_do.png?alt=media)
 
-![Icons can replace text labels but must clearly convey meaning](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pt9gl-14_caution.png?alt=media&token=94a71ac1-5be5-4376-8f8e-8eac93aa3f1b=s0)
+✓ **Do:** Ensure labels remain brief and uniform in size
 
-**Caution:** Icons can be used in place of labels, but they must clearly communicate their meaning.
+![Segmented button with 4 segments. 3 are next to each other. The 4th is wrapped on a new line.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7prory-12_dont.png?alt=media)
 
----
+✗ **Don’t:** Avoid letting segments break across multiple lines
+
+![Segmented button with text labels reading day, week, month](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7psieh-13_do.png?alt=media)
+
+✓ **Do:** Maintain uniformity across label types
+
+![Segmented button with icons only labels for walking, transit, driving](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pt9gl-14_caution.png?alt=media)
+
+Caution Icons may substitute for labels, provided that their intent is conveyed explicitly.
+
+![Segmented button with 2 icon only options indicating favorite and bookmark and 3rd option with text label reading recent](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7ptzzf-15_dont.png?alt=media)
+
+✗ **Don’t:** Refrain from combining text labels and icon-only labels. Pick a single label style and apply it to every segment.
+
+## Single-select
+
+<!-- sources: guidelines (single-source) -->
+
+Pick one item from a group, toggle different views, or organize content using a single-select segmented button with a maximum of five options.
+
+As an illustration, employ a single-select segmented button for picking one option from several sizes, like this beverage size selector.
+
+![Mobile UI for ecommerce app with segmented button with 3 beverage size options](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7puwq3-16.png?alt=media)
+
+A segmented button with single select for picking beverage size
+
+## Multi-select
+
+<!-- sources: guidelines (single-source) -->
+
+For sorting or picking between two and five choices, employ a multi-select segmented button. In contrast to single-select, picking is optional, allowing a person to choose none, all, or any number of the options simultaneously.
+
+As an illustration, multi-select segmented buttons might help a user filter price ranges while they search for a restaurant.
+
+![Mobile UI for ecommerce app with multi-select segmented button with 4 price range options ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pvpf7-17.png?alt=media)
+
+A segmented button with multi-select for sorting restaurant search results
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+Users can utilize Segmented buttons to choose between alternatives, change their perspective, or organize items.
+
+![A segmented button for switching between restaurants and bar options. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7mnnk2-2.png?alt=media)
+
+Use a segmented button to toggle between bar and restaurant views
+
+Segmented buttons come in 2 variants:
+
+1. Single-select
+2. Multi-select
+
+![Side by side view of single and multi-select segmented buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7mz9ev-3.png?alt=media)
+
+1. Only 1 segment is permitted to be active in a single-select segmented button
+2. A multi-select segmented button allows for several segments to be active
 
 ## Placement
 
-Segmented buttons should have adequate margins from the edge of the viewport or frame. On larger screens, set a maximum width for the button group so it doesn't stretch across the entire screen — excessive padding within segments reduces usability.
+<!-- sources: guidelines (single-source) -->
 
-![Segmented buttons with proper margins](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pwh9i-18.png?alt=media&token=cd37d565-662f-48b9-b036-57fdce8f001d=s0)
+Ensure that Segmented buttons maintain sufficient spacing relative to the frame or viewport boundary.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pxu9q-18-a_do.png?alt=media&token=4c28374e-4793-49c8-9988-4c8ebdc009d7=s0" /><br/><b>Do:</b> Set a maximum width for segments on larger screens</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pyzy1-18-b_dont.png?alt=media&token=d6675cb8-414c-4214-a099-1643383404b9=s0" /><br/><b>Don't:</b> Let segmented buttons span the full width of larger screens</td>
-</tr></table>
+For expansive displays, apply a limit to the padding of every button segment to prevent the group from spanning the entire screen.
 
-Segmented buttons can be placed on other components such as bottom sheets or full-screen dialogs.
+![Mobile UI with 2-segment segmented button and 4-segment segmented button each with same margins to the viewport edge.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pwh9i-18.png?alt=media)
 
-![Segmented button in a bottom sheet](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q0vrm-19.png?alt=media&token=f3152999-f72c-4cfd-9c6b-b095bd997085=s0)
+✓ **Do:** Provide sufficient margin room. Ensure the button container does not touch the viewport boundary.
 
----
+![Game store UI with a segmented button the proper width](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pxu9q-18-a_do.png?alt=media)
+
+✓ **Do:** To maintain usability when screens are larger, apply a maximum padding inside the segments
+
+![Game store UI with a segmented button improperly spanning the entire width of the screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7pyzy1-18-b_dont.png?alt=media)
+
+✗ **Don’t:** Avoid letting segmented buttons stretch across the entire width of panes or larger screens. Because this creates excessive padding around the segment label, the button's usability decreases.
+
+Other components, including full-screen dialogs or bottom sheets, may house Segmented buttons.
+
+![Mobile UI with segmented button in bottom sheet](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q0vrm-19.png?alt=media)
+
+Position a segmented button within a bottom sheet
 
 ## Behavior
 
-When a segment uses both an icon and label text, the icon is replaced by a checkmark upon selection. This provides a clear visual indicator of the selected state beyond just the color change.
+<!-- sources: guidelines (single-source) -->
 
----
+For segmented buttons featuring both label text and icons, the checkmark icon takes the place of the icon label once a segment is selected.
+
+[Video: Icons become checkmarks when selected in buttons that also use label text](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmq6a9huq-GM3%20-%20Buttons%20-%20Segmented%20Buttons%20-%20Guidelines%2001%20-%20IA%20-%20v02.mp4?alt=media)
 
 ## Measurements
 
-![Measurement diagram showing padding, container size, and target size](https://lh3.googleusercontent.com/xh0BqQ8B5Up0FqznJ5EqnpnpDEViXlKO8kUloyeCQ_NAquc5OCy0GjIwaU8wONO9x20Vah5cCnua4zuYTWF7UhAVD3HUTyUT_c0wjtz-aMg=s0)
+<!-- sources: specs (single-source) -->
+
+![Diagram indicating layout values, paddings, and target size for segmented buttons](https://lh3.googleusercontent.com/0shX8UYtu_19Pa79pXEjmEc2GW6UOTINXPAw9K9HoaRUWiUqDJsLbSBiPTvL3Nd315qjZapICkjO0AaTXM93Vx9H_0EOocZddx1YsbmzG38_=s0)
 
 1. Padding and container size
 2. Target size
 
-| Attribute                | Value                                        |
-| ------------------------ | -------------------------------------------- |
-| Container width          | Dynamic based on labels                      |
-| Segment width            | Container width / total segments (e.g., 1/3) |
-| Height                   | 40dp                                         |
-| Outline width            | 1dp                                          |
-| Label alignment          | Center                                       |
-| Left/right padding       | Min 12dp                                     |
-| Padding between elements | 8dp                                          |
-| Target size              | 48dp                                         |
+| Attribute                | Value                                           |
+| ------------------------ | ----------------------------------------------- |
+| Container width          | Dynamic based on labels                         |
+| Segment width            | Container width / total segments (Example: 1/3) |
+| Height                   | 40dp                                            |
+| Outline width            | 1dp                                             |
+| Label alignment          | Center                                          |
+| Left/right padding       | Min 12dp                                        |
+| Padding between elements | 8dp                                             |
+| Target size              | 48dp                                            |
 
 ### Density
 
-Density reduces height for denser UIs where space is limited. Each density step removes 4dp from the height.
+For UIs with restricted space, Density is an option. This setting affects only the height.
 
-![Four density levels for segmented buttons](https://lh3.googleusercontent.com/gaOReQpJgFqk-nmLLFHu7hpIFV9BQ6hqnVt8oSC0ZsgpMaeDzc9y-FIcDnkTciniAxMCpPfWD4RMFaEsz33-jSVweXp8mTxgiiL1tPiAATSUWw=s0)
+![Side by side view of segmented buttons with 4 different density heights](https://lh3.googleusercontent.com/gaOReQpJgFqk-nmLLFHu7hpIFV9BQ6hqnVt8oSC0ZsgpMaeDzc9y-FIcDnkTciniAxMCpPfWD4RMFaEsz33-jSVweXp8mTxgiiL1tPiAATSUWw=s0)
 
----
+A 4dp reduction in height occurs with every decrease in density
 
-## Color Tokens
+## Color
 
-![Color role diagram for segmented buttons](https://lh3.googleusercontent.com/YDundjWkMlYTm9ZC1RERNdV1PS0i86yel8Qe8OjWM7OEoMRC2frzBJzmqAywQu1BSW2eAP2ITtJk4A5aKZTS8GtaMqkR4uipO8VZMqGvMzAg=s0)
+<!-- sources: specs (single-source) -->
+
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
+
+![Diagram of segmented button indicating its color mappings](https://lh3.googleusercontent.com/YDundjWkMlYTm9ZC1RERNdV1PS0i86yel8Qe8OjWM7OEoMRC2frzBJzmqAywQu1BSW2eAP2ITtJk4A5aKZTS8GtaMqkR4uipO8VZMqGvMzAg=s0)
 
 1. On surface
 2. Outline
 3. Secondary container
 4. On secondary container
 
-### Enabled / Container
+## Tokens
 
-| Element                  | Token                                                        | Value                              |
-| ------------------------ | ------------------------------------------------------------ | ---------------------------------- |
-| Outline color            | `md.comp.outlined-segmented-button.outline.color`            | `md.sys.color.outline`             |
-| Outline width            | `md.comp.outlined-segmented-button.outline.width`            | 1dp                                |
-| Container height         | `md.comp.outlined-segmented-button.container.height`         | 40dp                               |
-| Selected container color | `md.comp.outlined-segmented-button.selected.container.color` | `md.sys.color.secondary-container` |
-| Shape                    | `md.comp.outlined-segmented-button.shape`                    | `md.sys.shape.corner.full`         |
+Moved to `segmented-buttons.tokens.json`. Query it with `bash scripts/spec.sh tokens segmented-buttons`.
 
-### Enabled / Label text
+## Interaction states
 
-| Element                     | Token                                                           | Value                                      |
-| --------------------------- | --------------------------------------------------------------- | ------------------------------------------ |
-| Unselected label text color | `md.comp.outlined-segmented-button.unselected.label-text.color` | `md.sys.color.on-surface`                  |
-| Selected label text color   | `md.comp.outlined-segmented-button.selected.label-text.color`   | `md.sys.color.on-secondary-container`      |
-| Font                        | `md.comp.outlined-segmented-button.label-text.font`             | `md.sys.typescale.label-large.font`        |
-| Line height                 | `md.comp.outlined-segmented-button.label-text.line-height`      | `md.sys.typescale.label-large.line-height` |
-| Size                        | `md.comp.outlined-segmented-button.label-text.size`             | `md.sys.typescale.label-large.size`        |
-| Tracking                    | `md.comp.outlined-segmented-button.label-text.tracking`         | `md.sys.typescale.label-large.tracking`    |
-| Weight                      | `md.comp.outlined-segmented-button.label-text.weight`           | `md.sys.typescale.label-large.weight`      |
+<!-- sources: specs (single-source) -->
 
-### Enabled / Icon
-
-| Element               | Token                                                               | Value                                 |
-| --------------------- | ------------------------------------------------------------------- | ------------------------------------- |
-| Unselected icon color | `md.comp.outlined-segmented-button.unselected.with-icon.icon.color` | `md.sys.color.on-surface`             |
-| Selected icon color   | `md.comp.outlined-segmented-button.selected.with-icon.icon.color`   | `md.sys.color.on-secondary-container` |
-| Icon size             | `md.comp.outlined-segmented-button.with-icon.icon.size`             | 18dp                                  |
-
-### Disabled / Container
-
-| Element         | Token                                                        | Value                     |
-| --------------- | ------------------------------------------------------------ | ------------------------- |
-| Outline color   | `md.comp.outlined-segmented-button.disabled.outline.color`   | `md.sys.color.on-surface` |
-| Outline opacity | `md.comp.outlined-segmented-button.disabled.outline.opacity` | 0.12                      |
-
-### Disabled / Label text
-
-| Element            | Token                                                           | Value                     |
-| ------------------ | --------------------------------------------------------------- | ------------------------- |
-| Label text color   | `md.comp.outlined-segmented-button.disabled.label-text.color`   | `md.sys.color.on-surface` |
-| Label text opacity | `md.comp.outlined-segmented-button.disabled.label-text.opacity` | 0.38                      |
-
-### Disabled / Icon
-
-| Element      | Token                                                     | Value                     |
-| ------------ | --------------------------------------------------------- | ------------------------- |
-| Icon color   | `md.comp.outlined-segmented-button.disabled.icon.color`   | `md.sys.color.on-surface` |
-| Icon opacity | `md.comp.outlined-segmented-button.disabled.icon.opacity` | 0.38                      |
-
-### Hovered / Label text
-
-| Element                     | Token                                                                 | Value                                 |
-| --------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
-| Unselected label text color | `md.comp.outlined-segmented-button.unselected.hover.label-text.color` | `md.sys.color.on-surface`             |
-| Selected label text color   | `md.comp.outlined-segmented-button.selected.hover.label-text.color`   | `md.sys.color.on-secondary-container` |
-
-### Hovered / State layer
-
-| Element                      | Token                                                                  | Value                                    |
-| ---------------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
-| Unselected state layer color | `md.comp.outlined-segmented-button.unselected.hover.state-layer.color` | `md.sys.color.on-surface`                |
-| Selected state layer color   | `md.comp.outlined-segmented-button.selected.hover.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| State layer opacity          | `md.comp.outlined-segmented-button.hover.state-layer.opacity`          | `md.sys.state.hover.state-layer-opacity` |
-
-### Hovered / Icon
-
-| Element               | Token                                                           | Value                                 |
-| --------------------- | --------------------------------------------------------------- | ------------------------------------- |
-| Unselected icon color | `md.comp.outlined-segmented-button.unselected.hover.icon.color` | `md.sys.color.on-surface`             |
-| Selected icon color   | `md.comp.outlined-segmented-button.selected.hover.icon.color`   | `md.sys.color.on-secondary-container` |
-
-### Focused / Focus indicator
-
-| Element                   | Token                                                              | Value                                       |
-| ------------------------- | ------------------------------------------------------------------ | ------------------------------------------- |
-| Focus indicator color     | `md.comp.outlined-segmented-button.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Focus indicator thickness | `md.comp.outlined-segmented-button.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Focus indicator offset    | `md.comp.outlined-segmented-button.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.outer-offset` |
-
-### Focused / Label text
-
-| Element                     | Token                                                                 | Value                                 |
-| --------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
-| Unselected label text color | `md.comp.outlined-segmented-button.unselected.focus.label-text.color` | `md.sys.color.on-surface`             |
-| Selected label text color   | `md.comp.outlined-segmented-button.selected.focus.label-text.color`   | `md.sys.color.on-secondary-container` |
-
-### Focused / State layer
-
-| Element                      | Token                                                                  | Value                                    |
-| ---------------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
-| Unselected state layer color | `md.comp.outlined-segmented-button.unselected.focus.state-layer.color` | `md.sys.color.on-surface`                |
-| Selected state layer color   | `md.comp.outlined-segmented-button.selected.focus.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| State layer opacity          | `md.comp.outlined-segmented-button.focus.state-layer.opacity`          | `md.sys.state.focus.state-layer-opacity` |
-
-### Focused / Icon
-
-| Element               | Token                                                           | Value                                 |
-| --------------------- | --------------------------------------------------------------- | ------------------------------------- |
-| Unselected icon color | `md.comp.outlined-segmented-button.unselected.focus.icon.color` | `md.sys.color.on-surface`             |
-| Selected icon color   | `md.comp.outlined-segmented-button.selected.focus.icon.color`   | `md.sys.color.on-secondary-container` |
-
-### Pressed / Label text
-
-| Element                     | Token                                                                   | Value                                 |
-| --------------------------- | ----------------------------------------------------------------------- | ------------------------------------- |
-| Unselected label text color | `md.comp.outlined-segmented-button.unselected.pressed.label-text.color` | `md.sys.color.on-surface`             |
-| Selected label text color   | `md.comp.outlined-segmented-button.selected.pressed.label-text.color`   | `md.sys.color.on-secondary-container` |
-
-### Pressed / State layer
-
-| Element                      | Token                                                                    | Value                                    |
-| ---------------------------- | ------------------------------------------------------------------------ | ---------------------------------------- |
-| Unselected state layer color | `md.comp.outlined-segmented-button.unselected.pressed.state-layer.color` | `md.sys.color.on-surface`                |
-| Selected state layer color   | `md.comp.outlined-segmented-button.selected.pressed.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| State layer opacity          | `md.comp.outlined-segmented-button.pressed.state-layer.opacity`          | `md.sys.state.focus.state-layer-opacity` |
-
-### Pressed / Icon
-
-| Element               | Token                                                             | Value                                 |
-| --------------------- | ----------------------------------------------------------------- | ------------------------------------- |
-| Unselected icon color | `md.comp.outlined-segmented-button.unselected.pressed.icon.color` | `md.sys.color.on-surface`             |
-| Selected icon color   | `md.comp.outlined-segmented-button.selected.pressed.icon.color`   | `md.sys.color.on-secondary-container` |
-
----
-
-## Interaction States
+To convey the current condition of an interactive element or component, visual representations called states are employed. [Read further on interaction states](https://m3.material.io/m3/pages/interaction-states/overview)
 
 ### Unselected
 
-![Five unselected states for segmented buttons](https://lh3.googleusercontent.com/-uNJiGxEkqwavKi0rqCcQ6_NTV7HdAQ9_eZ9b40fw_6Ij00V60BU3iLu88EgzvFUO0prwPdmKRKoc6KiuVmTZLUTsStYc8PArd4Y2C6G6ts=s0)
+![Side by side view of segmented buttons with 5 unselected states.](https://lh3.googleusercontent.com/-uNJiGxEkqwavKi0rqCcQ6_NTV7HdAQ9_eZ9b40fw_6Ij00V60BU3iLu88EgzvFUO0prwPdmKRKoc6KiuVmTZLUTsStYc8PArd4Y2C6G6ts=s0)
 
 1. Enabled
 2. Disabled
@@ -318,87 +303,107 @@ Density reduces height for denser UIs where space is limited. Each density step 
 
 ### Selected
 
-![Four selected states for segmented buttons](https://lh3.googleusercontent.com/PMYMRAaXu4kiEdyI_9iuWFzh9CDRnmy7VqZ7H34w8Y2jeJy0KUUZekkTUR35ISHPJxnChOXSeLwkG2VHsL8vT3CayNNfqNbNr1ptUwhBbG4=s0)
+![Side by side view of segmented buttons with 4 selected states.](https://lh3.googleusercontent.com/PMYMRAaXu4kiEdyI_9iuWFzh9CDRnmy7VqZ7H34w8Y2jeJy0KUUZekkTUR35ISHPJxnChOXSeLwkG2VHsL8vT3CayNNfqNbNr1ptUwhBbG4=s0)
 
 1. Selected
 2. Hovered on selected
 3. Focused on selected
 4. Pressed on selected
 
----
-
 ## Accessibility
 
-### Keyboard Navigation
+<!-- sources: accessibility (single-source) -->
 
-| Key            | Action (single-select)                 | Action (multi-select)                                       |
-| -------------- | -------------------------------------- | ----------------------------------------------------------- |
-| Tab            | Focus lands on next enabled segment    | Focus lands on next enabled segment                         |
-| Space or Enter | Select or unselect the focused segment | Select/unselect the focused segment; can select all or none |
+### Use cases
 
-![Keyboard navigation for segmented buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q4935-1.png?alt=media&token=99802213-76ba-4f6a-8e7b-ea8daf0b2bc3=s0)
+People must have the capacity to:
 
-### Labeling
+- Use assistive tech to find and trigger segmented buttons
+- Grasp the result of picking any segment
 
-- **Text labels:** The accessibility label comes directly from the visible label text (e.g., "Relevance", "Distance")
-- **Icon-only labels:** The accessibility label should describe the action the icon represents (e.g., "Inexpensive" for a single currency symbol)
-- **Single-select:** Use `Radiogroup` role — only one option can be selected at a time
-- **Multi-select:** Use `Checkbox` role — multiple options can be selected
+#### Interaction & style
 
-![Accessibility label matching visible text](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7qcq3h-5.png?alt=media&token=24534d45-c04c-46d9-a747-04aeeefd11ff=s0)
+To move via keyboard, use **Tab** to reach the button, then use arrow keys to cycle through the separate segments.
 
-![Checkbox role for multi-select segmented buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7qpwe0-6.png?alt=media&token=a73ad3f4-0a14-4075-b015-dbe86ef3ec0f=s0)
+When using single-select segments, the focused segment is toggled by pressing **Enter** or **Space**.
 
-### Color Contrast
+When using multi-select segments, **Space** or **Enter** shall:
 
-The outline must have at least a **3:1 contrast ratio** with the background surface to clearly distinguish each segment. Selection is indicated by both a checkmark icon and a color change — color must never be the only indicator of selection state.
+- Pick a segment that is not selected
+- Choose every segment
+- Deselect a segment that is selected
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q6k39-2_do.png?alt=media&token=15790494-3f50-40ef-990b-7dde7e714d61=s0" /><br/><b>Do:</b> Outline with surface contrast of at least 3:1</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q87p2-3_dont.png?alt=media&token=f935fbc2-5a75-4d24-91a3-ed026030dd63=s0" /><br/><b>Don't:</b> Outline contrast less than 3:1</td>
-</tr></table>
+![Tab moves the focus through segments of a segmented button.  Space or enter selects and unselects segments.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q4935-1.png?alt=media)
 
-### Initial Focus
+Move between segments using Tab, then employ Enter or Space for selecting and deselecting
 
-Focus starts on the first segment (leftmost in LTR languages, rightmost in RTL). For both single-select and multi-select, the first segment receives focus regardless of the current selection state.
+#### Color contrast
 
-![Initial focus direction for LTR and RTL languages](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q9t4x-4.png?alt=media&token=df0560b5-2880-402a-a0ad-ae84c4e2e2c1=s0)
+Because segmented buttons group related elements, the outline must maintain a contrast ratio of at least 3:1 against the surface or background. This ensures every button is clearly identifiable.
 
-### Density
+To indicate selection, employ a color shift along with a checkmark icon. Avoid relying solely on color for this purpose.
 
-Ensure touch targets remain at least 48dp even when using density reduction. Each density step removes 4dp from the container height but the touch target area must still be met.
+![The outline of segmented buttons on the surface passes the minimum contrast of 3:1.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q6k39-2_do.png?alt=media)
 
----
+✓ **Do:** Ensure the outline has a surface contrast of 3:1 or more
 
-## M2 → M3 Differences
+![The outline of segmented buttons on the surface fails the minimum contrast of 3:1.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q87p2-3_dont.png?alt=media)
 
-| Aspect     | M2                    | M3                                       |
-| ---------- | --------------------- | ---------------------------------------- |
-| Name       | Toggle buttons        | Segmented buttons                        |
-| Variants   | None (single type)    | Single-select and multi-select           |
-| Shape      | Small corner radius   | Fully rounded corners                    |
-| Height     | Shorter               | 40dp                                     |
-| Typography | ALL CAPS labels       | Sentence case labels                     |
-| Color      | Static color mappings | Dynamic color with `secondary-container` |
-| Selection  | No check icon         | Optional check icon for selected state   |
+✗ **Don’t:** Avoid using a contrast outline for the segmented button that is below 3:1
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fl20oj7ju-example.png?alt=media&token=9a695831-7fd8-4af8-ad34-b16a30ee5e32=s0" /><br/>M2: Small corner radius, ALL CAPS labels</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7ruslm-4.png?alt=media&token=f5efc802-2c9c-4a7d-98f6-1e92ef9b4c76=s0" /><br/>M3: Fully rounded corners, sentence case, new color mappings</td>
-</tr></table>
+#### Initial focus
 
-![M3 container height of 40dp](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhr0fyz-2.png?alt=media&token=246e78a8-1e67-45c6-a7b7-552681fce036=s0)
+The initial focus is placed on the first segment. This is the segment furthest to the right or furthest to the left, based on the language direction.
 
-## M3 Expressive Update
+The initial segment receives focus for both multi-select and single select, no matter the selection state.
 
-As of May 2025, segmented buttons are **no longer recommended**. The [connected button group](https://m3.material.io/m3/pages/button-groups/overview/) replaces them with the same functionality and an updated visual design.
+![Segmented button focus starts on the left for left-to-right languages and on the right for right-to-left languages.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7q9t4x-4.png?alt=media)
 
-## Availability & Resources
+For languages read from left to right, focus starts on the left; for those read from right to left, it starts on the right.
 
-| Type           | Resource                                                                                                                              | Status      |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Design         | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460)                                                        | Available   |
-| Implementation | [Flutter](https://api.flutter.dev/flutter/material/SegmentedButton-class.html)                                                        | Available   |
-|                | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/segmented-button)                                       | Available   |
-|                | [MDC-Android](https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md#toggle-button) | Available   |
-|                | Web                                                                                                                                   | Unavailable |
+#### Keyboard navigation
+
+| Keys           | Actions                           |
+| -------------- | --------------------------------- |
+| Tab            | Navigate between buttons          |
+| Arrow keys     | Move within the component         |
+| Space or Enter | Trigger the button that has focus |
+
+#### Labeling elements
+
+Visible text like **Relevance** or **Distance** provides the accessibility label for a segmented button. When a segmented button uses icons instead of text, the accessibility label explains the button's intended action, such as **Inexpensive** for a single currency symbol.
+
+![The the text and accessibility role for the left-most section of a segmented button following “sort by” is  is “relevance.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7qcq3h-5.png?alt=media)
+
+The text label is identical to the segmented button label
+
+Segmented buttons for single selection function as radio buttons, meaning a user picks just one choice. Its label is **Radiogroup**.
+
+Buttons with multi-select functionality act as checkboxes, allowing the selection of several options. Their label is **Checkbox**.
+
+![Selected price range segmented buttons range from $ to $$$$. The accessibility label of the $ button is “inexpensive.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7qpwe0-6.png?alt=media)
+
+Checkbox is the role assigned to the multi-select segmented button
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- **Color:** Updated color associations and support for dynamic color
+- **Icons:** A check icon may be used to show a selected state
+- **Layout:** A container height of 40dp, which is taller
+- **Name and variants:** Toggle buttons was the former name for Segmented buttons. Two official variants exist now: multi-select and single-select.
+- **Shape:** Corners that are fully rounded
+- **Typography:** Sentence case is used for labels rather than all caps
+
+![Diagram indicating the fully rounded corner radius of a segmented button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwhr0fyz-2.png?alt=media)
+
+A container height of 40dp is now used for Segmented buttons
+
+![Segmented buttons with M2 color mappings, all caps text labels, boxy shape, and shorter height.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fl20oj7ju-example.png?alt=media)
+
+M2: Label text was capitalized and the corner radius was small for Segmented buttons
+
+![Segmented buttons with M3 color mappings, sentence case text labels, fully round shape, and taller height.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flw7ruslm-4.png?alt=media)
+
+M3: New color mappings, varied height, sentence-case text, and completely rounded corners characterize Segmented buttons

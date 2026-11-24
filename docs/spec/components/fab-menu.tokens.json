@@ -1,0 +1,1055 @@
+[
+  {
+    "set": "FAB menu - Common",
+    "state": "Close button",
+    "element": null,
+    "name": "FAB menu close button container height",
+    "token": "md.comp.fab-menu.close-button.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "Close button",
+    "element": null,
+    "name": "FAB menu close width",
+    "token": "md.comp.fab-menu.close-button.container.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "Close button",
+    "element": null,
+    "name": "FAB menu close button icon size",
+    "token": "md.comp.fab-menu.close-button.icon.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "Close button",
+    "element": null,
+    "name": "FAB menu close button container elevation",
+    "token": "md.comp.fab-menu.close-button.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "Close button",
+    "element": null,
+    "name": "FAB menu close button container shape",
+    "token": "md.comp.fab-menu.close-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "Close button",
+    "element": null,
+    "name": "FAB menu close button between space",
+    "token": "md.comp.fab-menu.close-button.between-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item container height",
+    "token": "md.comp.fab-menu.menu-item.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item label text",
+    "token": "md.comp.fab-menu.menu-item.label-text",
+    "value": "md.sys.typescale.title-medium",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item icon size",
+    "token": "md.comp.fab-menu.menu-item.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item container elevation",
+    "token": "md.comp.fab-menu.menu-item.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item container shape",
+    "token": "md.comp.fab-menu.menu-item.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item leading space",
+    "token": "md.comp.fab-menu.menu-item.leading-space",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item icon label space",
+    "token": "md.comp.fab-menu.menu-item.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item trailing space",
+    "token": "md.comp.fab-menu.menu-item.trailing-space",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu - Common",
+    "state": "List item",
+    "element": null,
+    "name": "FAB menu - menu item between space",
+    "token": "md.comp.fab-menu.menu-item.between-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary close button container color",
+    "token": "md.comp.fab-menu.primary.close-button.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary close button container shadow color",
+    "token": "md.comp.fab-menu.primary.close-button.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary close button icon color",
+    "token": "md.comp.fab-menu.primary.close-button.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary close button hovered container elevation",
+    "token": "md.comp.fab-menu.primary.close-button.hovered.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary close button hovered state layer color",
+    "token": "md.comp.fab-menu.primary.close-button.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary close button hovered state layer opacity",
+    "token": "md.comp.fab-menu.primary.close-button.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary close button hovered icon color",
+    "token": "md.comp.fab-menu.primary.close-button.hovered.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary close button focused container elevation",
+    "token": "md.comp.fab-menu.primary.close-button.focused.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary close button focused state layer color",
+    "token": "md.comp.fab-menu.primary.close-button.focused.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary close button focused state layer opacity",
+    "token": "md.comp.fab-menu.primary.close-button.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary close button focused icon color",
+    "token": "md.comp.fab-menu.primary.close-button.focused.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary close button pressed container elevation",
+    "token": "md.comp.fab-menu.primary.close-button.pressed.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary close button pressed state layer color",
+    "token": "md.comp.fab-menu.primary.close-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary close button pressed state layer opacity",
+    "token": "md.comp.fab-menu.primary.close-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary close button pressed icon color",
+    "token": "md.comp.fab-menu.primary.close-button.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary close button container color",
+    "token": "md.comp.fab-menu.secondary.close-button.container.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary close button container shadow color",
+    "token": "md.comp.fab-menu.secondary.close-button.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary close button icon color",
+    "token": "md.comp.fab-menu.secondary.close-button.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary close button hovered container elevation",
+    "token": "md.comp.fab-menu.secondary.close-button.hovered.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary close button hovered state layer color",
+    "token": "md.comp.fab-menu.secondary.close-button.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary close button hovered state layer opacity",
+    "token": "md.comp.fab-menu.secondary.close-button.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary close button hovered icon color",
+    "token": "md.comp.fab-menu.secondary.close-button.hovered.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary close button focused container elevation",
+    "token": "md.comp.fab-menu.secondary.close-button.focused.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary close button focused state layer color",
+    "token": "md.comp.fab-menu.secondary.close-button.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary close button focused state layer opacity",
+    "token": "md.comp.fab-menu.secondary.close-button.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary close button focused icon color",
+    "token": "md.comp.fab-menu.secondary.close-button.focused.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary close button pressed container elevation",
+    "token": "md.comp.fab-menu.secondary.close-button.pressed.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary close button pressed state layer color",
+    "token": "md.comp.fab-menu.secondary.close-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary close button pressed state layer opacity",
+    "token": "md.comp.fab-menu.secondary.close-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary close button pressed icon color",
+    "token": "md.comp.fab-menu.secondary.close-button.pressed.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary close button container color",
+    "token": "md.comp.fab-menu.tertiary.close-button.container.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary close button container shadow color",
+    "token": "md.comp.fab-menu.tertiary.close-button.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary close button icon color",
+    "token": "md.comp.fab-menu.tertiary.close-button.icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary close button hovered container elevation",
+    "token": "md.comp.fab-menu.tertiary.close-button.hovered.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary close button hovered state layer color",
+    "token": "md.comp.fab-menu.tertiary.close-button.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary close button hovered state layer opacity",
+    "token": "md.comp.fab-menu.tertiary.close-button.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary close button hovered icon color",
+    "token": "md.comp.fab-menu.tertiary.close-button.hovered.icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary close button focused container elevation",
+    "token": "md.comp.fab-menu.tertiary.close-button.focused.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary close button focused state layer color",
+    "token": "md.comp.fab-menu.tertiary.close-button.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary close button focused state layer opacity",
+    "token": "md.comp.fab-menu.tertiary.close-button.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary close button focused icon color",
+    "token": "md.comp.fab-menu.tertiary.close-button.focused.icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary close button pressed container elevation",
+    "token": "md.comp.fab-menu.tertiary.close-button.pressed.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary close button pressed state layer color",
+    "token": "md.comp.fab-menu.tertiary.close-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary close button pressed state layer opacity",
+    "token": "md.comp.fab-menu.tertiary.close-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu close button - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary close button pressed icon color",
+    "token": "md.comp.fab-menu.tertiary.close-button.pressed.icon.color",
+    "value": "md.sys.color.on-tertiary",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary list item container color",
+    "token": "md.comp.fab-menu.primary-container.list-item.container.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary list item container shadow color",
+    "token": "md.comp.fab-menu.primary-container.list-item.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary list item icon color",
+    "token": "md.comp.fab-menu.primary-container.list-item.icon.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu primary list item label text color",
+    "token": "md.comp.fab-menu.primary-container.list-item.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary list item hovered container elevation",
+    "token": "md.comp.fab-menu.primary-container.list-item.hovered.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary list item hovered state layer color",
+    "token": "md.comp.fab-menu.primary-container.list-item.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary list item hovered state layer opacity",
+    "token": "md.comp.fab-menu.primary-container.list-item.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary list item hovered icon color",
+    "token": "md.comp.fab-menu.primary-container.list-item.hovered.icon.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu primary list item hovered label text color",
+    "token": "md.comp.fab-menu.primary-container.list-item.hovered.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary list item focused container elevation",
+    "token": "md.comp.fab-menu.primary-container.list-item.focused.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary list item focused state layer color",
+    "token": "md.comp.fab-menu.primary-container.list-item.focused.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary list item focused state layer opacity",
+    "token": "md.comp.fab-menu.primary-container.list-item.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary list item focused icon color",
+    "token": "md.comp.fab-menu.primary-container.list-item.focused.icon.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu primary list item focused label text color",
+    "token": "md.comp.fab-menu.primary-container.list-item.focused.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary list item pressed container elevation",
+    "token": "md.comp.fab-menu.primary-container.list-item.pressed.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary list item pressed state layer color",
+    "token": "md.comp.fab-menu.primary-container.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary list item pressed state layer opacity",
+    "token": "md.comp.fab-menu.primary-container.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary list item pressed icon color",
+    "token": "md.comp.fab-menu.primary-container.list-item.pressed.icon.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Primary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu primary list item pressed label text color",
+    "token": "md.comp.fab-menu.primary-container.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary list item container color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary list item container shadow color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary list item icon color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu secondary list item label text color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary list item hovered container elevation",
+    "token": "md.comp.fab-menu.secondary-container.list-item.hovered.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary list item hovered state layer color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary list item hovered state layer opacity",
+    "token": "md.comp.fab-menu.secondary-container.list-item.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary list item hovered icon color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.hovered.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu secondary list item hovered label text color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.hovered.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary list item focused container elevation",
+    "token": "md.comp.fab-menu.secondary-container.list-item.focused.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary list item focused state layer color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary list item focused state layer opacity",
+    "token": "md.comp.fab-menu.secondary-container.list-item.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary list item focused icon color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.focused.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu secondary list item focused label text color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.focused.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary list item pressed container elevation",
+    "token": "md.comp.fab-menu.secondary-container.list-item.pressed.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary list item pressed state layer color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary list item pressed state layer opacity",
+    "token": "md.comp.fab-menu.secondary-container.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary list item pressed icon color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Secondary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu secondary list item pressed label text color",
+    "token": "md.comp.fab-menu.secondary-container.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary list item container color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary list item container shadow color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary list item icon color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Enabled",
+    "element": null,
+    "name": "FAB menu tertiary list item label text color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary list item hovered container elevation",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.hovered.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary list item hovered state layer color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary list item hovered state layer opacity",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary list item hovered icon color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.hovered.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Hovered",
+    "element": null,
+    "name": "FAB menu tertiary list item hovered label text color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.hovered.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary list item focused container elevation",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.focused.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary list item focused state layer color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary list item focused state layer opacity",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary list item focused icon color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.focused.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Focused",
+    "element": null,
+    "name": "FAB menu tertiary list item focused label text color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.focused.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary list item pressed container elevation",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.pressed.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary list item pressed state layer color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary list item pressed state layer opacity",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary list item pressed icon color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.pressed.icon.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "FAB menu list items - Color - Tertiary",
+    "state": "Pressed",
+    "element": null,
+    "name": "FAB menu tertiary list item pressed label text color",
+    "token": "md.comp.fab-menu.tertiary-container.list-item.pressed.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  }
+]

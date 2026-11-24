@@ -1,0 +1,506 @@
+[
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Color",
+    "element": null,
+    "name": "Progress indicator active indicator color",
+    "token": "md.comp.progress-indicator.active-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Color",
+    "element": null,
+    "name": "Progress indicator track color",
+    "token": "md.comp.progress-indicator.track.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Color",
+    "element": null,
+    "name": "Progress indicator stop indicator color",
+    "token": "md.comp.progress-indicator.stop-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "Progress indicator active indicator shape",
+    "token": "md.comp.progress-indicator.active-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "Progress indicator track shape",
+    "token": "md.comp.progress-indicator.track.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Shape",
+    "element": null,
+    "name": "Progress indicator stop indicator shape",
+    "token": "md.comp.progress-indicator.stop-indicator.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Enabled",
+    "element": "Active Indicator",
+    "name": "Active indicator thickness",
+    "token": "md.comp.progress-indicator.active-indicator.thickness",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Track thickness",
+    "token": "md.comp.progress-indicator.track.thickness",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Enabled",
+    "element": "Stop indicator",
+    "name": "Stop indicator size",
+    "token": "md.comp.progress-indicator.stop-indicator.size",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress Indicator - Common",
+    "state": "Enabled",
+    "element": "Spacing",
+    "name": "Spacing between active indicator and track",
+    "token": "md.comp.progress-indicator.active-indicator-track-space",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear height",
+    "token": "md.comp.progress-indicator.linear.height",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear with wave height",
+    "token": "md.comp.progress-indicator.linear.with-wave.height",
+    "value": "10dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear active indicator thickness",
+    "token": "md.comp.progress-indicator.linear.active-indicator.thickness",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear track thickness",
+    "token": "md.comp.progress-indicator.linear.track.thickness",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear stop indicator size",
+    "token": "md.comp.progress-indicator.linear.stop-indicator.size",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear track active indicator space",
+    "token": "md.comp.progress-indicator.linear.track-active-indicator-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear stop indicator trailing space",
+    "token": "md.comp.progress-indicator.linear.stop-indicator.trailing-space",
+    "value": "md.sys.measurement.space0",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear wave amplitude",
+    "token": "md.comp.progress-indicator.linear.active-indicator.wave.amplitude",
+    "value": "3dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear wave wavelenght",
+    "token": "md.comp.progress-indicator.linear.active-indicator.wave.wavelength",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - baseline",
+    "element": null,
+    "name": "Progress indicator linear indeterminate wave wavelength",
+    "token": "md.comp.progress-indicator.linear.indeterminate.active-indicator.wave.wavelength",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick height",
+    "token": "md.comp.progress-indicator.linear.thick.height",
+    "value": "8dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick active indicator thickness",
+    "token": "md.comp.progress-indicator.linear.thick.with-wave.height",
+    "value": "14dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick with wave height",
+    "token": "md.comp.progress-indicator.linear.thick.active-indicator.thickness",
+    "value": "8dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick track thickness",
+    "token": "md.comp.progress-indicator.linear.thick.track.thickness",
+    "value": "8dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick stop indicator size",
+    "token": "md.comp.progress-indicator.linear.thick.stop-indicator.size",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick track active indicator space",
+    "token": "md.comp.progress-indicator.linear.thick.track-active-indicator-space",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Linear - thick",
+    "element": null,
+    "name": "Progress indicator linear thick stop indicator trailing space",
+    "token": "md.comp.progress-indicator.linear.thick.stop-indicator.trailing-space",
+    "value": "2dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular size",
+    "token": "md.comp.progress-indicator.circular.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular size with wave",
+    "token": "md.comp.progress-indicator.circular.with-wave.size",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular active indicator thickness",
+    "token": "md.comp.progress-indicator.circular.active-indicator.thickness",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular track thickness",
+    "token": "md.comp.progress-indicator.circular.track.thickness",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular track active indicator space",
+    "token": "md.comp.progress-indicator.circular.track-active-indicator-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular active indicator wave amplitude",
+    "token": "md.comp.progress-indicator.circular.active-indicator.wave.amplitude",
+    "value": "1.6dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - baseline",
+    "element": null,
+    "name": "Progress indicator circular active indicator wave wavelength",
+    "token": "md.comp.progress-indicator.circular.active-indicator.wave.wavelength",
+    "value": "15dp",
+    "deprecated": false
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - thick",
+    "element": null,
+    "name": "Progress indicator circular thick size",
+    "token": "md.comp.progress-indicator.circular.thick.size",
+    "value": "52dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - thick",
+    "element": null,
+    "name": "Progress indicator circular thick active indicator thickness",
+    "token": "md.comp.progress-indicator.circular.thick.active-indicator.thickness",
+    "value": "8dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - thick",
+    "element": null,
+    "name": "Progress indicator circular thick track thickness",
+    "token": "md.comp.progress-indicator.circular.thick.track.thickness",
+    "value": "8dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Circular - thick",
+    "element": null,
+    "name": "Progress indicator circular thick track active indicator space",
+    "token": "md.comp.progress-indicator.circular.thick.track-active-indicator-space",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator active indicator size",
+    "token": "md.comp.circular-progress-indicator.size",
+    "value": "48dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator active indicator width",
+    "token": "md.comp.circular-progress-indicator.active-indicator.width",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator active indicator shape",
+    "token": "md.comp.circular-progress-indicator.active-indicator.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator active indicator color",
+    "token": "md.comp.circular-progress-indicator.active-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator four color active indicator one color",
+    "token": "md.comp.circular-progress-indicator.four-color.active-indicator.one.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator four color active indicator two color",
+    "token": "md.comp.circular-progress-indicator.four-color.active-indicator.two.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator four color active indicator three color",
+    "token": "md.comp.circular-progress-indicator.four-color.active-indicator.three.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Circular",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Circular progress indicator four color active indicator four color",
+    "token": "md.comp.circular-progress-indicator.four-color.active-indicator.four.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Linear progress indicator track height",
+    "token": "md.comp.linear-progress-indicator.track.height",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Linear progress indicator track shape",
+    "token": "md.comp.linear-progress-indicator.track.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Track",
+    "name": "Linear progress indicator track color",
+    "token": "md.comp.linear-progress-indicator.track.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator active indicator height",
+    "token": "md.comp.linear-progress-indicator.active-indicator.height",
+    "value": "4dp",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator active indicator shape",
+    "token": "md.comp.linear-progress-indicator.active-indicator.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator active indicator color",
+    "token": "md.comp.linear-progress-indicator.active-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator four color active indicator one color",
+    "token": "md.comp.linear-progress-indicator.four-color.active-indicator.one.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator four color active indicator two color",
+    "token": "md.comp.linear-progress-indicator.four-color.active-indicator.two.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator four color active indicator three color",
+    "token": "md.comp.linear-progress-indicator.four-color.active-indicator.three.color",
+    "value": "md.sys.color.tertiary",
+    "deprecated": true
+  },
+  {
+    "set": "Progress indicator - Linear",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Linear progress indicator four color active indicator four color",
+    "token": "md.comp.linear-progress-indicator.four-color.active-indicator.four.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": true
+  }
+]

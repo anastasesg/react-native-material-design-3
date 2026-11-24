@@ -1,191 +1,268 @@
-# Tabs — M3 Component Reference
-
-> Tabs organize content across different screens and views.
-
-Sources: [Overview](https://m3.material.io/components/tabs/overview) · [Specs](https://m3.material.io/components/tabs/specs) · [Guidelines](https://m3.material.io/components/tabs/guidelines) · [Accessibility](https://m3.material.io/components/tabs/accessibility)
-
+---
+name: tabs
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in tabs.rewrites.json
+sources:
+  - page: components/tabs/overview.md
+    url: https://m3.material.io/components/tabs/overview
+    lastmod: 2026-07-17
+  - page: components/tabs/guidelines.md
+    url: https://m3.material.io/components/tabs/guidelines
+    lastmod: 2026-07-17
+  - page: components/tabs/specs.md
+    url: https://m3.material.io/components/tabs/specs
+    lastmod: 2026-07-17
+  - page: components/tabs/accessibility.md
+    url: https://m3.material.io/components/tabs/accessibility
+    lastmod: 2026-07-17
 ---
 
-## Variants
+# Tabs
 
-![Primary tabs and secondary tabs side by side](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2kfqg9k-1.png?alt=media&token=0b9bbd9d-bec7-468e-8e83-1a7b6d08763a=s0)
+Sources: [Overview](https://m3.material.io/components/tabs/overview) · [Guidelines](https://m3.material.io/components/tabs/guidelines) · [Specs](https://m3.material.io/components/tabs/specs) · [Accessibility](https://m3.material.io/components/tabs/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- Anatomy
+- Choosing the tab variant
+- Usage
+- Placement
+- Behavior
+- Measurements
+- Tokens
+- Primary tabs
+- Secondary tabs
+- Responsive
+- Accessibility
+- M2 to M3 differences
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Content on various views and screens is structured by Tabs
+
+- Organize information into useful classes by employing tabs
+- Available in two styles: secondary and primary
+- Because tabs support horizontal scrolling, a UI may include any quantity of tabs
+- Position tabs as peers side by side
+
+![A bar of primary tabs with destinations labeled Flights, Trips, and Explore. And a bar of secondary tabs with destinations labeled Overview and Specifications](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2kfqg9k-1.png?alt=media)
 
 1. Primary tabs
 2. Secondary tabs
 
-| Variant            | Use case                                                 | Active indicator | Active text/icon color    |
-| ------------------ | -------------------------------------------------------- | ---------------- | ------------------------- |
-| **Primary tabs**   | Top-level content destinations, placed under the app bar | 3dp, rounded     | `md.sys.color.primary`    |
-| **Secondary tabs** | Sub-categorization within a content area, below primary  | 2dp, full-width  | `md.sys.color.on-surface` |
+## Availability & resources
 
-Primary tabs should be used when only one level of tabs is needed. Secondary tabs are for when a screen requires more than one level of tabs — they use a simpler indicator style but function identically to primary tabs.
+<!-- sources: overview (single-source) -->
 
-![Primary tabs above secondary tabs](https://lh3.googleusercontent.com/idzlIeuy-TH2VM7D0-YvIt28GrEONuzYVwq1Ov4RBs_p3MNmu4Ji52Zx-_b5-AtLHAGyXOiXeTMrQtrkiTwGcyThOwwaKtQc8NbP-UNUpDG_=s0)
-
-1. Primary tabs
-2. Secondary tabs
-
----
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/TabBar-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/tabs) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/Tabs.md) | Available |
+|  | [Web](https://github.com/material-components/material-web/blob/main/docs/components/tabs.md) | Available |
 
 ## Anatomy
 
-![Six components of tabs](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0lum1-5.png?alt=media&token=07a5972d-391d-41a3-9a79-eafe77cd8f25=s0)
+<!-- sources: guidelines (single-source) -->
 
-1. **Container** — holds all tabs; extends full width of the window, divided into equal sections (one per tab); defined by a bottom divider separating it from content below
-2. **Icon** (optional) — communicates the kind of content within a tab; should be simple and recognizable
-3. **Badge** (optional) — shows notifications or updates related to a specific tab (small or large; max 4 characters including "+")
-4. **Label** — short text describing the tab content; appears in a single row (may use a second line with truncation if needed)
-5. **Divider** — bottom edge line separating the tab container from content below
-6. **Active indicator** — underline marking the currently selected tab; primary uses a rounded 3dp indicator, secondary uses a 2dp full-width indicator
-
-### Primary tabs anatomy
-
-![6 elements of primary tabs](https://lh3.googleusercontent.com/0bS99kVjUnrfIUIKGAMWl8zeoYciELsgT5jPWeC4JJ9gcDC2cfnKH-p9qOYsX0OJ000ePPYMARw_YXMtax_UeITNCH-W5hn03wKl-nl0Al9scw=s0)
+![Six components of tabs.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0lum1-5.png?alt=media)
 
 1. Container
-2. Badge (optional)
-3. Icon (optional)
+2. Icon (optional)
+3. Badge (optional)
 4. Label
 5. Divider
 6. Active indicator
 
-### Secondary tabs anatomy
-
-![5 elements of secondary tabs](https://lh3.googleusercontent.com/kyON5nMIlowboe0XsmPdlYKlFdIzCFTab9gzT4uEJtS2WMvRd1uBJHEMDDOKujs1u1iJYlb66cSc7LBfMuN9F3HRwocQhsYw0wvUW2lQxuBM=s0)
-
-1. Container
-2. Badge (optional)
-3. Label
-4. Divider
-5. Active indicator
-
----
-
-## Usage & When to Use
-
-- Group **related** content at the same level of hierarchy into clearly defined sets
-- Tabs can be joined with app bars, embedded in a specific UI region, or nested within cards and sheets
-- Tabs control the UI region displayed below them
-- Tab labels can include icons and text; labels should be short
-- Tabs can horizontally scroll, allowing as many tabs as needed
-
-![Mobile screen with 3 tabs: video, photos and audio](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0hhto-1.png?alt=media&token=faff99ee-2899-443c-af57-12c65d59fbff=s0)
-
-![Primary tabs shown within an app](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k20o4c-15.png?alt=media&token=1c7dd05f-a6bd-4c00-a290-5ebdd692a1fb=s0)
-
-### When NOT to use
-
-| Scenario                                                           | Use instead                       |
-| ------------------------------------------------------------------ | --------------------------------- |
-| Sequential content that must be read in order                      | Typography hierarchy / open space |
-| Need for content navigation that isn't at the same hierarchy level | Navigation components             |
-
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0jkg6-3.png?alt=media&token=45142db9-88cd-4311-b2b7-fcd6f1bf4666=s0" /><br/><b>Do:</b> Use tabs to categorize related groups of content into clearly defined sets</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0jyu3-4.png?alt=media&token=47a63c09-2bf0-41e1-80fc-92f8783b19a8=s0" /><br/><b>Don't:</b> Use tabs for sequential content that needs to be read in a particular order</td>
-</tr></table>
-
----
-
-## Sub-elements
-
 ### Container
 
-The container extends the full width of the window and is divided into equal sections — one for each tab. A bottom divider separates it from the content below. Content may scroll underneath the container.
+Several tabs are housed within the container. Its internal elements may be scrollable or fixed. This container must span the entire window width and be split into equal parts, with one part per tab. A divider at the lower boundary defines the container, isolating it from the following content. The container may have content scrolling beneath it.
 
-![Container area highlighted](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0mdfv-6.png?alt=media&token=6eab5596-fd3e-4c96-b8dc-3bdd18a576ae=s0)
+![Mobile screen with fixed tabs with a dotted border to illustrate the container area.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0mdfv-6.png?alt=media)
 
-### Icon
+Located beneath the title, the container holds the tabs.
 
-Icons communicate the kind of content within a tab. They should be simple and recognizable. Icons alone are less effective than text labels at communicating complex content — use caution when representing tab content with icons only.
+### Icon (optional)
 
-![Tabs with combination of labels and icons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0o3dw-7.png?alt=media&token=4453d8d6-48b9-4c46-bdef-c67469c6874e=s0)
+The type of material inside a tab is conveyed by icons. These should be easy to identify and uncomplicated.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0sbsy-8.png?alt=media&token=feb6c69b-48e7-47c7-a3ef-c8101a1d086a=s0" /><br/><b>Do:</b> Use globally recognized icons when using icons alone</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0t3i6-9.png?alt=media&token=8943b2f8-f6e6-4806-8b42-19cbdd777e22=s0" /><br/><b>Don't:</b> Mix tabs with icons-and-text and tabs with text-only in the same set</td>
-</tr></table>
+![Mobile screen with tabs that use both icons and labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0o3dw-7.png?alt=media)
+
+Icons and labels may be used together in Tabs
+
+Text labels convey intricate information more efficiently than icons by themselves. Be careful if you use only icons for tab content, because their purpose might be ambiguous.
+
+![Mobile screen with tabs represented by icons  for “wishlist” and “location”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0sbsy-8.png?alt=media)
+
+✓ **Do:** Select universally understood icons if you employ icons by themselves
+
+![Mobile screen where "purchases” tab has text only and “wishlist” tab has text and icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0t3i6-9.png?alt=media)
+
+✗ **Don’t:** Avoid mixing tabs that feature both text labels and icons with those that lack one or the other
 
 ### Label
 
-Text labels should clearly and succinctly describe the tab content. Labels appear in a single row and may use a second line with truncation if needed. Scrollable tabs accommodate longer titles.
+Content inside the tab must be described by text labels in a brief and clear manner. A single row is where Tab labels are shown. If necessary, labels may employ a second line, using truncated text. Long titles can be accommodated by using scrollable tabs instead.
 
-![Scrollable tabs in a single row](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k1942z-10.png?alt=media&token=c814722a-2e66-42b2-a087-253f3dffcadc=s0)
+![Mobile screen with scrollable tabs in a single row.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k1942z-10.png?alt=media)
 
-For scrollable tabs, offset the first visible tab by **52dp** from the leading edge of the device (both web and mobile). Each tab's width is defined by its text label length. Avoid inconsistent padding across tabs.
+Keep Tab labels brief and concise. A distinct connection to the preceding title is necessary.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k19jjz-11.png?alt=media&token=ba85424e-ac68-4880-8ce6-9772253d3871=s0" /><br/><b>Do:</b> Offset the first scrollable tab 52dp from the leading edge to signal more content</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k1a0sc-12.png?alt=media&token=d0344e50-67db-4791-99d8-05f7c782bf67=s0" /><br/><b>Don't:</b> Truncate labels unless required — truncated text impedes comprehension</td>
-</tr></table>
+For both mobile and web, a 52dp offset from the device's left edge is required for the initial visible tab in scrollable tabs. The text label's length determines the width of every tab.
 
-### Badges
+Ensure that padding remains uniform across every tab.
 
-Badges show notifications or updates related to a specific tab. Limit badge content to 4 characters (including "+"). Once the user views the relevant content, the badge should update or disappear.
+![Screen with scrollable tabs offset from the leading edge by 52dp.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k19jjz-11.png?alt=media)
 
-Both small and large badges can be used. See the [badge guidance](https://m3.material.io/m3/pages/badges/overview) for details.
+✓ **Do:** To signal that additional items exist, shift the initial scrollable tab 52dp away from the leading edge.
 
-![Badges on tabs](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k1yl6w-13.png?alt=media&token=b128a5c0-f67d-4194-bc94-d69b547ddc8c=s0)
+![Screen with scrollable tabs, 2 of which are truncated to “Australian” showing how truncation can confuse users.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k1a0sc-12.png?alt=media)
+
+✗ **Don’t:** Avoid cutting off labels unless it is necessary, because text that is truncated might hinder understanding
+
+### Badges (optional)
+
+To indicate updates or notifications for a particular tab, you can place Badges on secondary or primary tabs. Keep the text within a badge to four characters, counting a "+".
+
+After the person sees the appropriate material within the tab, the badge must either change its value or be removed completely.
+
+Tabs support both large and small badges. For further information, see the [badge guidance](https://m3.material.io/m3/pages/badges/overview).
+
+![Mobile screen with tabs that use both icons and labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k1yl6w-13.png?alt=media)
+
+To draw attention to alerts concerning content within a specific Tab, use Badges.
 
 ### Active indicator
 
-An underline and color change differentiate the active tab from inactive tabs. Primary tabs use a 3dp rounded indicator; secondary tabs use a 2dp full-width indicator.
+Use a color shift and an underline for the text and icon of an active tab to make it distinct from an inactive tab.
 
----
+[Video: An underline and color change differentiate an active tab from the inactive ones](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60drx93-GM3-Components-Tabs-Guidelines-1-v01.mp4?alt=media)
+
+## Choosing the tab variant
+
+<!-- sources: guidelines (single-source) -->
+
+Utilize Primary tabs if only a single group of tabs is required.
+
+When a page needs multiple tiers of tabs, Secondary tabs are required. While they employ a more basic indicator style, they operate just like primary tabs.
+
+![Mobile screen with primary tabs near the top of the screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k20o4c-15.png?alt=media)
+
+You can place Tabs inside components such as sheets and cards, integrate them with app bars, or put them in a particular UI region. The UI region located underneath Tabs is managed by them.
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+Related content sets with an identical hierarchical rank are structured using Tabs.
+
+![Mobile screen with 3 tabs: video, photos and audio. Each tab has an an icon and text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0hhto-1.png?alt=media)
+
+Icons and text may be part of Tab labels. Keep text labels brief.
+
+Tabs come in two variants:
+
+1. Primary tabs
+2. Secondary tabs
+
+Positioned beneath an app bar at the content pane's upper edge are Primary tabs, which show the chief content destinations. To create hierarchy and further divide linked content inside a content area, Secondary tabs are employed.
+
+![3 primary tabs above 3 secondary tabs.](https://lh3.googleusercontent.com/idzlIeuy-TH2VM7D0-YvIt28GrEONuzYVwq1Ov4RBs_p3MNmu4Ji52Zx-_b5-AtLHAGyXOiXeTMrQtrkiTwGcyThOwwaKtQc8NbP-UNUpDG_=s0)
+
+1. Primary tabs
+2. Secondary tabs
+
+### Related content
+
+Organize connected material with tabs, rather than _sequential_ material.
+
+![Scrolling up and down through content, then swiping left through tabs.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0jkg6-3.png?alt=media)
+
+✓ **Do:** Use tabs for organizing associated content clusters into distinct categories
+
+![Mobile screen with scrollable tabs of sequential content: Chapter 1, Chapter 2, Chapter 3 and Chapter 4.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k0jyu3-4.png?alt=media)
+
+✗ **Don’t:** Avoid employing tabs for navigating linear material that requires a specific reading sequence. Rather, establish a content structure by utilizing methods such as open space and typography style.
 
 ## Placement
 
-Tabs display in a single row, each connected to the content it represents. All tabs in a set are unified by a shared topic. Secondary tabs should always be placed below primary tabs.
+<!-- sources: guidelines (single-source) -->
 
-![Secondary tabs below primary tabs](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k217y6-16.png?alt=media&token=3a2e7337-2872-4ea8-a56e-9292b857d1cf=s0)
+A single row contains Tabs, where every tab links to its corresponding content. A common theme unites the entire group. Primary tabs must always be positioned above secondary tabs.
 
----
+![Mobile screen with secondary tabs below the primary tabs.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k217y6-16.png?alt=media)
+
+To help people find more specific information, Secondary tabs are placed inside other content.
 
 ## Behavior
 
+<!-- sources: guidelines (single-source) -->
+
 ### States
 
-Tabs inherit enabled states with one active state by default. Both inactive and active states support hover, focus, and pressed states.
+Tabs typically possess a single active state and multiple enabled states. A tab's active and inactive conditions may also include pressed, focus, and hover states.
 
-![Active, hover, focused, and pressed states](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k2312r-18.png?alt=media&token=097ee5d4-3881-444a-8729-143cad991109=s0)
+![Four states of a tab.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k2312r-18.png?alt=media)
+
+States for pressed, focused, hover, and active
 
 ### Fixed tabs
 
-Fixed tabs display all tabs simultaneously. Best for switching between related content quickly (e.g., transportation methods on a map). Navigate by tapping an individual tab or swiping left/right in the content area.
+All tabs within a group are shown at once by Fixed tabs. These work well for rapid transitions among connected information, like different ways to travel on a map. You can move through Fixed tabs by swiping right or left across the content area, or by tapping a specific tab.
 
-Use caution when placing other swipeable content (interactive maps, list items) in the content area — users may accidentally swipe the wrong element. Prefer different gesture directions for swipeable items nested under tabs.
+[Video: Fixed tabs allow users to see all possible kinds of content available](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dtw9m-GM3-Components-Tabs-Guidelines-2-v01.mp4?alt=media)
+
+#### Tap a tab
+
+Tap a tab to go to it.
+
+[Video: Tapping on a tab directly](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60duq4j-GM3-Components-Tabs-Guidelines-3-v01.mp4?alt=media)
+
+#### Swipe within the content area
+
+Swiping right or left inside the content area allows users to move between tabs.
+
+[Video: Users can swipe between fixed tabs to see related content quickly](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dvuo4-GM3-Components-Tabs-Guidelines-4-v01.mp4?alt=media)
+
+Be careful if you put swipeable elements (like list items or interactive maps) inside the content area.
+
+[Video: check Do Use different gesture directions when using tabs](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dwpex-GM3-Components-Tabs-Guidelines-5.1-v01.mp4?alt=media)
+
+[Video: close Don’t Avoid placing swipeable items in the content area of a UI that has tabs, as the user may mistakenly swipe the wrong component](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dxhwe-GM3-Components-Tabs-Guidelines-5.2-v01.mp4?alt=media)
 
 ### Scrollable tabs
 
-When a set of tabs cannot fit on screen, use scrollable tabs. They support longer text labels and a larger number of tabs, and are best for touch interfaces.
+Employ scrollable tabs if a group of tabs exceeds the screen width. These allow for more tabs and extended text labels. Touch interfaces are the ideal environment for this browsing method.
 
-It is **not recommended** to loop a tab set with infinite scrolling, as this can trap users navigating linearly with a screen reader.
+[Video: Padding should remain the same when using scrolllable tabs and long labels](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dygta-GM3-Components-Tabs-Guidelines-6-v01.mp4?alt=media)
 
 ### Scrolling content
 
-When screen content scrolls vertically, tabs can either remain fixed at the top or scroll off-screen and return when the user scrolls upward. Tabs and an attached app bar should appear and move as a single unit — do not scroll tabs behind an app bar independently.
+Tabs may stay pinned at the top or move out of view as a user scrolls through a screen's content. Should they disappear, scrolling back up brings them back.
 
----
+[Video: Tabs can be use to create elevation](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dz0ae-GM3-Components-Tabs-Guidelines-7-v01.mp4?alt=media)
 
-## Responsive Layout
+[Video: check Do Tabs can scroll offscreen on scroll, and reappear when the page is scrolled up](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60dztv7-GM3-Components-Tabs-Guidelines-8.1.mp4?alt=media)
 
-For fixed tabs, determine the maximum width of each tab from the widest tab label. The tab group should use a fluid margin and align to the center or leading edge of the body region.
-
-Avoid using more than four fixed tabs at once — five or more makes the container cramped.
-
-![Four fixed tabs spaced equally](https://lh3.googleusercontent.com/FyF1DB36V4-1BUcdhWode9xWyMAv8dxbQI41nyqeelttSpQive9jjYbxjC6qmmZCq7-7OKSAtlkWeFG0ufcBT-KVUFHAniHePE3F4ZcTy382=s0)
-
----
+[Video: close Don’t Don’t scroll tabs behind an app bar. When tabs are attached to a component, they should appear and move as a single unit.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60e0d2q-GM3-Components-Tabs-Guidelines-8.2.mp4?alt=media)
 
 ## Measurements
 
-![Tab measurements for four and two tabs per container](https://lh3.googleusercontent.com/KNDnEXfu6HZxqBLD84eQfamUeoe8b_N3wygSYqpk5Hq1MxT7_9RNL34wYce0tPDml6rb6lP7cQO8lYhxEcPOOXIGAmb3ArqY-ay-lDUzbqoW=s0)
+<!-- sources: specs (single-source) -->
 
-Tabs are divided into equal sections, with labels and icons positioned vertically centered. The divider is included in the container height.
+![Diagram of measurements for four and two tabs per container, including icon and label placement.](https://lh3.googleusercontent.com/KNDnEXfu6HZxqBLD84eQfamUeoe8b_N3wygSYqpk5Hq1MxT7_9RNL34wYce0tPDml6rb6lP7cQO8lYhxEcPOOXIGAmb3ArqY-ay-lDUzbqoW=s0)
 
-![Primary tab active indicator measurements](https://lh3.googleusercontent.com/lEVgg_QRIKA7HpYLAWEddeY7ZCHa5FmlPc1K3C0yx1c5cmW_wxci7cAmdW_55RvUextO4vEHupXxMrWXSna4BHfO7UcWU9Q_QKrk2LESoMbVoA=s0)
+Equal portions split Tabs, where icons and labels are centered vertically. The container houses the divider, which is part of the height.
 
-Primary tab active indicators are inset 2dp on each side, have a fully rounded corner radius, and a minimum length of 24dp.
+![Diagram of Primary tab active indicator measurements.](https://lh3.googleusercontent.com/lEVgg_QRIKA7HpYLAWEddeY7ZCHa5FmlPc1K3C0yx1c5cmW_wxci7cAmdW_55RvUextO4vEHupXxMrWXSna4BHfO7UcWU9Q_QKrk2LESoMbVoA=s0)
+
+For active indicators of Primary tab, a minimum length of 24dp is required, with fully rounded corners and a 2dp inset on both sides.
 
 | Attribute                              | Value      |
 | -------------------------------------- | ---------- |
@@ -200,15 +277,29 @@ Primary tab active indicators are inset 2dp on each side, have a fully rounded c
 | Padding between inline icon and text   | 8dp        |
 | Padding between inline text and badge  | 4dp        |
 | Overlap of badge on stacked icon       | 6dp        |
-| Scrollable tab leading offset          | 52dp       |
 
----
+## Tokens
 
-## Color Tokens
+Moved to `tabs.tokens.json`. Query it with `bash scripts/spec.sh tokens tabs`.
+
+## Primary tabs
+
+<!-- sources: specs (single-source) -->
+
+![6 elements of primary tabs.](https://lh3.googleusercontent.com/0bS99kVjUnrfIUIKGAMWl8zeoYciELsgT5jPWeC4JJ9gcDC2cfnKH-p9qOYsX0OJ000ePPYMARw_YXMtax_UeITNCH-W5hn03wKl-nl0Al9scw=s0)
+
+1. Container
+2. Badge (optional)
+3. Icon (optional)
+4. Label
+5. Divider
+6. Active indicator
 
 ### Primary tabs color
 
-![7 color roles applied to primary tabs in light and dark themes](https://lh3.googleusercontent.com/dmXLWuK2u_6U_iIQaK_nWtayfYfcfZU6mZyf5IAPmgu9y14-Puo51QN7a74fZJ34z0ESD88OfHOvUOFcnTpSARGU9yDXHPUQrcBqledF6BA=s0)
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
+
+![7 color roles applied to primary tabs in light and dark themes.](https://lh3.googleusercontent.com/dmXLWuK2u_6U_iIQaK_nWtayfYfcfZU6mZyf5IAPmgu9y14-Puo51QN7a74fZJ34z0ESD88OfHOvUOFcnTpSARGU9yDXHPUQrcBqledF6BA=s0)
 
 1. Surface
 2. Primary
@@ -218,134 +309,36 @@ Primary tab active indicators are inset 2dp on each side, have a fully rounded c
 6. Outline variant
 7. Primary
 
-#### Enabled / Container
+### Primary tabs states
 
-| Element                         | Token                                                                      | Value                      |
-| ------------------------------- | -------------------------------------------------------------------------- | -------------------------- |
-| Container color                 | `md.comp.primary-navigation-tab.container.color`                           | `md.sys.color.surface`     |
-| Container shape                 | `md.comp.primary-navigation-tab.container.shape`                           | `md.sys.shape.corner.none` |
-| Container height                | `md.comp.primary-navigation-tab.container.height`                          | 48dp                       |
-| Container height (icon + label) | `md.comp.primary-navigation-tab.with-icon-and-label-text.container.height` | 64dp                       |
-| Container elevation             | `md.comp.primary-navigation-tab.container.elevation`                       | `md.sys.elevation.level0`  |
+![Diagram of all primary tab states in both light and dark mode](https://lh3.googleusercontent.com/SVFdAJr5_8cGN6FTMVabD3nie8TwI7380y6PuVzSxatYH1YBsdf49aWd1upXNO7uDcsKDd8Uge2WtDUPtTtnuFCKKgIk-q6iraC6rfP8bcY=s0)
 
-#### Enabled / Label text
+1. Enabled (active destination)
+2. Hover (active destination)
+3. Focused (active destination)
+4. Pressed (active destination)
+5. Enabled (inactive destination)
+6. Hover (inactive destination)
+7. Focused (inactive destination)
+8. Pressed (inactive destination)
 
-| Element                   | Token                                                                      | Value                                      |
-| ------------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
-| Font                      | `md.comp.primary-navigation-tab.with-label-text.label-text.font`           | `md.sys.typescale.title-small.font`        |
-| Line height               | `md.comp.primary-navigation-tab.with-label-text.label-text.line-height`    | `md.sys.typescale.title-small.line-height` |
-| Size                      | `md.comp.primary-navigation-tab.with-label-text.label-text.size`           | `md.sys.typescale.title-small.size`        |
-| Weight                    | `md.comp.primary-navigation-tab.with-label-text.label-text.weight`         | `md.sys.typescale.title-small.weight`      |
-| Tracking                  | `md.comp.primary-navigation-tab.with-label-text.label-text.tracking`       | `md.sys.typescale.title-small.tracking`    |
-| Type style                | `md.comp.primary-navigation-tab.with-label-text.label-text.type`           | Aa                                         |
-| Active label text color   | `md.comp.primary-navigation-tab.with-label-text.active.label-text.color`   | `md.sys.color.primary`                     |
-| Inactive label text color | `md.comp.primary-navigation-tab.with-label-text.inactive.label-text.color` | `md.sys.color.on-surface-variant`          |
+## Secondary tabs
 
-#### Enabled / Icon
+<!-- sources: specs (single-source) -->
 
-| Element             | Token                                                          | Value                             |
-| ------------------- | -------------------------------------------------------------- | --------------------------------- |
-| Icon size           | `md.comp.primary-navigation-tab.with-icon.icon.size`           | 24dp                              |
-| Active icon color   | `md.comp.primary-navigation-tab.with-icon.active.icon.color`   | `md.sys.color.primary`            |
-| Inactive icon color | `md.comp.primary-navigation-tab.with-icon.inactive.icon.color` | `md.sys.color.on-surface-variant` |
+![5 elements of secondary tabs.](https://lh3.googleusercontent.com/kyON5nMIlowboe0XsmPdlYKlFdIzCFTab9gzT4uEJtS2WMvRd1uBJHEMDDOKujs1u1iJYlb66cSc7LBfMuN9F3HRwocQhsYw0wvUW2lQxuBM=s0)
 
-#### Enabled / Divider
-
-| Element        | Token                                           | Value                          |
-| -------------- | ----------------------------------------------- | ------------------------------ |
-| Divider color  | `md.comp.primary-navigation-tab.divider.color`  | `md.sys.color.surface-variant` |
-| Divider height | `md.comp.primary-navigation-tab.divider.height` | 1dp                            |
-
-#### Enabled / Active indicator
-
-| Element                 | Token                                                    | Value                  |
-| ----------------------- | -------------------------------------------------------- | ---------------------- |
-| Active indicator color  | `md.comp.primary-navigation-tab.active-indicator.color`  | `md.sys.color.primary` |
-| Active indicator height | `md.comp.primary-navigation-tab.active-indicator.height` | 3dp                    |
-| Active indicator shape  | `md.comp.primary-navigation-tab.active-indicator.shape`  | —                      |
-
-#### Hovered / Label text
-
-| Element                         | Token                                                                            | Value                     |
-| ------------------------------- | -------------------------------------------------------------------------------- | ------------------------- |
-| Active hover label text color   | `md.comp.primary-navigation-tab.with-label-text.active.hover.label-text.color`   | `md.sys.color.primary`    |
-| Inactive hover label text color | `md.comp.primary-navigation-tab.with-label-text.inactive.hover.label-text.color` | `md.sys.color.on-surface` |
-
-#### Hovered / State layer
-
-| Element                            | Token                                                               | Value                                    |
-| ---------------------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
-| Active hover state layer color     | `md.comp.primary-navigation-tab.active.hover.state-layer.color`     | `md.sys.color.primary`                   |
-| Active hover state layer opacity   | `md.comp.primary-navigation-tab.active.hover.state-layer.opacity`   | `md.sys.state.hover.state-layer-opacity` |
-| Inactive hover state layer color   | `md.comp.primary-navigation-tab.inactive.hover.state-layer.color`   | `md.sys.color.on-surface`                |
-| Inactive hover state layer opacity | `md.comp.primary-navigation-tab.inactive.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-
-#### Hovered / Icon
-
-| Element                   | Token                                                                | Value                     |
-| ------------------------- | -------------------------------------------------------------------- | ------------------------- |
-| Active hover icon color   | `md.comp.primary-navigation-tab.with-icon.active.hover.icon.color`   | `md.sys.color.primary`    |
-| Inactive hover icon color | `md.comp.primary-navigation-tab.with-icon.inactive.hover.icon.color` | `md.sys.color.on-surface` |
-
-#### Focused / Focus indicator
-
-| Element                   | Token                                                           | Value                                       |
-| ------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
-| Focus indicator color     | `md.comp.primary-navigation-tab.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Focus indicator thickness | `md.comp.primary-navigation-tab.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Focus indicator offset    | `md.comp.primary-navigation-tab.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.inner-offset` |
-
-#### Focused / Label text
-
-| Element                         | Token                                                                            | Value                     |
-| ------------------------------- | -------------------------------------------------------------------------------- | ------------------------- |
-| Active focus label text color   | `md.comp.primary-navigation-tab.with-label-text.active.focus.label-text.color`   | `md.sys.color.primary`    |
-| Inactive focus label text color | `md.comp.primary-navigation-tab.with-label-text.inactive.focus.label-text.color` | `md.sys.color.on-surface` |
-
-#### Focused / State layer
-
-| Element                            | Token                                                               | Value                                    |
-| ---------------------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
-| Active focus state layer color     | `md.comp.primary-navigation-tab.active.focus.state-layer.color`     | `md.sys.color.primary`                   |
-| Active focus state layer opacity   | `md.comp.primary-navigation-tab.active.focus.state-layer.opacity`   | `md.sys.state.focus.state-layer-opacity` |
-| Inactive focus state layer color   | `md.comp.primary-navigation-tab.inactive.focus.state-layer.color`   | `md.sys.color.on-surface`                |
-| Inactive focus state layer opacity | `md.comp.primary-navigation-tab.inactive.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-
-#### Focused / Icon
-
-| Element                   | Token                                                                | Value                     |
-| ------------------------- | -------------------------------------------------------------------- | ------------------------- |
-| Active focus icon color   | `md.comp.primary-navigation-tab.with-icon.active.focus.icon.color`   | `md.sys.color.primary`    |
-| Inactive focus icon color | `md.comp.primary-navigation-tab.with-icon.inactive.focus.icon.color` | `md.sys.color.on-surface` |
-
-#### Pressed / Label text
-
-| Element                           | Token                                                                              | Value                     |
-| --------------------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
-| Active pressed label text color   | `md.comp.primary-navigation-tab.with-label-text.active.pressed.label-text.color`   | `md.sys.color.primary`    |
-| Inactive pressed label text color | `md.comp.primary-navigation-tab.with-label-text.inactive.pressed.label-text.color` | `md.sys.color.on-surface` |
-
-#### Pressed / State layer
-
-| Element                              | Token                                                                 | Value                                      |
-| ------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------ |
-| Active pressed state layer color     | `md.comp.primary-navigation-tab.active.pressed.state-layer.color`     | `md.sys.color.primary`                     |
-| Active pressed state layer opacity   | `md.comp.primary-navigation-tab.active.pressed.state-layer.opacity`   | `md.sys.state.pressed.state-layer-opacity` |
-| Inactive pressed state layer color   | `md.comp.primary-navigation-tab.inactive.pressed.state-layer.color`   | `md.sys.color.primary`                     |
-| Inactive pressed state layer opacity | `md.comp.primary-navigation-tab.inactive.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-
-#### Pressed / Icon
-
-| Element                     | Token                                                                  | Value                     |
-| --------------------------- | ---------------------------------------------------------------------- | ------------------------- |
-| Active pressed icon color   | `md.comp.primary-navigation-tab.with-icon.active.pressed.icon.color`   | `md.sys.color.primary`    |
-| Inactive pressed icon color | `md.comp.primary-navigation-tab.with-icon.inactive.pressed.icon.color` | `md.sys.color.on-surface` |
-
----
+1. Container
+2. Badge (optional)
+3. Label
+4. Divider
+5. Active indicator
 
 ### Secondary tabs color
 
-![5 color roles applied to secondary tabs in light and dark themes](https://lh3.googleusercontent.com/mrLdFHBC7H_M0bhZxPDT-VaJeoB01vnZMaY_9Pyj_EenTQbIT6OO75CWFdZLyvMxD0ycppRCoWXustGmsKh3K3M8CALUwNj7knXGU6JyrGb5=s0)
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
+
+![5 color roles applied to secondary tabs in light and dark themes.](https://lh3.googleusercontent.com/mrLdFHBC7H_M0bhZxPDT-VaJeoB01vnZMaY_9Pyj_EenTQbIT6OO75CWFdZLyvMxD0ycppRCoWXustGmsKh3K3M8CALUwNj7knXGU6JyrGb5=s0)
 
 1. Surface
 2. On surface
@@ -353,208 +346,113 @@ Primary tab active indicators are inset 2dp on each side, have a fully rounded c
 4. Outline variant
 5. Primary
 
-#### Enabled / Container
-
-| Element                | Token                                                     | Value                      |
-| ---------------------- | --------------------------------------------------------- | -------------------------- |
-| Container color        | `md.comp.secondary-navigation-tab.container.color`        | `md.sys.color.surface`     |
-| Container shape        | `md.comp.secondary-navigation-tab.container.shape`        | `md.sys.shape.corner.none` |
-| Container height       | `md.comp.secondary-navigation-tab.container.height`       | 48dp                       |
-| Container elevation    | `md.comp.secondary-navigation-tab.container.elevation`    | `md.sys.elevation.level0`  |
-| Container shadow color | `md.comp.secondary-navigation-tab.container.shadow-color` | `md.sys.color.shadow`      |
-
-#### Enabled / Label text
-
-| Element                   | Token                                                        | Value                                      |
-| ------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| Font                      | `md.comp.secondary-navigation-tab.label-text.font`           | `md.sys.typescale.title-small.font`        |
-| Line height               | `md.comp.secondary-navigation-tab.label-text.line-height`    | `md.sys.typescale.title-small.line-height` |
-| Size                      | `md.comp.secondary-navigation-tab.label-text.size`           | `md.sys.typescale.title-small.size`        |
-| Weight                    | `md.comp.secondary-navigation-tab.label-text.weight`         | `md.sys.typescale.title-small.weight`      |
-| Tracking                  | `md.comp.secondary-navigation-tab.label-text.tracking`       | `md.sys.typescale.title-small.tracking`    |
-| Type style                | `md.comp.secondary-navigation-tab.label-text.type`           | Aa                                         |
-| Active label text color   | `md.comp.secondary-navigation-tab.active.label-text.color`   | `md.sys.color.on-surface`                  |
-| Inactive label text color | `md.comp.secondary-navigation-tab.inactive.label-text.color` | `md.sys.color.on-surface-variant`          |
-
-#### Enabled / Icon
-
-| Element             | Token                                                            | Value                             |
-| ------------------- | ---------------------------------------------------------------- | --------------------------------- |
-| Icon size           | `md.comp.secondary-navigation-tab.with-icon.icon.size`           | 24dp                              |
-| Active icon color   | `md.comp.secondary-navigation-tab.with-icon.active.icon.color`   | `md.sys.color.on-surface`         |
-| Inactive icon color | `md.comp.secondary-navigation-tab.with-icon.inactive.icon.color` | `md.sys.color.on-surface-variant` |
-
-#### Enabled / Divider
-
-| Element        | Token                                             | Value                          |
-| -------------- | ------------------------------------------------- | ------------------------------ |
-| Divider color  | `md.comp.secondary-navigation-tab.divider.color`  | `md.sys.color.surface-variant` |
-| Divider height | `md.comp.secondary-navigation-tab.divider.height` | 1dp                            |
-
-#### Enabled / Active indicator
-
-| Element                 | Token                                                      | Value                  |
-| ----------------------- | ---------------------------------------------------------- | ---------------------- |
-| Active indicator color  | `md.comp.secondary-navigation-tab.active-indicator.color`  | `md.sys.color.primary` |
-| Active indicator height | `md.comp.secondary-navigation-tab.active-indicator.height` | 2dp                    |
-
-#### Hovered / Label text
-
-| Element                | Token                                                     | Value                     |
-| ---------------------- | --------------------------------------------------------- | ------------------------- |
-| Hover label text color | `md.comp.secondary-navigation-tab.hover.label-text.color` | `md.sys.color.on-surface` |
-
-#### Hovered / State layer
-
-| Element                   | Token                                                        | Value                                    |
-| ------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| Hover state layer color   | `md.comp.secondary-navigation-tab.hover.state-layer.color`   | `md.sys.color.on-surface`                |
-| Hover state layer opacity | `md.comp.secondary-navigation-tab.hover.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-
-#### Hovered / Icon
-
-| Element          | Token                                                         | Value                     |
-| ---------------- | ------------------------------------------------------------- | ------------------------- |
-| Hover icon color | `md.comp.secondary-navigation-tab.with-icon.hover.icon.color` | `md.sys.color.on-surface` |
-
-#### Focused / Focus indicator
-
-| Element                   | Token                                                             | Value                                       |
-| ------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
-| Focus indicator color     | `md.comp.secondary-navigation-tab.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Focus indicator thickness | `md.comp.secondary-navigation-tab.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Focus indicator offset    | `md.comp.secondary-navigation-tab.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.inner-offset` |
-
-#### Focused / Label text
-
-| Element                | Token                                                     | Value                     |
-| ---------------------- | --------------------------------------------------------- | ------------------------- |
-| Focus label text color | `md.comp.secondary-navigation-tab.focus.label-text.color` | `md.sys.color.on-surface` |
-
-#### Focused / State layer
-
-| Element                   | Token                                                        | Value                                    |
-| ------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| Focus state layer color   | `md.comp.secondary-navigation-tab.focus.state-layer.color`   | `md.sys.color.on-surface`                |
-| Focus state layer opacity | `md.comp.secondary-navigation-tab.focus.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-
-#### Focused / Icon
-
-| Element          | Token                                                         | Value                     |
-| ---------------- | ------------------------------------------------------------- | ------------------------- |
-| Focus icon color | `md.comp.secondary-navigation-tab.with-icon.focus.icon.color` | `md.sys.color.on-surface` |
-
-#### Pressed / Label text
-
-| Element                  | Token                                                       | Value                     |
-| ------------------------ | ----------------------------------------------------------- | ------------------------- |
-| Pressed label text color | `md.comp.secondary-navigation-tab.pressed.label-text.color` | `md.sys.color.on-surface` |
-
-#### Pressed / State layer
-
-| Element                     | Token                                                          | Value                                      |
-| --------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| Pressed state layer color   | `md.comp.secondary-navigation-tab.pressed.state-layer.color`   | `md.sys.color.on-surface`                  |
-| Pressed state layer opacity | `md.comp.secondary-navigation-tab.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-
-#### Pressed / Icon
-
-| Element            | Token                                                           | Value                     |
-| ------------------ | --------------------------------------------------------------- | ------------------------- |
-| Pressed icon color | `md.comp.secondary-navigation-tab.with-icon.pressed.icon.color` | `md.sys.color.on-surface` |
-
----
-
-## Interaction States
-
-### Primary tabs states
-
-![All primary tab states in light and dark mode](https://lh3.googleusercontent.com/SVFdAJr5_8cGN6FTMVabD3nie8TwI7380y6PuVzSxatYH1YBsdf49aWd1upXNO7uDcsKDd8Uge2WtDUPtTtnuFCKKgIk-q6iraC6rfP8bcY=s0)
-
-| #   | State              | Notes                                                 |
-| --- | ------------------ | ----------------------------------------------------- |
-| 1   | Enabled (active)   | Primary color for text/icon, active indicator visible |
-| 2   | Hover (active)     | Primary state layer                                   |
-| 3   | Focused (active)   | Focus indicator, primary state layer                  |
-| 4   | Pressed (active)   | Primary state layer with pressed opacity              |
-| 5   | Enabled (inactive) | On-surface-variant color for text/icon                |
-| 6   | Hover (inactive)   | On-surface state layer                                |
-| 7   | Focused (inactive) | Focus indicator, on-surface state layer               |
-| 8   | Pressed (inactive) | Primary state layer with pressed opacity              |
-
 ### Secondary tabs states
 
-![All secondary tab states in light and dark mode](https://lh3.googleusercontent.com/oEbOwsXXP2m1EE9Sh7tJFcTP1GIHVkX6lbOkKN-gdwnF4WbJnoyezqHEr1rtaeAPTY2cHj6txNpy91YgYRVCBqht87aUU6VlIwJg1rnvvniy=s0)
+![Diagram of all secondary tab states in both light and dark mode](https://lh3.googleusercontent.com/oEbOwsXXP2m1EE9Sh7tJFcTP1GIHVkX6lbOkKN-gdwnF4WbJnoyezqHEr1rtaeAPTY2cHj6txNpy91YgYRVCBqht87aUU6VlIwJg1rnvvniy=s0)
 
-| #   | State              | Notes                                                    |
-| --- | ------------------ | -------------------------------------------------------- |
-| 1   | Enabled (active)   | On-surface color for text/icon, active indicator visible |
-| 2   | Hover (active)     | On-surface state layer                                   |
-| 3   | Focused (active)   | Focus indicator, on-surface state layer                  |
-| 4   | Pressed (active)   | On-surface state layer with pressed opacity              |
-| 5   | Enabled (inactive) | On-surface-variant color for text/icon                   |
-| 6   | Hover (inactive)   | On-surface state layer                                   |
-| 7   | Focused (inactive) | Focus indicator, on-surface state layer                  |
-| 8   | Pressed (inactive) | On-surface state layer with pressed opacity              |
+1. Enabled (active destination)
+2. Hover (active destination)
+3. Focused (active destination)
+4. Pressed  (active destination)
+5. Enabled (inactive destination)
+6. Hover (inactive destination)
+7. Focused (inactive destination)
+8. Pressed (inactive destination)
 
----
+## Responsive
+
+<!-- sources: guidelines (single-source) -->
+
+When using fixed tabs, the widest tab's width must define the maximum width for all others. This tab group needs a fluid margin and should be positioned at the body region's leading edge or center.
+
+Do not employ more than four tabs simultaneously. Once there are five or more tabs, the container feels too tight.
+
+![Four fixed tabs spaced to match one another.](https://lh3.googleusercontent.com/FyF1DB36V4-1BUcdhWode9xWyMAv8dxbQI41nyqeelttSpQive9jjYbxjC6qmmZCq7-7OKSAtlkWeFG0ufcBT-KVUFHAniHePE3F4ZcTy382=s0)
+
+Depending on how many items are inside, Tabs may expand horizontally
 
 ## Accessibility
 
-### Touch & Cursor
+<!-- sources: accessibility (single-source) -->
 
-- **Touch**: Tapping a tab shows a touch ripple for interaction feedback; the active indicator shifts into position on engagement
-- **Cursor**: Hover state appears on mouseover; clicking (in both active and inactive states) triggers a ripple and shifts the indicator
+### Use cases
 
-### Keyboard Navigation
+People must have the capacity to:
 
-| Key                | Action                               |
-| ------------------ | ------------------------------------ |
-| Arrow (Left/Right) | Focus moves to the next/previous tab |
-| Space / Enter      | Activates the focused tab            |
-| Tab                | Exits the tab set                    |
+- Use assistive tech to trigger operations or move to another location
+- Employ assistive tech to pick a destination or action from a tab located off screen
+- Ensure main actions remain reachable while content has been scrolled
 
-- Use Arrow/Tab to navigate between tabs; Space/Enter to select
-- Do **not** use Space/Enter for navigating — those keys are only for activating the focused tab
+### Interaction & style
 
-### Scrollable Tabs
+**Touch**
 
-- When tabs don't fit on screen, scrollable tabs are used; navigate by swiping or using Arrow/Tab keys
-- **Do not loop** scrollable tabs infinitely — this can trap screen reader users navigating linearly
-- Horizontal scrolling meets accessibility requirements because tabs need width flexibility for label text
+- A touch ripple shows up to provide interaction feedback after a user taps an icon button
+- Once the touch is engaged, the selected indicator activates and moves into place
 
-### Labeling
+[Video: Touch: Tap](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60bkpen-GM3-Components-Tabs-Accessibility-1-v01.mp4?alt=media)
 
-- When tab text is ambiguous or an icon-only tab is used, provide a descriptive accessibility label that clarifies the tab's intent (not just the icon's visual appearance)
-- Example: a "video camera" icon tab should have an accessibility label like "Video format media content"
+**Scrollable**
 
-![Tab with accessibility label and role illustrated](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k3h2mn-7.png?alt=media&token=47b7122f-9754-488f-8436-39a6b015175a=s0)
+- Scrollable tabs are employed if a group of tabs exceeds the screen width. These are ideal for touch-based browsing.
+- Users move through scrollable tabs by swiping right or left, or by utilizing the tab/arrow keys.
+- Creating an infinite loop within a tab set is **not recommended**. Linear navigation via a screen reader could be hindered by this.
+- Pressing enter/space or tapping allows a user to pick a specific tab.
+- Because labels must expand in width to remain legible without breaking the layout, horizontal scrolling is required to see them, which satisfies accessibility standards.
 
-### Focus Behavior
+[Video: Scrollable: Scrollable Tabs](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60bllqp-GM3-Components-Tabs-Accessibility-2-v01.mp4?alt=media)
 
-Initial focus on Arrow/Tab into a tab set lands on the first interactive element. The user can then arrow through all available tab items.
+**Cursor**
 
-### Density
+- A hover state emerges during hovering, which signals that the icon button can be interacted with. A ripple is shown and the indicator moves into place when clicked (regardless of whether it is inactive or active), giving the user feedback.
 
-Do not apply density to tabs by default — this reduces touch targets below the recommended **48×48 CSS pixel** minimum. Instead, offer density as a user-configurable option (e.g., a denser layout setting). Ensure controls to change density remain at minimum 48×48 CSS pixels.
+[Video: Cursor: Hover, Click](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60bmbt7-GM3-Components-Tabs-Accessibility-3-v01.mp4?alt=media)
 
----
+**Keyboard/Switch**
 
-## M2 → M3 Differences
+- A visual signal emerges upon tabbing, notifying the user that the target has been highlighted
+- If the user triggers the highlighted tab using Enter/Space while in active states, they navigate to a different location
+- Users can navigate the tab menu using tab/arrow keys, pick an entry with Enter/Space, or use tab to leave the active state
 
-- **Color**: New color mappings and compatibility with dynamic color
-- **Layout**: Icons and labels are now vertically centered within the container (M2 positioned them differently)
+[Video: Keyboard/Switch: Tab, Space/Enter, Arrow](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60bmwk8-GM3-Components-Tabs-Accessibility-4-v01.mp4?alt=media)
 
-![M3 tabs with vertically centered icons and labels](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k3okei-2.png?alt=media&token=cbbae98e-4d7c-4c85-8e63-1056f6e38129=s0)
+#### Avoid applying density by default
 
----
+Avoid using density for tabs initially, as it reduces touch targets to less than the 48x48 CSS pixels recommended. Rather, offer users options to opt into increased density, such as through theme adjustments or picking a denser layout.
 
-## Availability & Resources
+Maintain a minimum size of 48x48 CSS pixels for every target used to toggle this density setting, so that users can undo the change simply.
 
-| Type           | Resource                                                                                                              | Status    |
-| -------------- | --------------------------------------------------------------------------------------------------------------------- | --------- |
-| Design         | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460)                                        | Available |
-| Implementation | [Flutter](https://api.flutter.dev/flutter/material/TabBar-class.html)                                                 | Available |
-|                | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/tabs)                                   | Available |
-|                | [MDC-Android](https://github.com/material-components/material-components-android/blob/master/docs/components/Tabs.md) | Available |
-|                | [Web](https://github.com/material-components/material-web/blob/main/docs/components/tabs.md)                          | Available |
+### Initial focus
+
+When using Tab or arrow keys inside a tab menu, the first focusable item displays the active indicator to signal its selection. From there, the user can navigate through every other interactive element in the tab menu using Tab.
+
+[Video: check Do Use Arrow/Tab to navigate through items](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60bo0sa-GM3-Components-Tabs-Accessibility-5.1-v01.mp4?alt=media)
+
+[Video: close Don’t Don't use Space/Enter for navigating tabs. Space/Enter is only used for completing actions.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm60bot9i-GM3-Components-Tabs-Accessibility-5.2-v01.mp4?alt=media)
+
+### Keyboard navigation
+
+| Keys | Actions |
+| --- | --- |
+| Arrow | The following accessible navigation point receives focus |
+| Space / Enter | [Further details regarding focused state](/m3/pages/interaction-states/applying-states#bc6d6853-48ef-490e-8076-448e89e69f0f) |
+| Arrow | [Further menu details](/m3/pages/menus/overview) |
+
+### Labeling elements
+
+Accessibility labels should provide more detail if the UI text is missing or unclear. To illustrate, an icon button showing a “video camera” needs a more explanatory accessibility label to make the purpose of the icon clear.
+
+![Small device screen  with the tab highlighted and the label and role illustrated.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k3h2mn-7.png?alt=media)
+
+Although a “Video camera” icon is shown, the accessibility label for this Tab explains its purpose: “Video format media content”
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- Color: Updated color associations and support for dynamic color
+- Layout: The container now centers labels and icons vertically
+
+![Bar of primary tabs with destinations labeled Flights, Trips, and Explore](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2k3okei-2.png?alt=media)
+
+The container's vertical midpoint is where Tab labels and icons are placed

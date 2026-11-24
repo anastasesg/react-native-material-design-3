@@ -1,0 +1,416 @@
+[
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined segmented button outline color",
+    "token": "md.comp.outlined-segmented-button.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined segmented button outline width",
+    "token": "md.comp.outlined-segmented-button.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined segmented button container height",
+    "token": "md.comp.outlined-segmented-button.container.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined segmented button selected container color",
+    "token": "md.comp.outlined-segmented-button.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined segmented button shape",
+    "token": "md.comp.outlined-segmented-button.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button unselected label text color",
+    "token": "md.comp.outlined-segmented-button.unselected.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button selected label text color",
+    "token": "md.comp.outlined-segmented-button.selected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button label text font",
+    "token": "md.comp.outlined-segmented-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button label text line height",
+    "token": "md.comp.outlined-segmented-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button label text size",
+    "token": "md.comp.outlined-segmented-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button label text tracking",
+    "token": "md.comp.outlined-segmented-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button label text weight",
+    "token": "md.comp.outlined-segmented-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined segmented button label text type",
+    "token": "md.comp.outlined-segmented-button.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined segmented button unselected icon color",
+    "token": "md.comp.outlined-segmented-button.unselected.with-icon.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined segmented button selected icon color",
+    "token": "md.comp.outlined-segmented-button.selected.with-icon.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined segmented button icon size",
+    "token": "md.comp.outlined-segmented-button.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Outlined segmented button disabled outline color",
+    "token": "md.comp.outlined-segmented-button.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Outlined segmented button disabled outline opacity",
+    "token": "md.comp.outlined-segmented-button.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Outlined segmented button disabled label text color",
+    "token": "md.comp.outlined-segmented-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Outlined segmented button disabled label text opacity",
+    "token": "md.comp.outlined-segmented-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Outlined segmented button disabled icon color",
+    "token": "md.comp.outlined-segmented-button.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Outlined segmented button disabled icon opacity",
+    "token": "md.comp.outlined-segmented-button.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Outlined segmented button unselected hover label text color",
+    "token": "md.comp.outlined-segmented-button.unselected.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Outlined segmented button selected hover label text color",
+    "token": "md.comp.outlined-segmented-button.selected.hover.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined segmented button unselected hover state layer color",
+    "token": "md.comp.outlined-segmented-button.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined segmented button selected hover state layer color",
+    "token": "md.comp.outlined-segmented-button.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined segmented button hover state layer opacity",
+    "token": "md.comp.outlined-segmented-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Outlined segmented button unselected hover icon color",
+    "token": "md.comp.outlined-segmented-button.unselected.hover.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Outlined segmented button selected hover icon color",
+    "token": "md.comp.outlined-segmented-button.selected.hover.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined segmented button focus indicator color",
+    "token": "md.comp.outlined-segmented-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined segmented button focus indicator thickness",
+    "token": "md.comp.outlined-segmented-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined segmented button focus indicator offset",
+    "token": "md.comp.outlined-segmented-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Outlined segmented button unselected focus label text color",
+    "token": "md.comp.outlined-segmented-button.unselected.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Outlined segmented button selected focus label text color",
+    "token": "md.comp.outlined-segmented-button.selected.focus.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined segmented button unselected focus state layer color",
+    "token": "md.comp.outlined-segmented-button.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined segmented button selected focus state layer color",
+    "token": "md.comp.outlined-segmented-button.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined segmented button focus state layer opacity",
+    "token": "md.comp.outlined-segmented-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Outlined segmented button unselected focus icon color",
+    "token": "md.comp.outlined-segmented-button.unselected.focus.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Outlined segmented button selected focus icon color",
+    "token": "md.comp.outlined-segmented-button.selected.focus.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Outlined segmented button unselected pressed label text color",
+    "token": "md.comp.outlined-segmented-button.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Outlined segmented button selected pressed label text color",
+    "token": "md.comp.outlined-segmented-button.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined segmented button unselected pressed state layer color",
+    "token": "md.comp.outlined-segmented-button.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined segmented button selected pressed state layer color",
+    "token": "md.comp.outlined-segmented-button.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined segmented button pressed state layer opacity",
+    "token": "md.comp.outlined-segmented-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Outlined segmented button unselected pressed icon color",
+    "token": "md.comp.outlined-segmented-button.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Segmented button - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Outlined segmented button selected pressed icon color",
+    "token": "md.comp.outlined-segmented-button.selected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  }
+]

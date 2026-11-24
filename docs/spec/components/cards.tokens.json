@@ -1,0 +1,731 @@
+[
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated card container color",
+    "token": "md.comp.elevated-card.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated card container elevation",
+    "token": "md.comp.elevated-card.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated card container surface tint layer color",
+    "token": "md.comp.elevated-card.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated card container shape",
+    "token": "md.comp.elevated-card.container.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated card container shadow color",
+    "token": "md.comp.elevated-card.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Elevated card icon color",
+    "token": "md.comp.elevated-card.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Elevated card icon size",
+    "token": "md.comp.elevated-card.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Elevated card disabled container elevation",
+    "token": "md.comp.elevated-card.disabled.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Elevated card disabled container opacity",
+    "token": "md.comp.elevated-card.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Elevated card disabled container color",
+    "token": "md.comp.elevated-card.disabled.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Elevated card hover container elevation",
+    "token": "md.comp.elevated-card.hover.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Elevated card hover state layer color",
+    "token": "md.comp.elevated-card.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Elevated card hover state layer opacity",
+    "token": "md.comp.elevated-card.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Elevated card focus indicator color",
+    "token": "md.comp.elevated-card.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Elevated card focus indicator thickness",
+    "token": "md.comp.elevated-card.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Elevated card focus indicator offset",
+    "token": "md.comp.elevated-card.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Elevated card focus container elevation",
+    "token": "md.comp.elevated-card.focus.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Elevated card focus state layer color",
+    "token": "md.comp.elevated-card.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Elevated card focus state layer opacity",
+    "token": "md.comp.elevated-card.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Elevated card pressed container elevation",
+    "token": "md.comp.elevated-card.pressed.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Elevated card pressed state layer color",
+    "token": "md.comp.elevated-card.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Elevated card pressed state layer opacity",
+    "token": "md.comp.elevated-card.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Elevated card dragged container elevation",
+    "token": "md.comp.elevated-card.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Elevated card dragged state layer color",
+    "token": "md.comp.elevated-card.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Elevated",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Elevated card dragged state layer opacity",
+    "token": "md.comp.elevated-card.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled card container color",
+    "token": "md.comp.filled-card.container.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled card container elevation",
+    "token": "md.comp.filled-card.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled card container shape",
+    "token": "md.comp.filled-card.container.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled card container shadow color",
+    "token": "md.comp.filled-card.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled card container surface tint layer color",
+    "token": "md.comp.filled-card.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled card icon color",
+    "token": "md.comp.filled-card.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled card icon size",
+    "token": "md.comp.filled-card.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled card disabled container elevation",
+    "token": "md.comp.filled-card.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled card disabled container opacity",
+    "token": "md.comp.filled-card.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled card disabled container color",
+    "token": "md.comp.filled-card.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Filled card hover container elevation",
+    "token": "md.comp.filled-card.hover.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled card hover state layer color",
+    "token": "md.comp.filled-card.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled card hover state layer opacity",
+    "token": "md.comp.filled-card.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled card focus indicator color",
+    "token": "md.comp.filled-card.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled card focus indicator thickness",
+    "token": "md.comp.filled-card.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled card focus indicator offset",
+    "token": "md.comp.filled-card.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filled card focus container elevation",
+    "token": "md.comp.filled-card.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled card focus state layer color",
+    "token": "md.comp.filled-card.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled card focus state layer opacity",
+    "token": "md.comp.filled-card.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Filled card pressed container elevation",
+    "token": "md.comp.filled-card.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled card pressed state layer color",
+    "token": "md.comp.filled-card.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled card pressed state layer opacity",
+    "token": "md.comp.filled-card.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Filled card dragged container elevation",
+    "token": "md.comp.filled-card.dragged.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filled card dragged state layer color",
+    "token": "md.comp.filled-card.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Filled",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filled card dragged state layer opacity",
+    "token": "md.comp.filled-card.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined card container color",
+    "token": "md.comp.outlined-card.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined card container elevation",
+    "token": "md.comp.outlined-card.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined card container surface tint layer color",
+    "token": "md.comp.outlined-card.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined card container shape",
+    "token": "md.comp.outlined-card.container.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined card container shadow color",
+    "token": "md.comp.outlined-card.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined card outline width",
+    "token": "md.comp.outlined-card.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined card outline color",
+    "token": "md.comp.outlined-card.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined card icon color",
+    "token": "md.comp.outlined-card.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined card icon size",
+    "token": "md.comp.outlined-card.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Outlined card disabled container elevation",
+    "token": "md.comp.outlined-card.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined card disabled outline color",
+    "token": "md.comp.outlined-card.disabled.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined card disabled outline opacity",
+    "token": "md.comp.outlined-card.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Outlined card hover container elevation",
+    "token": "md.comp.outlined-card.hover.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined card hover state layer color",
+    "token": "md.comp.outlined-card.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined card hover state layer opacity",
+    "token": "md.comp.outlined-card.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Hovered",
+    "element": "Outline",
+    "name": "Outlined card hover outline color",
+    "token": "md.comp.outlined-card.hover.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined card focus indicator thickness",
+    "token": "md.comp.outlined-card.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined card focus indicator offset",
+    "token": "md.comp.outlined-card.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined card focus indicator color",
+    "token": "md.comp.outlined-card.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Outlined card focus container elevation",
+    "token": "md.comp.outlined-card.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined card focus state layer color",
+    "token": "md.comp.outlined-card.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined card focus state layer opacity",
+    "token": "md.comp.outlined-card.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Focused",
+    "element": "Outline",
+    "name": "Outlined card focus outline color",
+    "token": "md.comp.outlined-card.focus.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Outlined card pressed container elevation",
+    "token": "md.comp.outlined-card.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined card pressed state layer color",
+    "token": "md.comp.outlined-card.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined card pressed state layer opacity",
+    "token": "md.comp.outlined-card.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Outline",
+    "name": "Outlined card pressed outline color",
+    "token": "md.comp.outlined-card.pressed.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Outlined card dragged container elevation",
+    "token": "md.comp.outlined-card.dragged.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Outlined card dragged state layer color",
+    "token": "md.comp.outlined-card.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Outlined card dragged state layer opacity",
+    "token": "md.comp.outlined-card.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Card - Outlined",
+    "state": "Dragged",
+    "element": "Outline",
+    "name": "Outlined card dragged outline color",
+    "token": "md.comp.outlined-card.dragged.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  }
+]

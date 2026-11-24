@@ -1,0 +1,119 @@
+[
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Sheet bottom docked container color",
+    "token": "md.comp.sheet.bottom.docked.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Sheet bottom docked container surface tint layer color",
+    "token": "md.comp.sheet.bottom.docked.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Sheet bottom docked modal container elevation",
+    "token": "md.comp.sheet.bottom.docked.modal.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Sheet bottom docked standard container elevation",
+    "token": "md.comp.sheet.bottom.docked.standard.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Sheet bottom docked container shape",
+    "token": "md.comp.sheet.bottom.docked.container.shape",
+    "value": "md.sys.shape.corner.extra-large.top",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Sheet bottom docked minimized container shape",
+    "token": "md.comp.sheet.bottom.docked.minimized.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Drag handle",
+    "name": "Sheet bottom docked drag handle color",
+    "token": "md.comp.sheet.bottom.docked.drag-handle.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Drag handle",
+    "name": "Sheet bottom docked drag handle opacity",
+    "token": "md.comp.sheet.bottom.docked.drag-handle.opacity",
+    "value": "0.4",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Drag handle",
+    "name": "Sheet bottom docked drag handle width",
+    "token": "md.comp.sheet.bottom.docked.drag-handle.width",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Drag handle",
+    "name": "Sheet bottom docked drag handle height",
+    "token": "md.comp.sheet.bottom.docked.drag-handle.height",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Focus indicator",
+    "name": "Sheet bottom focus indicator color",
+    "token": "md.comp.sheet.bottom.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Focus indicator",
+    "name": "Sheet bottom focus indicator thickness",
+    "token": "md.comp.sheet.bottom.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Sheets - Bottom",
+    "state": "Enabled",
+    "element": "Focus indicator",
+    "name": "Sheet bottom focus indicator offset",
+    "token": "md.comp.sheet.bottom.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  }
+]

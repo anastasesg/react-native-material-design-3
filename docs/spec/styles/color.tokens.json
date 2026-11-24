@@ -1,0 +1,2603 @@
+[
+  {
+    "set": "Color schemes",
+    "state": "Primary colors",
+    "element": null,
+    "name": "Primary",
+    "token": "md.sys.color.primary",
+    "value": "md.ref.palette.primary40",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Primary colors",
+    "element": null,
+    "name": "On primary",
+    "token": "md.sys.color.on-primary",
+    "value": "md.ref.palette.primary100",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Primary colors",
+    "element": null,
+    "name": "Primary container",
+    "token": "md.sys.color.primary-container",
+    "value": "md.ref.palette.primary90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Primary colors",
+    "element": null,
+    "name": "On primary container",
+    "token": "md.sys.color.on-primary-container",
+    "value": "md.ref.palette.primary30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Secondary colors",
+    "element": null,
+    "name": "Secondary",
+    "token": "md.sys.color.secondary",
+    "value": "md.ref.palette.secondary40",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Secondary colors",
+    "element": null,
+    "name": "On secondary",
+    "token": "md.sys.color.on-secondary",
+    "value": "md.ref.palette.secondary100",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Secondary colors",
+    "element": null,
+    "name": "Secondary container",
+    "token": "md.sys.color.secondary-container",
+    "value": "md.ref.palette.secondary90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Secondary colors",
+    "element": null,
+    "name": "On secondary container",
+    "token": "md.sys.color.on-secondary-container",
+    "value": "md.ref.palette.secondary30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Tertiary colors",
+    "element": null,
+    "name": "Tertiary",
+    "token": "md.sys.color.tertiary",
+    "value": "md.ref.palette.tertiary40",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Tertiary colors",
+    "element": null,
+    "name": "On tertiary",
+    "token": "md.sys.color.on-tertiary",
+    "value": "md.ref.palette.tertiary100",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Tertiary colors",
+    "element": null,
+    "name": "Tertiary container",
+    "token": "md.sys.color.tertiary-container",
+    "value": "md.ref.palette.tertiary90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Tertiary colors",
+    "element": null,
+    "name": "On tertiary container",
+    "token": "md.sys.color.on-tertiary-container",
+    "value": "md.ref.palette.tertiary30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Error colors",
+    "element": null,
+    "name": "Error",
+    "token": "md.sys.color.error",
+    "value": "md.ref.palette.error40",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Error colors",
+    "element": null,
+    "name": "On error",
+    "token": "md.sys.color.on-error",
+    "value": "md.ref.palette.error100",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Error colors",
+    "element": null,
+    "name": "Error container",
+    "token": "md.sys.color.error-container",
+    "value": "md.ref.palette.error90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Error colors",
+    "element": null,
+    "name": "On error container",
+    "token": "md.sys.color.on-error-container",
+    "value": "md.ref.palette.error30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface",
+    "token": "md.sys.color.surface",
+    "value": "md.ref.palette.neutral98",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "On surface",
+    "token": "md.sys.color.on-surface",
+    "value": "md.ref.palette.neutral10",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface Variant",
+    "token": "md.sys.color.surface-variant",
+    "value": "md.ref.palette.neutral-variant90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "On surface variant",
+    "token": "md.sys.color.on-surface-variant",
+    "value": "md.ref.palette.neutral-variant30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface Container Highest",
+    "token": "md.sys.color.surface-container-highest",
+    "value": "md.ref.palette.neutral90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface Container High",
+    "token": "md.sys.color.surface-container-high",
+    "value": "md.ref.palette.neutral92",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface Container",
+    "token": "md.sys.color.surface-container",
+    "value": "md.ref.palette.neutral94",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface Container Low",
+    "token": "md.sys.color.surface-container-low",
+    "value": "md.ref.palette.neutral96",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface Container Lowest",
+    "token": "md.sys.color.surface-container-lowest",
+    "value": "md.ref.palette.neutral100",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Inverse surface",
+    "token": "md.sys.color.inverse-surface",
+    "value": "md.ref.palette.neutral20",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Inverse on surface",
+    "token": "md.sys.color.inverse-on-surface",
+    "value": "md.ref.palette.neutral95",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface tint",
+    "token": "md.sys.color.surface-tint",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Surface colors",
+    "element": null,
+    "name": "Surface tint color",
+    "token": "md.sys.color.surface-tint-color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Outline colors",
+    "element": null,
+    "name": "Outline",
+    "token": "md.sys.color.outline",
+    "value": "md.ref.palette.neutral-variant50",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Outline colors",
+    "element": null,
+    "name": "Outline Variant",
+    "token": "md.sys.color.outline-variant",
+    "value": "md.ref.palette.neutral-variant80",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on primary colors",
+    "name": "Primary fixed",
+    "token": "md.sys.color.primary-fixed",
+    "value": "md.ref.palette.primary90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on primary colors",
+    "name": "On primary fixed",
+    "token": "md.sys.color.on-primary-fixed",
+    "value": "md.ref.palette.primary10",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on primary colors",
+    "name": "Primary fixed dim",
+    "token": "md.sys.color.primary-fixed-dim",
+    "value": "md.ref.palette.primary80",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on primary colors",
+    "name": "On primary fixed variant",
+    "token": "md.sys.color.on-primary-fixed-variant",
+    "value": "md.ref.palette.primary30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on primary colors",
+    "name": "Inverse primary",
+    "token": "md.sys.color.inverse-primary",
+    "value": "md.ref.palette.primary80",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on secondary colors",
+    "name": "Secondary fixed",
+    "token": "md.sys.color.secondary-fixed",
+    "value": "md.ref.palette.secondary90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on secondary colors",
+    "name": "On secondary fixed",
+    "token": "md.sys.color.on-secondary-fixed",
+    "value": "md.ref.palette.secondary10",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on secondary colors",
+    "name": "Secondary fixed dim",
+    "token": "md.sys.color.secondary-fixed-dim",
+    "value": "md.ref.palette.secondary80",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on secondary colors",
+    "name": "On secondary fixed variant",
+    "token": "md.sys.color.on-secondary-fixed-variant",
+    "value": "md.ref.palette.secondary30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on tertiary colors",
+    "name": "Tertiary fixed",
+    "token": "md.sys.color.tertiary-fixed",
+    "value": "md.ref.palette.tertiary90",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on tertiary colors",
+    "name": "On tertiary fixed",
+    "token": "md.sys.color.on-tertiary-fixed",
+    "value": "md.ref.palette.tertiary10",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on tertiary colors",
+    "name": "Tertiary fixed dim",
+    "token": "md.sys.color.tertiary-fixed-dim",
+    "value": "md.ref.palette.tertiary80",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on tertiary colors",
+    "name": "On tertiary fixed variant",
+    "token": "md.sys.color.on-tertiary-fixed-variant",
+    "value": "md.ref.palette.tertiary30",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on surface colors",
+    "name": "Background",
+    "token": "md.sys.color.background",
+    "value": "md.ref.palette.neutral98",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on surface colors",
+    "name": "On background",
+    "token": "md.sys.color.on-background",
+    "value": "md.ref.palette.neutral10",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on surface colors",
+    "name": "Surface Bright",
+    "token": "md.sys.color.surface-bright",
+    "value": "md.ref.palette.neutral98",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on surface colors",
+    "name": "Surface Dim",
+    "token": "md.sys.color.surface-dim",
+    "value": "md.ref.palette.neutral87",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on surface colors",
+    "name": "Scrim",
+    "token": "md.sys.color.scrim",
+    "value": "md.ref.palette.neutral0",
+    "deprecated": false
+  },
+  {
+    "set": "Color schemes",
+    "state": "Add-ons",
+    "element": "Add-on surface colors",
+    "name": "Shadow",
+    "token": "md.sys.color.shadow",
+    "value": "md.ref.palette.neutral0",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 100",
+    "token": "md.ref.palette.primary100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 99",
+    "token": "md.ref.palette.primary99",
+    "value": "#FFFBFE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 98",
+    "token": "md.ref.palette.primary98",
+    "value": "#FEF7FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 95",
+    "token": "md.ref.palette.primary95",
+    "value": "#F6EDFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 90",
+    "token": "md.ref.palette.primary90",
+    "value": "#EADDFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 80",
+    "token": "md.ref.palette.primary80",
+    "value": "#D0BCFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 70",
+    "token": "md.ref.palette.primary70",
+    "value": "#B69DF8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 60",
+    "token": "md.ref.palette.primary60",
+    "value": "#9A82DB",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 50",
+    "token": "md.ref.palette.primary50",
+    "value": "#7F67BE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 40",
+    "token": "md.ref.palette.primary40",
+    "value": "#6750A4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 30",
+    "token": "md.ref.palette.primary30",
+    "value": "#4F378B",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 20",
+    "token": "md.ref.palette.primary20",
+    "value": "#381E72",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 10",
+    "token": "md.ref.palette.primary10",
+    "value": "#21005D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Primary",
+    "name": "Primary 0",
+    "token": "md.ref.palette.primary0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 100",
+    "token": "md.ref.palette.secondary100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 99",
+    "token": "md.ref.palette.secondary99",
+    "value": "#FFFBFE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 98",
+    "token": "md.ref.palette.secondary98",
+    "value": "#FEF7FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 95",
+    "token": "md.ref.palette.secondary95",
+    "value": "#F6EDFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 90",
+    "token": "md.ref.palette.secondary90",
+    "value": "#E8DEF8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 80",
+    "token": "md.ref.palette.secondary80",
+    "value": "#CCC2DC",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 70",
+    "token": "md.ref.palette.secondary70",
+    "value": "#B0A7C0",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 60",
+    "token": "md.ref.palette.secondary60",
+    "value": "#958DA5",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 50",
+    "token": "md.ref.palette.secondary50",
+    "value": "#7A7289",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 40",
+    "token": "md.ref.palette.secondary40",
+    "value": "#625B71",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 30",
+    "token": "md.ref.palette.secondary30",
+    "value": "#4A4458",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 20",
+    "token": "md.ref.palette.secondary20",
+    "value": "#332D41",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 10",
+    "token": "md.ref.palette.secondary10",
+    "value": "#1D192B",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Secondary",
+    "name": "Secondary 0",
+    "token": "md.ref.palette.secondary0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 100",
+    "token": "md.ref.palette.tertiary100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 99",
+    "token": "md.ref.palette.tertiary99",
+    "value": "#FFFBFA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 98",
+    "token": "md.ref.palette.tertiary98",
+    "value": "#FFF8F8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 95",
+    "token": "md.ref.palette.tertiary95",
+    "value": "#FFECF1",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 90",
+    "token": "md.ref.palette.tertiary90",
+    "value": "#FFD8E4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 80",
+    "token": "md.ref.palette.tertiary80",
+    "value": "#EFB8C8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 70",
+    "token": "md.ref.palette.tertiary70",
+    "value": "#D29DAC",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 60",
+    "token": "md.ref.palette.tertiary60",
+    "value": "#B58392",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 50",
+    "token": "md.ref.palette.tertiary50",
+    "value": "#986977",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 40",
+    "token": "md.ref.palette.tertiary40",
+    "value": "#7D5260",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 30",
+    "token": "md.ref.palette.tertiary30",
+    "value": "#633B48",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 20",
+    "token": "md.ref.palette.tertiary20",
+    "value": "#492532",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 10",
+    "token": "md.ref.palette.tertiary10",
+    "value": "#31111D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Tertiary",
+    "name": "Tertiary 0",
+    "token": "md.ref.palette.tertiary0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 100",
+    "token": "md.ref.palette.error100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 99",
+    "token": "md.ref.palette.error99",
+    "value": "#FFFBF9",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 98",
+    "token": "md.ref.palette.error98",
+    "value": "#FFF8F7",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 95",
+    "token": "md.ref.palette.error95",
+    "value": "#FCEEEE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 90",
+    "token": "md.ref.palette.error90",
+    "value": "#F9DEDC",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 80",
+    "token": "md.ref.palette.error80",
+    "value": "#F2B8B5",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 70",
+    "token": "md.ref.palette.error70",
+    "value": "#EC928E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 60",
+    "token": "md.ref.palette.error60",
+    "value": "#E46962",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 50",
+    "token": "md.ref.palette.error50",
+    "value": "#DC362E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 40",
+    "token": "md.ref.palette.error40",
+    "value": "#B3261E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 30",
+    "token": "md.ref.palette.error30",
+    "value": "#8C1D18",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 20",
+    "token": "md.ref.palette.error20",
+    "value": "#601410",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 10",
+    "token": "md.ref.palette.error10",
+    "value": "#410E0B",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Error",
+    "name": "Error 0",
+    "token": "md.ref.palette.error0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 100",
+    "token": "md.ref.palette.neutral100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 99",
+    "token": "md.ref.palette.neutral99",
+    "value": "#FFFBFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 98",
+    "token": "md.ref.palette.neutral98",
+    "value": "#FEF7FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 96",
+    "token": "md.ref.palette.neutral96",
+    "value": "#F7F2FA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 95",
+    "token": "md.ref.palette.neutral95",
+    "value": "#F5EFF7",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 94",
+    "token": "md.ref.palette.neutral94",
+    "value": "#F3EDF7",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 92",
+    "token": "md.ref.palette.neutral92",
+    "value": "#ECE6F0",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 90",
+    "token": "md.ref.palette.neutral90",
+    "value": "#E6E0E9",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 87",
+    "token": "md.ref.palette.neutral87",
+    "value": "#DED8E1",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 80",
+    "token": "md.ref.palette.neutral80",
+    "value": "#CAC5CD",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 70",
+    "token": "md.ref.palette.neutral70",
+    "value": "#AEA9B1",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 60",
+    "token": "md.ref.palette.neutral60",
+    "value": "#938F96",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 50",
+    "token": "md.ref.palette.neutral50",
+    "value": "#79767D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 40",
+    "token": "md.ref.palette.neutral40",
+    "value": "#605D64",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 30",
+    "token": "md.ref.palette.neutral30",
+    "value": "#48464C",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 24",
+    "token": "md.ref.palette.neutral24",
+    "value": "#3B383E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 22",
+    "token": "md.ref.palette.neutral22",
+    "value": "#36343B",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 20",
+    "token": "md.ref.palette.neutral20",
+    "value": "#322F35",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 17",
+    "token": "md.ref.palette.neutral17",
+    "value": "#2B2930",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 12",
+    "token": "md.ref.palette.neutral12",
+    "value": "#211F26",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 10",
+    "token": "md.ref.palette.neutral10",
+    "value": "#1D1B20",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 6",
+    "token": "md.ref.palette.neutral6",
+    "value": "#141218",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 4",
+    "token": "md.ref.palette.neutral4",
+    "value": "#0F0D13",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral",
+    "name": "Neutral 0",
+    "token": "md.ref.palette.neutral0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 100",
+    "token": "md.ref.palette.neutral-variant100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 99",
+    "token": "md.ref.palette.neutral-variant99",
+    "value": "#FFFBFE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 98",
+    "token": "md.ref.palette.neutral-variant98",
+    "value": "#FDF7FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 95",
+    "token": "md.ref.palette.neutral-variant95",
+    "value": "#F5EEFA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 90",
+    "token": "md.ref.palette.neutral-variant90",
+    "value": "#E7E0EC",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 80",
+    "token": "md.ref.palette.neutral-variant80",
+    "value": "#CAC4D0",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 70",
+    "token": "md.ref.palette.neutral-variant70",
+    "value": "#AEA9B4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 60",
+    "token": "md.ref.palette.neutral-variant60",
+    "value": "#938F99",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 50",
+    "token": "md.ref.palette.neutral-variant50",
+    "value": "#79747E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 40",
+    "token": "md.ref.palette.neutral-variant40",
+    "value": "#605D66",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 30",
+    "token": "md.ref.palette.neutral-variant30",
+    "value": "#49454F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 20",
+    "token": "md.ref.palette.neutral-variant20",
+    "value": "#322F37",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 10",
+    "token": "md.ref.palette.neutral-variant10",
+    "value": "#1D1A22",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Baseline palette",
+    "element": "Baseline – Neutral variant",
+    "name": "Neutral Variant 0",
+    "token": "md.ref.palette.neutral-variant0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Black white",
+    "name": "White",
+    "token": "md.ref.palette.white",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Black white",
+    "name": "Black",
+    "token": "md.ref.palette.black",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 100",
+    "token": "md.ref.palette.blue100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 98",
+    "token": "md.ref.palette.blue98",
+    "value": "#F5FAFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 95",
+    "token": "md.ref.palette.blue95",
+    "value": "#E7F2FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 90",
+    "token": "md.ref.palette.blue90",
+    "value": "#D0E4FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 80",
+    "token": "md.ref.palette.blue80",
+    "value": "#A1C9FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 70",
+    "token": "md.ref.palette.blue70",
+    "value": "#76ACFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 60",
+    "token": "md.ref.palette.blue60",
+    "value": "#4E8FF8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 50",
+    "token": "md.ref.palette.blue50",
+    "value": "#3271EA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 40",
+    "token": "md.ref.palette.blue40",
+    "value": "#1157CE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 30",
+    "token": "md.ref.palette.blue30",
+    "value": "#04409F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 20",
+    "token": "md.ref.palette.blue20",
+    "value": "#012C6F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 10",
+    "token": "md.ref.palette.blue10",
+    "value": "#001944",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue",
+    "name": "Blue 0",
+    "token": "md.ref.palette.blue0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 100",
+    "token": "md.ref.palette.yellow100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 98",
+    "token": "md.ref.palette.yellow98",
+    "value": "#FFFADE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 95",
+    "token": "md.ref.palette.yellow95",
+    "value": "#FFF2B4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 90",
+    "token": "md.ref.palette.yellow90",
+    "value": "#FFE07C",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 80",
+    "token": "md.ref.palette.yellow80",
+    "value": "#FCBD00",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 70",
+    "token": "md.ref.palette.yellow70",
+    "value": "#EF9800",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 60",
+    "token": "md.ref.palette.yellow60",
+    "value": "#D37B00",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 50",
+    "token": "md.ref.palette.yellow50",
+    "value": "#B16300",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 40",
+    "token": "md.ref.palette.yellow40",
+    "value": "#8F4E06",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 30",
+    "token": "md.ref.palette.yellow30",
+    "value": "#6D3A01",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 20",
+    "token": "md.ref.palette.yellow20",
+    "value": "#4D2600",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 10",
+    "token": "md.ref.palette.yellow10",
+    "value": "#2F1400",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Yellow",
+    "name": "Yellow 0",
+    "token": "md.ref.palette.yellow0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 100",
+    "token": "md.ref.palette.red100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 98",
+    "token": "md.ref.palette.red98",
+    "value": "#FFF8F8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 95",
+    "token": "md.ref.palette.red95",
+    "value": "#FFECEE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 90",
+    "token": "md.ref.palette.red90",
+    "value": "#FFDADC",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 80",
+    "token": "md.ref.palette.red80",
+    "value": "#FFB3AE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 70",
+    "token": "md.ref.palette.red70",
+    "value": "#FF8983",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 60",
+    "token": "md.ref.palette.red60",
+    "value": "#F55E57",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 50",
+    "token": "md.ref.palette.red50",
+    "value": "#DB372D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 40",
+    "token": "md.ref.palette.red40",
+    "value": "#B3251E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 30",
+    "token": "md.ref.palette.red30",
+    "value": "#8A1A16",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 20",
+    "token": "md.ref.palette.red20",
+    "value": "#60150F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 10",
+    "token": "md.ref.palette.red10",
+    "value": "#3A0907",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Red",
+    "name": "Red 0",
+    "token": "md.ref.palette.red0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 100",
+    "token": "md.ref.palette.purple100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 98",
+    "token": "md.ref.palette.purple98",
+    "value": "#FDF8FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 95",
+    "token": "md.ref.palette.purple95",
+    "value": "#F7ECFE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 90",
+    "token": "md.ref.palette.purple90",
+    "value": "#EEDCFE",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 80",
+    "token": "md.ref.palette.purple80",
+    "value": "#D9BAFD",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 70",
+    "token": "md.ref.palette.purple70",
+    "value": "#C597FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 60",
+    "token": "md.ref.palette.purple60",
+    "value": "#AD72FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 50",
+    "token": "md.ref.palette.purple50",
+    "value": "#9254EA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 40",
+    "token": "md.ref.palette.purple40",
+    "value": "#7438D2",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 30",
+    "token": "md.ref.palette.purple30",
+    "value": "#5629A4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 20",
+    "token": "md.ref.palette.purple20",
+    "value": "#400B84",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 10",
+    "token": "md.ref.palette.purple10",
+    "value": "#280255",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Purple",
+    "name": "Purple 0",
+    "token": "md.ref.palette.purple0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 100",
+    "token": "md.ref.palette.blue-variant100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 98",
+    "token": "md.ref.palette.blue-variant98",
+    "value": "#F4FAFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 95",
+    "token": "md.ref.palette.blue-variant95",
+    "value": "#E0F4FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 90",
+    "token": "md.ref.palette.blue-variant90",
+    "value": "#BDE9FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 80",
+    "token": "md.ref.palette.blue-variant80",
+    "value": "#67D4FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 70",
+    "token": "md.ref.palette.blue-variant70",
+    "value": "#00BBEA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 60",
+    "token": "md.ref.palette.blue-variant60",
+    "value": "#009DC9",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 50",
+    "token": "md.ref.palette.blue-variant50",
+    "value": "#0081A8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 40",
+    "token": "md.ref.palette.blue-variant40",
+    "value": "#006788",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 30",
+    "token": "md.ref.palette.blue-variant30",
+    "value": "#004D68",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 20",
+    "token": "md.ref.palette.blue-variant20",
+    "value": "#003549",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 10",
+    "token": "md.ref.palette.blue-variant10",
+    "value": "#001F2D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Blue variant",
+    "name": "Blue Variant 0",
+    "token": "md.ref.palette.blue-variant0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 100",
+    "token": "md.ref.palette.cyan100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 98",
+    "token": "md.ref.palette.cyan98",
+    "value": "#F0FBFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 95",
+    "token": "md.ref.palette.cyan95",
+    "value": "#D8F6FF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 90",
+    "token": "md.ref.palette.cyan90",
+    "value": "#ACEDFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 80",
+    "token": "md.ref.palette.cyan80",
+    "value": "#60D5F3",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 70",
+    "token": "md.ref.palette.cyan70",
+    "value": "#00BBDF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 60",
+    "token": "md.ref.palette.cyan60",
+    "value": "#009EBB",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 50",
+    "token": "md.ref.palette.cyan50",
+    "value": "#00839B",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 40",
+    "token": "md.ref.palette.cyan40",
+    "value": "#00687C",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 30",
+    "token": "md.ref.palette.cyan30",
+    "value": "#004E5D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 20",
+    "token": "md.ref.palette.cyan20",
+    "value": "#003641",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 10",
+    "token": "md.ref.palette.cyan10",
+    "value": "#001F26",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Cyan",
+    "name": "Cyan 0",
+    "token": "md.ref.palette.cyan0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 100",
+    "token": "md.ref.palette.grey100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 98",
+    "token": "md.ref.palette.grey98",
+    "value": "#F9F9F9",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 95",
+    "token": "md.ref.palette.grey95",
+    "value": "#F2F2F2",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 90",
+    "token": "md.ref.palette.grey90",
+    "value": "#E3E3E3",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 80",
+    "token": "md.ref.palette.grey80",
+    "value": "#C7C7C7",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 70",
+    "token": "md.ref.palette.grey70",
+    "value": "#ABABAB",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 60",
+    "token": "md.ref.palette.grey60",
+    "value": "#919191",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 50",
+    "token": "md.ref.palette.grey50",
+    "value": "#777777",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 40",
+    "token": "md.ref.palette.grey40",
+    "value": "#5E5E5E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 30",
+    "token": "md.ref.palette.grey30",
+    "value": "#474747",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 20",
+    "token": "md.ref.palette.grey20",
+    "value": "#303030",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 10",
+    "token": "md.ref.palette.grey10",
+    "value": "#1B1B1C",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey",
+    "name": "Grey 0",
+    "token": "md.ref.palette.grey0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 100",
+    "token": "md.ref.palette.green100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 98",
+    "token": "md.ref.palette.green98",
+    "value": "#F2FCEF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 95",
+    "token": "md.ref.palette.green95",
+    "value": "#DDF8D8",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 90",
+    "token": "md.ref.palette.green90",
+    "value": "#BEEFBB",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 80",
+    "token": "md.ref.palette.green80",
+    "value": "#80DA88",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 70",
+    "token": "md.ref.palette.green70",
+    "value": "#44C265",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 60",
+    "token": "md.ref.palette.green60",
+    "value": "#1AA64A",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 50",
+    "token": "md.ref.palette.green50",
+    "value": "#128937",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 40",
+    "token": "md.ref.palette.green40",
+    "value": "#006C35",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 30",
+    "token": "md.ref.palette.green30",
+    "value": "#00522C",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 20",
+    "token": "md.ref.palette.green20",
+    "value": "#00381F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 10",
+    "token": "md.ref.palette.green10",
+    "value": "#002110",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Green",
+    "name": "Green 0",
+    "token": "md.ref.palette.green0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 100",
+    "token": "md.ref.palette.grey-variant100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 98",
+    "token": "md.ref.palette.grey-variant98",
+    "value": "#F7FAF7",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 95",
+    "token": "md.ref.palette.grey-variant95",
+    "value": "#EFF2EF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 90",
+    "token": "md.ref.palette.grey-variant90",
+    "value": "#E1E3E1",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 80",
+    "token": "md.ref.palette.grey-variant80",
+    "value": "#C4C7C5",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 70",
+    "token": "md.ref.palette.grey-variant70",
+    "value": "#A9ACAA",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 60",
+    "token": "md.ref.palette.grey-variant60",
+    "value": "#8E918F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 50",
+    "token": "md.ref.palette.grey-variant50",
+    "value": "#747775",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 40",
+    "token": "md.ref.palette.grey-variant40",
+    "value": "#5C5F5E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 30",
+    "token": "md.ref.palette.grey-variant30",
+    "value": "#444746",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 20",
+    "token": "md.ref.palette.grey-variant20",
+    "value": "#2D312F",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 10",
+    "token": "md.ref.palette.grey-variant10",
+    "value": "#191D1C",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Grey variant",
+    "name": "Grey Variant 0",
+    "token": "md.ref.palette.grey-variant0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 100",
+    "token": "md.ref.palette.orange100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 98",
+    "token": "md.ref.palette.orange98",
+    "value": "#FFF8F4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 95",
+    "token": "md.ref.palette.orange95",
+    "value": "#FFEDE1",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 90",
+    "token": "md.ref.palette.orange90",
+    "value": "#FFDCC3",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 80",
+    "token": "md.ref.palette.orange80",
+    "value": "#FFB683",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 70",
+    "token": "md.ref.palette.orange70",
+    "value": "#FF8D41",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 60",
+    "token": "md.ref.palette.orange60",
+    "value": "#E86E00",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 50",
+    "token": "md.ref.palette.orange50",
+    "value": "#C05A01",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 40",
+    "token": "md.ref.palette.orange40",
+    "value": "#9A4600",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 30",
+    "token": "md.ref.palette.orange30",
+    "value": "#753403",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 20",
+    "token": "md.ref.palette.orange20",
+    "value": "#522302",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 10",
+    "token": "md.ref.palette.orange10",
+    "value": "#321200",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Orange",
+    "name": "Orange 0",
+    "token": "md.ref.palette.orange0",
+    "value": "#000000",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 100",
+    "token": "md.ref.palette.pink100",
+    "value": "#FFFFFF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 98",
+    "token": "md.ref.palette.pink98",
+    "value": "#FFF7FC",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 95",
+    "token": "md.ref.palette.pink95",
+    "value": "#FFECF6",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 90",
+    "token": "md.ref.palette.pink90",
+    "value": "#FFD8EF",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 80",
+    "token": "md.ref.palette.pink80",
+    "value": "#FFAEE4",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 70",
+    "token": "md.ref.palette.pink70",
+    "value": "#FF7DD2",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 60",
+    "token": "md.ref.palette.pink60",
+    "value": "#F94AAB",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 50",
+    "token": "md.ref.palette.pink50",
+    "value": "#DC258D",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 40",
+    "token": "md.ref.palette.pink40",
+    "value": "#B60D6E",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 30",
+    "token": "md.ref.palette.pink30",
+    "value": "#8D0053",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 20",
+    "token": "md.ref.palette.pink20",
+    "value": "#620438",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 10",
+    "token": "md.ref.palette.pink10",
+    "value": "#3D0023",
+    "deprecated": false
+  },
+  {
+    "set": "Palettes",
+    "state": "Static palette",
+    "element": "Static – Pink",
+    "name": "Pink 0",
+    "token": "md.ref.palette.pink0",
+    "value": "#000000",
+    "deprecated": false
+  }
+]

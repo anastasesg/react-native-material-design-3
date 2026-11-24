@@ -1,0 +1,362 @@
+[
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Snackbar container color",
+    "token": "md.comp.snackbar.container.color",
+    "value": "md.sys.color.inverse-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Snackbar container shadow color",
+    "token": "md.comp.snackbar.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Snackbar container elevation",
+    "token": "md.comp.snackbar.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Snackbar container shape",
+    "token": "md.comp.snackbar.container.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Snackbar container with single line height",
+    "token": "md.comp.snackbar.with-single-line.container.height",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Snackbar container with two lines height",
+    "token": "md.comp.snackbar.with-two-lines.container.height",
+    "value": "68dp",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text",
+    "token": "md.comp.snackbar.action.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text color",
+    "token": "md.comp.snackbar.action.label-text.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text font",
+    "token": "md.comp.snackbar.action.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text line height",
+    "token": "md.comp.snackbar.action.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text size",
+    "token": "md.comp.snackbar.action.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text tracking",
+    "token": "md.comp.snackbar.action.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Snackbar label text weight",
+    "token": "md.comp.snackbar.action.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Snackbar icon color",
+    "token": "md.comp.snackbar.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Snackbar icon size",
+    "token": "md.comp.snackbar.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text",
+    "token": "md.comp.snackbar.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text color",
+    "token": "md.comp.snackbar.supporting-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text font",
+    "token": "md.comp.snackbar.supporting-text.font",
+    "value": "md.sys.typescale.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text line height",
+    "token": "md.comp.snackbar.supporting-text.line-height",
+    "value": "md.sys.typescale.body-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text size",
+    "token": "md.comp.snackbar.supporting-text.size",
+    "value": "md.sys.typescale.body-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text tracking",
+    "token": "md.comp.snackbar.supporting-text.tracking",
+    "value": "md.sys.typescale.body-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Snackbar supporting text weight",
+    "token": "md.comp.snackbar.supporting-text.weight",
+    "value": "md.sys.typescale.body-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Snackbar hover label text color",
+    "token": "md.comp.snackbar.action.hover.label-text.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Snackbar hover state layer color",
+    "token": "md.comp.snackbar.action.hover.state-layer.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Snackbar hover state layer opacity",
+    "token": "md.comp.snackbar.action.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Snackbar icon hover state layer color",
+    "token": "md.comp.snackbar.icon.hover.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Snackbar icon hover state layer opacity",
+    "token": "md.comp.snackbar.icon.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Snackbar icon hover icon color",
+    "token": "md.comp.snackbar.icon.hover.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Snackbar focus label text color",
+    "token": "md.comp.snackbar.action.focus.label-text.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Snackbar focus state layer color",
+    "token": "md.comp.snackbar.action.focus.state-layer.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Snackbar focus state layer opacity",
+    "token": "md.comp.snackbar.action.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Snackbar icon focus state layer color",
+    "token": "md.comp.snackbar.icon.focus.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Snackbar icon focus state layer opacity",
+    "token": "md.comp.snackbar.icon.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Snackbar icon focus icon color",
+    "token": "md.comp.snackbar.icon.focus.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Snackbar pressed label text color",
+    "token": "md.comp.snackbar.action.pressed.label-text.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Snackbar pressed state layer color",
+    "token": "md.comp.snackbar.action.pressed.state-layer.color",
+    "value": "md.sys.color.inverse-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Snackbar pressed state layer opacity",
+    "token": "md.comp.snackbar.action.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Snackbar icon pressed state layer color",
+    "token": "md.comp.snackbar.icon.pressed.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Snackbar icon pressed state layer opacity",
+    "token": "md.comp.snackbar.icon.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Snackbars",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Snackbar icon pressed icon color",
+    "token": "md.comp.snackbar.icon.pressed.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  }
+]

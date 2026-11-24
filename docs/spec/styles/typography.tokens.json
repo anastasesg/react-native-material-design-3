@@ -1,0 +1,4583 @@
+[
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large",
+    "token": "md.sys.typescale.display-large",
+    "value": "md.sys.typescale.display-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large font name",
+    "token": "md.sys.typescale.display-large.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large font weight",
+    "token": "md.sys.typescale.display-large.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large font size",
+    "token": "md.sys.typescale.display-large.size",
+    "value": "57pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large font tracking",
+    "token": "md.sys.typescale.display-large.tracking",
+    "value": "-0.25pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large line height",
+    "token": "md.sys.typescale.display-large.line-height",
+    "value": "64pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large wght",
+    "token": "md.sys.typescale.display-large.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large grad",
+    "token": "md.sys.typescale.display-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large wdth",
+    "token": "md.sys.typescale.display-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large rond",
+    "token": "md.sys.typescale.display-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large opsz",
+    "token": "md.sys.typescale.display-large.opsz",
+    "value": "opsz 57",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large crsv",
+    "token": "md.sys.typescale.display-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large slnt",
+    "token": "md.sys.typescale.display-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large fill",
+    "token": "md.sys.typescale.display-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Large",
+    "name": "Display Large hexp",
+    "token": "md.sys.typescale.display-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium",
+    "token": "md.sys.typescale.display-medium",
+    "value": "md.sys.typescale.display-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium font name",
+    "token": "md.sys.typescale.display-medium.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium font weight",
+    "token": "md.sys.typescale.display-medium.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium font size",
+    "token": "md.sys.typescale.display-medium.size",
+    "value": "45pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium font tracking",
+    "token": "md.sys.typescale.display-medium.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium line height",
+    "token": "md.sys.typescale.display-medium.line-height",
+    "value": "52pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium wght",
+    "token": "md.sys.typescale.display-medium.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium grad",
+    "token": "md.sys.typescale.display-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium wdth",
+    "token": "md.sys.typescale.display-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium rond",
+    "token": "md.sys.typescale.display-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium opsz",
+    "token": "md.sys.typescale.display-medium.opsz",
+    "value": "opsz 45",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium crsv",
+    "token": "md.sys.typescale.display-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium slnt",
+    "token": "md.sys.typescale.display-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium fill",
+    "token": "md.sys.typescale.display-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Medium",
+    "name": "Display Medium hexp",
+    "token": "md.sys.typescale.display-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small",
+    "token": "md.sys.typescale.display-small",
+    "value": "md.sys.typescale.display-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small font name",
+    "token": "md.sys.typescale.display-small.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small font weight",
+    "token": "md.sys.typescale.display-small.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small font size",
+    "token": "md.sys.typescale.display-small.size",
+    "value": "36pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small font tracking",
+    "token": "md.sys.typescale.display-small.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small line height",
+    "token": "md.sys.typescale.display-small.line-height",
+    "value": "44pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small wght",
+    "token": "md.sys.typescale.display-small.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small grad",
+    "token": "md.sys.typescale.display-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small wdth",
+    "token": "md.sys.typescale.display-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small rond",
+    "token": "md.sys.typescale.display-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small opsz",
+    "token": "md.sys.typescale.display-small.opsz",
+    "value": "opsz 36",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small crsv",
+    "token": "md.sys.typescale.display-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small slnt",
+    "token": "md.sys.typescale.display-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small fill",
+    "token": "md.sys.typescale.display-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Display styles",
+    "element": "Display Small",
+    "name": "Display Small hexp",
+    "token": "md.sys.typescale.display-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large",
+    "token": "md.sys.typescale.headline-large",
+    "value": "md.sys.typescale.headline-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large font name",
+    "token": "md.sys.typescale.headline-large.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large font weight",
+    "token": "md.sys.typescale.headline-large.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large font size",
+    "token": "md.sys.typescale.headline-large.size",
+    "value": "32pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large font tracking",
+    "token": "md.sys.typescale.headline-large.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large line height",
+    "token": "md.sys.typescale.headline-large.line-height",
+    "value": "40pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large wght",
+    "token": "md.sys.typescale.headline-large.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large grad",
+    "token": "md.sys.typescale.headline-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large wdth",
+    "token": "md.sys.typescale.headline-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large rond",
+    "token": "md.sys.typescale.headline-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large opsz",
+    "token": "md.sys.typescale.headline-large.opsz",
+    "value": "opsz 32",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large crsv",
+    "token": "md.sys.typescale.headline-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large slnt",
+    "token": "md.sys.typescale.headline-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large fill",
+    "token": "md.sys.typescale.headline-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Large",
+    "name": "Headline Large hexp",
+    "token": "md.sys.typescale.headline-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium",
+    "token": "md.sys.typescale.headline-medium",
+    "value": "md.sys.typescale.headline-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium font name",
+    "token": "md.sys.typescale.headline-medium.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium font weight",
+    "token": "md.sys.typescale.headline-medium.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium font size",
+    "token": "md.sys.typescale.headline-medium.size",
+    "value": "28pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium font tracking",
+    "token": "md.sys.typescale.headline-medium.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium line height",
+    "token": "md.sys.typescale.headline-medium.line-height",
+    "value": "36pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium wght",
+    "token": "md.sys.typescale.headline-medium.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium grad",
+    "token": "md.sys.typescale.headline-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium wdth",
+    "token": "md.sys.typescale.headline-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium rond",
+    "token": "md.sys.typescale.headline-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium opsz",
+    "token": "md.sys.typescale.headline-medium.opsz",
+    "value": "opsz 28",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium crsv",
+    "token": "md.sys.typescale.headline-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium slnt",
+    "token": "md.sys.typescale.headline-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium fill",
+    "token": "md.sys.typescale.headline-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Medium",
+    "name": "Headline Medium hexp",
+    "token": "md.sys.typescale.headline-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small",
+    "token": "md.sys.typescale.headline-small",
+    "value": "md.sys.typescale.headline-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small font name",
+    "token": "md.sys.typescale.headline-small.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small font weight",
+    "token": "md.sys.typescale.headline-small.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small font size",
+    "token": "md.sys.typescale.headline-small.size",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small font tracking",
+    "token": "md.sys.typescale.headline-small.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small line height",
+    "token": "md.sys.typescale.headline-small.line-height",
+    "value": "32pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small wght",
+    "token": "md.sys.typescale.headline-small.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small grad",
+    "token": "md.sys.typescale.headline-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small wdth",
+    "token": "md.sys.typescale.headline-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small rond",
+    "token": "md.sys.typescale.headline-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small opsz",
+    "token": "md.sys.typescale.headline-small.opsz",
+    "value": "opsz 24",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small crsv",
+    "token": "md.sys.typescale.headline-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small slnt",
+    "token": "md.sys.typescale.headline-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small fill",
+    "token": "md.sys.typescale.headline-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Headline styles",
+    "element": "Headline Small",
+    "name": "Headline Small hexp",
+    "token": "md.sys.typescale.headline-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large",
+    "token": "md.sys.typescale.title-large",
+    "value": "md.sys.typescale.title-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large font name",
+    "token": "md.sys.typescale.title-large.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large font weight",
+    "token": "md.sys.typescale.title-large.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large font size",
+    "token": "md.sys.typescale.title-large.size",
+    "value": "22pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large font tracking",
+    "token": "md.sys.typescale.title-large.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large line height",
+    "token": "md.sys.typescale.title-large.line-height",
+    "value": "28pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large wght",
+    "token": "md.sys.typescale.title-large.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large grad",
+    "token": "md.sys.typescale.title-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large wdth",
+    "token": "md.sys.typescale.title-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large rond",
+    "token": "md.sys.typescale.title-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large opsz",
+    "token": "md.sys.typescale.title-large.opsz",
+    "value": "opsz 22",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large crsv",
+    "token": "md.sys.typescale.title-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large slnt",
+    "token": "md.sys.typescale.title-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large fill",
+    "token": "md.sys.typescale.title-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Large",
+    "name": "Title Large hexp",
+    "token": "md.sys.typescale.title-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium",
+    "token": "md.sys.typescale.title-medium",
+    "value": "md.sys.typescale.title-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium font name",
+    "token": "md.sys.typescale.title-medium.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium font weight",
+    "token": "md.sys.typescale.title-medium.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium font size",
+    "token": "md.sys.typescale.title-medium.size",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium font tracking",
+    "token": "md.sys.typescale.title-medium.tracking",
+    "value": "0.15pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium line height",
+    "token": "md.sys.typescale.title-medium.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium wght",
+    "token": "md.sys.typescale.title-medium.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium grad",
+    "token": "md.sys.typescale.title-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium wdth",
+    "token": "md.sys.typescale.title-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium rond",
+    "token": "md.sys.typescale.title-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium opsz",
+    "token": "md.sys.typescale.title-medium.opsz",
+    "value": "opsz 16",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium crsv",
+    "token": "md.sys.typescale.title-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium slnt",
+    "token": "md.sys.typescale.title-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium fill",
+    "token": "md.sys.typescale.title-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Medium",
+    "name": "Title Medium hexp",
+    "token": "md.sys.typescale.title-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small",
+    "token": "md.sys.typescale.title-small",
+    "value": "md.sys.typescale.title-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small font name",
+    "token": "md.sys.typescale.title-small.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small font weight",
+    "token": "md.sys.typescale.title-small.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small font size",
+    "token": "md.sys.typescale.title-small.size",
+    "value": "14pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small font tracking",
+    "token": "md.sys.typescale.title-small.tracking",
+    "value": "0.1pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small line height",
+    "token": "md.sys.typescale.title-small.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small wght",
+    "token": "md.sys.typescale.title-small.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small grad",
+    "token": "md.sys.typescale.title-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small wdth",
+    "token": "md.sys.typescale.title-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small rond",
+    "token": "md.sys.typescale.title-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small opsz",
+    "token": "md.sys.typescale.title-small.opsz",
+    "value": "opsz 14",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small crsv",
+    "token": "md.sys.typescale.title-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small slnt",
+    "token": "md.sys.typescale.title-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small fill",
+    "token": "md.sys.typescale.title-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Title styles",
+    "element": "Title Small",
+    "name": "Title Small hexp",
+    "token": "md.sys.typescale.title-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large",
+    "token": "md.sys.typescale.body-large",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large font name",
+    "token": "md.sys.typescale.body-large.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large font weight",
+    "token": "md.sys.typescale.body-large.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large font size",
+    "token": "md.sys.typescale.body-large.size",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large font tracking",
+    "token": "md.sys.typescale.body-large.tracking",
+    "value": "0.5pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large line height",
+    "token": "md.sys.typescale.body-large.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large wght",
+    "token": "md.sys.typescale.body-large.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large grad",
+    "token": "md.sys.typescale.body-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large wdth",
+    "token": "md.sys.typescale.body-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large rond",
+    "token": "md.sys.typescale.body-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large opsz",
+    "token": "md.sys.typescale.body-large.opsz",
+    "value": "opsz 16",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large crsv",
+    "token": "md.sys.typescale.body-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large slnt",
+    "token": "md.sys.typescale.body-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large fill",
+    "token": "md.sys.typescale.body-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Large",
+    "name": "Body Large hexp",
+    "token": "md.sys.typescale.body-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium",
+    "token": "md.sys.typescale.body-medium",
+    "value": "md.sys.typescale.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium font name",
+    "token": "md.sys.typescale.body-medium.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium font weight",
+    "token": "md.sys.typescale.body-medium.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium font size",
+    "token": "md.sys.typescale.body-medium.size",
+    "value": "14pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium font tracking",
+    "token": "md.sys.typescale.body-medium.tracking",
+    "value": "0.25pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium line height",
+    "token": "md.sys.typescale.body-medium.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium wght",
+    "token": "md.sys.typescale.body-medium.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium grad",
+    "token": "md.sys.typescale.body-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium wdth",
+    "token": "md.sys.typescale.body-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium rond",
+    "token": "md.sys.typescale.body-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium opsz",
+    "token": "md.sys.typescale.body-medium.opsz",
+    "value": "opsz 14",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium crsv",
+    "token": "md.sys.typescale.body-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium slnt",
+    "token": "md.sys.typescale.body-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium fill",
+    "token": "md.sys.typescale.body-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Medium",
+    "name": "Body Medium hexp",
+    "token": "md.sys.typescale.body-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small",
+    "token": "md.sys.typescale.body-small",
+    "value": "md.sys.typescale.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small font name",
+    "token": "md.sys.typescale.body-small.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small font weight",
+    "token": "md.sys.typescale.body-small.weight",
+    "value": "md.ref.typeface.weight-regular",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small font size",
+    "token": "md.sys.typescale.body-small.size",
+    "value": "12pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small font tracking",
+    "token": "md.sys.typescale.body-small.tracking",
+    "value": "0.4pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small line height",
+    "token": "md.sys.typescale.body-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small wght",
+    "token": "md.sys.typescale.body-small.wght",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small grad",
+    "token": "md.sys.typescale.body-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small wdth",
+    "token": "md.sys.typescale.body-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small rond",
+    "token": "md.sys.typescale.body-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small opsz",
+    "token": "md.sys.typescale.body-small.opsz",
+    "value": "opsz 12",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small crsv",
+    "token": "md.sys.typescale.body-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small slnt",
+    "token": "md.sys.typescale.body-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small fill",
+    "token": "md.sys.typescale.body-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Body styles",
+    "element": "Body Small",
+    "name": "Body Small hexp",
+    "token": "md.sys.typescale.body-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large",
+    "token": "md.sys.typescale.label-large",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large font name",
+    "token": "md.sys.typescale.label-large.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large font weight",
+    "token": "md.sys.typescale.label-large.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large font weight prominent",
+    "token": "md.sys.typescale.label-large.weight.prominent",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large font size",
+    "token": "md.sys.typescale.label-large.size",
+    "value": "14pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large font tracking",
+    "token": "md.sys.typescale.label-large.tracking",
+    "value": "0.1pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large line height",
+    "token": "md.sys.typescale.label-large.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large wght",
+    "token": "md.sys.typescale.label-large.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large grad",
+    "token": "md.sys.typescale.label-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large wdth",
+    "token": "md.sys.typescale.label-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large rond",
+    "token": "md.sys.typescale.label-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large opsz",
+    "token": "md.sys.typescale.label-large.opsz",
+    "value": "opsz 14",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large crsv",
+    "token": "md.sys.typescale.label-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large slnt",
+    "token": "md.sys.typescale.label-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large fill",
+    "token": "md.sys.typescale.label-large-fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Large",
+    "name": "Label Large hexp",
+    "token": "md.sys.typescale.label-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium text transform",
+    "token": "md.sys.typescale.label-medium.text-transform",
+    "value": "none",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium",
+    "token": "md.sys.typescale.label-medium",
+    "value": "md.sys.typescale.label-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium font name",
+    "token": "md.sys.typescale.label-medium.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium font weight",
+    "token": "md.sys.typescale.label-medium.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium font weight prominent",
+    "token": "md.sys.typescale.label-medium.weight.prominent",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium font size",
+    "token": "md.sys.typescale.label-medium.size",
+    "value": "12pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium font tracking",
+    "token": "md.sys.typescale.label-medium.tracking",
+    "value": "0.5pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium line height",
+    "token": "md.sys.typescale.label-medium.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium wght",
+    "token": "md.sys.typescale.label-medium.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium grad",
+    "token": "md.sys.typescale.label-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium wdth",
+    "token": "md.sys.typescale.label-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium rond",
+    "token": "md.sys.typescale.label-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium opsz",
+    "token": "md.sys.typescale.label-medium.opsz",
+    "value": "opsz 12",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium crsv",
+    "token": "md.sys.typescale.label-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium slnt",
+    "token": "md.sys.typescale.label-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium fill",
+    "token": "md.sys.typescale.label-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Medium",
+    "name": "Label Medium hexp",
+    "token": "md.sys.typescale.label-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small",
+    "token": "md.sys.typescale.label-small",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small font name",
+    "token": "md.sys.typescale.label-small.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small font weight",
+    "token": "md.sys.typescale.label-small.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small font size",
+    "token": "md.sys.typescale.label-small.size",
+    "value": "11pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small font tracking",
+    "token": "md.sys.typescale.label-small.tracking",
+    "value": "0.5pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small line height",
+    "token": "md.sys.typescale.label-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small wght",
+    "token": "md.sys.typescale.label-small.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small grad",
+    "token": "md.sys.typescale.label-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small wdth",
+    "token": "md.sys.typescale.label-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small rond",
+    "token": "md.sys.typescale.label-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small opsz",
+    "token": "md.sys.typescale.label-small.opsz",
+    "value": "opsz 11",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small crsv",
+    "token": "md.sys.typescale.label-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small slnt",
+    "token": "md.sys.typescale.label-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small fill",
+    "token": "md.sys.typescale.label-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale",
+    "state": "Label styles",
+    "element": "Label Small",
+    "name": "Label Small hexp",
+    "token": "md.sys.typescale.label-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large",
+    "token": "md.sys.typescale.emphasized.display-large",
+    "value": "md.sys.typescale.emphasized.display-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large font",
+    "token": "md.sys.typescale.emphasized.display-large.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large line height",
+    "token": "md.sys.typescale.emphasized.display-large.line-height",
+    "value": "64pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large size",
+    "token": "md.sys.typescale.emphasized.display-large.size",
+    "value": "57pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large weight",
+    "token": "md.sys.typescale.emphasized.display-large.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large tracking",
+    "token": "md.sys.typescale.emphasized.display-large.tracking",
+    "value": "-0.25pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large wght",
+    "token": "md.sys.typescale.emphasized.display-large.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large grad",
+    "token": "md.sys.typescale.emphasized.display-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large wdth",
+    "token": "md.sys.typescale.emphasized.display-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large rond",
+    "token": "md.sys.typescale.emphasized.display-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large opsz",
+    "token": "md.sys.typescale.emphasized.display-large.opsz",
+    "value": "opsz 57",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large crsv",
+    "token": "md.sys.typescale.emphasized.display-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large slnt",
+    "token": "md.sys.typescale.emphasized.display-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large fill",
+    "token": "md.sys.typescale.emphasized.display-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Large",
+    "name": "Emphasized Display Large hexp",
+    "token": "md.sys.typescale.emphasized.display-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium",
+    "token": "md.sys.typescale.emphasized.display-medium",
+    "value": "md.sys.typescale.emphasized.display-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium font",
+    "token": "md.sys.typescale.emphasized.display-medium.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium line height",
+    "token": "md.sys.typescale.emphasized.display-medium.line-height",
+    "value": "52pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium size",
+    "token": "md.sys.typescale.emphasized.display-medium.size",
+    "value": "45pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium weight",
+    "token": "md.sys.typescale.emphasized.display-medium.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium tracking",
+    "token": "md.sys.typescale.emphasized.display-medium.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium wght",
+    "token": "md.sys.typescale.emphasized.display-medium.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium grad",
+    "token": "md.sys.typescale.emphasized.display-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium wdth",
+    "token": "md.sys.typescale.emphasized.display-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium rond",
+    "token": "md.sys.typescale.emphasized.display-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium opsz",
+    "token": "md.sys.typescale.emphasized.display-medium.opsz",
+    "value": "opsz 45",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium crsv",
+    "token": "md.sys.typescale.emphasized.display-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium slnt",
+    "token": "md.sys.typescale.emphasized.display-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium fill",
+    "token": "md.sys.typescale.emphasized.display-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Medium",
+    "name": "Emphasized Display Medium hexp",
+    "token": "md.sys.typescale.emphasized.display-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small",
+    "token": "md.sys.typescale.emphasized.display-small",
+    "value": "md.sys.typescale.emphasized.display-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small font",
+    "token": "md.sys.typescale.emphasized.display-small.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small line height",
+    "token": "md.sys.typescale.emphasized.display-small.line-height",
+    "value": "44pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small size",
+    "token": "md.sys.typescale.emphasized.display-small.size",
+    "value": "36pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small weight",
+    "token": "md.sys.typescale.emphasized.display-small.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small tracking",
+    "token": "md.sys.typescale.emphasized.display-small.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small wght",
+    "token": "md.sys.typescale.emphasized.display-small.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small grad",
+    "token": "md.sys.typescale.emphasized.display-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small wdth",
+    "token": "md.sys.typescale.emphasized.display-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small rond",
+    "token": "md.sys.typescale.emphasized.display-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small opsz",
+    "token": "md.sys.typescale.emphasized.display-small.opsz",
+    "value": "opsz 36",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small crsv",
+    "token": "md.sys.typescale.emphasized.display-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small slnt",
+    "token": "md.sys.typescale.emphasized.display-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small fill",
+    "token": "md.sys.typescale.emphasized.display-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Display styles",
+    "element": "Emphasized Display Small",
+    "name": "Emphasized Display Small hexp",
+    "token": "md.sys.typescale.emphasized.display-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large",
+    "token": "md.sys.typescale.emphasized.headline-large",
+    "value": "md.sys.typescale.emphasized.headline-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large font",
+    "token": "md.sys.typescale.emphasized.headline-large.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large line height",
+    "token": "md.sys.typescale.emphasized.headline-large.line-height",
+    "value": "40pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large size",
+    "token": "md.sys.typescale.emphasized.headline-large.size",
+    "value": "32pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large weight",
+    "token": "md.sys.typescale.emphasized.headline-large.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large tracking",
+    "token": "md.sys.typescale.emphasized.headline-large.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large wght",
+    "token": "md.sys.typescale.emphasized.headline-large.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large grad",
+    "token": "md.sys.typescale.emphasized.headline-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large wdth",
+    "token": "md.sys.typescale.emphasized.headline-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large rond",
+    "token": "md.sys.typescale.emphasized.headline-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large opsz",
+    "token": "md.sys.typescale.emphasized.headline-large.opsz",
+    "value": "opsz 32",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large crsv",
+    "token": "md.sys.typescale.emphasized.headline-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large slnt",
+    "token": "md.sys.typescale.emphasized.headline-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large fill",
+    "token": "md.sys.typescale.emphasized.headline-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Large",
+    "name": "Emphasized Headline Large hexp",
+    "token": "md.sys.typescale.emphasized.headline-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium",
+    "token": "md.sys.typescale.emphasized.headline-medium",
+    "value": "md.sys.typescale.emphasized.headline-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium font",
+    "token": "md.sys.typescale.emphasized.headline-medium.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium line height",
+    "token": "md.sys.typescale.emphasized.headline-medium.line-height",
+    "value": "36pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium size",
+    "token": "md.sys.typescale.emphasized.headline-medium.size",
+    "value": "28pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium weight",
+    "token": "md.sys.typescale.emphasized.headline-medium.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium tracking",
+    "token": "md.sys.typescale.emphasized.headline-medium.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium wght",
+    "token": "md.sys.typescale.emphasized.headline-medium.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium grad",
+    "token": "md.sys.typescale.emphasized.headline-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium wdth",
+    "token": "md.sys.typescale.emphasized.headline-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium rond",
+    "token": "md.sys.typescale.emphasized.headline-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium opsz",
+    "token": "md.sys.typescale.emphasized.headline-medium.opsz",
+    "value": "opsz 28",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium crsv",
+    "token": "md.sys.typescale.emphasized.headline-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium slnt",
+    "token": "md.sys.typescale.emphasized.headline-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium fill",
+    "token": "md.sys.typescale.emphasized.headline-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Medium",
+    "name": "Emphasized Headline Medium hexp",
+    "token": "md.sys.typescale.emphasized.headline-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small",
+    "token": "md.sys.typescale.emphasized.headline-small",
+    "value": "md.sys.typescale.emphasized.headline-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small font",
+    "token": "md.sys.typescale.emphasized.headline-small.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small line height",
+    "token": "md.sys.typescale.emphasized.headline-small.line-height",
+    "value": "32pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small size",
+    "token": "md.sys.typescale.emphasized.headline-small.size",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small weight",
+    "token": "md.sys.typescale.emphasized.headline-small.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small tracking",
+    "token": "md.sys.typescale.emphasized.headline-small.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small wght",
+    "token": "md.sys.typescale.emphasized.headline-small.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small grad",
+    "token": "md.sys.typescale.emphasized.headline-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small wdth",
+    "token": "md.sys.typescale.emphasized.headline-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small rond",
+    "token": "md.sys.typescale.emphasized.headline-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small opsz",
+    "token": "md.sys.typescale.emphasized.headline-small.opsz",
+    "value": "opsz 24",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small crsv",
+    "token": "md.sys.typescale.emphasized.headline-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small slnt",
+    "token": "md.sys.typescale.emphasized.headline-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small fill",
+    "token": "md.sys.typescale.emphasized.headline-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Headline styles",
+    "element": "Emphasized Headline Small",
+    "name": "Emphasized Headline Small hexp",
+    "token": "md.sys.typescale.emphasized.headline-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large",
+    "token": "md.sys.typescale.emphasized.title-large",
+    "value": "md.sys.typescale.emphasized.title-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large font",
+    "token": "md.sys.typescale.emphasized.title-large.font",
+    "value": "md.ref.typeface.brand",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large line height",
+    "token": "md.sys.typescale.emphasized.title-large.line-height",
+    "value": "28pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large size",
+    "token": "md.sys.typescale.emphasized.title-large.size",
+    "value": "22pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large weight",
+    "token": "md.sys.typescale.emphasized.title-large.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large tracking",
+    "token": "md.sys.typescale.emphasized.title-large.tracking",
+    "value": "0pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large wght",
+    "token": "md.sys.typescale.emphasized.title-large.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large grad",
+    "token": "md.sys.typescale.emphasized.title-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large wdth",
+    "token": "md.sys.typescale.emphasized.title-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large rond",
+    "token": "md.sys.typescale.emphasized.title-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large opsz",
+    "token": "md.sys.typescale.emphasized.title-large.opsz",
+    "value": "opsz 22",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large crsv",
+    "token": "md.sys.typescale.emphasized.title-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large slnt",
+    "token": "md.sys.typescale.emphasized.title-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large fill",
+    "token": "md.sys.typescale.emphasized.title-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Large",
+    "name": "Emphasized Title Large hexp",
+    "token": "md.sys.typescale.emphasized.title-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium",
+    "token": "md.sys.typescale.emphasized.title-medium",
+    "value": "md.sys.typescale.emphasized.title-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium font",
+    "token": "md.sys.typescale.emphasized.title-medium.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium line height",
+    "token": "md.sys.typescale.emphasized.title-medium.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium size",
+    "token": "md.sys.typescale.emphasized.title-medium.size",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium weight",
+    "token": "md.sys.typescale.emphasized.title-medium.weight",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium tracking",
+    "token": "md.sys.typescale.emphasized.title-medium.tracking",
+    "value": "0.15pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium wght",
+    "token": "md.sys.typescale.emphasized.title-medium.wght",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium grad",
+    "token": "md.sys.typescale.emphasized.title-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium wdth",
+    "token": "md.sys.typescale.emphasized.title-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium rond",
+    "token": "md.sys.typescale.emphasized.title-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium opsz",
+    "token": "md.sys.typescale.emphasized.title-medium.opsz",
+    "value": "opsz 16",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium crsv",
+    "token": "md.sys.typescale.emphasized.title-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium slnt",
+    "token": "md.sys.typescale.emphasized.title-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium fill",
+    "token": "md.sys.typescale.emphasized.title-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Medium",
+    "name": "Emphasized Title Medium hexp",
+    "token": "md.sys.typescale.emphasized.title-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small",
+    "token": "md.sys.typescale.emphasized.title-small",
+    "value": "md.sys.typescale.emphasized.title-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small font",
+    "token": "md.sys.typescale.emphasized.title-small.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small line height",
+    "token": "md.sys.typescale.emphasized.title-small.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small size",
+    "token": "md.sys.typescale.emphasized.title-small.size",
+    "value": "14pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small weight",
+    "token": "md.sys.typescale.emphasized.title-small.weight",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small tracking",
+    "token": "md.sys.typescale.emphasized.title-small.tracking",
+    "value": "0.1pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small wght",
+    "token": "md.sys.typescale.emphasized.title-small.wght",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small grad",
+    "token": "md.sys.typescale.emphasized.title-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small wdth",
+    "token": "md.sys.typescale.emphasized.title-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small rond",
+    "token": "md.sys.typescale.emphasized.title-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small opsz",
+    "token": "md.sys.typescale.emphasized.title-small.opsz",
+    "value": "opsz 14",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small crsv",
+    "token": "md.sys.typescale.emphasized.title-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small slnt",
+    "token": "md.sys.typescale.emphasized.title-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small fill",
+    "token": "md.sys.typescale.emphasized.title-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Title styles",
+    "element": "Emphasized Title Small",
+    "name": "Emphasized Title Small hexp",
+    "token": "md.sys.typescale.emphasized.title-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large",
+    "token": "md.sys.typescale.emphasized.body-large",
+    "value": "md.sys.typescale.emphasized.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large font",
+    "token": "md.sys.typescale.emphasized.body-large.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large line height",
+    "token": "md.sys.typescale.emphasized.body-large.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large size",
+    "token": "md.sys.typescale.emphasized.body-large.size",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large weight",
+    "token": "md.sys.typescale.emphasized.body-large.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large tracking",
+    "token": "md.sys.typescale.emphasized.body-large.tracking",
+    "value": "0.5pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large wght",
+    "token": "md.sys.typescale.emphasized.body-large.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large grad",
+    "token": "md.sys.typescale.emphasized.body-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large wdth",
+    "token": "md.sys.typescale.emphasized.body-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large rond",
+    "token": "md.sys.typescale.emphasized.body-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large opsz",
+    "token": "md.sys.typescale.emphasized.body-large.opsz",
+    "value": "opsz 16",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large crsv",
+    "token": "md.sys.typescale.emphasized.body-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large slnt",
+    "token": "md.sys.typescale.emphasized.body-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large fill",
+    "token": "md.sys.typescale.emphasized.body-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Large",
+    "name": "Emphasized Body Large hexp",
+    "token": "md.sys.typescale.emphasized.body-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium",
+    "token": "md.sys.typescale.emphasized.body-medium",
+    "value": "md.sys.typescale.emphasized.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium font",
+    "token": "md.sys.typescale.emphasized.body-medium.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium line height",
+    "token": "md.sys.typescale.emphasized.body-medium.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium size",
+    "token": "md.sys.typescale.emphasized.body-medium.size",
+    "value": "14pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium weight",
+    "token": "md.sys.typescale.emphasized.body-medium.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium tracking",
+    "token": "md.sys.typescale.emphasized.body-medium.tracking",
+    "value": "0.25pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium wght",
+    "token": "md.sys.typescale.emphasized.body-medium.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium grad",
+    "token": "md.sys.typescale.emphasized.body-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium wdth",
+    "token": "md.sys.typescale.emphasized.body-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium rond",
+    "token": "md.sys.typescale.emphasized.body-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium opsz",
+    "token": "md.sys.typescale.emphasized.body-medium.opsz",
+    "value": "opsz 14",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium crsv",
+    "token": "md.sys.typescale.emphasized.body-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium slnt",
+    "token": "md.sys.typescale.emphasized.body-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium fill",
+    "token": "md.sys.typescale.emphasized.body-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Medium",
+    "name": "Emphasized Body Medium hexp",
+    "token": "md.sys.typescale.emphasized.body-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small",
+    "token": "md.sys.typescale.emphasized.body-small",
+    "value": "md.sys.typescale.emphasized.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small font",
+    "token": "md.sys.typescale.emphasized.body-small.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small line height",
+    "token": "md.sys.typescale.emphasized.body-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small size",
+    "token": "md.sys.typescale.emphasized.body-small.size",
+    "value": "12pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small weight",
+    "token": "md.sys.typescale.emphasized.body-small.weight",
+    "value": "md.ref.typeface.weight-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small tracking",
+    "token": "md.sys.typescale.emphasized.body-small.tracking",
+    "value": "0.4pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small wght",
+    "token": "md.sys.typescale.emphasized.body-small.wght",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small grad",
+    "token": "md.sys.typescale.emphasized.body-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small wdth",
+    "token": "md.sys.typescale.emphasized.body-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small rond",
+    "token": "md.sys.typescale.emphasized.body-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small opsz",
+    "token": "md.sys.typescale.emphasized.body-small.opsz",
+    "value": "opsz 12",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small crsv",
+    "token": "md.sys.typescale.emphasized.body-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small slnt",
+    "token": "md.sys.typescale.emphasized.body-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small fill",
+    "token": "md.sys.typescale.emphasized.body-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Body styles",
+    "element": "Emphasized Body Small",
+    "name": "Emphasized Body Small hexp",
+    "token": "md.sys.typescale.emphasized.body-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large",
+    "token": "md.sys.typescale.emphasized.label-large",
+    "value": "md.sys.typescale.emphasized.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large font",
+    "token": "md.sys.typescale.emphasized.label-large.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large line height",
+    "token": "md.sys.typescale.emphasized.label-large.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large size",
+    "token": "md.sys.typescale.emphasized.label-large.size",
+    "value": "14pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large weight",
+    "token": "md.sys.typescale.emphasized.label-large.weight",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large tracking",
+    "token": "md.sys.typescale.emphasized.label-large.tracking",
+    "value": "0.1pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large wght",
+    "token": "md.sys.typescale.emphasized.label-large.wght",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large grad",
+    "token": "md.sys.typescale.emphasized.label-large.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large wdth",
+    "token": "md.sys.typescale.emphasized.label-large.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large rond",
+    "token": "md.sys.typescale.emphasized.label-large.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large opsz",
+    "token": "md.sys.typescale.emphasized.label-large.opsz",
+    "value": "opsz 14",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large crsv",
+    "token": "md.sys.typescale.emphasized.label-large.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large slnt",
+    "token": "md.sys.typescale.emphasized.label-large.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large fill",
+    "token": "md.sys.typescale.emphasized.label-large.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Large",
+    "name": "Emphasized Label Large hexp",
+    "token": "md.sys.typescale.emphasized.label-large.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium",
+    "token": "md.sys.typescale.emphasized.label-medium",
+    "value": "md.sys.typescale.emphasized.label-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium font",
+    "token": "md.sys.typescale.emphasized.label-medium.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium line height",
+    "token": "md.sys.typescale.emphasized.label-medium.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium size",
+    "token": "md.sys.typescale.emphasized.label-medium.size",
+    "value": "12pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium weight",
+    "token": "md.sys.typescale.emphasized.label-medium.weight",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium tracking",
+    "token": "md.sys.typescale.emphasized.label-medium.tracking",
+    "value": "0.5pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium wght",
+    "token": "md.sys.typescale.emphasized.label-medium.wght",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium grad",
+    "token": "md.sys.typescale.emphasized.label-medium.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium wdth",
+    "token": "md.sys.typescale.emphasized.label-medium.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium rond",
+    "token": "md.sys.typescale.emphasized.label-medium.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium opsz",
+    "token": "md.sys.typescale.emphasized.label-medium.opsz",
+    "value": "opsz 12",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium crsv",
+    "token": "md.sys.typescale.emphasized.label-medium.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium slnt",
+    "token": "md.sys.typescale.emphasized.label-medium.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium fill",
+    "token": "md.sys.typescale.emphasized.label-medium.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Medium",
+    "name": "Emphasized Label Medium hexp",
+    "token": "md.sys.typescale.emphasized.label-medium.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small",
+    "token": "md.sys.typescale.emphasized.label-small",
+    "value": "md.sys.typescale.emphasized.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small font",
+    "token": "md.sys.typescale.emphasized.label-small.font",
+    "value": "md.ref.typeface.plain",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small line height",
+    "token": "md.sys.typescale.emphasized.label-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small size",
+    "token": "md.sys.typescale.emphasized.label-small.size",
+    "value": "11pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small weight",
+    "token": "md.sys.typescale.emphasized.label-small.weight",
+    "value": "md.ref.typeface.weight-bold",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small tracking",
+    "token": "md.sys.typescale.emphasized.label-small.tracking",
+    "value": "0.5pt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small wght",
+    "token": "md.sys.typescale.emphasized.label-small.wght",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small grad",
+    "token": "md.sys.typescale.emphasized.label-small.grad",
+    "value": "GRAD",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small wdth",
+    "token": "md.sys.typescale.emphasized.label-small.wdth",
+    "value": "wdth 100",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small rond",
+    "token": "md.sys.typescale.emphasized.label-small.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small opsz",
+    "token": "md.sys.typescale.emphasized.label-small.opsz",
+    "value": "opsz 11",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small crsv",
+    "token": "md.sys.typescale.emphasized.label-small.crsv",
+    "value": "CRSV",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small slnt",
+    "token": "md.sys.typescale.emphasized.label-small.slnt",
+    "value": "slnt",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small fill",
+    "token": "md.sys.typescale.emphasized.label-small.fill",
+    "value": "FILL",
+    "deprecated": false
+  },
+  {
+    "set": "Type scale - Emphasized",
+    "state": "Emphasized Label styles",
+    "element": "Emphasized Label Small",
+    "name": "Emphasized Label Small hexp",
+    "token": "md.sys.typescale.emphasized.label-small.hexp",
+    "value": "HEXP",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Brand",
+    "element": null,
+    "name": "Brand typeface",
+    "token": "md.ref.typeface.brand",
+    "value": "Roboto",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Plain",
+    "element": null,
+    "name": "Plain typeface",
+    "token": "md.ref.typeface.plain",
+    "value": "Roboto",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable",
+    "element": null,
+    "name": "Variable plain typeface",
+    "token": "md.ref.typeface.variable.plain",
+    "value": "Roboto Flex",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable",
+    "element": null,
+    "name": "Variable brand typeface",
+    "token": "md.ref.typeface.variable.brand",
+    "value": "Roboto Flex",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Regular weight",
+    "token": "md.ref.typeface.weight-regular",
+    "value": "400",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Medium weight",
+    "token": "md.ref.typeface.weight-medium",
+    "value": "500",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Semi bold weight",
+    "token": "md.ref.typeface.weight-semibold",
+    "value": "600",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Bold weight",
+    "token": "md.ref.typeface.weight-bold",
+    "value": "700",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable regular wght",
+    "token": "md.ref.typeface.variable.wght-regular",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable medium wght",
+    "token": "md.ref.typeface.variable.wght-medium",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable semi bold wght",
+    "token": "md.ref.typeface.variable.wght-semibold",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable bold wght",
+    "token": "md.ref.typeface.variable.wght-bold",
+    "value": "wght 700",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Roundness",
+    "element": null,
+    "name": "Emphasized rond",
+    "token": "md.ref.typeface.emphasized.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Display large line height",
+    "token": "md.ref.typeface.display-large.line-height",
+    "value": "64pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Display medium line height",
+    "token": "md.ref.typeface.display-medium.line-height",
+    "value": "52pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Display small line height",
+    "token": "md.ref.typeface.display-small.line-height",
+    "value": "44pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Headline large line height",
+    "token": "md.ref.typeface.headline-large.line-height",
+    "value": "40pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Headline medium line height",
+    "token": "md.ref.typeface.headline-medium.line-height",
+    "value": "36pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Headline small line height",
+    "token": "md.ref.typeface.headline-small.line-height",
+    "value": "32pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Title large line height",
+    "token": "md.ref.typeface.title-large.line-height",
+    "value": "28pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Title medium line height",
+    "token": "md.ref.typeface.title-medium.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Title small line height",
+    "token": "md.ref.typeface.title-small.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Label large line height",
+    "token": "md.ref.typeface.label-large.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Label medium line height",
+    "token": "md.ref.typeface.label-medium.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Label small line height",
+    "token": "md.ref.typeface.label-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Body large line height",
+    "token": "md.ref.typeface.body-large.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Body medium line height",
+    "token": "md.ref.typeface.body-medium.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Body small line height",
+    "token": "md.ref.typeface.body-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Brand",
+    "element": null,
+    "name": "Brand typeface",
+    "token": "md.ref.typeface.brand",
+    "value": "Roboto",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Plain",
+    "element": null,
+    "name": "Plain typeface",
+    "token": "md.ref.typeface.plain",
+    "value": "Roboto",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable",
+    "element": null,
+    "name": "Variable plain typeface",
+    "token": "md.ref.typeface.variable.plain",
+    "value": "Roboto Flex",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable",
+    "element": null,
+    "name": "Variable brand typeface",
+    "token": "md.ref.typeface.variable.brand",
+    "value": "Roboto Flex",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Regular weight",
+    "token": "md.ref.typeface.weight-regular",
+    "value": "400",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Medium weight",
+    "token": "md.ref.typeface.weight-medium",
+    "value": "500",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Semi bold weight",
+    "token": "md.ref.typeface.weight-semibold",
+    "value": "600",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Weight",
+    "element": null,
+    "name": "Bold weight",
+    "token": "md.ref.typeface.weight-bold",
+    "value": "700",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable regular wght",
+    "token": "md.ref.typeface.variable.wght-regular",
+    "value": "wght 400",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable medium wght",
+    "token": "md.ref.typeface.variable.wght-medium",
+    "value": "wght 500",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable semi bold wght",
+    "token": "md.ref.typeface.variable.wght-semibold",
+    "value": "wght 600",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Variable wght",
+    "element": null,
+    "name": "Variable bold wght",
+    "token": "md.ref.typeface.variable.wght-bold",
+    "value": "wght 700",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Roundness",
+    "element": null,
+    "name": "Emphasized rond",
+    "token": "md.ref.typeface.emphasized.rond",
+    "value": "ROND",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Display large line height",
+    "token": "md.ref.typeface.display-large.line-height",
+    "value": "64pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Display medium line height",
+    "token": "md.ref.typeface.display-medium.line-height",
+    "value": "52pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Display small line height",
+    "token": "md.ref.typeface.display-small.line-height",
+    "value": "44pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Headline large line height",
+    "token": "md.ref.typeface.headline-large.line-height",
+    "value": "40pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Headline medium line height",
+    "token": "md.ref.typeface.headline-medium.line-height",
+    "value": "36pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Headline small line height",
+    "token": "md.ref.typeface.headline-small.line-height",
+    "value": "32pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Title large line height",
+    "token": "md.ref.typeface.title-large.line-height",
+    "value": "28pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Title medium line height",
+    "token": "md.ref.typeface.title-medium.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Title small line height",
+    "token": "md.ref.typeface.title-small.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Label large line height",
+    "token": "md.ref.typeface.label-large.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Label medium line height",
+    "token": "md.ref.typeface.label-medium.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Label small line height",
+    "token": "md.ref.typeface.label-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Body large line height",
+    "token": "md.ref.typeface.body-large.line-height",
+    "value": "24pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Body medium line height",
+    "token": "md.ref.typeface.body-medium.line-height",
+    "value": "20pt",
+    "deprecated": false
+  },
+  {
+    "set": "Fonts & weights",
+    "state": "Line height",
+    "element": null,
+    "name": "Body small line height",
+    "token": "md.ref.typeface.body-small.line-height",
+    "value": "16pt",
+    "deprecated": false
+  }
+]

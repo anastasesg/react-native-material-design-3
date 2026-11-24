@@ -1,45 +1,106 @@
-# Navigation Drawer — M3 Component Reference
-
-> Navigation drawers let people switch between UI views on larger devices.
-
-Sources: [Overview](https://m3.material.io/components/navigation-drawer/overview) · [Specs](https://m3.material.io/components/navigation-drawer/specs) · [Guidelines](https://m3.material.io/components/navigation-drawer/guidelines) · [Accessibility](https://m3.material.io/components/navigation-drawer/accessibility)
-
-> **Note:** The navigation drawer is no longer recommended in the M3 Expressive update. Use an [expanded navigation rail](https://m3.material.io/m3/pages/navigation-rail/overview/) instead, which provides mostly the same functionality and adapts better across window size classes.
-
+---
+name: navigation-drawer
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in navigation-drawer.rewrites.json
+sources:
+  - page: components/navigation-drawer/overview.md
+    url: https://m3.material.io/components/navigation-drawer/overview
+    lastmod: 2026-07-30
+  - page: components/navigation-drawer/guidelines.md
+    url: https://m3.material.io/components/navigation-drawer/guidelines
+    lastmod: 2026-07-30
+  - page: components/navigation-drawer/specs.md
+    url: https://m3.material.io/components/navigation-drawer/specs
+    lastmod: 2026-07-30
+  - page: components/navigation-drawer/accessibility.md
+    url: https://m3.material.io/components/navigation-drawer/accessibility
+    lastmod: 2026-07-30
 ---
 
-## Variants
+# Navigation drawer
 
-![2 variants of navigation drawers: standard and modal.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoorr6v-1.png?alt=media&token=884dcde5-fdd3-438c-9825-1f6668eef908=s0)
+Sources: [Overview](https://m3.material.io/components/navigation-drawer/overview) · [Guidelines](https://m3.material.io/components/navigation-drawer/guidelines) · [Specs](https://m3.material.io/components/navigation-drawer/specs) · [Accessibility](https://m3.material.io/components/navigation-drawer/accessibility)
 
-| #   | Variant                        | Description                                                                                                                                                      |
-| --- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Standard** navigation drawer | Sits alongside app content. Used in expanded, large, and extra-large window sizes. Can be permanently visible or dismissible via a menu icon.                    |
-| 2   | **Modal** navigation drawer    | Overlays app content with a scrim. Used primarily in compact and medium window sizes. Always opened by an external action (e.g. menu icon in a navigation rail). |
+Contents:
 
-![Standard navigation drawer with destinations in mail app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopw575-4.png?alt=media&token=0970e3a0-0963-4060-9aae-22d9e3689652=s0)
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Anatomy
+- Usage
+- Behavior
+- Measurements
+- Color
+- Tokens
+- Interaction states
+- Responsive
+- Accessibility
+- Closing
+- Visual indicators
+- M2 to M3 differences
+- Deprecated tokens
 
-Standard navigation drawer
+## Overview
 
-![Modal navigation drawer with destinations and scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopwhen-5.png?alt=media&token=81d4f11e-1cba-4620-ba30-78d3cc70ab55=s0)
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
 
-Modal navigation drawer
+On bigger hardware, Navigation drawers enable users to toggle among different UI views.
 
----
+> ★ **Note:** The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](https://m3.material.io/m3/pages/navigation-rail/overview/) , which has mostly the same functionality of the navigation drawer and adapts better across breakpoints.
+
+- For extra-large, large, and expanded breakpoints, employ standard navigation drawers
+- For medium and compact breakpoints, employ modal navigation drawers
+- Default states may be closed or open
+- Available in two variants: modal and standard
+- Group similar destinations and place the most used ones first
+
+![2 variants of navigation drawers: standard and modal.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoorr6v-1.png?alt=media)
+
+1. Standard navigation drawer
+2. Modal navigation drawer
+
+![Navigation drawer with 4 primary destinations ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopun3e-1.png?alt=media)
+
+![Navigation drawer diagram numbering 7 elements](https://lh3.googleusercontent.com/wzWoGqZcYHmlxmZaJ6h1mIIrnKAN6-ORvn-bAgZGnzVfSFw35XvFKnVMZ6aKAqVtw5sMblQfd0dN7cb5sOnknAbXZ47WMZnh8unDUHPqQQ6DfQ=s0)
+
+1. Container
+2. Headline
+3. Label text
+4. Active indicator
+5. Badge label text
+6. Scrim
+7. Icon
+
+> ★ **Note:** The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](https://m3.material.io/m3/pages/navigation-rail/overview/) , which has mostly the same functionality of the navigation drawer and adapts better across window size classes.
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/NavigationDrawer-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/drawer) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationDrawer.md) | Available |
+|  | Web | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+**May 2025**
+
+Avoid using the navigation drawer. Instead, employ the expanded navigation rail. [Further details regarding M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
 ## Anatomy
 
-![Navigation drawer diagram numbering 7 elements](https://lh3.googleusercontent.com/XQqbD3P86vaNwSR7zEWzeXnw_VQ-u5LnM_wl_axaPI-t-8Inp_VPVyiPJUtXgAan5-UqVGlahZc0GzYXVH5ae839iIG25uW6nKPEVJ7QsAz98A=s0)
+<!-- sources: guidelines (single-source) -->
 
-1. **Container** — side sheet holding all drawer elements
-2. **Headline** — optional section header text
-3. **Label text** — destination name (required)
-4. **Icon** — optional leading icon for each destination
-5. **Active indicator** — pill-shaped background showing the current destination
-6. **Badge label text** — optional count or status indicator
-7. **Scrim** — semi-transparent overlay behind modal drawers (modal only)
+A side sheet containing a list is basically what a Navigation drawer is. To structure more extensive lists, they may also feature dividers, subheads, and headers.
 
-![Navigation drawer diagram numbering 8 elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopzqbr-10.png?alt=media&token=4325d34c-753c-4cfa-8b60-fbf6aaa56358=s0)
+![Navigation drawer diagram numbering 8 elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopzqbr-10.png?alt=media)
 
 1. Active Indicator
 2. Icon
@@ -50,199 +111,216 @@ Modal navigation drawer
 7. Section label (optional)
 8. Scrim
 
----
-
-## Usage & When to Use
-
-![Navigation drawer with 4 primary destinations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopun3e-1.png?alt=media&token=220f8c9f-c032-4185-9a2c-4ac8950d763f=s0)
-
-Navigation drawers provide access to destinations and app functionality such as switching accounts. One destination is always active.
-
-Navigation drawers are recommended for:
-
-- Apps with **5 or more** top-level destinations
-- Apps with **2 or more** levels of navigation hierarchy
-- Quick navigation between unrelated destinations
-- Replacing the navigation rail or navigation bar on large screens
-
-![Navigation drawer with multiple destinations in a mail app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopv1qw-2.png?alt=media&token=a8455b6f-5918-42d9-aa1c-04d158c8eba1=s0)
-
-Do: Use a navigation drawer for 5 or more primary destinations, or more than 1 level of navigation hierarchy.
-
-### When NOT to use
-
-Avoid combining a navigation drawer with other primary navigation components (e.g. a navigation bar). Choose a single navigation component based on window size class:
-
-- **Compact** windows: navigation bar or modal navigation drawer
-- **Medium** windows: navigation rail (optionally with a modal drawer)
-- **Expanded / large / extra-large** windows: standard navigation drawer or navigation rail
-
-![Standard navigation drawer and navigation bar used together.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopvjco-3.png?alt=media&token=9df37deb-e7d3-4dea-88d1-b5b6a6040cab=s0)
-
-Caution: Avoid using two navigation components on the same screen.
-
-### Standard vs Modal
-
-| Aspect        | Standard                                                | Modal                                                                     |
-| ------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Window sizes  | Expanded, large, extra-large                            | Any (primarily compact and medium)                                        |
-| Layout impact | Sits beside content — affects layout grid               | Overlays content — does not affect layout grid                            |
-| Visibility    | Can be permanently visible or dismissible via menu icon | Always opened by an external action (e.g. navigation rail menu icon)      |
-| Dismissal     | Tapping the menu icon (if dismissible)                  | Selecting a destination, tapping the scrim, or swiping toward anchor edge |
-| Scrim         | None                                                    | Required — blocks interaction with content behind                         |
-
----
-
-## Configurations
-
-### Standard navigation drawer
-
-**Permanently visible** standard drawers allow quick pivoting between unrelated destinations. They cannot be closed by the user.
-
-![Standard navigation drawer moving between destinations.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqf0gp-28.png?alt=media&token=627872b2-dc97-4b2c-8234-2339a7730b18=s0)
-
-A permanently-visible standard navigation drawer on desktop.
-
-**Dismissible** standard drawers suit layouts that prioritize content (e.g. photo galleries) or apps where destination switching is infrequent. They use a visible menu icon to open and close.
-
-![Side-by-side standard navigation drawer opened and then closed after tapping menu bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqb1nm-27.png?alt=media&token=ed09af6e-928f-41f7-a7ca-fcf766ea4050=s0)
-
-A standard dismissible drawer is opened and closed by tapping the navigation menu icon in the app bar (1), and remains open until the menu icon is tapped again (2).
-
-### Modal navigation drawer
-
-Modal drawers are always opened by an action outside the drawer, such as a menu icon in a navigation rail. They can be dismissed by:
-
-- Selecting a drawer item
-- Tapping the scrim
-- Swiping toward the drawer's anchoring edge (e.g. swiping right-to-left for a left-aligned drawer)
-
-![Diagram noting a navigation menu icon in a navigation rail.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopy7b1-8.png?alt=media&token=5ea39e51-4a7b-4e9b-ad02-2fef81e461cd=s0)
-
-A modal drawer opened by clicking a navigation menu icon (1).
-
-![2 modal navigations illustrating tapping the scrim or swiping to dismiss a modal drawer](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopyjta-9.png?alt=media&token=3090bcc0-a205-4695-b11b-931243b71061=s0)
-
-1. Dismiss by tapping the scrim — 2. Dismiss by swiping the drawer
-
----
-
-## Sub-elements
-
 ### Sheet
 
-A side sheet serves as the container for both standard and modal navigation drawers. The drawer always opens from the **start edge** of the screen (left in LTR languages, right in RTL languages).
+Every element of a navigation drawer is kept within a sheet. Standard and modal navigation drawers utilize side sheets for containment.
 
-![Modal navigation drawer opening from left side of screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq08ti-11.png?alt=media&token=fa4df5c4-43a7-4979-83dd-4a50c3c28454=s0)
+Side-opening Navigation drawers reside at the screen's start boundary, which is the right side for right-to-left (RTL) languages and the left side for left-to-right (LTR) languages.
 
-Do: A navigation drawer opens from the left side of the screen for left-to-right languages.
+![Modal navigation drawer opening from left side of screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq08ti-11.png?alt=media)
+
+✓ **Do:** For languages read from left to right, the navigation drawer should slide out from the screen's left edge
 
 ### Divider (optional)
 
-Dividers separate groups of related destinations within the drawer. Use full-width dividers between groups, not between individual destinations.
+To partition sets of destinations inside the navigation drawer, you can employ Dividers.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq1xf0-12.png?alt=media&token=1d041701-d74b-4495-a337-c858a9bd81b5=s0" /><br/><b>Do:</b> Use full-width dividers to separate groups of destinations</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq29df-13.png?alt=media&token=612b4caa-99c1-4c3b-a835-2c1ed0bda36a=s0" /><br/><b>Don't:</b> Don't use dividers to separate individual destinations</td>
-</tr></table>
+![Navigation drawer using horizontal dividers to separate a group of destinations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq1xf0-12.png?alt=media)
+
+✓ **Do:** To distinguish between destination sets, employ dividers (1) that span the entire width
+
+![Navigation drawer using horizontal dividers to separate individual destinations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq29df-13.png?alt=media)
+
+✗ **Don’t:** Avoid employing dividers for the purpose of splitting single destinations
 
 ### Active indicator
 
-The active indicator is a pill-shaped background communicating which destination is currently displayed.
+A background shape called the active indicator shows the navigation drawer destination that is presently visible.
 
-![Navigation drawer diagram numbering 1 element.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq2qbs-14.png?alt=media&token=cefe950a-7624-4c32-a31d-3b596d729417=s0)
+![Navigation drawer diagram numbering 1 element.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq2qbs-14.png?alt=media)
 
-The active indicator (1) is a background shape communicating which destination of the navigation drawer is currently being displayed.
+A background shape, known as the active indicator (1), signals the navigation drawer destination that is presently visible.
 
 ### Label text and icons
 
-Each destination is an actionable list item with a required label and optional icon. Icons are placed before text and should use recognizable conventions when they exist.
+Actionable list items are used for destinations within a navigation drawer. A label and a possible icon are used by every item to identify its destination.
 
-![Navigation drawer diagram numbering 2 elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq358i-15.png?alt=media&token=ad709e8b-f932-4c40-a63c-cf893ff65b71=s0)
+![Navigation drawer diagram numbering 2 elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq358i-15.png?alt=media)
 
-Actionable list items describe each destination using (1) an optional icon and (2) required label text.
+Within a navigation drawer, items that trigger actions identify their targets via (1) a label that is required and (2) an icon that is optional.
 
-Label text should be concise enough not to be truncated by the sheet width. If a label is too long, truncate it rather than wrapping or shrinking.
+Ensure label text is concise and distinct so the sheet does not truncate it.
 
-![Navigation drawer using only label text for 4 destinations.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq3i6v-16.png?alt=media&token=e855eb07-211a-44ba-a56f-9414dce6237b=s0)
+![Navigation drawer using only label text for 4 destinations. Label text “Inbox” in active destination.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq3i6v-16.png?alt=media)
 
-Navigation drawers can use text labels without icons.
+Text labels may appear in Navigation drawers without icons
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq4gjj-17.png?alt=media&token=44f71647-6325-43c9-b93e-6a3bc059ae87=s0" /><br/><b>Do:</b> Keep text labels concise, but truncate them if they extend beyond the container width</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq4tkk-18.png?alt=media&token=c152a72c-b231-4f97-81aa-1b14d827c8b9=s0" /><br/><b>Don't:</b> Don't wrap label text</td>
-</tr></table>
+![Navigation drawer with 1 truncated text label.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq4gjj-17.png?alt=media)
 
-![Navigation drawer with 1 text label featuring smaller text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq56gb-19.png?alt=media&token=218c541f-0e68-40b4-bf8c-59983f554512=s0)
+✓ **Do:** Ensure text labels are brief, though you should truncate them when they exceed the width of the container
 
-Don't: Don't shrink text size in order to fit a text label on a single line.
+![Navigation drawer with 1 text label with wrapped label text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq4tkk-18.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq67nf-20.png?alt=media&token=f5cdaabd-b70e-495e-9d1e-5cce1e0bb81d=s0" /><br/><b>Do:</b> Use recognizable icons when conventions exist</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq6mto-21.png?alt=media&token=70a07030-1191-4f84-9e14-19c188d0452b=s0" /><br/><b>Don't:</b> Don't apply icons to some destinations and not others. Icons should be used for all destinations, or none.</td>
-</tr></table>
+✗ **Don’t:** Avoid wrapping the label text
+
+![Navigation drawer with 1 text label featuring smaller text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq56gb-19.png?alt=media)
+
+✗ **Don’t:** Avoid reducing the size of text just to make a text label stay on one line
+
+To signal a destination, labels may be supported by icons. These must be positioned in front of text. Such icons should be cited by content and other app components.
+
+![Navigation drawer with active destination “Inbox” featuring recognizable icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq67nf-20.png?alt=media)
+
+✓ **Do:** Employ icons that are familiar if standard practices are available
+
+![Navigation drawer with 4 destinations, 2 with text label and icon, 2 with only text label.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq6mto-21.png?alt=media)
+
+✗ **Don’t:** Avoid using icons for only a few destinations. Either every destination needs an icon, or none should have one.
 
 ### Section label (optional)
 
-Short subhead section labels group related destinations. They appear above a group of items and help organize longer destination lists.
+Grouping connected destinations within the navigation drawer is possible by using brief subhead section labels.
 
-![Navigation drawer showing subhead section labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq710s-22.png?alt=media&token=f9fc1eb9-1347-4515-bf7f-461d9100c605=s0)
+![Navigation drawer showing subhead section labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq710s-22.png?alt=media)
 
-Related destinations can be grouped using short subhead section labels.
+In the navigation drawer, brief subhead section labels may be used to cluster connected destinations
 
 ### Scrim (modal only)
 
-Modal drawers require a scrim to block interaction with the rest of the app. The scrim sits directly behind the drawer sheet and can be tapped to dismiss.
+To prevent users from interacting with other app areas, Modal navigation drawers employ a scrim. This scrim sits immediately behind the sheet of the drawer and allows for its dismissal via a click or tap.
 
-![Modal navigation drawer with scrim placed behind.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq7esu-23.png?alt=media&token=41cf34a6-52f4-48ad-8408-16f71ce0b744=s0)
+![Modal navigation drawer with scrim placed behind.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq7esu-23.png?alt=media)
 
-Scrim applied behind a modal navigation drawer.
+A modal navigation drawer with a scrim placed behind it
 
----
+## Usage
 
-## Placement
+<!-- sources: guidelines (single-source) -->
 
-Navigation drawers always open from the **start edge** of the screen (left for LTR, right for RTL). Standard drawers sit beside the main content. Modal drawers overlay the content.
+Users can reach app features and destinations, like changing accounts, via Navigation drawers. These may stay visible or be toggled using a navigation menu icon. A single navigation destination remains active at all times.
 
-![Standard navigation drawer in a mail app with active destination "Inbox" next to app content.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopx4a0-6.png?alt=media&token=439663a8-dc1f-442d-a29a-54430caeb836=s0)
+It is suggested to use Navigation drawers for:
 
-Standard navigation drawer providing access to destinations next to app content.
+- Applications featuring at least 5 primary destinations
+- Applications possessing two or more tiers of navigational structure
+- Rapid movement among disconnected destinations
+- Substituting the navigation bar or navigation rail for larger displays
 
-![Modal navigation drawer with 1 active destination and scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopxvvj-7.png?alt=media&token=5d45f347-e521-48af-9ae9-d4c05965f42f=s0)
+![Navigation drawer with multiple destinations in a mail app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopv1qw-2.png?alt=media)
 
-Modal navigation drawer using a scrim to block interaction with the rest of an app's content.
+✓ **Do:** Employ a navigation drawer when there are 5 or more primary destinations, or if the navigation hierarchy exceeds 1 level
 
----
+Do not combine a navigation drawer and other main navigation elements, like a navigation bar.
 
-## Behavior
+Rather, select one navigation component by considering breakpoints and product requirements:
 
-### Scrolling
+- Use Navigation bars when breakpoints are compact
+- Use Navigation rails for expanded and medium breakpoints
+- Use Standard navigation drawers for extra-large, large and expanded breakpoints
 
-Navigation drawers scroll vertically and independently of the rest of the screen. If the list of destinations exceeds the drawer height, the content scrolls within the drawer while body content remains stationary.
+![Standard navigation drawer and navigation bar used together.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopvjco-3.png?alt=media)
 
-### Visibility
+exclamation Caution Refrain from placing two navigation components within a single screen
 
-- **Permanently visible** standard drawers remain open at all times and cannot be dismissed by the user.
-- **Dismissible** standard drawers open and close via a navigation menu icon and remain open until explicitly closed again.
-- **Modal** drawers are always opened by an external action and dismissed by selecting a destination, tapping the scrim, or swiping toward the anchor edge.
+Navigation drawers come in two variants:
 
-### Appearing
+1. Standard navigation drawer
+2. Modal navigation drawer
 
-When a navigation drawer animates on screen, it uses an enter and exit transition pattern. The drawer slides in from the start edge and slides out in the same direction when dismissed.
+![Standard navigation drawer with destinations in mail app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopw575-4.png?alt=media)
 
----
+A typical navigation drawer
 
-## Measurements
+![Modal navigation drawer with destinations and scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopwhen-5.png?alt=media)
+
+Modal navigation drawer
 
 ### Standard navigation drawer
 
-![Standard navigation drawer with measurements shown for various elements.](https://lh3.googleusercontent.com/l8YaTBOyAgzi71bCX-rCjVbPr9F5UayXCBXxfhQ30w1vqJ7aauCJmDa6a-BMxz7e8E4irFkO9c_1Rr7_7ECnf_rlMF86EpPoCC6TeOgZ5gF-=s0)
+For extra-large, large, and expanded breakpoints, standard navigation drawers offer a way to reach app content and drawer destinations.
 
-Element size measurements
+Depending on your needs, standard drawers may stay open (ideal for rapid navigation) or be toggled via a menu icon (ideal for prioritizing the screen content).
+
+Switch to modal drawers when utilizing compact and medium breakpoints.
+
+![Standard navigation drawer in a mail app with active destination “Inbox” next to app content.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopx4a0-6.png?alt=media)
+
+A typical navigation drawer that lets users reach drawer destinations beside the app content
+
+### Modal navigation drawer
+
+A scrim is employed by Modal navigation drawers to prevent users from interacting with other app content, while the layout grid of the screen remains unchanged.
+
+While any breakpoint supports Modal navigation drawers, they are mostly employed for medium and compact sizes to prioritize app content or manage limited space.
+
+At extra-large, large, and expanded breakpoints, standard drawers may replace them.
+
+![Modal navigation drawer with 1 active destination and scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopxvvj-7.png?alt=media)
+
+A Modal navigation drawer employs a scrim so that the remaining app content cannot be interacted with.
+
+An external trigger, like selecting a navigation menu icon within a navigation rail, is what always initiates the opening of Modal navigation drawers.
+
+Ways to close Modal drawers include:
+
+- Pick a drawer item
+- Press the scrim
+- Slide in the direction of the drawer’s anchoring edge (such as a right-to-left swipe for a left-aligned navigation drawer)
+
+![Diagram noting a navigation menu icon in a navigation rail.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopy7b1-8.png?alt=media)
+
+An action, like selecting a navigation menu icon (1), triggers the opening of a modal drawer
+
+To close Modal drawers, you can either swipe the drawer to its anchoring screen edge or tap the scrim.
+
+![2 modal navigations illustrating tapping the scrim or swiping to dismiss a modal drawer](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwopyjta-9.png?alt=media)
+
+1. Tap the scrim to dismiss
+2. Swipe the drawer to dismiss
+
+## Behavior
+
+<!-- sources: guidelines (single-source) -->
+
+### Scrolling
+
+Separate from other UI and screen content, Navigation drawers allow vertical scrolling. When the height of the drawer is less than the length of the navigation destinations list, the internal contents can be scrolled.
+
+[Video: When a navigation drawer is scrolled, the body content should remain stationary](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqihhy-GM3-Components-NavDrawer-Guidelines-2-v01.mp4?alt=media)
+
+### Visibility
+
+**Dismissible standard drawers** are suitable for applications where people rarely change locations or for designs that emphasize the main content (like a photo gallery). A clear navigation menu icon must be provided to toggle the drawer.
+
+![Side-by-side standard navigation drawer opened and then closed after tapping menu bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqb1nm-27.png?alt=media)
+
+By clicking the navigation menu icon located within the app bar (1), a typical dismissible navigation drawer opens or closes, staying visible until a second tap of that menu icon (2) occurs.
+
+**Permanently visible standard drawers** facilitate rapid movement among disconnected locations. Users are unable to dismiss or close them.
+
+![Standard navigation drawer moving between destinations.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqf0gp-28.png?alt=media)
+
+On desktop, a standard navigation drawer that remains visible
+
+### Appearing
+
+An [enter and exit](https://m3.material.io/m3/pages/motion-transitions) transition style is employed by a navigation drawer during its on-screen animation.
+
+[Video: A navigation drawer animating on screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqk3j4-GM3-Components-NavDrawer-Guidelines-3-v01.mp4?alt=media)
+
+## Measurements
+
+<!-- sources: specs (single-source) -->
+
+### Standard navigation drawer
+
+![Standard navigation drawer with measurements shown for various elements.](https://lh3.googleusercontent.com/bHQAcDd4Vluh3tirhRwnej1hWyUij6O-bjAclp-H5fmSqLHDanyQZsk-RQCLJtCnVYQhYeN1DM4GQG4I2F_Lbk401GH877nVSeKUr3wvgiAv_w=s0)
+
+Dimensions for element size
 
 ![Standard navigation drawer with measurements shown for padding and margins.](https://lh3.googleusercontent.com/0b273CFdNyDt3yEDRLSSICnKHb8rktNAiXmruD2EO82_S9iBxGsq08CPpYTupKoj0SRnuaNR0fo8dICOcrrev88RLidMbVhYvVgiudX80RJ4=s0)
 
-Padding and margins
+Margins and padding
 
 | Attribute                  | Value                    |
 | -------------------------- | ------------------------ |
@@ -263,11 +341,11 @@ Padding and margins
 
 ![Modal navigation drawer with measurements shown for various elements.](https://lh3.googleusercontent.com/invVA4iDTyiHnbFHAMhycwQRAZds3tEMmOOPGaiv1HnriGnDeAV4MSXpQ9gOcnALm0eQcxgml_hzP-tTo1gWH4DQMu-ZM0iPuy1OgHvjULc_=s0)
 
-Element size measurements
+Dimensions for element size
 
 ![Modal navigation drawer with measurements shown for padding and margins.](https://lh3.googleusercontent.com/2T9NqmBF4mES5SgaRMeuXBm0CXnjDhysHSNKT1lr_iIEUZKCbKtRtIXvzyFbVR8RnSZ17O4sK483ySXplBOwNiw0N_DoqjM0npsQ6uA6c9nnYA=s0)
 
-Padding and margins
+Margins and padding
 
 | Attribute                  | Value         |
 | -------------------------- | ------------- |
@@ -283,297 +361,197 @@ Padding and margins
 | Active indicator padding   | 12dp          |
 | Padding between elements   | 0dp           |
 
----
+## Color
 
-## Color Tokens
+<!-- sources: specs (single-source) -->
 
-![Navigation drawer diagram numbering 8 elements.](https://lh3.googleusercontent.com/EFOoVjwBffIgl-Gs07m2W5WiNu8brQ2paefKx_U_eQexLGySjgLV_C9FYD7wkTs0o7j3_RvrcTcqh6oUAKyyrkRsYKsU3A6n-KFtlCBp1sKv=s0)
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
 
-1. Surface container low — 2. On surface variant — 3. On secondary container — 4. On secondary container — 5. Secondary container — 6. On secondary container — 7. On surface variant — 8. On surface variant — 9. Scrim
+![Navigation drawer diagram numbering 9 color roles.](https://lh3.googleusercontent.com/EFOoVjwBffIgl-Gs07m2W5WiNu8brQ2paefKx_U_eQexLGySjgLV_C9FYD7wkTs0o7j3_RvrcTcqh6oUAKyyrkRsYKsU3A6n-KFtlCBp1sKv=s0)
 
-For divider color roles, see [divider specs](https://m3.material.io/m3/pages/divider/specs).
+1. Surface container low
+2. On surface variant
+3. On secondary container
+4. On secondary container
+5. Secondary container
+6. On secondary container
+7. On surface variant
+8. On surface variant
+9. Scrim
 
-### Enabled — Container
+Refer to [divider specs](https://m3.material.io/m3/pages/divider/specs) for information regarding divider color roles.
 
-| Element                            | Token                                                          | Value                                |
-| ---------------------------------- | -------------------------------------------------------------- | ------------------------------------ |
-| Container color                    | `md.comp.navigation-drawer.container.color`                    | `md.sys.color.surface`               |
-| Modal container color              | `md.comp.navigation-drawer.modal.container.color`              | `md.sys.color.surface-container-low` |
-| Standard container color           | `md.comp.navigation-drawer.standard.container.color`           | `md.sys.color.surface`               |
-| Container surface tint layer color | `md.comp.navigation-drawer.container.surface-tint-layer.color` | `md.sys.color.surface-tint`          |
-| Modal container elevation          | `md.comp.navigation-drawer.modal.container.elevation`          | `md.sys.elevation.level1`            |
-| Standard container elevation       | `md.comp.navigation-drawer.standard.container.elevation`       | `md.sys.elevation.level0`            |
-| Container height                   | `md.comp.navigation-drawer.container.height`                   | 100%                                 |
-| Container shape                    | `md.comp.navigation-drawer.container.shape`                    | `md.sys.shape.corner.large.end`      |
-| Bottom container shape             | `md.comp.navigation-drawer.bottom.container.shape`             | `md.sys.shape.corner.large.top`      |
-| Container width                    | `md.comp.navigation-drawer.container.width`                    | 360dp                                |
+## Tokens
 
-### Enabled — Label text
+Moved to `navigation-drawer.tokens.json`. Query it with `bash scripts/spec.sh tokens navigation-drawer`.
 
-| Element                   | Token                                                 | Value                                           |
-| ------------------------- | ----------------------------------------------------- | ----------------------------------------------- |
-| Active label text color   | `md.comp.navigation-drawer.active.label-text.color`   | `md.sys.color.on-secondary-container`           |
-| Inactive label text color | `md.comp.navigation-drawer.inactive.label-text.color` | `md.sys.color.on-surface-variant`               |
-| Label text font           | `md.comp.navigation-drawer.label-text.font`           | `md.sys.typescale.label-large.font`             |
-| Label text line height    | `md.comp.navigation-drawer.label-text.line-height`    | `md.sys.typescale.label-large.line-height`      |
-| Label text size           | `md.comp.navigation-drawer.label-text.size`           | `md.sys.typescale.label-large.size`             |
-| Label text tracking       | `md.comp.navigation-drawer.label-text.tracking`       | `md.sys.typescale.label-large.tracking`         |
-| Label text weight         | `md.comp.navigation-drawer.label-text.weight`         | `md.sys.typescale.label-large.weight`           |
-| Active label text weight  | `md.comp.navigation-drawer.active.label-text.weight`  | `md.sys.typescale.label-large.weight.prominent` |
-| Label text type           | `md.comp.navigation-drawer.label-text.type`           | Aa                                              |
+## Interaction states
 
-### Enabled — Icon
+<!-- sources: specs (single-source) -->
 
-| Element             | Token                                           | Value                                 |
-| ------------------- | ----------------------------------------------- | ------------------------------------- |
-| Active icon color   | `md.comp.navigation-drawer.active.icon.color`   | `md.sys.color.on-secondary-container` |
-| Inactive icon color | `md.comp.navigation-drawer.inactive.icon.color` | `md.sys.color.on-surface-variant`     |
-| Icon size           | `md.comp.navigation-drawer.icon.size`           | 24dp                                  |
-
-### Enabled — Headline
-
-| Element              | Token                                            | Value                                      |
-| -------------------- | ------------------------------------------------ | ------------------------------------------ |
-| Headline color       | `md.comp.navigation-drawer.headline.color`       | `md.sys.color.on-surface-variant`          |
-| Headline font        | `md.comp.navigation-drawer.headline.font`        | `md.sys.typescale.title-small.font`        |
-| Headline line height | `md.comp.navigation-drawer.headline.line-height` | `md.sys.typescale.title-small.line-height` |
-| Headline size        | `md.comp.navigation-drawer.headline.size`        | `md.sys.typescale.title-small.size`        |
-| Headline tracking    | `md.comp.navigation-drawer.headline.tracking`    | `md.sys.typescale.title-small.tracking`    |
-| Headline weight      | `md.comp.navigation-drawer.headline.weight`      | `md.sys.typescale.title-small.weight`      |
-| Headline type        | `md.comp.navigation-drawer.headline.type`        | Aa                                         |
-
-### Enabled — Divider
-
-| Element       | Token                                     | Value                  |
-| ------------- | ----------------------------------------- | ---------------------- |
-| Divider color | `md.comp.navigation-drawer.divider.color` | `md.sys.color.outline` |
-
-### Enabled — Active indicator
-
-| Element                 | Token                                               | Value                              |
-| ----------------------- | --------------------------------------------------- | ---------------------------------- |
-| Active indicator color  | `md.comp.navigation-drawer.active-indicator.color`  | `md.sys.color.secondary-container` |
-| Active indicator height | `md.comp.navigation-drawer.active-indicator.height` | 56dp                               |
-| Active indicator shape  | `md.comp.navigation-drawer.active-indicator.shape`  | `md.sys.shape.corner.full`         |
-| Active indicator width  | `md.comp.navigation-drawer.active-indicator.width`  | 336dp                              |
-
-### Enabled — Large badge label
-
-| Element                       | Token                                                     | Value                                      |
-| ----------------------------- | --------------------------------------------------------- | ------------------------------------------ |
-| Large badge label color       | `md.comp.navigation-drawer.large-badge-label.color`       | `md.sys.color.on-surface-variant`          |
-| Large badge label font        | `md.comp.navigation-drawer.large-badge-label.font`        | `md.sys.typescale.label-large.font`        |
-| Large badge label line height | `md.comp.navigation-drawer.large-badge-label.line-height` | `md.sys.typescale.label-large.line-height` |
-| Large badge label size        | `md.comp.navigation-drawer.large-badge-label.size`        | `md.sys.typescale.label-large.size`        |
-| Large badge label tracking    | `md.comp.navigation-drawer.large-badge-label.tracking`    | `md.sys.typescale.label-large.tracking`    |
-| Large badge label weight      | `md.comp.navigation-drawer.large-badge-label.weight`      | `md.sys.typescale.label-large.weight`      |
-| Large badge label type        | `md.comp.navigation-drawer.large-badge-label.type`        | Aa                                         |
-
-### Enabled — Scrim [Deprecated]
-
-| Element       | Token                                     | Value                              |
-| ------------- | ----------------------------------------- | ---------------------------------- |
-| Scrim color   | `md.comp.navigation-drawer.scrim.color`   | `md.ref.palette.neutral-variant20` |
-| Scrim opacity | `md.comp.navigation-drawer.scrim.opacity` | 0.4                                |
-
----
-
-## Interaction States
+To convey the current condition of an interactive element or component, visual representations called states are employed. [Read further on interaction states](https://m3.material.io/m3/pages/interaction-states/overview)
 
 ![4 navigation drawers illustrating enabled, hovered, focused, and pressed states.](https://lh3.googleusercontent.com/xCUslUMH4a9wLA0cXIbv622e8KMYHe0R5TPMmzjG0lFKP2hX6vjQcnKVFwxI9HIdk1z3y6BR65wFxvpsx4LcCDTCkHk0J52aaChbC8h3YEZy=s0)
 
-| #   | State       | Visual changes                                                   |
-| --- | ----------- | ---------------------------------------------------------------- |
-| 1   | **Enabled** | Default appearance                                               |
-| 2   | **Hovered** | State layer appears over destination; icon and label shift color |
-| 3   | **Focused** | Focus indicator ring; state layer over destination               |
-| 4   | **Pressed** | Ripple passes through indicator; state layer over destination    |
+1. Enabled
+2. Hovered
+3. Focused
+4. Pressed
 
-### Hovered — Label text
+Refer to the tokens module listed previously for [state specifications](https://m3.material.io/m3/pages/navigation-drawer/specs#6207b00f-a259-41d2-8146-b6efc6380976).
 
-| Element                         | Token                                                       | Value                                 |
-| ------------------------------- | ----------------------------------------------------------- | ------------------------------------- |
-| Active hover label text color   | `md.comp.navigation-drawer.active.hover.label-text.color`   | `md.sys.color.on-secondary-container` |
-| Inactive hover label text color | `md.comp.navigation-drawer.inactive.hover.label-text.color` | `md.sys.color.on-surface`             |
+## Responsive
 
-### Hovered — State layer
+<!-- sources: guidelines (single-source) -->
 
-| Element                          | Token                                                        | Value                                    |
-| -------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| Active hover state layer color   | `md.comp.navigation-drawer.active.hover.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| Inactive hover state layer color | `md.comp.navigation-drawer.inactive.hover.state-layer.color` | `md.sys.color.on-surface`                |
-| Hover state layer opacity        | `md.comp.navigation-drawer.hover.state-layer.opacity`        | `md.sys.state.hover.state-layer-opacity` |
+Depending on the screen's form factor and breakpoint, the navigation component of a product must adapt.
 
-### Hovered — Icon
+While any breakpoint supports modal navigation drawers, they appear most frequently within medium and compact breakpoints.
 
-| Element                   | Token                                                 | Value                                 |
-| ------------------------- | ----------------------------------------------------- | ------------------------------------- |
-| Active hover icon color   | `md.comp.navigation-drawer.active.hover.icon.color`   | `md.sys.color.on-secondary-container` |
-| Inactive hover icon color | `md.comp.navigation-drawer.inactive.hover.icon.color` | `md.sys.color.on-surface`             |
+For extra-large, large, and expanded breakpoints, standard navigation drawers are the ideal choice.
 
-### Focused — Focus indicator
+Apply a transition during component swaps. As an illustration, a navigation rail must change into a navigation drawer when the layout shifts from portrait to landscape.
 
-| Element                   | Token                                                      | Value                                       |
-| ------------------------- | ---------------------------------------------------------- | ------------------------------------------- |
-| Focus indicator color     | `md.comp.navigation-drawer.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Focus indicator thickness | `md.comp.navigation-drawer.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Focus indicator offset    | `md.comp.navigation-drawer.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.inner-offset` |
+![Navigation rail changing to navigation. drawer on a larger screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq7wck-24.png?alt=media)
 
-### Focused — Label text
+The dimensions of standard navigation drawers adjust based on the screen of the device
 
-| Element                         | Token                                                       | Value                                 |
-| ------------------------------- | ----------------------------------------------------------- | ------------------------------------- |
-| Active focus label text color   | `md.comp.navigation-drawer.active.focus.label-text.color`   | `md.sys.color.on-secondary-container` |
-| Inactive focus label text color | `md.comp.navigation-drawer.inactive.focus.label-text.color` | `md.sys.color.on-surface`             |
+### Compact breakpoint
 
-### Focused — State layer
+For compact breakpoints, employ modal navigation drawers. Alternatively, replace the drawer with a navigation bar.
 
-| Element                          | Token                                                        | Value                                    |
-| -------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| Active focus state layer color   | `md.comp.navigation-drawer.active.focus.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| Inactive focus state layer color | `md.comp.navigation-drawer.inactive.focus.state-layer.color` | `md.sys.color.on-surface`                |
-| Focus state layer opacity        | `md.comp.navigation-drawer.focus.state-layer.opacity`        | `md.sys.state.focus.state-layer-opacity` |
+To maintain accessibility on web, replace the navigation drawer with a navigation bar if the screen size drops below 320 CSS pixels.
 
-### Focused — Icon
+![Modal navigation drawer with 1 active destination.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq8evf-25.png?alt=media)
 
-| Element                   | Token                                                 | Value                                 |
-| ------------------------- | ----------------------------------------------------- | ------------------------------------- |
-| Active focus icon color   | `md.comp.navigation-drawer.active.focus.icon.color`   | `md.sys.color.on-secondary-container` |
-| Inactive focus icon color | `md.comp.navigation-drawer.inactive.focus.icon.color` | `md.sys.color.on-surface`             |
+For mobile screens, employ a modal navigation drawer
 
-### Pressed — Label text
+### Medium & expanded breakpoints
 
-| Element                           | Token                                                         | Value                                 |
-| --------------------------------- | ------------------------------------------------------------- | ------------------------------------- |
-| Active pressed label text color   | `md.comp.navigation-drawer.active.pressed.label-text.color`   | `md.sys.color.on-secondary-container` |
-| Inactive pressed label text color | `md.comp.navigation-drawer.inactive.pressed.label-text.color` | `md.sys.color.on-surface`             |
+For expanded and medium breakpoints, employ a modal navigation drawer, either by itself or paired with a navigation rail.
 
-### Pressed — State layer
+If a modal navigation drawer and a navigation rail are both present, the drawer may duplicate the rail's destinations, provided that the drawer maintains sufficient visual distinction among the navigation hierarchy's levels.
 
-| Element                            | Token                                                          | Value                                      |
-| ---------------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| Active pressed state layer color   | `md.comp.navigation-drawer.active.pressed.state-layer.color`   | `md.sys.color.on-secondary-container`      |
-| Inactive pressed state layer color | `md.comp.navigation-drawer.inactive.pressed.state-layer.color` | `md.sys.color.on-secondary-container`      |
-| Pressed state layer opacity        | `md.comp.navigation-drawer.pressed.state-layer.opacity`        | `md.sys.state.pressed.state-layer-opacity` |
+For expanded breakpoints, [single pane layouts](https://m3.material.io/m3/pages/understanding-layout/parts-of-layout) may utilize a standard navigation drawer.
 
-### Pressed — Icon
+[Video: Use a navigation rail on tablet screens, or also allow a drawer to open and close via a menu icon](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqh0d1-GM3-Components-NavDrawer-Guidelines-1-v01.mp4?alt=media)
 
-| Element                     | Token                                                   | Value                                 |
-| --------------------------- | ------------------------------------------------------- | ------------------------------------- |
-| Active pressed icon color   | `md.comp.navigation-drawer.active.pressed.icon.color`   | `md.sys.color.on-secondary-container` |
-| Inactive pressed icon color | `md.comp.navigation-drawer.inactive.pressed.icon.color` | `md.sys.color.on-surface`             |
+### Large and extra-large breakpoints
 
----
+When building web interfaces for desktop and laptop hardware, employ a navigation rail that shifts to a modal navigation drawer, or utilize a standard navigation drawer.
 
-## Responsive / Adaptive Design
+![Navigation drawer showing 1 active destination.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx54v3bi-27.png?alt=media)
 
-A product's navigation component should adapt to the window size class and form factor.
-
-![Navigation rail changing to navigation drawer on a larger screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq7wck-24.png?alt=media&token=2e030b27-4348-4860-aac6-78e423e11c79=s0)
-
-Standard navigation drawers change size to suit the device's screen. Use a transition when swapping components (e.g. a navigation rail transforms into a navigation drawer when moving from portrait to landscape).
-
-| Window size             | Recommended component                                                                                                   |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Compact**             | Modal navigation drawer, or swap for a navigation bar. Below 320 CSS px on web, use a navigation bar for accessibility. |
-| **Medium & Expanded**   | Modal navigation drawer alone or alongside a navigation rail. Standard drawer in single-pane expanded layouts.          |
-| **Large & Extra-large** | Standard navigation drawer, or a navigation rail that transitions into a modal drawer.                                  |
-
-![Modal navigation drawer with 1 active destination.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoq8evf-25.png?alt=media&token=ef3a29d1-8e04-4b51-9774-8c7f118fbad4=s0)
-
-Use a modal navigation drawer on mobile screens.
-
-When a navigation rail and modal drawer are used together, the drawer may repeat destinations from the rail as long as the drawer offers enough visual separation between navigation hierarchy levels.
-
-![Navigation drawer showing 1 active destination.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx54v3bi-27.png?alt=media&token=444359b1-1e21-4971-b70d-bc624d900b19=s0)
-
-Use a standard navigation drawer on large and desktop screens.
-
----
+For desktop and large screens, employ a standard navigation drawer
 
 ## Accessibility
 
-### Touch & Cursor
+<!-- sources: accessibility (single-source) -->
 
-**Touch:**
+### Use cases
 
-- Tapping a navigation item shows the active indicator in place and fires a ripple through it
-- The icon switches from outlined to filled and changes color (becomes darker)
+People must have the capacity to:
 
-**Cursor:**
+- Use assistive technology to navigate across destinations
+- Pick one navigation destination out of several
+- Receive feedback that matches the kind of input
 
-- Hovering shows a hover indicator as a visual cue that the destination is interactive
-- Clicking fires a ripple, the icon switches from outlined to filled
-- The icon darkens in light theme / lightens in dark theme to increase contrast
+### Interaction & style
+
+**Touch**
+
+- An active indicator shows up when a user taps a navigation item, signaling that the selection was made
+- The indicator is traversed by a touch ripple
+- Filled replaces outlined for the icon
+- The icon's hue shifts to a darker shade
+
+[Video: Touch: Tap](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqqvsf-GM3-Components-NavDrawer-Accessibility-1-v01.mp4?alt=media)
+
+**Cursor**
+
+- A hover indicator shows up during hover to visually signal that the target is interactive
+- A ripple moves across the indicator upon being clicked
+- The filled style replaces the outlined version of the icon
+- To boost contrast, the icon's hue shifts, growing lighter in dark theme and darker in light theme
+
+[Video: Cursor: Hover, Click](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwoqr8nd-GM3-Components-NavDrawer-Accessibility-2-v01.mp4?alt=media)
 
 ### Initial focus
 
-Initial focus lands directly on the first navigation item since it is the first interactive element.
+Because it is the component's primary interactive part, the first navigation item receives the starting focus.
 
-![1. Tab lands on the first navigation item, Inbox. 2. Down arrow to get to the second navigation item, Outbox.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworf9hl-3.png?alt=media&token=1bb331b2-e914-4668-baec-8accae5b6fd6=s0)
+![1. Tab lands on the first navigation item, Inbox. 2. Down arrow to get to the second navigation item, Outbox.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworf9hl-3.png?alt=media)
 
-Focus lands on the first navigation item.
-
-### Closing (modal)
-
-The modal navigation drawer can be dismissed by selecting the scrim covering the rest of the screen.
-
-![A navigation drawer with a scrim covering the body content. A touch target is selecting the scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm36co6ff-navdrawer-tablet-do-md.png?alt=media&token=852f7a22-fb45-4eee-89e8-ab411fad1a65=s0)
-
-Select the scrim to close the navigation drawer.
-
-### Visual indicators
-
-Use a **filled** icon for the selected destination and **outlined** icons for unselected destinations. When selected, the icon fills, darkens (light theme) or lightens (dark theme), and is backed by the active indicator shape.
-
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworfw7l-5.png?alt=media&token=d33e2758-6076-4012-933b-ce1dde9c539f=s0" /><br/><b>Do:</b> Use a filled icon for the selected navigation destination to differentiate from the other destinations</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworg85u-6.png?alt=media&token=6cd4cfa6-ec1a-40c4-95f3-ba4efc6de9e1=s0" /><br/><b>Don't:</b> Avoid keeping the icon style for the selected destination the same as unselected icons — this removes an important visual indicator of which destination is active</td>
-</tr></table>
-
-![A selected home icon using a filled icon and active indicator and an unselected home icon using an outlined icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworh5ui-7.png?alt=media&token=1b7a06eb-1f35-4b4f-b1d3-82500203e58b=s0)
-
-When selected, the icon fills, darkens in light theme (or lightens in dark theme), and is backed by an active indicator shape.
-
-![Space + enter is used to select the navigation item inbox.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworgt4a-4.png?alt=media&token=6afa4fd0-0c68-4f18-9553-84c516c0c6b2=s0)
-
-The navigation item is selected via Space/Enter.
+The initial navigation item receives focus
 
 ### Keyboard navigation
 
-| Key            | Action                                                     |
-| -------------- | ---------------------------------------------------------- |
-| Tab            | Focus lands on the first navigation destination            |
-| Space or Enter | Selects the focused destination                            |
-| Arrow keys     | Navigate between destinations within the navigation drawer |
+| Keys | Actions |
+| --- | --- |
+| Tab | The initial navigation target receives focus |
+| Space or Enter | [Further details regarding focused state](/m3/pages/interaction-states/applying-states#bfc1624f-6bcc-4306-b0c1-425e2d8a1bf9) |
+| Arrow | Move among the navigation drawer's destinations |
 
-### Labeling
+### Labeling elements
 
-The accessibility label for a navigation item is typically the same as its visible destination name. If the visible text is ambiguous (e.g. "Recents"), provide a more descriptive accessibility label to clarify intent (e.g. "Recent images").
+Usually, the destination name serves as the accessibility label for a navigation item. When UI text is properly connected, a screenreader or similar assistive tech announces that text and then the role of the component. In the case of Android Views (MDC-Android), the role is not spoken and one cannot define a more detailed accessibility label.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworho52-8.png?alt=media&token=7fb90305-fda9-43bf-a909-b1d9f9e64d05=s0" /><br/>A navigation drawer's accessibility label can incorporate its adjacent UI text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwori08q-9.png?alt=media&token=816c8f24-84d7-44bd-8578-eaf00de09d6d=s0" /><br/>While the visible label text reads "Recents", the accessibility label clarifies: "Recent images"</td>
-</tr></table>
+![A navigation drawer item’s label text and accessibility label both read “photos.” The role is “tab.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworho52-8.png?alt=media)
 
-Note: On MDC-Android, a more descriptive accessibility label is not available and the role is not announced.
+UI text located nearby may be included in the accessibility label of a navigation drawer
 
----
+Accessibility labels should provide more detail if the text shown in the UI is unclear. A navigation destination that says **Recents** is an instance where the accessibility label could include extra context to better explain the purpose of that destination.
 
-## M2 → M3 Differences
+![A navigation drawer item’s label text is “recents”, the accessibility label is “recent images.” The role is “tab.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwori08q-9.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fldox2g48-navdrawer_OLD_M2.png?alt=media&token=192ac522-fc4c-4fd2-8fd2-ef6d0f6662e7=s0" /><br/>M2: Square corners, rectangular active state indicator</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flzdbjtd0-4.png?alt=media&token=8621f0a5-d2d3-41b1-bed8-3d5d6c5fdf34=s0" /><br/>M3: Rounded corners, new color mappings, pill-shaped active indicator</td>
-</tr></table>
+Although the displayed label says Recents, the accessibility label for this destination explains its purpose: Recent images
 
-| Aspect       | M2                    | M3                                                        |
-| ------------ | --------------------- | --------------------------------------------------------- |
-| Color        | Basic color mappings  | New color mappings with dynamic color support             |
-| Variants     | Single variant        | Two distinct variants: standard and modal                 |
-| Shape        | Square corners        | Rounded corners at the ending edge of the drawer          |
-| Active state | Rectangular indicator | Pill-shaped active indicator with updated color and shape |
+## Closing
 
-### M3 Expressive update (May 2025)
+<!-- sources: accessibility (single-source) -->
 
-The navigation drawer is no longer recommended. Use the [expanded navigation rail](https://m3.material.io/m3/pages/navigation-rail/overview/) instead, which provides mostly the same functionality and adapts better across window size classes.
+By clicking the scrim overlaying the remaining screen area, the modal navigation drawer is closed.
+
+![A navigation drawer with a scrim covering the body content. A touch target is selecting the scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm36co6ff-navdrawer-tablet-do-md.png?alt=media)
+
+Click the scrim for closing the navigation drawer
+
+## Visual indicators
+
+<!-- sources: accessibility (single-source) -->
+
+Navigation relies mainly on icons to signal its current state. To distinguish the active destination from those that are not selected, employ a filled icon instead of outlined icons.
+
+![Space + enter is used to select the navigation item inbox.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworgt4a-4.png?alt=media)
+
+Pressing Enter/Space selects the navigation item
+
+![A navigation drawer with the home destination using a filled icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworfw7l-5.png?alt=media)
+
+✓ **Do:** To make the chosen navigation destination stand out against others, employ a filled icon.
+
+![A navigation drawer with the home destination using an outlined icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworg85u-6.png?alt=media)
+
+✗ **Don’t:** Do not use identical icon styles for both the active and inactive navigation destinations. Doing so eliminates a critical visual cue that shows which destination is currently selected.
+
+![A selected home icon using a filled icon and active indicator and a unselected home icon using an outlined icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flworh5ui-7.png?alt=media)
+
+An active indicator shape supports the icon once it is selected, causing the icon to fill and become darker for light theme (or lighter for dark theme).
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- Color: Dynamic color support and fresh color assignments
+- Variants: Differentiates between modal and Standard navigation drawer types
+- Shape: The drawer's far edge features rounded corners
+- States : Revised shape and color to show selected state
+
+![M2 navigation drawer with 4 destinations in a mail app. The active destination “Inbox” is rectangular.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fldox2g48-navdrawer_OLD_M2.png?alt=media)
+
+M2: A rectangular form and square edges were used by the Navigation drawer to mark the active destination
+
+![M3 navigation drawer with 4 destinations in a mail app. The active destination “Inbox” has rounded corners.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flzdbjtd0-4.png?alt=media)
+
+M3: The Navigation drawer features updated color mappings, rounded corners, and a revised way to show the active destination
+

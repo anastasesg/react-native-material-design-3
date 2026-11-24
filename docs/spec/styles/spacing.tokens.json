@@ -1,0 +1,164 @@
+[
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 0",
+    "token": "md.sys.measurement.space0",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 25",
+    "token": "md.sys.measurement.space25",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 50",
+    "token": "md.sys.measurement.space50",
+    "value": "4dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 75",
+    "token": "md.sys.measurement.space75",
+    "value": "6dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 100",
+    "token": "md.sys.measurement.space100",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 125",
+    "token": "md.sys.measurement.space125",
+    "value": "10dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 150",
+    "token": "md.sys.measurement.space150",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 175",
+    "token": "md.sys.measurement.space175",
+    "value": "14dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 200",
+    "token": "md.sys.measurement.space200",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 250",
+    "token": "md.sys.measurement.space250",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 300",
+    "token": "md.sys.measurement.space300",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 400",
+    "token": "md.sys.measurement.space400",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 450",
+    "token": "md.sys.measurement.space450",
+    "value": "36dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 500",
+    "token": "md.sys.measurement.space500",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 600",
+    "token": "md.sys.measurement.space600",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 700",
+    "token": "md.sys.measurement.space700",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 800",
+    "token": "md.sys.measurement.space800",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "Spacing",
+    "state": null,
+    "element": null,
+    "name": "Space 900",
+    "token": "md.sys.measurement.space900",
+    "value": "72dp",
+    "deprecated": false
+  }
+]

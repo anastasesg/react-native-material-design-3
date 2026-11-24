@@ -1,190 +1,301 @@
-# Loading Indicator — M3 Component Reference
-
-> Loading indicators communicate a short, indeterminate wait time through animated shape morphing.
-
-Sources: [Overview](https://m3.material.io/components/loading-indicator/overview) · [Specs](https://m3.material.io/components/loading-indicator/specs) · [Guidelines](https://m3.material.io/components/loading-indicator/guidelines) · [Accessibility](https://m3.material.io/components/loading-indicator/accessibility)
-
 ---
+name: loading-indicator
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in loading-indicator.rewrites.json
+sources:
+  - page: components/loading-indicator/overview.md
+    url: https://m3.material.io/components/loading-indicator/overview
+    lastmod: 2026-07-29
+  - page: components/loading-indicator/guidelines.md
+    url: https://m3.material.io/components/loading-indicator/guidelines
+    lastmod: 2026-07-29
+  - page: components/loading-indicator/specs.md
+    url: https://m3.material.io/components/loading-indicator/specs
+    lastmod: 2026-07-29
+  - page: components/loading-indicator/accessibility.md
+    url: https://m3.material.io/components/loading-indicator/accessibility
+    lastmod: 2026-07-29
+---
+
+# Loading indicator
+
+Sources: [Overview](https://m3.material.io/components/loading-indicator/overview) · [Guidelines](https://m3.material.io/components/loading-indicator/guidelines) · [Specs](https://m3.material.io/components/loading-indicator/specs) · [Accessibility](https://m3.material.io/components/loading-indicator/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Variants
+- Anatomy
+- Usage
+- Configurations
+- Placement
+- Behavior
+- Measurements
+- Color
+- Tokens
+- Responsive
+- Accessibility
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+For brief delays, loading indicators display how a process is advancing.
+
+- Suggested instead of indeterminate circular progress indicators
+- Must signify an active operation and should not be purely ornamental
+- Employed during pull-to-refresh actions
+- Avoided when a process shifts from indeterminate to determinate
+- Use movement to draw the eye
+
+[Video: 1. Loading indicator 2. Contained loading indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fcl84h-Loading-Indicator-Overview-A-Sync.mp4?alt=media)
+
+[Video: Loading indicators are best for indicating a short, indeterminate wait time](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm41ke7ak-Loading_Indicator-A2.mp4?alt=media)
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Jetpack Compose: Expressive](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#LoadingIndicator(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,kotlin.collections.List)>) | Available |
+|  | [Android Views (MDC-Android): Expressive](https://github.com/material-components/material-components-android/blob/master/docs/components/LoadingIndicator.md) | Available |
+|  | Web: Expressive | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+**May 2025**
+
+For progress that finishes within five seconds, use the loading indicator. It is intended to substitute the indeterminate circular progress indicator in most cases. [Further details about M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+A fresh component was included in the catalog.
+
+Loading indicators:
+
+- Employed for pull-to-refresh features
+- Available as uncontained or contained
+- Attract focus via motion and shape
+- Capable of scaling their size
+
+[Video: Loading indicators are used in the pull-to-refresh behavior](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fcq8u9-Loading-Indicator-Overview-B.mp4?alt=media)
+
+## Variants
+
+<!-- sources: specs (single-source) -->
+
+![2 elements of a loading indicator.](https://lh3.googleusercontent.com/S67BxQ4QnYuKbYkLGmjsAX8gn1nTYNayufiu-mDSMxsT73giCJ_t_8P1G4A2t8JTcDOho15zfr2hw7T8eiM24ABq5tu18f2ndgQpcUYN22lo=s0)
+
+1. Loading indicator
+
+| Variant           | M3  | M3 Expressive |
+| ----------------- | --- | ------------- |
+| Loading indicator | --  | Available     |
+
+## Anatomy
+
+<!-- sources: guidelines, specs (multi-source) -->
+
+![2 parts of an active indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cads86-7.png?alt=media)
+
+1. Active indicator
+2. Container (optional)
+
+### Active indicator
+
+Seven distinct Material 3 shapes form a repeating morphing sequence for the active indicator. [Details on the Material shape library](https://m3.material.io/m3/pages/shape/overview-principles#579dd4ba-39f3-4e60-bd9b-1d97ed6ef1bf)
+
+![Active indicator with shape morph.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cafeiy-8.png?alt=media)
+
+To draw focus, the active indicator changes its form
+
+### Container (optional)
+
+If the container appears, the active indicator's hue must shift from **primary** to **on-primary-container**. Use the container if the loading indicator sits atop different content, which improves visibility through increased contrast. When the loading indicator is situated straight on a surface, this is unnecessary. Pair the container with pull-to-refresh behavior.
+
+![Active indicator with container.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0caha9b-9.png?alt=media)
+
+A circular container is used to offer additional contrast against body content
+
+![2 elements of a loading indicator.](https://lh3.googleusercontent.com/LnXFKWQjx1upNdSL52LpDEe6n6-9Wj_WQoZalB2nwnCKeNjhZ2p0tsq1q-LsV9gaDEcCVwuRicHGTVaTAa7DWv_rJ_iH2PORJmFxrZlCLphp=s0)
+
+1. Active indicator
+2. Container
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+To signal an ongoing activity, reduce the feeling of delay, and draw the eye, loading indicators employ animation. Apply them if the progress is invisible or if the duration of the task does not need to be shown. Although they serve a purpose like circular progress indicators, loading indicators work more effectively for brief tasks lasting between 200ms and 5s.
+
+[Video: Use a loading indicator when a background process is running](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd0ml7-Loading_Indicator-B.mp4?alt=media)
+
+Select a progress indicator or loading one based on the process category and anticipated duration. For extremely lengthy waits, think about letting users leave the current page as the task completes.
+
+| Expected wait time           | Recommendation     |
+| ---------------------------- | ------------------ |
+| Instant (under 200ms)        | No indicator       |
+| Short (between 200ms and 5s) | Loading indicator  |
+| Long (Over 5s)               | Progress indicator |
+
+[Video: Instant (under 200ms): Display the content immediately](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd16y4-Loading_Indicator-C.mp4?alt=media)
+
+[Video: Short (between 200ms and 5s): Use a loading indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd1o64-Loading_Indicator-D.mp4?alt=media)
+
+[Video: Long (over 5s): Use a progress indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd27h6-Loading-Indicator-E.mp4?alt=media)
+
+Switch between the related progress indicators if a task moves from an indeterminate state (unspecified progress) to a determinate one (quantifiable remaining progress). Avoid changing a loading indicator into a progress indicator.
+
+[Video: check Do Transition from an indeterminate progress indicator to a determinate progress indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5l84tah-Loading-Indicator-F3.mp4?alt=media)
+
+[Video: close Don’t Avoid transitioning from a loading indicator to a determinate progress indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5l855gf-Loading-Indicator-G2.mp4?alt=media)
 
 ## Configurations
 
+<!-- sources: specs (single-source) -->
+
 ![2 configurations of loading indicators.](https://lh3.googleusercontent.com/ymEEU7ii6n5M1aJlvEK-YdTlpbtGoMaALgiyMHTJwgl6wqdPQOiBLyCeSZV9C032V24-ctzx396weJRmrfuP3SG3_PbnMnHuJCJDJn0l6XTf_g=s0)
 
-| #   | Configuration | Description                                                                  |
-| --- | ------------- | ---------------------------------------------------------------------------- |
-| 1   | Default       | Active indicator only, no background — use on plain surfaces                 |
-| 2   | Contained     | Active indicator inside a circular container — use over content for contrast |
+1. Default
+2. Contained
 
 | Category    | Configuration | M3  | M3 Expressive |
 | ----------- | ------------- | --- | ------------- |
 | Containment | Default       | --  | Available     |
 |             | Contained     | --  | Available     |
 
----
-
-## Anatomy
-
-![2 elements of a loading indicator.](https://lh3.googleusercontent.com/LnXFKWQjx1upNdSL52LpDEe6n6-9Wj_WQoZalB2nwnCKeNjhZ2p0tsq1q-LsV9gaDEcCVwuRicHGTVaTAa7DWv_rJ_iH2PORJmFxrZlCLphp=s0)
-
-![2 parts of an active indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cads86-7.png?alt=media&token=f27080ab-ebe2-410d-baa6-b0bc04ca5734=s0)
-
-1. **Active indicator** — a looping shape-morph sequence composed of seven unique M3 shapes that captures attention through motion. [More about the Material shape library](https://m3.material.io/m3/pages/shape/overview-principles#579dd4ba-39f3-4e60-bd9b-1d97ed6ef1bf)
-2. **Container** (optional) — a circular background that provides extra contrast when the indicator is placed over other content
-
-### Active indicator
-
-![Active indicator with shape morph.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cafeiy-8.png?alt=media&token=bdcb1b69-8492-4871-b07b-2449155b0d42=s0)
-
-The active indicator continuously morphs between shapes to draw attention to the ongoing process.
-
-### Container (optional)
-
-![Active indicator with container.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0caha9b-9.png?alt=media&token=b9bf2aaa-19dd-4aa4-80f7-0484809b74dd=s0)
-
-When the container is visible, the active indicator color changes from **primary** to **on-primary-container**. Use the container when the indicator overlaps other content for stronger contrast — it is not needed when placed directly on a plain surface. The contained configuration should also be used for pull-to-refresh behavior.
-
----
-
-## Usage & When to Use
-
-Loading indicators use animation to mitigate perceived latency and signal that an activity is in progress. They are intended for indeterminate processes where progress cannot be quantified.
-
-- Recommended as a replacement for indeterminate circular progress indicators
-- Always reflect an ongoing process — never purely decorative
-- Used for pull-to-refresh interactions
-- Capture attention through shape-morphing motion
-- Can scale in size to suit the context
-
-### When to use which indicator
-
-Choose the indicator that matches the expected wait time:
-
-| Expected wait time           | Recommendation                          |
-| ---------------------------- | --------------------------------------- |
-| Instant (under 200ms)        | No indicator — display content directly |
-| Short (between 200ms and 5s) | Loading indicator                       |
-| Long (over 5s)               | Progress indicator                      |
-
-### Indeterminate-to-determinate transitions
-
-When a process transitions from unknown to known remaining progress, transition between the corresponding **progress indicators** (indeterminate → determinate). Do **not** transition a loading indicator into a progress indicator — they are separate components.
-
----
-
 ## Placement
 
-- **Full-page or container loading**: center the indicator in the element being loaded
-- **Loading more items** on a page with existing content: place the indicator in the empty space where new content will appear — avoid overlapping existing content
-- **Within components**: loading indicators can be placed inside other components (e.g. buttons) to indicate an ongoing action such as form validation or checking for updates
-- Useful for showing progress in compact spaces without taking up much room
+<!-- sources: guidelines (single-source) -->
 
----
+The loading indicator must be placed in the middle of the container or page during the loading process.
+
+[Video: Center the loading indicator in the middle of the page or container](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm41keuij-Loading-Indicator-H2.mp4?alt=media)
+
+Position the loading indicator within the vacant area designated for incoming data when adding further items to a page that already has content. Do not cover current content.
+
+[Video: Center the loading indicator in the empty space where content will appear](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd4yi5-Loading-Indicator-I.mp4?alt=media)
+
+To show that a process is in progress, like verifying a form or searching for updates, loading indicators may be put inside different components, including buttons.
+
+[Video: Loading indicators can be placed in buttons that take a few seconds to take effect](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd5yv7-Loading-Indicator-J.mp4?alt=media)
+
+[Video: Use loading indicators to show progress without taking up much space](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd65dd-Loading-Indicator-K.mp4?alt=media)
 
 ## Behavior
 
+<!-- sources: guidelines (single-source) -->
+
 ### Pull-to-refresh
 
-The loading indicator serves as the visual feedback for pull-to-refresh gestures. Pull-to-refresh manually refreshes screen content and is best used at the beginning of lists, grid lists, and card collections where the most recent content appears first. It works best with dynamic content that updates frequently.
+Only within Jetpack Compose is the loading indicator employed for [pull-to-refresh](https://developer.android.com/develop/ui/compose/components/pull-to-refresh). This Android system feature allows users to trigger a manual update of screen data via a gesture or action. It is typically placed at the top of card collections, grid lists, or lists where new items are shown. For content that changes often and where users likely expect fresh data upon refreshing, pull-to-refresh is the ideal choice.
 
-#### Threshold requirements
+[Video: The loading indicator for pull-to-refresh can appear on top of the content or adjacent to it](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fdewmr-Loading-Indicator-M.mp4?alt=media)
 
-The loading indicator must pass a gesture threshold before the app initiates a refresh. Completing the gesture past the threshold triggers the refresh; reversing the gesture past the threshold cancels it.
+### Threshold requirements
 
-The indicator remains visible until the refresh completes and new content is shown, or the user navigates away.
+The app will only refresh once the loading indicator crosses a threshold, which guarantees the pull-to-refresh gesture is used intentionally.
 
-- **Do:** Keep the loading indicator in view until the activity completes, to communicate refresh status
-- **Don't:** Scroll the loading indicator off-screen — this hides the refresh status and may imply the refresh is associated with a specific component rather than the entire screen
+[Video: After passing the threshold, completing the gesture initiates a refresh](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fdfatx-Loading-Indicator-N.mp4?alt=media)
 
----
+[Video: Reversing the gesture past the threshold will cancel the refresh action](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fdfhyq-Loading-Indicator-O.mp4?alt=media)
+
+Until the refresh activity finishes and updated content appears, or a user leaves the refreshing content, the loading indicator stays on screen.
+
+[Video: check Do Keep the loading indicator in view until the activity is completed to provide status of the refresh activity](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fdfwxf-Loading-Indicator-P.mp4?alt=media)
+
+[Video: close Don’t Don’t scroll the loading indicator off-screen, as it hides the status of the refresh activity. It could imply that the refresh activity is associated with a specific component, such as a card, instead of the entire screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fdg3wa-Loading-Indicator-Q.mp4?alt=media)
 
 ## Measurements
 
+<!-- sources: specs (single-source) -->
+
 ![Loading progress indicator measurements.](https://lh3.googleusercontent.com/wXvvKvCbB0kpP7qvp_XSbnQ2y_ulUlpCVLZ7wbz7FUvxiAsnXyH-AZBHnf5pKvC3JldNmmgC2GpNfr5YWXwNShPUkoATkaH2zAm53DnQ4O4Ozw=s0)
 
-The outer size is 48dp to ensure sufficient touch target margins, while the shape container (active indicator) is 38dp.
+The shape container measures 38dp, whereas the overall size is 48dp to provide enough margins.
 
-| Attribute             | Token                                             | Value |
-| --------------------- | ------------------------------------------------- | ----- |
-| Container width       | `md.comp.loading-indicator.container.width`       | 48dp  |
-| Container height      | `md.comp.loading-indicator.container.height`      | 48dp  |
-| Active indicator size | `md.comp.loading-indicator.active-indicator.size` | 38dp  |
+## Color
 
-### Responsive sizing
-
-![Loading indicators can range from 24dps to 240dps.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0caprda-12.png?alt=media&token=ac91d3fa-343a-4bc6-be14-466c85b2086d=s0)
-
-The default size is 48dp, but loading indicators are flexible and can range from **24dp to 240dp** depending on placement and window size. The ratio between container and active indicator remains constant when resizing. Reserve very large indicators (toward 240dp) for large and extra-large windows such as desktop.
-
-As the pane or window grows, scale the indicator proportionally to the surrounding empty space — but never exceed 240dp.
-
----
-
-## Color Tokens
+<!-- sources: specs (single-source) -->
 
 ### Default
 
-![2 color roles of a loading progress indicator in light and dark themes: the active indicator is primary and the container is secondary container.](https://lh3.googleusercontent.com/kHiYDI_rJi33eQIGCCvJY8rB8T0KnCrajoGZaedLVM70FSKqCIMxwGTFc8j4A-DWWGTVgXQ2pWZqxjL5X4ZtHD3MQNWY4XZasIvw1NJrh4PE=s0)
+Design tokens are used to apply color values. This implies that designers utilize color values linked to tokens, while during implementation, a token serves as the color value by pointing to a specific value.
 
-| Element          | Token                                              | Value                              |
-| ---------------- | -------------------------------------------------- | ---------------------------------- |
-| Active indicator | `md.comp.loading-indicator.active-indicator.color` | `md.sys.color.primary`             |
-| Container        | `md.comp.loading-indicator.container.color`        | `md.sys.color.secondary-container` |
+![2 color roles of a loading progress indicator in light and dark themes.: the active indicator is primary and the container is secondary container.](https://lh3.googleusercontent.com/kHiYDI_rJi33eQIGCCvJY8rB8T0KnCrajoGZaedLVM70FSKqCIMxwGTFc8j4A-DWWGTVgXQ2pWZqxjL5X4ZtHD3MQNWY4XZasIvw1NJrh4PE=s0)
+
+1. Primary
 
 ### Contained
 
-![2 color roles of a contained loading progress indicator in light and dark themes.](https://lh3.googleusercontent.com/wCgczdkIgvjvmJLlIlHuSP8ND2z0Xtw8K6oBWnYfaw0z39kFlhxprzY4LQSis0abslHlp69jMprJZtQoEuG06Mij-XVqGvcUtQTVuVWId5WL=s0)
+![2 color roles of a loading progress indicator in light and dark themes. The active indicator is primary and the container is secondary container.](https://lh3.googleusercontent.com/wCgczdkIgvjvmJLlIlHuSP8ND2z0Xtw8K6oBWnYfaw0z39kFlhxprzY4LQSis0abslHlp69jMprJZtQoEuG06Mij-XVqGvcUtQTVuVWId5WL=s0)
 
-| Element          | Token                                                        | Value                               |
-| ---------------- | ------------------------------------------------------------ | ----------------------------------- |
-| Active indicator | `md.comp.loading-indicator.contained.active-indicator.color` | `md.sys.color.on-primary-container` |
-| Container        | `md.comp.loading-indicator.contained.container.color`        | `md.sys.color.primary-container`    |
+1. On primary container
+2. Primary container
 
-### Shape
+## Tokens
 
-| Element   | Token                                       | Value                      |
-| --------- | ------------------------------------------- | -------------------------- |
-| Container | `md.comp.loading-indicator.container.shape` | `md.sys.shape.corner.full` |
+Moved to `loading-indicator.tokens.json`. Query it with `bash scripts/spec.sh tokens loading-indicator`.
 
----
+## Responsive
+
+<!-- sources: guidelines (single-source) -->
+
+While 48dp is the standard for loading indicators, their dimensions can vary. Based on the breakpoint and where they are placed, they should range from 24dp to 240dp. Do not go beyond these minimum and maximum limits. When you resize the loading indicator, the proportion of the active indicator to its container remains constant. Use very large progress indicators only for extra-large and large windows, such as desktop.
+
+![Loading indicators can range from 24dps to 240dps.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0caprda-12.png?alt=media)
+
+Sizes for Loading indicators vary between 24–240dp
+
+### Larger windows
+
+When the window or pane expands, you might scale the loading indicator to keep its size relative to the surrounding empty area. A maximum of 240dp should not be exceeded by the loading indicator.
+
+[Video: The loading indicator’s default size is ideal for mobile and other compact windows. The loading indicator should scale up in larger windows.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmbf4z7li-GM3_Expressive_Loading-Indicator_Guidelines_16_IA_v01.mp4?alt=media)
 
 ## Accessibility
 
-### Contrast
+<!-- sources: accessibility (single-source) -->
 
-![Loading indicator with 3:1 color contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmagv3srk-1.png?alt=media&token=85fc9e3b-7664-442d-940c-8d7b51cabda4=s0)
+### Use cases
 
-The active indicator must provide at least **3:1 contrast** against the background surface. The container itself does not need to meet this requirement — only the indicator shape does.
+Users utilizing assistive technology must have the capacity to perform these actions:
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaguuv6h-2_do.png?alt=media&token=8821caaf-6d1f-444d-8c96-12753282b334=s0" /><br/><b>Do:</b> Ensure at least 3:1 contrast between the indicator and the surface it's on</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaguuziu-3_dont.png?alt=media&token=e8157014-aaa8-47cf-ae70-c8c3b986b36e=s0" /><br/><b>Don't:</b> Use when the contrast ratio is under 3:1</td>
-</tr></table>
+- Go to the loading indicator
+- Grasp the progress being conveyed by the indicator
+- Start refreshing content without using a gesture
 
-When embedded in another component (e.g. a button), the active indicator must still maintain 3:1 contrast against that component's surface.
+### Interaction & style
 
-### Labeling
+To show progress, the active indicator maintains a minimum 3:1 visual contrast relative to most surface and container hues. While the indicator requires 3:1 contrast with its background, the container is not held to this standard.
 
-![Loading indicator accessibility label and role.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cb8rsa-5.png?alt=media&token=a2cd5924-9d13-4657-a26f-b5c6130d0c67=s0)
+![Loading indicator with 3:1 color contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmagv3srk-1.png?alt=media)
 
-- Use the **progress bar** accessibility role
-- Provide a descriptive label explaining what is loading (e.g. "loading news article", "refreshing page")
-- Users should be able to navigate to the indicator, understand what progress it communicates, and initiate a content refresh without relying on gestures
+A visual contrast of 3:1 or more is maintained by the loading indicator relative to most background colors.
 
-### Pull-to-refresh alternatives
+Ensure the active indicator maintains a minimum 3:1 visual contrast relative to the surrounding component, like a button, if it is embedded within one.
 
-Pull-to-refresh gestures are not accessible via all input methods. Always provide an alternative single-pointer mechanism to trigger a refresh, such as a refresh button in the app bar or alongside the content.
+![Loading indicator with correct color contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaguuv6h-2_do.png?alt=media)
 
----
+✓ **Do:** Maintain a contrast ratio of no less than 3:1 for the indicator relative to its surface
 
-## M3 Expressive Update
+![Loading indicator with incorrect color contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaguuziu-3_dont.png?alt=media)
 
-**May 2025** — New component added to the M3 catalog as part of the Expressive update.
+✗ **Don’t:** Refrain from employment if contrast ratios fall below 3:1
 
-The loading indicator is designed to replace most uses of the indeterminate circular progress indicator for short wait times (under 5 seconds). It uses shape morphing and motion to capture attention.
+Swiping alone is not enough to make pull-to-refresh interactions accessible. Offer a different method to update the content using one pointer, for example, by adding a refresh button next to the content or within a menu.
 
-| Type           | Resource           | Status      |
-| -------------- | ------------------ | ----------- |
-| Design         | Design Kit (Figma) | Available   |
-| Implementation | Jetpack Compose    | Available   |
-|                | MDC-Android        | Available   |
-|                | Web                | Unavailable |
+[Video: The refresh action can be in an app bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmbf509tn-GM3_Expressive_Loading-Indicator_Accesibility_16_04_v01.mp4?alt=media)
+
+### Labeling elements
+
+Because the loading indicator serves as a visual signal, an accessibility label is required for users unable to see it. The **progress bar** accessibility role must be applied. Create a label that explains what the loading indicator is doing, for example **loading news article** or **refreshing page**.
+
+![Loading indicator accessibility label and role.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cb8rsa-5.png?alt=media)
+
+Use labels for Loading indicator components to clarify what is being loaded

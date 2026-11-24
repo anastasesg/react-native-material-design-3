@@ -1,0 +1,731 @@
+[
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox container width",
+    "token": "md.comp.checkbox.container.width",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox container height",
+    "token": "md.comp.checkbox.container.height",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox container size",
+    "token": "md.comp.checkbox.container.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox container shape",
+    "token": "md.comp.checkbox.container.shape",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox unselected outline color",
+    "token": "md.comp.checkbox.unselected.outline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox unselected outline width",
+    "token": "md.comp.checkbox.unselected.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox selected container color",
+    "token": "md.comp.checkbox.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox selected outline width",
+    "token": "md.comp.checkbox.selected.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox unselected error outline color",
+    "token": "md.comp.checkbox.unselected.error.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Checkbox selected error container color",
+    "token": "md.comp.checkbox.selected.error.container.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Checkbox icon size",
+    "token": "md.comp.checkbox.icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Checkbox selected icon color",
+    "token": "md.comp.checkbox.selected.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Checkbox selected error icon color",
+    "token": "md.comp.checkbox.selected.error.icon.color",
+    "value": "md.sys.color.on-error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Checkbox unselected icon color",
+    "token": "md.comp.checkbox.unselected.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Checkbox state layer size",
+    "token": "md.comp.checkbox.state-layer.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Enabled",
+    "element": "State layer",
+    "name": "Checkbox state layer shape",
+    "token": "md.comp.checkbox.state-layer.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Checkbox unselected disabled outline color",
+    "token": "md.comp.checkbox.unselected.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Checkbox unselected disabled outline width",
+    "token": "md.comp.checkbox.unselected.disabled.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Checkbox unselected disabled container opacity",
+    "token": "md.comp.checkbox.unselected.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Checkbox selected disabled container color",
+    "token": "md.comp.checkbox.selected.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Checkbox selected disabled container opacity",
+    "token": "md.comp.checkbox.selected.disabled.container.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Checkbox selected disabled container outline width",
+    "token": "md.comp.checkbox.selected.disabled.container.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Checkbox selected disabled icon color",
+    "token": "md.comp.checkbox.selected.disabled.icon.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Checkbox disabled selected icon color",
+    "token": "md.comp.checkbox.disabled.selected.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Checkbox disabled selected icon opacity",
+    "token": "md.comp.checkbox.disabled.selected.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Checkbox disabled unselected icon color",
+    "token": "md.comp.checkbox.disabled.unselected.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Checkbox disabled unselected icon opacity",
+    "token": "md.comp.checkbox.disabled.unselected.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox unselected hover outline color",
+    "token": "md.comp.checkbox.unselected.hover.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox unselected hover outline width",
+    "token": "md.comp.checkbox.unselected.hover.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox selected hover container color",
+    "token": "md.comp.checkbox.selected.hover.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox selected hover outline width",
+    "token": "md.comp.checkbox.selected.hover.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox unselected error hover outline color",
+    "token": "md.comp.checkbox.unselected.error.hover.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox unselected error hover outline width",
+    "token": "md.comp.checkbox.unselected.error.hover.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox selected error hover container color",
+    "token": "md.comp.checkbox.selected.error.hover.container.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Checkbox selected error hover outline width",
+    "token": "md.comp.checkbox.selected.error.hover.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Checkbox selected hover state layer color",
+    "token": "md.comp.checkbox.selected.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Checkbox selected hover state layer opacity",
+    "token": "md.comp.checkbox.selected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Checkbox unselected hover state layer color",
+    "token": "md.comp.checkbox.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Checkbox unselected hover state layer opacity",
+    "token": "md.comp.checkbox.unselected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Checkbox error hover state layer color",
+    "token": "md.comp.checkbox.error.hover.state-layer.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Checkbox error hover state layer opacity",
+    "token": "md.comp.checkbox.error.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Checkbox selected hover icon color",
+    "token": "md.comp.checkbox.selected.hover.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Checkbox selected error hover icon color",
+    "token": "md.comp.checkbox.selected.error.hover.icon.color",
+    "value": "md.sys.color.on-error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Checkbox unselected hover icon color",
+    "token": "md.comp.checkbox.unselected.hover.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Checkbox focus indicator color",
+    "token": "md.comp.checkbox.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Checkbox focus indicator thickness",
+    "token": "md.comp.checkbox.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Checkbox focus indicator offset",
+    "token": "md.comp.checkbox.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox unselected focus outline color",
+    "token": "md.comp.checkbox.unselected.focus.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox unselected focus outline width",
+    "token": "md.comp.checkbox.unselected.focus.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox selected focus container color",
+    "token": "md.comp.checkbox.selected.focus.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox selected focus outline width",
+    "token": "md.comp.checkbox.selected.focus.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox unselected error focus outline color",
+    "token": "md.comp.checkbox.unselected.error.focus.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox unselected error focusd outline width",
+    "token": "md.comp.checkbox.unselected.error.focus.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox selected error focus container color",
+    "token": "md.comp.checkbox.selected.error.focus.container.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Checkbox selected error focus outline width",
+    "token": "md.comp.checkbox.selected.error.focus.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Checkbox error focus state layer opacity",
+    "token": "md.comp.checkbox.error.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Checkbox selected focus state layer color",
+    "token": "md.comp.checkbox.selected.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Checkbox selected focus state layer opacity",
+    "token": "md.comp.checkbox.selected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Checkbox unselected focus state layer color",
+    "token": "md.comp.checkbox.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Checkbox unselected focus state layer opacity",
+    "token": "md.comp.checkbox.unselected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Checkbox error focus state layer color",
+    "token": "md.comp.checkbox.error.focus.state-layer.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Checkbox selected focus icon color",
+    "token": "md.comp.checkbox.selected.focus.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Checkbox selected error focus icon color",
+    "token": "md.comp.checkbox.selected.error.focus.icon.color",
+    "value": "md.sys.color.on-error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Checkbox unselected focus icon color",
+    "token": "md.comp.checkbox.unselected.focus.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox unselected pressed outline color",
+    "token": "md.comp.checkbox.unselected.pressed.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox unselected pressed outline width",
+    "token": "md.comp.checkbox.unselected.pressed.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox selected pressed container color",
+    "token": "md.comp.checkbox.selected.pressed.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox selected pressed outline width",
+    "token": "md.comp.checkbox.selected.pressed.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox unselected error pressed outline color",
+    "token": "md.comp.checkbox.unselected.error.pressed.outline.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox unselected error pressed outline width",
+    "token": "md.comp.checkbox.unselected.error.pressed.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox selected error pressed container color",
+    "token": "md.comp.checkbox.selected.error.pressed.container.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Checkbox selected error pressed outline width",
+    "token": "md.comp.checkbox.selected.error.pressed.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Checkbox unselected pressed state layer color",
+    "token": "md.comp.checkbox.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Checkbox unselected pressed state layer opacity",
+    "token": "md.comp.checkbox.unselected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Checkbox selected pressed state layer color",
+    "token": "md.comp.checkbox.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Checkbox selected pressed state layer opacity",
+    "token": "md.comp.checkbox.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Checkbox error pressed state layer color",
+    "token": "md.comp.checkbox.error.pressed.state-layer.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Checkbox error pressed state layer opacity",
+    "token": "md.comp.checkbox.error.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Checkbox selected pressed icon color",
+    "token": "md.comp.checkbox.selected.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Checkbox selected error pressed icon color",
+    "token": "md.comp.checkbox.selected.error.pressed.icon.color",
+    "value": "md.sys.color.on-error",
+    "deprecated": false
+  },
+  {
+    "set": "Checkbox",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Checkbox unselected pressed icon color",
+    "token": "md.comp.checkbox.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  }
+]

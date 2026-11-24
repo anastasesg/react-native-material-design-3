@@ -34,7 +34,8 @@ snackbar	snackbar	snackbar
 split-button	split-button	split-buttons
 switch	switch	switch
 tabs	tabs	tabs
-text-field	text-field	text-field
+text-fields	text-field	text-field
 time-pickers	time-picker	time-picker
 toolbars	toolbars	toolbars
 tooltips	tooltips	tooltip
+scroll-fields	-	-

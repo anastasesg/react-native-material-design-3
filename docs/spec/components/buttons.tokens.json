@@ -1,0 +1,4385 @@
+[
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated container color",
+    "token": "md.comp.button.elevated.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated container color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated container color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated shadow color",
+    "token": "md.comp.button.elevated.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated elevation",
+    "token": "md.comp.button.elevated.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated label color",
+    "token": "md.comp.button.elevated.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated label color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated label color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated icon color",
+    "token": "md.comp.button.elevated.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated icon color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button elevated icon color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled container color",
+    "token": "md.comp.button.elevated.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled container opacity",
+    "token": "md.comp.button.elevated.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled container elevation",
+    "token": "md.comp.button.elevated.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled label color",
+    "token": "md.comp.button.elevated.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled label opacity",
+    "token": "md.comp.button.elevated.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled icon color",
+    "token": "md.comp.button.elevated.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button elevated disabled icon opacity",
+    "token": "md.comp.button.elevated.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered container state layer color",
+    "token": "md.comp.button.elevated.hovered.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered container state layer color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered container state layer color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered container state layer opacity",
+    "token": "md.comp.button.elevated.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered container elevation",
+    "token": "md.comp.button.elevated.hovered.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered label color",
+    "token": "md.comp.button.elevated.hovered.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered label color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.hovered.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered label color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.hovered.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered icon color",
+    "token": "md.comp.button.elevated.hovered.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered icon color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.hovered.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button elevated hovered icon color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.hovered.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused container state layer color",
+    "token": "md.comp.button.elevated.focused.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused container state layer color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.focused.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused container state layer color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused container state layer opacity",
+    "token": "md.comp.button.elevated.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused container state layer elevation",
+    "token": "md.comp.button.elevated.focused.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused label color",
+    "token": "md.comp.button.elevated.focused.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused label color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.focused.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused label color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.focused.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused icon color",
+    "token": "md.comp.button.elevated.focused.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused icon color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.focused.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Focused",
+    "element": null,
+    "name": "Button elevated focused icon color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.focused.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed container state layer color",
+    "token": "md.comp.button.elevated.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed container state layer color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed container state layer color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed container state layer opacity",
+    "token": "md.comp.button.elevated.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed container state layer elevation",
+    "token": "md.comp.button.elevated.pressed.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed label color",
+    "token": "md.comp.button.elevated.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed label color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed label color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed icon color",
+    "token": "md.comp.button.elevated.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed icon color - toggle (unselected)",
+    "token": "md.comp.button.elevated.unselected.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Elevated",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button elevated pressed icon color - toggle (selected)",
+    "token": "md.comp.button.elevated.selected.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled container color",
+    "token": "md.comp.button.filled.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled container color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled container color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled shadow color",
+    "token": "md.comp.button.filled.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled elevation",
+    "token": "md.comp.button.filled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled label color",
+    "token": "md.comp.button.filled.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled label color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled label color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled icon color",
+    "token": "md.comp.button.filled.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled icon color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button filled icon color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled container color",
+    "token": "md.comp.button.filled.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled container opacity",
+    "token": "md.comp.button.filled.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled container elevation",
+    "token": "md.comp.button.filled.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled label color",
+    "token": "md.comp.button.filled.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled label opacity",
+    "token": "md.comp.button.filled.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled icon color",
+    "token": "md.comp.button.filled.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button filled disabled icon opacity",
+    "token": "md.comp.button.filled.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered container state layer color",
+    "token": "md.comp.button.filled.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered container state layer color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered container state layer color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered container state layer opacity",
+    "token": "md.comp.button.filled.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered container elevation",
+    "token": "md.comp.button.filled.hovered.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered label color",
+    "token": "md.comp.button.filled.hovered.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered label color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.hovered.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered label color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.hovered.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered icon color",
+    "token": "md.comp.button.filled.hovered.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered icon color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button filled hovered icon color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.hovered.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused container state layer color",
+    "token": "md.comp.button.filled.focused.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused container state layer color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused container state layer color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused container state layer opacity",
+    "token": "md.comp.button.filled.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused container state layer elevation",
+    "token": "md.comp.button.filled.focused.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused label color",
+    "token": "md.comp.button.filled.focused.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused label color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.focused.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused label color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.focused.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused icon color",
+    "token": "md.comp.button.filled.focused.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused icon color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Focused",
+    "element": null,
+    "name": "Button filled focused icon color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.focused.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed container state layer color",
+    "token": "md.comp.button.filled.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed container state layer color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed container state layer color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed container state layer opacity",
+    "token": "md.comp.button.filled.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed container state layer elevation",
+    "token": "md.comp.button.filled.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed label color",
+    "token": "md.comp.button.filled.pressed.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed label color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed label color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed icon color",
+    "token": "md.comp.button.filled.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed icon color - toggle (unselected)",
+    "token": "md.comp.button.filled.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Filled",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button filled pressed icon color - toggle (selected)",
+    "token": "md.comp.button.filled.selected.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal container color",
+    "token": "md.comp.button.tonal.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal container color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal container color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.container.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal shadow color",
+    "token": "md.comp.button.tonal.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal elevation",
+    "token": "md.comp.button.tonal.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal label color",
+    "token": "md.comp.button.tonal.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal label color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal label color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.label-text.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal icon color",
+    "token": "md.comp.button.tonal.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal icon color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button tonal icon color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled container color",
+    "token": "md.comp.button.tonal.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled container opacity",
+    "token": "md.comp.button.tonal.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled container elevation",
+    "token": "md.comp.button.tonal.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled label color",
+    "token": "md.comp.button.tonal.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled label opacity",
+    "token": "md.comp.button.tonal.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled icon color",
+    "token": "md.comp.button.tonal.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button tonal disabled icon opacity",
+    "token": "md.comp.button.tonal.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered container state layer color",
+    "token": "md.comp.button.tonal.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered container state layer color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered container state layer color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.hovered.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered container state layer opacity",
+    "token": "md.comp.button.tonal.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered container elevation",
+    "token": "md.comp.button.tonal.hovered.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered label color",
+    "token": "md.comp.button.tonal.hovered.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered label color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.hovered.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered label color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.hovered.label-text.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered icon color",
+    "token": "md.comp.button.tonal.hovered.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered icon color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button tonal hovered icon color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.hovered.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused container state layer color",
+    "token": "md.comp.button.tonal.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused container state layer color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused container state layer color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.focused.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused container state layer opacity",
+    "token": "md.comp.button.tonal.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused container state layer elevation",
+    "token": "md.comp.button.tonal.focused.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused label color",
+    "token": "md.comp.button.tonal.focused.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused label color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.focused.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused label color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.focused.label-text.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused icon color",
+    "token": "md.comp.button.tonal.focused.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused icon color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.focused.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Focused",
+    "element": null,
+    "name": "Button tonal focused icon color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.focused.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed container state layer color",
+    "token": "md.comp.button.tonal.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed container state layer color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed container state layer color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed container state layer opacity",
+    "token": "md.comp.button.tonal.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed container state layer elevation",
+    "token": "md.comp.button.tonal.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed label color",
+    "token": "md.comp.button.tonal.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed label color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed label color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed icon color",
+    "token": "md.comp.button.tonal.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed icon color - toggle (unselected)",
+    "token": "md.comp.button.tonal.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Tonal",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button tonal pressed icon color - toggle (selected)",
+    "token": "md.comp.button.tonal.selected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined outline color",
+    "token": "md.comp.button.outlined.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined container color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.container.color",
+    "value": "md.sys.color.inverse-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined label color",
+    "token": "md.comp.button.outlined.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined label color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined label color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.label-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined icon color",
+    "token": "md.comp.button.outlined.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined icon color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button outlined icon color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled outline color",
+    "token": "md.comp.button.outlined.disabled.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled outline color (unselected)",
+    "token": "md.comp.button.outlined.unselected.disabled.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled container color (selected)",
+    "token": "md.comp.button.outlined.selected.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled container opacity",
+    "token": "md.comp.button.outlined.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled label color",
+    "token": "md.comp.button.outlined.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled label opacity",
+    "token": "md.comp.button.outlined.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled icon color",
+    "token": "md.comp.button.outlined.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button outlined disabled icon opacity",
+    "token": "md.comp.button.outlined.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered state layer color",
+    "token": "md.comp.button.outlined.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered state layer color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.hovered.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered state layer color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.hovered.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered state layer opacity",
+    "token": "md.comp.button.outlined.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered outline color",
+    "token": "md.comp.button.outlined.hovered.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered outline color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.hovered.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered label color",
+    "token": "md.comp.button.outlined.hovered.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered label color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.hovered.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered label color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.hovered.label-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered icon color",
+    "token": "md.comp.button.outlined.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered icon color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.hovered.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button outlined hovered icon color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.hovered.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused container state layer color",
+    "token": "md.comp.button.outlined.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused container state layer color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.focused.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused container state layer color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.focused.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused container state layer opacity",
+    "token": "md.comp.button.outlined.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused outline color",
+    "token": "md.comp.button.outlined.focused.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused outline color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.focused.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused label color",
+    "token": "md.comp.button.outlined.focused.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused label color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.focused.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused label color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.focused.label-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused icon color",
+    "token": "md.comp.button.outlined.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused icon color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.focused.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Focused",
+    "element": null,
+    "name": "Button outlined focused icon color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.focused.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed container state layer color",
+    "token": "md.comp.button.outlined.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed container state layer color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed container state layer color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.pressed.state-layer.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed container state layer opacity",
+    "token": "md.comp.button.outlined.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed outline color",
+    "token": "md.comp.button.outlined.pressed.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed outline color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.pressed.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed label color",
+    "token": "md.comp.button.outlined.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed label color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed label color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.pressed.label-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed icon color",
+    "token": "md.comp.button.outlined.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed icon color - toggle (unselected)",
+    "token": "md.comp.button.outlined.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Outlined",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button outlined pressed icon color - toggle (selected)",
+    "token": "md.comp.button.outlined.selected.pressed.icon.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button text label color",
+    "token": "md.comp.button.text.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Enabled",
+    "element": null,
+    "name": "Button text icon color",
+    "token": "md.comp.button.text.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button text disabled container color",
+    "token": "md.comp.button.text.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button text disabled container opacity",
+    "token": "md.comp.button.text.disabled.container.opacity",
+    "value": "0.1",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button text disabled label color",
+    "token": "md.comp.button.text.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button text disabled label opacity",
+    "token": "md.comp.button.text.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button text disabled icon color",
+    "token": "md.comp.button.text.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Disabled",
+    "element": null,
+    "name": "Button text disabled icon opacity",
+    "token": "md.comp.button.text.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button text hovered state layer color",
+    "token": "md.comp.button.text.hovered.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button text hovered state layer opacity",
+    "token": "md.comp.button.text.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button text hovered label color",
+    "token": "md.comp.button.text.hovered.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Hovered",
+    "element": null,
+    "name": "Button text hovered icon color",
+    "token": "md.comp.button.text.hovered.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Focused",
+    "element": null,
+    "name": "Button text focused state layer color",
+    "token": "md.comp.button.text.focused.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Focused",
+    "element": null,
+    "name": "Button text focused state layer opacity",
+    "token": "md.comp.button.text.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Focused",
+    "element": null,
+    "name": "Button text focused label color",
+    "token": "md.comp.button.text.focused.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Focused",
+    "element": null,
+    "name": "Button text focused icon color",
+    "token": "md.comp.button.text.focused.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button text pressed state layer color",
+    "token": "md.comp.button.text.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button text pressed state layer opacity",
+    "token": "md.comp.button.text.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button text pressed label color",
+    "token": "md.comp.button.text.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Color - Text",
+    "state": "Pressed",
+    "element": null,
+    "name": "Button text pressed icon color",
+    "token": "md.comp.button.text.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall container height",
+    "token": "md.comp.button.xsmall.container.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall outline width",
+    "token": "md.comp.button.xsmall.outlined.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall label size",
+    "token": "md.comp.button.xsmall.label-text",
+    "value": "md.sys.typescale.label-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall icon size",
+    "token": "md.comp.button.xsmall.icon.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall shape round",
+    "token": "md.comp.button.xsmall.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall shape square",
+    "token": "md.comp.button.xsmall.container.shape.square",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall leading space",
+    "token": "md.comp.button.xsmall.leading-space",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall between icon label space",
+    "token": "md.comp.button.xsmall.icon-label-space",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall trailing space",
+    "token": "md.comp.button.xsmall.trailing-space",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall shape pressed morph",
+    "token": "md.comp.button.xsmall.pressed.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall shape spring animation damping",
+    "token": "md.comp.button.xsmall.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall shape spring animation stiffness",
+    "token": "md.comp.button.xsmall.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall selected container shape round",
+    "token": "md.comp.button.xsmall.selected.container.shape.round",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xsmall",
+    "state": null,
+    "element": null,
+    "name": "Button xsmall selected container shape square",
+    "token": "md.comp.button.xsmall.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small container height",
+    "token": "md.comp.button.small.container.height",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small outline width",
+    "token": "md.comp.button.small.outlined.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small label size",
+    "token": "md.comp.button.small.label-text",
+    "value": "md.sys.typescale.label-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small icon size",
+    "token": "md.comp.button.small.icon.size",
+    "value": "20dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small shape round",
+    "token": "md.comp.button.small.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small shape square",
+    "token": "md.comp.button.small.container.shape.square",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small leading space",
+    "token": "md.comp.button.small.leading-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small between icon label space",
+    "token": "md.comp.button.small.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small trailing space",
+    "token": "md.comp.button.small.trailing-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small shape pressed morph",
+    "token": "md.comp.button.small.pressed.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small shape spring animation damping",
+    "token": "md.comp.button.small.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small shape spring animation stiffness",
+    "token": "md.comp.button.small.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small selected container shape round",
+    "token": "md.comp.button.small.selected.container.shape.round",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Small",
+    "state": null,
+    "element": null,
+    "name": "Button small selected container shape square",
+    "token": "md.comp.button.small.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium container height",
+    "token": "md.comp.button.medium.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium outline width",
+    "token": "md.comp.button.medium.outlined.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium label size",
+    "token": "md.comp.button.medium.label-text",
+    "value": "md.sys.typescale.title-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium icon size",
+    "token": "md.comp.button.medium.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium shape round",
+    "token": "md.comp.button.medium.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium shape square",
+    "token": "md.comp.button.medium.container.shape.square",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium leading space",
+    "token": "md.comp.button.medium.leading-space",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium between icon label space",
+    "token": "md.comp.button.medium.icon-label-space",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium trailing space",
+    "token": "md.comp.button.medium.trailing-space",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium shape pressed morph",
+    "token": "md.comp.button.medium.pressed.container.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium shape spring animation damping",
+    "token": "md.comp.button.medium.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium shape spring animation stiffness",
+    "token": "md.comp.button.medium.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium selected container shape round",
+    "token": "md.comp.button.medium.selected.container.shape.round",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Medium",
+    "state": null,
+    "element": null,
+    "name": "Button medium selected container shape square",
+    "token": "md.comp.button.medium.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large container height",
+    "token": "md.comp.button.large.container.height",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large outline width",
+    "token": "md.comp.button.large.outlined.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large label size",
+    "token": "md.comp.button.large.label-text",
+    "value": "md.sys.typescale.headline-small",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large icon size",
+    "token": "md.comp.button.large.icon.size",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large shape round",
+    "token": "md.comp.button.large.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large shape square",
+    "token": "md.comp.button.large.container.shape.square",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large leading space",
+    "token": "md.comp.button.large.leading-space",
+    "value": "md.sys.measurement.space600",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large between icon label space",
+    "token": "md.comp.button.large.icon-label-space",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large trailing space",
+    "token": "md.comp.button.large.trailing-space",
+    "value": "md.sys.measurement.space600",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large shape pressed morph",
+    "token": "md.comp.button.large.pressed.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large shape spring animation damping",
+    "token": "md.comp.button.large.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large shape spring animation stiffness",
+    "token": "md.comp.button.large.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large selected container shape round",
+    "token": "md.comp.button.large.selected.container.shape.round",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Large",
+    "state": null,
+    "element": null,
+    "name": "Button large selected container shape square",
+    "token": "md.comp.button.large.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge container height",
+    "token": "md.comp.button.xlarge.container.height",
+    "value": "136dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge outline width",
+    "token": "md.comp.button.xlarge.outlined.outline.width",
+    "value": "3dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge label size",
+    "token": "md.comp.button.xlarge.label-text",
+    "value": "md.sys.typescale.headline-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge icon size",
+    "token": "md.comp.button.xlarge.icon.size",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge shape round",
+    "token": "md.comp.button.xlarge.container.shape.round",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge shape square",
+    "token": "md.comp.button.xlarge.container.shape.square",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge leading space",
+    "token": "md.comp.button.xlarge.leading-space",
+    "value": "md.sys.measurement.space800",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge between icon label space",
+    "token": "md.comp.button.xlarge.icon-label-space",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge trailing space",
+    "token": "md.comp.button.xlarge.trailing-space",
+    "value": "md.sys.measurement.space800",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge shape pressed morph",
+    "token": "md.comp.button.xlarge.pressed.container.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge shape spring animation damping",
+    "token": "md.comp.button.xlarge.pressed.container.corner-size.motion.spring.damping",
+    "value": "md.sys.motion.spring.fast.spatial.damping",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge shape spring animation stiffness",
+    "token": "md.comp.button.xlarge.pressed.container.corner-size.motion.spring.stiffness",
+    "value": "md.sys.motion.spring.fast.spatial.stiffness",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge selected container shape round",
+    "token": "md.comp.button.xlarge.selected.container.shape.round",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Size - Xlarge",
+    "state": null,
+    "element": null,
+    "name": "Button xlarge selected container shape square",
+    "token": "md.comp.button.xlarge.selected.container.shape.square",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated button container shape",
+    "token": "md.comp.elevated-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated button container height",
+    "token": "md.comp.elevated-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated button container elevation",
+    "token": "md.comp.elevated-button.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated button container shadow color",
+    "token": "md.comp.elevated-button.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated button container color",
+    "token": "md.comp.elevated-button.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Elevated button container surface tint layer color",
+    "token": "md.comp.elevated-button.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Elevated button label font",
+    "token": "md.comp.elevated-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Elevated button label line height",
+    "token": "md.comp.elevated-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Elevated button label size",
+    "token": "md.comp.elevated-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Elevated button label weight",
+    "token": "md.comp.elevated-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Elevated button label tracking",
+    "token": "md.comp.elevated-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Label text type style",
+    "token": "md.comp.elevated-button.label-text.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Elevated button label color",
+    "token": "md.comp.elevated-button.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Elevated button with icon icon size",
+    "token": "md.comp.elevated-button.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Elevated button with icon icon color",
+    "token": "md.comp.elevated-button.with-icon.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Elevated button disabled container color",
+    "token": "md.comp.elevated-button.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Elevated button disabled container opacity",
+    "token": "md.comp.elevated-button.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Elevated button disabled container elevation",
+    "token": "md.comp.elevated-button.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Elevated button disabled label color",
+    "token": "md.comp.elevated-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Elevated button disabled label opacity",
+    "token": "md.comp.elevated-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Elevated button with icon disabled icon color",
+    "token": "md.comp.elevated-button.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Elevated button with icon disabled icon opacity",
+    "token": "md.comp.elevated-button.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Elevated button hover container elevation",
+    "token": "md.comp.elevated-button.hover.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Elevated button hover label color",
+    "token": "md.comp.elevated-button.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Elevated button hover state layer color",
+    "token": "md.comp.elevated-button.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Elevated button hover state layer opacity",
+    "token": "md.comp.elevated-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Elevated button with icon hover icon color",
+    "token": "md.comp.elevated-button.with-icon.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Elevated button focus indicator color",
+    "token": "md.comp.elevated-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Elevated button focus indicator thickness",
+    "token": "md.comp.elevated-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Elevated button focus indicator offset",
+    "token": "md.comp.elevated-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Elevated button focus container elevation",
+    "token": "md.comp.elevated-button.focus.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Elevated button focus label color",
+    "token": "md.comp.elevated-button.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Elevated button focus state layer color",
+    "token": "md.comp.elevated-button.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Elevated button focus state layer opacity",
+    "token": "md.comp.elevated-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Elevated button with icon focus icon color",
+    "token": "md.comp.elevated-button.with-icon.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Elevated button pressed container elevation",
+    "token": "md.comp.elevated-button.pressed.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Elevated button pressed label color",
+    "token": "md.comp.elevated-button.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Elevated button pressed state layer color",
+    "token": "md.comp.elevated-button.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Elevated button pressed state layer opacity",
+    "token": "md.comp.elevated-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Elevated",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Elevated button with icon pressed icon color",
+    "token": "md.comp.elevated-button.with-icon.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled button container shape",
+    "token": "md.comp.filled-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled button container height",
+    "token": "md.comp.filled-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled button container elevation",
+    "token": "md.comp.filled-button.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled button container shadow color",
+    "token": "md.comp.filled-button.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled button container color",
+    "token": "md.comp.filled-button.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled button label font",
+    "token": "md.comp.filled-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled button label line height",
+    "token": "md.comp.filled-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled button label size",
+    "token": "md.comp.filled-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled button label weight",
+    "token": "md.comp.filled-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled button label tracking",
+    "token": "md.comp.filled-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Label text type style",
+    "token": "md.comp.filled-button.label-text.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled button label color",
+    "token": "md.comp.filled-button.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled button with icon icon size",
+    "token": "md.comp.filled-button.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled button with icon icon color",
+    "token": "md.comp.filled-button.with-icon.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled button disabled container elevation",
+    "token": "md.comp.filled-button.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled button disabled container color",
+    "token": "md.comp.filled-button.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled button disabled container opacity",
+    "token": "md.comp.filled-button.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filled button disabled label color",
+    "token": "md.comp.filled-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filled button disabled label opacity",
+    "token": "md.comp.filled-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled button with icon disabled icon color",
+    "token": "md.comp.filled-button.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled button with icon disabled icon opacity",
+    "token": "md.comp.filled-button.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Filled button hover container elevation",
+    "token": "md.comp.filled-button.hover.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Filled button hover label color",
+    "token": "md.comp.filled-button.hover.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled button hover state layer color",
+    "token": "md.comp.filled-button.hover.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled button hover state layer opacity",
+    "token": "md.comp.filled-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled button with icon hover icon color",
+    "token": "md.comp.filled-button.with-icon.hover.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled button focus indicator color",
+    "token": "md.comp.filled-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled button focus indicator thickness",
+    "token": "md.comp.filled-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled button focus indicator offset",
+    "token": "md.comp.filled-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filled button focus container elevation",
+    "token": "md.comp.filled-button.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Filled button focus label color",
+    "token": "md.comp.filled-button.focus.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled button focus state layer color",
+    "token": "md.comp.filled-button.focus.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled button focus state layer opacity",
+    "token": "md.comp.filled-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled button with icon focus icon color",
+    "token": "md.comp.filled-button.with-icon.focus.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Filled button pressed container elevation",
+    "token": "md.comp.filled-button.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Filled button pressed label color",
+    "token": "md.comp.filled-button.pressed.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled button pressed state layer color",
+    "token": "md.comp.filled-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled button pressed state layer opacity",
+    "token": "md.comp.filled-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled button with icon pressed icon color",
+    "token": "md.comp.filled-button.with-icon.pressed.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Filled button dragged container elevation",
+    "token": "md.comp.filled-button.dragged.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Filled button dragged label color",
+    "token": "md.comp.filled-button.dragged.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filled button dragged state layer color",
+    "token": "md.comp.filled-button.dragged.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filled button dragged state layer opacity",
+    "token": "md.comp.filled-button.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Filled",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filled button with icon dragged icon color",
+    "token": "md.comp.filled-button.with-icon.dragged.icon.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal button container color",
+    "token": "md.comp.filled-tonal-button.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal button container shadow color",
+    "token": "md.comp.filled-tonal-button.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal button container elevation",
+    "token": "md.comp.filled-tonal-button.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal button container height",
+    "token": "md.comp.filled-tonal-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filled tonal button container shape",
+    "token": "md.comp.filled-tonal-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text color",
+    "token": "md.comp.filled-tonal-button.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text font",
+    "token": "md.comp.filled-tonal-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text line height",
+    "token": "md.comp.filled-tonal-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text size",
+    "token": "md.comp.filled-tonal-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text tracking",
+    "token": "md.comp.filled-tonal-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text weight",
+    "token": "md.comp.filled-tonal-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filled tonal button label text type",
+    "token": "md.comp.filled-tonal-button.label-text.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled tonal button icon color",
+    "token": "md.comp.filled-tonal-button.with-icon.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filled tonal button icon size",
+    "token": "md.comp.filled-tonal-button.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled tonal button disabled container color",
+    "token": "md.comp.filled-tonal-button.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled tonal button disabled container elevation",
+    "token": "md.comp.filled-tonal-button.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filled tonal button disabled container opacity",
+    "token": "md.comp.filled-tonal-button.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filled tonal button disabled label text color",
+    "token": "md.comp.filled-tonal-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filled tonal button disabled label text opacity",
+    "token": "md.comp.filled-tonal-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled tonal button disabled icon color",
+    "token": "md.comp.filled-tonal-button.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filled tonal button disabled icon opacity",
+    "token": "md.comp.filled-tonal-button.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Filled tonal button hover container elevation",
+    "token": "md.comp.filled-tonal-button.hover.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Filled tonal button hover label text color",
+    "token": "md.comp.filled-tonal-button.hover.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled tonal button hover state layer color",
+    "token": "md.comp.filled-tonal-button.hover.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filled tonal button hover state layer opacity",
+    "token": "md.comp.filled-tonal-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filled tonal button hover icon color",
+    "token": "md.comp.filled-tonal-button.with-icon.hover.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled tonal button focus indicator color",
+    "token": "md.comp.filled-tonal-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled tonal button focus indicator thickness",
+    "token": "md.comp.filled-tonal-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filled tonal button focus indicator offset",
+    "token": "md.comp.filled-tonal-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filled tonal button focus container elevation",
+    "token": "md.comp.filled-tonal-button.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Filled tonal button focus label text color",
+    "token": "md.comp.filled-tonal-button.focus.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled tonal button focus state layer color",
+    "token": "md.comp.filled-tonal-button.focus.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filled tonal button focus state layer opacity",
+    "token": "md.comp.filled-tonal-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filled tonal button focus icon color",
+    "token": "md.comp.filled-tonal-button.with-icon.focus.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Filled tonal button pressed container elevation",
+    "token": "md.comp.filled-tonal-button.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Filled tonal button pressed label text color",
+    "token": "md.comp.filled-tonal-button.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled tonal button pressed state layer color",
+    "token": "md.comp.filled-tonal-button.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filled tonal button pressed state layer opacity",
+    "token": "md.comp.filled-tonal-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Tonal",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filled tonal button pressed icon color",
+    "token": "md.comp.filled-tonal-button.with-icon.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined button container shape",
+    "token": "md.comp.outlined-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined button container height",
+    "token": "md.comp.outlined-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Outlined button container elevation",
+    "token": "md.comp.outlined-button.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined button outline color",
+    "token": "md.comp.outlined-button.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Outline",
+    "name": "Outlined button outline width",
+    "token": "md.comp.outlined-button.outline.width",
+    "value": "1dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined button label font",
+    "token": "md.comp.outlined-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined button label line height",
+    "token": "md.comp.outlined-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined button label size",
+    "token": "md.comp.outlined-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined button label weight",
+    "token": "md.comp.outlined-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined button label tracking",
+    "token": "md.comp.outlined-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Type style",
+    "token": "md.comp.outlined-button.label-text.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Outlined button label color",
+    "token": "md.comp.outlined-button.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined button with icon icon size",
+    "token": "md.comp.outlined-button.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Outlined button with icon icon color",
+    "token": "md.comp.outlined-button.with-icon.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Outlined button disabled label color",
+    "token": "md.comp.outlined-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Outlined button disabled label opacity",
+    "token": "md.comp.outlined-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Outlined button with icon disabled icon color",
+    "token": "md.comp.outlined-button.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Outlined button with icon disabled icon opacity",
+    "token": "md.comp.outlined-button.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined button disabled outline color",
+    "token": "md.comp.outlined-button.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Disabled",
+    "element": "Outline",
+    "name": "Outlined button disabled outline opacity",
+    "token": "md.comp.outlined-button.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Outlined button hover label color",
+    "token": "md.comp.outlined-button.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined button hover state layer color",
+    "token": "md.comp.outlined-button.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Outlined button hover state layer opacity",
+    "token": "md.comp.outlined-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Outlined button with icon hover icon color",
+    "token": "md.comp.outlined-button.with-icon.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Hovered",
+    "element": "Outline",
+    "name": "Outlined button hover outline color",
+    "token": "md.comp.outlined-button.hover.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined button focus indicator color",
+    "token": "md.comp.outlined-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined button focus indicator thickness",
+    "token": "md.comp.outlined-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Outlined button focus indicator offset",
+    "token": "md.comp.outlined-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Outlined button focus label color",
+    "token": "md.comp.outlined-button.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined button focus state layer color",
+    "token": "md.comp.outlined-button.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Outlined button focus state layer opacity",
+    "token": "md.comp.outlined-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Outlined button with icon focus icon color",
+    "token": "md.comp.outlined-button.with-icon.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Focused",
+    "element": "Outline",
+    "name": "Outlined button focus outline color",
+    "token": "md.comp.outlined-button.focus.outline.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Outlined button pressed label color",
+    "token": "md.comp.outlined-button.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined button pressed state layer color",
+    "token": "md.comp.outlined-button.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Outlined button pressed state layer opacity",
+    "token": "md.comp.outlined-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Outlined button with icon pressed icon color",
+    "token": "md.comp.outlined-button.with-icon.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button – Outlined",
+    "state": "Pressed (ripple)",
+    "element": "Outline",
+    "name": "Outlined button pressed outline color",
+    "token": "md.comp.outlined-button.pressed.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Text button container shape",
+    "token": "md.comp.text-button.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Text button container height",
+    "token": "md.comp.text-button.container.height",
+    "value": "40dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Text button container elevation",
+    "token": "md.comp.text-button.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Text button label font",
+    "token": "md.comp.text-button.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Text button label line height",
+    "token": "md.comp.text-button.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Text button label size",
+    "token": "md.comp.text-button.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Text button label weight",
+    "token": "md.comp.text-button.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Text button label tracking",
+    "token": "md.comp.text-button.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Type style",
+    "token": "md.comp.text-button.label-text.type",
+    "value": "Aa",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Text button label color",
+    "token": "md.comp.text-button.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Text button with icon icon size",
+    "token": "md.comp.text-button.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Text button with icon icon color",
+    "token": "md.comp.text-button.with-icon.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Text button disabled label color",
+    "token": "md.comp.text-button.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Text button disabled label opacity",
+    "token": "md.comp.text-button.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Text button with icon disabled icon color",
+    "token": "md.comp.text-button.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Text button with icon disabled icon opacity",
+    "token": "md.comp.text-button.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Text button hover label color",
+    "token": "md.comp.text-button.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Text button hover state layer color",
+    "token": "md.comp.text-button.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Text button hover state layer opacity",
+    "token": "md.comp.text-button.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Text button with icon hover icon color",
+    "token": "md.comp.text-button.with-icon.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Text button focus indicator color",
+    "token": "md.comp.text-button.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Text button focus indicator thickness",
+    "token": "md.comp.text-button.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Text button focus indicator offset",
+    "token": "md.comp.text-button.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Text button focus label color",
+    "token": "md.comp.text-button.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Text button focus state layer color",
+    "token": "md.comp.text-button.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Text button focus state layer opacity",
+    "token": "md.comp.text-button.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Text button with icon focus icon color",
+    "token": "md.comp.text-button.with-icon.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Text button pressed label color",
+    "token": "md.comp.text-button.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Text button pressed state layer color",
+    "token": "md.comp.text-button.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Text button pressed state layer opacity",
+    "token": "md.comp.text-button.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": true
+  },
+  {
+    "set": "Button - Text",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Text button with icon pressed icon color",
+    "token": "md.comp.text-button.with-icon.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": true
+  }
+]

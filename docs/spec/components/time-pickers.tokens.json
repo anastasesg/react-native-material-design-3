@@ -1,0 +1,2072 @@
+[
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal padding",
+    "token": "md.comp.time-pickers.padding.horizontal",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers vertical padding",
+    "token": "md.comp.time-pickers.padding.vertical",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal dial horizontal padding",
+    "token": "md.comp.time-pickers.dial.horizontal.padding.horizontal",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal dial vertical padding",
+    "token": "md.comp.time-pickers.dial.horizontal.padding.vertical",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial vertical gap",
+    "token": "md.comp.time-pickers.dial.gap.vertical",
+    "value": "md.sys.measurement.space150",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal dial vertical gap",
+    "token": "md.comp.time-pickers.dial.horizontal.gap.vertical",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal dial horizontal gap",
+    "token": "md.comp.time-pickers.dial.horizontal.gap.horizontal",
+    "value": "52dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers fields periods gap",
+    "token": "md.comp.time-pickers.gap.fields-periods",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal dial fields periods gap",
+    "token": "md.comp.time-pickers.dial.horizontal.gap.fields-periods",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector gap",
+    "token": "md.comp.time-pickers.period-selector.gap",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers horizontal dial period selector gap",
+    "token": "md.comp.time-pickers.dial.horizontal.period-selector.gap",
+    "value": "md.sys.measurement.space200",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers actions gap",
+    "token": "md.comp.time-pickers.gap.actions",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers inline periods input toggle gap",
+    "token": "md.comp.time-pickers.inline.gap.periods-input-toggle",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal container color",
+    "token": "md.comp.time-pickers.modal.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal container shape",
+    "token": "md.comp.time-pickers.modal.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers separator color",
+    "token": "md.comp.time-pickers.separator.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers separator width",
+    "token": "md.comp.time-pickers.separator.width",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers separator label text type",
+    "token": "md.comp.time-pickers.separator.label-text.type",
+    "value": "md.sys.typescale.emphasized.display-large",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector unselected container color",
+    "token": "md.comp.time-pickers.period-selector.unselected.container.color",
+    "value": "md.sys.color.surface-container-lowest",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector selected container color",
+    "token": "md.comp.time-pickers.period-selector.selected.container.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector unselected label text color",
+    "token": "md.comp.time-pickers.period-selector.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector selected label text color",
+    "token": "md.comp.time-pickers.period-selector.selected.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector unselected label text type",
+    "token": "md.comp.time-pickers.period-selector.unselected.label-text.type",
+    "value": "md.sys.typescale.title-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers period selector selected label text type",
+    "token": "md.comp.time-pickers.period-selector.selected.label-text.type",
+    "value": "md.sys.typescale.emphasized.title-medium",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal period selector unselected shape",
+    "token": "md.comp.time-pickers.modal.period-selector.unselected.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal period selector selected shape",
+    "token": "md.comp.time-pickers.modal.period-selector.selected.shape",
+    "value": "md.sys.shape.corner.large",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal period selector width",
+    "token": "md.comp.time-pickers.modal.period-selector.width",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal period selector unselected state layer color",
+    "token": "md.comp.time-pickers.modal.period-selector.unselected.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers modal period selector selected state layer color",
+    "token": "md.comp.time-pickers.modal.period-selector.selected.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers inline period selector width",
+    "token": "md.comp.time-pickers.inline.period-selector.width",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers inline period selector selected shape",
+    "token": "md.comp.time-pickers.inline.period-selector.selected.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial horizontal period selector width",
+    "token": "md.comp.time-pickers.dial.horizontal.period-selector.width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial horizontal period selector selected shape",
+    "token": "md.comp.time-pickers.dial.horizontal.period-selector.selected.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers scroll field container height",
+    "token": "md.comp.time-pickers.scroll-field.container.height",
+    "value": "120dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers scroll field container width",
+    "token": "md.comp.time-pickers.scroll-field.container.width",
+    "value": "100dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers inline scroll field items gap",
+    "token": "md.comp.time-pickers.inline.scroll-field.items.gap",
+    "value": "md.sys.measurement.space300",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers vertical dial 24 hour scroll field container width",
+    "token": "md.comp.time-pickers.dial.vertical.scroll-field.container.width",
+    "value": "132dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial face container size",
+    "token": "md.comp.time-pickers.dial.face.container.size",
+    "value": "256dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial face container color",
+    "token": "md.comp.time-pickers.dial.face.container.color",
+    "value": "md.sys.color.surface-container-lowest",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial hour unselected label text color",
+    "token": "md.comp.time-pickers.dial.hour.unselected.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial hour selected label text color",
+    "token": "md.comp.time-pickers.dial.hour.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial hour label text type",
+    "token": "md.comp.time-pickers.dial.hour.label-text.type",
+    "value": "md.sys.typescale.body-large",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector handle container size",
+    "token": "md.comp.time-pickers.dial.selector.handle.container.size",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector center container size",
+    "token": "md.comp.time-pickers.dial.selector.center.container.size",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector track width",
+    "token": "md.comp.time-pickers.dial.selector.track.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector handle container color",
+    "token": "md.comp.time-pickers.dial.selector.handle.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector center container color",
+    "token": "md.comp.time-pickers.dial.selector.center.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector track color",
+    "token": "md.comp.time-pickers.dial.selector.track.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector transition",
+    "token": "md.comp.time-pickers.dial.selector.transition",
+    "value": "md.sys.motion.spring.fast.spatial",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Enabled",
+    "element": null,
+    "name": "Time pickers dial selector selected state layer color",
+    "token": "md.comp.time-pickers.dial.selector.selected.state-layer.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Hovered",
+    "element": null,
+    "name": "Time pickers hovered state layer opacity",
+    "token": "md.comp.time-pickers.hovered.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Focused",
+    "element": null,
+    "name": "Time pickers focused state layer opacity",
+    "token": "md.comp.time-pickers.focused.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Focused",
+    "element": null,
+    "name": "Time pickers focused indicator color",
+    "token": "md.comp.time-pickers.focused.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Focused",
+    "element": null,
+    "name": "Time pickers focused indicator thickness",
+    "token": "md.comp.time-pickers.focused.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Focused",
+    "element": null,
+    "name": "Time pickers focused indicator outline offset",
+    "token": "md.comp.time-pickers.focused.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Time pickers",
+    "state": "Pressed",
+    "element": null,
+    "name": "Time pickers pressed state layer opacity",
+    "token": "md.comp.time-pickers.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input container color",
+    "token": "md.comp.time-input.container.color",
+    "value": "md.sys.color.surface-container-high",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input container elevation",
+    "token": "md.comp.time-input.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input surface tint layer color",
+    "token": "md.comp.time-input.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input container shape",
+    "token": "md.comp.time-input.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input time input field container color",
+    "token": "md.comp.time-input.time-input-field.container.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input time input field container shape",
+    "token": "md.comp.time-input.time-input-field.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input period selector selected container color",
+    "token": "md.comp.time-input.period-selector.selected.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input period selector container shape",
+    "token": "md.comp.time-input.period-selector.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input period selector outline color",
+    "token": "md.comp.time-input.period-selector.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input period selector outline width",
+    "token": "md.comp.time-input.period-selector.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input time input field container width",
+    "token": "md.comp.time-input.time-input-field.container.width",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input time input field container height",
+    "token": "md.comp.time-input.time-input-field.container.height",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input period selector container width",
+    "token": "md.comp.time-input.period-selector.container.width",
+    "value": "52dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time input period selector container height",
+    "token": "md.comp.time-input.period-selector.container.height",
+    "value": "72dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text color",
+    "token": "md.comp.time-input.time-input-field.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text font",
+    "token": "md.comp.time-input.time-input-field.label-text.font",
+    "value": "md.sys.typescale.display-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text line height",
+    "token": "md.comp.time-input.time-input-field.label-text.line-height",
+    "value": "md.sys.typescale.display-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text size",
+    "token": "md.comp.time-input.time-input-field.label-text.size",
+    "value": "md.sys.typescale.display-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text weight",
+    "token": "md.comp.time-input.time-input-field.label-text.weight",
+    "value": "md.sys.typescale.display-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text tracking",
+    "token": "md.comp.time-input.time-input-field.label-text.tracking",
+    "value": "md.sys.typescale.display-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input time input field label text type",
+    "token": "md.comp.time-input.time-input-field.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector selected label text color",
+    "token": "md.comp.time-input.period-selector.selected.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector unselected label text color",
+    "token": "md.comp.time-input.period-selector.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector label text font",
+    "token": "md.comp.time-input.period-selector.label-text.font",
+    "value": "md.sys.typescale.title-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector label text line height",
+    "token": "md.comp.time-input.period-selector.label-text.line-height",
+    "value": "md.sys.typescale.title-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector label text size",
+    "token": "md.comp.time-input.period-selector.label-text.size",
+    "value": "md.sys.typescale.title-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector label text weight",
+    "token": "md.comp.time-input.period-selector.label-text.weight",
+    "value": "md.sys.typescale.title-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time input period selector label text tracking",
+    "token": "md.comp.time-input.period-selector.label-text.tracking",
+    "value": "md.sys.typescale.title-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Type style",
+    "token": "md.comp.time-input.period-selector.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline color",
+    "token": "md.comp.time-input.headline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline font",
+    "token": "md.comp.time-input.headline.font",
+    "value": "md.sys.typescale.label-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline line height",
+    "token": "md.comp.time-input.headline.line-height",
+    "value": "md.sys.typescale.label-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline size",
+    "token": "md.comp.time-input.headline.size",
+    "value": "md.sys.typescale.label-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline weight",
+    "token": "md.comp.time-input.headline.weight",
+    "value": "md.sys.typescale.label-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline tracking",
+    "token": "md.comp.time-input.headline.tracking",
+    "value": "md.sys.typescale.label-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time input headline type",
+    "token": "md.comp.time-input.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Time input time input field supporting text color",
+    "token": "md.comp.time-input.time-input-field.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Time input time input field supporting text font",
+    "token": "md.comp.time-input.time-input-field.supporting-text.font",
+    "value": "md.sys.typescale.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Time input time input field supporting text line height",
+    "token": "md.comp.time-input.time-input-field.supporting-text.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Time input time input field supporting text size",
+    "token": "md.comp.time-input.time-input-field.supporting-text.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Time input time input field supporting text weight",
+    "token": "md.comp.time-input.time-input-field.supporting-text.weight",
+    "value": "md.sys.typescale.body-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Time input time input field supporting text tracking",
+    "token": "md.comp.time-input.time-input-field.supporting-text.tracking",
+    "value": "md.sys.typescale.body-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Type style",
+    "token": "md.comp.time-input.time-input-field.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time input time input field separator color",
+    "token": "md.comp.time-input.time-input-field.separator.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time input time input field separator font",
+    "token": "md.comp.time-input.time-input-field.separator.font",
+    "value": "md.sys.typescale.display-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time input time input field separator line height",
+    "token": "md.comp.time-input.time-input-field.separator.line-height",
+    "value": "md.sys.typescale.display-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time input time input field separator size",
+    "token": "md.comp.time-input.time-input-field.separator.size",
+    "value": "md.sys.typescale.display-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time input time input field separator weight",
+    "token": "md.comp.time-input.time-input-field.separator.weight",
+    "value": "md.sys.typescale.display-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time input time input field separator tracking",
+    "token": "md.comp.time-input.time-input-field.separator.tracking",
+    "value": "md.sys.typescale.display-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Type style",
+    "token": "md.comp.time-input.time-input-field.separator.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time input time input field hover label text color",
+    "token": "md.comp.time-input.time-input-field.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time input period selector selected hover label text color",
+    "token": "md.comp.time-input.period-selector.selected.hover.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time input period selector unselected hover label text color",
+    "token": "md.comp.time-input.period-selector.unselected.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time input time input field hover state layer color",
+    "token": "md.comp.time-input.time-input-field.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time input time input field hover state layer opacity",
+    "token": "md.comp.time-input.time-input-field.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time input period selector selected hover state layer color",
+    "token": "md.comp.time-input.period-selector.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time input period selector unselected hover state layer color",
+    "token": "md.comp.time-input.period-selector.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time input period selector hover state layer opacity",
+    "token": "md.comp.time-input.period-selector.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Time input focus indicator color",
+    "token": "md.comp.time-input.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Time input focus indicator thickness",
+    "token": "md.comp.time-input.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Time input focus indicator offset",
+    "token": "md.comp.time-input.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Time input time input field focus container color",
+    "token": "md.comp.time-input.time-input-field.focus.container.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Time input time input field focus outline color",
+    "token": "md.comp.time-input.time-input-field.focus.outline.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Time input time input field focus outline width",
+    "token": "md.comp.time-input.time-input-field.focus.outline.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time input time input field focus label text color",
+    "token": "md.comp.time-input.time-input-field.focus.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time input period selector selected focus label text color",
+    "token": "md.comp.time-input.period-selector.selected.focus.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time input period selector unselected focus label text color",
+    "token": "md.comp.time-input.period-selector.unselected.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time input period selector selected focus state layer color",
+    "token": "md.comp.time-input.period-selector.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time input period selector unselected focus state layer color",
+    "token": "md.comp.time-input.period-selector.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time input period selector focus state layer opacity",
+    "token": "md.comp.time-input.period-selector.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Time input period selector selected pressed label text color",
+    "token": "md.comp.time-input.period-selector.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Time input period selector unselected pressed label text color",
+    "token": "md.comp.time-input.period-selector.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time input period selector selected pressed state layer color",
+    "token": "md.comp.time-input.period-selector.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time input period selector unselected pressed state layer color",
+    "token": "md.comp.time-input.period-selector.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time input period selector pressed state layer opacity",
+    "token": "md.comp.time-input.period-selector.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial color",
+    "token": "md.comp.time-picker.clock-dial.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial shape",
+    "token": "md.comp.time-picker.clock-dial.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker container color",
+    "token": "md.comp.time-picker.container.color",
+    "value": "md.sys.color.surface-container-high",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker container elevation",
+    "token": "md.comp.time-picker.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker surface tint layer color",
+    "token": "md.comp.time-picker.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker container shape",
+    "token": "md.comp.time-picker.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker time selector selected container color",
+    "token": "md.comp.time-picker.time-selector.selected.container.color",
+    "value": "md.sys.color.primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker time selector unselected container color",
+    "token": "md.comp.time-picker.time-selector.unselected.container.color",
+    "value": "md.sys.color.surface-container-highest",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker time selector container shape",
+    "token": "md.comp.time-picker.time-selector.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector selected container color",
+    "token": "md.comp.time-picker.period-selector.selected.container.color",
+    "value": "md.sys.color.tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector container shape",
+    "token": "md.comp.time-picker.period-selector.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector outline color",
+    "token": "md.comp.time-picker.period-selector.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector outline width",
+    "token": "md.comp.time-picker.period-selector.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial color ignore",
+    "token": "md.comp.time-picker.clock-dial.color.ignore",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial shape ignore",
+    "token": "md.comp.time-picker.clock-dial.shape.ignore",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector handle container color",
+    "token": "md.comp.time-picker.clock-dial.selector.handle.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector handle container shape",
+    "token": "md.comp.time-picker.clock-dial.selector.handle.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector center container color",
+    "token": "md.comp.time-picker.clock-dial.selector.center.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector center container shape",
+    "token": "md.comp.time-picker.clock-dial.selector.center.container.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector track container color",
+    "token": "md.comp.time-picker.clock-dial.selector.track.container.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker time selector container width",
+    "token": "md.comp.time-picker.time-selector.container.width",
+    "value": "96dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker time selector 24h vertical container width",
+    "token": "md.comp.time-picker.time-selector.24h-vertical.container.width",
+    "value": "114dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker time selector container height",
+    "token": "md.comp.time-picker.time-selector.container.height",
+    "value": "80dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector vertical container width",
+    "token": "md.comp.time-picker.period-selector.vertical.container.width",
+    "value": "52dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector vertical container height",
+    "token": "md.comp.time-picker.period-selector.vertical.container.height",
+    "value": "80dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector horizontal container width",
+    "token": "md.comp.time-picker.period-selector.horizontal.container.width",
+    "value": "216dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker period selector horizontal container height",
+    "token": "md.comp.time-picker.period-selector.horizontal.container.height",
+    "value": "38dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial container size",
+    "token": "md.comp.time-picker.clock-dial.container.size",
+    "value": "256dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector handle container size",
+    "token": "md.comp.time-picker.clock-dial.selector.handle.container.size",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector center container size",
+    "token": "md.comp.time-picker.clock-dial.selector.center.container.size",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Time picker clock dial selector track container width",
+    "token": "md.comp.time-picker.clock-dial.selector.track.container.width",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector selected label text color",
+    "token": "md.comp.time-picker.time-selector.selected.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector unselected label text color",
+    "token": "md.comp.time-picker.time-selector.unselected.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector label text font",
+    "token": "md.comp.time-picker.time-selector.label-text.font",
+    "value": "md.sys.typescale.display-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector label text line height",
+    "token": "md.comp.time-picker.time-selector.label-text.line-height",
+    "value": "md.sys.typescale.display-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector label text size",
+    "token": "md.comp.time-picker.time-selector.label-text.size",
+    "value": "md.sys.typescale.display-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector label text weight",
+    "token": "md.comp.time-picker.time-selector.label-text.weight",
+    "value": "md.sys.typescale.display-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector label text tracking",
+    "token": "md.comp.time-picker.time-selector.label-text.tracking",
+    "value": "md.sys.typescale.display-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker time selector label text type",
+    "token": "md.comp.time-picker.time-selector.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector selected label text color",
+    "token": "md.comp.time-picker.period-selector.selected.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector unselected label text color",
+    "token": "md.comp.time-picker.period-selector.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector label text font",
+    "token": "md.comp.time-picker.period-selector.label-text.font",
+    "value": "md.sys.typescale.title-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector label text line height",
+    "token": "md.comp.time-picker.period-selector.label-text.line-height",
+    "value": "md.sys.typescale.title-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector label text size",
+    "token": "md.comp.time-picker.period-selector.label-text.size",
+    "value": "md.sys.typescale.title-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector label text weight",
+    "token": "md.comp.time-picker.period-selector.label-text.weight",
+    "value": "md.sys.typescale.title-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector label text tracking",
+    "token": "md.comp.time-picker.period-selector.label-text.tracking",
+    "value": "md.sys.typescale.title-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker period selector label text type",
+    "token": "md.comp.time-picker.period-selector.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial selected label text color",
+    "token": "md.comp.time-picker.clock-dial.selected.label-text.color",
+    "value": "md.sys.color.on-primary",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial unselected label text color",
+    "token": "md.comp.time-picker.clock-dial.unselected.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial label text font",
+    "token": "md.comp.time-picker.clock-dial.label-text.font",
+    "value": "md.sys.typescale.body-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial label text line height",
+    "token": "md.comp.time-picker.clock-dial.label-text.line-height",
+    "value": "md.sys.typescale.body-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial label text size",
+    "token": "md.comp.time-picker.clock-dial.label-text.size",
+    "value": "md.sys.typescale.body-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial label text weight",
+    "token": "md.comp.time-picker.clock-dial.label-text.weight",
+    "value": "md.sys.typescale.body-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial label text tracking",
+    "token": "md.comp.time-picker.clock-dial.label-text.tracking",
+    "value": "md.sys.typescale.body-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Time picker clock dial label text type",
+    "token": "md.comp.time-picker.clock-dial.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline color",
+    "token": "md.comp.time-picker.headline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline font",
+    "token": "md.comp.time-picker.headline.font",
+    "value": "md.sys.typescale.label-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline line height",
+    "token": "md.comp.time-picker.headline.line-height",
+    "value": "md.sys.typescale.label-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline size",
+    "token": "md.comp.time-picker.headline.size",
+    "value": "md.sys.typescale.label-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline weight",
+    "token": "md.comp.time-picker.headline.weight",
+    "value": "md.sys.typescale.label-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline tracking",
+    "token": "md.comp.time-picker.headline.tracking",
+    "value": "md.sys.typescale.label-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Time picker headline type",
+    "token": "md.comp.time-picker.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator color",
+    "token": "md.comp.time-picker.time-selector.separator.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator font",
+    "token": "md.comp.time-picker.time-selector.separator.font",
+    "value": "md.sys.typescale.display-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator line height",
+    "token": "md.comp.time-picker.time-selector.separator.line-height",
+    "value": "md.sys.typescale.display-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator size",
+    "token": "md.comp.time-picker.time-selector.separator.size",
+    "value": "md.sys.typescale.display-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator weight",
+    "token": "md.comp.time-picker.time-selector.separator.weight",
+    "value": "md.sys.typescale.display-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator tracking",
+    "token": "md.comp.time-picker.time-selector.separator.tracking",
+    "value": "md.sys.typescale.display-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Enabled",
+    "element": "Separator",
+    "name": "Time picker time selector separator type",
+    "token": "md.comp.time-picker.time-selector.separator.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time picker time selector selected hover label text color",
+    "token": "md.comp.time-picker.time-selector.selected.hover.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time picker time selector unselected hover label text color",
+    "token": "md.comp.time-picker.time-selector.unselected.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time picker period selector selected hover label text color",
+    "token": "md.comp.time-picker.period-selector.selected.hover.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Time picker period selector unselected hover label text color",
+    "token": "md.comp.time-picker.period-selector.unselected.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time picker time selector selected hover state layer color",
+    "token": "md.comp.time-picker.time-selector.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time picker time selector unselected hover state layer color",
+    "token": "md.comp.time-picker.time-selector.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time picker time selector hover state layer opacity",
+    "token": "md.comp.time-picker.time-selector.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time picker period selector selected hover state layer color",
+    "token": "md.comp.time-picker.period-selector.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time picker period selector unselected hover state layer color",
+    "token": "md.comp.time-picker.period-selector.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Time picker period selector hover state layer opacity",
+    "token": "md.comp.time-picker.period-selector.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time picker time selector selected focus label text color",
+    "token": "md.comp.time-picker.time-selector.selected.focus.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time picker time selector unselected focus label text color",
+    "token": "md.comp.time-picker.time-selector.unselected.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time picker period selector selected focus label text color",
+    "token": "md.comp.time-picker.period-selector.selected.focus.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Time picker period selector unselected focus label text color",
+    "token": "md.comp.time-picker.period-selector.unselected.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time picker time selector selected focus state layer color",
+    "token": "md.comp.time-picker.time-selector.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time picker time selector unselected focus state layer color",
+    "token": "md.comp.time-picker.time-selector.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time picker time selector focus state layer opacity",
+    "token": "md.comp.time-picker.time-selector.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time picker period selector selected focus state layer color",
+    "token": "md.comp.time-picker.period-selector.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time picker period selector unselected focus state layer color",
+    "token": "md.comp.time-picker.period-selector.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Time picker period selector focus state layer opacity",
+    "token": "md.comp.time-picker.period-selector.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Time picker time selector selected pressed label text color",
+    "token": "md.comp.time-picker.time-selector.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Time picker time selector unselected pressed label text color",
+    "token": "md.comp.time-picker.time-selector.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Time picker period selector selected pressed label text color",
+    "token": "md.comp.time-picker.period-selector.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Time picker period selector unselected pressed label text color",
+    "token": "md.comp.time-picker.period-selector.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time picker time selector selected pressed state layer color",
+    "token": "md.comp.time-picker.time-selector.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-primary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time picker time selector unselected pressed state layer color",
+    "token": "md.comp.time-picker.time-selector.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time picker time selector pressed state layer opacity",
+    "token": "md.comp.time-picker.time-selector.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time picker period selector selected pressed state layer color",
+    "token": "md.comp.time-picker.period-selector.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-tertiary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time picker period selector unselected pressed state layer color",
+    "token": "md.comp.time-picker.period-selector.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Time picker - Dial",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Time picker period selector pressed state layer opacity",
+    "token": "md.comp.time-picker.period-selector.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  }
+]

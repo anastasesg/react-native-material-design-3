@@ -1,0 +1,119 @@
+[
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Badge color",
+    "token": "md.comp.badge.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Badge shape",
+    "token": "md.comp.badge.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Badge size",
+    "token": "md.comp.badge.size",
+    "value": "6dp",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Badge large color",
+    "token": "md.comp.badge.large.color",
+    "value": "md.sys.color.error",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Badge large shape",
+    "token": "md.comp.badge.large.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Badge large size",
+    "token": "md.comp.badge.large.size",
+    "value": "16dp",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text color",
+    "token": "md.comp.badge.large.label-text.color",
+    "value": "md.sys.color.on-error",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text font",
+    "token": "md.comp.badge.large.label-text.font",
+    "value": "md.sys.typescale.label-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text line height",
+    "token": "md.comp.badge.large.label-text.line-height",
+    "value": "md.sys.typescale.label-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text size",
+    "token": "md.comp.badge.large.label-text.size",
+    "value": "md.sys.typescale.label-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text tracking",
+    "token": "md.comp.badge.large.label-text.tracking",
+    "value": "md.sys.typescale.label-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text weight",
+    "token": "md.comp.badge.large.label-text.weight",
+    "value": "md.sys.typescale.label-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Badges",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Badge large label text type",
+    "token": "md.comp.badge.large.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  }
+]

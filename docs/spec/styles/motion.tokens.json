@@ -1,0 +1,848 @@
+[
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast spatial damping",
+    "token": "md.sys.motion.spring.fast.spatial.damping",
+    "value": "0.9",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast spatial stiffness",
+    "token": "md.sys.motion.spring.fast.spatial.stiffness",
+    "value": "1400",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast effects damping",
+    "token": "md.sys.motion.spring.fast.effects.damping",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast effects stiffness",
+    "token": "md.sys.motion.spring.fast.effects.stiffness",
+    "value": "3800",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default spatial damping",
+    "token": "md.sys.motion.spring.default.spatial.damping",
+    "value": "0.9",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default spatial stiffness",
+    "token": "md.sys.motion.spring.default.spatial.stiffness",
+    "value": "700",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default effects damping",
+    "token": "md.sys.motion.spring.default.effects.damping",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default effects stiffness",
+    "token": "md.sys.motion.spring.default.effects.stiffness",
+    "value": "1600",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow spatial damping",
+    "token": "md.sys.motion.spring.slow.spatial.damping",
+    "value": "0.9",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow spatial stiffness",
+    "token": "md.sys.motion.spring.slow.spatial.stiffness",
+    "value": "300",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow effects damping",
+    "token": "md.sys.motion.spring.slow.effects.damping",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow effects stiffness",
+    "token": "md.sys.motion.spring.slow.effects.stiffness",
+    "value": "800",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Emphasized",
+    "token": "md.sys.motion.easing.emphasized",
+    "value": "M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Emphasized accelerate",
+    "token": "md.sys.motion.easing.emphasized.accelerate",
+    "value": ".3, 0, .8, .15",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Emphasized decelerate",
+    "token": "md.sys.motion.easing.emphasized.decelerate",
+    "value": ".05, .7, .1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Standard",
+    "token": "md.sys.motion.easing.standard",
+    "value": ".2, 0, 0, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Standard accelerate",
+    "token": "md.sys.motion.easing.standard.accelerate",
+    "value": ".3, 0, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Standard decelerate",
+    "token": "md.sys.motion.easing.standard.decelerate",
+    "value": "0, 0, 0, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Legacy",
+    "token": "md.sys.motion.easing.legacy",
+    "value": ".4, 0, .2, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Legacy accelerate",
+    "token": "md.sys.motion.easing.legacy.accelerate",
+    "value": ".4, 0, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Legacy decelerate",
+    "token": "md.sys.motion.easing.legacy.decelerate",
+    "value": "0, 0, .2, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Linear",
+    "token": "md.sys.motion.easing.linear",
+    "value": "0, 0, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 1",
+    "token": "md.sys.motion.duration.short1",
+    "value": "50",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 2",
+    "token": "md.sys.motion.duration.short2",
+    "value": "100",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 3",
+    "token": "md.sys.motion.duration.short3",
+    "value": "150",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 4",
+    "token": "md.sys.motion.duration.short4",
+    "value": "200",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 1",
+    "token": "md.sys.motion.duration.medium1",
+    "value": "250",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 2",
+    "token": "md.sys.motion.duration.medium2",
+    "value": "300",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 3",
+    "token": "md.sys.motion.duration.medium3",
+    "value": "350",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 4",
+    "token": "md.sys.motion.duration.medium4",
+    "value": "400",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 1",
+    "token": "md.sys.motion.duration.long1",
+    "value": "450",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 2",
+    "token": "md.sys.motion.duration.long2",
+    "value": "500",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 3",
+    "token": "md.sys.motion.duration.long3",
+    "value": "550",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 4",
+    "token": "md.sys.motion.duration.long4",
+    "value": "600",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 1",
+    "token": "md.sys.motion.duration.extra-long1",
+    "value": "700",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 2",
+    "token": "md.sys.motion.duration.extra-long2",
+    "value": "800",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 3",
+    "token": "md.sys.motion.duration.extra-long3",
+    "value": "900",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 4",
+    "token": "md.sys.motion.duration.extra-long4",
+    "value": "1000",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Style",
+    "element": null,
+    "name": "Motion path",
+    "token": "md.sys.motion.path",
+    "value": "Linear",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast spatial damping",
+    "token": "md.sys.motion.spring.fast.spatial.damping",
+    "value": "0.9",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast spatial stiffness",
+    "token": "md.sys.motion.spring.fast.spatial.stiffness",
+    "value": "1400",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast effects damping",
+    "token": "md.sys.motion.spring.fast.effects.damping",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring fast effects stiffness",
+    "token": "md.sys.motion.spring.fast.effects.stiffness",
+    "value": "3800",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default spatial damping",
+    "token": "md.sys.motion.spring.default.spatial.damping",
+    "value": "0.9",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default spatial stiffness",
+    "token": "md.sys.motion.spring.default.spatial.stiffness",
+    "value": "700",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default effects damping",
+    "token": "md.sys.motion.spring.default.effects.damping",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring default effects stiffness",
+    "token": "md.sys.motion.spring.default.effects.stiffness",
+    "value": "1600",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow spatial damping",
+    "token": "md.sys.motion.spring.slow.spatial.damping",
+    "value": "0.9",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow spatial stiffness",
+    "token": "md.sys.motion.spring.slow.spatial.stiffness",
+    "value": "300",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow effects damping",
+    "token": "md.sys.motion.spring.slow.effects.damping",
+    "value": "1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Spring",
+    "element": null,
+    "name": "Motion spring slow effects stiffness",
+    "token": "md.sys.motion.spring.slow.effects.stiffness",
+    "value": "800",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Emphasized",
+    "token": "md.sys.motion.easing.emphasized",
+    "value": "M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Emphasized accelerate",
+    "token": "md.sys.motion.easing.emphasized.accelerate",
+    "value": ".3, 0, .8, .15",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Emphasized decelerate",
+    "token": "md.sys.motion.easing.emphasized.decelerate",
+    "value": ".05, .7, .1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Standard",
+    "token": "md.sys.motion.easing.standard",
+    "value": ".2, 0, 0, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Standard accelerate",
+    "token": "md.sys.motion.easing.standard.accelerate",
+    "value": ".3, 0, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Standard decelerate",
+    "token": "md.sys.motion.easing.standard.decelerate",
+    "value": "0, 0, 0, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Legacy",
+    "token": "md.sys.motion.easing.legacy",
+    "value": ".4, 0, .2, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Legacy accelerate",
+    "token": "md.sys.motion.easing.legacy.accelerate",
+    "value": ".4, 0, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Legacy decelerate",
+    "token": "md.sys.motion.easing.legacy.decelerate",
+    "value": "0, 0, .2, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Easing",
+    "element": null,
+    "name": "Linear",
+    "token": "md.sys.motion.easing.linear",
+    "value": "0, 0, 1, 1",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 1",
+    "token": "md.sys.motion.duration.short1",
+    "value": "50",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 2",
+    "token": "md.sys.motion.duration.short2",
+    "value": "100",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 3",
+    "token": "md.sys.motion.duration.short3",
+    "value": "150",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Short 4",
+    "token": "md.sys.motion.duration.short4",
+    "value": "200",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 1",
+    "token": "md.sys.motion.duration.medium1",
+    "value": "250",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 2",
+    "token": "md.sys.motion.duration.medium2",
+    "value": "300",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 3",
+    "token": "md.sys.motion.duration.medium3",
+    "value": "350",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Medium 4",
+    "token": "md.sys.motion.duration.medium4",
+    "value": "400",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 1",
+    "token": "md.sys.motion.duration.long1",
+    "value": "450",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 2",
+    "token": "md.sys.motion.duration.long2",
+    "value": "500",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 3",
+    "token": "md.sys.motion.duration.long3",
+    "value": "550",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Long 4",
+    "token": "md.sys.motion.duration.long4",
+    "value": "600",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 1",
+    "token": "md.sys.motion.duration.extra-long1",
+    "value": "700",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 2",
+    "token": "md.sys.motion.duration.extra-long2",
+    "value": "800",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 3",
+    "token": "md.sys.motion.duration.extra-long3",
+    "value": "900",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Duration",
+    "element": null,
+    "name": "Extra long 4",
+    "token": "md.sys.motion.duration.extra-long4",
+    "value": "1000",
+    "deprecated": false
+  },
+  {
+    "set": "Motion",
+    "state": "Style",
+    "element": null,
+    "name": "Motion path",
+    "token": "md.sys.motion.path",
+    "value": "Linear",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.short1",
+    "value": "50ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.short2",
+    "value": "100ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.short3",
+    "value": "150ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.short4",
+    "value": "200ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.medium1",
+    "value": "250ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.medium2",
+    "value": "300ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.medium3",
+    "value": "350ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.medium4",
+    "value": "400ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.long1",
+    "value": "450ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.long2",
+    "value": "500ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.long3",
+    "value": "550ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.long4",
+    "value": "600ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.extra-long1",
+    "value": "700ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.extra-long2",
+    "value": "800ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.extra-long3",
+    "value": "900ms",
+    "deprecated": false
+  },
+  {
+    "set": null,
+    "state": null,
+    "element": null,
+    "name": "",
+    "token": "md.sys.motion.duration.extra-long4",
+    "value": "1000ms",
+    "deprecated": false
+  }
+]

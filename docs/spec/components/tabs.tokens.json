@@ -1,0 +1,749 @@
+[
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Primary navigation tab container color",
+    "token": "md.comp.primary-navigation-tab.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Primary navigation tab container shape",
+    "token": "md.comp.primary-navigation-tab.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Primary navigation tab container height",
+    "token": "md.comp.primary-navigation-tab.container.height",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Primary navigation tab with icon and label text container height",
+    "token": "md.comp.primary-navigation-tab.with-icon-and-label-text.container.height",
+    "value": "64dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Primary navigation tab container elevation",
+    "token": "md.comp.primary-navigation-tab.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text font",
+    "token": "md.comp.primary-navigation-tab.with-label-text.label-text.font",
+    "value": "md.sys.typescale.title-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text line height",
+    "token": "md.comp.primary-navigation-tab.with-label-text.label-text.line-height",
+    "value": "md.sys.typescale.title-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text size",
+    "token": "md.comp.primary-navigation-tab.with-label-text.label-text.size",
+    "value": "md.sys.typescale.title-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text weight",
+    "token": "md.comp.primary-navigation-tab.with-label-text.label-text.weight",
+    "value": "md.sys.typescale.title-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text tracking",
+    "token": "md.comp.primary-navigation-tab.with-label-text.label-text.tracking",
+    "value": "md.sys.typescale.title-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Label text type style",
+    "token": "md.comp.primary-navigation-tab.with-label-text.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text active color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.active.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text inactive color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.inactive.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon size",
+    "token": "md.comp.primary-navigation-tab.with-icon.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon active color",
+    "token": "md.comp.primary-navigation-tab.with-icon.active.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon inactive color",
+    "token": "md.comp.primary-navigation-tab.with-icon.inactive.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Primary navigation tab divider color",
+    "token": "md.comp.primary-navigation-tab.divider.color",
+    "value": "md.sys.color.surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Primary navigation tab divider height",
+    "token": "md.comp.primary-navigation-tab.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Primary navigation tab active indicator color",
+    "token": "md.comp.primary-navigation-tab.active-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Primary navigation tab active indicator height",
+    "token": "md.comp.primary-navigation-tab.active-indicator.height",
+    "value": "3dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Primary navigation tab active indicator shape",
+    "token": "md.comp.primary-navigation-tab.active-indicator.shape",
+    "value": "Rounded corners",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text active hover color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.active.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text inactive hover color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.inactive.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Primary navigation tab active hover state layer color",
+    "token": "md.comp.primary-navigation-tab.active.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Primary navigation tab active hover state layer opacity",
+    "token": "md.comp.primary-navigation-tab.active.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Primary navigation tab inactive hover state layer color",
+    "token": "md.comp.primary-navigation-tab.inactive.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Primary navigation tab inactive hover state layer opacity",
+    "token": "md.comp.primary-navigation-tab.inactive.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon active hover icon color",
+    "token": "md.comp.primary-navigation-tab.with-icon.active.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon inactive hover icon color",
+    "token": "md.comp.primary-navigation-tab.with-icon.inactive.hover.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Primary navigation tab focus indicator color",
+    "token": "md.comp.primary-navigation-tab.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Primary navigation tab focus indicator thickness",
+    "token": "md.comp.primary-navigation-tab.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Primary navigation tab focus indicator offset",
+    "token": "md.comp.primary-navigation-tab.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.inner-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text active focus color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.active.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text inactive focus color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.inactive.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Primary navigation tab active focus state layer color",
+    "token": "md.comp.primary-navigation-tab.active.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Primary navigation tab active focus state layer opacity",
+    "token": "md.comp.primary-navigation-tab.active.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Primary navigation tab inactive focus state layer color",
+    "token": "md.comp.primary-navigation-tab.inactive.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Primary navigation tab inactive focus state layer opacity",
+    "token": "md.comp.primary-navigation-tab.inactive.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon active focus color",
+    "token": "md.comp.primary-navigation-tab.with-icon.active.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon inactive focus color",
+    "token": "md.comp.primary-navigation-tab.with-icon.inactive.focus.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text active pressed color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.active.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Primary navigation tab with label text inactive pressed color",
+    "token": "md.comp.primary-navigation-tab.with-label-text.inactive.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Primary navigation tab active pressed state layer color",
+    "token": "md.comp.primary-navigation-tab.active.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Primary navigation tab active pressed state layer opacity",
+    "token": "md.comp.primary-navigation-tab.active.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Primary navigation tab inactive pressed state layer color",
+    "token": "md.comp.primary-navigation-tab.inactive.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Primary navigation tab inactive pressed state layer opacity",
+    "token": "md.comp.primary-navigation-tab.inactive.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon active pressed color",
+    "token": "md.comp.primary-navigation-tab.with-icon.active.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Primary navigation",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Primary navigation tab with icon inactive pressed color",
+    "token": "md.comp.primary-navigation-tab.with-icon.inactive.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Secondary navigation tab container color",
+    "token": "md.comp.secondary-navigation-tab.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Secondary navigation tab container shape",
+    "token": "md.comp.secondary-navigation-tab.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Secondary navigation tab container height",
+    "token": "md.comp.secondary-navigation-tab.container.height",
+    "value": "48dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Secondary navigation tab container elevation",
+    "token": "md.comp.secondary-navigation-tab.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Secondary navigation tab container shadow color",
+    "token": "md.comp.secondary-navigation-tab.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab label text font",
+    "token": "md.comp.secondary-navigation-tab.label-text.font",
+    "value": "md.sys.typescale.title-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab label text line height",
+    "token": "md.comp.secondary-navigation-tab.label-text.line-height",
+    "value": "md.sys.typescale.title-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab label text size",
+    "token": "md.comp.secondary-navigation-tab.label-text.size",
+    "value": "md.sys.typescale.title-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab label text weight",
+    "token": "md.comp.secondary-navigation-tab.label-text.weight",
+    "value": "md.sys.typescale.title-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab label text tracking",
+    "token": "md.comp.secondary-navigation-tab.label-text.tracking",
+    "value": "md.sys.typescale.title-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Type style",
+    "token": "md.comp.secondary-navigation-tab.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab active label text color",
+    "token": "md.comp.secondary-navigation-tab.active.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Secondary navigation tab inactive label text color",
+    "token": "md.comp.secondary-navigation-tab.inactive.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Secondary navigation tab with icon icon size",
+    "token": "md.comp.secondary-navigation-tab.with-icon.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Secondary navigation tab with icon active icon color",
+    "token": "md.comp.secondary-navigation-tab.with-icon.active.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Secondary navigation tab with icon inactive icon color",
+    "token": "md.comp.secondary-navigation-tab.with-icon.inactive.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Secondary navigation tab divider color",
+    "token": "md.comp.secondary-navigation-tab.divider.color",
+    "value": "md.sys.color.surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Secondary navigation tab divider height",
+    "token": "md.comp.secondary-navigation-tab.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Secondary navigation tab active indicator color",
+    "token": "md.comp.secondary-navigation-tab.active-indicator.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Enabled",
+    "element": "Active indicator",
+    "name": "Secondary navigation tab active indicator height",
+    "token": "md.comp.secondary-navigation-tab.active-indicator.height",
+    "value": "2dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Secondary navigation tab hover label text color",
+    "token": "md.comp.secondary-navigation-tab.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Secondary navigation tab hover state layer color",
+    "token": "md.comp.secondary-navigation-tab.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Secondary navigation tab hover state layer opacity",
+    "token": "md.comp.secondary-navigation-tab.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Secondary navigation tab with icon hover icon color",
+    "token": "md.comp.secondary-navigation-tab.with-icon.hover.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Secondary navigation tab focus indicator color",
+    "token": "md.comp.secondary-navigation-tab.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Secondary navigation tab focus indicator thickness",
+    "token": "md.comp.secondary-navigation-tab.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Secondary navigation tab focus indicator offset",
+    "token": "md.comp.secondary-navigation-tab.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.inner-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Secondary navigation tab focus label text color",
+    "token": "md.comp.secondary-navigation-tab.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Secondary navigation tab focus state layer color",
+    "token": "md.comp.secondary-navigation-tab.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Secondary navigation tab focus state layer opacity",
+    "token": "md.comp.secondary-navigation-tab.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Secondary navigation tab with icon focus icon color",
+    "token": "md.comp.secondary-navigation-tab.with-icon.focus.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Secondary navigation tab pressed label text color",
+    "token": "md.comp.secondary-navigation-tab.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Secondary navigation tab pressed state layer color",
+    "token": "md.comp.secondary-navigation-tab.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Secondary navigation tab pressed state layer opacity",
+    "token": "md.comp.secondary-navigation-tab.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tabs - Secondary navigation",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Secondary navigation tab with icon pressed icon color",
+    "token": "md.comp.secondary-navigation-tab.with-icon.pressed.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  }
+]

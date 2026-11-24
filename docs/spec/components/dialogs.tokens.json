@@ -1,0 +1,911 @@
+[
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Dialog container color",
+    "token": "md.comp.dialog.container.color",
+    "value": "md.sys.color.surface-container-high",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Dialog container elevation",
+    "token": "md.comp.dialog.container.elevation",
+    "value": "md.sys.elevation.level3",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Dialog container surface tint layer color",
+    "token": "md.comp.dialog.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Dialog container shape",
+    "token": "md.comp.dialog.container.shape",
+    "value": "md.sys.shape.corner.extra-large",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Dialog action label text font",
+    "token": "md.comp.dialog.action.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Dialog action label text line height",
+    "token": "md.comp.dialog.action.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Dialog action label text size",
+    "token": "md.comp.dialog.action.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Dialog action label text weight",
+    "token": "md.comp.dialog.action.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Dialog action label text tracking",
+    "token": "md.comp.dialog.action.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Label text type style",
+    "token": "md.comp.dialog.action.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Dialog action label text color",
+    "token": "md.comp.dialog.action.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Dialog icon size",
+    "token": "md.comp.dialog.with-icon.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Dialog icon color",
+    "token": "md.comp.dialog.with-icon.icon.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Dialog subhead font",
+    "token": "md.comp.dialog.subhead.font",
+    "value": "md.sys.typescale.headline-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Dialog subhead line height",
+    "token": "md.comp.dialog.subhead.line-height",
+    "value": "md.sys.typescale.headline-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Dialog subhead size",
+    "token": "md.comp.dialog.subhead.size",
+    "value": "md.sys.typescale.headline-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Dialog subhead weight",
+    "token": "md.comp.dialog.subhead.weight",
+    "value": "md.sys.typescale.headline-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Dialog subhead tracking",
+    "token": "md.comp.dialog.subhead.tracking",
+    "value": "md.sys.typescale.headline-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Subhead type style",
+    "token": "md.comp.dialog.subhead.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Dialog subhead color",
+    "token": "md.comp.dialog.subhead.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Dialog headline font",
+    "token": "md.comp.dialog.headline.font",
+    "value": "md.sys.typescale.headline-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Dialog headline line height",
+    "token": "md.comp.dialog.headline.line-height",
+    "value": "md.sys.typescale.headline-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Dialog headline size",
+    "token": "md.comp.dialog.headline.size",
+    "value": "md.sys.typescale.headline-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Dialog headline weight",
+    "token": "md.comp.dialog.headline.weight",
+    "value": "md.sys.typescale.headline-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Dialog headline tracking",
+    "token": "md.comp.dialog.headline.tracking",
+    "value": "md.sys.typescale.headline-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "headline type style",
+    "token": "md.comp.dialog.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Dialog headline color",
+    "token": "md.comp.dialog.headline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Dialog divider color",
+    "token": "md.comp.dialog.with-divider.divider.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Dialog divider color",
+    "token": "md.comp.dialog.with-divider.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Dialog supporting text font",
+    "token": "md.comp.dialog.supporting-text.font",
+    "value": "md.sys.typescale.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Dialog supporting text line height",
+    "token": "md.comp.dialog.supporting-text.line-height",
+    "value": "md.sys.typescale.body-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Dialog supporting text size",
+    "token": "md.comp.dialog.supporting-text.size",
+    "value": "md.sys.typescale.body-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Dialog supporting text weight",
+    "token": "md.comp.dialog.supporting-text.weight",
+    "value": "md.sys.typescale.body-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Dialog supporting text tracking",
+    "token": "md.comp.dialog.supporting-text.tracking",
+    "value": "md.sys.typescale.body-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Supporting text type style",
+    "token": "md.comp.dialog.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Dialog supporting text color",
+    "token": "md.comp.dialog.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Dialog action hover label text color",
+    "token": "md.comp.dialog.action.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Dialog action hover state layer color",
+    "token": "md.comp.dialog.action.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Dialog action hover state layer opacity",
+    "token": "md.comp.dialog.action.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Dialog action focus label text color",
+    "token": "md.comp.dialog.action.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Dialog action focus state layer color",
+    "token": "md.comp.dialog.action.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Dialog action focus state layer opacity",
+    "token": "md.comp.dialog.action.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Dialog action pressed label text color",
+    "token": "md.comp.dialog.action.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Dialog action pressed state layer color",
+    "token": "md.comp.dialog.action.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Basic",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Dialog action pressed state layer opacity",
+    "token": "md.comp.dialog.action.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog on-scroll container color",
+    "token": "md.comp.full-screen-dialog.header.on-scroll.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog container color",
+    "token": "md.comp.full-screen-dialog.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog container elevation",
+    "token": "md.comp.full-screen-dialog.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog container shape",
+    "token": "md.comp.full-screen-dialog.container.shape",
+    "value": "md.sys.shape.corner.none",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog header container height",
+    "token": "md.comp.full-screen-dialog.header.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog header container color",
+    "token": "md.comp.full-screen-dialog.header.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog header container elevation",
+    "token": "md.comp.full-screen-dialog.header.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog header container surface tint layer color",
+    "token": "md.comp.full-screen-dialog.header.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog header on scroll container elevation",
+    "token": "md.comp.full-screen-dialog.header.on-scroll.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog action bar container height",
+    "token": "md.comp.full-screen-dialog.action-bar.container.height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog action bar container color",
+    "token": "md.comp.full-screen-dialog.action-bar.container.color",
+    "value": "md.sys.color.surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog action bar container elevation",
+    "token": "md.comp.full-screen-dialog.action-bar.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Full screen dialog action bar on scroll container elevation",
+    "token": "md.comp.full-screen-dialog.action-bar.on-scroll.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text font",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text line height",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text size",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text weight",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text tracking",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text type",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog header action label text color",
+    "token": "md.comp.full-screen-dialog.header.action.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text font",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text line height",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text size",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text weight",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text tracking",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text type",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Full screen dialog action bar label text color",
+    "token": "md.comp.full-screen-dialog.action-bar.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Full screen dialog header icon color",
+    "token": "md.comp.full-screen-dialog.header.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Full screen dialog header icon size",
+    "token": "md.comp.full-screen-dialog.header.icon.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Full screen dialog header headline color",
+    "token": "md.comp.full-screen-dialog.header.headline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Full screen dialog header headline font",
+    "token": "md.comp.full-screen-dialog.header.headline.font",
+    "value": "md.sys.typescale.title-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Full screen dialog header headline line height",
+    "token": "md.comp.full-screen-dialog.header.headline.line-height",
+    "value": "md.sys.typescale.title-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Full screen dialog header headline size",
+    "token": "md.comp.full-screen-dialog.header.headline.size",
+    "value": "md.sys.typescale.title-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Full screen dialog header headline weight",
+    "token": "md.comp.full-screen-dialog.header.headline.weight",
+    "value": "md.sys.typescale.title-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Full screen dialog header headline tracking",
+    "token": "md.comp.full-screen-dialog.header.headline.tracking",
+    "value": "md.sys.typescale.title-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Headline",
+    "name": "Header type style",
+    "token": "md.comp.full-screen-dialog.header.headline.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Full screen dialog divider color",
+    "token": "md.comp.full-screen-dialog.with-divider.divider.color",
+    "value": "md.sys.color.surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Enabled",
+    "element": "Divider",
+    "name": "Full screen dialog divider height",
+    "token": "md.comp.full-screen-dialog.with-divider.divider.height",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Full screen dialog header action hover label text color",
+    "token": "md.comp.full-screen-dialog.header.action.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Full screen dialog action bar hover label text color",
+    "token": "md.comp.full-screen-dialog.action-bar.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Full screen dialog header action hover state layer color",
+    "token": "md.comp.full-screen-dialog.header.action.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Full screen dialog header action hover state layer opacity",
+    "token": "md.comp.full-screen-dialog.header.action.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Full screen dialog action bar hover state layer color",
+    "token": "md.comp.full-screen-dialog.action-bar.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Full screen dialog action bar hover state layer opacity",
+    "token": "md.comp.full-screen-dialog.action-bar.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Full screen dialog header action focus label text color",
+    "token": "md.comp.full-screen-dialog.header.action.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Full screen dialog action bar focus label text color",
+    "token": "md.comp.full-screen-dialog.action-bar.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Full screen dialog header action focus state layer color",
+    "token": "md.comp.full-screen-dialog.header.action.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Full screen dialog header action focus state layer opacity",
+    "token": "md.comp.full-screen-dialog.header.action.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Full screen dialog action bar focus state layer color",
+    "token": "md.comp.full-screen-dialog.action-bar.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Full screen dialog action bar focus state layer opacity",
+    "token": "md.comp.full-screen-dialog.action-bar.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Full screen dialog header action pressed label text color",
+    "token": "md.comp.full-screen-dialog.header.action.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Full screen dialog action bar pressed label text color",
+    "token": "md.comp.full-screen-dialog.action-bar.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Full screen dialog header action pressed state layer color",
+    "token": "md.comp.full-screen-dialog.header.action.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Full screen dialog header action pressed state layer opacity",
+    "token": "md.comp.full-screen-dialog.header.action.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Full screen dialog action bar pressed state layer color",
+    "token": "md.comp.full-screen-dialog.action-bar.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Dialog - Full screen",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Full screen dialog action bar pressed state layer opacity",
+    "token": "md.comp.full-screen-dialog.action-bar.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "Surface tint color",
+    "token": "md.sys.elevation.surface-tint-color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "+5",
+    "token": "md.sys.elevation.level5",
+    "value": "12dp",
+    "deprecated": false
+  },
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "+4",
+    "token": "md.sys.elevation.level4",
+    "value": "8dp",
+    "deprecated": false
+  },
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "+3",
+    "token": "md.sys.elevation.level3",
+    "value": "6dp",
+    "deprecated": false
+  },
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "+2",
+    "token": "md.sys.elevation.level2",
+    "value": "3dp",
+    "deprecated": false
+  },
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "+1",
+    "token": "md.sys.elevation.level1",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Elevation",
+    "state": null,
+    "element": null,
+    "name": "0",
+    "token": "md.sys.elevation.level0",
+    "value": "0dp",
+    "deprecated": false
+  }
+]

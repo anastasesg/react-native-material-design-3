@@ -1,0 +1,461 @@
+[
+  {
+    "set": "Tooltip - Plain",
+    "state": "Container",
+    "element": null,
+    "name": "Plain tooltip container color",
+    "token": "md.comp.plain-tooltip.container.color",
+    "value": "md.sys.color.inverse-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Container",
+    "element": null,
+    "name": "Plain tooltip container shape",
+    "token": "md.comp.plain-tooltip.container.shape",
+    "value": "md.sys.shape.corner.extra-small",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text color",
+    "token": "md.comp.plain-tooltip.supporting-text.color",
+    "value": "md.sys.color.inverse-on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text type style",
+    "token": "md.comp.plain-tooltip.supporting-text.type",
+    "value": "md.sys.typescale.body-small",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text font",
+    "token": "md.comp.plain-tooltip.supporting-text.font",
+    "value": "md.sys.typescale.body-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text line height",
+    "token": "md.comp.plain-tooltip.supporting-text.line-height",
+    "value": "md.sys.typescale.body-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text size",
+    "token": "md.comp.plain-tooltip.supporting-text.size",
+    "value": "md.sys.typescale.body-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text weight",
+    "token": "md.comp.plain-tooltip.supporting-text.weight",
+    "value": "md.sys.typescale.body-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Supporting text",
+    "element": null,
+    "name": "Plain tooltip supporting text tracking",
+    "token": "md.comp.plain-tooltip.supporting-text.tracking",
+    "value": "md.sys.typescale.body-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip min width",
+    "token": "md.comp.plain-tooltip.min-width",
+    "value": "40dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip min height",
+    "token": "md.comp.plain-tooltip.min-height",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip max width",
+    "token": "md.comp.plain-tooltip.max-width",
+    "value": "320dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip max height",
+    "token": "md.comp.plain-tooltip.max-height",
+    "value": "56dp",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip gap between anchor",
+    "token": "md.comp.plain-tooltip.gap.trigger-tooltip",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip vertical padding",
+    "token": "md.comp.plain-tooltip.padding.vertical",
+    "value": "md.sys.measurement.space50",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Plain",
+    "state": "Layout",
+    "element": null,
+    "name": "Plain tooltip horizontal padding",
+    "token": "md.comp.plain-tooltip.padding.horizontal",
+    "value": "md.sys.measurement.space100",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Rich tooltip container color",
+    "token": "md.comp.rich-tooltip.container.color",
+    "value": "md.sys.color.surface-container",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Rich tooltip container elevation",
+    "token": "md.comp.rich-tooltip.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Rich tooltip container surface tint layer color",
+    "token": "md.comp.rich-tooltip.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Rich tooltip container shadow color",
+    "token": "md.comp.rich-tooltip.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Rich tooltip container shape",
+    "token": "md.comp.rich-tooltip.container.shape",
+    "value": "md.sys.shape.corner.medium",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Rich tooltip action label text font",
+    "token": "md.comp.rich-tooltip.action.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Rich tooltip action label text line height",
+    "token": "md.comp.rich-tooltip.action.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Rich tooltip action label text size",
+    "token": "md.comp.rich-tooltip.action.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Rich tooltip action label text weight",
+    "token": "md.comp.rich-tooltip.action.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Rich tooltip action label text tracking",
+    "token": "md.comp.rich-tooltip.action.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Type style",
+    "token": "md.comp.rich-tooltip.action.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Rich tooltip action label text color",
+    "token": "md.comp.rich-tooltip.action.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Rich tooltip subhead font",
+    "token": "md.comp.rich-tooltip.subhead.font",
+    "value": "md.sys.typescale.title-small.font",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Rich tooltip subhead line height",
+    "token": "md.comp.rich-tooltip.subhead.line-height",
+    "value": "md.sys.typescale.title-small.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Rich tooltip subhead size",
+    "token": "md.comp.rich-tooltip.subhead.size",
+    "value": "md.sys.typescale.title-small.size",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Rich tooltip subhead weight",
+    "token": "md.comp.rich-tooltip.subhead.weight",
+    "value": "md.sys.typescale.title-small.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Rich tooltip subhead tracking",
+    "token": "md.comp.rich-tooltip.subhead.tracking",
+    "value": "md.sys.typescale.title-small.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Type style",
+    "token": "md.comp.rich-tooltip.subhead.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Subhead",
+    "name": "Rich tooltip subhead color",
+    "token": "md.comp.rich-tooltip.subhead.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Rich tooltip supporting text font",
+    "token": "md.comp.rich-tooltip.supporting-text.font",
+    "value": "md.sys.typescale.body-medium.font",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Rich tooltip supporting text line height",
+    "token": "md.comp.rich-tooltip.supporting-text.line-height",
+    "value": "md.sys.typescale.body-medium.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Rich tooltip supporting text size",
+    "token": "md.comp.rich-tooltip.supporting-text.size",
+    "value": "md.sys.typescale.body-medium.size",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Rich tooltip supporting text weight",
+    "token": "md.comp.rich-tooltip.supporting-text.weight",
+    "value": "md.sys.typescale.body-medium.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Rich tooltip supporting text tracking",
+    "token": "md.comp.rich-tooltip.supporting-text.tracking",
+    "value": "md.sys.typescale.body-medium.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Type style",
+    "token": "md.comp.rich-tooltip.supporting-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Enabled",
+    "element": "Supporting text",
+    "name": "Rich tooltip supporting text color",
+    "token": "md.comp.rich-tooltip.supporting-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Rich tooltip action hover label text color",
+    "token": "md.comp.rich-tooltip.action.hover.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Rich tooltip action hover state layer color",
+    "token": "md.comp.rich-tooltip.action.hover.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Rich tooltip action hover state layer opacity",
+    "token": "md.comp.rich-tooltip.action.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Rich tooltip action focus label text color",
+    "token": "md.comp.rich-tooltip.action.focus.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Rich tooltip action focus state layer color",
+    "token": "md.comp.rich-tooltip.action.focus.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Rich tooltip action focus state layer opacity",
+    "token": "md.comp.rich-tooltip.action.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Rich tooltip action pressed label text color",
+    "token": "md.comp.rich-tooltip.action.pressed.label-text.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Rich tooltip action pressed state layer color",
+    "token": "md.comp.rich-tooltip.action.pressed.state-layer.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Tooltip - Rich",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Rich tooltip action pressed state layer opacity",
+    "token": "md.comp.rich-tooltip.action.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  }
+]

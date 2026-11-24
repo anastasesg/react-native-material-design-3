@@ -1,178 +1,261 @@
-# Badges — M3 Component Reference
-
-> Badges show notifications, counts, or status information on navigation items and icons.
-
-Sources: [Overview](https://m3.material.io/components/badges/overview) · [Specs](https://m3.material.io/components/badges/specs) · [Guidelines](https://m3.material.io/components/badges/guidelines) · [Accessibility](https://m3.material.io/components/badges/accessibility)
-
+---
+name: badges
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in badges.rewrites.json
+sources:
+  - page: components/badges/overview.md
+    url: https://m3.material.io/components/badges/overview
+    lastmod: 2026-07-17
+  - page: components/badges/guidelines.md
+    url: https://m3.material.io/components/badges/guidelines
+    lastmod: 2026-07-17
+  - page: components/badges/specs.md
+    url: https://m3.material.io/components/badges/specs
+    lastmod: 2026-07-17
+  - page: components/badges/accessibility.md
+    url: https://m3.material.io/components/badges/accessibility
+    lastmod: 2026-07-17
 ---
 
-## Variants
+# Badges
 
-![3 badge variants on navigation items](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8hopxl-01.png?alt=media&token=e9840156-17f4-4edf-b69a-eb62bd0b5c5c=s0)
+Sources: [Overview](https://m3.material.io/components/badges/overview) · [Guidelines](https://m3.material.io/components/badges/guidelines) · [Specs](https://m3.material.io/components/badges/specs) · [Accessibility](https://m3.material.io/components/badges/accessibility)
 
-1. Small badge on a navigation item
-2. Large badge on a navigation item
-3. Large badge with max characters on a navigation item
+Contents:
 
-| Variant     | Description                                                         |
-| ----------- | ------------------------------------------------------------------- |
-| Small badge | Simple circle indicating an unread notification; no text            |
-| Large badge | Contains label text with count information; expands width as needed |
+- Overview
+- Availability & resources
+- Anatomy
+- Container
+- Usage
+- Placement
+- Measurements
+- Configuration
+- Color
+- Tokens
+- Accessibility
+- Visual indicators
+- M2 to M3 differences
 
-![4 badges in different configurations on navigation bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wmkr4-01.png?alt=media&token=2a5ee969-d4fd-499e-8716-f5c028e7dc71=s0)
+## Overview
 
-![4 badges on navigation bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wmphl-02.png?alt=media&token=1f32b375-fb78-43fe-a17e-8b92081ed44b=s0)
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
 
-![Small badge](https://lh3.googleusercontent.com/Xnibw8kAnTzaV0TmLVU5oOfL5xZTO6E8gxqFFo843YlClRZ3TI3eTR7cGtDL76c7_3oQ6xVKU3l7NV0PxnLeYgRw3ATNSz91ytruFjCWBNSIhw=s0)
+Badges provide status updates, counts, or notifications for icons and navigation items. They follow these rules:
 
-![Large badge with 4 characters](https://lh3.googleusercontent.com/UiES3FVbu4QTgh3y8L-WfQz6q2u2ao86ZpjIGDu6CxAIgDLxmu7zM-RC33uLQPuDaUJtgI1qqck8tM_bdeOfiZYNPg-PBiIsJD-7QV6gyc3a=s0)
+- They come in two versions: small and large.
+- Content is restricted to four characters, which may include a **+**.
+- They can hold numbers or labels.
+- Position them at the upper trailing edge, anchored within the icon bounding box.
+- Use the standard color mapping.
 
----
+Examples include a small badge on a navigation item, a large badge on a navigation item, a large badge with max characters on a navigation item, and both large and small badges within a navigation bar.
+
+![3 icons with badges. 1 is a small dot. 2 is a larger circle with a 1 digit number. 3 is an oval with a 4 digit number.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8hopxl-01.png?alt=media)
+
+![Diagram of 4 badges in different configurations on a navigation bar's destination icons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wmkr4-01.png?alt=media)
+
+![5 aspects of badge anatomy on a navigation bar.](https://lh3.googleusercontent.com/1c2wjkW2_C9l1HmNkRT8GpeQ7WqSDcJdMKdNym4xk_wPBfFSgVP3NhSXBwBV52vI3L-Z7CAmnY7c-1WM1I9xfyj4EfI_ucXRgOhWSRvfLy5E=s0)
+
+1. Small badge
+2. Large badge container
+3. Large badge label
+4. Large badge maximum character count container
+5. Large badge maximum character count label
+
+![5 aspects of badge anatomy on a navigation rail.](https://lh3.googleusercontent.com/9yjKmecr7ZJh2Tm71DBDcwftLy2cMEpCW2yl73CCr7kUctUtmKaW78yFdO-0ZUSBXShJh9CDLZtQhcOyVt9CmdNhywVGvneguYneZMeui26j=s0)
+
+1. Small badge
+2. Large badge container
+3. Large badge label
+4. Large badge maximum character count container
+5. Large badge maximum character count label
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/Badge-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/badges) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/BadgeDrawable.md) | Available |
+|  | Web | Unavailable |
 
 ## Anatomy
 
-![Small and large badges on 2 icon buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvm8fkil-7.png?alt=media&token=3f431e5e-5e88-41bd-bbcd-052f2e6202fd=s0)
+<!-- sources: guidelines (single-source) -->
 
-1. **Small badge** — circle with no text, indicates status change or notification
-2. **Large badge container** — pill-shaped container that holds the count label
-3. **Large badge label** — numeric or text content inside the large badge
-
-### Navigation bar anatomy
-
-![5 badge elements on a navigation bar](https://lh3.googleusercontent.com/1c2wjkW2_C9l1HmNkRT8GpeQ7WqSDcJdMKdNym4xk_wPBfFSgVP3NhSXBwBV52vI3L-Z7CAmnY7c-1WM1I9xfyj4EfI_ucXRgOhWSRvfLy5E=s0)
+![Small and large badges on 2 icon buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvm8fkil-7.png?alt=media)
 
 1. Small badge
 2. Large badge container
 3. Large badge label
-4. Large badge maximum character count container
-5. Large badge maximum character count label
 
-### Navigation rail anatomy
+## Container
 
-![5 badge elements on a navigation rail](https://lh3.googleusercontent.com/9yjKmecr7ZJh2Tm71DBDcwftLy2cMEpCW2yl73CCr7kUctUtmKaW78yFdO-0ZUSBXShJh9CDLZtQhcOyVt9CmdNhywVGvneguYneZMeui26j=s0)
+<!-- sources: guidelines (single-source) -->
 
-1. Small badge
-2. Large badge container
-3. Large badge label
-4. Large badge maximum character count container
-5. Large badge maximum character count label
+Two choices exist for the badge container:
 
----
+- A small badge lacking text
+- A large badge containing text
 
-## Usage & When to Use
+![A small badge on a navigation item.
+](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0womos-07.png?alt=media)
 
-- Indicate a notification, item count, or other information relating to a navigation destination
-- Placed on the ending edge of icons, typically within other components
-- Most commonly used within navigation bar, navigation rail, app bars, and tabs
-- Hide the badge once the destination has been selected (for unread notification indicators)
-- Limit content to **four characters**, including a `+` to indicate more
-- Keep the default color mapping
+To signal a fresh notification or a shift in status, a small badge relies solely on its shape.
 
-![In navigation bars, hide the badge once the destination is selected](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvm8dp3k-5.png?alt=media&token=9e000d82-46f1-40c5-a9a7-e6b6046e04ae=s0)
+![Number 10 displayed within large badge on a navigation item.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8jybps-08.png?alt=media)
 
----
+To show a measurable shift in status for a specific destination, a large badge puts a number inside a container.
 
-## Sub-elements
+The bounding box of the icon contains the anchored Badge containers. For large badges, the width grows as the number count rises, though the position remains constant.
 
-### Container
+A hue meant to be distinct from navigation elements, icons, and labels is utilized by Badges. To prevent problems with color conflict, employ the default color mapping.
 
-Two container options:
+![Small and large badges on the left side of 2 navigation items in a right-to-left language.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8k2962-9-do.png?alt=media)
 
-- **Small badge**: no text, uses only shape to indicate a status change
-- **Large badge**: displays a number within a container for quantifiable status changes
+✓ **Do:** For languages that read from right to left, adjust where the badge is placed
 
-Badge containers are anchored inside the icon bounding box. As the number count increases, the large badge's width expands while maintaining the same placement.
+![Small and large badges at random positions on 3 icon buttons on a navigation rail.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8k2vet-10-dont.png?alt=media)
 
-![Small badge on navigation item](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0womos-07.png?alt=media&token=50e7d36f-b594-4edc-84bd-980b95aa1331=s0)
+✗ **Don’t:** Badge locations are set. Avoid putting the badge on top of the icon or altering its placement randomly.
 
-![Large badge with number 10 on navigation item](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8jybps-08.png?alt=media&token=9ceea2e2-7e57-4f49-add4-668242cc5b09=s0)
+![Small and large badges in default red color on 3 navigation items.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wr0gz-11_do.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8k2962-9-do.png?alt=media&token=532cb06e-da53-45d2-ba95-83ffc62ea499=s0" /><br/><b>Do:</b> Change the badge position for right-to-left languages</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8k2vet-10-dont.png?alt=media&token=6390c1de-9d89-42b8-b383-793abc96f691=s0" /><br/><b>Don't:</b> Badges have fixed positions — don't change arbitrarily or place over the icon</td>
-</tr></table>
+✓ **Do:** Apply the standard badge color
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wr0gz-11_do.png?alt=media&token=e91ea890-94ed-4e0b-a484-868b5f16308a=s0" /><br/><b>Do:</b> Use the default badge color</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wr4mw-12_dont.png?alt=media&token=c58658ac-aea9-4126-a88c-9e7ee6b76930=s0" /><br/><b>Don't:</b> Avoid custom color roles; if necessary, ensure at least 3:1 contrast</td>
-</tr></table>
+![Small and large badges in custom colors on 3 navigation items.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wr4mw-12_dont.png?alt=media)
+
+✗ **Don’t:** Refrain from applying unique color roles to the label text and badge container. Should you require custom roles, ensure a minimum contrast of 3:1.
 
 ### Label text
 
-Label large badges with counts or a status. Maximum four characters including a `+` to indicate more. Use the recommended max character count to ensure labels don't extend beyond the container.
+Use large badges to display a status or counts. For the label text, the limit is four characters, which includes a + used for indicating more.
 
-![Large badges with one to four characters](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8ks60f-13.png?alt=media&token=55a2ca2d-c2a3-4849-ab90-d860253ad5c2=s0)
+![4 icons with increasing number badges. The badges represent quantities, using a "+" symbol for quantities over 999.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8ks60f-13.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wrqi2-14_do.png?alt=media&token=37353d5f-7e7f-4ef8-b6c4-866d5015b818=s0" /><br/><b>Do:</b> Truncate badge labels as needed</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wru4w-15_dont.png?alt=media&token=79eceaeb-887c-4b7a-b950-b2ba0a84a24e=s0" /><br/><b>Don't:</b> Don't let the badge get cut off or collide with another element</td>
-</tr></table>
+Badges of a large size containing one to four characters
 
----
+To prevent labels from overflowing the badge container, follow the suggested maximum character count.
+
+![4-digit numbers condensed to a 3-digit badge with "+" to fit the badge container's width.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wrqi2-14_do.png?alt=media)
+
+✓ **Do:** Shorten the text of badge labels when necessary
+
+![4-digit and 5-digit number badges on navigation items exceed the badge container's width and get cut off at the edge.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wru4w-15_dont.png?alt=media)
+
+✗ **Don’t:** Avoid allowing the badge to overlap other elements or be clipped
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+To signal an item count, a notification, or additional data about a navigation destination, use Badges. These are usually situated inside other components, positioned at the icons' ending edge.
+
+Two versions exist:
+
+1. Small badge
+2. Large badge
+
+![Diagram of 4 badges in different configurations on a navigation bar's destination icons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wmphl-02.png?alt=media)
+
+Four badges on a Navigation bar
+
+To signal a notification that has not been read, use a **small badge**, which is a basic circle.
+
+Label text in a **large badge** conveys data about item counts.
+
+![A small badge is a circle with no characters.](https://lh3.googleusercontent.com/Xnibw8kAnTzaV0TmLVU5oOfL5xZTO6E8gxqFFo843YlClRZ3TI3eTR7cGtDL76c7_3oQ6xVKU3l7NV0PxnLeYgRw3ATNSz91ytruFjCWBNSIhw=s0)
+
+Small badge
+
+![A large badge holds 4 characters and expands its container's width but not height.](https://lh3.googleusercontent.com/UiES3FVbu4QTgh3y8L-WfQz6q2u2ao86ZpjIGDu6CxAIgDLxmu7zM-RC33uLQPuDaUJtgI1qqck8tM_bdeOfiZYNPg-PBiIsJD-7QV6gyc3a=s0)
+
+Large badge
+
+### With other components
+
+It is typical to place Badges inside different components, including tabs , app bars , navigation rail , and navigation bar .
+
+![Navigation bar with 3 icon buttons. 2 icons buttons have badges and 1 doesn't.
+](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvm8dp3k-5.png?alt=media)
+
+Remove the badge from navigation bars after a destination is picked
 
 ## Placement
 
-![Do: large badge on navigation rail](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wsl1o-16_do.png?alt=media&token=85852fb2-22ac-43ad-90db-e27b958c792e=s0)
+<!-- sources: guidelines (single-source) -->
 
-Use a large badge to show count information when visual collisions aren't an issue, such as in a navigation rail.
+![Large badge to the right of a navigation rail item.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0wsl1o-16_do.png?alt=media)
 
-![Caution: small badge on app bar icon](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8kxkle-17_caution.png?alt=media&token=276fc105-e418-4f3f-887f-3a449899e5ee=s0)
+✓ **Do:** When a navigation rail is used and visual collisions are not a concern, employ a large badge for displaying count data.
 
-Use a small badge in tightly constrained spaces like app bars — small badges won't run into screen edges.
+![Small badge on an icon button in an app bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8kxkle-17_caution.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8kyp7i-18_do.png?alt=media&token=83a75fa1-4971-49ed-8297-51b97ce1ca52=s0" /><br/><b>Do:</b> When an icon badge is followed by text, place the large badge at the trailing edge</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8kzbcm-19_dont.png?alt=media&token=b7e028e1-cddb-46f2-9efd-7c671e6dae6e=s0" /><br/><b>Don't:</b> Avoid large badges that overlap with trailing elements — use trailing edge placement or a small badge</td>
-</tr></table>
+exclamation Caution In areas where room is limited, like app bars, employ a small badge. This prevents small badges from hitting the screen boundary.
 
----
+![Large badge placed at the end of a tab.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8kyp7i-18_do.png?alt=media)
 
-## Configurations
+✓ **Do:** Position a large badge on the trailing side if text or a different element follows an icon with a badge.
 
-Different badges appear on navigation destinations in various states (active, inactive, with/without label).
+![Large badge overlapping the icon and text in a tab.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8kzbcm-19_dont.png?alt=media)
 
-![15 badge configurations on navigation destinations](https://lh3.googleusercontent.com/dmnjAmE1Ol38Ijd8REgLVSvLNv733cEX_WngU88yFKfiKjSdwanYmhHnCGueyMQAzJRxRMrvdgtC2KPaNzyG_B4Rn3ptMP-22440icqyFFKmFA=s0)
-
-1. Inactive with label — small badge
-2. Inactive with label — large badge
-3. Inactive with label — large badge max character count
-4. Inactive — small badge
-5. Inactive — large badge
-6. Inactive — large badge max character count
-7. Active with label — small badge
-8. Active with label — large badge
-9. Active with label — large badge max character count
-10. Active nav bar no label — small badge
-11. Active nav bar no label — large badge
-12. Active nav bar no label — large badge max character count
-13. Active nav rail no label — small badge
-14. Active nav rail no label — large badge
-15. Active nav rail no label — large badge max character count
-
----
+✗ **Don’t:** Refrain from employing a large badge if it could obstruct a trailing element. Opt for a small badge or position it on the trailing edge.
 
 ## Measurements
 
-![Badge sizes, padding, and measurements](https://lh3.googleusercontent.com/_9tsQOYHX4YH6bQJJwi1ylkI-nu2RJBNb84ivjXE8ksTqqpuE4w-riSO17Sh2gclSOMxjzlDHS_B2zKmb7uBo3Y1ZBPiLWi6UoHlHOAK9Zw=s0)
+<!-- sources: specs (single-source) -->
 
-| Attribute                                                                                | Value             |
-| ---------------------------------------------------------------------------------------- | ----------------- |
-| Small badge shape                                                                        | 3dp corner radius |
-| Small badge size (HxW)                                                                   | 6dp               |
-| Large badge shape                                                                        | 8dp corner radius |
-| Large badge one digit size (HxW)                                                         | 16dp              |
-| Large badge max character count size (HxW)                                               | 16x34dp           |
-| Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 6x6dp             |
-| Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 14x12dp           |
-| Large badge padding between badge and text container                                     | 4dp               |
+![Annotation of badge sizes, padding, and measurements from the corner of the icon to the badge opposite corner.](https://lh3.googleusercontent.com/_9tsQOYHX4YH6bQJJwi1ylkI-nu2RJBNb84ivjXE8ksTqqpuE4w-riSO17Sh2gclSOMxjzlDHS_B2zKmb7uBo3Y1ZBPiLWi6UoHlHOAK9Zw=s0)
 
----
+Dimensions for Badge size and padding
 
-## Color Tokens
+| Attribute | Value |
+| --- | --- |
+| Small badge shape | 3dp corner radius |
+| Small badge size (HxW) | 6dp |
+| Large badge shape | 8dp corner radius |
+| Large badge one digit size (HxW) | 16dp |
+| Large badge max character count size (HxW) | 16x34dp |
+| Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 6x6dp |
+| Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 14x12dp |
+| Large badge padding between badge and text container | 4dp |
 
-### Navigation bar badge color
+## Configuration
 
-![5 badge color applications on navigation bar in light and dark](https://lh3.googleusercontent.com/GXqQAaWohBPLwvJAZUGaxFwy8CI_R4BLcAXPDq-e4P67CObmbEHL-GzwJbo6hBOmuqFuoV8QrPMXhmL2Zfca9_o5bTyMbxGhVxeM1Fwf7KU=s0)
+<!-- sources: specs (single-source) -->
+
+Depending on the state, navigation destinations display a variety of badges.
+
+![Diagram of 3 badge variations shown on navigation destinations in various states.](https://lh3.googleusercontent.com/dmnjAmE1Ol38Ijd8REgLVSvLNv733cEX_WngU88yFKfiKjSdwanYmhHnCGueyMQAzJRxRMrvdgtC2KPaNzyG_B4Rn3ptMP-22440icqyFFKmFA=s0)
+
+1. small badge, inactive, has label
+2. large badge, inactive, has label
+3. large badge, inactive, has label, maximum characters
+4. small badge, inactive
+5. large badge, inactive
+6. large badge, inactive, maximum characters
+7. small badge, active, has label
+8. large badge, active, has label
+9. large badge, active, has label, maximum characters
+10. small badge, active nav bar, lacks label
+11. large badge, active nav bar, lacks label
+12. large badge, active nav bar, lacks label, maximum characters
+13. small badge, active nav rail, lacks label
+14. large badge, active nav rail, lacks label
+15. large badge, active nav rail, lacks label, maximum characters
+
+## Color
+
+<!-- sources: specs (single-source) -->
+
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
+
+![5 applications of badge color on light and dark theme navigation bars.](https://lh3.googleusercontent.com/GXqQAaWohBPLwvJAZUGaxFwy8CI_R4BLcAXPDq-e4P67CObmbEHL-GzwJbo6hBOmuqFuoV8QrPMXhmL2Zfca9_o5bTyMbxGhVxeM1Fwf7KU=s0)
 
 1. Error
 2. Error
@@ -180,9 +263,7 @@ Different badges appear on navigation destinations in various states (active, in
 4. On error
 5. Error
 
-### Navigation rail badge color
-
-![5 badge color applications on navigation rail in light and dark](https://lh3.googleusercontent.com/8-bcqHO-CggN9L5OTiWVxPDT-wPzcurO0xXI7dZeo5htfXRjDwMnoMl_Qco9Z8NGG9CE2_5qrO2QdLV-nmieRVopeqNZeeHavE0GJqJpLRA=s0)
+![5 applications of badge color on light and dark theme navigation rails.](https://lh3.googleusercontent.com/8-bcqHO-CggN9L5OTiWVxPDT-wPzcurO0xXI7dZeo5htfXRjDwMnoMl_Qco9Z8NGG9CE2_5qrO2QdLV-nmieRVopeqNZeeHavE0GJqJpLRA=s0)
 
 1. Error
 2. On error
@@ -190,71 +271,59 @@ Different badges appear on navigation destinations in various states (active, in
 4. On error
 5. Error
 
-### Token tables
+## Tokens
 
-**Enabled / Container**
-
-| Name              | Token                       | Value                    |
-| ----------------- | --------------------------- | ------------------------ |
-| Badge color       | `md.comp.badge.color`       | md.sys.color.error       |
-| Badge shape       | `md.comp.badge.shape`       | md.sys.shape.corner.full |
-| Badge size        | `md.comp.badge.size`        | 6dp                      |
-| Badge large color | `md.comp.badge.large.color` | md.sys.color.error       |
-| Badge large shape | `md.comp.badge.large.shape` | md.sys.shape.corner.full |
-| Badge large size  | `md.comp.badge.large.size`  | 16dp                     |
-
-**Enabled / Label text**
-
-| Name                               | Token                                        | Value                                    |
-| ---------------------------------- | -------------------------------------------- | ---------------------------------------- |
-| Badge large label text color       | `md.comp.badge.large.label-text.color`       | md.sys.color.on-error                    |
-| Badge large label text font        | `md.comp.badge.large.label-text.font`        | md.sys.typescale.label-small.font        |
-| Badge large label text line height | `md.comp.badge.large.label-text.line-height` | md.sys.typescale.label-small.line-height |
-| Badge large label text size        | `md.comp.badge.large.label-text.size`        | md.sys.typescale.label-small.size        |
-| Badge large label text tracking    | `md.comp.badge.large.label-text.tracking`    | md.sys.typescale.label-small.tracking    |
-| Badge large label text weight      | `md.comp.badge.large.label-text.weight`      | md.sys.typescale.label-small.weight      |
-| Badge large label text type        | `md.comp.badge.large.label-text.type`        | Aa                                       |
-
----
+Moved to `badges.tokens.json`. Query it with `bash scripts/spec.sh tokens badges`.
 
 ## Accessibility
 
+<!-- sources: accessibility (single-source) -->
+
 ### Use cases
 
-People should be able to use assistive technology to:
+Assistive technology must be usable by individuals to :
 
-- Understand the dynamic information conveyed in badges (counts or labels)
-- Address badge announcements by selecting corresponding navigation destinations
+- Grasp the shifting data shown in badges, including labels or counts
+- Respond to badge notifications by picking the related navigation destinations
 
 ### Interaction & style
 
-Badges are most commonly used within other components (navigation bar, navigation rail, app bars, tabs). When indicating an unread notification, the badge disappears once the destination is selected.
+It is typical to place Badges inside components like tabs, app bars, navigation rail, and navigation bar. If a badge signals an unread notification, it disappears after being selected.
 
-### Visual indicators
+[Video: An animation of a badge disappearing once it's tapped.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp03lg1-GM3-Components-Badges-Accessibility-1-v01.mp4?alt=media)
 
-Badges use a color intended to stand out against surrounding elements. Use the default color mapping to avoid contrast issues.
+### Labeling elements
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0x2h51-02_do.png?alt=media&token=b6d4a7a7-0b46-4a00-84a8-96265cf1ef4b=s0" /><br/><b>Do:</b> Badges must use default color with at least 3:1 contrast</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0x2kti-03_dont.png?alt=media&token=5c3e26cc-09ca-4769-9f83-701d6e8d83cb=s0" /><br/><b>Don't:</b> Avoid custom color roles; if necessary, ensure at least 3:1 contrast</td>
-</tr></table>
+Following the navigation destination, the accessibility label of a badge item is spoken. For badges with counts, the digit is read; otherwise, non-counting badges state **New notification** .
 
-### Labeling
+![Navigation bar highlighting numerical badge.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8l8lhl-04.png?alt=media)
 
-- The accessibility label for a badge is read after its navigation destination
-- Numerical badges have their number read aloud
-- Non-counting badges (small) announce "New notification"
+The digit in numerical badges is read
 
-![Numerical badge has its number read](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8l8lhl-04.png?alt=media&token=99d7e919-9bb3-45ed-a8b9-b961d31ef91c=s0)
+![Navigation bar highlighting non-counting badge.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8l9na6-05.png?alt=media)
 
-![Non-counting badge announces "New notification"](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8l9na6-05.png?alt=media&token=096422e0-2079-4674-8f91-1adb36552e46=s0)
+Badges without counts just signal "New notification"
 
----
+## Visual indicators
 
-## M2 → M3 Differences
+<!-- sources: accessibility (single-source) -->
 
-| Aspect | M2                      | M3                                               |
-| ------ | ----------------------- | ------------------------------------------------ |
-| Color  | Previous color mappings | New color mappings compatible with dynamic color |
+A hue meant to be distinct from navigation elements, icons, and labels is utilized by Badges. To prevent problems with color conflict, employ the default color mapping.
 
-![Badges have new color mappings](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8hz0r2-02.png?alt=media&token=579d40e2-1895-4ed4-a074-22f71265f580=s0)
+![Diagram of large and small badges showing that they need to pass 3 to 1 contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0x2h51-02_do.png?alt=media)
+
+✓ **Do:** A minimum 3:1 contrast is required for Badges using the default color
+
+![Diagram of large and small badges not passing 3 to 1 contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0x2kti-03_dont.png?alt=media)
+
+✗ **Don’t:** Refrain from applying unique color roles to the label text and badge container. Should you require custom roles, ensure a minimum contrast of 3:1.
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- Color: Updated color associations and support for dynamic color
+
+![Navigation bar showing 4 icons with different badge variants in a bright red color.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme8hz0r2-02.png?alt=media)
+
+Updated color assignments are used for Badges

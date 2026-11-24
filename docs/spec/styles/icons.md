@@ -1,423 +1,555 @@
-# Icons — M3 Style Reference
-
-> Small symbols that identify actions and categories, available as Material Symbols with variable font axes for dynamic styling.
-
-Sources: [Overview](https://m3.material.io/styles/icons/overview) · [Applying Icons](https://m3.material.io/styles/icons/applying-icons) · [Designing Icons](https://m3.material.io/styles/icons/designing-icons)
-
+---
+name: icons
+category: styles
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in icons.rewrites.json
+sources:
+  - page: styles/icons/overview.md
+    url: https://m3.material.io/styles/icons/overview
+    lastmod: 2026-07-17
+  - page: styles/icons/applying-icons.md
+    url: https://m3.material.io/styles/icons/applying-icons
+    lastmod: 2026-07-17
+  - page: styles/icons/designing-icons.md
+    url: https://m3.material.io/styles/icons/designing-icons
+    lastmod: 2026-07-17
 ---
 
-## Resources
+# Icons
 
-| Type   | Link                                                                                                               | Status    |
-| ------ | ------------------------------------------------------------------------------------------------------------------ | --------- |
-| Design | [Icons catalog](https://fonts.google.com/icons)                                                                    | Available |
-|        | [Material Symbols Figma plugin](http://goo.gle/material-symbols-figma)                                             | Available |
-|        | [Icon keyline template (ZIP)](https://storage.googleapis.com/material-io-design/downloads/gm_icon_template.ai.zip) | Available |
+Sources: [Overview](https://m3.material.io/styles/icons/overview) · [Applying icons](https://m3.material.io/styles/icons/applying-icons) · [Designing icons](https://m3.material.io/styles/icons/designing-icons)
 
----
+Contents:
 
-## Material Symbol Styles
+- Overview
+- Applying icons
+- Designing icons
 
-Material Symbols are the current default icon set, replacing legacy Material Icons. They support three styles and four variable font axes. Legacy Material Icons remain available but lack variable font capabilities.
+## Overview
 
-### Outlined
+<!-- sources: overview (single-source) -->
 
-Outlined symbols use stroke and fill attributes for a light, clean appearance suited to dense UIs. Stroke weight can be adjusted to complement or contrast your typography.
+To quickly recognize categories and actions, use icons as tiny symbols.
+
+- [fonts.google.com/icons](https://fonts.google.com/icons) is where you find Material Symbols icons. You may resize, recolor, and copy and paste them.
+- To allow dynamic styling within a product, employ the Material Symbols variable font
+- Variable font icons let you adjust their grade, optical size, fill, and weight
+
+[Video: Array of icons with various stylistic attributes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm15hl4wg-m0zqu7hk-GM3-Styles-Icons-GoogleSymbols-1-v01.mp4?alt=media)
+
+### Resources
+
+| Type | Link | Status |
+| --- | --- | --- |
+| Design | [Icons catalog](https://fonts.google.com/icons) | Available |
+|  | [Material Symbols Figma plugin](http://goo.gle/material-symbols-figma) | Available |
+|  | [Icon keyline template (ZIP)](https://storage.googleapis.com/material-io-design/downloads/gm_icon_template.ai.zip) | Available |
+
+### What's new
+
+#### Copy & paste customized Material Symbols
+
+Icons from [Google Fonts](http://fonts.google.com/icons) are now available to copy and paste. After finding and picking an icon, a panel on the right provides tools to change its color, adjust its size, and copy the edited icon to clipboard.
+
+![Panel showing options to size, recolor, and copy selected icon.](https://lh3.googleusercontent.com/22GVNk1VPRz-ISGnqAWll3lQ1nCH-kIK4N9CAFuruMLmLbBhfiK67Twx6vavp11C7h4SwEWEV5AThbbwL-4Bo41mAiFFUuncTmVeJkOe7_M=s0)
+
+A single click now lets you copy icons
+
+#### Material Symbols
+
+Three distinct styles—**outlined**, **rounded**, and **sharp**—are available in the updated variable icon font set. Every Material Symbol has been redesigned for a modern look and pixel-crisp clarity.
+
+![Twelve icons depicted in three styles: outlined, with rounded corners, and sharp.](https://lh3.googleusercontent.com/d6OqHaOBaWELWCZotRLSIUZAo3C27dSi5_Ua9M7sbngYx9g96UT_XvYygJu91McSeg9kIYWoQKsFUFpce-GSzZ00z1-xIteXDMCnwQqTL_F2=s0)
+
+1. Outlined
+2. Rounded
+3. Sharp
+
+#### Adjustable axes
+
+There are four variable font properties for Material Symbols known as **axes**. These **axes** are symbol characteristics that can be modified for different visual effects. They include: weight, fill, optical size, and **grade**.
+
+[Video: A range of symbols shown with the same weight, fill, grade, and optical sizes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm15hn3i9-m0zqvlds-GM3-Styles-Icons-GoogleSymbols-3-v01.mp4?alt=media)
+
+#### Material Symbols Figma plugin
+
+Quickly [integrate Material Symbols](http://goo.gle/material-symbols-figma) within your current Figma designs.
+
+![Screenshot of Material Symbols plugin in Figma.](https://lh3.googleusercontent.com/j5g_ja2YLi2k6-LT8owV2linpliKOgfo9TTNB8GpatQsvf27fKW-Bg-rugLEb-YV7-_gmlMkSVagJAxOxNLwROlkOOX3lgPmNV5p7x99fBADJQ=s0)
+
+plugin Figma Symbols
+
+## Applying icons
+
+<!-- sources: applying-icons (single-source) -->
+
+### Icon & Material Symbol styles
+
+Three styles—**outlined, rounded,** and **sharp**—are provided for Material Symbols, which now serve as the standard. (While Material Icons remain accessible, they lack the variable font features found in Material Symbols.)
+
+#### Outlined style
+
+A light, tidy appearance is achieved with outlined symbols through fill and stroke attributes, making them suitable for crowded UIs. You can modify the stroke weight of outlined icons to either match or differ from the weight of your typography.
 
 ![Examples of outlined symbols with stroke and fill attributes.](https://lh3.googleusercontent.com/NITdaioIfPMFXtgGSZOAUaQAmu5RnuM7lBu-tgnUlYJcGcYFkRHZW-PUvlKL9V2D8q1yDaTuPkKtE7sskQe38VnAuePzsG4dVBPdgMRIUsGZrQ=s0)
 
+Outlined style
+
 ![Outlined icon set on grid.](https://lh3.googleusercontent.com/0j-lncgOKEaj1vIlqpCtJFYSABk8qd_ObLGjIHo6GoeiOMec3zhywlTCRoQKg7atKSw7pMKHKs5I3ONX_zksNw6t7y9O0edYzgH_sUFy7Qw=s0)
 
-2dp outlined icons remain readable across sizes and applications.
+Icons with a 2dp outline stay legible regardless of application or size
 
 ![Four filled symbols showing full body human and proprietary icons.](https://lh3.googleusercontent.com/SfVfEC_iB2KCOovf_1uXq63G6rqF6O0mscTKJxS1r7pyyEzBd3wiCDM9uIthivq8HVworv5tHcviS1P2TnJhRvFecaevNjj-ii8JCOQEkCzQ=s0)
 
-Some symbols should remain filled for optimal legibility — full-body human icons, proprietary icons, etc.
+To ensure icons are easily recognized and legible, certain symbols—like proprietary icons or full body human icons—ought to stay filled.
 
 ![Thin-lined outlined symbols correspond to app typography.](https://lh3.googleusercontent.com/LI8XSyc-00JXHDVzvPlpUW3hlUa1AOAw8WtDJEY8hFrT9HWaXcnLwLtp6xOtpAZKPfQ0LKw2xMwPTN49rCDbCNfOuj9nhV1Nst9rN7nLziqgJQ=s0)
 
-Lighter stroke weights can mirror thin typographic lines for visual harmony.
+These outlined symbols use a lighter stroke weight to match the thin lines found in the app’s typography
 
-### Rounded and Sharp
+#### Rounded and sharp styles
 
-**Rounded** symbols use a corner radius that pairs well with heavier typography, curved logos, or circular design elements.
+For brands expressing their aesthetic through circular elements, curved logos, or bold typography, rounded symbols provide a matching corner radius.
 
-**Sharp** symbols use straight-edged corners for a crisp style that stays legible at small scales. Their rectangular forms suit brands not well-reflected by rounded shapes.
+Corners with straight edges are shown by sharp symbols, providing a clean look that stays clear even when scaled down. Brand identities that rounded shapes cannot effectively represent can be supported by these rectangular forms.
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/1693CqD9_CmhYoElnFf8V5ly0K7VilwBdN0vM__ZHWrtJbUETha33YGemH2m1jQs-Grvjum45REiPtiVfHHWmWYnNTgbHcda4lN_B8L2fikn=s0" /><br/>Rounded-style icons</td>
-<td><img src="https://lh3.googleusercontent.com/2of_ZGzkEa9717oRMMbnIegHsSZ3cq4dqfJBk9nFZsylUWS7uu_UMLKt1bslN16NTZ-HvzHsa1TBWRoFh2Aq-iw0LfuuaOFrV5LzO8kEYo_b=s0" /><br/>Sharp-style icons</td>
-</tr></table>
+![Examples of rounded-style icons.](https://lh3.googleusercontent.com/1693CqD9_CmhYoElnFf8V5ly0K7VilwBdN0vM__ZHWrtJbUETha33YGemH2m1jQs-Grvjum45REiPtiVfHHWmWYnNTgbHcda4lN_B8L2fikn=s0)
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/xsz82JhMHuXKHMIOjZl5_AxmDuJ7r4N4qAttTUQLAGxgv-_jjRF8XL80bBV-nQDV0QLFhp2IpnuDfPE2KtGmBFgObMmTgtWSTnDRA_G7ezF6=s0" /><br/>Corner radii for round icons</td>
-<td><img src="https://lh3.googleusercontent.com/LX-6hOBVduUEfQoilcJAdgQSNxb_sADHCl-pvEoaE2otQ3IBa93pyG-K4rr4baR-Va-2gQ4t8KaDLjF5DvegUI1oPhVz8buC9pb4dmM0OsOatQ=s0" /><br/>Square corner radii for sharp icons</td>
-</tr></table>
+Icons with a rounded style
+
+![Examples of sharp-style icons.](https://lh3.googleusercontent.com/2of_ZGzkEa9717oRMMbnIegHsSZ3cq4dqfJBk9nFZsylUWS7uu_UMLKt1bslN16NTZ-HvzHsa1TBWRoFh2Aq-iw0LfuuaOFrV5LzO8kEYo_b=s0)
+
+Icons with a sharp style
+
+![Plus icon as a round icon.](https://lh3.googleusercontent.com/xsz82JhMHuXKHMIOjZl5_AxmDuJ7r4N4qAttTUQLAGxgv-_jjRF8XL80bBV-nQDV0QLFhp2IpnuDfPE2KtGmBFgObMmTgtWSTnDRA_G7ezF6=s0)
+
+Round icons corner radii
+
+![Plus icon as a sharp icon.](https://lh3.googleusercontent.com/LX-6hOBVduUEfQoilcJAdgQSNxb_sADHCl-pvEoaE2otQ3IBa93pyG-K4rr4baR-Va-2gQ4t8KaDLjF5DvegUI1oPhVz8buC9pb4dmM0OsOatQ=s0)
+
+Sharp icons utilize square corner radii
 
 ![Travel app with rounded buttons and rounded icons.](https://lh3.googleusercontent.com/mCxTa2-kL4cr3RoGGp0ck31d1X6pcNU9PwsRvrMjMJd_WEdI4ghQqFLHZhplRehA6VUEp-In8xSzx7IW4u8wkFxPfh9q4h5Vg-lrBVIVlIZI=s0)
 
-Rounded buttons paired with round icons for consistent styling.
+Round icons and rounded buttons are utilized by this app
 
 ![Six icons implementing sharp style.](https://lh3.googleusercontent.com/3rgq9bW75P7e5_psqx1nG5DpJz1SLgKgRbM3gBecPyvOtTa3fpV5guy5pANb1aCoJigrc_YFI2lgUyH9hLZb6sQA563r0PPvv_mk0-Vrjud_=s0)
 
-The 0dp corner radius of the sharp icon set echoes rectangular design details.
+This app's rectangular styling is reflected by the sharp icon set's 0dp corner radius
 
----
+### Customizing Symbols
 
-## Customizing Symbols — Variable Font Axes
+There are four modifiable stylistic variable font properties known as **axes** for Material Symbols. The term axis describes a symbol's characteristic that is changeable to produce different visual looks.
 
-Each Material Symbol has four adjustable axes: **weight**, **fill**, **grade**, and **optical size**.
+Four axes—**weight, fill, grade,** and **optical size**—are included in every style symbol.
 
-### Weight
+#### Weight
 
-Defines the symbol's stroke weight. Range: **100** (thin) to **700** (bold). Weight also affects overall symbol size.
+The stroke weight of a symbol is determined by Weight, which spans from thin (100) to bold (700). The total dimensions of the symbol may also be influenced by Weight.
+
+[Video: A symbol in a range of weights](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flxyimvha-GM3-Styles-Icons-GoogleSymbols-2-v01.mp4?alt=media)
 
 ![400 regular-weight icons used in standard navigation drawer and modal navigation drawer.](https://lh3.googleusercontent.com/wKUXMKTdyZtth9GUf_fGzbdjTMjM_ZeEC1BhklAoF58Kwrfxe4VRG8S9QPgbM2_c5TyFCYM-u8uS8ixp3aTZqaagy9GFYcAY-I2UwwXfTA=s0)
 
-400 (regular) weight symbols.
+400 symbols of regular weight
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/8eS5GX0N8CASfzawSKEGcqWllpA2XhOsskn0BIchmMoCn8ue8xtwRvdey4Qrc_KROBYopUIWryI37sXz_s-haLrxnnqe-GalaxmBnlBnyNgM=s0" /><br/><b>Don't:</b> Don't use the lightest weight (100) for standard 24dp icons. Minimum weight at this size: 200.</td>
-<td><img src="https://lh3.googleusercontent.com/NTdHCIxR5zuLLqqD6iFFJSfgvF2jzNeZJmGZalX70xK3or9j0lV3YC171WGbBgnn0BVlfBkiUVc2nl4sm_2wp0Wh-nURP5A1bhCV6NWTRQ=s0" /><br/><b>Caution:</b> Be careful using excessive weight for standard 24dp symbols.</td>
-</tr></table>
+![Photo gallery using 100 weight icons.](https://lh3.googleusercontent.com/8eS5GX0N8CASfzawSKEGcqWllpA2XhOsskn0BIchmMoCn8ue8xtwRvdey4Qrc_KROBYopUIWryI37sXz_s-haLrxnnqe-GalaxmBnlBnyNgM=s0)
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/SQQcqTFOA-M-ehGqnr3Z4Rb_HbbnqbHFCY7FXx4I4RiZy46OsfkfvLM811XIxRhbwNrjtVzmGFJDC2vEGSZjLTpP4nsdB4A8v-laozlYaIjuaw=s0" /><br/><b>Do:</b> Apply weights consistently</td>
-<td><img src="https://lh3.googleusercontent.com/rjDvziOppxSIP_YgwV23A4mk-8jADPdYEMi831RA86heiKJ7-JYYdzGgJRfkj7on7A_QctnolqPyc3N8X9VO3PFL7mCBmnQWK19jb3rLVutXUw=s0" /><br/><b>Don't:</b> Don't mix different weights</td>
-</tr></table>
+✗ **Don’t:** Avoid applying the lightest weight to icons of standard-size (24dp). A weight of 200 is the minimum required for this size.
 
-### Fill
+![Three side-by-side 24p standard symbols.](https://lh3.googleusercontent.com/NTdHCIxR5zuLLqqD6iFFJSfgvF2jzNeZJmGZalX70xK3or9j0lV3YC171WGbBgnn0BVlfBkiUVc2nl4sm_2wp0Wh-nURP5A1bhCV6NWTRQ=s0)
 
-Transitions symbols between outlined (0) and filled (1) styles. Use fill to convey state transitions such as selected/unselected. Along with weight, fill is a primary attribute affecting overall symbol appearance.
+exclamation Caution Avoid applying too much weight to symbols that are 24dp
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/SzbFWn7colc2D24ZLfpp1voL9gbr6aWq5PqYe6SMk-ePyloNtvJBtvWv6QIzg-U04qpLsGUveZuucnOBeDHHQCTH0-zVVJUrAZbfxagS9-U=s0" /><br/>Unfilled symbols (fill: 0)</td>
-<td><img src="https://lh3.googleusercontent.com/qD3WG3YYKVxNS-lDuyxd1_sD7M0SSbn4JHVCJ1rkolRruqoG5A6QeHf3bl6QIzYRz3NUHjwHRx3Ng8m-AKleQmsTx5njnuUxgf00RUdySas=s0" /><br/>Filled symbols (fill: 1)</td>
-</tr></table>
+![Navigation rail with consistent symbol weights.](https://lh3.googleusercontent.com/SQQcqTFOA-M-ehGqnr3Z4Rb_HbbnqbHFCY7FXx4I4RiZy46OsfkfvLM811XIxRhbwNrjtVzmGFJDC2vEGSZjLTpP4nsdB4A8v-laozlYaIjuaw=s0)
 
-### Grade
+✓ **Do:** Use weights in a uniform manner
 
-Provides more granular thickness adjustments than weight, with a smaller impact on overall symbol size. Grade can be matched between text fonts and symbols for visual harmony (e.g., text at -25 grade pairs with symbols at -25 grade).
+![Navigation rail with varying symbol weights.](https://lh3.googleusercontent.com/rjDvziOppxSIP_YgwV23A4mk-8jADPdYEMi831RA86heiKJ7-JYYdzGgJRfkj7on7A_QctnolqPyc3N8X9VO3PFL7mCBmnQWK19jb3rLVutXUw=s0)
+
+✗ **Don’t:** Avoid combining various weights
+
+#### Fill
+
+You can use Fill to shift between a style that is more outlined and one that is more filled or reversed.
+
+To indicate a shifting state, like moving from unfilled to filled, you can apply a fill attribute. This value spans from 0 to 1, where 1 represents a full fill. Fill serves as a main attribute, alongside weight, that affects how a symbol appears.
+
+![Unfilled icons.](https://lh3.googleusercontent.com/SzbFWn7colc2D24ZLfpp1voL9gbr6aWq5PqYe6SMk-ePyloNtvJBtvWv6QIzg-U04qpLsGUveZuucnOBeDHHQCTH0-zVVJUrAZbfxagS9-U=s0)
+
+Symbols that are not filled, where the fill is 0
+
+![Set of filled icons.](https://lh3.googleusercontent.com/qD3WG3YYKVxNS-lDuyxd1_sD7M0SSbn4JHVCJ1rkolRruqoG5A6QeHf3bl6QIzYRz3NUHjwHRx3Ng8m-AKleQmsTx5njnuUxgf00RUdySas=s0)
+
+Symbols that are filled, using a fill of 1
+
+[Video: Bottom navigation with filled symbols in selected and unselected states](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flxyion1g-GM3-Styles-Icons-GoogleSymbols-5-v01.mp4?alt=media)
+
+#### Grade
+
+A symbol's thickness is influenced by grade and weight. Changes made to grade are less impactful on symbol size and offer more precision than changes to weight.
+
+Certain text fonts also support Grade. To achieve a balanced look, you can align Grade levels for symbols and text. For instance, symbols can use a value of -25 to correspond with a text font that has a -25 grade value.
 
 ![Symbol thickness at grade 0 and at negative grade.](https://lh3.googleusercontent.com/6deVhGCNQVFlz3vGsH5-kQL5T6CCPVRlPAhCuttePnTOlAwggnzBRbgoFY7Webri3bjr9a3tUbks9ywkVL2Fzh0LODF68YFsUda2jxYY-jpj=s0)
 
-1. Grade 0 — thickness unchanged
-2. Negative grade — thickness appears lighter
+1. Symbol thickness remains constant at grade 0
+2. Symbol thickness seems thinner at negative grade
 
-**Visual bleed compensation:** Dark icons on light backgrounds appear larger than light icons on dark backgrounds. To match apparent size:
+To address **visual bleed**, where contrast affects how large an image appears, you can use grade. A value of 0 is the standard grade for dark icons placed on light backgrounds, while -25 is used for light icons on dark backgrounds to ensure the icon size looks consistent.
 
-- Light background (dark icon): grade **0** (default)
-- Dark background (light icon): grade **-25**
+![Button with icon and text in light UI.](https://lh3.googleusercontent.com/sa4jMZcb7wgSc6dr9ukJwphaXJ2xGv9JY9J4bUzr-rVszHsZHtv3d7EUvik6aeguct-HBPT33edwL0RE07LllEtN4CBWpK63VN9jH2LqWJZl=s0)
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/sa4jMZcb7wgSc6dr9ukJwphaXJ2xGv9JY9J4bUzr-rVszHsZHtv3d7EUvik6aeguct-HBPT33edwL0RE07LllEtN4CBWpK63VN9jH2LqWJZl=s0" /><br/>Default grade (0) in light UI</td>
-<td><img src="https://lh3.googleusercontent.com/I19Xp1c2AE61NR59ulZ_Y2R00EpYUKpCYUAI-CsvRQhJH_u1DQowxCuzClkMmLRDhabIoxLwVe3GX_nolCCzoHEoRshaB-aSJufgXyaaBP81=s0" /><br/>Negative grade in dark UI</td>
-</tr></table>
+A light UI showing an Icon button with a 0 default grade symbol
+
+![Button with icon and text in dark UI.](https://lh3.googleusercontent.com/I19Xp1c2AE61NR59ulZ_Y2R00EpYUKpCYUAI-CsvRQhJH_u1DQowxCuzClkMmLRDhabIoxLwVe3GX_nolCCzoHEoRshaB-aSJufgXyaaBP81=s0)
+
+Dark UI displaying an Icon button with a negative grade symbol
+
+Apply a positive value grade to increase stroke weight and prominence, for instance, to indicate an active icon state.
 
 ![Photo icon in active state appearing bolder.](https://lh3.googleusercontent.com/vnhwCiEdGuhVg1qQSx0ag_5mWyKo5ym-7_BzKKzol6uuwaQJZ4GCcbek1O1qkBYehkJbY6L0POGPZbHmAwsdSQOxu3xWNdFqPKCCC0F-KvQt=s0)
 
-Use positive grade values to add emphasis, such as for active icon states.
+A positive value grade provides emphasis for an icon in an active state
 
-### Optical Size
+#### Optical sizes
 
-Range: **20dp** to **48dp**. Automatically adjusts stroke weight as icons scale, so proportions remain visually consistent across sizes — unlike traditional vector scaling which makes enlarged icons appear too heavy.
+Between 20dp and 48dp is the range for optical sizes.
+
+To maintain a consistent appearance across various dimensions, the stroke weight (thickness) is modified as the icon size is scaled. You can use Optical size to automatically modify the stroke weight whenever the symbol size is reduced or enlarged.
 
 ![Four icons gradually increasing in optical size.](https://lh3.googleusercontent.com/je6qof_lyVWK8xpAgUPfCky20Ut7WfMnqfiHLXYhcrOwXg82WSL-WJal-a9vdqukOy69W9HeIzwqU4uT1cLbFMNqYI8wTa2qfcdBHigWCSeI=s0)
 
-Four optical sizes: 20dp, 24dp, 40dp, 48dp.
+20dp, 24dp, 40dp, and 48dp are the four optical sizes
 
-![Desktop dropdown menu with icon in active state.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhj7jch-18.png?alt=media&token=d577305e-e1f3-4621-a1a1-0f2151a6fded=s0)
+Usually, a 24dp source vector is used to resize icons, which creates a scaled version that feels overly heavy relative to the first. By using the optical size axis, the stroke weight (thickness) remains consistent even when the icon size increases.
 
-Use 20dp optical size for dense desktop layouts.
+[Video: 1. Material icon 2. Material Symbol](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flxyiqgos-GM3-Styles-Icons-GoogleSymbols-6-v01.mp4?alt=media)
 
-![Forward and reverse symbols highlighted on device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhj7te6-19.png?alt=media&token=57bd2017-700e-4caf-bd57-187905e3b0ae=s0)
+![Desktop dropdown menu with icon in active state.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhj7jch-18.png?alt=media)
 
-Use 40dp–48dp symbols when primary actions need emphasis.
+For desktop layouts that are dense, apply a 20dp optical size value
 
----
+![Forward and reverse symbols highlighted on device.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhj7te6-19.png?alt=media)
 
-## Pairing Icons with Typography
+For emphasizing main actions, employ symbols with a bigger 40dp–48dp size
 
-Material Symbols are designed to appear alongside text. Choosing the right icon style ties interface content together and reinforces branding.
+### Using Material Symbols with typography
+
+Because they are created using logic akin to fonts, Material Symbols frequently sit next to text. Your product's unified brand identity is strengthened when you select an appropriate icon set to unify the interface content.
 
 ![Selections of icons and typography examples in different contexts where weights and sizes are paired.](https://lh3.googleusercontent.com/B9xj9QGaGSZrOOF_s5QLkBs7V3endBABW6Ba3-1g6u8gMufmPj3CFy5s6zdYqxJ0F4Zz3SsQsF3yZi6n59olBs4l8T3kLbPOVwRm7Anu_wE=s0)
 
-Match the optical weight and size of text and icons for consistency.
+Align the size and optical weight of the icon and text for a consistent look
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjbtka-30-do.png?alt=media&token=79a7a27b-c4c8-4ae6-bb39-f9799daf5873=s0" /><br/><b>Do:</b> Use the same size for symbols and text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjcgls-31-dont.png?alt=media&token=a16d5520-4d25-4e1d-af1e-5bdf98f8f39b=s0" /><br/><b>Don't:</b> Don't mix symbol and text sizes</td>
-</tr></table>
+![Text and icon that are the same size.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjbtka-30-do.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjcu6l-21-do.png?alt=media&token=35378cdb-d35e-4be7-b60b-b0fbbccaedee=s0" /><br/><b>Do:</b> Use the same optical weight for symbols and text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjd06m-22-dont.png?alt=media&token=7fbac568-3e7f-4208-b2aa-206f2a7187d9=s0" /><br/><b>Don't:</b> Don't use different optical weights for symbols and text</td>
-</tr></table>
+✓ **Do:** Ensure text and Material Symbols share an identical size
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjdahx-23.png?alt=media&token=f9cea242-e5bc-4d18-bd14-1edba5aeb933=s0" /><br/><b>Do:</b> Shift the baseline of symbols down ~11.5% of the text size</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjdnhz-24.png?alt=media&token=c9b2afb8-b0e3-469d-98f0-55b687fe8aeb=s0" /><br/><b>Don't:</b> Don't use the same baseline for symbols and text</td>
-</tr></table>
+![A small icon mismatched with larger text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjcgls-31-dont.png?alt=media)
 
----
+✗ **Don’t:** Avoid using different sizes for text and your symbol
 
-## Accessibility
+![An icon and text that are the same optical weight.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjcu6l-21-do.png?alt=media)
 
-### Labels
+✓ **Do:** Ensure that text and your symbol share an identical optical weight
 
-Label text provides short, meaningful descriptions for abstract symbols, particularly useful in navigation.
+![An icon and text that have mismatched optical weight.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjd06m-22-dont.png?alt=media)
+
+✗ **Don’t:** Avoid applying distinct optical weights to text and Material Symbols
+
+![Icon that has had its baseline shifted down 11.5%.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjdahx-23.png?alt=media)
+
+✓ **Do:** Lower the symbol baseline by roughly 11.5% of the text size
+
+![Icon and text that are using the same baseline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhjdnhz-24.png?alt=media)
+
+✗ **Don’t:** Avoid aligning text and Material Symbols on a shared baseline
+
+### Accessibility
+
+Find further details on improving icon accessibility.
+
+#### Icons with a label text
+
+When icons are too vague, label text offers brief, clear explanations. This is often useful for navigation.
 
 ![Navigation bar showing four destinations, with 1 active destination featuring both icon and text label.](https://lh3.googleusercontent.com/j8oZj62CVfprVgWWH3n3mlJeRVzQmRC5CKr2cWHfoSX57ew8-pGjFAq-02JUcbvFbF_q8pk-t6uIsch5W3g7Mx4_vAjdRvxGYyqMwbnGRJg=s0)
 
+Brief summaries are given by Label text, which helps particularly with navigation
+
 ![Navigation bar with four destinations with only icons, no labels.](https://lh3.googleusercontent.com/7OMGLPJL7_MNKLFjI-6WDtTNl71E6_33nW5veT5d11JTc12KcLittcZRo4UocqaFOVngK7aAwUQiaPbUblpgpGR84IuOKg7FAVsIMPc1rDe_=s0)
 
-Icon-only navigation requires caution — icon meaning must be unambiguous and accessible. Labels can be omitted only when reduced visual impact is necessary.
+Be careful when showing icons that lack labels. Ensure that the meaning of an icon is always clear and available to every user. In certain cases where a smaller visual presence is required, text labels may be left out.
 
-### Small Icons
+#### Small icons
 
-Material Symbols scale without fidelity loss. Simple symbols (e.g., star ratings) work at any size. Below 20dp, add accompanying text labels for:
+Fidelity is maintained when Material Symbols are resized. As long as they are recognizable, basic icons, such as rating stars, may stand alone regardless of size. To preserve accessibility and clarity of purpose, a text label must accompany other symbols when they are smaller than 20dp. Such symbols are:
 
-- **Complex icons** — highly detailed or multi-part symbols
-- **Key action icons** — essential to product usage
+- Icons that possess many parts or are very intricate
+- Icons representing a primary action, which are vital for product utility
 
-### Target Size
+#### Target size
 
-Adequate touch/click targets must surround icons:
+To ensure interaction and legibility, icons need sufficient surrounding space.
 
-| Symbol Size | Target Size | Context                                   |
-| ----------- | ----------- | ----------------------------------------- |
-| 24dp        | 48dp        | Default (touch)                           |
-| 20dp        | 40dp        | Desktop (mouse + keyboard, dense layouts) |
+A target size of 48dp is typically required for symbols that are 24dp.
 
 ![1. 24dp add symbol inside 48dp red square, 2. mobile UI with attach, add, and more symbols.](https://lh3.googleusercontent.com/h7MZyWhfk2htQxAKiayqIg7RMuQPe7dO0s9LtR67M_F3BX5P4EMK39CP8FcPGDDZQGyHukKi_hN4sTQY9l5JJfMO9t923WF8mq5-y13vNgyKwg=s0)
 
-Mobile: 24dp symbol in 48dp target.
+1. Measurements
+2. Placement
+
+Layouts can be made more compact by reducing measurements if a keyboard and mouse serve as the main ways to provide input.
+
+For a symbol measuring 20dp, a target size of 40dp is permissible.
 
 ![1. 24dp add symbol inside 48dp red square, 2. desktop UI with attach, add, and more symbols.](https://lh3.googleusercontent.com/o2tBLCRs4SIm7zRa9mI0PI7Z3gicqWxR8KsbCKYUQsZjh4MGd7jgvGaQH2p2UtFs2O8Mj5t1HvGcwguLrtfLFLYn78vEUQKm82eRrbMI84Kfgg=s0)
 
-Desktop: condensed measurements for dense layouts.
+1. Measurements
+2. Placement
 
----
+### Localizing icons
 
-## Localization
+Verify that your iconography works well within regional markets by testing it among various languages, cultures, and age groups, while adhering to these best practices:
 
-Test iconography across age groups, cultures, and languages. Key guidelines:
-
-- Use labels alongside abstract icons
-- Navigation items must always have labels for clarity and accessibility
-- Account for varying tech literacy — frequent internet users may interpret icons differently than infrequent users
+- Apply labels if symbols or icons feel too vague
+- Ensure navigation items include labels to improve accessibility and clarity
+- Account for technical expertise: users with high internet usage might interpret icons differently than those with lower usage
 
 ![Comparison of three UIs showing add to cart, add to bag, and add to basket.](https://lh3.googleusercontent.com/Bd216SHyMia-hNHEYbG3QzmK0DTg0qx0YiDQlQg_qe78YzOC-ad4kP_4Eu4gzyEDTpSd-UtYyMa5sQ__2tpRYbFL4suTNVrY0Z0WSq3txAJW=s0)
 
-Translate icons for local markets — different locales may prefer a cart, bag, or basket for checkout.
+Adapt icons to suit regional preferences. For instance, a basket, bag, or cart might be favored for checkout experiences depending on the locale.
 
-### Cultural Significance of Colors and Symbols
+#### Cultural influence of colors and symbols
 
-Color carries cultural meaning (white = purity in the West, mourning in some Eastern cultures). Symbols also vary — owls symbolize wisdom in many Western cultures but are viewed negatively in some Eastern ones. Be mindful that meanings shift across cultures.
+Different cultures assign distinct emotional meanings and cultural importance to color. While western societies often link white to purity, certain eastern societies use it to denote mourning. Think about how symbols are interpreted culturally. For instance, owls are seen as signs of wisdom in numerous western cultures, yet some eastern cultures perceive them as bad omens. Remember that the significance of symbols can differ greatly between cultures when you design or employ them.
 
 ![Comparison of UIs where red and green are warning colors.](https://lh3.googleusercontent.com/QZaCZSYut1aimPBGl7YFyeg1TaTYsDOorpW9snbYy9v8EP1NAxeOgNXTnriEP8re4A5GfVLNiAwtWxaxLXbw5AZqeU5lvw1HSHMwP9zsfg_g=s0)
 
-Some locales use red as a warning color; others use green.
+Consider the way color is interpreted. Green might signify a warning in certain locales, whereas red does so in others.
 
----
+## Designing icons
 
-## Design Principles
+<!-- sources: designing-icons (single-source) -->
 
-Icons must be simple, modern, and consistent. Their small size demands strict adherence to guidelines while expressing essential characteristics.
+### Design principles
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhi79a8-1.png?alt=media&token=451212d1-7de5-44e4-98e2-7f9985913116=s0" /><br/><b>Do:</b> Simplify icons for clarity and legibility</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhi8n00-2.png?alt=media&token=40bea5d0-2d09-42d0-9b6a-b182fb7fb729=s0" /><br/><b>Don't:</b> Don't be overly literal or complex</td>
-</tr></table>
+Interface designs rely on icons to deliver significant information within a compact area. These graphics are crafted to feel contemporary, approachable, uncomplicated, and occasionally playful. Because they are small, every icon needs to follow rules closely to maintain clarity and uniformity while conveying its core meaning.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhi9wll-3.png?alt=media&token=b19af771-b281-4d84-9ced-53cace623b7b=s0" /><br/><b>Do:</b> Make icons graphic and bold</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiaure-4.png?alt=media&token=49b74c47-52cb-4ee0-b968-2bba4ea56225=s0" /><br/><b>Don't:</b> Don't use delicate or loose organic shapes</td>
-</tr></table>
+![Front view of boat icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhi79a8-1.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhibyvj-5.png?alt=media&token=bf9ab6d9-d86e-4014-8c9e-e60874027699=s0" /><br/><b>Do:</b> Maintain a consistent visual style throughout an icon set</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhicb7v-6.png?alt=media&token=e5a225b0-6388-4ac7-9799-c75ba995749d=s0" /><br/><b>Don't:</b> Avoid mixing styles within one icon set</td>
-</tr></table>
+✓ **Do:** Make icons simpler to improve their legibility and clarity
 
----
+![Boat image with sails, mast, and flag.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhi8n00-2.png?alt=media)
 
-## Icon Sizes and Layout
+✗ **Don’t:** Steer clear of intricate icons. Do not be too literal.
 
-### Standard (Baseline) Size
+![Use geometric, consistent shapes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhi9wll-3.png?alt=media)
 
-Standard icons render at **24dp x 24dp**. Design at 100% scale for pixel-perfect accuracy.
+✓ **Do:** Ensure that icons are bold and graphic
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhid657-7.png?alt=media&token=497fdf34-12ee-4ffb-9cad-6045cc3ee1f0=s0" /><br/>24dp grid at 100% scale</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiddsr-8.png?alt=media&token=5af129e8-c2b7-4719-8c75-1bcd4e19b568=s0" /><br/>24dp grid at 1000% scale</td>
-</tr></table>
+![Detailed thumbs-up icon with contoured fingers in outline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiaure-4.png?alt=media)
 
-### Additional Optical Sizes
+✗ **Don’t:** Avoid employing organic forms that are loose or delicate
 
-| Size | Use Case                                    |
-| ---- | ------------------------------------------- |
-| 20dp | Desktop, dense layouts, small-scale visuals |
-| 24dp | Standard (baseline)                         |
-| 40dp | Display/headline type, larger screens       |
-| 48dp | Display/headline type, larger screens       |
+![Four icons with a consistent style.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhibyvj-5.png?alt=media)
 
-![Four document icons shown at increasing scales.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhidx2o-9.png?alt=media&token=f2d1ca4b-09ee-43e2-b621-989695fdcdd5=s0)
+✓ **Do:** Keep a uniform aesthetic across a single icon set.
 
-### Standard (Baseline) Layout
+![Four icons with a inconsistent styles.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhicb7v-6.png?alt=media)
 
-Icon content must stay within the **live area** — the visible, non-clipped region. Content may extend into padding between the live area and **trim area** if extra visual weight is needed, but must never exceed the trim area.
+✗ **Don’t:** Refrain from combining different styles within a single icon set
 
-| Area      | Dimensions           |
-| --------- | -------------------- |
-| Trim area | 24dp x 24dp          |
-| Live area | 20dp x 20dp          |
-| Padding   | 2dp around perimeter |
+### Icon sizes and layout
 
-![A 24dp-by-24dp icon grid with the 20dp-by-20dp live area highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhienpf-10.png?alt=media&token=b8afbf0e-da99-4611-9ea4-0c338f77fb64=s0)
+#### Standard (Baseline) icon size
 
-![A 24dp-by-24dp icon grid with the inner 2dp padding highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhievo4-11.png?alt=media&token=3b55c1d9-74e8-458b-91fb-0e1bce8fc9db=s0)
+A size of 24dp x 24dp is used for standard icons. To ensure they are pixel-perfect, design icons to be seen at 100% scale.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhifrut-12.png?alt=media&token=2defbe33-bf98-42f6-8f9c-7ede12b5bbc7=s0" /><br/><b>Do:</b> Keep content within the 20dp x 20dp live area</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhig8hf-14.png?alt=media&token=8563d22a-fac6-498d-a893-0578831ff8a7=s0" /><br/><b>Don't:</b> No part of the icon should extend outside the trim area</td>
-</tr></table>
+![Icon at 100% scale on a 24dp grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhid657-7.png?alt=media)
 
-![Icon using live area and trim area.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhig0cg-13.png?alt=media&token=f9cd0fc1-a871-4f36-a31f-a58277000c41=s0)
+A 24dp grid shown at 100% scale
 
-**Caution:** Content may extend into padding only when additional visual weight is needed.
+![Icon at 1000% scale on a 24dp grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiddsr-8.png?alt=media)
 
----
+A 1000% scale of the 24dp grid
 
-## Grid and Keyline Shapes
+#### Additional optical icon sizes
 
-The icon grid establishes rules for consistent, flexible positioning. Keyline shapes serve as the foundation for maintaining visual proportions.
+Other dimensions are available for Icons: 20dp, 40dp, and 48dp. While 20dp is mainly used for small scale visuals, dense layouts, and desktop, the 40dp and 48dp options are tailored for larger screen sizes or headline and display type.
 
-### Icon Design Template
+![Four document icons shown at increasing scales.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhidx2o-9.png?alt=media)
 
-For icons not covered by the 2,000+ [Google Fonts icon library](https://fonts.corp.google.com/icons), download the [24dp keyline template](http://goo.gle/icontemplates) (ZIP, Adobe Illustrator).
+Available dimensions for icons: 20dp, 24dp, 40dp, and 48dp
 
-### Keyline Shapes
+#### Standard (Baseline) icon layout
 
-![A 24dp-by-24dp icon grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhihomb-15.png?alt=media&token=ebd0158f-8fe2-4d24-a545-76db96e9e9b4=s0)
+Keep icon content within the **live area**, defined as the part of an image that typically stays visible (for example, avoiding spots where scrolling triggers sidebars).
 
-![A 24dp-by-24dp grid of foundational icon keylines: square, circle, vertical rectangle, horizontal rectangle.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhihvvy-16.png?alt=media&token=005df028-43a6-40e9-b96a-caa0c370a21c=s0)
+To increase visual prominence, elements can overlap the space separating the live area from the **trim area** (the full graphic dimensions). The trim area must contain all portions of the icon.
 
-| Keyline Shape        | Dimensions    |
-| -------------------- | ------------- |
-| Square               | 18dp x 18dp   |
-| Circle               | 20dp diameter |
-| Vertical rectangle   | 16dp x 20dp   |
-| Horizontal rectangle | 20dp x 16dp   |
+![A 24dp-by-24dp icon grid with the 20dp-by-20dp live area highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhienpf-10.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiiy4c-17.png?alt=media&token=726aa27c-fd2b-4270-b76a-dc9f925bf1d8=s0" /><br/>Square: 18dp</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhij5mm-18.png?alt=media&token=062e95df-32c7-44c3-b1f6-81731e1930dc=s0" /><br/>Icon on square keyline</td>
-</tr></table>
+A 20dp x 20dp live area restricts areaIcon content, which has 2dp of padding along its edges.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhijf4f-19.png?alt=media&token=434a0acd-3f17-4b69-b37e-c53f2a611e08=s0" /><br/>Circle: 20dp diameter</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhijo1a-20.png?alt=media&token=57209aae-7be7-441b-b544-aec9b0ec96d3=s0" /><br/>Icon on circle keyline</td>
-</tr></table>
+![A 24dp-by-24dp icon grid with the inner 2dp padding highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhievo4-11.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhikriz-21.png?alt=media&token=e3890dfe-5c76-4e55-9865-1e0b0b5a310f=s0" /><br/>Vertical rectangle: 16dp x 20dp</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhikzyl-22.png?alt=media&token=77cb7533-3aac-464c-afb1-e6965884d54a=s0" /><br/>Icon on vertical rectangle keyline</td>
-</tr></table>
+The active region is enclosed by 2dp of padding
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhil8ui-23.png?alt=media&token=392b52f0-7446-477b-9a7a-aaaa42929690=s0" /><br/>Horizontal rectangle: 20dp x 16dp</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhilh5g-24.png?alt=media&token=9bcae434-7c41-4648-bdc7-71c73184885d=s0" /><br/>Icon on horizontal rectangle keyline</td>
-</tr></table>
+![A 24dp-by-24dp icon grid with the inner 2dp padding highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhifrut-12.png?alt=media)
 
-### Pixel Alignment
+✓ **Do:** Keep icon content within the 20dp-x-20dp live area, leaving 2dp of padding along the edges
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhilpjf-25.png?alt=media&token=9655e02a-a291-466e-b196-e45686e91762=s0" /><br/><b>Do:</b> Position icons "on pixel" within the icon grid (integer coordinates)</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhilynz-26.png?alt=media&token=183e6f8f-dc5d-42db-abd1-c410c172ae3e=s0" /><br/><b>Don't:</b> Don't place icons on decimal coordinates</td>
-</tr></table>
+![Icon using live area and trim area.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhig0cg-13.png?alt=media)
 
----
+exclamation Caution Content can overlap the padding separating the trim area from the live area when more visual weight is required
 
-## Icon Metrics
+![Icon exceeding trim area.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhig8hf-14.png?alt=media)
 
-### Anatomy
+✗ **Don’t:** Ensure no icon elements go beyond the trim area
 
-![Diagram of a calendar icon on a grid highlighting six different elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhird2l-27.png?alt=media&token=c1bdaf8d-d963-42ad-95d5-33b07c5b7fd3=s0)
+### Grid and keyline shapes
 
-1. **Corner** — where two edges meet
-2. **Stroke terminal** — the end cap of an open stroke
-3. **Counter stroke** — inner strokes within enclosed shapes
-4. **Stroke** — the primary lines forming the icon
-5. **Counter area** — enclosed negative space
-6. **Bounding area** — the full icon boundary
+#### Icon design template
 
-### Corners
+You can build your own icons if the more than 2,000 options within [Google Font’s icon library](https://fonts.google.com/icons) do not meet your design needs. To make unique icons using Adobe Illustrator, [Download this 24dp keyline template](https://storage.googleapis.com/material-io-design/downloads/gm_icon_template.ai.zip) * (ZIP file).
 
-Default exterior corner radius: **2dp**. Style-specific behavior:
+_The [_Apache 2.0_](https://www.apache.org/licenses/LICENSE-2.0.html) _license covers this template. You accept the [_Google Terms of Service_](https://policies.google.com/terms) _when you download this document. Information regarding data management for this service is found in the [*Google Privacy Policy*](https://policies.google.com/privacy)._
 
-| Style    | Exterior Corners | Interior Corners     |
-| -------- | ---------------- | -------------------- |
-| Outlined | 2dp rounded      | Square (not rounded) |
-| Rounded  | Rounded (both)   | Rounded (both)       |
-| Sharp    | 0dp (straight)   | 0dp (straight)       |
+#### Icon grid and keyline
 
-For shapes 2dp wide or less, stroke corners should not be rounded.
+Graphic elements are placed with flexibility and consistency by following the defined guidelines of the icon grid.
 
-![Credit card symbol placed on grid with 2dp rounded exterior corners highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiwgza-28.png?alt=media&token=f8095345-1164-4158-a4b8-a488954399de=s0)
+The grid is built upon keyline shapes. These primary forms serve as guides to ensure that visual proportions remain uniform for all system icons.
 
-Exterior corners with 2dp corner radii.
+![A 24dp-by-24dp icon grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhihomb-15.png?alt=media)
 
-![Credit card symbol placed on grid with 2dp linear interior corners highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhis0bd-29.png?alt=media&token=09785c23-d95d-44ff-bfc9-8a578597246a=s0)
+Grid
 
-Interior corners should not be rounded (outlined style).
+![A 24dp-by-24dp grid of foundational icon keylines: square, circle, vertical rectangle, horizontal rectangle.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhihvvy-16.png?alt=media)
 
-![Document icon placed on grid with overly rounded corners highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiswrw-30-caution.png?alt=media&token=8a81e237-d9a0-4bca-a394-cbbe5ba1e253=s0)
+A 1000% scale of the 24dp grid
 
-**Caution:** Overly rounded corners reduce legibility.
+![A 24dp-by-24dp grid of foundational icon keylines with the square keyline highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiiy4c-17.png?alt=media)
 
-!['Add more' icon placed on grid with inconsistent rounded corners. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhit41a-31-dont.png?alt=media&token=69509827-8e53-4807-ab42-4a3a27beb3ec=s0)
+18dp for both width and height, square
 
-**Don't:** Don't use inconsistent corner radii.
+![Add chart icon on square keyline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhij5mm-18.png?alt=media)
 
-### Weight and Stroke
+Square keyline used to draw icon
 
-Default stroke weight: **2dp** (regular weight 400). Includes curves, angles, interior and exterior strokes. Full range: 100 (thin) to 700 (bold).
+![A 24dp-by-24dp grid of foundational icon keylines with the circle keyline highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhijf4f-19.png?alt=media)
 
-![Regular stroke weight timer icon placed on a grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhitcv2-32.png?alt=media&token=af72e2dc-24cc-4270-85a2-29674981fd86=s0)
+Diameter of circle, 20dp
 
-Timer icon at regular weight (400).
+![Globe icon on circle keyline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhijo1a-20.png?alt=media)
 
-![Weight timer symbols ranging from 100 to 700 weight.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhitln3-33.png?alt=media&token=96b4f7ef-c0d3-4af4-9ec4-1b329fc7dd5c=s0)
+Circle keyline icon illustration
 
-Timer symbol across the 100–700 weight range.
+![A 24dp-by-24dp grid of foundational icon keylines with the vertical rectangle keyline highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhikriz-21.png?alt=media)
 
-![Arrow symbol placed on a grid with arrowhead terminals trimmed to 45 degrees highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhituxl-34.png?alt=media&token=bd07e3e4-b86c-4678-90e8-4472466df66a=s0)
+A vertical rectangle with 20dp height and 16dp width
 
-Stroke terminal on an icon.
+![Document icon on vertical rectangle keyline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhikzyl-22.png?alt=media)
 
-![Add circle symbol placed on grid with linear 2dp inner stroke highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiu2ur-35.png?alt=media&token=99cda6a1-b2a6-466a-a76f-9f57176512f3=s0)
+Vertical rectangle keyline used for icon
 
-Counter stroke on an icon.
+![A 24dp-by-24dp grid of foundational icon keylines with the horizontal keyline highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhil8ui-23.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiucam-36.png?alt=media&token=ebb4def7-31ad-41f2-9dfd-a5607731a333=s0" /><br/><b>Do:</b> Use consistent stroke weights and squared stroke terminals</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiukep-37.png?alt=media&token=d7e200f0-8f01-4faf-a18e-082577ff70b5=s0" /><br/><b>Don't:</b> Don't use inconsistent stroke weights or rounded stroke terminals</td>
-</tr></table>
+A horizontal rectangle measuring 16dp high and 20dp wide
 
-### Complex Icon Shapes
+![Envelope icon on horizontal rectangle keyline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhilh5g-24.png?alt=media)
 
-For detailed icons, apply **optical corrections** to improve legibility — subtle stroke weight adjustments while maintaining the geometric foundation of the icon set.
+Horizontal rectangle keyline used for icon
 
-![Paperclip icon on grid with adjusted 1.5dp stroke highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiv5yo-38.png?alt=media&token=e4097aa3-49e1-4863-8905-ce880ff6ba0b=s0)
+![Icon grid including a folder icon aligning to the grid. X and Y placement coordinates are shown using integers.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhilpjf-25.png?alt=media)
 
-Paperclip icon uses 1.5dp of the 2dp stroke area to fit multiple curves within 24dp x 24dp.
+✓ **Do:** Place icons “on pixel” inside the icon grid
 
-![Ramen bowl icon on grid with adjusted 1.5dp stroke highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhivf9f-39.png?alt=media&token=587c6da7-20c8-4218-8b30-5891309bab1f=s0)
+![Icon grid including a folder icon misaligned to the grid with X and Y placement coordinates shown using decimals.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhilynz-26.png?alt=media)
 
-Ramen bowl icon mixes 1.5dp and 2dp strokes within 24dp x 24dp.
+✗ **Don’t:** Avoid positioning the icon at a coordinate that is not “on pixel”
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhivoad-40.png?alt=media&token=d6545fb0-79fa-4758-9827-4ba86b76f5aa=s0" /><br/><b>Do:</b> Make icons face forward</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhivybg-41.png?alt=media&token=8482288f-dcff-4d02-91d1-f1d56fc2de0b=s0" /><br/><b>Don't:</b> Don't tilt, rotate, or make icons appear dimensional</td>
-</tr></table>
+### Icon metrics
+
+#### Anatomy
+
+![Diagram of a calendar icon on a grid highlighting six different elements.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhird2l-27.png?alt=media)
+
+1. Corner
+2. Stroke terminal
+3. Counter stroke
+4. Stroke
+5. Counter area
+6. Bounding area
+
+#### Corners
+
+A default of 2dp is used for corner radii. Interior corners remain square rather than rounded when using outlined style symbols. Stroke corners should not be rounded if shapes are 2dp wide or less.
+
+Exterior and interior corner radii are curved for rounded style symbols, whereas for sharp style symbols, these radii drop from 2dp to 0dp.
+
+![Credit card symbol placed on grid with 2dp rounded exterior corners highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiwgza-28.png?alt=media)
+
+Outer edges featuring 2dp corner radii
+
+![Credit card symbol placed on grid with 2dp linear interior corners highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhis0bd-29.png?alt=media)
+
+Avoid rounding corners on the inside
+
+![Document icon placed on grid with overly rounded corners highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiswrw-30-caution.png?alt=media)
+
+exclamation Caution The symbol is harder to read when corners are too round
+
+![‘Add more’ icon placed on grid with inconsistent rounded corners. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhit41a-31-dont.png?alt=media)
+
+✗ **Don’t:** Avoid employing corner radii that are inconsistent
+
+#### Weight and stroke
+
+For icons, a stroke weight of 2dp or the regular weight (400) is suggested, covering exterior and interior strokes as well as angles and curves. A variety of weights from thin (100) to bold (700) are available via Material Symbols.
+
+![Regular stroke weight timer icon placed on a grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhitcv2-32.png?alt=media)
+
+A Timer icon using the standard stroke weight (400)
+
+![Weight timer symbols ranging from 100 to 700 weight.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhitln3-33.png?alt=media)
+
+A Timer icon displayed in weights from 100–700
+
+![Arrow symbol placed on a grid with arrowhead terminals trimmed to 45 degrees highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhituxl-34.png?alt=media)
+
+An icon's stroke terminal
+
+![Add circle symbol placed on grid with linear 2dp inner stroke highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiu2ur-35.png?alt=media)
+
+An icon featuring counter stroke
+
+![Add chart icon placed on grid with consistent stroke weights and squared stroke terminals.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiucam-36.png?alt=media)
+
+Apply squared stroke terminals and uniform stroke weights
+
+![Add chart icon placed on grid showing inconsistent stroke weights and rounded stroke terminals.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiukep-37.png?alt=media)
+
+Avoid employing rounded stroke terminals or stroke weights that lack consistency
+
+#### Complex icon shapes
+
+Optical corrections are slight modifications used to enhance the clarity of icons that need intricate detailing. Such changes must rely on the same geometric forms used for every other icon, avoiding any distortion or skewing of these shapes.
+
+![Paperclip icon on grid with adjusted 1.5dp stroke highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhiv5yo-38.png?alt=media)
+
+To accommodate several curves inside the 24dp x 24dp icon space, the paperclip icon employs 1.5dp out of the available 2dp stroke area.
+
+![Ramen bowl icon on grid with adjusted 1.5dp stroke highlighted.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhivf9f-39.png?alt=media)
+
+Within the 24 x 24dp icon space, the ramen bowl icon combines a 2dp stroke and a 1.5dp stroke.
+
+![Building icon using flat shapes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhivoad-40.png?alt=media)
+
+✓ **Do:** Ensure that icons are oriented forward
+
+![Building icon in isometric perspective.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlhivybg-41.png?alt=media)
+
+✗ **Don’t:** Avoid adding dimension, rotating, or tilting icons

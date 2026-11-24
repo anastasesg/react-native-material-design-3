@@ -1,466 +1,771 @@
-# Navigation Bar — M3 Component Reference
-
-> Navigation bars let people switch between UI views on smaller devices.
-
-Sources: [Overview](https://m3.material.io/components/navigation-bar/overview) · [Specs](https://m3.material.io/components/navigation-bar/specs) · [Guidelines](https://m3.material.io/components/navigation-bar/guidelines) · [Accessibility](https://m3.material.io/components/navigation-bar/accessibility)
-
 ---
+name: navigation-bar
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in navigation-bar.rewrites.json
+sources:
+  - page: components/navigation-bar/overview.md
+    url: https://m3.material.io/components/navigation-bar/overview
+    lastmod: 2026-07-28
+  - page: components/navigation-bar/guidelines.md
+    url: https://m3.material.io/components/navigation-bar/guidelines
+    lastmod: 2026-07-28
+  - page: components/navigation-bar/specs.md
+    url: https://m3.material.io/components/navigation-bar/specs
+    lastmod: 2026-07-28
+  - page: components/navigation-bar/accessibility.md
+    url: https://m3.material.io/components/navigation-bar/accessibility
+    lastmod: 2026-07-28
+---
+
+# Navigation bar
+
+Sources: [Overview](https://m3.material.io/components/navigation-bar/overview) · [Guidelines](https://m3.material.io/components/navigation-bar/guidelines) · [Specs](https://m3.material.io/components/navigation-bar/specs) · [Accessibility](https://m3.material.io/components/navigation-bar/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Variants
+- Anatomy
+- Usage
+- Configurations
+- Placement
+- Behavior
+- Measurements
+- Baseline navigation bar
+- Color
+- Tokens
+- Interaction states
+- Responsive
+- Accessibility
+- Visual indicators
+- M2 to M3 differences
+- Deprecated tokens
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Navigation bars enable users to toggle between UI views on devices with medium or compact window sizes. These components adapt to various breakpoints and should hold between three and five destinations of equivalent significance. Such destinations must remain consistent and not vary across the screens of an app.
+
+![Two navigation bars of different widths with 4 destinations.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fodjau-01.png?alt=media)
+
+![A nav bar with vertical items in a compact window, and horizontal items in a medium window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqgvk7-01.png?alt=media)
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/NavigationBar-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/navigation-bar) | Available |
+|  | [Jetpack Compose: Expressive](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#NavigationBar(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.Dp,androidx.compose.foundation.layout.WindowInsets,kotlin.Function1)>) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/BottomNavigation.md) | Available |
+|  | [Android Views (MDC-Android): Expressive](https://github.com/material-components/material-components-android/blob/master/docs/components/BottomNavigation.md) | Available |
+|  | Web | Unavailable |
+|  | Web: Expressive | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+**May 2025**
+
+To substitute the baseline navigation bar, a versatile new navigation bar was added. It features a reduced height and allows for horizontal navigation items when used in medium windows. [Further details about M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+Naming and variants:
+
+- The baseline navigation bar is not suggested anymore
+- A **flexible** navigation bar was introduced
+  - Reduced height
+  - Compatible with medium window sizes using horizontal navigation items
+
+Color:
+
+- The **secondary** token now replaces **on-surface-variant** for the active label
+
+![Navigation bar in M3 Expressive. It’s shorter than the baseline nav bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmae7qe43-02.png?alt=media)
+
+For medium windows, the flexible navigation bar provides a more compact height and supports horizontal nav items.
 
 ## Variants
 
-![Flexible navigation bar](https://lh3.googleusercontent.com/UvjUYsyF9gAgVOmfiC9h3zFaS-jU0wYws-HjqFyeiABhm3ubP8ZtHn__4wPEPmw3eR3D4C4O6sUeHVmdJ_IX9zTrzi1GmuiTUcQlauA2Fs-B=s0)
+<!-- sources: specs (single-source) -->
 
-| Variant                     | M3        | M3 Expressive           |
-| --------------------------- | --------- | ----------------------- |
-| **Flexible** navigation bar | —         | Available (recommended) |
-| Baseline navigation bar     | Available | Not recommended         |
+![The recommended flexible navigation bar.](https://lh3.googleusercontent.com/UvjUYsyF9gAgVOmfiC9h3zFaS-jU0wYws-HjqFyeiABhm3ubP8ZtHn__4wPEPmw3eR3D4C4O6sUeHVmdJ_IX9zTrzi1GmuiTUcQlauA2Fs-B=s0)
 
-The flexible variant is shorter and supports horizontal navigation items in medium windows. The baseline variant is no longer recommended.
+1. Flexible navigation bar
 
-![Baseline navigation bar (not recommended)](https://lh3.googleusercontent.com/PmEPtOw84s8SQu9KJJ0EX-gTgEL5PDGneaQfz9OVdFSXWjLd7P41B6qpIiWnAOuSfGl7JnCQOqa3Lfx8hZfXRG7HzJJNam-HCDFV1lfKvLlw=s0)
+### Baseline variants
 
-### Configurations
+You should use the flexible nav bar instead of the baseline nav bar, as the latter is not suggested anymore. The flexible nav bar is more compact and allows for horizontal navigation items when windows are medium. [Check baseline nav bar specs](https://m3.material.io/m3/pages/navigation-bar/specs#46dc2521-acf0-44e3-bbc0-78dc225b9749)
 
-![Vertical and horizontal navigation items](https://lh3.googleusercontent.com/p7YCl5pH99g_eM4-BCFHmEgxIdJxmb5UuE-CUwR8M9OjjPkNJpYAwQPZTAxamQBoiRr25F23T4mxDVNRUG3kESL--vZihbUkQWN04W9DAFiH=s0)
+![1 baseline navigation bar.](https://lh3.googleusercontent.com/PmEPtOw84s8SQu9KJJ0EX-gTgEL5PDGneaQfz9OVdFSXWjLd7P41B6qpIiWnAOuSfGl7JnCQOqa3Lfx8hZfXRG7HzJJNam-HCDFV1lfKvLlw=s0)
 
-| Configuration            | Window size | M3        | M3 Expressive | Layout                                                                          |
-| ------------------------ | ----------- | --------- | ------------- | ------------------------------------------------------------------------------- |
-| Vertical items (default) | Compact     | Available | Available     | Text below icon, items fill container width equally                             |
-| Horizontal items         | Medium      | —         | Available     | Icon and text side-by-side inside indicator, fixed width, centered with margins |
+1. Navigation bar (not recommended)
 
----
+| Variant | M3 | M3 Expressive |
+| --- | --- | --- |
+| Flexible navigation bar | -- | Available |
+| Navigation bar | Available | Not recommended., Use flexible navigation bar. |
 
 ## Anatomy
 
-![Seven elements of the navigation bar](https://lh3.googleusercontent.com/NkOIeqvJB7WxPg28DI-4uEHBrBfN38qDD2CWuX-NM2tTrxYwRknjdhOMzMCD1D9d65WN-Lzfo1Zg_B3G8Zk7pjT7Os-D2EfYGXQPDxawqpA=s0)
+<!-- sources: guidelines, specs (multi-source) -->
 
-1. **Container** — full-width, positioned at bottom of window, color fill for separation
-2. **Icon** — symbolizes the destination content (filled when active, outlined when inactive)
-3. **Label text** — short (1-2 words), always visible, describes destination
-4. **Active indicator** — pill shape showing the currently active destination
-5. **Small badge** (optional) — indicates an update exists
-6. **Large badge** (optional) — shows count of updates
-7. **Large badge label** — text inside the large badge
+![6 elements of the nav bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t918of-10.png?alt=media)
 
-![6 elements of the nav bar from guidelines](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t918of-10.png?alt=media&token=653b8745-255a-4063-969b-7b8915debdbd=s0)
-
----
-
-## Usage
-
-![Navigation bars adapt to different window sizes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqgvk7-01.png?alt=media&token=48551963-9645-437c-acea-853e04e8cdaf=s0)
-
-![Navigation bar for compact and medium window sizes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fodjau-01.png?alt=media&token=2a83f14e-464f-4f96-9c01-eb770d98010e=s0)
-
-- **3-5 destinations** of equal importance
-- **Compact and medium** window sizes only
-- Destinations should be **consistent** across app screens — they don't change
-- One destination is **always active**
-- Each destination is represented by an icon and label text
-
-![Nav bar for a music app with 4 destinations](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalnqdza-02.png?alt=media&token=a7e4f1a8-0547-42b2-81d1-c4346b1915db=s0)
-
-![Nav bar for a music app in a medium window](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqhln7-03.png?alt=media&token=ec2bca60-87ec-4f27-a235-d872f5e6792d=s0)
-
-Use **vertical items** in compact windows (mobile) and **horizontal items** in medium windows (tablets).
-
-![Vertical items in compact, horizontal items in medium](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqhs7x-04.png?alt=media&token=d17a01b3-1f02-4654-99d8-9a0de7507ff9=s0)
-
-### When NOT to use
-
-| Scenario                             | Use instead                            |
-| ------------------------------------ | -------------------------------------- |
-| Fewer than 3 destinations            | Tabs                                   |
-| More than 5 destinations             | Tabs or modal expanded navigation rail |
-| Desktop / expanded window size       | Navigation rail                        |
-| Single task (e.g. viewing one email) | Don't use navigation bar               |
-
-![Don't: More than 5 items in a nav bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqi614-05-don't.png?alt=media&token=ba0b0a11-eec7-41a4-a49f-7209526b9819=s0)
-
-![Don't: Remove labels from navigation items](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqimzs-06-dont.png?alt=media&token=cab6328f-c6d8-4de6-9261-050062dd3288=s0)
-
-![Don't: Fewer than 3 destinations — use tabs instead](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqir51-07-dont.png?alt=media&token=91efa23a-c76b-486b-a510-b1b862cda076=s0)
-
-![Don't: Scroll or modify item positions — they are fixed](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fp4ti0-09.png?alt=media&token=375b3742-081d-484b-8066-f07b4a9af991=s0)
-
-### Navigation bar vs tabs
-
-Use navigation for **distinct pages** and tabs for **related content within a page**. They can coexist — e.g. nav bar for top-level pages, tabs within a page for sub-sections.
-
-![Nav bar for pages, tabs for content within a page](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fp4omq-08.png?alt=media&token=59669575-9a0c-4bf1-b073-d85c2f53f459=s0)
-
----
-
-## Sub-elements
+1. Container
+2. Icon
+3. Label text
+4. Active indicator
+5. Large badge (optional)
+6. Small badge (optional)
 
 ### Container
 
-- Always at the bottom of the window, spanning 100% width
-- Navigation items centered within
-- Color fill separates from content
+Position the container at the product's base, ensuring it covers the entire window width. Within this container, navigation items are aligned to the center. A color fill is used for the container to distinguish it from different content.
 
-![Nav bar container with color fill in a medium window](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t91cku-11.png?alt=media&token=8b8afb44-91c4-452a-8f17-d8a1186e125c=s0)
+![The nav bar at the bottom of a medium window has a color fill to differentiate from the background.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t91cku-11.png?alt=media)
+
+Every element is contained within the navigation bar container
 
 ### Navigation items
 
-Items hold all elements for each destination: icon, label text, and active indicator. Vertical items have text below the icon; horizontal items place icon and text side-by-side inside the indicator. Horizontal items are centered in the nav bar with outer margins.
+Each destination's components—the active indicator, label text, and icon—are contained within navigation items. These may be **horizontal**, placing the text and icon side by side within the indicator, or **vertical**, where the indicator and icon sit above the text. Medium windows are ideal for horizontal items, while compact windows suit vertical items better. Outer margins are used to center horizontal items inside the nav bar.
 
-![Nav bar divided into equal-width segments with padding](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t91mur-12.png?alt=media&token=c2b0adef-8f59-4130-9ec1-f9cf4eac9507=s0)
+![The nav bar in a medium window with padding on each side.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t91mur-12.png?alt=media)
+
+Segments of identical width make up the navigation bar, which features padding away from the window edge
 
 ### Icons
 
-- **Active**: filled icon (or semibold weight if no filled variant exists)
-- **Inactive**: outlined icon
-- Minimum **3:1 contrast ratio** with container
-- Don't use multiple or low-contrast colors
+Icons representing the page content are required for Navigation rail items. Explore [common icons](https://fonts.google.com/icons). For the current destination, employ a filled icon, while using outlined icons for those that are inactive. When a filled variant is unavailable, use a **semibold** weight for that icon.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fp9y48-13.png?alt=media&token=0fa12a4b-312c-4d17-b9e5-e0c2e9150e41=s0" /><br/><b>Do:</b> Filled icon when active</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpa2te-14.png?alt=media&token=39201138-a399-487f-a860-0b0e84c6c24f=s0" /><br/><b>Caution:</b> Semibold weight if no filled variant</td>
-</tr></table>
+![An active nav item with a filled icon compared to inactive items with outlined icons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fp9y48-13.png?alt=media)
 
-![Don't: Multiple or low-contrast icon colors](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqnpkt-15-dont.png?alt=media&token=6443ffb5-c5a9-4602-8782-ff4fc4da1b08=s0)
+✓ **Do:** Employ filled icons for an active navigation item
+
+![An active nav item with a semibold icon compared to inactive items with outlined icons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpa2te-14.png?alt=media)
+
+exclamation Caution When a filled icon variant cannot be found, you must raise the icon’s weight
+
+A contrast ratio of at least 3:1 is required between the container and icons that are inactive or active.
+
+![4 nav items that are each different colors with low contrast with the background.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqnpkt-15-dont.png?alt=media)
+
+✗ **Don’t:** Avoid employing low-contrast or numerous colors within a navigation bar; such choices hinder a user's ability to identify the active item or move between destinations.
 
 ### Active indicator
 
-- Shows which page is currently displayed
-- Pill shape (`md.sys.shape.corner.full`)
-- Only one active indicator visible at a time
-- Expands from center of icon on selection
+An active indicator identifies the nav bar page that is presently visible.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqo0n5-16-do.png?alt=media&token=7ffc8212-80fc-4cea-a90a-8ee8b92ece0f=s0" /><br/><b>Do:</b> Active indicator on one destination only</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqo7ag-17-dont.png?alt=media&token=00c41373-8bd6-4183-9508-a1d68b837502=s0" /><br/><b>Don't:</b> Multiple active indicators</td>
-</tr></table>
+![The current page in a nav bar has an active indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqo0n5-16-do.png?alt=media)
+
+✓ **Do:** Apply the active indicator solely to the destination that is active
+
+![All items in a nav bar have active indicators.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqo7ag-17-dont.png?alt=media)
+
+✗ **Don’t:** Avoid applying the active indicator to multiple destinations simultaneously
 
 ### Label text
 
-- 1-2 words, short and clear
-- Must always be visible — never hidden
-- Don't wrap, truncate, or shrink labels
+Each navigation destination needs a brief, clear label text that also helps users interpret the icon. Every item in the navigation must have this text, which should consist of 1-2 words.
 
-![Brief, clear destination labels](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpamvs-18.png?alt=media&token=667c0164-7b71-401d-ba92-953714bca290=s0)
+![A nav bar on a music app with clearly labelled destinations: home, browse, radio, library.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpamvs-18.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqoweq-19-do.png?alt=media&token=8e54006a-8f5c-4eee-96a0-aa955c7fb01e=s0" /><br/><b>Do:</b> Brief text labels</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqp27c-20-dont.png?alt=media&token=f57db674-25f6-4a8d-b9e3-132ad85155fc=s0" /><br/><b>Don't:</b> Wrap or truncate labels</td>
-</tr></table>
+Keep label text concise and easy to understand
 
-![Don't: Shrink longer text to fit on one line](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqpu1t-21-dont.png?alt=media&token=4a585cd5-7a7f-4699-a7dd-54571b00f343=s0)
+![A nav bar with 1-word labels for each page.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqoweq-19-do.png?alt=media)
+
+✓ **Do:** Employ concise text labels for clarifying a destination's intent
+
+![A nav bar with “Music catalog” for a label. The label is truncated.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqp27c-20-dont.png?alt=media)
+
+✗ **Don’t:** Avoid using truncation or wrapping for text, since this might hinder label comprehension
+
+![A nav bar with “Music catalog” for a label. The label is a smaller size to make the text fit.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqpu1t-21-dont.png?alt=media)
+
+✗ **Don’t:** Avoid reducing the size of extended text to make it fit one line
 
 ### Badges (optional)
 
-- Positioned in upper right corner of the icon
-- **Small badge**: indicates an update exists (no text)
-- **Large badge**: shows count of updates
-- Badges overlap the icon in both vertical and horizontal items
+Destination icons within Navigation bars may feature badges positioned at their top right. These badges are capable of showing changing data, like a count of fresh messages.
 
-![Small badge and large badge with count](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqg5m-22.png?alt=media&token=728c13e1-b6bc-4a67-9ec3-e182a4c0d398=s0)
+![A nav bar with a destination called “Go” with a small badge and one called “Saved” with a large badge saying “3.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqg5m-22.png?alt=media)
 
-![Badges in horizontal navigation items](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqlk1-23.png?alt=media&token=97527e9f-b215-4af6-b927-729382d3227d=s0)
+To signal an update, employ a small badge; for the quantity of updates, utilize a large badge.
 
-For badge color roles, see [badge specs](https://m3.material.io/m3/pages/badges/specs).
+![Horizontal nav items with the badges in the same place of the icon as vertical nav items.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqlk1-23.png?alt=media)
 
----
+In navigation items, whether horizontal or vertical, badges are placed over the icon
+
+![Seven elements of the navigation bar.](https://lh3.googleusercontent.com/NkOIeqvJB7WxPg28DI-4uEHBrBfN38qDD2CWuX-NM2tTrxYwRknjdhOMzMCD1D9d65WN-Lzfo1Zg_B3G8Zk7pjT7Os-D2EfYGXQPDxawqpA=s0)
+
+1. Container
+2. Icon
+3. Label text
+4. Active indicator
+5. Small badge (optional)
+6. Large badge (optional)
+7. Large badge label
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+Three to five destinations are accessible via Navigation bars. For ease of use, the nav bar is located at the window bottom.
+
+An icon and label text identify every destination. A single navigation destination remains active at all times.
+
+Users reach the navigation destination linked to a navigation bar icon by focusing on it or tapping it.
+
+![A nav bar for a music app with 4 destinations: Home, Browse, Radio, Library, It’s in a compact window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalnqdza-02.png?alt=media)
+
+Three to five destinations are possible for Navigation bars
+
+Employ Navigation bars when you need to:
+
+- Between three and five primary product pages
+- Exclusively for tablet or mobile
+
+Avoid employing Navigation bars to reach individual tasks, like checking a single email.
+
+![A nav bar for a music app with 4 destinations: Home, Browse, Radio, Library. It’s in a medium window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqhln7-03.png?alt=media)
+
+For tablet or mobile devices, employ navigation bars to reach top-level destinations
+
+Items for navigation may be arranged **horizontally** or **vertically**.
+
+- For small screens, such as mobile, employ vertical items
+- For medium screens, such as tablets, employ horizontal items
+
+![A nav bar with vertical items in a compact window, and horizontal items in a medium window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqhs7x-04.png?alt=media)
+
+Compact windows are ideal for vertical navigation items. Medium windows are better suited for horizontal items.
+
+Avoid a navigation bar if your product has more than five navigation items, as space for translated text might be lacking and elements could overlap. You should instead think about utilizing tabs for grouping related content on a page, or tucking the navigation away in a menu icon via a modal expanded navigation rail.
+
+![A nav bar with 7 items in a compact window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqi614-05-don't.png?alt=media)
+
+✗ **Don’t:** Limit the number of navigation items within a navigation bar to no more than five
+
+![A nav bar with no labels for each page item.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqimzs-06-dont.png?alt=media)
+
+✗ **Don’t:** Avoid deleting labels for navigation items
+
+![A nav bar with 2 page items.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqir51-07-dont.png?alt=media)
+
+✗ **Don’t:** Avoid employing a navigation bar when you have less than three destinations. Use tabs as an alternative.
+
+![A nav bar is on the Library page of a music app. Tabs at the top of the page have secondary navigation for playlists, artists, albums, and songs.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fp4omq-08.png?alt=media)
+
+Employ navigation to separate different pages and tabs to organize connected material on a single page
+
+![Nav bar using horizontal items in a compact window. The items are too wide and flow off screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fp4ti0-09.png?alt=media)
+
+✗ **Don’t:** Keep Navigation bar destinations in static spots. Avoid moving them or allowing them to scroll.
+
+## Configurations
+
+<!-- sources: specs (single-source) -->
+
+Vertical items are utilized by navigation bars within compact windows. For medium windows, navigation bars ought to employ horizontal items.
+
+![Two size configurations for navigation bar and items.](https://lh3.googleusercontent.com/p7YCl5pH99g_eM4-BCFHmEgxIdJxmb5UuE-CUwR8M9OjjPkNJpYAwQPZTAxamQBoiRr25F23T4mxDVNRUG3kESL--vZihbUkQWN04W9DAFiH=s0)
+
+1. Vertical navigation items
+2. Horizontal navigation items
+
+| Category               | Configuration      | M3        | M3 Expressive |
+| ---------------------- | ------------------ | --------- | ------------- |
+| Navigation item layout | Vertical (default) | Available | Available     |
+|                        | Horizontal         | --        | Available     |
+
+![3 configurations of the baseline navigation bar.](https://lh3.googleusercontent.com/ALYNjmr0KKRFb33P4hKrUxeXha7V6L7eyz_izrbW4nGMgFfZtYjbLa7cHF3mxpWOr4TiAswFklndquusmv_dRJsruNjzu4ZSh7WgBrOCWDQ=s0)
+
+1. 3 destinations
+2. 4 destinations
+3. 5 destinations
 
 ## Placement
 
-- Always at the **bottom** of the window
-- FAB should be **right-aligned above** the navigation bar — never overlapping it
-- Nav bars can be **temporarily** covered by dialogs, bottom sheets, keyboards, etc.
-- They should **never be permanently obstructed**
+<!-- sources: guidelines (single-source) -->
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqsyh-24-do.png?alt=media&token=154bc6fc-44ad-46fc-b059-f6be359445e4=s0" /><br/><b>Do:</b> FAB right-aligned above nav bar</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqy0m-25-dont.png?alt=media&token=5c713542-e6bb-4362-abbb-ca8561433eff=s0" /><br/><b>Don't:</b> FAB covering nav bar</td>
-</tr></table>
+Position the floating action button (FAB) on top of the navigation bar. The window's base always contains the nav bars.
 
-Temporary overlays (search keyboard, bottom sheets) may cover the nav bar during a flow, but the bar should reappear when the flow completes.
+![The FAB should be right-aligned above the navigation bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqsyh-24-do.png?alt=media)
 
----
+✓ **Do:** Position the FAB on the right side, situated over the navigation bar
+
+![A mobile page with a FAB overlapping a nav bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqqy0m-25-dont.png?alt=media)
+
+✗ **Don’t:** Avoid placing a FAB over the navigation bar
+
+Elements like navigation drawers, bottom sheets, dialogs, the on-screen keyboard, or other components required for a flow may briefly hide Navigation bars. No screen should have them blocked in a permanent way.
+
+[Video: The search feature of the screen triggers the on-screen keyboard, temporarily covering the bottom navigation bar until the search flow is completed](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalo9ujs-GM3_Expressive_NavBar_Guidelines_26_IA_v01.mp4?alt=media)
 
 ## Behavior
 
+<!-- sources: guidelines (single-source) -->
+
 ### Navigation
 
-- Selecting a non-active item navigates using a **top-level transition** pattern
-- Two state strategies:
-  1. **Preserve state**: returns to scroll position, tab, search status
-  2. **Reset state**: resets to default view
-- Choose the strategy that suits the product — apps requiring frequent switching should preserve state
-- Re-selecting the active destination **scrolls to top**
-- **Don't swipe** between destinations — swipe is reserved for related items (carousel, archive)
+If a user picks a navigation bar item that isn't active, the app moves to the screen of that destination via a [top level](https://m3.material.io/m3/pages/motion-transitions/transition-patterns#f852afd2-396f-49fd-a265-5f6d96680e16) transition style. The system may either restore the previous state or return to the initial view.
+
+1. **Preserve state** : The current tab, scroll position, and in-line search status are restored if a user previously visited this destination.
+2. **Reset state** : Tab selection, scroll position, and in-line search, along with all other previous user interactions, are cleared.
+
+Select the functionality most appropriate for the user and product requirements. As an illustration, a program needing constant transitions among areas ought to maintain the state of every section.
+
+[Video: After selecting an item on the bottom navigation bar, the app navigates to that destination’s screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpu2iy-C%20-%20Switch%20Destination%20-%20RENDER%202x_240821.mp4?alt=media)
+
+If the active destination is selected again, the page scroll position must return to the top.
+
+**Avoid swiping to change destinations** The navigation bar does not support swiping across the screen to move between destinations. Reserve swipe gestures for actions like archiving a list item or interacting with related items, such as cards in a carousel.
+
+[Video: Selecting the already selected navigation item scrolls to the top of the screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalod84x-GM3_Expressive_Nav-Bar_Guidelines_Behavior_Scrolling_32_IA_V04.mp4?alt=media)
 
 ### Scrolling
 
-- Nav bar can **hide on scroll down** and **reveal on scroll up**
-- **Don't hide** when a screen reader is active
+The navigation bar may vanish or emerge when scrolling.
 
-### Selection animation
+Avoid concealing the navigation bar during scrolling if a [screen reader](https://m3.material.io/foundations/overview/assistive-technology#ec6f3e84-a51c-4dc0-a353-6844f5bde698) is being used.
 
-- Icon becomes **filled** and active indicator **expands from center**
-- Animation should only apply on **one axis** (flat, shared plane)
-- Destination screens use a **top-level transition** pattern
+[Video: Scrolling downward can hide the navigation bar; scrolling upward reveals it](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmaloebec-GM3_Expressive_Nav-Bar_Guidelines_Behavior_Scrolling_33_IA_V04.mp4?alt=media)
 
----
+### Selection
+
+When moving among destinations, the icon fills in and the active indicator grows outward from its middle. To more accurately depict a shared, flat surface, the active indicator animation must occur along a single axis.
+
+[Video: An active indicator appears when the item is selected.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalof0yh-GM3-Expressive_NavBar_Guidelines_34_IA_v01.mp4?alt=media)
+
+A [top level](https://m3.material.io/m3/pages/motion-transitions/transition-patterns#f852afd2-396f-49fd-a265-5f6d96680e16) transition style is applied to destination screens upon being tapped. Furthermore, the active indicator grows outward from the icon's center, and the icon changes to a filled state.
+
+[Video: Tapping a destination uses a top level transition pattern](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fq2m3b-G%20-%20CU%20Destination%20Change%20-%20RENDER%202x_240821.mp4?alt=media)
 
 ## Measurements
 
-![Navigation bar padding and size measurements](https://lh3.googleusercontent.com/zjuYI8XOBcjHmnNU2V9qHk9gbz3xJW9E2cEVE0Ov9Bh2fz8VI7RoISP5ykh9u5mqCXhF1nYKXT696Hfw-YIUMzX37jseGZdsA2bN_-YfErA=s0)
+<!-- sources: specs (single-source) -->
 
-### Container
+The window width is fully spanned by the navigation bar.
 
-| Attribute | Value                      |
-| --------- | -------------------------- |
-| Height    | 64dp                       |
-| Width     | 100% of window             |
-| Shape     | `md.sys.shape.corner.none` |
-| Elevation | `md.sys.elevation.level2`  |
+![Navigation bar padding and size measurements.](https://lh3.googleusercontent.com/zjuYI8XOBcjHmnNU2V9qHk9gbz3xJW9E2cEVE0Ov9Bh2fz8VI7RoISP5ykh9u5mqCXhF1nYKXT696Hfw-YIUMzX37jseGZdsA2bN_-YfErA=s0)
 
-### Navigation items
+Dimensions for Navigation bar size and padding
 
-| Attribute                    | Value                                     |
-| ---------------------------- | ----------------------------------------- |
-| Icon size                    | 24dp                                      |
-| Active indicator shape       | `md.sys.shape.corner.full`                |
-| Space between icon and label | 4dp                                       |
-| Space between items          | 0 (vertical items fill container equally) |
+Items in vertical navigation adjust their width automatically to fill the container evenly. Conversely, horizontal navigation items maintain a constant width, resulting in additional padding at the navigation bar edges.
 
-### Item width behavior
-
-![Navigation bar item widths](https://lh3.googleusercontent.com/VMRrzRH_T07zMqRPwp1sLZPmkAVJVwQDqqrhuD-synkhADa-mjbbjtbh_tWZ4QZ9ael3lvNq52dhMRNCMOTZRh5aISTWk7bvSEt-vud2RGvW=s0)
+![Navigation bar and item widths.](https://lh3.googleusercontent.com/VMRrzRH_T07zMqRPwp1sLZPmkAVJVwQDqqrhuD-synkhADa-mjbbjtbh_tWZ4QZ9ael3lvNq52dhMRNCMOTZRh5aISTWk7bvSEt-vud2RGvW=s0)
 
 1. Vertical navigation item
 2. Margin from window edge
 3. Horizontal navigation item
 
-- **Vertical items**: dynamically divide container width equally
-- **Horizontal items**: fixed width, centered with margins from window edge
+---
+
+![Baseline navigation bar padding and size measurements.](https://lh3.googleusercontent.com/yZAR82Wh75nazTTTOrRenBXPtuOb1BG45198tsOGQMOTUk0QS_Ety_wa_9wsQRVXkBVii9TYrwCmSAiwxxlvHY95EetWd78rd4DPR-qTy3X-4Q=s0)
+
+Dimensions for Navigation bar size and padding
+
+![Baseline navigation bar target size and margins.](https://lh3.googleusercontent.com/Cx_HLEfaqKx72AHNtDdP7raUEXmHCDKOWC40CCuYLkfYn6d93KRaJHBWdxVHOkoU22j4UAJJExrl3uQYnpFQ_wu895nHHKn8qNUXZVMtCwqT=s0)
+
+Margins and target size for the Navigation bar
+
+## Baseline navigation bar
+
+<!-- sources: specs (single-source) -->
+
+![7 elements of baseline navigation bar.](https://lh3.googleusercontent.com/DBrM1eLC6HN2CNBg9Gr9UjPRuBgV0C7N3JLMzR2Y3nemUs8z0I71LTJM36azNtt45cWQiwISFwjAGc2G8coCUD9vfnIi-30wBlBw7OB1rSk=s0)
+
+1. Container
+2. Icon
+3. Label text
+4. Active indicator
+5. Small badge
+6. Large badge
+7. Large badge label
+
+### Tokens & specs
+
+The standard navigation bar utilizes these tokens.
+
+#### Navigation bar (baseline)
+
+**Enabled / Focus indicator**
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Navigation bar focus indicator color | md.comp.navigation-bar.focus.indicator.color | md.sys.color.secondary |
+| Navigation bar focus indicator thickness | md.comp.navigation-bar.focus.indicator.thickness | md.sys.state.focus-indicator.thickness |
+| Navigation bar focus indicator offset | md.comp.navigation-bar.focus.indicator.outline.offset | md.sys.state.focus-indicator.inner-offset |
+
+**Enabled / Container**
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Color | md.comp.navigation-bar.container.color | md.sys.color.surface-container |
+| Shape | md.comp.navigation-bar.container.shape | md.sys.shape.corner.none |
+| Height | md.comp.navigation-bar.container.height | 80dp |
+| Elevation | md.comp.navigation-bar.container.elevation | md.sys.elevation.level2 |
+| Surface tint color | md.comp.navigation-bar.container.surface-tint-layer.color | md.sys.color.surface-tint |
+| Navigation bar container shadow color | md.comp.navigation-bar.container.shadow-color | md.sys.color.shadow |
+
+**Enabled / Label text**
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Font | md.comp.navigation-bar.label-text.font | md.sys.typescale.label-medium.font |
+| Line height | md.comp.navigation-bar.label-text.line-height | md.sys.typescale.label-medium.line-height |
+| Size | md.comp.navigation-bar.label-text.size | md.sys.typescale.label-medium.size |
+| Weight | md.comp.navigation-bar.label-text.weight | md.sys.typescale.label-medium.weight |
+| Weight (active) | md.comp.navigation-bar.active.label-text.weight | md.sys.typescale.label-medium.weight.prominent |
+| Tracking | md.comp.navigation-bar.label-text.tracking | md.sys.typescale.label-medium.tracking |
+| Type style | md.comp.navigation-bar.label-text.type | Aa |
+| Color (active) | md.comp.navigation-bar.active.label-text.color | md.sys.color.on-surface |
+| Color (inactive) | md.comp.navigation-bar.inactive.label-text.color | md.sys.color.on-surface-variant |
+| Color (active) | md.comp.navigation-bar.active.hover.label-text.color | md.sys.color.on-surface |
+| Color (inactive) | md.comp.navigation-bar.inactive.hover.label-text.color | md.sys.color.on-surface |
+| Color (active) | md.comp.navigation-bar.active.focus.label-text.color | md.sys.color.on-surface |
+| Color (inactive) | md.comp.navigation-bar.inactive.focus.label-text.color | md.sys.color.on-surface |
+| Color (active) | md.comp.navigation-bar.active.pressed.label-text.color | md.sys.color.on-surface |
+| Color (inactive) | md.comp.navigation-bar.inactive.pressed.label-text.color | md.sys.color.on-surface |
+
+**Enabled / Icon**
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Size | md.comp.navigation-bar.icon.size | 24dp |
+| Size | md.comp.navigation-bar.active.icon.color | md.sys.color.on-secondary-container |
+| Size | md.comp.navigation-bar.inactive.icon.color | md.sys.color.on-surface-variant |
+| Color (active) | md.comp.navigation-bar.active.hover.icon.color | md.sys.color.on-secondary-container |
+| Color (inactive) | md.comp.navigation-bar.inactive.hover.icon.color | md.sys.color.on-surface |
+| Color (active) | md.comp.navigation-bar.active.focus.icon.color | md.sys.color.on-secondary-container |
+| Color (inactive) | md.comp.navigation-bar.inactive.focus.icon.color | md.sys.color.on-surface |
+| Color (active) | md.comp.navigation-bar.active.pressed.icon.color | md.sys.color.on-secondary-container |
+| Color (active) | md.comp.navigation-bar.inactive.pressed.icon.color | md.sys.color.on-surface |
+
+**Enabled / Active indicator**
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Color | md.comp.navigation-bar.active-indicator.color | md.sys.color.secondary-container |
+| Height | md.comp.navigation-bar.active-indicator.height | 32dp |
+| Width | md.comp.navigation-bar.active-indicator.width | 64dp |
+| Shape | md.comp.navigation-bar.active-indicator.shape | md.sys.shape.corner.full |
+
+**Enabled / State layer**
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Color (active) | md.comp.navigation-bar.active.hover.state-layer.color | md.sys.color.on-surface |
+| Color (inactive) | md.comp.navigation-bar.inactive.hover.state-layer.color | md.sys.color.on-surface |
+| Opacity | md.comp.navigation-bar.hover.state-layer.opacity | md.sys.state.hover.state-layer-opacity |
+| Color (active) | md.comp.navigation-bar.active.focus.state-layer.color | md.sys.color.on-surface |
+| Color (inactive) | md.comp.navigation-bar.inactive.focus.state-layer.color | md.sys.color.on-surface |
+| Opacity | md.comp.navigation-bar.focus.state-layer.opacity | md.sys.state.focus.state-layer-opacity |
+| Color (active) | md.comp.navigation-bar.active.pressed.state-layer.color | md.sys.color.on-surface |
+| Color (active) | md.comp.navigation-bar.inactive.pressed.state-layer.color | md.sys.color.on-surface |
+| Opacity | md.comp.navigation-bar.pressed.state-layer.opacity | md.sys.state.pressed.state-layer-opacity |
 
 ---
 
-## Color Tokens
+#### Nav bar - Common
 
-![Six color roles of the navigation bar](https://lh3.googleusercontent.com/ec6ZkQGVtf5t0AOua9lhgucAZ31inD_mF4vm24sW2MeH8X2dK3xV1rpfoNuX6hlO5rU7wJVfCH0KMCt8Xqzl0qDIR668oCFEKb97YswmeuuC=s0)
+**Color / Enabled**
 
-1. Surface container — 2. On-secondary container — 3. Secondary — 4. Secondary container — 5. On-surface variant — 6. On-surface variant
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar container elevation | md.comp.nav-bar.container.elevation | md.sys.elevation.level2 |
+| Nav bar container shadow color | md.comp.nav-bar.container.shadow-color | md.sys.color.shadow |
+| Nav bar container color | md.comp.nav-bar.container.color | md.sys.color.surface-container |
+| Nav bar item indicator color | md.comp.nav-bar.item.active.indicator.color | md.sys.color.secondary-container |
+| Nav bar item active label text color | md.comp.nav-bar.item.active.label-text.color | md.sys.color.secondary |
+| Nav bar item inactive label text color | md.comp.nav-bar.item.inactive.label-text.color | md.sys.color.on-surface-variant |
+| Nav bar item active icon color | md.comp.nav-bar.item.active.icon.color | md.sys.color.on-secondary-container |
+| Nav bar item inactive icon color | md.comp.nav-bar.item.inactive.icon.color | md.sys.color.on-surface-variant |
 
-### Enabled
+**Color / Hovered**
 
-| Element                | Token                                            | Value                                 |
-| ---------------------- | ------------------------------------------------ | ------------------------------------- |
-| Container color        | `md.comp.nav-bar.container.color`                | `md.sys.color.surface-container`      |
-| Container elevation    | `md.comp.nav-bar.container.elevation`            | `md.sys.elevation.level2`             |
-| Container shadow       | `md.comp.nav-bar.container.shadow-color`         | `md.sys.color.shadow`                 |
-| Active indicator color | `md.comp.nav-bar.item.active.indicator.color`    | `md.sys.color.secondary-container`    |
-| Active label color     | `md.comp.nav-bar.item.active.label-text.color`   | `md.sys.color.secondary`              |
-| Inactive label color   | `md.comp.nav-bar.item.inactive.label-text.color` | `md.sys.color.on-surface-variant`     |
-| Active icon color      | `md.comp.nav-bar.item.active.icon.color`         | `md.sys.color.on-secondary-container` |
-| Inactive icon color    | `md.comp.nav-bar.item.inactive.icon.color`       | `md.sys.color.on-surface-variant`     |
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar item active hovered state layer color | md.comp.nav-bar.item.active.hovered.state-layer.color | md.sys.color.on-secondary-container |
+| Nav bar item active hovered state layer opacity | md.comp.nav-bar.item.active.hovered.state-layer.opacity | md.sys.state.hover.state-layer-opacity |
+| Nav bar item inactive hovered state layer color | md.comp.nav-bar.item.inactive.hovered.state-layer.color | md.sys.color.on-secondary-container |
 
-### Hovered
+**Color / Focused**
 
-| Element                    | Token                                                     | Value                                    |
-| -------------------------- | --------------------------------------------------------- | ---------------------------------------- |
-| Active state layer color   | `md.comp.nav-bar.item.active.hovered.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| Active state layer opacity | `md.comp.nav-bar.item.active.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Inactive state layer color | `md.comp.nav-bar.item.inactive.hovered.state-layer.color` | `md.sys.color.on-secondary-container`    |
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar item active focused state layer color | md.comp.nav-bar.item.active.focused.state-layer.color | md.sys.color.on-secondary-container |
+| Nav bar item active focused state layer opacity | md.comp.nav-bar.item.active.focused.state-layer.opacity | md.sys.state.focus.state-layer-opacity |
+| Nav bar item inactive focused state layer color | md.comp.nav-bar.item.inactive.focused.state-layer.color | md.sys.color.on-secondary-container |
 
-### Focused
+**Color / Pressed**
 
-| Element                    | Token                                                     | Value                                    |
-| -------------------------- | --------------------------------------------------------- | ---------------------------------------- |
-| Active state layer color   | `md.comp.nav-bar.item.active.focused.state-layer.color`   | `md.sys.color.on-secondary-container`    |
-| Active state layer opacity | `md.comp.nav-bar.item.active.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Inactive state layer color | `md.comp.nav-bar.item.inactive.focused.state-layer.color` | `md.sys.color.on-secondary-container`    |
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar item active pressed state layer color | md.comp.nav-bar.item.active.pressed.state-layer.color | md.sys.color.on-secondary-container |
+| Nav bar item active pressed state layer opacity | md.comp.nav-bar.item.active.pressed.state-layer.opacity | md.sys.state.pressed.state-layer-opacity |
+| Nav bar item inactive pressed state layer color | md.comp.nav-bar.item.inactive.pressed.state-layer.color | md.sys.color.on-secondary-container |
 
-### Pressed
+**Nav item**
 
-| Element                    | Token                                                     | Value                                      |
-| -------------------------- | --------------------------------------------------------- | ------------------------------------------ |
-| Active state layer color   | `md.comp.nav-bar.item.active.pressed.state-layer.color`   | `md.sys.color.on-secondary-container`      |
-| Active state layer opacity | `md.comp.nav-bar.item.active.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Inactive state layer color | `md.comp.nav-bar.item.inactive.pressed.state-layer.color` | `md.sys.color.on-secondary-container`      |
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar space between items | md.comp.nav-bar.item.between-space | md.sys.measurement.space0 |
+| Nav bar item shape | md.comp.nav-bar.item.active-indicator.shape | md.sys.shape.corner.full |
+| Nav bar item space between icon label space | md.comp.nav-bar.item.active-indicator.icon-label-space | 4dp |
+| Nav bar item icon size | md.comp.nav-bar.item.icon.size | 24dp |
+
+**Container**
+
+| Name           | Token                            | Value                    |
+| -------------- | -------------------------------- | ------------------------ |
+| Nav bar height | md.comp.nav-bar.container.height | 64dp                     |
+| Nav bar shape  | md.comp.nav-bar.container.shape  | md.sys.shape.corner.none |
+
+---
+
+#### Nav bar - Item - Vertical
+
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar item vertical label text | md.comp.nav-bar.item.vertical.label-text.font | md.sys.typescale.label-medium |
+| Nav bar item vertical active indicator height | md.comp.nav-bar.item.vertical.active-indicator.height | 32dp |
+| Nav bar item vertical active indicator width | md.comp.nav-bar.item.vertical.active-indicator.width | 56dp |
+| Nav bar item vertical container between space | md.comp.nav-bar.item.vertical.container.between-space | md.sys.measurement.space75 |
+| Nav bar item vertical active indicator icon label space | md.comp.nav-bar.item.vertical.active-indicator.icon-label-space | md.sys.measurement.space50 |
 
 ---
 
-## Interaction States
+#### Nav bar - Item - Horizontal
 
-![Four states of navigation bar items](https://lh3.googleusercontent.com/FTJk0MWbkT2YuqVJl3k8F57gmzTtSUKbQCovcet18WLLqbCMFFYds_DS65Sx8fzuFpEK6G_W5lmDc55s5ZUEpvBZIGM31aOI1psEFpn7GWnk=s0)
+| Name | Token | Value |
+| --- | --- | --- |
+| Nav bar item horizontal label text text | md.comp.nav-bar.item.horizontal.label-text.font | md.sys.typescale.label-medium |
+| Nav bar item horizontal active indicator height | md.comp.nav-bar.item.horizontal.active-indicator.height | 40dp |
+| Nav bar item horizontal active indicator leading space | md.comp.nav-bar.item.horizontal.active-indicator.leading-space | md.sys.measurement.space200 |
+| Nav bar item horizontal active indicator trailing space | md.comp.nav-bar.item.horizontal.active-indicator.trailing-space | md.sys.measurement.space200 |
+| Nav bar item horizontal active indicator icon label space | md.comp.nav-bar.item.horizontal.active-indicator.icon-label-space | md.sys.measurement.space50 |
 
-| #   | State       | Visual changes                            |
-| --- | ----------- | ----------------------------------------- |
-| 1   | **Enabled** | Default appearance                        |
-| 2   | **Hovered** | 8% state layer appears                    |
-| 3   | **Focused** | 10% state layer; focus indicator          |
-| 4   | **Pressed** | 10% state layer; ripple through indicator |
+### Color
 
----
+Design tokens are used to apply color values. This implies that designers utilize color values linked to tokens, while developers use tokens that point to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
 
-## Adaptive Design
+![6 color roles of baseline navigation bar.](https://lh3.googleusercontent.com/iFtbyGfchUzulQmxsrcS-I7WwK9b3AywZsdXqs8Z1jIytViyh4uD1UC9qpNKi44ejAswfg-jDNjzVCkq8diuRU4130swhkqbtGDL508M2zU=s0)
 
-| Window size                | Navigation component                                     |
-| -------------------------- | -------------------------------------------------------- |
-| **Compact**                | Navigation bar (vertical items) or modal navigation rail |
-| **Medium**                 | Navigation bar (horizontal items) or navigation rail     |
-| **Expanded / Extra-large** | Navigation rail                                          |
+1. Surface
+2. On secondary container
+3. On surface
+4. Secondary container
+5. On surface variant
+6. On surface variant
 
-The navigation bar container spans 100% of the window width. It is intended for mobile and tablet — not desktop.
+Refer to [badge specs](https://m3.material.io/m3/pages/badges/specs) for information regarding badge color roles.
 
-![Navigation bar spanning full width of a compact window](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalo8a44-28.png?alt=media&token=96f0c6e3-5ab8-49ef-aa2c-ef38b892c091=s0)
+### States
 
-![Don't: Navigation bars on desktop — use navigation rail or tabs instead](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqsfoq-29.png?alt=media&token=ff8220a9-3d2a-4ce3-a888-5899124803ae=s0)
+Visual cues called states convey the current condition of an interactive element or a component.
 
-In medium windows, horizontal nav items remain centered with the same padding at each window size.
+![4 states of baseline navigation bar.](https://lh3.googleusercontent.com/Tz8X4rigXztIPIhpYB584wZpWuKYAEz4C4mIBNVQksaN4sRvl_eXy8dk9cwcWhM3iOfOJVLvlckzcDdPOScuGYJVhjvzuSAMRwpvZk2mdNOpTw=s0)
 
-![Horizontal items maintain consistent spacing across window sizes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpt5k2-30.png?alt=media&token=e135a58a-8738-4d8d-bdad-fb1c25a7962f=s0)
+1. Enabled
+2. Hovered
+3. Focused
+4. Pressed
 
----
+## Color
+
+<!-- sources: specs (single-source) -->
+
+Design tokens are used to apply color values. This implies that designers utilize color values linked to tokens, while developers use tokens that point to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
+
+![Six color roles of the navigation bar.](https://lh3.googleusercontent.com/ec6ZkQGVtf5t0AOua9lhgucAZ31inD_mF4vm24sW2MeH8X2dK3xV1rpfoNuX6hlO5rU7wJVfCH0KMCt8Xqzl0qDIR668oCFEKb97YswmeuuC=s0)
+
+1. Surface container
+2. On-secondary container
+3. Secondary
+4. Secondary container
+5. On-surface variant
+6. On-surface variant
+
+Refer to [badge specs](https://m3.material.io/m3/pages/badges/specs) for information regarding badge color roles.
+
+## Tokens
+
+Moved to `navigation-bar.tokens.json`. Query it with `bash scripts/spec.sh tokens navigation-bar`.
+
+## Interaction states
+
+<!-- sources: specs (single-source) -->
+
+Visual cues called states convey the current condition of an interactive element or a component.
+
+![Four states of the navigation bar items.](https://lh3.googleusercontent.com/FTJk0MWbkT2YuqVJl3k8F57gmzTtSUKbQCovcet18WLLqbCMFFYds_DS65Sx8fzuFpEK6G_W5lmDc55s5ZUEpvBZIGM31aOI1psEFpn7GWnk=s0)
+
+1. Enabled
+2. Hovered (8% state layer)
+3. Focused (10% state layer)
+4. Pressed (10% state layer)
+
+## Responsive
+
+<!-- sources: guidelines (single-source) -->
+
+An interface can adjust or react to circumstances like usage, device, and the user through adaptive design. Read further about [adaptive design](https://m3.material.io/m3/pages/layout-overview/adaptive-design).
+
+### Resizing
+
+Restrict navigation bars to medium and compact breakpoints.
+
+**Compact** : Employ a modal navigation rail or a navigation bar when windows are narrow.
+
+**Medium** : Select between a navigation rail or a navigation bar. Your choice depends on if vertical or horizontal space takes priority.
+
+**Expanded and extra-large** : Opt for a navigation rail. Your choice should depend on the quantity of navigation destinations and the window space provided.
+
+[Video: Navigation bars are best suited for compact and medium breakpoints](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalo6njn-GM3-Expressive_NavBar_Guidelines_Responsive%20Layout_27_IA_v04.mp4?alt=media)
+
+A width of 100% of the window is covered by the navigation bar container.
+
+![Navigation bar spanning the full width of a compact window.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalo8a44-28.png?alt=media)
+
+The full width of the screen, 100%, is utilized by Navigation bars
+
+Smaller devices utilize the navigation bar. It is not meant for desktop.
+
+![Navigation bar spanning the full width of an expanded window size.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalqsfoq-29.png?alt=media)
+
+✗ **Don’t:** Avoid employing navigation bars when designing for desktop. Use tabs or a navigation rail as alternatives.
+
+### Presentation
+
+Utilize horizontal nav items for medium breakpoints to optimize the space provided.
+
+Across every breakpoint, horizontal nav items must stay centered and maintain identical padding.
+
+![Horizontal nav items have the same width in medium and expanded windows. Only the padding changes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fpt5k2-30.png?alt=media)
+
+Destinations maintain identical gaps when a navigation bar is oriented horizontally
 
 ## Accessibility
 
-### Touch & Cursor
+<!-- sources: accessibility (single-source) -->
 
-- **Touch**: tap shows active indicator, ripple passes through, icon fills and changes color
-- **Cursor**: hover shows reduced active indicator as a visual cue; click triggers ripple, icon fills and darkens
+### Use cases
 
-### Text scaling
+Assistive technology must enable users to perform these actions:
 
-- Nav bar should **grow vertically** to accommodate larger labels while retaining default padding
-- Full label must be visible at up to **2x text sizing** — wrapping is acceptable at scaled sizes
-- Beyond 2x, text can truncate
+- Navigate from one destination to another
+- Pick a specific navigation destination out of several
+- Receive suitable responses depending on the kind of input
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2kua3ge-03.png?alt=media&token=f108d48f-851d-45d1-ba80-1e83568032f3=s0" /><br/>Text scaled to 1.5x</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2kuaeol-04.png?alt=media&token=10e14f80-49cb-45ec-8388-cb1f010199ea=s0" /><br/>Text scaled to 2x</td>
-</tr></table>
+### Interaction & style
 
-### Focus order
+**Touch**
 
-Initial focus lands on the first navigation item (the first interactive element).
+- An active indicator shows up when a navigation item is pressed, signaling its selection
+- The indicator is traversed by a touch ripple
+- Filled replaces outlined for the icon
+- The icon's color shifts
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7kb3-03.png?alt=media&token=84bac263-efdf-4665-a287-0e747b635270=s0" /><br/>Focus lands on first navigation item</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7nd7-04.png?alt=media&token=f9921ae7-fcf3-45e4-9bcd-30cd1952f450=s0" /><br/>Item selected with Space/Enter</td>
-</tr></table>
+[Video: Touch: Tap](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7paivnz-GM3-Accessibility_Expressive_NavBar_a11y_01_V03.mp4?alt=media)
 
-### Visual indicators
+**Cursor**
 
-- **Selected**: filled icon, bold label, active indicator
-- **Unselected**: outlined icon, medium label
-- If an icon has no filled style, use a thicker/heavier version
+- A smaller active indicator shows up during hover to signal that the target is interactive
+- A ripple flows across the indicator upon being clicked (regardless of active or inactive states)
+- Filled replaces outlined for the icon
+- The icon's hue shifts to a darker shade
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7qqu-05.png?alt=media&token=e630d9b4-cb7e-4880-8604-a9407ac24978=s0" /><br/><b>Do:</b> Filled icon for selected destination</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7ugl-06.png?alt=media&token=b90be5ba-4212-42ac-95c4-7b1d6b44b4b1=s0" /><br/><b>Don't:</b> Outlined icon for selected destination</td>
-</tr></table>
+[Video: Cursor: Hover, Click](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7paj7kh-GM3_Expressive_Accessibility_NavBar_a11y_02_V04.mp4?alt=media)
 
-![When selected: icon fills, darkens, and is backed by active indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7yfn-07.png?alt=media&token=03133ebd-5e3b-41e0-92be-0e1d4c05cf2c=s0)
+#### Text scaling and truncation
 
-### Keyboard Navigation
+If a user chooses a bigger font size for their device, the navigation bar must expand in height to fit the increased label size, but the default padding should remain. Navigation items can have text that wraps when scaled.
 
-| Key           | Action                             |
-| ------------- | ---------------------------------- |
-| Tab           | Move between navigation items      |
-| Space / Enter | Select the focused navigation item |
+Keep the entire label seen on the display at text sizing of 2x or less for accessibility. Truncation may occur if the size exceeds this.
 
-### Labeling
+![Nav bar with text scaled to 1.5x size. Some labels are on two lines, others are on one line.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2kua3ge-03.png?alt=media)
 
-- Accessibility label matches the destination name
-- When ambiguous (e.g. "Library"), provide a more descriptive label (e.g. "Music library")
-- Note: On MDC-Android, a more descriptive accessibility label is not available and the role is not announced
+Text with a 1.5 scale
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr861i-08.png?alt=media&token=2a25c26a-fbf9-4ee1-8c0b-5395b7db904d=s0" /><br/>Label from destination name</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr8a8y-09.png?alt=media&token=7691ca2e-ae07-466a-9070-37fa398803aa=s0" /><br/>Descriptive label for ambiguous text</td>
-</tr></table>
+![Nav bar with text scaled to 2x size. Some labels wrap to two lines.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm2kuaeol-04.png?alt=media)
 
----
+Text enlarged by 2x
 
-## Baseline Navigation Bar (Not Recommended)
+### Initial focus
 
-The baseline navigation bar is no longer recommended. Use the flexible navigation bar instead. These specs are preserved for reference.
+Because it is the component's primary interactive part, the first navigation item receives the starting focus.
 
-![7 elements of baseline navigation bar](https://lh3.googleusercontent.com/DBrM1eLC6HN2CNBg9Gr9UjPRuBgV0C7N3JLMzR2Y3nemUs8z0I71LTJM36azNtt45cWQiwISFwjAGc2G8coCUD9vfnIi-30wBlBw7OB1rSk=s0)
+![Focus order and keyboard navigation of a nav bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7kb3-03.png?alt=media)
 
-### Baseline color roles
+The initial navigation item receives focus
 
-![6 color roles of baseline navigation bar](https://lh3.googleusercontent.com/iFtbyGfchUzulQmxsrcS-I7WwK9b3AywZsdXqs8Z1jIytViyh4uD1UC9qpNKi44ejAswfg-jDNjzVCkq8diuRU4130swhkqbtGDL508M2zU=s0)
+![Activating a nav item with space on a keyboard.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7nd7-04.png?alt=media)
 
-1. Surface — 2. On secondary container — 3. On surface — 4. Secondary container — 5. On surface variant — 6. On surface variant
+Pressing Enter/Space selects the navigation item
 
-### Baseline states
+### Keyboard navigation
 
-![4 states of baseline navigation bar](https://lh3.googleusercontent.com/Tz8X4rigXztIPIhpYB584wZpWuKYAEz4C4mIBNVQksaN4sRvl_eXy8dk9cwcWhM3iOfOJVLvlckzcDdPOScuGYJVhjvzuSAMRwpvZk2mdNOpTw=s0)
+| Keys          | Actions                                    |
+| ------------- | ------------------------------------------ |
+| Tab           | Shift from one navigation item to another  |
+| Space / Enter | Chooses the navigation item that has focus |
 
-### Baseline measurements
+### Labeling elements
 
-![Baseline navigation bar padding and size measurements](https://lh3.googleusercontent.com/yZAR82Wh75nazTTTOrRenBXPtuOb1BG45198tsOGQMOTUk0QS_Ety_wa_9wsQRVXkBVii9TYrwCmSAiwxxlvHY95EetWd78rd4DPR-qTy3X-4Q=s0)
+Usually, the name of the destination serves as the accessibility label for a navigation item.
 
-![Baseline navigation bar target size and margins](https://lh3.googleusercontent.com/Cx_HLEfaqKx72AHNtDdP7raUEXmHCDKOWC40CCuYLkfYn6d93KRaJHBWdxVHOkoU22j4UAJJExrl3uQYnpFQ_wu895nHHKn8qNUXZVMtCwqT=s0)
+![Accessibility label and role defined for a Home icon on a navigation bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr861i-08.png?alt=media)
 
-### Baseline configurations
+UI text located nearby may be included in the accessibility label of a navigation bar
 
-![3 configurations: 3, 4, and 5 destinations](https://lh3.googleusercontent.com/ALYNjmr0KKRFb33P4hKrUxeXha7V6L7eyz_izrbW4nGMgFfZtYjbLa7cHF3mxpWOr4TiAswFklndquusmv_dRJsruNjzu4ZSh7WgBrOCWDQ=s0)
+Accessibility labels should provide more detail if the text shown in the UI is unclear. A navigation destination that says **Library** is an instance where the accessibility label could include extra context to explain the goal of that destination. Note: The role is not spoken and a more detailed accessibility label cannot be used on Android Views (MDC-Android).
 
-1. 3 destinations — 2. 4 destinations — 3. 5 destinations
+![Accessibility labels of a navigation bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr8a8y-09.png?alt=media)
 
----
+Although the displayed label says Library, the accessibility label for this destination provides more detail: "Music library"
 
-## M2 → M3 Differences
+## Visual indicators
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0ddmjvm-03.png?alt=media&token=9e50be86-5460-46f5-90a7-0805ec3c9127=s0" /><br/>M2: Drop shadow, filled/regular icons for state</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmae7pvz8-04.png?alt=media&token=98531a7d-df77-4d8e-a56b-7164db497bd9=s0" /><br/>M3: No shadow, active indicator, taller</td>
-</tr></table>
+<!-- sources: accessibility (single-source) -->
 
-| Aspect        | M2                             | M3                                                            |
-| ------------- | ------------------------------ | ------------------------------------------------------------- |
-| Name          | Bottom navigation              | Navigation bar                                                |
-| Elevation     | Drop shadow                    | No shadow (surface tint via elevation level2)                 |
-| Height        | Shorter                        | Taller container (64dp flexible)                              |
-| Active state  | Filled icon + different weight | Filled icon + pill-shaped active indicator                    |
-| Color         | Basic mappings                 | Dynamic color, secondary-container system                     |
-| M3 Expressive | —                              | Active label uses `secondary` instead of `on-surface-variant` |
+For destinations that are selected, employ a bold label and a filled icon. Outlined icons paired with medium labels should be used for destinations that are not selected. In cases where a filled style is unavailable for an icon, utilize a heavier or thicker variant instead.
 
-### M3 Expressive update (May 2025)
+![A nav bar with a filled icon for the selected nav item.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7qqu-05.png?alt=media)
 
-![Flexible navigation bar — shorter, supports horizontal items](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmae7qe43-02.png?alt=media&token=52cdfa5b-8a10-45d5-af7c-0a92cc899672=s0)
+✓ **Do:** To make the chosen navigation destination stand out against others, employ a filled icon.
 
-- Baseline navigation bar no longer recommended
-- Added **flexible** navigation bar — shorter height
-- Can be used in medium windows with **horizontal navigation items**
-- Active label color changed from `on-surface-variant` to `secondary`
+![A nav bar with an outlined icon for the selected nav item.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7ugl-06.png?alt=media)
 
----
+✗ **Don’t:** Avoid placing outlined icons within nav items that are selected
 
-## XR (Extended Reality)
+![2 nav items, one selected, one unselected.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fr7yfn-07.png?alt=media)
 
-> XR guidelines are rapidly evolving and primarily intended for designers. Material has XR-specific navigation bar specs using orbiters.
+An active indicator shape supports the icon, which becomes filled and darker upon selection
 
-### XR anatomy
+## M2 to M3 differences
 
-![Navigation bar orbiter with 7 elements](https://lh3.googleusercontent.com/NW9kaqkcTarsiort-BDPnf0QKIkvHB7lo6Mbbh8SZUvS-c-EB3LLLFQrfeJMXk7uRlDFbNtkCWBCSRYRe00HwvDagwyWESwwQbf9Vpkiz-nKqw=s0)
+<!-- sources: overview (single-source) -->
 
-1. Container — 2. Icon — 3. Active indicator — 4. Small badge — 5. Large badge — 6. Large badge label — 7. Label text
+- Color: Updated color associations and support for dynamic color
+- Elevation: Shadows are removed
+- Layout: The container has increased height
+- States: A contrasting pill shape may mark the active destination
+- Name: **navigation bar** is the new name for Bottom navigation
 
-### XR color & elevation
+![M2 nav bar with a drop shadow and no active indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0ddmjvm-03.png?alt=media)
 
-On XR, the navigation bar displays above the spatial panel on the Z-axis using spatial elevation. Elevated nav bars can use: surface container, surface container high, surface container highest, or tertiary container.
+M2: Content positioned above other elements is shown by a drop shadow. Active states are represented by regular weight and filled icons.
 
-![4 elevation color strategies](https://lh3.googleusercontent.com/EYtK3dWA1t7RZze6HZnobQWRtKQiC_cuLBnJ_ceCPtbTbbqbc0E1LXNz2qCjRKTlibK7HZk1ks2RuQC1UWfAoSsRwrvlbySXSPEUSz8or2QO=s0)
+![M3 nav bar with a surface color and active indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmae7pvz8-04.png?alt=media)
 
-### XR measurements
+M3: Increased height without a drop shadow. An active indicator and filled icons signal the active state.
 
-![Navigation bar orbiter measurements](https://lh3.googleusercontent.com/sHMs2ZBzr0w6PdPaUdjH4C-qlDH0Otnv-tBwkRLU3cO6-8MyE9Kkrjupxd5Y9oLtniqIjoeTHjjkN4aojalS0--hvHAYjrufQQMw7tiIPfGOjg=s0)
-
-### XR usage & placement
-
-- In **full space**, the nav bar can appear in an orbiter for an immersive experience
-- In **home space**, use a regular navigation bar on the same plane as body content
-- **Global context**: centered at the bottom of the app, stays anchored during layout changes. Use **offset positioning** for global actions
-- **Local context**: centered at the bottom of a spatial panel. Use **inset positioning** for panel-specific actions. Exercise caution — global navigation should use global context
-- Navigation bar orbiter should overlap spatial panels by **12dp** and no more than **half its height**
-- Orbiter width should not exceed the width of adjacent spatial panels
-- Always placed at **bottom** of spatial panel, within the field of view
-- 20dp margin for visual separation from spatial panels

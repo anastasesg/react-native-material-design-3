@@ -1,0 +1,2846 @@
+[
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip container shape",
+    "token": "md.comp.assist-chip.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip container height",
+    "token": "md.comp.assist-chip.container.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip container elevation",
+    "token": "md.comp.assist-chip.flat.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip container outline color",
+    "token": "md.comp.assist-chip.flat.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip container outline width",
+    "token": "md.comp.assist-chip.flat.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip elevated container elevation",
+    "token": "md.comp.assist-chip.elevated.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip elevated container color",
+    "token": "md.comp.assist-chip.elevated.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip elevated container shadow color",
+    "token": "md.comp.assist-chip.elevated.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Assist chip container surface tint",
+    "token": "md.comp.assist-chip.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text font",
+    "token": "md.comp.assist-chip.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text line height",
+    "token": "md.comp.assist-chip.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text size",
+    "token": "md.comp.assist-chip.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text weight",
+    "token": "md.comp.assist-chip.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text tracking",
+    "token": "md.comp.assist-chip.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text type",
+    "token": "md.comp.assist-chip.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Assist chip label text color",
+    "token": "md.comp.assist-chip.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Assist chip icon size",
+    "token": "md.comp.assist-chip.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Assist chip icon color",
+    "token": "md.comp.assist-chip.with-icon.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Assist chip disabled outline color",
+    "token": "md.comp.assist-chip.flat.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Assist chip disabled outline opacity",
+    "token": "md.comp.assist-chip.flat.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Assist chip elevated disabled container elevation",
+    "token": "md.comp.assist-chip.elevated.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Assist chip elevated disabled container color",
+    "token": "md.comp.assist-chip.elevated.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Assist chip elevated disabled container opacity",
+    "token": "md.comp.assist-chip.elevated.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Assist chip disabled label text color",
+    "token": "md.comp.assist-chip.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Assist chip disabled label text opacity",
+    "token": "md.comp.assist-chip.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Assist chip with icon disabled icon color",
+    "token": "md.comp.assist-chip.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Assist chip with icon disabled icon opacity",
+    "token": "md.comp.assist-chip.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Assist chip elevated hover container elevation",
+    "token": "md.comp.assist-chip.elevated.hover.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Assist chip hover label text color",
+    "token": "md.comp.assist-chip.hover.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Assist chip hover state layer color",
+    "token": "md.comp.assist-chip.hover.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Assist chip hover state layer opacity",
+    "token": "md.comp.assist-chip.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Assist chip with icon hover icon color",
+    "token": "md.comp.assist-chip.with-icon.hover.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Assist chip focus indicator color",
+    "token": "md.comp.assist-chip.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Assist chip focus indicator thickness",
+    "token": "md.comp.assist-chip.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Assist chip focus indicator offset",
+    "token": "md.comp.assist-chip.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Assist chip focus outline color",
+    "token": "md.comp.assist-chip.flat.focus.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Assist chip elevated focus container elevation",
+    "token": "md.comp.assist-chip.elevated.focus.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Assist chip focus label text color",
+    "token": "md.comp.assist-chip.focus.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Assist chip focus state layer color",
+    "token": "md.comp.assist-chip.focus.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Assist chip focus state layer opacity",
+    "token": "md.comp.assist-chip.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Assist chip with icon focus icon color",
+    "token": "md.comp.assist-chip.with-icon.focus.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Assist chip elevated pressed container elevation",
+    "token": "md.comp.assist-chip.elevated.pressed.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Assist chip pressed label text color",
+    "token": "md.comp.assist-chip.pressed.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Assist chip pressed state layer color",
+    "token": "md.comp.assist-chip.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Assist chip pressed state layer opacity",
+    "token": "md.comp.assist-chip.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Assist chip with icon pressed icon color",
+    "token": "md.comp.assist-chip.with-icon.pressed.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Assist chip dragged container elevation",
+    "token": "md.comp.assist-chip.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Assist chip dragged label text color",
+    "token": "md.comp.assist-chip.dragged.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Assist chip dragged state layer color",
+    "token": "md.comp.assist-chip.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Assist chip dragged state layer opacity",
+    "token": "md.comp.assist-chip.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Assist",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Assist chip with icon dragged icon color",
+    "token": "md.comp.assist-chip.with-icon.dragged.icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip container shape",
+    "token": "md.comp.filter-chip.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip container height",
+    "token": "md.comp.filter-chip.container.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip container shadow color",
+    "token": "md.comp.filter-chip.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip container surface tint layer color",
+    "token": "md.comp.filter-chip.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip container elevation",
+    "token": "md.comp.filter-chip.flat.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip (unselected) outline color",
+    "token": "md.comp.filter-chip.flat.unselected.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip (unselected) outline width",
+    "token": "md.comp.filter-chip.flat.unselected.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip (selected) outline color",
+    "token": "md.comp.filter-chip.flat.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip (selected) outline width",
+    "token": "md.comp.filter-chip.flat.selected.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip elevated container elevation",
+    "token": "md.comp.filter-chip.elevated.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip elevated container shadow color",
+    "token": "md.comp.filter-chip.elevated.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip elevated (unselected) container color",
+    "token": "md.comp.filter-chip.elevated.unselected.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Filter chip elevated (selected) container color",
+    "token": "md.comp.filter-chip.elevated.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip label text font",
+    "token": "md.comp.filter-chip.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip label text line height",
+    "token": "md.comp.filter-chip.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip label text size",
+    "token": "md.comp.filter-chip.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip label text weight",
+    "token": "md.comp.filter-chip.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip label text tracking",
+    "token": "md.comp.filter-chip.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip label text type style",
+    "token": "md.comp.filter-chip.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip (unselected) label text color",
+    "token": "md.comp.filter-chip.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Filter chip (selected) label text color",
+    "token": "md.comp.filter-chip.selected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with icon icon size",
+    "token": "md.comp.filter-chip.with-icon.icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with leading icon selected leading icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.selected.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with leading icon unselected leading icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.unselected.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon selected trailing icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.selected.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon unselected trailing icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.unselected.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with icon (unselected) icon color",
+    "token": "md.comp.filter-chip.with-icon.unselected.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip with icon (selected) icon color",
+    "token": "md.comp.filter-chip.with-icon.selected.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip (unselected) with trailing icon",
+    "token": "md.comp.filter-chip.with-trailing-icon.trailing-icon.unselected.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Filter chip (unselected) with leading icon",
+    "token": "md.comp.filter-chip.with-leading-icon.leading-icon.unselected.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip disabled (unselected) outline color",
+    "token": "md.comp.filter-chip.flat.disabled.unselected.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip disabled (unselected) outline opacity",
+    "token": "md.comp.filter-chip.flat.disabled.unselected.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip disabled (selected) container color",
+    "token": "md.comp.filter-chip.flat.disabled.selected.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip disabled (selected) container opacity",
+    "token": "md.comp.filter-chip.flat.disabled.selected.container.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip elevated disabled container elevation",
+    "token": "md.comp.filter-chip.elevated.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip elevated disabled container color",
+    "token": "md.comp.filter-chip.elevated.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Filter chip elevated disabled container opacity",
+    "token": "md.comp.filter-chip.elevated.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filter chip disabled label text color",
+    "token": "md.comp.filter-chip.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Filter chip disabled label text opacity",
+    "token": "md.comp.filter-chip.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filter chip with leading icon disabled icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filter chip with leading icon disabled leading icon opacity",
+    "token": "md.comp.filter-chip.with-leading-icon.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon disabled icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon disabled trailing icon opacity",
+    "token": "md.comp.filter-chip.with-trailing-icon.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filter chip with icon disabled icon color",
+    "token": "md.comp.filter-chip.with-icon.disabled.icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Filter chip with icon disabled icon opacity",
+    "token": "md.comp.filter-chip.with-icon.disabled.icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filter chip focus indicator color",
+    "token": "md.comp.filter-chip.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filter chip focus indicator thickness",
+    "token": "md.comp.filter-chip.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Filter chip focus indicator offset",
+    "token": "md.comp.filter-chip.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filter chip (unselected) focus outline color",
+    "token": "md.comp.filter-chip.flat.unselected.focus.outline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filter chip elevated focus container elevation",
+    "token": "md.comp.filter-chip.elevated.focus.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filter chip (selected) focus container elevation",
+    "token": "md.comp.filter-chip.flat.selected.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Filter chip (unselected) focus container elevation",
+    "token": "md.comp.filter-chip.flat.unselected.focus.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Filter chip (unselected) focus label text color",
+    "token": "md.comp.filter-chip.unselected.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Filter chip (selected) focus label text color",
+    "token": "md.comp.filter-chip.selected.focus.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filter chip (unselected) focus state layer color",
+    "token": "md.comp.filter-chip.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filter chip (unselected) focus state layer opacity",
+    "token": "md.comp.filter-chip.unselected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filter chip (selected) focus state layer color",
+    "token": "md.comp.filter-chip.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Filter chip (selected) focus state layer opacity",
+    "token": "md.comp.filter-chip.selected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (selected) focus icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.selected.focus.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (unselected) focus icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.unselected.focus.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (selected) focus icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.selected.focus.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (unselected) focus icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.unselected.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filter chip with icon (unselected) focus icon color",
+    "token": "md.comp.filter-chip.with-icon.unselected.focus.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Filter chip with icon (selected) focus icon color",
+    "token": "md.comp.filter-chip.with-icon.selected.focus.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Filter chip elevated hover container elevation",
+    "token": "md.comp.filter-chip.elevated.hover.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Filter chip (selected) hover container elevation",
+    "token": "md.comp.filter-chip.flat.selected.hover.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Filter chip (unselected) hover container elevation",
+    "token": "md.comp.filter-chip.flat.unselected.hover.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Filter chip (unselected) hover label text color",
+    "token": "md.comp.filter-chip.unselected.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Filter chip (selected) hover label text color",
+    "token": "md.comp.filter-chip.selected.hover.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filter chip (unselected) hover state layer color",
+    "token": "md.comp.filter-chip.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filter chip (unselected) hover state layer opacity",
+    "token": "md.comp.filter-chip.unselected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filter chip (selected) hover state layer color",
+    "token": "md.comp.filter-chip.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Filter chip (selected) hover state layer opacity",
+    "token": "md.comp.filter-chip.selected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (selected) hover icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.selected.hover.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (unselected) hover icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.unselected.hover.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (selected) hover icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.selected.hover.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (unselected) hover icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.unselected.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filter chip with icon (unselected) hover icon color",
+    "token": "md.comp.filter-chip.with-icon.unselected.hover.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Filter chip with icon (selected) hover icon color",
+    "token": "md.comp.filter-chip.with-icon.selected.hover.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Filter chip (Elevated style) pressed container elevation",
+    "token": "md.comp.filter-chip.elevated.pressed.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Filter chip (selected) pressed container elevation",
+    "token": "md.comp.filter-chip.flat.selected.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Filter chip (unselected) pressed container elevation",
+    "token": "md.comp.filter-chip.flat.unselected.pressed.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Filter chip (unselected) pressed label text color",
+    "token": "md.comp.filter-chip.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Filter chip (selected) pressed label text color",
+    "token": "md.comp.filter-chip.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filter chip (unselected) pressed state layer color",
+    "token": "md.comp.filter-chip.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filter chip (unselected) pressed state layer opacity",
+    "token": "md.comp.filter-chip.unselected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filter chip (selected) pressed state layer color",
+    "token": "md.comp.filter-chip.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Filter chip (selected) pressed state layer opacity",
+    "token": "md.comp.filter-chip.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (selected) pressed icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.selected.pressed.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (unselected) pressed icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.unselected.pressed.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (selected) pressed icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.selected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (unselected) pressed icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.unselected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filter chip with icon (unselected) pressed icon color",
+    "token": "md.comp.filter-chip.with-icon.unselected.pressed.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Filter chip with icon (selected) pressed icon color",
+    "token": "md.comp.filter-chip.with-icon.selected.pressed.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Filter chip dragged container elevation",
+    "token": "md.comp.filter-chip.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Filter chip (unselected) dragged label text color",
+    "token": "md.comp.filter-chip.unselected.dragged.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Filter chip (selected) dragged label text color",
+    "token": "md.comp.filter-chip.selected.dragged.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filter chip (unselected) dragged state layer color",
+    "token": "md.comp.filter-chip.unselected.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filter chip (unselected) dragged state layer opacity",
+    "token": "md.comp.filter-chip.unselected.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filter chip (selected) dragged state layer color",
+    "token": "md.comp.filter-chip.selected.dragged.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Filter chip (selected) dragged state layer opacity",
+    "token": "md.comp.filter-chip.selected.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (selected) dragged icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.selected.dragged.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filter chip with leading icon (unselected) dragged icon color",
+    "token": "md.comp.filter-chip.with-leading-icon.unselected.dragged.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (selected) dragged icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.selected.dragged.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filter chip with trailing icon (unselected) dragged icon color",
+    "token": "md.comp.filter-chip.with-trailing-icon.unselected.dragged.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filter chip with icon (unselected) dragged icon color",
+    "token": "md.comp.filter-chip.with-icon.unselected.dragged.icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Filter",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Filter chip with icon (unselected) dragged icon color",
+    "token": "md.comp.filter-chip.with-icon.selected.dragged.icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Avatar",
+    "name": "Input chip with avatar avatar size",
+    "token": "md.comp.input-chip.with-avatar.avatar.size",
+    "value": "24dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Avatar",
+    "name": "Input chip with avatar avatar shape",
+    "token": "md.comp.input-chip.with-avatar.avatar.shape",
+    "value": "md.sys.shape.corner.full",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip container shape",
+    "token": "md.comp.input-chip.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip container height",
+    "token": "md.comp.input-chip.container.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip container elevation",
+    "token": "md.comp.input-chip.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip unselected outline color",
+    "token": "md.comp.input-chip.unselected.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip unselected outline width",
+    "token": "md.comp.input-chip.unselected.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip selected container color",
+    "token": "md.comp.input-chip.selected.container.color",
+    "value": "md.sys.color.secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip selected outline width",
+    "token": "md.comp.input-chip.selected.outline.width",
+    "value": "0dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip outline color",
+    "token": "md.comp.input-chip.outline.color",
+    "value": "md.sys.color.outline",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Input chip outline width",
+    "token": "md.comp.input-chip.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text font",
+    "token": "md.comp.input-chip.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text line height",
+    "token": "md.comp.input-chip.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text size",
+    "token": "md.comp.input-chip.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text weight",
+    "token": "md.comp.input-chip.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text tracking",
+    "token": "md.comp.input-chip.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text type style",
+    "token": "md.comp.input-chip.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip selected label text color",
+    "token": "md.comp.input-chip.selected.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip unselected label text color",
+    "token": "md.comp.input-chip.unselected.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Input chip label text color",
+    "token": "md.comp.input-chip.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Input chip leading icon size",
+    "token": "md.comp.input-chip.with-leading-icon.leading-icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon selected leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.selected.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon unselected leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.unselected.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Leading icon",
+    "name": "Input chip leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Input chip trailing icon size",
+    "token": "md.comp.input-chip.with-trailing-icon.trailing-icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon selected trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.selected.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon unselected trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.unselected.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Enabled",
+    "element": "Trailing icon",
+    "name": "Input chip trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Input chip disabled unselected outline color",
+    "token": "md.comp.input-chip.disabled.unselected.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Input chip disabled unselected outline opacity",
+    "token": "md.comp.input-chip.disabled.unselected.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Input chip disabled selected container color",
+    "token": "md.comp.input-chip.disabled.selected.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Input chip disabled selected container opacity",
+    "token": "md.comp.input-chip.disabled.selected.container.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Input chip disabled outline color",
+    "token": "md.comp.input-chip.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Input chip disabled outline opacity",
+    "token": "md.comp.input-chip.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Input chip disabled label text color",
+    "token": "md.comp.input-chip.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Input chip disabled label text opacity",
+    "token": "md.comp.input-chip.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon disabled leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon disabled leading icon opacity",
+    "token": "md.comp.input-chip.with-leading-icon.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon disabled trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.disabled.trailing-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon disabled trailing icon opacity",
+    "token": "md.comp.input-chip.with-trailing-icon.disabled.trailing-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Disabled",
+    "element": "Avatar",
+    "name": "Input chip with avatar disabled avatar opacity",
+    "token": "md.comp.input-chip.with-avatar.disabled.avatar.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Input chip unselected hover label text color",
+    "token": "md.comp.input-chip.unselected.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Input chip selected hover label text color",
+    "token": "md.comp.input-chip.selected.hover.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Input chip hover label text color",
+    "token": "md.comp.input-chip.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Input chip unselected hover state layer color",
+    "token": "md.comp.input-chip.unselected.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Input chip unselected hover state layer opacity",
+    "token": "md.comp.input-chip.unselected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Input chip selected hover state layer color",
+    "token": "md.comp.input-chip.selected.hover.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Input chip selected hover state layer opacity",
+    "token": "md.comp.input-chip.selected.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Input chip hover state layer color",
+    "token": "md.comp.input-chip.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Input chip hover state layer opacity",
+    "token": "md.comp.input-chip.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon unselected hover leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.unselected.hover.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon selected hover leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.selected.hover.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon hover leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.hover.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon unselected hover trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.unselected.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon selected hover trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.selected.hover.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Hovered",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon hover trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.hover.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Input chip focus indicator color",
+    "token": "md.comp.input-chip.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Input chip focus indicator thickness",
+    "token": "md.comp.input-chip.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Input chip focus indicator offset",
+    "token": "md.comp.input-chip.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Input chip unselected focus outline color",
+    "token": "md.comp.input-chip.unselected.focus.outline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Input chip focus outline color",
+    "token": "md.comp.input-chip.focus.outline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Input chip unselected focus label text color",
+    "token": "md.comp.input-chip.unselected.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Input chip selected focus label text color",
+    "token": "md.comp.input-chip.selected.focus.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Input chip focus label text color",
+    "token": "md.comp.input-chip.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Input chip unselected focus state layer color",
+    "token": "md.comp.input-chip.unselected.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Input chip unselected focus state layer opacity",
+    "token": "md.comp.input-chip.unselected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Input chip selected focus state layer color",
+    "token": "md.comp.input-chip.selected.focus.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Input chip selected focus state layer opacity",
+    "token": "md.comp.input-chip.selected.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Input chip focus state layer color",
+    "token": "md.comp.input-chip.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Input chip focus state layer opacity",
+    "token": "md.comp.input-chip.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon unselected focus leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.unselected.focus.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon selected focus leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.selected.focus.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon focus leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.focus.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon unselected focus trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.unselected.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon selected focus trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.selected.focus.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Focused",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon focus trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.focus.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Input chip unselected pressed label text color",
+    "token": "md.comp.input-chip.unselected.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Input chip selected pressed label text color",
+    "token": "md.comp.input-chip.selected.pressed.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Input chip pressed label text color",
+    "token": "md.comp.input-chip.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Input chip unselected pressed state layer color",
+    "token": "md.comp.input-chip.unselected.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Input chip unselected pressed state layer opacity",
+    "token": "md.comp.input-chip.unselected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Input chip selected pressed state layer color",
+    "token": "md.comp.input-chip.selected.pressed.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Input chip selected pressed state layer opacity",
+    "token": "md.comp.input-chip.selected.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Input chip pressed state layer color",
+    "token": "md.comp.input-chip.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Input chip pressed state layer opacity",
+    "token": "md.comp.input-chip.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon unselected pressed leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.unselected.pressed.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon selected pressed leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.selected.pressed.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon pressed leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.pressed.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon unselected pressed trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.unselected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon selected pressed trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.selected.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Pressed (ripple)",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon pressed trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.pressed.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Input chip dragged container elevation",
+    "token": "md.comp.input-chip.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Input chip unselected dragged label text color",
+    "token": "md.comp.input-chip.unselected.dragged.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Input chip selected dragged label text color",
+    "token": "md.comp.input-chip.selected.dragged.label-text.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Input chip dragged label text color",
+    "token": "md.comp.input-chip.dragged.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Input chip unselected dragged state layer color",
+    "token": "md.comp.input-chip.unselected.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Input chip unselected dragged state layer opacity",
+    "token": "md.comp.input-chip.unselected.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Input chip selected dragged state layer color",
+    "token": "md.comp.input-chip.selected.dragged.state-layer.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Input chip selected dragged state layer opacity",
+    "token": "md.comp.input-chip.selected.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Input chip dragged state layer color",
+    "token": "md.comp.input-chip.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Input chip dragged state layer opacity",
+    "token": "md.comp.input-chip.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon unselected dragged trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.unselected.dragged.trailing-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon selected dragged trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.selected.dragged.trailing-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Trailing icon",
+    "name": "Input chip with trailing icon dragged trailing icon color",
+    "token": "md.comp.input-chip.with-trailing-icon.dragged.trailing-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon unselected dragged leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.unselected.dragged.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon selected dragged leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.selected.dragged.leading-icon.color",
+    "value": "md.sys.color.on-secondary-container",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Input",
+    "state": "Dragged",
+    "element": "Leading icon",
+    "name": "Input chip with leading icon draged leading icon color",
+    "token": "md.comp.input-chip.with-leading-icon.dragged.leading-icon.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip container shape",
+    "token": "md.comp.suggestion-chip.container.shape",
+    "value": "md.sys.shape.corner.small",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip container height",
+    "token": "md.comp.suggestion-chip.container.height",
+    "value": "32dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip container elevation",
+    "token": "md.comp.suggestion-chip.flat.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip container outline color",
+    "token": "md.comp.suggestion-chip.flat.outline.color",
+    "value": "md.sys.color.outline-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip container outline width",
+    "token": "md.comp.suggestion-chip.flat.outline.width",
+    "value": "1dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip elevated container elevation",
+    "token": "md.comp.suggestion-chip.elevated.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip elevated container color",
+    "token": "md.comp.suggestion-chip.elevated.container.color",
+    "value": "md.sys.color.surface-container-low",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip elevated container shadow color",
+    "token": "md.comp.suggestion-chip.elevated.container.shadow-color",
+    "value": "md.sys.color.shadow",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Container",
+    "name": "Suggestion chip container surface tint color",
+    "token": "md.comp.suggestion-chip.container.surface-tint-layer.color",
+    "value": "md.sys.color.surface-tint",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Suggestion chip leading icon color",
+    "token": "md.comp.suggestion-chip.with-leading-icon.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Icon",
+    "name": "Suggestion chip leading icon size",
+    "token": "md.comp.suggestion-chip.with-leading-icon.leading-icon.size",
+    "value": "18dp",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text font",
+    "token": "md.comp.suggestion-chip.label-text.font",
+    "value": "md.sys.typescale.label-large.font",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text line height",
+    "token": "md.comp.suggestion-chip.label-text.line-height",
+    "value": "md.sys.typescale.label-large.line-height",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text size",
+    "token": "md.comp.suggestion-chip.label-text.size",
+    "value": "md.sys.typescale.label-large.size",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text weight",
+    "token": "md.comp.suggestion-chip.label-text.weight",
+    "value": "md.sys.typescale.label-large.weight",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text tracking",
+    "token": "md.comp.suggestion-chip.label-text.tracking",
+    "value": "md.sys.typescale.label-large.tracking",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text type style",
+    "token": "md.comp.suggestion-chip.label-text.type",
+    "value": "Aa",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Enabled",
+    "element": "Label text",
+    "name": "Suggestion chip label text color",
+    "token": "md.comp.suggestion-chip.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Suggestion chip disabled outline color",
+    "token": "md.comp.suggestion-chip.flat.disabled.outline.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Suggestion chip disabled outline opacity",
+    "token": "md.comp.suggestion-chip.flat.disabled.outline.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Suggestion chip elevated disabled container elevation",
+    "token": "md.comp.suggestion-chip.elevated.disabled.container.elevation",
+    "value": "md.sys.elevation.level0",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Suggestion chip elevated disabled container color",
+    "token": "md.comp.suggestion-chip.elevated.disabled.container.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Container",
+    "name": "Suggestion chip elevated disabled container opacity",
+    "token": "md.comp.suggestion-chip.elevated.disabled.container.opacity",
+    "value": "0.12",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Suggestion chip disabled leading icon color",
+    "token": "md.comp.suggestion-chip.with-leading-icon.disabled.leading-icon.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Icon",
+    "name": "Suggestion chip disabled leading icon opacity",
+    "token": "md.comp.suggestion-chip.with-leading-icon.disabled.leading-icon.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Suggestion chip disabled label text color",
+    "token": "md.comp.suggestion-chip.disabled.label-text.color",
+    "value": "md.sys.color.on-surface",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Disabled",
+    "element": "Label text",
+    "name": "Suggestion chip disabled label text opacity",
+    "token": "md.comp.suggestion-chip.disabled.label-text.opacity",
+    "value": "0.38",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Hovered",
+    "element": "Container",
+    "name": "Suggestion chip elevated hover container elevation",
+    "token": "md.comp.suggestion-chip.elevated.hover.container.elevation",
+    "value": "md.sys.elevation.level2",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Hovered",
+    "element": "Icon",
+    "name": "Suggestion chip hover leading icon color",
+    "token": "md.comp.suggestion-chip.with-leading-icon.hover.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Hovered",
+    "element": "Label text",
+    "name": "Suggestion chip hover label text color",
+    "token": "md.comp.suggestion-chip.hover.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Suggestion chip elevated hover state layer color",
+    "token": "md.comp.suggestion-chip.hover.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Hovered",
+    "element": "State layer",
+    "name": "Suggestion chip elevated hover state layer opacity",
+    "token": "md.comp.suggestion-chip.hover.state-layer.opacity",
+    "value": "md.sys.state.hover.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Suggestion chip focus indicator color",
+    "token": "md.comp.suggestion-chip.focus.indicator.color",
+    "value": "md.sys.color.secondary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Suggestion chip focus indicator thickness",
+    "token": "md.comp.suggestion-chip.focus.indicator.thickness",
+    "value": "md.sys.state.focus-indicator.thickness",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Focus indicator",
+    "name": "Suggestion chip focus indicator offset",
+    "token": "md.comp.suggestion-chip.focus.indicator.outline.offset",
+    "value": "md.sys.state.focus-indicator.outer-offset",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Suggestion chip focus outline color",
+    "token": "md.comp.suggestion-chip.flat.focus.outline.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Container",
+    "name": "Suggestion chip elevated focus container elevation",
+    "token": "md.comp.suggestion-chip.elevated.focus.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Icon",
+    "name": "Suggestion chip focus leading icon color",
+    "token": "md.comp.suggestion-chip.with-leading-icon.focus.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "Label text",
+    "name": "Suggestion chip focus label text color",
+    "token": "md.comp.suggestion-chip.focus.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Suggestion chip focus state layer color",
+    "token": "md.comp.suggestion-chip.focus.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Focused",
+    "element": "State layer",
+    "name": "Suggestion chip focus state layer opacity",
+    "token": "md.comp.suggestion-chip.focus.state-layer.opacity",
+    "value": "md.sys.state.focus.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Pressed (ripple)",
+    "element": "Container",
+    "name": "Suggestion chip elevated pressed container elevation",
+    "token": "md.comp.suggestion-chip.elevated.pressed.container.elevation",
+    "value": "md.sys.elevation.level1",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Pressed (ripple)",
+    "element": "Icon",
+    "name": "Suggestion chip pressed leading icon color",
+    "token": "md.comp.suggestion-chip.with-leading-icon.pressed.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Pressed (ripple)",
+    "element": "Label text",
+    "name": "Suggestion chip elevated pressed label text color",
+    "token": "md.comp.suggestion-chip.pressed.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Suggestion chip elevated pressed state layer color",
+    "token": "md.comp.suggestion-chip.pressed.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Pressed (ripple)",
+    "element": "State layer",
+    "name": "Suggestion chip elevated pressed state layer opacity",
+    "token": "md.comp.suggestion-chip.pressed.state-layer.opacity",
+    "value": "md.sys.state.pressed.state-layer-opacity",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Dragged",
+    "element": "Container",
+    "name": "Suggestion chip dragged container elevation",
+    "token": "md.comp.suggestion-chip.dragged.container.elevation",
+    "value": "md.sys.elevation.level4",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Dragged",
+    "element": "Icon",
+    "name": "Suggestion chip dragged leading icon color",
+    "token": "md.comp.suggestion-chip.with-leading-icon.dragged.leading-icon.color",
+    "value": "md.sys.color.primary",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Dragged",
+    "element": "Label text",
+    "name": "Suggestion chip dragged label text color",
+    "token": "md.comp.suggestion-chip.dragged.label-text.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Suggestion chip dragged state layer color",
+    "token": "md.comp.suggestion-chip.dragged.state-layer.color",
+    "value": "md.sys.color.on-surface-variant",
+    "deprecated": false
+  },
+  {
+    "set": "Chip - Suggestion",
+    "state": "Dragged",
+    "element": "State layer",
+    "name": "Suggestion chip dragged state layer opacity",
+    "token": "md.comp.suggestion-chip.dragged.state-layer.opacity",
+    "value": "md.sys.state.dragged.state-layer-opacity",
+    "deprecated": false
+  }
+]

@@ -1,262 +1,453 @@
-# Buttons — M3 Component Reference
-
-> Buttons prompt most actions in a UI.
-
-Sources: [Overview](https://m3.material.io/components/buttons/overview) · [Specs](https://m3.material.io/components/buttons/specs) · [Guidelines](https://m3.material.io/components/buttons/guidelines) · [Accessibility](https://m3.material.io/components/buttons/accessibility)
-
 ---
+name: buttons
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in buttons.rewrites.json
+sources:
+  - page: components/buttons/overview.md
+    url: https://m3.material.io/components/buttons/overview
+    lastmod: 2026-07-24
+  - page: components/buttons/guidelines.md
+    url: https://m3.material.io/components/buttons/guidelines
+    lastmod: 2026-07-24
+  - page: components/buttons/specs.md
+    url: https://m3.material.io/components/buttons/specs
+    lastmod: 2026-07-24
+  - page: components/buttons/accessibility.md
+    url: https://m3.material.io/components/buttons/accessibility
+    lastmod: 2026-07-24
+---
+
+# Buttons
+
+Sources: [Overview](https://m3.material.io/components/buttons/overview) · [Guidelines](https://m3.material.io/components/buttons/guidelines) · [Specs](https://m3.material.io/components/buttons/specs) · [Accessibility](https://m3.material.io/components/buttons/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Variants
+- Anatomy
+- Color styles
+- Usage
+- Toggle buttons
+- Configurations
+- Measurements
+- Color
+- Tokens
+- Interaction states
+- Shape morph
+- Responsive
+- Accessibility
+- M2 to M3 differences
+- Deprecated tokens
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Most UI actions are triggered by Buttons. These and icon buttons are available in various sizes, styles, and shapes.
+
+- Two types: toggle and default
+- An optional leading icon may be included
+- Five choices for color: tonal, filled, outlined, text, and elevated
+- Five suggested sizes: small, medium, large, extra small, and extra large
+- Two shape choices: square and round
+- Use sentence case and brief labels
+
+![5 variants of buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1qv5u-01.png?alt=media)
+
+1. Elevated button
+2. Filled button
+3. Filled tonal button
+4. Outlined button
+5. Text button
+
+![Buttons in various shapes and sizes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqkp7g-01.png?alt=media)
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/button) | Available |
+|  | [Jetpack Compose: Expressive](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#Button(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)>) | Available |
+|  | [Android Views (MDC-Android) ](https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md) | Available |
+|  | [Android Views (MDC-Android): Expressive](https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md) | Available |
+|  | [Web](https://github.com/material-components/material-web/blob/main/docs/components/button.md) | Available |
+|  | Web: Expressive | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+**May 2025**
+
+A broader range of dimensions and forms is available for Buttons, which now support toggle behavior and shape shifts upon selection. [Further details regarding M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+Naming and variants:
+
+- Selection and default toggle
+- Configurations now define color styles (text, outlined, tonal, filled, elevated)
+
+Shapes:
+
+- Round and square
+- Shape morphs when pressed
+- Shape morphs when selected
+
+Sizes:
+
+- Extra small
+- Small (existing, default)
+- Medium
+- Large
+- Extra large
+
+Updated spacing for **small** buttons:
+
+- 16dp (suggested to align with padding for updated sizes)
+- 24dp (not advised anymore)
+
+![4 button changes in the expressive update.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1tos0-03.png?alt=media)
+
+1. Five sizes
+2. Toggle (selection)
+3. Two shapes
+4. Two small padding widths
 
 ## Variants
 
-![Diagram comparing buttons with toggle buttons.](https://lh3.googleusercontent.com/aL3DQi0w3IY7RrzOTfarwNqsX5XCPMiDGzkIUr6qHdwOoAxu9_jKKtj826ErTjT1VMuT-0jcXnFDfwyW8FPHchPEr6YmTreDMSFhFLPBQrmK=s0)
+<!-- sources: specs (single-source) -->
 
-Buttons come in two variants:
+![Diagram comparing buttons with toggle buttons.](https://lh3.googleusercontent.com/aWhLmNGkz1dTgFMtkYbi73APlAcBdOgT9xviQJI1Riu10oLOdnakrGGJv6HBp6_9LHBw9lPT-lqF_xNp_Es_lsO2J0W-zT4MewEEILa9OQZZzw=s0)
+
+1. Default button
+2. Toggle button
 
 | Variant            | M3        | M3 Expressive |
 | ------------------ | --------- | ------------- |
 | Default            | Available | Available     |
 | Toggle (selection) | --        | Available     |
 
-- **Default** — triggers an action when pressed (e.g. Save, Submit, Delete)
-- **Toggle** — acts as a binary selection control (e.g. Favorite, Save); changes color, shape, and label when toggled
-
----
-
 ## Anatomy
 
-![Diagram labeling 3 parts of a button.](https://lh3.googleusercontent.com/vVI1dXiEpkfp0fUhsnQ_pO8UcdtvWvVpAyQ3kZpslYAkObypS1kuGDoJ3fDcVd0Uat8A5xTrAjiCDeHw8gkVIHaPsnG2mWBCYxgEM5MMwGJf=s0)
+<!-- sources: guidelines, specs (multi-source) -->
 
-![3 parts of a button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjxqph-10.png?alt=media&token=bc755cbb-a219-477d-a91d-b3ce2c5a1434=s0)
+![3 parts of a button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt6b63-13.png?alt=media)
 
-A button consists of three elements:
-
-1. **Container** — holds the label text and optional icon; provides the visual surface (fill, outline, or invisible for text style)
-2. **Label text** — the most important element; describes the action the button performs
-3. **Icon** (optional) — placed on the leading side before the label text to visually reinforce the action
+1. Label text
+2. Container
+3. Icon (optional)
 
 ### Label text
 
-Labels should be concise (1-3 words ideally), written in sentence case (capitalize only the first word and proper nouns). Never truncate or wrap button label text.
+A button's primary component is its label text. This text explains what happens when a user taps the button. Keep it concise, preferably 1–3 words.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gk8677-11.png?alt=media&token=d2f72e60-bab0-4a59-94d4-f1efeef061ce=s0" /><br/><b>Do:</b> Use sentence case for label text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gk8se0-12.png?alt=media&token=0c5de78d-eddc-4689-a877-64dde564a592=s0" /><br/><b>Don't:</b> Wrap label text to multiple lines</td>
-</tr></table>
+Apply sentence case, capitalizing solely proper nouns and the initial word. This method helps identify proper nouns, such as **Book with Flights** instead of **BOOK WITH FLIGHTS** .
 
-> **Caution:** Outlined buttons look visually similar to chips. Be mindful of context to avoid confusion.
+Avoid wrapping or truncating label text. Ensure it remains entirely seen on one line.
 
-![Chips next to an outlined button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gkb7by-13.png?alt=media&token=df8f8d15-6611-4468-a602-6729ae041553=s0)
+![Button with label text “See all recipes.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt7k3u-14-do.png?alt=media)
+
+✓ **Do:** Apply sentence case to text within button labels, where only proper nouns and the initial word are capitalized
+
+![Button with wrapped label.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt7yj0-15-dont.png?alt=media)
+
+✗ **Don’t:** Avoid wrapping text. To ensure the best legibility, keep label text to one line.
+
+To remain distinguishable from other components and text, **text** and **outlined** style buttons rely on their coloring. Be careful when placing these buttons beside elements that look similar, like large text or chips.
+
+![Chips next to an outlined button, highlighting their similarities.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt97u1-16-%20caution.png?alt=media)
+
+exclamation Caution Because the outlined button style resembles chips, you might want to employ a tonal or filled button instead.
 
 ### Container
 
-The container holds the label and optional icon. Its shape and fill vary by color style:
+Label text and an optional icon are housed within Button containers. For Buttons using the **text** color style, the container appears only during press, focus, or hover states.
 
-- **Round shape** — fully rounded corners (default)
-- **Square shape** — subtle rounding that varies by size
+Containers featuring completely rounded corners are used for Buttons with a round shape.
 
-![Round button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gkdq21-14.png?alt=media&token=0e9f70da-da9b-4bad-bfd2-f18734eae074=s0)
+![Round button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltabq2-17.png?alt=media)
 
-![Square buttons with different radii.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gksq9w-15.png?alt=media&token=a66161dd-6f69-44db-97ec-8a6cfeed0192=s0)
+Containers for round buttons feature corners that are fully rounded
 
-The container width dynamically fits the label text. It can also stretch responsively to fill the available width. It must never be narrower than its label.
+Containers for square shape Buttons feature less pronounced rounding, which varies according to the size of the button.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gkuacg-16.png?alt=media&token=212c260e-0c11-465b-91c6-dd6be48b5ad6=s0" /><br/><b>Do:</b> Width dynamically adjusts to fit label text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gkv1ay-17.png?alt=media&token=3ea9e4e3-a13f-4541-a358-ad28c22b8b1b=s0" /><br/><b>Don't:</b> Fixed width smaller than the label text</td>
-</tr></table>
+![Square buttons with different radii.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltba1r-18.png?alt=media)
+
+Containers for Square buttons are square, and their radius adjusts when the button size is modified
+
+![Button with the label text “Edit playlist” within the container.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltc6hg-19-do.png?alt=media)
+
+✓ **Do:** The label text determines the button's width dynamically
+
+![Button with text larger than its container.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltdu8d-20-dont.png?alt=media)
+
+✗ **Don’t:** Refrain from using a fixed width that is less than the label text
 
 ### Icon (optional)
 
-Icons visually communicate the button's action. They are always placed on the leading side (left in LTR, right in RTL), before the label text. Standard icon size is 20dp.
+To attract focus and convey the button's function visually, use icons. Position them at the button's leading edge, preceding the label text.
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gky6ia-18.png?alt=media&token=5c0ec87d-81e5-4295-b113-51672dab7734=s0" /><br/><b>Do:</b> Icon placed to the left of label (LTR)</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gkyyny-19.png?alt=media&token=51e26964-7305-4dce-afa5-0b541dad4cd9=s0" /><br/><b>Do:</b> Icon placed to the right of label (RTL)</td>
-</tr></table>
+![Filled button with the icon to the left of the label in a left-to-right language.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltfge9-21-do.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gl0vn9-20.png?alt=media&token=616419d9-b098-4c01-8d5c-b25b932e01d9=s0" /><br/><b>Do:</b> Icons should clearly communicate the action</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gl28ks-21.png?alt=media&token=2407e30c-2180-459a-a2a2-0e071810ab22=s0" /><br/><b>Don't:</b> Vertically stack icon above label text</td>
-</tr></table>
+✓ **Do:** For buttons using left-to-right languages, position the icon on the left side of the label
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gl3vbi-23.png?alt=media&token=3c2472a5-a4c1-443f-a2bf-24bc4d68a692=s0" /><br/><b>Don't:</b> Place two icons in a single button</td>
-</tr></table>
+![Filled button with the icon to the right of the label in a right-to-left language.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltfyz4-22-do.png?alt=media)
 
----
+✓ **Do:** For buttons using right-to-left languages, position the icon on the right side of the label
 
-## Usage & When to Use
+![Button with shopping cart icon and text label “Add to cart”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlthjj7-23-do.png?alt=media)
 
-![Buttons in various shapes and sizes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjevop-1.png?alt=media&token=bc9f68db-d7d1-4ed9-bb58-6d9b443f6998=s0)
+✓ **Do:** Select icons whose purpose is easy to understand
 
-Buttons are the primary mechanism for triggering actions in a UI. They appear in dialogs, modal windows, forms, cards, toolbars, and button groups.
+![Button with Plus icon vertically above the text label “Add to watch list”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltnhb2-24-dont.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjl9h3-3.png?alt=media&token=089a7158-a011-4852-bbc1-a608dcba04d7=s0" /><br/><b>Do:</b> Use buttons for discrete, focused actions</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjm7we-4.png?alt=media&token=3c4c7650-83c0-4de0-aa00-84646b12bb0a=s0" /><br/><b>Don't:</b> Clutter the UI with too many buttons; use overflow menus or icon buttons instead</td>
-</tr></table>
+✗ **Don’t:** Avoid centering an icon and text vertically within a button
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjnyrv-5.png?alt=media&token=024e3271-e607-4718-ae8e-93e08d20cca1=s0" /><br/><b>Do:</b> Container width dynamically fits label text</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjpmov-6.png?alt=media&token=5e07ed7b-3d72-480d-aefd-e964adac3024=s0" /><br/><b>Don't:</b> Container narrower than its label text</td>
-</tr></table>
+![Button with two icons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltof7i-25-dont.png?alt=media)
 
-![Filled button as wide as layout grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjovh5-7.png?alt=media&token=32769a41-d8ed-43b2-a934-ef07a3f42ea2=s0)
+✗ **Don’t:** Avoid placing two icons within a single button
 
-Buttons can stretch responsively to fill the available horizontal space.
+![Diagram labeling 3 parts of a button.](https://lh3.googleusercontent.com/Vd3wDLwuuQXUGiUdmogIFMY3V4WzpDIz9WvepaTJAmdJhaiKXTxshhrlEwJizdXlvsISt1vMjtSw5AdEr74lkf-uocBR-renjDhE95DrK05r=s0)
 
-### Emphasis hierarchy
+1. Container
+2. Label text
+3. Icon (optional)
 
-The five color styles form an emphasis hierarchy. Use them together to indicate relative importance of actions.
+## Color styles
 
-![Diagram of button styles and toggle behaviors.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gjromg-8.png?alt=media&token=568873b8-70ad-4f00-95a0-91f0f11f5ccc=s0)
+<!-- sources: guidelines (single-source) -->
 
-1. Elevated, 2. Filled, 3. Filled tonal, 4. Outlined, 5. Text
+### Elevated style
 
-Buttons can also be placed within [button groups](https://m3.material.io/m3/pages/button-groups/overview). In a button group, primary actions should have higher visual emphasis through size, color, or shape.
+A shadow distinguishes the **elevated** button style from the tonal button, though they are otherwise identical.
 
-![Audio app with play, next, and back buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t81e1q-9.png?alt=media&token=e2b715eb-67a4-43b8-91c6-9636566aa8e5=s0)
+Apply the elevated style solely in essential cases, like when a button needs to be visually distinct from a background that is visually prominent, to prevent excessive shadow usage.
 
-Different sized buttons in a button group help emphasize the main action from secondary actions.
+![Elevated button on a scrim background.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltpyn5-26.png?alt=media)
 
----
+Elevated buttons create a distinction against backgrounds that are visually bold
+
+Use buttons with greater elevation infrequently, as they usually convey stronger emphasis. To achieve high emphasis, the filled style is a better choice.
+
+![Elevated button in a shopping experience.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmltrnw9-27-caution.png?alt=media)
+
+exclamation Caution A button gains more prominence as its elevation rises
+
+### Filled style
+
+For critical, concluding steps that finish a process—such as **Confirm** , **Join now** , or **Save** —utilize the **filled** button style, which possesses the greatest visual weight besides the FAB .
+
+![Filled button reading “Make payment.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlz52ml-28.png?alt=media)
+
+For critical tasks, Filled buttons provide a strong visual presence
+
+Because this style is so prominent, use it infrequently, preferably for a single action per page.
+
+Tertiary colors may be applied to filled buttons occasionally.
+
+![Filled “pause” button in a music app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlz6rew-29.png?alt=media)
+
+Main actions are highlighted by filled buttons, which may adapt to the layout grid
+
+### Tonal style
+
+For situations where a button needs a bit more prominence than an outline provides but remains lower-priority, the **tonal** style is effective, like the **Next** button during onboarding. The secondary color mapping is utilized by tonal buttons.
+
+![Shopping app with 2 tonal-style filled buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0gmxc-30.png?alt=media)
+
+Filled or emphasis styles possess more prominence than the tonal style
+
+### Outlined style
+
+For buttons with medium emphasis, the **outlined** style works best when the actions are significant yet not the main function of a product.
+
+To show secondary or alternative options, combine filled buttons with outlined buttons.
+
+![Outlined buttons for less important actions, including a back button and a button that reads “Next movie.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0loal-31.png?alt=media)
+
+Secondary supporting actions are held within Outlined buttons
+
+A border surrounds the Outlined buttons container, which typically lacks a fill. Avoid putting them on complex backdrops like videos or images; instead, use basic backgrounds.
+
+![Outlined button for “add to cart” in shopping app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0mtua-32.png?alt=media)
+
+A stroke encircles the container of Outlined buttons
+
+![Outlined button labeled Add to calendar on a pink/purple background.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0nymp-33-do.png?alt=media)
+
+✓ **Do:** You may place Outlined buttons over backgrounds that feature a color gradient
+
+![2 photos, each with an outlined button with a custom fill.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0oqjx-34-caution.png?alt=media)
+
+exclamation Caution Be careful about putting outlined buttons over images. To make label text easier to read, you can give the button a contrasting container fill. Alternatively, a filled button is a good choice.
+
+### Text style
+
+For actions with the least importance, particularly if several choices are shown, employ the text button style.
+
+Avoid using visually striking backdrops like videos or images; instead, position them on plain backgrounds. The button's container remains hidden until a user engages with it.
+
+Avoid adding underlines to the text button. To highlight links, employ hyperlinked body text. [Further details about hyperlinks](https://m3.material.io/m3/pages/typography/applying-type#24856f70-f759-45df-a06c-92018f286083)
+
+![Example calendar screen with 2 text buttons and 1 split button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0q822-35.png?alt=media)
+
+For actions with the least priority, employ text buttons
+
+Components like snackbars, dialogs, and cards frequently house text buttons. Because their standard appearance lacks a seen container, text buttons avoid drawing attention away from adjacent elements.
+
+Because a container is absent, the label text color needs to remain distinct from other elements and text that are not buttons.
+
+![Text button labeled “Retry” in a snackbar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0rpw4-36.png?alt=media)
+
+A snackbar containing a Text button
+
+![Text button labeled “View album” on an album cover background.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0s6c1-37.png?alt=media)
+
+An image background with a Text button
+
+Text buttons are used within cards to keep the focus on the card content.
+
+![Text button labeled “Learn more” in an information card about sourdough bread.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0tlmd-38.png?alt=media)
+
+A card containing a Text button
+
+Text buttons are utilized in Dialogs so that the lack of a container integrates the action and the dialog text.
+
+Position text buttons at the dialog's trailing side, which is the right side in left-to-right languages and the left side in right-to-left languages.
+
+![Modal dialog with the title “Subscribe to our newsletter?” and trailing buttons “Cancel” and “Subscribe”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0v0go-39.png?alt=media)
+
+Dialogs featuring Text buttons
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+People use Buttons to perform specific tasks. These are usually located across the UI, including areas such as:
+
+- Dialogs
+- Modal windows
+- Forms
+- Cards
+- Toolbars
+
+Standard button groups can also contain them.
+
+[Video: Use visually-prominent filled buttons for the most important actions](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqnl0b-GM3%20-%20Commom%20Buttons%20-%20Guidelines%2002%20-%20v01.mp4?alt=media)
+
+Avoid excessive use of Buttons, as they are merely one way to show product actions. A visual hierarchy might be ruined by having too many buttons on a single screen. Instead, think about using icon buttons, text links, a set of chips, or a navigation rail for extra actions.
+
+![1 button placed on bottom right of screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpj6e-03-do.png?alt=media)
+
+✓ **Do:** Employ buttons when performing separate actions
+
+![3 buttons side by side on bottom of screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqpykn-04-don't.png?alt=media)
+
+✗ **Don’t:** Avoid filling the UI with an excessive amount of buttons. Instead, try using icon buttons or overflow menus for actions with lower priority.
+
+![Filled button on menu screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqs2ix-05-do.png?alt=media)
+
+✓ **Do:** Ensure the width of a button container adjusts automatically to accommodate its label text
+
+![Filled button as wide as layout grid.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqslcx-06-do.png?alt=media)
+
+✓ **Do:** You can make the Button container width responsive so that it expands horizontally
+
+![Filled button with label text overflowing the container. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlqt8jf-07-don't.png?alt=media)
+
+✗ **Don’t:** Ensure the width of a button container is not smaller than the label text it contains
+
+![Diagram of button styles and toggle behaviors.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlquaj1-08.png?alt=media)
+
+1. Elevated button
+2. Filled button
+3. Filled tonal button
+4. Outlined button
+5. Text button
+
+Related buttons that interact with one another form a button group. This component can contain icon buttons as well as standard buttons. Occasionally, a button group includes secondary and primary actions. To provide more visual weight, primary action buttons should utilize distinct shapes, colors, or sizes.
+
+[Further details regarding button groups](https://m3.material.io/m3/pages/button-groups/overview)
+
+![Audio app with play, next, and back buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm3t81e1q-9.png?alt=media)
+
+Using varied button dimensions within a button group allows the primary action to stand out against secondary actions.
+
+## Toggle buttons
+
+<!-- sources: guidelines (single-source) -->
+
+For two-option choices, like **Favorite** or **Save**, employ toggle buttons. These components may modify their labels, shape, and color upon being pressed.
+
+When not active, Toggle buttons must feature an outlined icon; once active, they should display a filled icon. Should a filled variant be unavailable, use a heavier weight instead.
+
+Toggle buttons typically shift their shape from round to square upon selection.
+
+[Video: Use toggle buttons for binary actions](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt2zdp-GM3%20-%20Commom%20Buttons%20-%20Guidelines%2010%20-%20v01.mp4?alt=media)
+
+Pay attention to the number of characters when labels vary between unselected and selected states. Altering the label too much disturbs the page layout and the user.
+
+![Toggleable “start” and “reset” buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt4ivd-11-do.png?alt=media)
+
+✓ **Do:** Ensure that the number of characters in the label remains roughly equal across both states of toggleable buttons
+
+![Toggleable “start” and “reset back to beginning” buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmlt52gk-12-dont.png?alt=media)
+
+✗ **Don’t:** Avoid making the label length vary significantly in terms of being shorter or longer
 
 ## Configurations
 
-![Diagram showing configurations of buttons.](https://lh3.googleusercontent.com/bdblUB_QVH5kKnklBiiVlf9Dfthpn80V_W4WBfItgmm5y17ft7FXqpZIh7xultL_P7Qi9eLP9QDmfekSnWOWZGTlCpPt9EyzYlKwoNjf4w5R=s0)
+<!-- sources: specs (single-source) -->
 
-| Category             | Configuration                   | M3        | M3 Expressive |
-| -------------------- | ------------------------------- | --------- | ------------- |
-| Size                 | Small (default)                 | Available | Available     |
-|                      | XS, M, L, XL                    | --        | Available     |
-| Shape                | Round (default)                 | Available | Available     |
-|                      | Square                          | --        | Available     |
-| Color                | Filled (default)                | Available | Available     |
-|                      | Elevated, Tonal, Outlined, Text | Available | Available     |
-| Small button padding | 16dp (recommended)              | --        | Available     |
-|                      | 24dp (not recommended)          | Available | Available     |
+![Diagram showing configurations of buttons.](https://lh3.googleusercontent.com/qtqOoy4NuC3QFb7pfhfLLiZPXFCDrM-rLo38WY2V4ao1NGmIml-wNHF0Gk4ydIEttrZsWWGMlACpZAu5YiQZTrK5NaG52Zqr0PSE4IpQVBoi=s0)
 
----
+1. Size
+2. Shape
+3. Color
+4. Small button padding
 
-## Color Styles
-
-### Elevated
-
-Elevated buttons have the same color mapping as tonal buttons but add a shadow for visual separation. Use them sparingly — only when the button needs to stand out from a prominent background surface.
-
-![Elevated button on scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gm51od-24.png?alt=media&token=af14e4f0-a5a6-4b07-bc2b-0bf30523a412=s0)
-
-> **Caution:** Higher elevation implies more emphasis. If the action is truly high-emphasis, prefer filled instead.
-
-![Elevated button in shopping experience.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4jer3-25.png?alt=media&token=6bb135a0-9d8e-43dd-b7a9-6b4a83fd6bb9=s0)
-
-### Filled
-
-Filled buttons carry the most visual weight after the FAB. Reserve them for the most important, final actions on a screen — Save, Join now, Confirm. Ideally only one filled button per page. Tertiary color mappings are also supported.
-
-![Filled button "Make payment".](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gleigh-26.png?alt=media&token=f6c42433-0e5d-4d96-b76e-58abe238f037=s0)
-
-![Filled "pause" button in music app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4doid-27.png?alt=media&token=53a41e3c-5173-4493-8549-676680214b84=s0)
-
-### Tonal
-
-Tonal buttons sit between filled and outlined in emphasis. They use the secondary color mapping and work well for actions that need slightly more visual weight than an outlined button without competing with a filled primary action.
-
-![Shopping app with 2 tonal buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4i06x-28.png?alt=media&token=282186b4-5cc1-42f7-a452-e67bb4045219=s0)
-
-### Outlined
-
-Outlined buttons are medium-emphasis — important but not the primary action. They pair well alongside filled buttons for secondary actions. The container has a stroke border with no fill by default. Place them on simple backgrounds; over images or video, add a contrasting fill or switch to filled.
-
-![Outlined buttons for less important actions.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0glqjfo-29.png?alt=media&token=6a2bcb89-a879-4618-98b2-f132ed77fe44=s0)
-
-![Outlined "add to cart" in shopping app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4la12-30.png?alt=media&token=3125469c-37e9-499e-aa27-2c4271d62ac1=s0)
-
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4nkn4-31.png?alt=media&token=1ade5dd3-9e53-426c-8b31-0c01e54f8454=s0" /><br/><b>Do:</b> Outlined buttons work on color gradients</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4nyin-33.png?alt=media&token=6e65c32c-ed73-419c-9d9d-3ea352a2ceb5=s0" /><br/><b>Caution:</b> On images, add a contrasting fill or switch to filled</td>
-</tr></table>
-
-### Text
-
-Text buttons are the lowest-priority action style. The container is invisible at rest — it only appears on hover, focus, or press. They are commonly used in cards, dialogs, and snackbars. Do not underline text buttons; use hyperlinks for that pattern. Text buttons have no toggle variant.
-
-In dialogs, text buttons help unify the action with the dialog text. Align text buttons to the **trailing edge** of dialogs — right for LTR languages, left for RTL languages.
-
-![Calendar screen with 2 text buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gm6pw1-34.png?alt=media&token=c46e7804-81f6-4ec3-a3d8-d8d19faed11b=s0)
-
-![Text button "Retry" in snackbar.](https://lh3.googleusercontent.com/H36_SqjFfm4TS18z76cMTxMxIcg13xZ3eU6NI0yINuEomwQg4nT6Cm4VyJzI18WY1GjuwDJ1eOb2PIo5WY-HytGnJ3ST8utqjPz7KDPy8A=s0)
-
-![Text button against image background.](https://lh3.googleusercontent.com/X87REmjcVSL1zhGYVxWM17HfYYmx1viKw2trkix5gpytY-uQkrtsTzdlJCtb3H7kLliyFR7S5DUkXUZKmAWDVWmo9KRCfpdpnV7f5UtE9eV_=s0)
-
-![Text button "Learn more" in card.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwp1tvqz-33.png?alt=media&token=15f63d9f-e6a2-430d-bf26-f469a627f359=s0)
-
-![2 text buttons "Cancel" and "Subscribe" in dialog.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwp1uawi-34.png?alt=media&token=e0f8a3c9-c9fc-4d94-bf96-07db1feaa1f5=s0)
-
-### Color summary
-
-|                                   | 1. Default                                     | 2. Toggle unselected                           | 3. Toggle selected                   |
-| --------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ------------------------------------ |
-| Elevated container / icon & label | Surface container low / Primary                | Surface container low / Primary                | Primary / On primary                 |
-| Filled container / icon & label   | Primary / On primary                           | Surface container / On surface variant         | Primary / On primary                 |
-| Tonal container / icon & label    | Secondary container / On secondary container   | Secondary container / On secondary container   | Secondary / On secondary             |
-| Outlined container / icon & label | Outline variant (outline) / On surface variant | Outline variant (outline) / On surface variant | Inverse surface / Inverse on surface |
-| Text icon & label                 | Primary                                        | --                                             | --                                   |
-
-![Diagram shows dark and light color schemes for buttons.](https://lh3.googleusercontent.com/WJ93jt7Wo2SqAeoEl3Igtaiz31qt6PDJAQEGgQja7iigSR7TutQCkN32h0YzKOnaEC1ilgJGYjFj1i7vVX3gCVvEMuQk4MM2coEuiNbyezs=s0)
-
-> **Note:** The color roles listed above are defaults. They can be customized as long as a minimum 3:1 contrast ratio is maintained between the button and its background.
-
----
-
-## Toggle Buttons
-
-Toggle buttons handle binary selections like Save or Favorite. When toggled, they change color, shape, and label. Use outlined icons for the unselected state and filled icons for the selected state.
-
-By default, a round toggle button morphs to square when selected, and a square toggle button morphs to round when selected.
-
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5xpelfc-40.png?alt=media&token=76b5fdbf-51a4-4bf7-a7fa-18a8344c5223=s0" /><br/><b>Do:</b> Keep toggle labels concise and similar in length between states</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5xpfhkc-41.png?alt=media&token=70674385-cf93-4d45-8f25-f41c7550f2e0=s0" /><br/><b>Don't:</b> Use significantly different label lengths between states</td>
-</tr></table>
-
----
-
-## Shape Morph
-
-### Pressed state
-
-Buttons morph to become more square when pressed. Both round and square shape buttons share the same pressed shape corner radii.
-
-![Shape changes of a button.](https://lh3.googleusercontent.com/8nBepkxLTh2-LZw41C57R3sB05HRK8eEhtPonnW84nLHJbq5RvM3hSQbRfeay0TYvDy2Zae4pn3s0PU3UVv8p4JZWoe3nduJScdjQwF1QCkUSw=s0)
-
-1. Enabled, 2. Hovered, 3. Pressed
-
-### When selected (toggle)
-
-Toggle buttons change their resting shape on selection: round becomes square, and square becomes round.
-
-![Shape changes of a toggle button.](https://lh3.googleusercontent.com/_z5_ibNlIkEfNkcYLDj5UZ_UaH0EVzPp8OsyUDDLfHt9UQ9yS6PVp1ZjzslD85Gi4uUJdOLJYDJYBFtU7-jd-k5s4QXnINc4nuet00zk_iQ=s0)
-
-1. Enabled, 2. Hovered, 3. Pressed, 4. Selected
-
----
+| Category | Configuration | M3 | M3 Expressive |
+| --- | --- | --- | --- |
+| Size | Small (default) | Available | Available |
+|  | XS, M, L, XL | -- | Available |
+| Shape | Round (default) | Available | Available |
+|  | Square | -- | Available |
+| Color | Elevated, filled (default), tonal, outlined, text | Available | Available |
+| Small button padding | 24dp | Available | Not recommended., Use 16dp |
+|  | 16dp | -- | Available |
 
 ## Measurements
 
-![Diagram of measurements of all button sizes.](https://lh3.googleusercontent.com/U1HSZvJ64XZAVoKDD7c_aNskPPvKMw7T4dqs4dwruzlFAhdqAaS33FaIwqq5Gt_ba4S5kGnI0x-fmtZcL5rcT4vz0gOPi0TPra9yWf1P2mjd6Q=s0)
+<!-- sources: specs (single-source) -->
 
-1. Extra small, 2. Small, 3. Medium, 4. Large, 5. Extra large
+![Diagram of measurements of all button sizes.](https://lh3.googleusercontent.com/JI2E9iCMwHgDDeC9fzCaTP1M974jPyBdpsV1OJoM83PKO0IINS4OUaPbdn9iT6ogQQqtFeBYb_IBT_sycEUkj3S6t4KEjZbGE1xT7-RL0JDX=s0)
+
+1. Extra small
+2. Small
+3. Medium
+4. Large
+5. Extra large
 
 ### Target areas
 
-XS and small buttons must maintain a minimum touch target of 48 x 48dp.
+To ensure accessibility, icon buttons that are small or extra small need a target size of at least 48x48dp.
 
-![Diagram of small button target areas.](https://lh3.googleusercontent.com/Kasep-SEdWUyUggfzteERh09ncJmgDUhHXT8siwlktcqKqL74LA66SSYlsR9uhuVcvbV7_DMoFknDNKAhP_n8ujKpAc522mekCDAaWMkVYUz-A=s0)
+![Diagram of small button target areas.](https://lh3.googleusercontent.com/35JMIvVuBd4UPv4LMpZ6rM_Hkn4S2UZlra92CcqY20cPp9334PxNr8KPaR-1P1d8q6Emonifwrp79hmxD5e2Ia_FQBDuKQhTKptbwn8uvPNZUQ=s0)
+
+1. Round button
+2. Button with icon
+3. Square button
 
 ### Corner sizes
 
-![Diagram of corner radii of buttons.](https://lh3.googleusercontent.com/kKTL_UCWMxbciYbRgSPsv935B-pm5bidxEORTK0GjJNTClRuwPinW-rgkFOI3uGip6oXh_G41hMIqhFmMLIHxFDWyQualCPJaR-bYxHxWyU=s0)
+![Diagram of corner radii of buttons.](https://lh3.googleusercontent.com/sULNWNl9-8wPo3EiYHaqeFSTE3FnFXFotQmIJzabpV-JJPCaSWvwhK3u82A6CeaMqBYmQz3dyWBArTDULDf2FRWfTYV2ZtrX0IA2na9bdbJa=s0)
 
 |                  | XS   | S    | M    | L    | XL   |
 | ---------------- | ---- | ---- | ---- | ---- | ---- |
@@ -264,617 +455,288 @@ XS and small buttons must maintain a minimum touch target of 48 x 48dp.
 | B. Square button | 12dp | 12dp | 16dp | 28dp | 28dp |
 | C. Pressed state | 8dp  | 8dp  | 12dp | 16dp | 16dp |
 
-### Size tokens
+## Color
 
-#### Extra small (XS)
+<!-- sources: specs (single-source) -->
 
-| Name                                           | Token                                                                       | Value                                       |
-| ---------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| Button xsmall container height                 | md.comp.button.xsmall.container.height                                      | 32dp                                        |
-| Button xsmall outline width                    | md.comp.button.xsmall.outlined.outline.width                                | 1dp                                         |
-| Button xsmall label size                       | md.comp.button.xsmall.label-text                                            | Aa                                          |
-| Button xsmall icon size                        | md.comp.button.xsmall.icon.size                                             | 20dp                                        |
-| Button xsmall shape round                      | md.comp.button.xsmall.container.shape.round                                 | md.sys.shape.corner.full                    |
-| Button xsmall shape square                     | md.comp.button.xsmall.container.shape.square                                | md.sys.shape.corner.medium                  |
-| Button xsmall leading space                    | md.comp.button.xsmall.leading-space                                         | 12dp                                        |
-| Button xsmall between icon label space         | md.comp.button.xsmall.icon-label-space                                      | 8dp                                         |
-| Button xsmall trailing space                   | md.comp.button.xsmall.trailing-space                                        | 12dp                                        |
-| Button xsmall shape pressed morph              | md.comp.button.xsmall.pressed.container.shape                               | md.sys.shape.corner.small                   |
-| Button xsmall shape spring animation damping   | md.comp.button.xsmall.pressed.container.corner-size.motion.spring.damping   | md.sys.motion.spring.fast.spatial.damping   |
-| Button xsmall shape spring animation stiffness | md.comp.button.xsmall.pressed.container.corner-size.motion.spring.stiffness | md.sys.motion.spring.fast.spatial.stiffness |
-| Button xsmall selected container shape round   | md.comp.button.xsmall.selected.container.shape.round                        | md.sys.shape.corner.medium                  |
-| Button xsmall selected container shape square  | md.comp.button.xsmall.selected.container.shape.square                       | md.sys.shape.corner.full                    |
+Design tokens are used to apply color values. This requires designers to utilize color values linked to tokens. During implementation, a token serves as the color value by pointing to a specific value.
 
-#### Small (S) — default
+- Five button color styles are provided: elevated, filled, tonal, outlined, and text
+- Colors differ between toggle buttons and default buttons
+- The text style is not used by toggle buttons
 
-| Name                                          | Token                                                                      | Value                                       |
-| --------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------- |
-| Button small container height                 | md.comp.button.small.container.height                                      | 40dp                                        |
-| Button small outline width                    | md.comp.button.small.outlined.outline.width                                | 1dp                                         |
-| Button small label size                       | md.comp.button.small.label-text                                            | Aa                                          |
-| Button small icon size                        | md.comp.button.small.icon.size                                             | 20dp                                        |
-| Button small shape round                      | md.comp.button.small.container.shape.round                                 | md.sys.shape.corner.full                    |
-| Button small shape square                     | md.comp.button.small.container.shape.square                                | md.sys.shape.corner.medium                  |
-| Button small leading space                    | md.comp.button.small.leading-space                                         | 16dp                                        |
-| Button small between icon label space         | md.comp.button.small.icon-label-space                                      | 8dp                                         |
-| Button small trailing space                   | md.comp.button.small.trailing-space                                        | 16dp                                        |
-| Button small shape pressed morph              | md.comp.button.small.pressed.container.shape                               | md.sys.shape.corner.small                   |
-| Button small shape spring animation damping   | md.comp.button.small.pressed.container.corner-size.motion.spring.damping   | md.sys.motion.spring.fast.spatial.damping   |
-| Button small shape spring animation stiffness | md.comp.button.small.pressed.container.corner-size.motion.spring.stiffness | md.sys.motion.spring.fast.spatial.stiffness |
-| Button small selected container shape round   | md.comp.button.small.selected.container.shape.round                        | md.sys.shape.corner.medium                  |
-| Button small selected container shape square  | md.comp.button.small.selected.container.shape.square                       | md.sys.shape.corner.full                    |
+> ★ **Note:** These color roles were chosen to create design coherence and familiarity. Other color roles can be used as long as the container and text have a 3:1 contrast ratio. For example, tertiary and on tertiary.
 
-#### Medium (M)
+![Diagram shows dark and light color schemes for buttons.](https://lh3.googleusercontent.com/rniAgyk0C8Ys1AH7Lxciu7xnv8p_HA8iVm0AmoTKx5Ntedg_FdE0W66BG1udiPwCbGek3f0g8R2vlirupxprvRfYX8ID2uslj_bVROAMHgI=s0)
 
-| Name                                           | Token                                                                       | Value                                       |
-| ---------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| Button medium container height                 | md.comp.button.medium.container.height                                      | 56dp                                        |
-| Button medium outline width                    | md.comp.button.medium.outlined.outline.width                                | 1dp                                         |
-| Button medium label size                       | md.comp.button.medium.label-text                                            | Aa                                          |
-| Button medium icon size                        | md.comp.button.medium.icon.size                                             | 24dp                                        |
-| Button medium shape round                      | md.comp.button.medium.container.shape.round                                 | md.sys.shape.corner.full                    |
-| Button medium shape square                     | md.comp.button.medium.container.shape.square                                | md.sys.shape.corner.large                   |
-| Button medium leading space                    | md.comp.button.medium.leading-space                                         | 24dp                                        |
-| Button medium between icon label space         | md.comp.button.medium.icon-label-space                                      | 8dp                                         |
-| Button medium trailing space                   | md.comp.button.medium.trailing-space                                        | 24dp                                        |
-| Button medium shape pressed morph              | md.comp.button.medium.pressed.container.shape                               | md.sys.shape.corner.medium                  |
-| Button medium shape spring animation damping   | md.comp.button.medium.pressed.container.corner-size.motion.spring.damping   | md.sys.motion.spring.fast.spatial.damping   |
-| Button medium shape spring animation stiffness | md.comp.button.medium.pressed.container.corner-size.motion.spring.stiffness | md.sys.motion.spring.fast.spatial.stiffness |
-| Button medium selected container shape round   | md.comp.button.medium.selected.container.shape.round                        | md.sys.shape.corner.large                   |
-| Button medium selected container shape square  | md.comp.button.medium.selected.container.shape.square                       | md.sys.shape.corner.full                    |
+1. Default
+2. Toggle: unselected
+3. Toggle: selected
 
-#### Large (L)
+|  | 1. Default | 2. Toggle unselected | 3. Toggle selected |
+| --- | --- | --- | --- |
+| Elevated container, Elevated icon & label | Surface container low, Primary | Surface container low, Primary | Primary, On primary |
+| Filled container, Filled icon & label | PrimaryOn primary | Surface container, On surface variant | Primary, On primary |
+| Tonal container, Tonal icon & label | Secondary container, On secondary container | Secondary container, On secondary container | Secondary, On secondary |
+| Outlined container, Outlined icon & label | Outline variant (outline), On surface variant | Outline variant (outline), On surface variant | Inverse surface, Inverse on surface |
+| Text icon & label | Primary | -- | -- |
 
-| Name                                          | Token                                                                      | Value                                       |
-| --------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------- |
-| Button large container height                 | md.comp.button.large.container.height                                      | 96dp                                        |
-| Button large outline width                    | md.comp.button.large.outlined.outline.width                                | 2dp                                         |
-| Button large label size                       | md.comp.button.large.label-text                                            | Aa                                          |
-| Button large icon size                        | md.comp.button.large.icon.size                                             | 32dp                                        |
-| Button large shape round                      | md.comp.button.large.container.shape.round                                 | md.sys.shape.corner.full                    |
-| Button large shape square                     | md.comp.button.large.container.shape.square                                | md.sys.shape.corner.extra-large             |
-| Button large leading space                    | md.comp.button.large.leading-space                                         | 48dp                                        |
-| Button large between icon label space         | md.comp.button.large.icon-label-space                                      | 12dp                                        |
-| Button large trailing space                   | md.comp.button.large.trailing-space                                        | 48dp                                        |
-| Button large shape pressed morph              | md.comp.button.large.pressed.container.shape                               | md.sys.shape.corner.large                   |
-| Button large shape spring animation damping   | md.comp.button.large.pressed.container.corner-size.motion.spring.damping   | md.sys.motion.spring.fast.spatial.damping   |
-| Button large shape spring animation stiffness | md.comp.button.large.pressed.container.corner-size.motion.spring.stiffness | md.sys.motion.spring.fast.spatial.stiffness |
-| Button large selected container shape round   | md.comp.button.large.selected.container.shape.round                        | md.sys.shape.corner.extra-large             |
-| Button large selected container shape square  | md.comp.button.large.selected.container.shape.square                       | md.sys.shape.corner.full                    |
+## Tokens
 
-#### Extra large (XL)
+Moved to `buttons.tokens.json`. Query it with `bash scripts/spec.sh tokens buttons`.
 
-| Name                                           | Token                                                                       | Value                                       |
-| ---------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------- |
-| Button xlarge container height                 | md.comp.button.xlarge.container.height                                      | 136dp                                       |
-| Button xlarge outline width                    | md.comp.button.xlarge.outlined.outline.width                                | 3dp                                         |
-| Button xlarge label size                       | md.comp.button.xlarge.label-text                                            | Aa                                          |
-| Button xlarge icon size                        | md.comp.button.xlarge.icon.size                                             | 40dp                                        |
-| Button xlarge shape round                      | md.comp.button.xlarge.container.shape.round                                 | md.sys.shape.corner.full                    |
-| Button xlarge shape square                     | md.comp.button.xlarge.container.shape.square                                | md.sys.shape.corner.extra-large             |
-| Button xlarge leading space                    | md.comp.button.xlarge.leading-space                                         | 64dp                                        |
-| Button xlarge between icon label space         | md.comp.button.xlarge.icon-label-space                                      | 16dp                                        |
-| Button xlarge trailing space                   | md.comp.button.xlarge.trailing-space                                        | 64dp                                        |
-| Button xlarge shape pressed morph              | md.comp.button.xlarge.pressed.container.shape                               | md.sys.shape.corner.large                   |
-| Button xlarge shape spring animation damping   | md.comp.button.xlarge.pressed.container.corner-size.motion.spring.damping   | md.sys.motion.spring.fast.spatial.damping   |
-| Button xlarge shape spring animation stiffness | md.comp.button.xlarge.pressed.container.corner-size.motion.spring.stiffness | md.sys.motion.spring.fast.spatial.stiffness |
-| Button xlarge selected container shape round   | md.comp.button.xlarge.selected.container.shape.round                        | md.sys.shape.corner.extra-large             |
-| Button xlarge selected container shape square  | md.comp.button.xlarge.selected.container.shape.square                       | md.sys.shape.corner.full                    |
+## Interaction states
 
----
+<!-- sources: specs (single-source) -->
 
-## Color Tokens
-
-### Elevated
-
-#### Enabled
-
-| Name                                                  | Token                                                 | Value                                |
-| ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------ |
-| Button elevated container color                       | `md.comp.button.elevated.container.color`             | `md.sys.color.surface-container-low` |
-| Button elevated container color - toggle (unselected) | `md.comp.button.elevated.unselected.container.color`  | `md.sys.color.surface-container-low` |
-| Button elevated container color - toggle (selected)   | `md.comp.button.elevated.selected.container.color`    | `md.sys.color.primary`               |
-| Button elevated shadow color                          | `md.comp.button.elevated.container.shadow-color`      | `md.sys.color.shadow`                |
-| Button elevated elevation                             | `md.comp.button.elevated.container.elevation`         | `md.sys.elevation.level1`            |
-| Button elevated label color                           | `md.comp.button.elevated.label-text.color`            | `md.sys.color.primary`               |
-| Button elevated label color - toggle (unselected)     | `md.comp.button.elevated.unselected.label-text.color` | `md.sys.color.primary`               |
-| Button elevated label color - toggle (selected)       | `md.comp.button.elevated.selected.label-text.color`   | `md.sys.color.on-primary`            |
-| Button elevated icon color                            | `md.comp.button.elevated.icon.color`                  | `md.sys.color.primary`               |
-| Button elevated icon color - toggle (unselected)      | `md.comp.button.elevated.unselected.icon.color`       | `md.sys.color.primary`               |
-| Button elevated icon color - toggle (selected)        | `md.comp.button.elevated.selected.icon.color`         | `md.sys.color.on-primary`            |
-
-#### Disabled
-
-| Name                                         | Token                                                  | Value                     |
-| -------------------------------------------- | ------------------------------------------------------ | ------------------------- |
-| Button elevated disabled container color     | `md.comp.button.elevated.disabled.container.color`     | `md.sys.color.on-surface` |
-| Button elevated disabled container opacity   | `md.comp.button.elevated.disabled.container.opacity`   | 0.1                       |
-| Button elevated disabled container elevation | `md.comp.button.elevated.disabled.container.elevation` | `md.sys.elevation.level0` |
-| Button elevated disabled label color         | `md.comp.button.elevated.disabled.label-text.color`    | `md.sys.color.on-surface` |
-| Button elevated disabled label opacity       | `md.comp.button.elevated.disabled.label-text.opacity`  | 0.38                      |
-| Button elevated disabled icon color          | `md.comp.button.elevated.disabled.icon.color`          | `md.sys.color.on-surface` |
-| Button elevated disabled icon opacity        | `md.comp.button.elevated.disabled.icon.opacity`        | 0.38                      |
-
-#### Hovered
-
-| Name                                                                      | Token                                                          | Value                                    |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| Button elevated hovered container state layer color                       | `md.comp.button.elevated.hovered.state-layer.color`            | `md.sys.color.primary`                   |
-| Button elevated hovered container state layer color - toggle (unselected) | `md.comp.button.elevated.unselected.hovered.state-layer.color` | `md.sys.color.primary`                   |
-| Button elevated hovered container state layer color - toggle (selected)   | `md.comp.button.elevated.selected.hovered.state-layer.color`   | `md.sys.color.on-primary`                |
-| Button elevated hovered container state layer opacity                     | `md.comp.button.elevated.hovered.state-layer.opacity`          | `md.sys.state.hover.state-layer-opacity` |
-| Button elevated hovered container elevation                               | `md.comp.button.elevated.hovered.container.elevation`          | `md.sys.elevation.level2`                |
-| Button elevated hovered label color                                       | `md.comp.button.elevated.hovered.label-text.color`             | `md.sys.color.primary`                   |
-| Button elevated hovered label color - toggle (unselected)                 | `md.comp.button.elevated.unselected.hovered.label-text.color`  | `md.sys.color.primary`                   |
-| Button elevated hovered label color - toggle (selected)                   | `md.comp.button.elevated.selected.hovered.label-text.color`    | `md.sys.color.on-primary`                |
-| Button elevated hovered icon color                                        | `md.comp.button.elevated.hovered.icon.color`                   | `md.sys.color.primary`                   |
-| Button elevated hovered icon color - toggle (unselected)                  | `md.comp.button.elevated.unselected.hovered.icon.color`        | `md.sys.color.primary`                   |
-| Button elevated hovered icon color - toggle (selected)                    | `md.comp.button.elevated.selected.hovered.icon.color`          | `md.sys.color.on-primary`                |
-
-#### Focused
-
-| Name                                                                      | Token                                                          | Value                                    |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| Button elevated focused container state layer color                       | `md.comp.button.elevated.focused.state-layer.color`            | `md.sys.color.primary`                   |
-| Button elevated focused container state layer color - toggle (unselected) | `md.comp.button.elevated.unselected.focused.state-layer.color` | `md.sys.color.primary`                   |
-| Button elevated focused container state layer color - toggle (selected)   | `md.comp.button.elevated.selected.focused.state-layer.color`   | `md.sys.color.on-primary`                |
-| Button elevated focused container state layer opacity                     | `md.comp.button.elevated.focused.state-layer.opacity`          | `md.sys.state.focus.state-layer-opacity` |
-| Button elevated focused container state layer elevation                   | `md.comp.button.elevated.focused.container.elevation`          | `md.sys.elevation.level1`                |
-| Button elevated focused label color                                       | `md.comp.button.elevated.focused.label-text.color`             | `md.sys.color.primary`                   |
-| Button elevated focused label color - toggle (unselected)                 | `md.comp.button.elevated.unselected.focused.label-text.color`  | `md.sys.color.primary`                   |
-| Button elevated focused label color - toggle (selected)                   | `md.comp.button.elevated.selected.focused.label-text.color`    | `md.sys.color.on-primary`                |
-| Button elevated focused icon color                                        | `md.comp.button.elevated.focused.icon.color`                   | `md.sys.color.primary`                   |
-| Button elevated focused icon color - toggle (unselected)                  | `md.comp.button.elevated.unselected.focused.icon.color`        | `md.sys.color.primary`                   |
-| Button elevated focused icon color - toggle (selected)                    | `md.comp.button.elevated.selected.focused.icon.color`          | `md.sys.color.on-primary`                |
-
-#### Pressed
-
-| Name                                                                      | Token                                                          | Value                                      |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| Button elevated pressed container state layer color                       | `md.comp.button.elevated.pressed.state-layer.color`            | `md.sys.color.primary`                     |
-| Button elevated pressed container state layer color - toggle (unselected) | `md.comp.button.elevated.unselected.pressed.state-layer.color` | `md.sys.color.primary`                     |
-| Button elevated pressed container state layer color - toggle (selected)   | `md.comp.button.elevated.selected.pressed.state-layer.color`   | `md.sys.color.on-primary`                  |
-| Button elevated pressed container state layer opacity                     | `md.comp.button.elevated.pressed.state-layer.opacity`          | `md.sys.state.pressed.state-layer-opacity` |
-| Button elevated pressed container state layer elevation                   | `md.comp.button.elevated.pressed.container.elevation`          | `md.sys.elevation.level1`                  |
-| Button elevated pressed label color                                       | `md.comp.button.elevated.pressed.label-text.color`             | `md.sys.color.primary`                     |
-| Button elevated pressed label color - toggle (unselected)                 | `md.comp.button.elevated.unselected.pressed.label-text.color`  | `md.sys.color.primary`                     |
-| Button elevated pressed label color - toggle (selected)                   | `md.comp.button.elevated.selected.pressed.label-text.color`    | `md.sys.color.on-primary`                  |
-| Button elevated pressed icon color                                        | `md.comp.button.elevated.pressed.icon.color`                   | `md.sys.color.primary`                     |
-| Button elevated pressed icon color - toggle (unselected)                  | `md.comp.button.elevated.unselected.pressed.icon.color`        | `md.sys.color.primary`                     |
-| Button elevated pressed icon color - toggle (selected)                    | `md.comp.button.elevated.selected.pressed.icon.color`          | `md.sys.color.on-primary`                  |
-
-### Filled
-
-#### Enabled
-
-| Name                                                | Token                                               | Value                             |
-| --------------------------------------------------- | --------------------------------------------------- | --------------------------------- |
-| Button filled container color                       | `md.comp.button.filled.container.color`             | `md.sys.color.primary`            |
-| Button filled container color - toggle (unselected) | `md.comp.button.filled.unselected.container.color`  | `md.sys.color.surface-container`  |
-| Button filled container color - toggle (selected)   | `md.comp.button.filled.selected.container.color`    | `md.sys.color.primary`            |
-| Button filled shadow color                          | `md.comp.button.filled.container.shadow-color`      | `md.sys.color.shadow`             |
-| Button filled elevation                             | `md.comp.button.filled.container.elevation`         | `md.sys.elevation.level0`         |
-| Button filled label color                           | `md.comp.button.filled.label-text.color`            | `md.sys.color.on-primary`         |
-| Button filled label color - toggle (unselected)     | `md.comp.button.filled.unselected.label-text.color` | `md.sys.color.on-surface-variant` |
-| Button filled label color - toggle (selected)       | `md.comp.button.filled.selected.label-text.color`   | `md.sys.color.on-primary`         |
-| Button filled icon color                            | `md.comp.button.filled.icon.color`                  | `md.sys.color.on-primary`         |
-| Button filled icon color - toggle (unselected)      | `md.comp.button.filled.unselected.icon.color`       | `md.sys.color.on-surface-variant` |
-| Button filled icon color - toggle (selected)        | `md.comp.button.filled.selected.icon.color`         | `md.sys.color.on-primary`         |
-
-#### Disabled
-
-| Name                                       | Token                                                | Value                     |
-| ------------------------------------------ | ---------------------------------------------------- | ------------------------- |
-| Button filled disabled container color     | `md.comp.button.filled.disabled.container.color`     | `md.sys.color.on-surface` |
-| Button filled disabled container opacity   | `md.comp.button.filled.disabled.container.opacity`   | 0.1                       |
-| Button filled disabled container elevation | `md.comp.button.filled.disabled.container.elevation` | `md.sys.elevation.level0` |
-| Button filled disabled label color         | `md.comp.button.filled.disabled.label-text.color`    | `md.sys.color.on-surface` |
-| Button filled disabled label opacity       | `md.comp.button.filled.disabled.label-text.opacity`  | 0.38                      |
-| Button filled disabled icon color          | `md.comp.button.filled.disabled.icon.color`          | `md.sys.color.on-surface` |
-| Button filled disabled icon opacity        | `md.comp.button.filled.disabled.icon.opacity`        | 0.38                      |
-
-#### Hovered
-
-| Name                                                                    | Token                                                        | Value                                    |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| Button filled hovered container state layer color                       | `md.comp.button.filled.hovered.state-layer.color`            | `md.sys.color.on-primary`                |
-| Button filled hovered container state layer color - toggle (unselected) | `md.comp.button.filled.unselected.hovered.state-layer.color` | `md.sys.color.on-surface-variant`        |
-| Button filled hovered container state layer color - toggle (selected)   | `md.comp.button.filled.selected.hovered.state-layer.color`   | `md.sys.color.on-primary`                |
-| Button filled hovered container state layer opacity                     | `md.comp.button.filled.hovered.state-layer.opacity`          | `md.sys.state.hover.state-layer-opacity` |
-| Button filled hovered container elevation                               | `md.comp.button.filled.hovered.container.elevation`          | `md.sys.elevation.level1`                |
-| Button filled hovered label color                                       | `md.comp.button.filled.hovered.label-text.color`             | `md.sys.color.on-primary`                |
-| Button filled hovered label color - toggle (unselected)                 | `md.comp.button.filled.unselected.hovered.label-text.color`  | `md.sys.color.on-surface-variant`        |
-| Button filled hovered label color - toggle (selected)                   | `md.comp.button.filled.selected.hovered.label-text.color`    | `md.sys.color.on-primary`                |
-| Button filled hovered icon color                                        | `md.comp.button.filled.hovered.icon.color`                   | `md.sys.color.on-primary`                |
-| Button filled hovered icon color - toggle (unselected)                  | `md.comp.button.filled.unselected.hovered.icon.color`        | `md.sys.color.on-surface-variant`        |
-| Button filled hovered icon color - toggle (selected)                    | `md.comp.button.filled.selected.hovered.icon.color`          | `md.sys.color.on-primary`                |
-
-#### Focused
-
-| Name                                                                    | Token                                                        | Value                                    |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| Button filled focused container state layer color                       | `md.comp.button.filled.focused.state-layer.color`            | `md.sys.color.on-primary`                |
-| Button filled focused container state layer color - toggle (unselected) | `md.comp.button.filled.unselected.focused.state-layer.color` | `md.sys.color.on-surface-variant`        |
-| Button filled focused container state layer color - toggle (selected)   | `md.comp.button.filled.selected.focused.state-layer.color`   | `md.sys.color.on-primary`                |
-| Button filled focused container state layer opacity                     | `md.comp.button.filled.focused.state-layer.opacity`          | `md.sys.state.focus.state-layer-opacity` |
-| Button filled focused container state layer elevation                   | `md.comp.button.filled.focused.container.elevation`          | `md.sys.elevation.level0`                |
-| Button filled focused label color                                       | `md.comp.button.filled.focused.label-text.color`             | `md.sys.color.on-primary`                |
-| Button filled focused label color - toggle (unselected)                 | `md.comp.button.filled.unselected.focused.label-text.color`  | `md.sys.color.on-surface-variant`        |
-| Button filled focused label color - toggle (selected)                   | `md.comp.button.filled.selected.focused.label-text.color`    | `md.sys.color.on-primary`                |
-| Button filled focused icon color                                        | `md.comp.button.filled.focused.icon.color`                   | `md.sys.color.on-primary`                |
-| Button filled focused icon color - toggle (unselected)                  | `md.comp.button.filled.unselected.focused.icon.color`        | `md.sys.color.on-surface-variant`        |
-| Button filled focused icon color - toggle (selected)                    | `md.comp.button.filled.selected.focused.icon.color`          | `md.sys.color.on-primary`                |
-
-#### Pressed
-
-| Name                                                                    | Token                                                        | Value                                      |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| Button filled pressed container state layer color                       | `md.comp.button.filled.pressed.state-layer.color`            | `md.sys.color.on-primary`                  |
-| Button filled pressed container state layer color - toggle (unselected) | `md.comp.button.filled.unselected.pressed.state-layer.color` | `md.sys.color.on-surface-variant`          |
-| Button filled pressed container state layer color - toggle (selected)   | `md.comp.button.filled.selected.pressed.state-layer.color`   | `md.sys.color.on-primary`                  |
-| Button filled pressed container state layer opacity                     | `md.comp.button.filled.pressed.state-layer.opacity`          | `md.sys.state.pressed.state-layer-opacity` |
-| Button filled pressed container state layer elevation                   | `md.comp.button.filled.pressed.container.elevation`          | `md.sys.elevation.level0`                  |
-| Button filled pressed label color                                       | `md.comp.button.filled.pressed.label-text.color`             | `md.sys.color.on-primary`                  |
-| Button filled pressed label color - toggle (unselected)                 | `md.comp.button.filled.unselected.pressed.label-text.color`  | `md.sys.color.on-surface-variant`          |
-| Button filled pressed label color - toggle (selected)                   | `md.comp.button.filled.selected.pressed.label-text.color`    | `md.sys.color.on-primary`                  |
-| Button filled pressed icon color                                        | `md.comp.button.filled.pressed.icon.color`                   | `md.sys.color.on-primary`                  |
-| Button filled pressed icon color - toggle (unselected)                  | `md.comp.button.filled.unselected.pressed.icon.color`        | `md.sys.color.on-surface-variant`          |
-| Button filled pressed icon color - toggle (selected)                    | `md.comp.button.filled.selected.pressed.icon.color`          | `md.sys.color.on-primary`                  |
-
-### Tonal
-
-#### Enabled
-
-| Name                                               | Token                                              | Value                                 |
-| -------------------------------------------------- | -------------------------------------------------- | ------------------------------------- |
-| Button tonal container color                       | `md.comp.button.tonal.container.color`             | `md.sys.color.secondary-container`    |
-| Button tonal container color - toggle (unselected) | `md.comp.button.tonal.unselected.container.color`  | `md.sys.color.secondary-container`    |
-| Button tonal container color - toggle (selected)   | `md.comp.button.tonal.selected.container.color`    | `md.sys.color.secondary`              |
-| Button tonal shadow color                          | `md.comp.button.tonal.container.shadow-color`      | `md.sys.color.shadow`                 |
-| Button tonal elevation                             | `md.comp.button.tonal.container.elevation`         | `md.sys.elevation.level0`             |
-| Button tonal label color                           | `md.comp.button.tonal.label-text.color`            | `md.sys.color.on-secondary-container` |
-| Button tonal label color - toggle (unselected)     | `md.comp.button.tonal.unselected.label-text.color` | `md.sys.color.on-secondary-container` |
-| Button tonal label color - toggle (selected)       | `md.comp.button.tonal.selected.label-text.color`   | `md.sys.color.on-secondary`           |
-| Button tonal icon color                            | `md.comp.button.tonal.icon.color`                  | `md.sys.color.on-secondary-container` |
-| Button tonal icon color - toggle (unselected)      | `md.comp.button.tonal.unselected.icon.color`       | `md.sys.color.on-secondary-container` |
-| Button tonal icon color - toggle (selected)        | `md.comp.button.tonal.selected.icon.color`         | `md.sys.color.on-secondary`           |
-
-#### Disabled
-
-| Name                                      | Token                                               | Value                     |
-| ----------------------------------------- | --------------------------------------------------- | ------------------------- |
-| Button tonal disabled container color     | `md.comp.button.tonal.disabled.container.color`     | `md.sys.color.on-surface` |
-| Button tonal disabled container opacity   | `md.comp.button.tonal.disabled.container.opacity`   | 0.1                       |
-| Button tonal disabled container elevation | `md.comp.button.tonal.disabled.container.elevation` | `md.sys.elevation.level0` |
-| Button tonal disabled label color         | `md.comp.button.tonal.disabled.label-text.color`    | `md.sys.color.on-surface` |
-| Button tonal disabled label opacity       | `md.comp.button.tonal.disabled.label-text.opacity`  | 0.38                      |
-| Button tonal disabled icon color          | `md.comp.button.tonal.disabled.icon.color`          | `md.sys.color.on-surface` |
-| Button tonal disabled icon opacity        | `md.comp.button.tonal.disabled.icon.opacity`        | 0.38                      |
-
-#### Hovered
-
-| Name                                                                   | Token                                                       | Value                                    |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------- |
-| Button tonal hovered container state layer color                       | `md.comp.button.tonal.hovered.state-layer.color`            | `md.sys.color.on-secondary-container`    |
-| Button tonal hovered container state layer color - toggle (unselected) | `md.comp.button.tonal.unselected.hovered.state-layer.color` | `md.sys.color.on-secondary-container`    |
-| Button tonal hovered container state layer color - toggle (selected)   | `md.comp.button.tonal.selected.hovered.state-layer.color`   | `md.sys.color.on-secondary`              |
-| Button tonal hovered container state layer opacity                     | `md.comp.button.tonal.hovered.state-layer.opacity`          | `md.sys.state.hover.state-layer-opacity` |
-| Button tonal hovered container elevation                               | `md.comp.button.tonal.hovered.container.elevation`          | `md.sys.elevation.level1`                |
-| Button tonal hovered label color                                       | `md.comp.button.tonal.hovered.label-text.color`             | `md.sys.color.on-secondary-container`    |
-| Button tonal hovered label color - toggle (unselected)                 | `md.comp.button.tonal.unselected.hovered.label-text.color`  | `md.sys.color.on-secondary-container`    |
-| Button tonal hovered label color - toggle (selected)                   | `md.comp.button.tonal.selected.hovered.label-text.color`    | `md.sys.color.on-secondary`              |
-| Button tonal hovered icon color                                        | `md.comp.button.tonal.hovered.icon.color`                   | `md.sys.color.on-secondary-container`    |
-| Button tonal hovered icon color - toggle (unselected)                  | `md.comp.button.tonal.unselected.hovered.icon.color`        | `md.sys.color.on-secondary-container`    |
-| Button tonal hovered icon color - toggle (selected)                    | `md.comp.button.tonal.selected.hovered.icon.color`          | `md.sys.color.on-secondary`              |
-
-#### Focused
-
-| Name                                                                   | Token                                                       | Value                                    |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------- |
-| Button tonal focused container state layer color                       | `md.comp.button.tonal.focused.state-layer.color`            | `md.sys.color.on-secondary-container`    |
-| Button tonal focused container state layer color - toggle (unselected) | `md.comp.button.tonal.unselected.focused.state-layer.color` | `md.sys.color.on-secondary-container`    |
-| Button tonal focused container state layer color - toggle (selected)   | `md.comp.button.tonal.selected.focused.state-layer.color`   | `md.sys.color.on-secondary`              |
-| Button tonal focused container state layer opacity                     | `md.comp.button.tonal.focused.state-layer.opacity`          | `md.sys.state.focus.state-layer-opacity` |
-| Button tonal focused container state layer elevation                   | `md.comp.button.tonal.focused.container.elevation`          | `md.sys.elevation.level0`                |
-| Button tonal focused label color                                       | `md.comp.button.tonal.focused.label-text.color`             | `md.sys.color.on-secondary-container`    |
-| Button tonal focused label color - toggle (unselected)                 | `md.comp.button.tonal.unselected.focused.label-text.color`  | `md.sys.color.on-secondary-container`    |
-| Button tonal focused label color - toggle (selected)                   | `md.comp.button.tonal.selected.focused.label-text.color`    | `md.sys.color.on-secondary`              |
-| Button tonal focused icon color                                        | `md.comp.button.tonal.focused.icon.color`                   | `md.sys.color.on-secondary-container`    |
-| Button tonal focused icon color - toggle (unselected)                  | `md.comp.button.tonal.unselected.focused.icon.color`        | `md.sys.color.on-secondary-container`    |
-| Button tonal focused icon color - toggle (selected)                    | `md.comp.button.tonal.selected.focused.icon.color`          | `md.sys.color.on-secondary`              |
-
-#### Pressed
-
-| Name                                                                   | Token                                                       | Value                                      |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
-| Button tonal pressed container state layer color                       | `md.comp.button.tonal.pressed.state-layer.color`            | `md.sys.color.on-secondary-container`      |
-| Button tonal pressed container state layer color - toggle (unselected) | `md.comp.button.tonal.unselected.pressed.state-layer.color` | `md.sys.color.on-secondary-container`      |
-| Button tonal pressed container state layer color - toggle (selected)   | `md.comp.button.tonal.selected.pressed.state-layer.color`   | `md.sys.color.on-secondary`                |
-| Button tonal pressed container state layer opacity                     | `md.comp.button.tonal.pressed.state-layer.opacity`          | `md.sys.state.pressed.state-layer-opacity` |
-| Button tonal pressed container state layer elevation                   | `md.comp.button.tonal.pressed.container.elevation`          | `md.sys.elevation.level0`                  |
-| Button tonal pressed label color                                       | `md.comp.button.tonal.pressed.label-text.color`             | `md.sys.color.on-secondary-container`      |
-| Button tonal pressed label color - toggle (unselected)                 | `md.comp.button.tonal.unselected.pressed.label-text.color`  | `md.sys.color.on-secondary-container`      |
-| Button tonal pressed label color - toggle (selected)                   | `md.comp.button.tonal.selected.pressed.label-text.color`    | `md.sys.color.on-secondary`                |
-| Button tonal pressed icon color                                        | `md.comp.button.tonal.pressed.icon.color`                   | `md.sys.color.on-secondary-container`      |
-| Button tonal pressed icon color - toggle (unselected)                  | `md.comp.button.tonal.unselected.pressed.icon.color`        | `md.sys.color.on-secondary-container`      |
-| Button tonal pressed icon color - toggle (selected)                    | `md.comp.button.tonal.selected.pressed.icon.color`          | `md.sys.color.on-secondary`                |
-
-### Outlined
-
-#### Enabled
-
-| Name                                                | Token                                                 | Value                             |
-| --------------------------------------------------- | ----------------------------------------------------- | --------------------------------- |
-| Button outlined outline color                       | `md.comp.button.outlined.outline.color`               | `md.sys.color.outline-variant`    |
-| Button outlined container color - toggle (selected) | `md.comp.button.outlined.selected.container.color`    | `md.sys.color.inverse-surface`    |
-| Button outlined label color                         | `md.comp.button.outlined.label-text.color`            | `md.sys.color.on-surface-variant` |
-| Button outlined label color - toggle (unselected)   | `md.comp.button.outlined.unselected.label-text.color` | `md.sys.color.on-surface-variant` |
-| Button outlined label color - toggle (selected)     | `md.comp.button.outlined.selected.label-text.color`   | `md.sys.color.inverse-on-surface` |
-| Button outlined icon color                          | `md.comp.button.outlined.icon.color`                  | `md.sys.color.on-surface-variant` |
-| Button outlined icon color - toggle (unselected)    | `md.comp.button.outlined.unselected.icon.color`       | `md.sys.color.on-surface-variant` |
-| Button outlined icon color - toggle (selected)      | `md.comp.button.outlined.selected.icon.color`         | `md.sys.color.inverse-on-surface` |
-
-#### Disabled
-
-| Name                                                | Token                                                       | Value                          |
-| --------------------------------------------------- | ----------------------------------------------------------- | ------------------------------ |
-| Button outlined disabled outline color              | `md.comp.button.outlined.disabled.outline.color`            | `md.sys.color.outline-variant` |
-| Button outlined disabled outline color (unselected) | `md.comp.button.outlined.unselected.disabled.outline.color` | `md.sys.color.outline-variant` |
-| Button outlined disabled container color (selected) | `md.comp.button.outlined.selected.disabled.container.color` | `md.sys.color.on-surface`      |
-| Button outlined disabled container opacity          | `md.comp.button.outlined.disabled.container.opacity`        | 0.1                            |
-| Button outlined disabled label color                | `md.comp.button.outlined.disabled.label-text.color`         | `md.sys.color.on-surface`      |
-| Button outlined disabled label opacity              | `md.comp.button.outlined.disabled.label-text.opacity`       | 0.38                           |
-| Button outlined disabled icon color                 | `md.comp.button.outlined.disabled.icon.color`               | `md.sys.color.on-surface`      |
-| Button outlined disabled icon opacity               | `md.comp.button.outlined.disabled.icon.opacity`             | 0.38                           |
-
-#### Hovered
-
-| Name                                                            | Token                                                          | Value                                    |
-| --------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| Button outlined hovered state layer color                       | `md.comp.button.outlined.hovered.state-layer.color`            | `md.sys.color.on-surface-variant`        |
-| Button outlined hovered state layer color - toggle (unselected) | `md.comp.button.outlined.unselected.hovered.state-layer.color` | `md.sys.color.on-surface-variant`        |
-| Button outlined hovered state layer color - toggle (selected)   | `md.comp.button.outlined.selected.hovered.state-layer.color`   | `md.sys.color.inverse-on-surface`        |
-| Button outlined hovered state layer opacity                     | `md.comp.button.outlined.hovered.state-layer.opacity`          | `md.sys.state.hover.state-layer-opacity` |
-| Button outlined hovered outline color                           | `md.comp.button.outlined.hovered.outline.color`                | `md.sys.color.outline-variant`           |
-| Button outlined hovered outline color - toggle (unselected)     | `md.comp.button.outlined.unselected.hovered.outline.color`     | `md.sys.color.outline-variant`           |
-| Button outlined hovered label color                             | `md.comp.button.outlined.hovered.label-text.color`             | `md.sys.color.on-surface-variant`        |
-| Button outlined hovered label color - toggle (unselected)       | `md.comp.button.outlined.unselected.hovered.label-text.color`  | `md.sys.color.on-surface-variant`        |
-| Button outlined hovered label color - toggle (selected)         | `md.comp.button.outlined.selected.hovered.label-text.color`    | `md.sys.color.inverse-on-surface`        |
-| Button outlined hovered icon color                              | `md.comp.button.outlined.hovered.icon.color`                   | `md.sys.color.on-surface-variant`        |
-| Button outlined hovered icon color - toggle (unselected)        | `md.comp.button.outlined.unselected.hovered.icon.color`        | `md.sys.color.on-surface-variant`        |
-| Button outlined hovered icon color - toggle (selected)          | `md.comp.button.outlined.selected.hovered.icon.color`          | `md.sys.color.inverse-on-surface`        |
-
-#### Focused
-
-| Name                                                                      | Token                                                          | Value                                    |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| Button outlined focused container state layer color                       | `md.comp.button.outlined.focused.state-layer.color`            | `md.sys.color.on-surface-variant`        |
-| Button outlined focused container state layer color - toggle (unselected) | `md.comp.button.outlined.unselected.focused.state-layer.color` | `md.sys.color.on-surface-variant`        |
-| Button outlined focused container state layer color - toggle (selected)   | `md.comp.button.outlined.selected.focused.state-layer.color`   | `md.sys.color.inverse-on-surface`        |
-| Button outlined focused container state layer opacity                     | `md.comp.button.outlined.focused.state-layer.opacity`          | `md.sys.state.focus.state-layer-opacity` |
-| Button outlined focused outline color                                     | `md.comp.button.outlined.focused.outline.color`                | `md.sys.color.outline-variant`           |
-| Button outlined focused outline color - toggle (unselected)               | `md.comp.button.outlined.unselected.focused.outline.color`     | `md.sys.color.outline-variant`           |
-| Button outlined focused label color                                       | `md.comp.button.outlined.focused.label-text.color`             | `md.sys.color.on-surface-variant`        |
-| Button outlined focused label color - toggle (unselected)                 | `md.comp.button.outlined.unselected.focused.label-text.color`  | `md.sys.color.on-surface-variant`        |
-| Button outlined focused label color - toggle (selected)                   | `md.comp.button.outlined.selected.focused.label-text.color`    | `md.sys.color.inverse-on-surface`        |
-| Button outlined focused icon color                                        | `md.comp.button.outlined.focused.icon.color`                   | `md.sys.color.on-surface-variant`        |
-| Button outlined focused icon color - toggle (unselected)                  | `md.comp.button.outlined.unselected.focused.icon.color`        | `md.sys.color.on-surface-variant`        |
-| Button outlined focused icon color - toggle (selected)                    | `md.comp.button.outlined.selected.focused.icon.color`          | `md.sys.color.inverse-on-surface`        |
-
-#### Pressed
-
-| Name                                                                      | Token                                                          | Value                                      |
-| ------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| Button outlined pressed container state layer color                       | `md.comp.button.outlined.pressed.state-layer.color`            | `md.sys.color.on-surface-variant`          |
-| Button outlined pressed container state layer color - toggle (unselected) | `md.comp.button.outlined.unselected.pressed.state-layer.color` | `md.sys.color.on-surface-variant`          |
-| Button outlined pressed container state layer color - toggle (selected)   | `md.comp.button.outlined.selected.pressed.state-layer.color`   | `md.sys.color.inverse-on-surface`          |
-| Button outlined pressed container state layer opacity                     | `md.comp.button.outlined.pressed.state-layer.opacity`          | `md.sys.state.pressed.state-layer-opacity` |
-| Button outlined pressed outline color                                     | `md.comp.button.outlined.pressed.outline.color`                | `md.sys.color.outline-variant`             |
-| Button outlined pressed outline color - toggle (unselected)               | `md.comp.button.outlined.unselected.pressed.outline.color`     | `md.sys.color.outline-variant`             |
-| Button outlined pressed label color                                       | `md.comp.button.outlined.pressed.label-text.color`             | `md.sys.color.on-surface-variant`          |
-| Button outlined pressed label color - toggle (unselected)                 | `md.comp.button.outlined.unselected.pressed.label-text.color`  | `md.sys.color.on-surface-variant`          |
-| Button outlined pressed label color - toggle (selected)                   | `md.comp.button.outlined.selected.pressed.label-text.color`    | `md.sys.color.inverse-on-surface`          |
-| Button outlined pressed icon color                                        | `md.comp.button.outlined.pressed.icon.color`                   | `md.sys.color.on-surface-variant`          |
-| Button outlined pressed icon color - toggle (unselected)                  | `md.comp.button.outlined.unselected.pressed.icon.color`        | `md.sys.color.on-surface-variant`          |
-| Button outlined pressed icon color - toggle (selected)                    | `md.comp.button.outlined.selected.pressed.icon.color`          | `md.sys.color.inverse-on-surface`          |
-
-### Text
-
-#### Enabled
-
-| Name                    | Token                                  | Value                  |
-| ----------------------- | -------------------------------------- | ---------------------- |
-| Button text label color | `md.comp.button.text.label-text.color` | `md.sys.color.primary` |
-| Button text icon color  | `md.comp.button.text.icon.color`       | `md.sys.color.primary` |
-
-#### Disabled
-
-| Name                                   | Token                                             | Value                     |
-| -------------------------------------- | ------------------------------------------------- | ------------------------- |
-| Button text disabled container color   | `md.comp.button.text.disabled.container.color`    | `md.sys.color.on-surface` |
-| Button text disabled container opacity | `md.comp.button.text.disabled.container.opacity`  | 0.1                       |
-| Button text disabled label color       | `md.comp.button.text.disabled.label-text.color`   | `md.sys.color.on-surface` |
-| Button text disabled label opacity     | `md.comp.button.text.disabled.label-text.opacity` | 0.38                      |
-| Button text disabled icon color        | `md.comp.button.text.disabled.icon.color`         | `md.sys.color.on-surface` |
-| Button text disabled icon opacity      | `md.comp.button.text.disabled.icon.opacity`       | 0.38                      |
-
-#### Hovered
-
-| Name                                    | Token                                             | Value                                    |
-| --------------------------------------- | ------------------------------------------------- | ---------------------------------------- |
-| Button text hovered state layer color   | `md.comp.button.text.hovered.state-layer.color`   | `md.sys.color.primary`                   |
-| Button text hovered state layer opacity | `md.comp.button.text.hovered.state-layer.opacity` | `md.sys.state.hover.state-layer-opacity` |
-| Button text hovered label color         | `md.comp.button.text.hovered.label-text.color`    | `md.sys.color.primary`                   |
-| Button text hovered icon color          | `md.comp.button.text.hovered.icon.color`          | `md.sys.color.primary`                   |
-
-#### Focused
-
-| Name                                    | Token                                             | Value                                    |
-| --------------------------------------- | ------------------------------------------------- | ---------------------------------------- |
-| Button text focused state layer color   | `md.comp.button.text.focused.state-layer.color`   | `md.sys.color.primary`                   |
-| Button text focused state layer opacity | `md.comp.button.text.focused.state-layer.opacity` | `md.sys.state.focus.state-layer-opacity` |
-| Button text focused label color         | `md.comp.button.text.focused.label-text.color`    | `md.sys.color.primary`                   |
-| Button text focused icon color          | `md.comp.button.text.focused.icon.color`          | `md.sys.color.primary`                   |
-
-#### Pressed
-
-| Name                                    | Token                                             | Value                                      |
-| --------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
-| Button text pressed state layer color   | `md.comp.button.text.pressed.state-layer.color`   | `md.sys.color.primary`                     |
-| Button text pressed state layer opacity | `md.comp.button.text.pressed.state-layer.opacity` | `md.sys.state.pressed.state-layer-opacity` |
-| Button text pressed label color         | `md.comp.button.text.pressed.label-text.color`    | `md.sys.color.primary`                     |
-| Button text pressed icon color          | `md.comp.button.text.pressed.icon.color`          | `md.sys.color.primary`                     |
-
-### Deprecated baseline tokens
-
-The M3 specs include deprecated baseline token sets under the old per-style namespaces (`md.comp.elevated-button.*`, `md.comp.filled-button.*`, `md.comp.filled-tonal-button.*`, `md.comp.outlined-button.*`, `md.comp.text-button.*`). These use the legacy pattern where each color style was a separate component type. Key differences from the current tokens:
-
-- Fixed container height of **40dp** (only the small size)
-- Icon size of **18dp** (now 20dp in current tokens)
-- Disabled container opacity of **0.12** (now 0.1 in current tokens)
-- Outlined button label color was **Primary** (now On surface variant)
-- Include **focus indicator** tokens (color, thickness, offset) not present in current token sets
-- Include **dragged** state tokens (filled style only) not present in current token sets
-- Include **surface tint layer** color token (elevated style only)
-
-These deprecated tokens are retained for backwards compatibility. New implementations should use the current unified `md.comp.button.*` token namespace. See the [full baseline token tables](https://m3.material.io/m3/pages/common-buttons/specs#c305d304-a6c0-466a-a48c-8d0718a29ae2) in the M3 specs.
-
----
-
-## Interaction States
-
-All button states follow a consistent pattern: 1. Enabled, 2. Disabled, 3. Hovered, 4. Focused, 5. Pressed.
+Visual cues called states convey the current condition of an interactive element or component.
 
 ### Elevated button states
 
-Elevated buttons rest at elevation level 1 and lose their elevation when disabled.
+By default, the elevated button style features an elevation of 1, which drops to 0 in a disabled state.
 
-![Elevated button states.](https://lh3.googleusercontent.com/k3KL_ghDviZ5fS2RvT0syvaePH29s86o5P0jE8LI6lFibKmdKnksaSN6lu2V-l-M_oJwnYgUklArsWfgnJIM7LdR1_hvcQNhpuawRaWpdyle=s0)
+#### Default
 
-![Toggle elevated button states.](https://lh3.googleusercontent.com/rvb5iQsP5fQ4x1Y8XXPVRYiQbpR96rc7TZ2L4jh6g2vUGhJ-eAAvhRCUg73TULYZhpDX9Px86LJ9SoLOOSlxfOwdvEfd51BXbsnXlNaHRKWi=s0)
+![Elevated button states.](https://lh3.googleusercontent.com/n_5apeWPNXiSqDwG3UYvNY5A-FyHJOvbkdqH0Mq47KIxzVbHAq76C6DM1jG_TYTWiHgMPMjgdWA8N3zSKVM2ISe5HiS3MdV5P_u6A8rscjg=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
+
+#### Toggle
+
+![Toggle elevated button states.](https://lh3.googleusercontent.com/GQDxPmCDjJpgGWRA_VTNzseTsmouIs0lh8IVP8woIQk4cgCiAnDMZThBIfxG1GHEqTlUoL585KoCLj8c-1gmGB4OXQJs9qhHkSyjVB0ad6tE=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
 
 ### Filled button states
 
-![Filled button states.](https://lh3.googleusercontent.com/gyZ9rwGehmJUfgjq-BCWsP_HDS721DJTGFdkiiG-WQg79ySqKFUDQhwu0kz6s5AkAafWrc3cwbk5gAm8VJm0EP-fzi5Ji4RpDnUoEtFRFf4=s0)
+#### Default
 
-![Toggle filled button states.](https://lh3.googleusercontent.com/k-czt2XcdxC4BDdPtCvt06Ha0RJq7m2EzilHni13-eY0lalc8OYzyvurYhUJ5s_5CfyrBwN5Jq7407y7Kkii0OWHnaukL8O--VnF2DhY14eU=s0)
+![Filled button states.](https://lh3.googleusercontent.com/RwG9SEB4yIRACbW517DyRW2mUveISG198EE64jJb0f277Q33MLyuP9uiKdCmeWhZeWKXDx_yRiSQtlWlpaFp2kRVRX7LlCN5TWc-QwwqszbX3Q=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
+
+#### Toggle
+
+![Toggle filled button states.](https://lh3.googleusercontent.com/oM057IT2WiygsF0GMglnN22051Pgx_Xop2in-So8huFo-CUC5_gyPnBYksLf-wCXu4r6pZJQ1Qg9tPTvn5MUNHjXHilHCB-dPu7kkAF4PhVc=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
 
 ### Tonal button states
 
-![Tonal button states.](https://lh3.googleusercontent.com/--GyrKMzdXH697yW1JYJRU-29ZFA3rvrAoqb6E3i9Snc2JMMI-SZ8a6L9j8JA6Du-RMFzvIDO0y_ZV6LrlUBd5MRRJYy8o1Dy4vVYgT-hXQ=s0)
+#### Default
 
-![Toggle tonal button states.](https://lh3.googleusercontent.com/e2DkdnVIGe1kG0D1p9Jn0xNsBw15SNvPdAiduO3-Ignc7KICFjLA-Ecxy2n6o5IPtirv5oE_X0jMlcyd8MPwMcgsIzwAVRhEDyrkFThjoTU=s0)
+![Tonal button states.](https://lh3.googleusercontent.com/wdF2kYSVD8W-FnPza7kOisTKCDc5FZKUskKzi8j3yZ0m7Ras4cKeoBCwUjpRr4EXjlSia_UfiRWFCCXl4VhbU9ZiwpbpVZetlqdtRGey0LU=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
+
+#### Toggle
+
+![Toggle tonal button states.](https://lh3.googleusercontent.com/SKh3_709LukNHRLX1h-4h3GWRx_g-PfrLaU28b33QM11qyAwNH2d-NPumu2KYhi9TECvF2QqeQ4ptDYUxgdMvdYTbcTiwmm-dsg6CS8Bd_0=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
 
 ### Outlined button states
 
-The outlined button's container fill is invisible at rest, but the opacity and state layers behave the same as other button styles when disabled, hovered, focused, or pressed.
+While the outlined button has a transparent container fill by default, its state layers and opacity function like those of different button styles during press, focus, hover, or disabled states.
 
-![Outlined button states.](https://lh3.googleusercontent.com/mhc3SPkZyACY5TjcwGaGEvNSoZvVkdpfjf-l2-7sxbvUDROahw5M_g7P093GkOoimGqn34YEnLKVBMDAYCzc7W69UhQq6Jsm9sCQok2QxjfW=s0)
+#### Default
 
-![Toggle outlined button states.](https://lh3.googleusercontent.com/P6KyONzwpVV9sjgYN7ZdyOD4FoLpsdgaZp7j12m6Ya6-pV7IZniIHo_3mStHAzR-lHwvMqqx8-fwYkq3-3AI3KrlaPXr9k1iXVdeRE_ltjI5Hg=s0)
+![Outlined button states.](https://lh3.googleusercontent.com/0RiSKbIPPzMC64WPAmZrA0Xi2bxyaBAQ8vmzHpEp1yjrhjSJqC0xv3_4jJgYaqh7v4BH7lAJZXkkN_HVyyIupF2JQQWfsYkCl5w2Pd_HEq90=s0)
 
-### Text button states
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
 
-The container is invisible at rest, so the label text color must always be recognizable from non-button text and elements. Text buttons have no toggle variant.
+#### Toggle
 
-![Default text button style states.](https://lh3.googleusercontent.com/5SpJ9rRuJK-SMCI1434wzYB_RTXJ5wL_7IeY56p_NWxt5qEO_JSqFlaP1Isnd_8iUaThQDu_rdxS9K68fLvpK0hHZng_MfnLdTa1iBULlOV9=s0)
+![Outlined button states.](https://lh3.googleusercontent.com/U9yJ0EWfejvgr2j2FQRTLwN2Fk4H0pM4JxoYvRkql-jgBFGSqS26j--nqv_a23AL1Fhsjk5GAjgK4E1h_zDezwK_14acNyWL1Gy4_DWIgkY=s0)
 
----
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
 
-## Responsive / Adaptive Design
+### Text button style states
+
+While the container for the text button remains hidden normally, its state layers and opacity function like those of different button styles during press, focus, hover, or disablement. A toggle text button does not exist.
+
+![Default text button style states.](https://lh3.googleusercontent.com/BYjS_Tdp0yXd5Dh1aupX_ELYzONtiZU21cT0y1kA5Pb3ne2T43AcIQ85r6jYIkHW6yRp0kQb7TNPiw5qKB9OuAyLUK1GKAa84krq1YOktFnf=s0)
+
+1. Enabled
+2. Disabled
+3. Hovered
+4. Focused
+5. Pressed
+
+## Shape morph
+
+<!-- sources: specs (single-source) -->
+
+### Pressed state
+
+Buttons may shift toward a square form upon being pressed. A consistent pressed shape is required for both square and round buttons.
+
+Every button size has a distinct corner radius. [View complete button corner dimensions](https://m3.material.io/m3/pages/common-buttons/specs#b1f39738-6f3a-409b-8f08-4cab6d78d756)
+
+![Shape changes of a button.](https://lh3.googleusercontent.com/Si9asaI7X7SFuvDU46W5nHcZ9p9EVqCsu1Tb4Qfp1iPp2ho_kp85z_RXtK9EcyBqT5eoV-A4i8sJSQeDlY-tBGTl21KSLqLGpzM66hTvyZ67=s0)
+
+1. Enabled
+2. Hovered
+3. Pressed
+
+### When selected
+
+Toggle buttons shift their idle form from round (unselected) to square (selected), besides altering shape during a press.
+
+A round shape should be used for selection if the square form is used when unselected.
+
+![Shape changes of a toggle button.](https://lh3.googleusercontent.com/5hC5Vdz-txbFAuGYY8Bkij-tCNyyjHc1B2zDoFQ5WWkR9Aw6yCNB8hKYi3CO0DJ2xlNab2JbXSPsm4HrByy21SU6_KVLN7PYaiSOeDlSmsbc=s0)
+
+1. Enabled
+2. Hovered
+3. Pressed
+4. Selected
+
+## Responsive
+
+<!-- sources: guidelines (single-source) -->
 
 ### Resizing
 
-Button position and layout should adapt to the available screen size. The icon and label always stay centered and grouped together as the container width changes.
+Buttons may modify their arrangement, alignment, size, and appearance to suit various user requirements and settings when adjusting layouts for large screen devices.
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/3KW8V16JAsM6Cftkf-BuF1NgPsqnPwsCbkaPR578JISH1whoSSSiUJqVOye4wObutCg-f2WVHfIQXnmkmiw4k_ByGfl3O-MprLgThuwmITQ=s0" /><br/>Compact window: buttons below content</td>
-<td><img src="https://lh3.googleusercontent.com/6tk1fDAXbtRkIkd797NYOAVCfBrhOkWByXKAZ28KPaxvlPlUaK-n7v16EwYERfQV_5KxDRSn4D78Cz-rnO2QilJaunxsa8X8Q6MExjBCijgB=s0" /><br/>Large window: buttons beside content</td>
-</tr></table>
+Select the most suitable button placement according to the dimensions of the screen.
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/zNJswsz2xhLFG6fewuWbTQrjT-0HKkv1BSSQCzxrtBXBUxvS8M8REWEraIYu83ydMC01PsWINNAAvOfJ8cTT_QK9CnmcKpp1qlT9PDF6EaX9DQ=s0" /><br/><b>Do:</b> Keep icon and label centered and grouped</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gmzxhh-46.png?alt=media&token=b91d80aa-1a8c-4b29-8d8b-5282f8f3251d=s0" /><br/><b>Don't:</b> Ungroup or anchor icon and label to opposite sides</td>
-</tr></table>
+![Flights app in compact screen with buttons below flight information.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0vwgx-41.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gn1q8h-47.png?alt=media&token=647e1fe7-a661-4c34-8771-07099ff4758a=s0" /><br/><b>Don't:</b> Stretch buttons into excessively long, flat shapes</td>
-</tr></table>
+In a small window, Filled buttons sit at the bottom right under flight details
+
+![Flights app in large screen with buttons to the left of flight information.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0wuqe-40.png?alt=media)
+
+In a wide window, Filled buttons sit aligned to the start next to flight information
+
+As the width of a button is modified, its label text and icon remain grouped and centered.
+
+![2 buttons with horizontally centered text labels.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0y1g6-42-do.png?alt=media)
+
+✓ **Do:** Ensure that the label text and icon remain centered and grouped together
+
+![1 button with centered text label, 1 button with icon and label aligned to opposite edges.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0yith-43-dont.png?alt=media)
+
+✗ **Don’t:** Avoid separating the label text from the icon or allowing them to align to different edges of the button
+
+You can modify Buttons to adjust their scaling and size for various breakpoints.
+
+Limit the width of buttons or position them next to different components to prevent them from becoming too wide on big windows.
+
+![Button width is over-stretched with screen width.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm0zsof-44-dont.png?alt=media)
+
+✗ **Don’t:** Avoid letting the button expand so much that it becomes a long, flat shape containing minimal content
 
 ### Presentation
 
-Button size and placement can change as their parent container adapts for larger screens. Maintain the same element order between compact and expanded layouts for accessibility consistency.
+Button positioning and dimensions may shift when parent containers, like cards, adjust for bigger displays.
 
-![2 buttons scaling for different sizes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0gn2wej-48.png?alt=media&token=765e8d57-6e78-4cc8-8877-0cd32b3b9d39=s0)
+To ensure keyboard navigation and screen readers have a uniform experience, maintain the same sequence for items, such as buttons, across small and large screens.
 
----
+![2 buttons scaling to accommodate different device sizes.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm11hfb-45.png?alt=media)
+
+While Buttons may shift within the layout, the sequence of elements must be preserved
 
 ## Accessibility
 
-### Color contrast
+<!-- sources: accessibility (single-source) -->
 
-Enabled buttons must maintain a minimum **3:1 contrast ratio** with their surrounding background. For elevated, filled, and tonal styles, contrast is measured from the container surface. For outlined and text styles, contrast is measured from the label text color.
+### Use cases
 
-![Diagram of color contrast ratios.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmah4xmp9-1.png?alt=media&token=5db71bb4-7aa7-44a0-80e5-3500cbf19527=s0)
+Users utilizing assistive technology must have the capacity to perform these actions:
 
-### 200% text size
+- Execute a task by using a button
+- Reach and trigger a button
 
-Keep labels concise to prevent wrapping or truncation when the user enlarges text to 200%. On Android, labels should fit within two lines at 200% scale; if truncation occurs, provide an alternative way to access the action.
+### Interaction & style
 
-> **Caution:** At 200% text size, longer labels may wrap or truncate.
+#### Color contrast
 
-![200% text size with wrapped button text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm8x27kbt-2.png?alt=media&token=4cf85c66-b195-41c0-85cd-f516c70f50b4=s0)
+To follow accessibility guidelines, buttons that are enabled must maintain a 3:1 contrast ratio against their background.
 
-### Rapid clicks
+For tonal, filled, and elevated button styles, this is calculated from the container; for text and outlined button styles, it is measured from the label text.
 
-On web, use a modified motion curve to prevent resonant animation effects caused by overlapping state layer animations from rapid successive clicks.
+![Diagram of color contrast ratios for buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm13hkn-01.png?alt=media)
+
+Elements are easier to distinguish with increased contrast
+
+#### 200% text size
+
+Select brief strings to prevent too much truncation or text wrapping.
+
+Button text on Android must be brief so it stays within two lines when scaled to 200%. Should a label be cut off because it surpasses this length, offer a different method to view the entire text using one tap.
+
+![200% text size on a mobile screen. The overly long button text wraps to a second line: “Download playlist for offline access”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm14hok-02-caution.png?alt=media)
+
+exclamation Caution Select brief strings to prevent too much truncation or text wrapping
+
+#### Rapid clicks
+
+To prevent resonant effects when animations overlap, a modified motion curve is available for the web. This ensures a more fluid feel during interactions involving several consecutive taps or clicks.
+
+[Video: Use the modified motion curve if rapid click or pointer interactions are expected](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm15x7t-GM3_Buttons_Accesibility%2004%20-%20v02.mp4?alt=media)
 
 ### Keyboard navigation
 
-| Key            | Action                     |
+| Keys           | Actions                    |
 | -------------- | -------------------------- |
-| Tab            | Navigate focus to a button |
-| Space or Enter | Activate the button        |
+| Tab            | Move focus toward a button |
+| Space or Enter | Activate a button          |
 
 ### Labeling elements
 
-The accessibility label should match the visible label text (e.g. "Done", "Send", "Reply"). Additional contextual information can be appended when the visible text alone is ambiguous.
+For a button, the accessibility label must be identical to the text displayed on it, for example **Done** , **Send** , or **Reply** .
 
-![Accessibility tags for text-only button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0ghhzjt-4.png?alt=media&token=e25d75b4-2d6d-4532-b5e9-fdc04c79ed46=s0)
+Additional context may be included here if needed.
 
----
+![Accessibility tags for a text-only button.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm17kt7-03.png?alt=media)
 
-## M2 → M3 Differences
+## M2 to M3 differences
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5r6kn3n-2.png?alt=media&token=b7295c30-9c9d-44cf-80d2-a48f56668966=s0" /><br/>M2: Rectangular button shapes</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5r6n6xk-3-1p.png?alt=media&token=b30a4d13-9717-4af8-9f2d-fa83d864a0a9=s0" /><br/>M3: Round-cornered button shapes</td>
-</tr></table>
+<!-- sources: overview (single-source) -->
 
-| Aspect | M2                   | M3                                                                                                                       |
-| ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Color  | Basic color mappings | New mappings, dynamic color compatible; icons and labels share the same color; neutral text button no longer recommended |
-| Icons  | Varied sizes         | Standard size now 20dp                                                                                                   |
-| Shape  | Rectangular corners  | Fully rounded corners (default), with additional square shape option; multiple height options (XS through XL)            |
-| Toggle | Not supported        | Toggle variant added (M3 Expressive) with shape morph on selection                                                       |
-| Sizes  | Single size          | Five sizes: XS, S (default), M, L, XL                                                                                    |
+- Color: Updated color assignments and support for dynamic color. Labels and icons utilize a single color. The Neutral text button is discouraged now.
+- Icons: A 20dp size is now standard for trailing and leading icons
+- Shape: Height choices have increased and corners are fully-rounded
 
-### M3 Expressive update (May 2025)
+![Rectangular M2 buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1vatd-04.png?alt=media)
 
-The Expressive update introduced several additions to buttons:
+M2: A height of 36dp and corners with a small radius characterize Buttons
 
-- **Toggle functionality** — buttons can now act as binary selection controls
-- **Color styles as configurations** — the five color styles (elevated, filled, tonal, outlined, text) are treated as configuration options rather than separate component types
-- **Round and square shapes** — with shape morphing on press and on selection
-- **Five sizes** — XS, S (default), M, L, XL
-- **Updated padding** — 16dp recommended for small buttons (previously 24dp)
+![Round-cornered M3 buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmmm1vtk3-05.png?alt=media)
 
-![4 button changes in the expressive update.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm35yfd18-2.png?alt=media&token=2eab9629-ed61-4e7f-baab-05539529d0c3=s0)
+M3: At 40dp, default buttons possess a greater height and corners that are completely rounded
 
-### Availability
-
-| Type           | Resource                                                                                       | Status      |
-| -------------- | ---------------------------------------------------------------------------------------------- | ----------- |
-| Design         | Design Kit (Figma)                                                                             | Available   |
-| Implementation | Flutter, Jetpack Compose, Jetpack Compose Expressive, MDC-Android, MDC-Android Expressive, Web | Available   |
-|                | Web: Expressive                                                                                | Unavailable |

@@ -1,191 +1,269 @@
-# Bottom Sheets — M3 Component Reference
-
-> Bottom sheets show secondary content anchored to the bottom of the screen.
-
-Sources: [Overview](https://m3.material.io/components/bottom-sheets/overview) · [Specs](https://m3.material.io/components/bottom-sheets/specs) · [Guidelines](https://m3.material.io/components/bottom-sheets/guidelines) · [Accessibility](https://m3.material.io/components/bottom-sheets/accessibility)
-
+---
+name: bottom-sheets
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in bottom-sheets.rewrites.json
+sources:
+  - page: components/bottom-sheets/overview.md
+    url: https://m3.material.io/components/bottom-sheets/overview
+    lastmod: 2026-07-28
+  - page: components/bottom-sheets/guidelines.md
+    url: https://m3.material.io/components/bottom-sheets/guidelines
+    lastmod: 2026-07-28
+  - page: components/bottom-sheets/specs.md
+    url: https://m3.material.io/components/bottom-sheets/specs
+    lastmod: 2026-07-28
+  - page: components/bottom-sheets/accessibility.md
+    url: https://m3.material.io/components/bottom-sheets/accessibility
+    lastmod: 2026-07-28
 ---
 
-## Variants
+# Bottom sheets
 
-![Two variants of bottom sheets.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7eqa7-1.png?alt=media&token=7a1b0b63-7f7a-48b1-9be2-7d0b84457733=s0)
+Sources: [Overview](https://m3.material.io/components/bottom-sheets/overview) · [Guidelines](https://m3.material.io/components/bottom-sheets/guidelines) · [Specs](https://m3.material.io/components/bottom-sheets/specs) · [Accessibility](https://m3.material.io/components/bottom-sheets/accessibility)
 
-| Variant      | Description                                                                                                                                                                                                       |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Standard** | Co-exists with the screen's main UI region. People can view and interact with both the sheet and primary content simultaneously. Best for complementary content such as an audio player in a music app.           |
-| **Modal**    | Appears in front of all app content with a scrim, disabling other app functionality until the sheet is dismissed or an action is taken. Used on mobile only, as an alternative to inline menus or simple dialogs. |
+Contents:
+
+- Overview
+- Availability & resources
+- Anatomy
+- Standard bottom sheets
+- Modal bottom sheets
+- Usage
+- Behavior
+- Measurements
+- Color
+- Tokens
+- Responsive
+- Accessibility
+- Labeling
+- M2 to M3 differences
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Bottom sheets display secondary or additional information, rather than the primary app content, and are anchored at the screen bottom. They are intended for medium and compact breakpoints and can be closed to allow interaction with the main content.
+
+There are two types:
+
+- Modal bottom sheets, which appear over a scrim.
+- Standard bottom sheets, which lack a scrim.
+
+Aside from the scrim, these two variants share identical specs.
+
+![Side by side view of standard bottom sheet modal bottom sheet](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp3m82k-1.png?alt=media)
 
 1. Standard bottom sheet
 2. Modal bottom sheet
 
-![Side by side view of standard bottom sheet and modal bottom sheet](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp3m82k-1.png?alt=media&token=57a51bb9-a0b7-40f2-b057-0afe7d122a59=s0)
+![Two variants of bottom sheets.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7eqa7-1.png?alt=media)
 
----
-
-## Anatomy
-
-![3 elements of a bottom sheet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7l25p-4.png?alt=media&token=26b70d10-837b-47dc-8c19-66941c28cf55=s0)
-
-1. **Container** — holds all bottom sheet elements; the only required element. Size is determined by the content it holds.
-2. **Drag handle** (optional) — allows resizing the sheet by dragging or tapping. Has an accessible 48dp touch target at the top of the sheet.
-3. **Scrim** (modal only) — semi-transparent overlay behind the modal sheet that blocks interaction with the main content.
+1. Standard bottom sheets
+2. Modal bottom sheets
 
 ![Diagram of container, drag handle, scrim](https://lh3.googleusercontent.com/zukI3AJrMtdfLMWQT4wlAlMvIUfkIHpc5QmTQNqYJpxh-cV8QEJcVsy9Yc198HJsK1Od4d-cEiCfOKkcY5nhzjVVmtfGd9e3Wy75vUnWqSE=s0)
 
----
+1. Container
+2. Drag handle (optional)
+3. Scrim
 
-## Usage & When to Use
+## Availability & resources
 
-Bottom sheets display supplementary content and actions on mobile screens. They can contain a wide variety of information and layouts including menu items (in list or grid layouts), actions, and supplemental content.
+<!-- sources: overview (single-source) -->
 
-- Use for secondary or additional content — not the app's main content
-- Use in compact and medium window sizes
-- Can be dismissed to interact with the main content
-- On expanded window sizes (desktop), consider swapping for a [side sheet](https://m3.material.io/components/side-sheets/overview) instead
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/BottomSheet-class.html) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/BottomSheet.md) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/bottom-sheets) | Available |
+|  | Web | Unavailable |
 
-![Photo sharing bottom sheet with contact list, app icons, and action buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7jb72-2.png?alt=media&token=56a1f44f-75e1-4b64-b89a-af51f31743bf=s0)
+## Anatomy
 
-### Standard bottom sheets
+<!-- sources: guidelines (single-source) -->
 
-Use standard bottom sheets to display content that complements the screen's primary content, especially when the main UI region is frequently scrolled or panned. Both regions remain interactive simultaneously.
+Only a container must be present in a bottom sheet. Because of the diverse content they hold, bottom sheet layouts may differ greatly.
 
-At full-screen height, standard bottom sheets should contain a collapse icon in an app bar to return to their initial position. They can contain supplementary content that continues below the screen (e.g., location information over a map).
+![3 elements of a bottom sheet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7l25p-4.png?alt=media)
 
-![Bottom sheet with music player controls visible while browsing albums.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7ubva-9.png?alt=media&token=bc8efc23-0926-4ab3-8f15-284858ef6d08=s0)
-
-Standard bottom sheets can have preset positions from full-screen height to a collapsed preview. They can be dragged or toggled between these positions.
-
-### Modal bottom sheets
-
-Modal bottom sheets block all other app functionality when they appear, similar to dialogs. They remain on screen until confirmed, dismissed, or a required action has been taken. Used on mobile only.
-
-Use modal bottom sheets as an alternative to inline menus or simple dialogs, especially when offering a long list of action items, or when items need longer descriptions and icons.
-
-![A modal sheet with filter options to categorize files in the app.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7yz9g-11.png?alt=media&token=88ce960b-06e9-49fb-85cf-e02a44792b1c=s0)
-
-![A modal bottom sheet displayed as an alternative to a traditional menu, presenting a list of actions.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvqcnuc5-12.png?alt=media&token=5f8e64bf-e732-4bf6-a53b-bfda05089971=s0)
-
-#### Visibility
-
-The initial vertical position of modal bottom sheets is capped at 50% of the screen height to ensure access to top actions. Sheets with content exceeding 50% can then be pulled to full screen and scrolled internally.
-
-![A modal bottom sheet covering half of the screen, so both images and actions are accessible.](https://lh3.googleusercontent.com/0hAPkL3uzyvqMvvRWFno-49bG4xDEWveRgFgP06QiwL9TTPtIatzwZnFBVZI70GmAn_NyU9lVQQ-8JkRQ8Zo7385AFopIBou3f5sD8YuZLIT=s0)
-
-#### Dismissal
-
-Modal bottom sheets can be dismissed by:
-
-- Tapping a menu item or action within the sheet
-- Tapping the scrim
-- Swiping the sheet down
-- Using a close affordance within the sheet's app bar (if available)
-
-A close affordance should be displayed in full-screen modal bottom sheets.
-
-![A modal bottom sheet disappearing by tapping the scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp80k55-14.png?alt=media&token=9201f643-2086-4620-b7d0-0bc4c1f60ce8=s0)
-
-![A modal bottom sheet disappearing by swiping the sheet down.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp81a31-Bottom_sheet_dismiss_swipe.png?alt=media&token=d0275463-fc3a-459f-b4c0-b0285236638e=s0)
-
----
-
-## Sub-elements
+1. Container
+2. Drag handle (optional)
+3. Scrim (modal only)
 
 ### Container
 
-The container is the only required element. It adapts to the content and available space.
+All bottom sheet elements are housed within bottom sheet containers. The area these elements take up defines their size.
 
-![Empty bottom sheet container.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7llpd-5.png?alt=media&token=8dd51782-efbc-480d-b8d1-fc9703331372=s0)
+A bottom sheet must have a container, but every other part is optional.
+
+![Empty bottom sheet container.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7llpd-5.png?alt=media)
+
+Containers that are flexible, Bottom sheets adjust based on the space they have and their content
 
 ### List items (optional)
 
-Bottom sheets can contain continuous groups of text or images. List items may include label text, icons, and text buttons among other elements.
+A sequence of images or text forms a List. Elements such as text buttons, icons, and label text may be part of List items.
 
-![A bottom sheet displaying a list of actions for a song.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7m0a5-6.png?alt=media&token=f5e46b6c-e4a2-4691-8be7-6531cac198f8=s0)
+![A bottom sheet displaying a list of actions for a song.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7m0a5-6.png?alt=media)
+
+A list featuring icons inside a Bottom sheet
 
 ### Dividers (optional)
 
-Dividers separate related content regions within the sheet.
+To partition connected material within bottom sheets, you may employ Dividers.
 
-![Bottom sheet with image action buttons and contact list separated by an inset divider.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7t324-7.png?alt=media&token=3415430e-1af4-44bb-9b80-a419efd68993=s0)
+![Bottom sheet with image action buttons and contact list separated by an inset divider.
+](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7t324-7.png?alt=media)
+
+A Bottom sheet utilizing a divider to distinguish between different action types
 
 ### Media (optional)
 
-Bottom sheets can include various media:
+**Thumbnail** An avatar or logo may be featured as a thumbnail within Bottom sheets.
 
-- **Thumbnails** — avatars or logos
-- **Images** — photos, illustrations, graphics (e.g., weather icons)
-- **Video** — embedded video content
+**Image** Graphics like weather icons, illustrations, or photos may be part of Bottom sheets.
 
-![A bottom sheet displaying various media formats, including thumbnails, images, and video.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7tqb3-8.png?alt=media&token=ec559377-ab42-40ae-b622-14e39ed36b06=s0)
+**Video** content may be part of Bottom sheets.
 
----
+![A bottom sheet displaying various media formats, including thumbnails, images, and video.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7tqb3-8.png?alt=media)
+
+Video, images, and thumbnails may be included in Bottom sheets
+
+## Standard bottom sheets
+
+<!-- sources: guidelines (single-source) -->
+
+Regular bottom sheets operate alongside the primary UI area of the screen, enabling users to see and engage with both sections at once, particularly during frequent panning or scrolling of the main UI region.
+
+For information that supports the main screen content, like a music app's audio player, employ a standard bottom sheet.
+
+![Bottom sheet with music player controls visible while browsing albums.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7ubva-9.png?alt=media)
+
+Users can manage their audio via the music player within this standard bottom sheet as they look through albums
+
+When they reach full-screen height, standard bottom sheets feature a collapse icon within an app bar for returning to their starting position.
+
+Additional material, like map-based location data, may be placed in standard bottom sheets to extend past the visible display.
+
+[Video: A bottom sheet can have preset positions from full-screen height to preview](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvpbsatl-GM3-Components-BottomSheets-Guidelines-1-v01.mp4?alt=media)
+
+## Modal bottom sheets
+
+<!-- sources: guidelines (single-source) -->
+
+Similar to dialogs, modal bottom sheets overlay app content and block all other app features while active, staying visible until a user dismisses them, confirms, or completes a necessary action.
+
+![A modal sheet with filter options to categorize files in the app. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7yz9g-11.png?alt=media)
+
+Users have to either engage with or close a modal bottom sheet. Because it obstructs other content, it works well for menus, like the one in this files app, to ensure users concentrate on the options provided.
+
+For mobile devices, employ a modal bottom sheet instead of simple dialogs or inline menus, particularly if you have a lengthy set of action items or if icons and extended descriptions are needed for items.
+
+Only mobile apps utilize Modal bottom sheets.
+
+![A modal bottom sheet displayed as an alternative to a traditional menu, presenting a list of actions.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvqcnuc5-12.png?alt=media)
+
+To show extra actions, Modal bottom sheets may replace menus
+
+### Visibility
+
+Modal bottom sheets have a starting vertical placement limited to 50% of the screen height so that their primary actions remain reachable.
+
+When the material inside Modal bottom sheets takes up more than 50% of the screen height, users may expand them to fill the entire screen and scroll through the rest of the content.
+
+![A modal bottom sheet covering half of the screen, so both images and actions are accessible.](https://lh3.googleusercontent.com/0hAPkL3uzyvqMvvRWFno-49bG4xDEWveRgFgP06QiwL9TTPtIatzwZnFBVZI70GmAn_NyU9lVQQ-8JkRQ8Zo7385AFopIBou3f5sD8YuZLIT=s0)
+
+Modal bottom sheets are restricted from starting at a vertical location higher than 50% of the screen height.
+
+When a person performs an act, like clicking an overflow icon or a button, Modal bottom sheets show up. These may be closed via:
+
+- Selecting an action or menu item inside the bottom sheet
+- Pressing the scrim
+- Dragging the sheet downwards
+- Clicking a close affordance in the app bar of the bottom sheet, when provided
+
+Show a close affordance when using a full-screen modal bottom sheet.
+
+![A modal bottom sheet disappearing by tapping the scrim.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp80k55-14.png?alt=media)
+
+A modal bottom sheet closes when the scrim is tapped
+
+![A modal bottom sheet disappearing by swiping the sheet down.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp81a31-Bottom_sheet_dismiss_swipe.png?alt=media)
+
+Dragging the modal bottom sheet downwards allows for its dismissal
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+On mobile displays, Bottom sheets show additional actions and content.
+
+![Photo sharing bottom sheet with contact list, app icons, and action buttons.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7jb72-2.png?alt=media)
+
+A Bottom sheet that holds applications and contacts
+
+A Bottom sheets component is flexible, supporting diverse layouts and data, such as supplemental content, actions, or menu items arranged in grid or list formats.
+
+![Bottom sheet displaying 3 menu options.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7jy07-3.png?alt=media)
+
+A list of menu items inside a Bottom sheet
 
 ## Behavior
 
-### Expansion
+<!-- sources: guidelines (single-source) -->
 
-Bottom sheets can offer an expansion option where the sheet toggles between collapsed and expanded states. This provides a predictable footprint and can be set by the system or toggled by the user.
+An option for expansion exists for Bottom sheets, allowing them to be fully elevated and switched between expanded and collapsed states. This creates a more consistent sheet footprint, which the user can toggle or the system can define.
 
-<table><tr>
-<td>
+![Bottom sheet fully raised, showing photo actions, sharing options, and albums to add the photo to.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp87qvd-18.png?alt=media)
 
-![Bottom sheet fully raised, showing photo actions, sharing options, and albums to add the photo to.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp87qvd-18.png?alt=media&token=d9e9bffb-5011-41e2-b919-66246450697f=s0)
+If required, a bottom sheet used for sharing may be shown completely expanded
 
-Fully raised bottom sheet showing all sharing options
+![Collapsed bottom sheet, showing focused set of options.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8870t-19.png?alt=media)
 
-</td>
-<td>
-
-![Collapsed bottom sheet, showing focused set of options.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8870t-19.png?alt=media&token=3f9b36b6-7621-48f9-bec4-8260503c7e75=s0)
-
-Collapsed bottom sheet showing a focused set of actions
-
-</td>
-</tr></table>
+Alternatively, a sharing bottom sheet might be shown collapsed to highlight a smaller group of actions
 
 ### Custom positioning
 
-The drag handle can be dragged or tapped to change the sheet's height. Sheets should cycle through preset heights and close completely without requiring a drag gesture. Tapping the drag handle toggles through preset heights or closes the sheet, while tapping the scrim always closes a modal bottom sheet.
+Users may select or drag the drag handle to adjust the bottom sheet height. Without dragging, sheets must be capable of closing entirely or rotating through preset heights. Tapping the drag handle should either close the sheet or switch between preset heights, whereas tapping the scrim must always shut the bottom sheet. Material mandates a single-pointer alternative for height adjustment if a drag handle is unavailable but several preset heights exist.
 
-If a bottom sheet has multiple preset heights but cannot use a drag handle, a single-pointer alternative (such as a button) must be provided.
+![Bottom sheet with a visible drag handle that can be used to adjust its height.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8argg-20.png?alt=media)
 
-<table><tr>
-<td>
+A bottom sheet can be shifted rapidly between predefined heights by using the drag handle.
 
-![Bottom sheet with a visible drag handle that can be used to adjust its height.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8argg-20.png?alt=media&token=231c71e3-b060-4163-907b-540125d26d9d=s0)
+![Bottom sheet resized using the visible drag handle.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8b6u5-21.png?alt=media)
 
-Tapping the drag handle moves the sheet through preset heights
-
-</td>
-<td>
-
-![Bottom sheet resized using the visible drag handle.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8b6u5-21.png?alt=media&token=787093f2-94a4-49fd-92a5-b12b6020c915=s0)
-
-The sheet automatically resizes to the next preset height
-
-</td>
-</tr></table>
+Once the drag handle is used, a bottom sheet may adjust its height automatically.
 
 ### Scrolling
 
-Bottom sheets can be horizontally scrolled, independent of the rest of the screen's content. Vertical scrolling should be enabled when sheet content exceeds the initial viewable height.
+Content within bottom sheets may scroll horizontally, separate from other elements on the screen.
 
-![Bottom sheet that can be scrolled horizontally.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8bo42-22.png?alt=media&token=7d24f701-094b-47fe-9a78-5712e0e61cde=s0)
+![Bottom sheet that can be scrolled horizontally.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8bo42-22.png?alt=media)
 
-### Predictive back (Android)
+When the initial viewable height is surpassed by the content, Bottom sheets must allow scrolling
 
-On Android, the predictive back gesture allows swiping left or right on the bottom sheet:
+### Back
 
-- The sheet detaches from the left and right edges to signal it will close
-- The previous screen is revealed in a preview
+Users can perform a predictive back gesture on Android by swiping right or left across the bottom sheet.
 
----
+- To indicate closing, the Bottom sheet separates from the screen's right and left boundaries
+- A glimpse of the prior screen becomes visible
+
+You can find which components are supported by visiting the [gestures article](https://m3.material.io/m3/pages/gestures).
+
+[Video: Preview of the result of the gesture, release to commit, fling to commit, and cancel](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvpbtr1r-GM3-Components-BottomSheets-Guidelines-2-v01.mp4?alt=media)
 
 ## Measurements
 
+<!-- sources: specs (single-source) -->
+
 ![Bottom sheet on larger device with 56dp top and 56dp side margins](https://lh3.googleusercontent.com/gVNIjqiBu0DjSUv-lwnH3xIvACuZ6S4LWuUrUHe_KA0V_GlU3w-iwKPM-ka_6KfmjFuQJ1k6qrmm2b0y_6ZJcLd4alet31vP-0-nUdrpj_k=s0)
 
-Bottom sheets span the full window width up to 640dp. When the window width exceeds 640dp, the sheet adjusts to have top and side margins of 56dp.
+Dimensions for Bottom sheet size and padding
+
+Up to 640dp, bottom sheets cover the entire width of the window. Once the window width is more than 640dp, bottom sheets shift to include side margins of 56dp and a top margin of 56dp.
 
 | Attribute                               | Value                             |
 | --------------------------------------- | --------------------------------- |
@@ -197,142 +275,113 @@ Bottom sheets span the full window width up to 640dp. When the window width exce
 | Width                                   | Full width, up to max-width 640dp |
 | Height                                  | Variable                          |
 
-### Drag handle
+## Color
 
-| Attribute | Value |
-| --------- | ----- |
-| Width     | 32dp  |
-| Height    | 4dp   |
+<!-- sources: specs (single-source) -->
 
----
-
-## Color Tokens
+Design tokens are used to apply color values. This involves using tokens that match specific color values during the design phase. When implementing, a token serves as the color value by pointing to a specific value. [Read further on design tokens](https://m3.material.io/m3/pages/design-tokens/overview)
 
 ![Two diagrams featuring color opposites of scrim, container, drag handle](https://lh3.googleusercontent.com/DRToa14TKB2-AlRHwUn1aPr1fykKEPGlGiKLDxHYv9B9e5CeupNBR-mM7uQOfp_OK-ZHdqjgboBeyE7GhlNtsThqGvX87OLsiAoci2zkTRBo=s0)
 
-1. Scrim
+1. Scrim*
 2. On surface variant
 3. Surface container low
 
-### Enabled / Container
+## Tokens
 
-| Name                                                   | Token                                                            | Value                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------- |
-| Sheet bottom docked container color                    | `md.comp.sheet.bottom.docked.container.color`                    | `md.sys.color.surface-container-low`  |
-| Sheet bottom docked container surface tint layer color | `md.comp.sheet.bottom.docked.container.surface-tint-layer.color` | `md.sys.color.surface-tint`           |
-| Sheet bottom docked modal container elevation          | `md.comp.sheet.bottom.docked.modal.container.elevation`          | `md.sys.elevation.level1`             |
-| Sheet bottom docked standard container elevation       | `md.comp.sheet.bottom.docked.standard.container.elevation`       | `md.sys.elevation.level1`             |
-| Sheet bottom docked container shape                    | `md.comp.sheet.bottom.docked.container.shape`                    | `md.sys.shape.corner.extra-large.top` |
-| Sheet bottom docked minimized container shape          | `md.comp.sheet.bottom.docked.minimized.container.shape`          | `md.sys.shape.corner.none`            |
+Moved to `bottom-sheets.tokens.json`. Query it with `bash scripts/spec.sh tokens bottom-sheets`.
 
-### Enabled / Drag handle
+## Responsive
 
-| Name                                    | Token                                             | Value                             |
-| --------------------------------------- | ------------------------------------------------- | --------------------------------- |
-| Sheet bottom docked drag handle color   | `md.comp.sheet.bottom.docked.drag-handle.color`   | `md.sys.color.on-surface-variant` |
-| Sheet bottom docked drag handle opacity | `md.comp.sheet.bottom.docked.drag-handle.opacity` | 0.4                               |
-| Sheet bottom docked drag handle width   | `md.comp.sheet.bottom.docked.drag-handle.width`   | 32dp                              |
-| Sheet bottom docked drag handle height  | `md.comp.sheet.bottom.docked.drag-handle.height`  | 4dp                               |
+<!-- sources: guidelines (single-source) -->
 
-### Enabled / Focus indicator
+### Compact breakpoint
 
-| Name                                   | Token                                                 | Value                                       |
-| -------------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
-| Sheet bottom focus indicator color     | `md.comp.sheet.bottom.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Sheet bottom focus indicator thickness | `md.comp.sheet.bottom.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Sheet bottom focus indicator offset    | `md.comp.sheet.bottom.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.outer-offset` |
+Bottom sheets span the full screen width and sit atop the main content when using compact breakpoints, such as on mobile devices.
 
----
+![A bottom sheet extended to the width of a mobile screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp86bt1-15.png?alt=media)
 
-## Responsive / Adaptive Design
+On mobile, Bottom sheets must span the full screen width
 
-### Compact window size
+### Medium and expanded breakpoints
 
-On compact screens (mobile), bottom sheets extend across the full width and are elevated above the primary content.
+To avoid strange spacing and poor layouts, bottom sheets utilize a standard max-width on expanded and medium breakpoint larger screens. This setting is adjustable if necessary. You might use a floating sheet or another non-transient surface for flows and tasks that are more complex.
 
-![A bottom sheet extended to the width of a mobile screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp86bt1-15.png?alt=media&token=9f8beb94-0e17-4f0d-991f-ba04bb46270d=s0)
+![A bottom sheet extended to its max-width on a large screen device, not spanning the full screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp86pgb-16.png?alt=media)
 
-### Medium and expanded window sizes
+A maximum width exists for Bottom sheets when used on tablet or other larger screens, though this can be changed.
 
-On larger screens, bottom sheets have a default max-width of 640dp to prevent awkward spacing. This can be overridden if needed. For complex tasks and flows, consider using a non-transient surface such as a floating sheet.
+A side sheet displaying comparable information may replace a bottom sheet when using expanded breakpoints of a larger scale, such as desktop.
 
-![A bottom sheet extended to its max-width on a large screen device, not spanning the full screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp86pgb-16.png?alt=media&token=52847dda-fc2f-4c38-9d06-6cd94604456b=s0)
+![A side sheet on desktop.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp877lp-17.png?alt=media)
 
-On expanded window sizes (desktop), a bottom sheet can be replaced with a side sheet that shows similar content.
-
-![A side sheet on desktop.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp877lp-17.png?alt=media&token=3c16d91e-e6ee-4f55-8677-253ce146a929=s0)
-
----
+Content identical to bottom sheets can be placed in side sheets, which might work better on desktop.
 
 ## Accessibility
 
-### Touch target area
+<!-- sources: accessibility (single-source) -->
 
-The top 48dp of the bottom sheet is interactive when user-initiated resizing is available and the drag handle is present. This ensures touch target accessibility for resize interactions.
+### Use cases
 
-![Touch target area of a bottom sheet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8g5p9-1.png?alt=media&token=8e64004e-3857-4101-b39c-99d3a1202671=s0)
+People must have the capacity to:
 
-### Initial focus
+- Adjust the size of bottom sheets by avoiding a dependence on touch gestures
 
-The drag handle can be focused in the tab order and interacted with using non-touch inputs (keyboard, switch controls).
+### Interaction & style
 
-![Focus on the drag handle of a bottom sheet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8gmd5-bottom-sheet-focus.png?alt=media&token=cdb9816d-b6f1-4f2d-a6c9-57c7f19adf6a=s0)
+#### Touch target area
 
-### Dragging
+If a drag handle exists and the user can trigger resizing, the upper 48dp area of the bottom sheet becomes interactive.
 
-A single-pointer alternative must be provided for any action completable by dragging. The drag handle should cycle through available heights when selected. If no drag handle is present, a button must serve this purpose.
+![Touch target area of a bottom sheet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8g5p9-1.png?alt=media)
 
-<table><tr>
-<td>
+Resize interactions may be assigned to the upper part of a bottom sheet to maintain touch target accessibility.
+
+#### Initial focus
+
+Users may focus the optional drag handle via tab order and engage it through non-touch inputs, including switch controls or a keyboard.
+
+![Focus on the drag handle of a bottom sheet.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp8gmd5-bottom-sheet-focus.png?alt=media)
+
+The drag handle affordance displays a visible focus
+
+#### Dragging
+
+For every task achievable via dragging, provide an option using a single pointer.
+
+When chosen, drag handles must rotate the bottom sheet among its possible heights. Provide a button for this function if a drag handle is unavailable.
 
 ![Bottom sheet with focused drag handle at lower preset height.](https://lh3.googleusercontent.com/oTYgjX2EiyzXtztzy6pKLtl4orLwt83InSn2nHXrJuSKwwBhO-R1pllkNzYnilWk-qI5_eNNob5zUMIP1SSUAOOPOspSu6g7aWhV4--hKz0=s0)
 
-Drag handle at lower preset height
-
-</td>
-<td>
+A bottom sheet can be shifted rapidly between predefined heights by using the drag handle.
 
 ![Bottom sheet with drag handle at higher preset height.](https://lh3.googleusercontent.com/Qbh70YFT_L81Y-982OVil6qLEB90imUJs9wbRQLdxVkcYIPlYik995maTieLEuP8Oc-T1-2WrcTuO_ZBCd2kwc9yD-9SgngSP2FvrpqzCubGcw=s0)
 
-Automatically resized to higher preset height
+Once the drag handle is used, a bottom sheet may adjust its height automatically.
 
-</td>
-</tr></table>
+### Keyboard navigation
 
-### Keyboard Navigation
+| Keys          | Actions                                       |
+| ------------- | --------------------------------------------- |
+| Tab           | The drag handle receives focus                |
+| Space / Enter | Switches among the heights that are available |
 
-| Keys          | Actions                           |
-| ------------- | --------------------------------- |
-| Tab           | Focus lands on drag handle        |
-| Space / Enter | Toggles between available heights |
+## Labeling
 
-### Labeling
+<!-- sources: accessibility (single-source) -->
 
-- Label only the drag handle
-- The accessibility role for the drag handle is **button**
+Assign a label solely to the drag handle, which uses the “button” accessibility role.
 
 ![Labeled drag handle with role of button.](https://lh3.googleusercontent.com/rQnID5aS5_ORuWh7Yp2LhBOLLPZQrEvPmowQpgTLFeBfTwyBEMJjvvOYIo991CA4BiA9o4uEZBALyTu1klLA5adv9b49GO3gJuCp_2IIQxsBVQ=s0)
 
----
+Provide a label for the drag handle
 
-## Availability & Resources
+## M2 to M3 differences
 
-| Type           | Resource                                                                                                                     | Status      |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Design         | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460)                                               | Available   |
-| Implementation | [Flutter](https://api.flutter.dev/flutter/material/BottomSheet-class.html)                                                   | Available   |
-|                | [MDC-Android](https://github.com/material-components/material-components-android/blob/master/docs/components/BottomSheet.md) | Available   |
-|                | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/bottom-sheets)                                 | Available   |
-|                | Web                                                                                                                          | Unavailable |
+<!-- sources: overview (single-source) -->
 
----
+- Color: Updated color associations and support for dynamic color
+- Shape: A 28dp radius is used for the top corners of bottom sheets
+- Layout: A 640dp maximum width is now used, plus a possible drag handle featuring a 48dp hit target for accessibility
 
-## M2 → M3 Differences
-
-| Aspect | M3 Change                                                                    |
-| ------ | ---------------------------------------------------------------------------- |
-| Color  | New color mappings and compatibility with dynamic color                      |
-| Shape  | 28dp top corner radius (`md.sys.shape.corner.extra-large.top`)               |
-| Layout | New max-width of 640dp; optional drag handle with accessible 48dp hit target |
-
-![M3 bottom sheet with updated styling](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp3mrmz-2.png?alt=media&token=156bba60-2635-4d1e-a928-cd2e4012f499=s0)
+![Diagram of floating sheet set on screen background](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp3mrmz-2.png?alt=media)

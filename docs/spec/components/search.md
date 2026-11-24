@@ -1,28 +1,329 @@
-# Search — M3 Component Reference
-
-> Search lets people enter a keyword or phrase to get relevant information.
-
-Sources: [Overview](https://m3.material.io/components/search/overview) · [Specs](https://m3.material.io/components/search/specs) · [Guidelines](https://m3.material.io/components/search/guidelines) · [Accessibility](https://m3.material.io/components/search/accessibility)
-
+---
+name: search
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in search.rewrites.json
+sources:
+  - page: components/search/overview.md
+    url: https://m3.material.io/components/search/overview
+    lastmod: 2026-07-27
+  - page: components/search/guidelines.md
+    url: https://m3.material.io/components/search/guidelines
+    lastmod: 2026-07-27
+  - page: components/search/specs.md
+    url: https://m3.material.io/components/search/specs
+    lastmod: 2026-07-27
+  - page: components/search/accessibility.md
+    url: https://m3.material.io/components/search/accessibility
+    lastmod: 2026-07-27
 ---
 
+# Search
+
+Sources: [Overview](https://m3.material.io/components/search/overview) · [Guidelines](https://m3.material.io/components/search/guidelines) · [Specs](https://m3.material.io/components/search/specs) · [Accessibility](https://m3.material.io/components/search/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Variants
+- Anatomy
+- Usage
+- Configurations
+- Placement
+- Behavior
+- Measurements
+- Color
+- Tokens
+- Interaction states
+- Responsive
+- Accessibility
+- M2 to M3 differences
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Users can input a phrase or keyword via Search to find pertinent data
+
+- Employ search to move through a product via queries
+- A search bar may feature a search icon at the start, hinted search text, and some trailing icons
+- While a user is typing, search might show suggested phrases or keywords
+- Results or search suggestions are shown in a list by a search bar
+- To offer a global, prominent entry-point, utilize a search app bar
+
+[Video: When inputting text, search suggestions or results appear below the search bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb0x4f4-GM3%20-%20Search%20Bar%20-%20Overview%2001%20-v2.mp4?alt=media)
+
+[Video: When focused, a search bar can show a list of search suggestions. As text is entered, search results appear.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkefwf-GM3%20-%20Search%20Bar%20-%20Guidelines%2001%20-%20v02.mp4?alt=media)
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/Search.md) | Available |
+|  | Android Views (MDC-Android): Expressive | Unavailable |
+|  | [Flutter](https://api.flutter.dev/flutter/material/SearchBar-class.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/search-bar) | Available |
+|  | [Jetpack Compose: Expressive](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SearchBar(androidx.compose.material3.SearchBarState,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.material3.SearchBarColors,androidx.compose.ui.unit.Dp,androidx.compose.ui.unit.Dp)>) | Available |
+|  | Web | Unavailable |
+|  | Web: Expressive | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+A fresh look, updated animation, and increased versatility for trailing icons define the new Search. [Further details about M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+**February 2025**
+
+Naming
+
+- **search** is the current combined name for search view and search bar
+
+Configurations
+
+- Visuals: Search may be split or kept together (suggested)
+- Grouping of results is possible via gaps
+
+Motion
+
+- When in focus, the search bar expands in width
+
+Supported platforms:
+
+- [Jetpack Compose](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SearchBar(androidx.compose.material3.SearchBarState,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Shape,androidx.compose.material3.SearchBarColors,androidx.compose.ui.unit.Dp,androidx.compose.ui.unit.Dp)>)
+
+[Video: The contained search style features a persistent, filled search container](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb19j2i-GM3%20-%20Search%20Bar%20-%20Overview%2002%20-v2.mp4?alt=media)
+
 ## Variants
+
+<!-- sources: specs (single-source) -->
+
+[Video: When a person executes a search, results appear in a list below the search bar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmm28azl5-GM3%20-%20Search%20Bar%20-%20Specs%2001%20-%203P%20-%20v02.mp4?alt=media)
 
 | Variant | M3        | M3 Expressive |
 | ------- | --------- | ------------- |
 | Search  | Available | Available     |
 
-## Styles
+## Anatomy
 
-Search comes in two visual styles:
+<!-- sources: guidelines, specs (multi-source) -->
 
-- **Contained** (expressive, recommended) — uses a persistent filled container with rounded shape and expressive motion. The container maintains its shape between unfocused and focused states.
-- **Divided** (baseline) — uses a divider line to separate the search bar from suggestions/results. Lacks the latest visual style, motion, and flexibility.
+![6 elements of search.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgr3p93-11.png?alt=media)
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/mZviJwGIZh_IpUNqJc4qSUDOLFrmDTpbjX_bufkF90qso_IE6fyfgB1e2VmG5N_E6Picjiw05l7vRqKShb46NyHV0Od2WHuqcVP4my2v5YBZ=s0" /><br/><b>Contained:</b> Persistent filled container, expressive motion, rounded shape</td>
-<td><img src="https://lh3.googleusercontent.com/sA1JTXVXpg8LWSsXFxuxTShN08cJnxWigVkMDRzrHVQT6XnlvmPuvbVrmmeMZ7ZgDpNyRgv6T-zOjMh798bEXeoj0QjURzBE5oSimBCuYgSq4w=s0" /><br/><b>Divided:</b> Divider separates bar from suggestions/results</td>
-</tr></table>
+1. Search bar container
+2. Leading icon
+3. Supporting text
+4. Avatar or trailing icon (optional)
+5. Input text
+6. Container for search suggestions or results
+
+### Search bar container
+
+For the contained style, the search bar container does not alter its shape when transitioning between focused and unfocused states. Do not modify how the container behaves. Use these margins for the container:
+
+- Unfocused: 24dp
+- Focused: 12dp
+
+A divider is used to split the results from the search bar within the divided (baseline) style.
+
+![Side-by-side comparison of a search container in unfocused and focused states.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmu14l-13.png?alt=media)
+
+Rounded corners are always present on Search bar containers
+
+#### Container color
+
+The **surface container high** color role is utilized by Search bars. To maintain distinct contrast, this role is employed whenever a tonal **surface** color or white serves as the screen background.
+
+![2 mobile UIs show search bars on white and tonal backgrounds.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmvyj4-14.png?alt=media)
+
+To ensure distinct contrast, surface container high is utilized by Search bars
+
+Do not place a **surface container high** hue atop a **surface container** backdrop. Such a choice might make the search bar merge with the background, hindering visibility. For sufficient contrast, select surface container roles separated by more than one step.
+
+![A “surface container high” search bar on a “surface container” background.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfn371r-15.png?alt=media)
+
+exclamation Caution Applying a surface container high hue over a surface container backdrop lowers contrast, which could impact accessibility
+
+### Icons & icon buttons
+
+#### Leading icons
+
+Either of these should be on the search bar's leading side:
+
+- An icon button used for navigation, like an arrow or menu
+- A search icon that is non-functional
+
+![A search bar on a tablet screen contains a non-functional search icon and a trailing avatar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfn8hr6-16.png?alt=media)
+
+A non-functional search icon may be inside a search bar
+
+#### Trailing icons
+
+One or two icon buttons or icons should be placed at the end of a search bar. These trailing actions may consist of:
+
+- Other search methods, including voice search
+- A distinct top-level operation, for example profile or current location
+- An overflow menu
+- A search icon for decoration
+
+![A search bar with 2 trailing icon buttons: a microphone and an overflow menu.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnb1td-17.png?alt=media)
+
+Limit trailing icons to no more than two
+
+![A search bar with a trailing microphone icon and avatar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfncrm8-18.png?alt=media)
+
+Pair an avatar and at most one additional trailing icon button
+
+![Focused search with a trailing x icon to clear input text.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfndiyw-19-VQA.png?alt=media)
+
+An optional clear icon may appear in focused search to delete the entered text
+
+### Text
+
+#### Hinted search text
+
+Give a brief summary regarding what users are able to find, such as **Search replies** or **Search your messages** .
+
+#### Input text
+
+Input text takes the place of hinted text once a user begins typing.
+
+[Video: Hinted search text is replaced when a search query is entered](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfngra0-GM3%20-%20Search%20Bar%20-%20Guidelines%2020%20-%20v02.mp4?alt=media)
+
+A search bar and a space for results and suggestions make up Search. Initially, this container holds nothing. To populate it, employ the list component. For the divided (baseline) style, a divider is placed between the results and the search bar.
+
+![6 elements of search.](https://lh3.googleusercontent.com/nfgJlo7RsO4mElkJBSEo5E2yo1OPaLlu6o9PxA4lLhre5XuuiXAOj1LsjVPDk01MysoC5dasvtMXqSDJHFc1w6tycmubcpzPTA9uqm9hi-_z=s0)
+
+1. Search bar container
+2. Leading icon
+3. Supporting text
+4. Trailing icon and avatar (optional)
+5. Input text
+6. Container for search suggestions or results
+
+### Examples
+
+1. Including an avatar
+2. Featuring a single trailing icon button
+3. Featuring two trailing icon buttons
+4. Including both an avatar and a trailing icon button
+
+![4 search bars with different trailing elements.](https://lh3.googleusercontent.com/4DOSj_PCy0dVTh_Mwwa-JmNfmmABObXarzG6mlKcjL7V1kdeh9_yrI9kQM5t1UhpsVOtc4bIq7mUwNYh2F50RDyInwgspspdrk-OHnd3lg=s0)
+
+## Usage
+
+<!-- sources: guidelines (single-source) -->
+
+Users can locate data rapidly via search. For applications containing numerous elements, like messages or files, implement search to assist with organization.
+
+![Mobile UI shows a search bar at the top of a message inbox.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkhcoi-02.png?alt=media)
+
+Users can locate data within expansive mail or message folders using Search
+
+### Different ways to search
+
+Depending on what a product requires, the search entry point must be simple to locate:
+
+- Search bar : Employ for finding items within a particular screen, such as **Search your messages**
+- Search app bar : Select this version of the app bar if search serves as the chief, universal utility
+- Search icon button : Apply when search acts as a subordinate task or is not the central priority
+
+![A mobile app with a search bar below the page title.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkodgz-03.png?alt=media)
+
+Place a search bar underneath a title for searching particular content
+
+![A mobile app with a search app bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkpcee-04.png?alt=media)
+
+Employ a persistent search app bar, built within an app bar, to enable global search
+
+![A mobile app with a magnifying glass icon on the leading side of the app bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkq5y2-05.png?alt=media)
+
+Employ a search icon button if search serves as a secondary action
+
+### Focused search
+
+Focused search is launched once a search entry point is picked.
+
+- Before any text is typed, search suggestions may be displayed
+- While a user types or once a search is performed, search results can be shown
+- When search has focus, each element keeps its particular interaction state
+
+[Further details regarding search states](https://m3.material.io/m3/pages/search/specs#65c58b10-4569-43d6-9c11-64a5b02f3099)
+
+![Focused search with a list of suggestions on a mobile screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkz1fo-06.png?alt=media)
+
+A search bar grows when it has focus, displaying a list of results or search suggestions.
+
+A navigation bar can lead to a separate destination for focused search when searching serves as the main action.
+
+![Focused search on a mobile screen with a list of suggested contacts.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkth1m-07.png?alt=media)
+
+A navigation bar item selection can lead to focused search, which may function as an independent destination.
+
+### Search suggestions & results
+
+By default, a list component displays both results and search suggestions. To assist users in locating data rapidly, you might include context and diversity, including:
+
+- Icons at the start that pertain to suggestions
+- Labels for categories, such as **Recent** , **Contacts** , or **Suggestions**
+- High-priority elements or Avatars
+- Chips for filtering to refine the results
+
+![Search with suggestions organized in a column, ending with a row of 5 contact avatars with names.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlflqra9-09.png?alt=media)
+
+Place important elements, such as avatars, within search results or suggestions
+
+### Gaps
+
+Divide groups of results or suggestions by employing gaps. [Further details about list gaps](https://m3.material.io/m3/pages/lists/guidelines#9e96fd72-5bf3-49df-9baf-e025dcca344d)
+
+![A gap separates the location and calendar list items from people and pets avatars.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfm1yld-10.png?alt=media)
+
+Employ a gap for dividing list items into separate clusters
+
+## Configurations
+
+<!-- sources: specs (single-source) -->
+
+### Style
+
+Two different styles exist for Search:
+
+- Contained: Features a bold appearance. A filled container is employed to distinguish the search bar from results or a list of suggestions
+- Divided ( baseline ): Lacks current flexibility, motion, or visual style
+
+![An email inbox search bar in a contained style.](https://lh3.googleusercontent.com/mZviJwGIZh_IpUNqJc4qSUDOLFrmDTpbjX_bufkF90qso_IE6fyfgB1e2VmG5N_E6Picjiw05l7vRqKShb46NyHV0Od2WHuqcVP4my2v5YBZ=s0)
+
+A rounded shape, a filled container that lasts, and expressive motion define the contained style
+
+![An email inbox search bar in a divided style.](https://lh3.googleusercontent.com/sA1JTXVXpg8LWSsXFxuxTShN08cJnxWigVkMDRzrHVQT6XnlvmPuvbVrmmeMZ7ZgDpNyRgv6T-zOjMh798bEXeoj0QjURzBE5oSimBCuYgSq4w=s0)
+
+A divider is employed in the divided (baseline) style to isolate results and suggestions from the search bar
+
+### Layout
+
+You can choose between docked or full-screen layouts for the customizable lists where search results and suggestions are shown. [Further details about search layouts](https://m3.material.io/m3/pages/search/guidelines#4f6c921c-795f-4e06-9b12-27ae7d502adb)
+
+![Full-screen search results with a search bar in the contained style.](https://lh3.googleusercontent.com/UN8OMCnrmxaASc6CRHtAONOcdeZf71JD03xLHV9sDt8-A6pMWEWH2DxRbjhxM7M8_IE2H7_w8mtdqqE56eamgN0CzGxQ-qpBH7UXsaOKE0c9-g=s0)
+
+Contained style for a full-screen layout
+
+![Docked search results with a search bar in the contained style.](https://lh3.googleusercontent.com/SlF8qBuCFFB-x7eQOBSJ6O2BgEmepkVWMQvU1b0gtBUdISdyG2QJbz0MeS6HPrO49nL_AZQaOil5-Rw8_SpIGMGHqioZRMJVOnwocdxXQQiamg=s0)
+
+Contained style for the Docked layout
+
+![Full-screen search results with a search bar in the divided style.](https://lh3.googleusercontent.com/xcvU3lGYJQELKKllc3w1uW68diJE9YJPeiCtbZM8tC9Gzg0qg5TBBzjEiFkl8hYOWcik2XUQfgqpeXvX6hXmHX_oA5_PSHLKNeRZJT3i2NU=s0)
+
+Divided style for a full-screen layout
+
+![Docked search results with a search bar in the divided style.](https://lh3.googleusercontent.com/4FjOzW97D9JP3Mvu2GyfQ-PQhbAvpQRPjPjsqj3iM_125CTJgfv8X_u-qeSu4ti3i7ytSIZf4Crkoz5drPm10WS22uGld5GwXbFUhPKPLb1n=s0)
+
+Divided style for the Docked layout
 
 | Category | Configuration       | M3        | M3 Expressive                   |
 | -------- | ------------------- | --------- | ------------------------------- |
@@ -30,307 +331,175 @@ Search comes in two visual styles:
 |          | Divided             | Available | Not recommended. Use contained. |
 | Layout   | Docked, full-screen | Available | Available                       |
 
----
-
-## Anatomy
-
-![6 elements of search from specs](https://lh3.googleusercontent.com/nfgJlo7RsO4mElkJBSEo5E2yo1OPaLlu6o9PxA4lLhre5XuuiXAOj1LsjVPDk01MysoC5dasvtMXqSDJHFc1w6tycmubcpzPTA9uqm9hi-_z=s0)
-
-![6 elements of search from guidelines](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgr3p93-11.png?alt=media&token=802aed8a-e993-42d2-8ef7-17aaba8ac5ad=s0)
-
-1. **Search bar container** — pill-shaped surface that holds the search input
-2. **Leading icon** — navigational icon button (menu/arrow) or non-functional search icon
-3. **Supporting text** — hinted search text describing what can be searched (e.g. "Search your messages")
-4. **Trailing icon / avatar** (optional) — up to two trailing icons or one icon plus avatar
-5. **Input text** — replaces the supporting text when the user starts typing
-6. **Container for suggestions/results** — empty by default; populated using the list component
-
-### Trailing Element Examples
-
-![4 search bars with different trailing elements](https://lh3.googleusercontent.com/4DOSj_PCy0dVTh_Mwwa-JmNfmmABObXarzG6mlKcjL7V1kdeh9_yrI9kQM5t1UhpsVOtc4bIq7mUwNYh2F50RDyInwgspspdrk-OHnd3lg=s0)
-
-1. With avatar
-2. With one trailing icon button
-3. With two trailing icon buttons
-4. With trailing icon button and avatar
-
----
-
-## Usage & When to Use
-
-Search helps people find information quickly within products that have large amounts of content to manage (files, messages, etc.).
-
-![Search bar at the top of a message inbox](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkhcoi-02.png?alt=media&token=0bbcd761-04b2-482f-8b01-e11cf9dd25c0=s0)
-
-### Entry Points
-
-The search entry point should be easy to find, and the choice depends on the product's needs:
-
-| Entry Point            | When to Use                                                 |
-| ---------------------- | ----------------------------------------------------------- |
-| **Search bar**         | Search within a specific view (e.g. "Search your messages") |
-| **Search app bar**     | Global, primary search function for the entire app          |
-| **Search icon button** | Search is a secondary action, not the main focus            |
-
-![Search bar below a page title](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkodgz-03.png?alt=media&token=55ab08bb-f4bc-49d6-abc2-76bf93ba2ada=s0)
-
-![Search app bar for global search](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkpcee-04.png?alt=media&token=6dea133b-5732-4c6f-9dfa-29ca6e892083=s0)
-
-![Search icon button as secondary action](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkq5y2-05.png?alt=media&token=d94669aa-81c7-4c69-b709-ac4eb84a8302=s0)
-
-### Search Suggestions & Results
-
-Suggestions and results appear in a list below the search bar. To help users find information quickly:
-
-- Add **leading icons** related to suggestions
-- Group items with **category labels** ("Recent", "Contacts", "Suggestions")
-- Include **avatars** or other high-priority items
-- Provide **filter chips** to narrow down results
-- Use **gaps** to separate list items into distinct groups
-
-![Search with suggestions and contact avatars](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlflqra9-09.png?alt=media&token=b100c40a-d13b-4601-90ce-3a7e2087ac4d=s0)
-
-![Gap separating list item groups](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfm1yld-10.png?alt=media&token=9cd70993-130a-449e-8807-4c9ffe215f9a=s0)
-
----
-
-## Configurations
-
-### Layout
-
-Search suggestions and results appear below the bar in one of two layouts:
-
-- **Full-screen** — expands to fill the entire screen; default for compact window sizes
-- **Docked** — opens a list below the search bar with a scrim covering main content; best for medium and expanded windows
-
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/UN8OMCnrmxaASc6CRHtAONOcdeZf71JD03xLHV9sDt8-A6pMWEWH2DxRbjhxM7M8_IE2H7_w8mtdqqE56eamgN0CzGxQ-qpBH7UXsaOKE0c9-g=s0" /><br/>Full-screen layout, contained style</td>
-<td><img src="https://lh3.googleusercontent.com/SlF8qBuCFFB-x7eQOBSJ6O2BgEmepkVWMQvU1b0gtBUdISdyG2QJbz0MeS6HPrO49nL_AZQaOil5-Rw8_SpIGMGHqioZRMJVOnwocdxXQQiamg=s0" /><br/>Docked layout, contained style</td>
-</tr></table>
-
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/xcvU3lGYJQELKKllc3w1uW68diJE9YJPeiCtbZM8tC9Gzg0qg5TBBzjEiFkl8hYOWcik2XUQfgqpeXvX6hXmHX_oA5_PSHLKNeRZJT3i2NU=s0" /><br/>Full-screen layout, divided style</td>
-<td><img src="https://lh3.googleusercontent.com/4FjOzW97D9JP3Mvu2GyfQ-PQhbAvpQRPjPjsqj3iM_125CTJgfv8X_u-qeSu4ti3i7ytSIZf4Crkoz5drPm10WS22uGld5GwXbFUhPKPLb1n=s0" /><br/>Docked layout, divided style</td>
-</tr></table>
-
----
-
-## Sub-elements
-
-### Search Bar Container
-
-In the contained style, the search bar maintains its rounded shape in both unfocused and focused states. The container margins change on focus:
-
-- **Unfocused**: 24dp margins
-- **Focused**: 12dp margins (bar expands)
-
-![Unfocused and focused container comparison](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmu14l-13.png?alt=media&token=f1e5fa3a-be6f-49fb-9314-34f76eac6971=s0)
-
-In the divided style, a divider line separates the bar from results.
-
-#### Container Color
-
-Search bars use the **surface container high** color role, which provides clear contrast when the screen background is white or a tonal surface color.
-
-![Search bars on white and tonal backgrounds](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmvyj4-14.png?alt=media&token=ec01deec-54a8-417f-8287-634d57db53c8=s0)
-
-> **Caution:** Avoid placing a surface container high search bar on a surface container background. The minimal contrast can make the bar hard to find. Use surface container roles that are more than one step apart.
-
-![Low-contrast caution example](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfn371r-15.png?alt=media&token=8015480f-71dc-40f0-8a0e-a36611b9b70e=s0)
-
-### Leading Icons
-
-The leading side should include either:
-
-- A **navigational icon button** (menu or back arrow)
-- A **non-functional search icon**
-
-![Search bar with non-functional leading search icon](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfn8hr6-16.png?alt=media&token=00a26f0f-ed92-46ab-89ac-1c179529ef4f=s0)
-
-### Trailing Icons
-
-A search bar should have one or two trailing icon buttons. Possible trailing actions:
-
-- Additional search modes (e.g. voice search)
-- High-level actions (current location, profile)
-- Overflow menu
-- Decorative search icon
-
-Maximum two trailing icons; an avatar can be combined with up to one other icon.
-
-![Two trailing icon buttons](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnb1td-17.png?alt=media&token=4ee36dd9-e75a-4109-82fe-0d0805a43d24=s0)
-
-![Trailing microphone icon and avatar](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfncrm8-18.png?alt=media&token=e3b1a784-65b2-4462-a2e9-908577627e04=s0)
-
-![Clear icon in focused search](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfndiyw-19-VQA.png?alt=media&token=3b6d8d61-8e80-4005-b1e2-ab6fa33d9361=s0)
-
-When focused, an optional **clear icon** (×) can appear to remove input text.
-
-### Text
-
-- **Supporting text (hinted)** — short description of searchable content (e.g. "Search replies", "Search your messages")
-- **Input text** — replaces the hinted text when the user starts typing
-
----
-
 ## Placement
 
-Search bars are typically placed at the top of the screen for prominence and accessibility. Placement depends on whether search is primary or secondary:
+<!-- sources: guidelines (single-source) -->
 
-![Search bar as primary focus](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmbc2s-21.png?alt=media&token=bdf6a965-f280-48a6-b28a-bf42f57e1d1e=s0)
+To ensure it stays easy to find and reach, a search bar is usually positioned at the screen's top. Depending on if search serves as a main product goal or a supporting task, its placement varies.
 
-![Search bar at top of content](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmc255-22.png?alt=media&token=ad6fbc7a-15a6-42ed-8ec4-6450a6f9c87e=s0)
+![Mobile UI with a search bar directly below a Settings headline.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmbc2s-21.png?alt=media)
 
-![Search as secondary action](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmcmiv-23.png?alt=media&token=ec5cb486-7355-492f-9480-3e36fc614a51=s0)
+A page may feature a search bar as its main center of attention
 
-If search is the primary action, focused search can be a standalone destination reached from a navigation bar.
+![Mobile UI with a search bar centered at the top of the screen, above a row of Favorites avatars.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmc255-22.png?alt=media)
 
-![Focused search as standalone destination](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfkth1m-07.png?alt=media&token=384b3aed-87d1-4265-a957-5b21037e9eba=s0)
+Typically, position Search bars above the content
 
----
+![A photos app with a search icon.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmcmiv-23.png?alt=media)
+
+A secondary action may be Search
+
+### Focused search layouts
+
+A list of results and search suggestions shows up under the search bar during focus. Two layout options exist:
+
+- **Docked** displays a list underneath the search bar, while a scrim hides the primary content
+- **Full-screen** grows to occupy the entire screen
+
+[Further details regarding adaptive design](https://m3.material.io/m3/pages/search/guidelines#eb45ccc4-d1b5-4ea1-bee5-ea1c3d1c5436)
+
+![Tablet UI shows a list of search results docked below the search bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmf49n-08.png?alt=media)
+
+A tablet showing a docked layout
+
+![Mobile UI shows a list of search results filling the screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfmg7bg-07.png?alt=media)
+
+Mobile device full-screen layout
 
 ## Behavior
 
-### Focused Search
+<!-- sources: guidelines (single-source) -->
 
-When selected, the search bar becomes focused and can:
+### Focused search
 
-- Show **historical suggestions** before typing begins
-- Display **suggestions or results** as the user types
-- Wait until a search is **submitted** before showing results
+Once a search bar is picked, the search state is focused and is able to:
 
-The **back** icon releases focus, dismisses suggestions/results, and returns the bar to its unfocused state.
+- Display past recommendations prior to input
+- Present results or suggestions while a user types
+- Delay the appearance of results or suggestions until the search is submitted
+
+Focus is removed, any results or suggestions are cleared, and the search bar reverts to its initial condition when the **back** icon is used.
+
+[Video: When focused, a list of search suggestions can appear](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgr7r58-GM3%20-%20Search%20Bar%20-%20Guidelines%2027%20-%20v02.mp4?alt=media)
+
+[Video: Focus is released when the back icon is selected](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgr95m2-GM3%20-%20Search%20Bar%20-%20Guidelines%2030%20-%20v01.mp4?alt=media)
 
 ### Scroll
 
-The search bar can either:
+A search bar may, based on requirements, do the following:
 
-- **Scroll away** with content and reappear when the user scrolls up
-- **Remain fixed** at the top of the screen
+- Vanish as content moves, but return once a user starts scrolling up
+- Stay locked at the screen top
 
-### Search Results
+[Video: A search bar can scroll up with content, then reappear when a person scrolls down](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrahif-GM3%20-%20Search%20Bar%20-%20Guidelines%2029%20-%20v01.mp4?alt=media)
 
-To execute a search, the user can:
+### Search results
 
-- Type a query and press **Enter**
-- Select a suggestion or result directly
+A user may perform a search by:
 
-Results appear in a list below the bar and scroll beneath it. The input text should remain visible but not focused after a query is submitted. For accessibility, focused search must include a clear status indicator (search icon or "Results" label).
+- Input a search term and hit **Enter**
+- Pick a result or suggestion instead of performing a search
 
-!["Peanut" search query with suggestion list](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrceqs-32.png?alt=media&token=e8f6528f-ec6d-49b5-937a-c8a9ee80baed=s0)
+A list of search results is shown under the bar and scrolls behind it. To ensure accessibility, a visible sign—such as a **Results** label or a search icon—must indicate that content is being searched when search is focused. [Further details on search accessibility](https://m3.material.io/m3/pages/search/accessibility/)
 
-### Predictive Back (Android)
+![“Peanut” is the entered search query and the first suggestion in the list.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrceqs-32.png?alt=media)
 
-On Android, predictive back allows the user to swipe left or right on search. The search surface detaches from the screen edge to signal minimization, revealing a preview of the previous screen.
+Display search findings using a tidy, condensed list, featuring a marker similar to Quick results
 
----
+The input text must stay seen, though it should lose focus, once search results are requested.
+
+[Video: Search suggestions and results display in a list, and the input text remains visible](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrdhl9-GM3%20-%20Search%20Bar%20-%20Guidelines%2033%20-%20v02.mp4?alt=media)
+
+### Predictive back
+
+A user can perform a left or right swipe during search via [predictive back](https://github.com/material-components/material-components-android/blob/master/docs/foundations/PredictiveBack.md) on Android.
+
+- To indicate that the full-screen layout is shrinking, Search separates from the border of the screen
+- A preview shows the screen that came before
+
+[Further advice on predictive back design](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)
+
+[Video: The search surface and content scale back in the direction of the gesture](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrejsr-GM3%20-%20Search%20Bar%20-%20Guidelines%2034%20-%20v02.mp4?alt=media)
 
 ## Measurements
 
-### Search Bar
+<!-- sources: specs (single-source) -->
 
-![Search bar icon size and padding](https://lh3.googleusercontent.com/mGptx_4JUwLVcbHz93O72eFnZN6uaFTxfpTyUe7VfjOxvJQn0kew6pVVDeiAeV4S5rWjZ0xQR-RsZMNC_1ZPJIYVvSeqIh18hIMxI9NpJQ4=s0)
+### Search bar
 
-![Search bar with avatar measurements](https://lh3.googleusercontent.com/dURHAt9JC2YGWnXNGRK34cv-wK4xrn9GhPUNnWdQ3ZcgzjMRuwGi5KNwpFaWn19j7Nls-mp9PTDF79hTW8gbm_201W-ZYWlQ1nrpTHCtT6kG=s0)
+![Search bar with leading and trailing icon size and padding measurements.](https://lh3.googleusercontent.com/mGptx_4JUwLVcbHz93O72eFnZN6uaFTxfpTyUe7VfjOxvJQn0kew6pVVDeiAeV4S5rWjZ0xQR-RsZMNC_1ZPJIYVvSeqIh18hIMxI9NpJQ4=s0)
 
-<table><tr>
-<td><img src="https://lh3.googleusercontent.com/OfNDMCVyfuBJXmI9HLNp26jlV-aQMKAawCfhfzbzlt-wYn0lR4BxkbXOVbiEP6I2tgz0HFbjC2SY5qvbZ3flpPLc4Ad6I8VdNoZbdvc2rZQ=s0" /><br/>Unfocused: 24dp margins</td>
-<td><img src="https://lh3.googleusercontent.com/R4k1-IGNQH3zamzgc2laHGU70E3SDajTXtksf4eWJIQO7gmrwoj9PCGHzqhrOju-IKtpdeoOCRi7WqJ5_xLvnUgtneP1ve8Wdj-lFQ5O74An=s0" /><br/>Focused: 12dp margins</td>
-</tr></table>
+Dimensions for the trailing and leading icons of a search bar that is unfocused
 
-| Element   | Attribute                                         | Value                          |
-| --------- | ------------------------------------------------- | ------------------------------ |
-| Container | Width                                             | Min: 360dp, max: 720dp         |
-|           | Height                                            | 56dp                           |
-|           | Label alignment                                   | Start-aligned                  |
-|           | Leading padding                                   | Unfocused: 24dp, focused: 12dp |
-|           | Trailing padding                                  | Unfocused: 24dp, focused: 12dp |
-|           | Leading icon and label padding (from tap target)  | 4dp                            |
-|           | Label and trailing icon padding (from tap target) | 4dp                            |
-| Avatar    | Size                                              | 30dp                           |
+![Search bar with trailing avatar size and padding measurements.](https://lh3.googleusercontent.com/dURHAt9JC2YGWnXNGRK34cv-wK4xrn9GhPUNnWdQ3ZcgzjMRuwGi5KNwpFaWn19j7Nls-mp9PTDF79hTW8gbm_201W-ZYWlQ1nrpTHCtT6kG=s0)
 
-### Focused Search — Contained Style
+Avatar dimensions for a search bar that is unfocused
 
-![Full-screen contained measurements](https://lh3.googleusercontent.com/b0xykJB3s1NEcZz6gQP37YfP-r6S3fbfqNKJaY-XbWy2AyoWViOPlmHhW6Lq6b4IbhmcDYAQJHonH59HvnDeIUdeXeMjIUdoWKNxbjQpN6xk=s0)
+When focused, the search bar in M3 Expressive grows. Its margins shift from 24dp to 12dp.
 
-![Docked contained measurements](https://lh3.googleusercontent.com/5Hst6KPsjyxhxQTptCBbkRahderHldeKa_33ucNVW9xZ9svHkx9eBhbhDKYR656D5DkvhdfdMIPhs5L9gWqq2yfEjn_AQvTQQg5Q2Y5WHhJ1=s0)
+![Unfocused search bar margins of 24dp.](https://lh3.googleusercontent.com/OfNDMCVyfuBJXmI9HLNp26jlV-aQMKAawCfhfzbzlt-wYn0lR4BxkbXOVbiEP6I2tgz0HFbjC2SY5qvbZ3flpPLc4Ad6I8VdNoZbdvc2rZQ=s0)
 
-| Element               | Attribute                                        | Value                                 |
-| --------------------- | ------------------------------------------------ | ------------------------------------- |
-| Full-screen container | Width                                            | Full width                            |
-|                       | Height                                           | Full height                           |
-| Docked container      | Width                                            | Min: 360dp, max: 720dp                |
-|                       | Height                                           | Min: 240dp, max: 2/3 of screen height |
-| Search bar container  | Height                                           | 56dp                                  |
-|                       | Label alignment                                  | Start-aligned                         |
-|                       | Leading padding                                  | 16dp                                  |
-|                       | Trailing padding                                 | 16dp                                  |
-|                       | Leading icon and label padding (from tap target) | 4dp                                   |
+Margin sizes for unfocused search bar
 
-### Focused Search — Divided Style
+![Focused search bar margins of 12dp.](https://lh3.googleusercontent.com/R4k1-IGNQH3zamzgc2laHGU70E3SDajTXtksf4eWJIQO7gmrwoj9PCGHzqhrOju-IKtpdeoOCRi7WqJ5_xLvnUgtneP1ve8Wdj-lFQ5O74An=s0)
 
-![Full-screen divided measurements](https://lh3.googleusercontent.com/RhpQaBUaokljf6Qv0Pb6sUHofotzoGbLGs7O74snG2B9yjauRk1iv6JFhmSRsHNdUu3nacOIuEmi0RoGtRGrjv8cs9IT5uFzr30IZDU7kge9vw=s0)
+Search bar focus margins
 
-![Docked divided measurements](https://lh3.googleusercontent.com/52yDW7vsdT_ythER_zFPD7eAyH2K5BvU_V9fB4COC5khSNA81CffErRCuS1kxNZkIfPYCWceEYxrnu07HijSkwnq5sIb-oMGHk_PUOu88t4=s0)
+| Element | Attribute | Value |
+| --- | --- | --- |
+| Container | Width | Min: 360dp, max: 720dp |
+|  | Height | 56dp |
+|  | Label alignment | Start-aligned |
+|  | Leading padding | Unfocused: 24dp, focused: 12dp |
+|  | Trailing padding | Unfocused: 24dp, focused: 12dp |
+|  | Leading icon and label padding (from tap target) | 4dp |
+|  | Label and trailing icon padding (from tap target) | 4dp |
+| Avatar | Size | 30dp |
 
----
+### Focused search
 
-## Color Tokens
+#### Contained style
 
-### Search View
+![Full-screen layout size and padding measurements in contained style.](https://lh3.googleusercontent.com/b0xykJB3s1NEcZz6gQP37YfP-r6S3fbfqNKJaY-XbWy2AyoWViOPlmHhW6Lq6b4IbhmcDYAQJHonH59HvnDeIUdeXeMjIUdoWKNxbjQpN6xk=s0)
 
-| Name                                       | Token                                              | Value                                 |
-| ------------------------------------------ | -------------------------------------------------- | ------------------------------------- |
-| Search view container color                | `md.comp.search-view.container.color`              | `md.sys.color.surface-container-high` |
-| Search view contained background color     | `md.comp.search-view.contained.background.color`   | `#F7F2FA`                             |
-| Search view container background elevation | `md.comp.search-view.container.elevation`          | `md.sys.elevation.level3`             |
-| Search view header supporting text color   | `md.comp.search-view.header.supporting-text.color` | `md.sys.color.on-surface-variant`     |
-| Search view header input text color        | `md.comp.search-view.header.input-text.color`      | `md.sys.color.on-surface`             |
-| Search view header leading icon color      | `md.comp.search-view.header.leading-icon.color`    | `md.sys.color.on-surface`             |
-| Search view header trailing icon color     | `md.comp.search-view.header.trailing-icon.color`   | `md.sys.color.on-surface-variant`     |
-| Search view divider color                  | `md.comp.search-view.divider.color`                | `md.sys.color.outline`                |
+Dimensions and padding for the contained style of full-screen search
 
-### Search Bar — Enabled
+![Docked layout size and padding measurements in contained style.](https://lh3.googleusercontent.com/5Hst6KPsjyxhxQTptCBbkRahderHldeKa_33ucNVW9xZ9svHkx9eBhbhDKYR656D5DkvhdfdMIPhs5L9gWqq2yfEjn_AQvTQQg5Q2Y5WHhJ1=s0)
 
-| Name                             | Token                                                   | Value                                 |
-| -------------------------------- | ------------------------------------------------------- | ------------------------------------- |
-| Search bar container color       | `md.comp.search-bar.container.color`                    | `md.sys.color.surface-container-high` |
-| Search bar container elevation   | `md.comp.search-bar.container.elevation`                | `md.sys.elevation.level3`             |
-| Search bar leading icon color    | `md.comp.search-bar.leading-icon.color`                 | `md.sys.color.on-surface`             |
-| Search bar trailing icon color   | `md.comp.search-bar.trailing-icon.color`                | `md.sys.color.on-surface-variant`     |
-| Search bar supporting text color | `md.comp.search-bar.supporting-text.color`              | `md.sys.color.on-surface-variant`     |
-| Search bar input text color      | `md.comp.search-bar.input-text.color`                   | `md.sys.color.on-surface`             |
-| Search bar surface tint color    | `md.comp.search-bar.container.surface-tint-layer.color` | `md.sys.color.surface-tint`           |
+Dimensions and padding for the contained style of docked search
 
-### Search Bar — Hovered
+| Element | Attribute | Value |
+| --- | --- | --- |
+| Full-screen container | Width | Full width |
+|  | Height | Full height |
+| Docked container | Width | Min: 360dp, max: 720dp |
+|  | Height | Min: 240dp, max: 2/3 of screen height |
+| Search bar container | Height | 56dp |
+|  | Label alignment | Start-aligned |
+|  | Leading padding | 16dp |
+|  | Trailing padding | 16dp |
+|  | Leading icon and label padding (from tap target) | 4dp |
+|  | Leading icon and label padding (from tap target) | 4dp |
 
-| Name                                   | Token                                            | Value                                    |
-| -------------------------------------- | ------------------------------------------------ | ---------------------------------------- |
-| Search bar hover state layer color     | `md.comp.search-bar.hover.state-layer.color`     | `md.sys.color.on-surface`                |
-| Search bar hover state layer opacity   | `md.comp.search-bar.hover.state-layer.opacity`   | `md.sys.state.hover.state-layer-opacity` |
-| Search bar hover supporting text color | `md.comp.search-bar.hover.supporting-text.color` | `md.sys.color.on-surface-variant`        |
+#### Divided style
 
-### Search Bar — Pressed
+![Full-screen layout size and padding measurements in divided style.](https://lh3.googleusercontent.com/RhpQaBUaokljf6Qv0Pb6sUHofotzoGbLGs7O74snG2B9yjauRk1iv6JFhmSRsHNdUu3nacOIuEmi0RoGtRGrjv8cs9IT5uFzr30IZDU7kge9vw=s0)
 
-| Name                                     | Token                                              | Value                                      |
-| ---------------------------------------- | -------------------------------------------------- | ------------------------------------------ |
-| Search bar pressed state layer color     | `md.comp.search-bar.pressed.state-layer.color`     | `md.sys.color.on-surface`                  |
-| Search bar pressed state layer opacity   | `md.comp.search-bar.pressed.state-layer.opacity`   | `md.sys.state.pressed.state-layer-opacity` |
-| Search bar pressed supporting text color | `md.comp.search-bar.pressed.supporting-text.color` | `md.sys.color.on-surface-variant`          |
+Divided style dimensions and full-screen search padding values
 
-### Search Bar — Focused
+![Docked layout size and padding measurements in divided style.](https://lh3.googleusercontent.com/52yDW7vsdT_ythER_zFPD7eAyH2K5BvU_V9fB4COC5khSNA81CffErRCuS1kxNZkIfPYCWceEYxrnu07HijSkwnq5sIb-oMGHk_PUOu88t4=s0)
 
-| Name                                 | Token                                               | Value                                       |
-| ------------------------------------ | --------------------------------------------------- | ------------------------------------------- |
-| Search bar focus indicator color     | `md.comp.search-bar.focus.indicator.color`          | `md.sys.color.secondary`                    |
-| Search bar focus indicator thickness | `md.comp.search-bar.focus.indicator.thickness`      | `md.sys.state.focus-indicator.thickness`    |
-| Search bar focus indicator offset    | `md.comp.search-bar.focus.indicator.outline.offset` | `md.sys.state.focus-indicator.outer-offset` |
+Divided style dimensions and padding for docked search
 
-### Color Role Diagrams
+## Color
 
-#### Full-screen layout
+<!-- sources: specs (single-source) -->
 
-![6 full-screen search color roles in light and dark themes](https://lh3.googleusercontent.com/GAGCWflTpnmoM0DwwKy1v0DdcEY5uW2zCwZpY8CaR61iuDKk3E7JY7yVPwx3ukkfq4B7qyOQOLInW7c7dRgKHXbbovgH_1bU5kc7pTZHwihLkg=s0)
+Design tokens are used to apply color values. This requires designers to utilize color values linked to tokens. During implementation, a token serves as the color value by pointing to a specific value.
+
+### Full-screen layout
+
+![6 full-screen search color roles in light and dark themes.](https://lh3.googleusercontent.com/GAGCWflTpnmoM0DwwKy1v0DdcEY5uW2zCwZpY8CaR61iuDKk3E7JY7yVPwx3ukkfq4B7qyOQOLInW7c7dRgKHXbbovgH_1bU5kc7pTZHwihLkg=s0)
 
 1. Surface container low
 2. On surface variant
@@ -339,9 +508,9 @@ On Android, predictive back allows the user to swipe left or right on search. Th
 5. On surface variant
 6. On surface
 
-#### Docked layout
+### Docked layout
 
-![6 docked search color roles in light and dark themes](https://lh3.googleusercontent.com/nq53ckQlKsYuKPXvcEYzyrhQ7Fevp-zkK7TzePU0X7GjTIveyJLPIHzZrZ3ejyWOGKASNBS7Ir8_si6O61ubAWXRj8r_zYZNHNNpFK5JLTpGWQ=s0)
+![6 docked search color roles in light and dark themes.](https://lh3.googleusercontent.com/nq53ckQlKsYuKPXvcEYzyrhQ7Fevp-zkK7TzePU0X7GjTIveyJLPIHzZrZ3ejyWOGKASNBS7Ir8_si6O61ubAWXRj8r_zYZNHNNpFK5JLTpGWQ=s0)
 
 1. Surface container high
 2. On surface variant
@@ -350,223 +519,147 @@ On Android, predictive back allows the user to swipe left or right on search. Th
 5. On surface variant
 6. On surface
 
----
+## Tokens
 
-## Layout & Typography Tokens
+Moved to `search.tokens.json`. Query it with `bash scripts/spec.sh tokens search`.
 
-### Search View — Contained (Expressive)
+## Interaction states
 
-| Name                                                   | Token                                                            | Value                        |
-| ------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------- |
-| Search view contained leading margin                   | `md.comp.search-view.contained.leading-margin`                   | 12dp                         |
-| Search view contained trailing margin                  | `md.comp.search-view.contained.trailing-margin`                  | 12dp                         |
-| Search view contained docked bar results gap           | `md.comp.search-view.contained.docked.bar-results.gap`           | 2dp                          |
-| Search view contained docked results shape             | `md.comp.search-view.contained.docked.results.shape`             | `md.sys.shape.corner.medium` |
-| Search view contained docked bar shape                 | `md.comp.search-view.contained.docked.bar.shape`                 | `md.sys.shape.corner.full`   |
-| Search view contained full screen bar container height | `md.comp.search-view.contained.full-screen.bar.container.height` | 56dp                         |
-| Search view contained icon label gap                   | `md.comp.search-view.contained.icon-label.gap`                   | 4dp                          |
+<!-- sources: specs (single-source) -->
 
-### Search View — Divided (Baseline)
+To convey the current condition of an interactive element or component, visual representations called states are employed. Within [focused search](https://m3.material.io/m3/pages/search/guidelines#a9b2df31-8561-4326-82cd-41ed6532b765), each element keeps its particular interaction state. [Read further regarding interaction states](https://m3.material.io/m3/pages/interaction-states/overview)
 
-| Name                                                | Token                                                         | Value                             |
-| --------------------------------------------------- | ------------------------------------------------------------- | --------------------------------- |
-| Search view docked container shape                  | `md.comp.search-view.docked.container.shape`                  | `md.sys.shape.corner.extra-large` |
-| Search view full screen header container height     | `md.comp.search-view.full-screen.header.container.height`     | 72dp                              |
-| Search view docked header container height          | `md.comp.search-view.docked.header.container.height`          | 56dp                              |
-| Search view leading space                           | `md.comp.search-view.leading-space`                           | 16dp                              |
-| Search view trailing space                          | `md.comp.search-view.trailing-space`                          | 16dp                              |
-| Search view leading icon leading icon label space   | `md.comp.search-view.leading-icon.leading-icon-label-space`   | 16dp                              |
-| Search view trailing icon label trailing icon space | `md.comp.search-view.trailing-icon.label-trailing-icon-space` | 16dp                              |
+### Search bar
 
-### Search View — Common
+![4 search bar states in light and dark mode.](https://lh3.googleusercontent.com/YhREfAtX7rK4eHN7NEAdJA3S1VPgesRkPzepAVAMJWT7aA0MSV9dxw8A248GG0PwSTS8FjyLqzorX8U4wiSSaFgvjC3mwqVRAW48XjyvexXNnA=s0)
 
-| Name                                           | Token                                                    | Value                                     |
-| ---------------------------------------------- | -------------------------------------------------------- | ----------------------------------------- |
-| Search view full screen container shape        | `md.comp.search-view.full-screen.container.shape`        | `md.sys.shape.corner.none`                |
-| Search view header supporting text font        | `md.comp.search-view.header.supporting-text.font`        | `md.sys.typescale.body-large.font`        |
-| Search view header supporting text line height | `md.comp.search-view.header.supporting-text.line-height` | `md.sys.typescale.body-large.line-height` |
-| Search view header supporting text size        | `md.comp.search-view.header.supporting-text.size`        | `md.sys.typescale.body-large.size`        |
-| Search view header supporting text weight      | `md.comp.search-view.header.supporting-text.weight`      | `md.sys.typescale.body-large.weight`      |
-| Search view header supporting text tracking    | `md.comp.search-view.header.supporting-text.tracking`    | `md.sys.typescale.body-large.tracking`    |
-| Search view header input text font             | `md.comp.search-view.header.input-text.font`             | `md.sys.typescale.body-large.font`        |
-| Search view header input text line height      | `md.comp.search-view.header.input-text.line-height`      | `md.sys.typescale.body-large.line-height` |
-| Search view header input text size             | `md.comp.search-view.header.input-text.size`             | `md.sys.typescale.body-large.size`        |
-| Search view header input text weight           | `md.comp.search-view.header.input-text.weight`           | `md.sys.typescale.body-large.weight`      |
-| Search view header input text tracking         | `md.comp.search-view.header.input-text.tracking`         | `md.sys.typescale.body-large.tracking`    |
+1. Enabled
+2. Hovered
+3. Focused
+4. Pressed (ripple)
 
-### Search Bar — Contained (Expressive)
+### Search suggestions & results
 
-| Name                                                 | Token                                                          | Value |
-| ---------------------------------------------------- | -------------------------------------------------------------- | ----- |
-| Search bar contained pane leading margin             | `md.comp.search-bar.contained.leading-margin`                  | 24dp  |
-| Search bar contained pane trailing margin            | `md.comp.search-bar.contained.trailing-margin`                 | 24dp  |
-| Search bar contained motion                          | `md.comp.search-bar.contained.motion.spring`                   |       |
-| Search bar contained leading space                   | `md.comp.search-bar.contained.leading-space`                   | 4dp   |
-| Search bar contained trailing space                  | `md.comp.search-bar.contained.trailing-space`                  | 4dp   |
-| Search bar contained no actions leading space        | `md.comp.search-bar.contained.no-actions.leading-space`        | 16dp  |
-| Search bar contained no actions trailing space       | `md.comp.search-bar.contained.no-actions.trailing-space`       | 16dp  |
-| Search bar contained icon label gap                  | `md.comp.search-bar.contained.icon-label.gap`                  | 4dp   |
-| Search bar contained avatar target size              | `md.comp.search-bar.contained.avatar.target-size`              | 48dp  |
-| Search bar contained trailing actions gap            | `md.comp.search-bar.contained.trailing-actions.gap`            | 0     |
-| Search bar contained trailing actions leading space  | `md.comp.search-bar.contained.trailing-actions.leading-space`  | 4dp   |
-| Search bar contained trailing actions trailing space | `md.comp.search-bar.contained.trailing-actions.trailing-space` | 4dp   |
+A container for results and suggestions is part of Search. Initially, this container contains nothing. To insert content, employ the list component.
 
-### Search Bar — Baseline
+![4 search result states in light and dark mode.](https://lh3.googleusercontent.com/r1ddmkgjt_KkZZC-S8XGOaYfxyTvkqH_xLNf6MgWq89lOToWeBm5mEo8Kz2QhMxh3H_FOF_EjatnziEymAHu_ieaLrNcWfVEHkaM3AtgfOvZGQ=s0)
 
-| Name                                               | Token                                                        | Value |
-| -------------------------------------------------- | ------------------------------------------------------------ | ----- |
-| Search bar leading space                           | `md.comp.search-bar.leading-space`                           | 16dp  |
-| Search bar trailing space                          | `md.comp.search-bar.trailing-space`                          | 16dp  |
-| Search bar leading icon leading icon label space   | `md.comp.search-bar.leading-icon.leading-icon-label-space`   | 16dp  |
-| Search bar trailing icon label trailing icon space | `md.comp.search-bar.trailing-icon.label-trailing-icon-space` | 16dp  |
+1. Enabled
+2. Hovered
+3. Focused
+4. Pressed (ripple)
 
-### Search Bar — Common
+## Responsive
 
-| Name                                   | Token                                            | Value                                     |
-| -------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
-| Search bar container height            | `md.comp.search-bar.container.height`            | 56dp                                      |
-| Search bar container shape             | `md.comp.search-bar.container.shape`             | `md.sys.shape.corner.full`                |
-| Search bar avatar size                 | `md.comp.search-bar.avatar.size`                 | 30dp                                      |
-| Search bar avatar shape                | `md.comp.search-bar.avatar.shape`                | `md.sys.shape.corner.full`                |
-| Search bar icon size                   | `md.comp.search-bar.icon.size`                   | 24dp                                      |
-| Search bar supporting text font        | `md.comp.search-bar.supporting-text.font`        | `md.sys.typescale.body-large.font`        |
-| Search bar supporting text line height | `md.comp.search-bar.supporting-text.line-height` | `md.sys.typescale.body-large.line-height` |
-| Search bar supporting text size        | `md.comp.search-bar.supporting-text.size`        | `md.sys.typescale.body-large.size`        |
-| Search bar supporting text weight      | `md.comp.search-bar.supporting-text.weight`      | `md.sys.typescale.body-large.weight`      |
-| Search bar supporting text tracking    | `md.comp.search-bar.supporting-text.tracking`    | `md.sys.typescale.body-large.tracking`    |
-| Search bar input text font             | `md.comp.search-bar.input-text.font`             | `md.sys.typescale.body-large.font`        |
-| Search bar input text line height      | `md.comp.search-bar.input-text.line-height`      | `md.sys.typescale.body-large.line-height` |
-| Search bar input text size             | `md.comp.search-bar.input-text.size`             | `md.sys.typescale.body-large.size`        |
-| Search bar input text weight           | `md.comp.search-bar.input-text.weight`           | `md.sys.typescale.body-large.weight`      |
-| Search bar input text tracking         | `md.comp.search-bar.input-text.tracking`         | `md.sys.typescale.body-large.tracking`    |
+<!-- sources: guidelines (single-source) -->
 
----
+The placement and orientation of the search bar must adjust based on the layout, remaining near the content being searched. Typically, a search bar ought to:
 
-## Interaction States
+- Remain within the pane while adjusting its width
+- As the parent container changes size, inner components stay fixed to the right and left
 
-### Search Bar
+[Further details regarding layout application](https://m3.material.io/m3/pages/layout-overview/)
 
-![4 search bar states in light and dark mode](https://lh3.googleusercontent.com/YhREfAtX7rK4eHN7NEAdJA3S1VPgesRkPzepAVAMJWT7aA0MSV9dxw8A248GG0PwSTS8FjyLqzorX8U4wiSSaFgvjC3mwqVRAW48XjyvexXNnA=s0)
+[Video: Keep the search bar close to the content a person can search](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnplfk-GM3%20-%20Search%20Bar%20-%20Guidelines%2024%20-%20v01.mp4?alt=media)
 
-| #   | State   | Visual Changes                                    |
-| --- | ------- | ------------------------------------------------- |
-| 1   | Enabled | Default appearance, surface container high        |
-| 2   | Hovered | State layer overlay (on-surface at hover opacity) |
-| 3   | Focused | Focus indicator ring (secondary color)            |
-| 4   | Pressed | Ripple (on-surface at pressed opacity)            |
+### Focused search
 
-### Search Suggestions & Results
+Search may toggle between displaying results or suggestions while focused in a:
 
-Individual list items maintain their own interaction states when search is focused.
+- **Docked layout** : Ideal when windows are expanded or medium
+- **Full-screen layout** : Standard for compact breakpoints
 
-![4 search result states in light and dark mode](https://lh3.googleusercontent.com/r1ddmkgjt_KkZZC-S8XGOaYfxyTvkqH_xLNf6MgWq89lOToWeBm5mEo8Kz2QhMxh3H_FOF_EjatnziEymAHu_ieaLrNcWfVEHkaM3AtgfOvZGQ=s0)
+[Further details regarding search layouts](https://m3.material.io/m3/pages/search/specs#fc12e839-f356-4f48-9bd5-0ed210565bfe)
 
-| #   | State   | Visual Changes               |
-| --- | ------- | ---------------------------- |
-| 1   | Enabled | Default list item appearance |
-| 2   | Hovered | State layer on list item     |
-| 3   | Focused | Focus indicator on list item |
-| 4   | Pressed | Ripple on list item          |
+![Search suggestions in docked and full screen layouts.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnv4wh-25.png?alt=media)
 
----
+1. Large screens utilize a docked layout
+2. Compact screens use a full-screen layout by default
 
-## Responsive / Adaptive Design
+When windows expand to larger breakpoints, search results or suggestions must transition from a full-screen layout to a docked one.
 
-The search bar position and alignment should scale with the layout and stay close to the searchable content:
-
-- The bar stays within its pane and scales in width accordingly
-- Internal elements anchor to left and right as the parent container scales
-
-When focused, search should adapt between layouts:
-
-- **Compact windows** → full-screen layout (default)
-- **Medium and expanded windows** → docked layout
-
-![Docked and full-screen layouts at different sizes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfnv4wh-25.png?alt=media&token=2b99ff8b-9274-46e4-a6a9-ea64d7b4110c=s0)
-
-1. Docked layout on a large screen
-2. Full-screen layout on a compact screen
-
----
+[Video: Search suggestions and results should adapt to fit different window sizes](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlfo0cyf-GM3%20-%20Search%20Bar%20-%20Guidelines%2026%20-%20v02.mp4?alt=media)
 
 ## Accessibility
 
-### Autosuggest
+<!-- sources: accessibility (single-source) -->
 
-When search suggestions or results appear, the screen reader must announce the change so users know list items are available for selection.
+### Use cases
 
-![Autocomplete results for accessibility](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrjdxa-01.png?alt=media&token=aa3e6409-1ddc-4c1e-abf3-fd8b8feeb81f=s0)
+Assistive technology must enable users to:
 
-### Initial Focus
+- Go to a search bar and set focus
+- See the persistent label or hinted search text
+- Type text to perform a search
+- Engage with results and a list of search suggestions
+- Remove the entered text
 
-Focus should land on the first interactive element:
+### Interaction & style
 
-- If a **leading icon button** is present, focus lands there
-- If no leading icon, focus lands on the **text field**
+#### Autosuggest
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrkpb6-02.png?alt=media&token=7d04e34b-36b3-4858-a352-2e88a041d2c1=s0" /><br/>Focus on leading icon</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrl9ca-03.png?alt=media&token=28bc66bb-b098-4ef9-9065-b84a54a72406=s0" /><br/>Focus on text field (no leading icon)</td>
-</tr></table>
+The screen reader needs to notify users when results and search suggestions show up. This informs them that they can now select items from the list.
 
-### Keyboard Navigation
+![Hinted search text and autocomplete results on a mobile screen.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrjdxa-01.png?alt=media)
 
-| Keys              | Action                                   |
-| ----------------- | ---------------------------------------- |
-| Tab / Shift + Tab | Navigate between interactive elements    |
-| Space / Enter     | Activate the search text field for input |
-| Arrow keys        | Navigate between search result items     |
+Screen readers must notify users about Autocomplete results
 
-### Labeling
+### Initial focus
 
-- The **hinted search text** should be used as the accessibility label for the search bar
-- Input field role:
-  - **Android**: Text field
-  - **iOS**: Search field
-- Leading and trailing icon buttons should follow [icon button accessibility guidance](https://m3.material.io/components/icon-buttons/accessibility)
-- Suggestions and results use the list component; screen readers automatically announce them as a list — follow [list accessibility guidelines](https://m3.material.io/components/lists/accessibility)
+The first interactive element receives focus first. Frequently, this is a text field or a leading icon button. A leading icon button typically triggers a navigation component or starts a search immediately.
 
-![Search bar with accessibility label and role](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrql4p-04.png?alt=media&token=4f1e2151-e990-4df2-8c46-96bdefa77b75=s0)
+![Search bar with a focused leading icon. ](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrkpb6-02.png?alt=media)
 
-![Icon labels for leading and trailing elements](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrt6xt-05.png?alt=media&token=9676908b-e093-44a0-b913-00b638bd7e7f=s0)
+A leading icon may receive the first focus
 
-![Search results using list component](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrwf25-06.png?alt=media&token=ca00ca47-b6c1-4848-9842-9d89485e98b7=s0)
+![Search bar with no leading icon. The text field is focused.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrl9ca-03.png?alt=media)
 
-### Density
+The text field receives focus when a leading icon is absent
 
-All interactive elements must meet the minimum 48dp touch target size.
+### Keyboard navigation
 
----
+| Keys               | Actions                                      |
+| ------------------ | -------------------------------------------- |
+| Tab or Shift + Tab | Move through elements that are interactive   |
+| Space or Enter     | Enable the search text field to allow typing |
+| Arrows             | Move through the list of search results      |
 
-## M2 → M3 Differences
+### Labeling elements
 
-- **Color**: New color mappings with dynamic color support
-- **Elevation**: Lower elevation, no shadow by default
-- **Name**: "Open search bar" (M2) → "Search" (M3), with two sub-components: search bar and search view
-- **Shape**: Square containers (M2) → rounded pill shape (M3)
+For the accessibility label of the search bar, employ the hinted search text. The input field requires this role:
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb1gn7s-04.png?alt=media&token=dc445e20-469e-40b2-9175-8d198effc998=s0" /><br/><b>M2:</b> Square, elevated search bars</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb1hcrs-05.png?alt=media&token=ae55f13c-75fb-4b39-bc09-f503ea5b156a=s0" /><br/><b>M3:</b> Rounded, tonal surface, dynamic color</td>
-</tr></table>
+- Android: **Text field**
+- iOS: **Search field**
 
-### M3 Expressive Update (February 2025)
+![Search bar with “Label: Search messages” and “Role: Text field”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrql4p-04.png?alt=media)
 
-- **Naming**: Search bar and search view are now collectively called "search"
-- **Styles**: Contained (recommended) and divided configurations
-- **Gaps**: Results can be separated into groups using gaps
-- **Motion**: Search bar grows wider when focused (expressive spring animation)
-- **Trailing icons**: More flexibility for trailing icon arrangements
+Ensure the hinted search text is identical to the accessibility label
 
-## Availability & Resources
+Follow the [accessibility guidance](https://m3.material.io/m3/pages/icon-buttons/accessibility) when providing labels for trailing and leading icon buttons.
 
-| Type           | Resource                    | Status      |
-| -------------- | --------------------------- | ----------- |
-| Design         | Figma Design Kit            | Available   |
-| Implementation | MDC-Android                 | Available   |
-|                | MDC-Android Expressive      | Unavailable |
-|                | Flutter                     | Available   |
-|                | Jetpack Compose             | Available   |
-|                | Jetpack Compose: Expressive | Available   |
-|                | Web                         | Unavailable |
-|                | Web: Expressive             | Unavailable |
+![A search bar with accessibility labels for its leading icon button and trailing avatar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrt6xt-05.png?alt=media)
+
+Apply labels to icon buttons
+
+The list component is utilized for results and search suggestions. These results are identified as a list by screen readers. Adhere to the [list accessibility guidelines](https://m3.material.io/m3/pages/lists/accessibility) when creating accessibility labels.
+
+![A search bar on mobile, showing search results in a list.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlgrwf25-06.png?alt=media)
+
+Lists are utilized to generate results and suggestions for Search
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+- Color: Dynamic color support and updated color mappings
+- Elevation: Default settings feature no shadow and reduced elevation
+- Name: The open search bar was previously called Search
+- Variants: Search components have two official versions: search view and search bar
+
+![M2 open search bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb1gn7s-04.png?alt=media)
+
+Search bars in M2 featured square shapes and elevation
+
+![M3 search bar.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlb1hcrs-05.png?alt=media)
+
+Dynamic color is supported by M3 search bars, which feature a tonal surface and rounded edges

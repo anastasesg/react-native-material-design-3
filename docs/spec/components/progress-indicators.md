@@ -1,325 +1,424 @@
-# Progress Indicators — M3 Component Reference
-
-> Progress indicators communicate the status of an ongoing process, such as loading, submitting, or saving.
-
-Sources: [Overview](https://m3.material.io/components/progress-indicators/overview) · [Specs](https://m3.material.io/components/progress-indicators/specs) · [Guidelines](https://m3.material.io/components/progress-indicators/guidelines) · [Accessibility](https://m3.material.io/components/progress-indicators/accessibility)
-
 ---
+name: progress-indicators
+category: components
+stage: composed
+prose: rewritten in new words by a local model; the rewrites are in progress-indicators.rewrites.json
+sources:
+  - page: components/progress-indicators/overview.md
+    url: https://m3.material.io/components/progress-indicators/overview
+    lastmod: 2026-07-29
+  - page: components/progress-indicators/guidelines.md
+    url: https://m3.material.io/components/progress-indicators/guidelines
+    lastmod: 2026-07-29
+  - page: components/progress-indicators/specs.md
+    url: https://m3.material.io/components/progress-indicators/specs
+    lastmod: 2026-07-29
+  - page: components/progress-indicators/accessibility.md
+    url: https://m3.material.io/components/progress-indicators/accessibility
+    lastmod: 2026-07-29
+---
+
+# Progress indicators
+
+Sources: [Overview](https://m3.material.io/components/progress-indicators/overview) · [Guidelines](https://m3.material.io/components/progress-indicators/guidelines) · [Specs](https://m3.material.io/components/progress-indicators/specs) · [Accessibility](https://m3.material.io/components/progress-indicators/accessibility)
+
+Contents:
+
+- Overview
+- Availability & resources
+- M3 Expressive update
+- Previous updates
+- Variants
+- Anatomy
+- Usage
+- Configurations
+- Placement
+- Measurements
+- Color
+- Tokens
+- Responsive
+- Accessibility
+- M2 to M3 differences
+- Deprecated tokens
+
+## Overview
+
+<!-- sources: overview, guidelines, specs, accessibility (multi-source) -->
+
+Real time status of a process is displayed by Progress indicators
+
+- Available in circular and linear styles
+- Maintain consistent settings across every occurrence of a single process (such as loading)
+- Movement is used to draw the eye
+- For scenarios needing more expressiveness, a wave can be added to the active track
+
+![8 progress indicators configured to show different thickness and shape.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmleotj2q-01.png?alt=media)
+
+Shape and thickness visual settings are available for circular and linear progress indicators
+
+[Video: Progress indicators communicate the status of an ongoing process](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm37ri5xn-Progress-Indicator-A_1.mp4?alt=media)
+
+## Availability & resources
+
+<!-- sources: overview (single-source) -->
+
+| Type | Resource | Status |
+| --- | --- | --- |
+| Design | [Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
+| Implementation | [Flutter](https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html) | Available |
+|  | [Jetpack Compose](https://developer.android.com/develop/ui/compose/components/progress) | Available |
+|  | [Jetpack Compose: Expressive](<https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#LinearWavyProgressIndicator(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.drawscope.Stroke,androidx.compose.ui.graphics.drawscope.Stroke,androidx.compose.ui.unit.Dp,kotlin.Float,androidx.compose.ui.unit.Dp,androidx.compose.ui.unit.Dp)>) | Available |
+|  | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/components/ProgressIndicator.md) | Available |
+|  | [Android Views (MDC-Android): Expressive](https://github.com/material-components/material-components-android/blob/master/docs/components/ProgressIndicator.md) | Available |
+|  | [Web](https://github.com/material-components/material-web/blob/main/docs/components/progress.md) | Available |
+|  | Web: Expressive | Unavailable |
+
+## M3 Expressive update
+
+<!-- sources: overview (single-source) -->
+
+**Aug 2024**
+
+You can adjust the wavy shape and height of progress indicators. Select the appearance most suitable for your product. [Further details about M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+
+- Track height: Configurable
+- Shape: Wavy
+
+[Video: Progress indicators have a new rounded, colorful style, and more configurations to choose from, including a wavy shape and variable track height](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qvxgu6-Progress-Indicator-Overview.mp4?alt=media)
+
+## Previous updates
+
+<!-- sources: overview (single-source) -->
+
+**Dec 2023: Non-text contrast (NTC)**
+
+- Anatomy: To boost accessibility, an end stop indicator was included
+- Contrast: The active indicator and track now have more contrast for better progress visibility
+- Motion: Updated motion behavior
+- Shape: Corners are rounded
+
+![GM3 linear and circular progress indicators](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmleov4bo-03.png?alt=media)
+
+A fresh, vibrant, and rounded look is used for Progress indicators
 
 ## Variants
 
+<!-- sources: specs (single-source) -->
+
 ![2 variant of progress indicators.](https://lh3.googleusercontent.com/fLmSSW0vCAz72TSdfqeo9FQY5YlgLT7ktKAZkxs-FEetsANoory1UPDxRd3-jESQSkUeq6xuwEtp1NcR52Mih2QQQiprYecoJ-XI0SDBaL1T=s0)
 
-1. **Linear** — a horizontal bar that fills from leading to trailing edge. Best placed along the edge of a container.
-2. **Circular** — a ring that fills from 0° to 360°. Best centered within the loading element.
+1. Linear progress indicator
+2. Circular progress indicator
 
-Use the same variant consistently for the same type of process throughout the product.
-
-| Variant  | M3        | M3 Expressive |
-| -------- | --------- | ------------- |
-| Linear   | Available | Available     |
-| Circular | Available | Available     |
-
----
+| Variant                     | M3        | M3 Expressive |
+| --------------------------- | --------- | ------------- |
+| Linear progress indicator   | Available | Available     |
+| Circular progress indicator | Available | Available     |
 
 ## Anatomy
 
+<!-- sources: guidelines, specs (multi-source) -->
+
+[Video: 1. Active indicator 2. Track 3. Stop indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw333o-Progress-Indicator-H.mp4?alt=media)
+
+### Active indicator
+
+Current advancement is displayed by the active indicator.
+
+For indeterminate processes, the indicator expands and contracts across the track in a cycle.
+
+[Video: Linear indicators animate from the leading to the trailing edge along the track. Circular indicators animate from the top of the track, clockwise by default.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw3uto-Progress-Indicator-I.mp4?alt=media)
+
+Once progress starts, the active indicator is shown. When space is tight at low percentages, use a dot so users can tell that progress is happening.
+
+![A linear and circular progress indicator at 1% progress, where the active indicator has only just appeared.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep6b3j-12.png?alt=media)
+
+A dot represents the active indicator at the start of progress
+
+You can choose between **flat** and **wavy** for the active indicator's shape. Select the one that aligns most with the tone of your product.
+
+When a style that is more expressive is suitable, the wavy shape is ideal for making extended processes seem less static.
+
+The total height of the component is modified when the wavy shape is applied. This wavy shape might be less apparent at extremely small sizes.
+
+[Video: Wavy linear indicators increase the height of the overall container](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw4l6g-Progress-Indicator-J.mp4?alt=media)
+
+### Stop indicator
+
+To satisfy accessibility requirements for Material, a 4dp circle serves as the stop indicator, signifying where a linear determinate progress indicator finishes.
+
+Circular progress indicators or those that are indeterminate do not utilize it.
+
+You must include the stop indicator when the container or the surface it sits on has a contrast ratio under 3:1 relative to the track.
+
+![A primary colored horizontal  line fills a contrasting line from left to right.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep7pxt-16.png?alt=media)
+
+✓ **Do:** If a container has low contrast, include a stop indicator when you put a progress indicator there.
+
+![An invisible circular track fills with color from 0 to 360 degrees.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep87pn-17.png?alt=media)
+
+exclamation Caution Ensure a visual contrast of no less than 3:1 against nearby surfaces before deleting the end stop indicator
+
 ![3 elements of a progress indicator.](https://lh3.googleusercontent.com/d1mWcS4gytQf_XcgwvUqsNTf47P5BT9PUo-Ivi-7Ld1_Vc_HAtLGPARxwbqUcN7gdc-JH4iXM0nRH1374g23CnABP7i8eP9CnGq6UNpAnJ4=s0)
 
-1. **Active indicator** — shows how much progress has been made. For indeterminate processes, it grows and shrinks along the track repeatedly. Linear indicators animate from leading to trailing edge; circular indicators animate clockwise from the top.
-2. **Track** — the background rail that the active indicator moves along.
-3. **Stop indicator** — a 4dp circle marking the end of a linear determinate progress indicator (for accessibility). Not used for indeterminate or circular indicators.
+1. Active indicator
+2. Track
+3. Stop indicator
 
-At low percentages where space is limited, the active indicator appears as a dot to signal that progress is underway.
+## Usage
 
-![A linear and circular progress indicator at 1% progress, where the active indicator has only just appeared.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep6b3j-12.png?alt=media&token=8aa71e47-95c1-48b7-9949-1b12b43093f6=s0)
+<!-- sources: guidelines (single-source) -->
 
----
+To display the current state of active operations, like updating data, sending a form, or starting an app, employ progress indicators.
+
+Employ one progress indicator for the whole group if several items are loading. Avoid placing progress indicators on each individual activity.
+
+[Video: check Do Indicate overall progress of a group of items](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0h3mssg-Progress-Indicator-B.mp4?alt=media)
+
+[Video: close Don’t Don’t show the progress of each activity in a group](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0h3n5x5-Progress-Indicator-C.mp4?alt=media)
+
+Select a progress indicator or loading one based on the type of operation and how long the user should expect to wait.
+
+When a delay is excessive, think about letting users leave the current screen until the operation concludes.
+
+| Expected wait time           | Recommendation     |
+| ---------------------------- | ------------------ |
+| Instant (under 200ms)        | No indicator       |
+| Short (between 200ms and 5s) | Loading indicator  |
+| Long (Over 5s)               | Progress indicator |
+
+[Video: Instant (under 200ms): Display the content immediately](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0h3nu79-Progress_Indicator-C.mp4?alt=media)
+
+[Video: Short (between 200ms and 5s): Use a loading indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0h3o5um-Progress_Indicator-D.mp4?alt=media)
+
+[Video: Long (over 5s): Use a progress indicator](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm37rcxcs-Loading-Indicator-E_2.mp4?alt=media)
+
+Progress indicators come in two variants:
+
+1. Linear
+2. Circular
+
+**Linear** indicators work most effectively if they are positioned along a container's border.
+
+**Circular** indicators work most effectively if placed centrally within a component.
+
+Maintain a consistent progress indicator variant for any single process across the entire product. If a circular indicator is employed for refreshing in one area, that same circular style must be used throughout.
+
+![1. A primary colored horizontal line fills a contrasting track from left to right. 2. A circle appears from 0 to 360 degrees.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep5ivu-07.png?alt=media)
+
+1. Linear indicator
+2. Circular indicator
+
+Depending on the duration of the tracked progress, progress indicators function in various ways:
+
+- **Determinate** : Wait duration and progress are identified
+- **Indeterminate** : Progress and wait duration are unidentified
+
+A **determinate** indicator needs to precisely reflect the advancement of the process it tracks.
+
+When the duration of a task is not specified, employ **indeterminate** indicators to signal that it is in progress.
+
+[Video: 1. Determinate progress indicators fill from 0% to 100% 2. Indeterminate progress indicators move along a fixed track, growing and shrinking in size](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw0hzu-Progress-Indicator-G.mp4?alt=media)
+
+A progress indicator must shift from **indeterminate** to **determinate** as additional data regarding a process is acquired.
+
+[Video: A linear progress indicator changes from indeterminate to determinate while loading a screen](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw2h3o-Progress-Indicator-K.mp4?alt=media)
 
 ## Configurations
 
+<!-- sources: specs (single-source) -->
+
 ![4 configurations of the linear determinate progress indicator.](https://lh3.googleusercontent.com/Cf6AdPUEQffL-k5D1on9M3H1oyAGh20uJyfa7sbOwip6oRPvmqv7u2MSLKrH70PpyL0bCJdy2fGRNg_13JG9imoQdIMm8935YUMQXQxATKeocA=s0)
 
-### Behavior: Determinate vs. Indeterminate
+1. Functionality: indeterminate and determinate
+2. Width: variable and default (4dp)
+3. Form: wavy and flat
 
-- **Determinate** — used when progress and wait time are known. The indicator must accurately represent actual progress (0%→100%).
-- **Indeterminate** — used when the wait time is unknown. The indicator loops continuously.
-- As more information becomes available, an indicator should transition from indeterminate to determinate.
-
-### Shape: Flat vs. Wavy (M3 Expressive)
-
-The active indicator has two shapes:
-
-- **Flat** (default) — standard straight-line or arc appearance.
-- **Wavy** (M3 Expressive) — an undulating wave along the track. Makes long processes feel less static. The overall container height increases when wavy. At very small sizes, the wave may not be visible, so prefer flat.
-
-### Track Thickness
-
-- **Fixed (4dp)** — available in both M3 and M3 Expressive.
-- **Configurable** — M3 Expressive only, allowing custom thickness.
-
-| Category        | Configuration                        | M3        | M3 Expressive |
-| --------------- | ------------------------------------ | --------- | ------------- |
-| Behavior        | Determinate (default), Indeterminate | Available | Available     |
-| Track thickness | Fixed (4dp)                          | Available | Available     |
-|                 | Configurable                         | --        | Available     |
-| Shape           | Flat (default)                       | Available | Available     |
-|                 | Wavy                                 | --        | Available     |
-
----
-
-## Usage & When to Use
-
-Select the appropriate indicator based on expected wait time:
-
-| Expected wait time           | Recommendation                             |
-| ---------------------------- | ------------------------------------------ |
-| Instant (under 200ms)        | No indicator — display content immediately |
-| Short (between 200ms and 5s) | Loading indicator                          |
-| Long (over 5s)               | Progress indicator                         |
-
-For very long waits, consider allowing people to navigate away while the process finishes.
-
-### Grouping
-
-When multiple items load together, use a single progress indicator for the entire group rather than individual indicators per item.
-
-### Stop Indicator Guidance
-
-The stop indicator is required on linear determinate indicators when the track has less than 3:1 contrast with its container or the surface behind it. It can be omitted only when the track edge is clearly visible against all surrounding surfaces.
-
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep7pxt-16.png?alt=media&token=9f8c2fcb-6249-4ff4-bd3c-d8ee67658bf7=s0" /><br/><b>Do:</b> Include a stop indicator when the track sits in a low-contrast container.</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep87pn-17.png?alt=media&token=c35ef411-e39f-4bc4-abe8-f4372b570d19=s0" /><br/><b>Caution:</b> Only remove the stop indicator if the track provides at least 3:1 visual contrast with all surrounding surfaces.</td>
-</tr></table>
-
----
+| Category | Configuration | M3 | M3 Expressive |
+| --- | --- | --- | --- |
+| Behavior | Determinate (default), Indeterminate | Available | Available |
+| Track thickness | Fixed (4dp) | Available | Available |
+|  | Configurable | -- | Available |
+| Shape | Flat (default) | Available | Available |
+|  | Wavy | -- | Available |
 
 ## Placement
 
-### Linear indicators
+<!-- sources: guidelines (single-source) -->
 
-- Place along the edge of the container that is loading. If the container shape changes, place on the animating edge.
-- Can also be placed in the center of a container.
-- Use a single indicator at the top of a page to represent the entire page loading. Don't add per-element indicators unless they load independently.
+Position a linear progress indicator at the border of a loading container. Put it on the animating edge should the container's shape shift. Alternatively, it may be centered within a container.
 
-### Circular indicators
+To display the overall group's status, place one progress indicator at the page's top. Avoid including them for each item, except when they function separately.
 
-- Center directly on the container or page that is loading.
-- When loading more items, place in the empty space where new content will appear — don't overlap existing content.
+[Video: When at the top of a screen, a progress indicator shows that all of the page content is loading](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw57zf-Progress-Indicator-L.mp4?alt=media)
+
+[Video: When attached to a card, a progress indicator shows that just the card content is loading](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw6vq0-Progress-Indicator-M.mp4?alt=media)
+
+[Video: A progress indicator on the expanding edge of a card shows that the edge may expand to show the loaded content](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm37rivp2-Progress-Indicator-N_1.mp4?alt=media)
+
+Place Circular progress indicators right in the middle of the page or container currently loading, like a card or button.
+
+Position the circular progress indicator within the vacant area designated for incoming content when fetching additional items for a page, rather than covering current elements.
+
+Alternatively, employ a loading indicator if the material loads quickly.
+
+[Video: A circular progress indicator can show that the page is loading](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw7zgb-Progress-Indicator-O.mp4?alt=media)
+
+[Video: A circular progress indicator can show where new items will appear on a page. A loading indicator also works well in this space.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw8fla-Progress-Indicator-P.mp4?alt=media)
 
 ### Progress indicators in buttons
 
-A circular indicator can be placed inside a button to show the button's action is in progress.
+To signal that a button's operation is ongoing, you can put a circular indicator inside it.
 
-- In very small buttons, use the flat shape (wavy is not visible at small sizes).
-- For 3:1 contrast, set the active indicator color to match the button's icon or label text, and remove the track.
+For buttons of a very small size, employ the flat shape because the wavy shape is less apparent.
 
----
+Modify the active indicator color to match the button's label text or icon, and delete the track, so that a 3:1 contrast ratio is at least maintained.
+
+[Video: check Do Use circular indicators for short, indeterminate activities under 5 seconds](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qwbhkm-Progress-Indicator-Q.mp4?alt=media)
+
+[Video: close Don’t Avoid applying progress indicators to every button in a list](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qwbvqt-Progress-Indicator-R.mp4?alt=media)
 
 ## Measurements
 
-### Wave dimensions
+<!-- sources: specs (single-source) -->
 
-Wavy indicators use **amplitude** (center of resting position to center of peak) and **wavelength** (distance between two adjacent peaks) to determine the wave shape. The height is the overall container height.
+To define the wave's form, wavy indicators rely on **wavelength** and **amplitude**. The total height of the container represents the height.
 
 ![Definitions of wave measurements for height and amplitude.](https://lh3.googleusercontent.com/Aii3LLGqfr5jLHSdMLKx4rMUceBixyyXu77IqvYcUoMGwV8MxqqZgcB0XU6nx7GpVeU7_sqdq6ScJE4eic6v4dP1Abaq4TtF3MSZNxB2HifI=s0)
 
+The distance between the peak's center and the resting position's center is what Amplitude calculates
+
 ![Definitions of wave measurements for wavelength.](https://lh3.googleusercontent.com/hYbEOpy3GfIuFxLUfMLU_r3VijC9KNldOlFhXM3oEYputn_p6YvzArLiC3dZWgzuuzVOfrsX2LUhP6BQP57NF_RD265PRui1VtLzxURvCDzMOg=s0)
 
-### Linear progress indicator
+The gap separating two neighboring peaks is what wavelength calculates
 
 ![Linear progress indicator measurements.](https://lh3.googleusercontent.com/M-64WwKIqgmV6lWqTh7Ar7vJuUsvjqLTnOJcMLrFPbW4nxRmYITD4GbXXEGCjwK2eJLUBGlfD1rtb86saREi68enxN3Galq9ZUPa-pgFIm-QlA=s0)
 
-**Linear — baseline**
-
-| Attribute                                | Value |
-| ---------------------------------------- | ----- |
-| Overall height                           | 4dp   |
-| Overall height (with wave)               | 10dp  |
-| Active indicator thickness               | 4dp   |
-| Track thickness                          | 4dp   |
-| Stop indicator size                      | 4dp   |
-| Space between track and active indicator | 4dp   |
-| Stop indicator trailing space            | 0     |
-| Wave amplitude                           | 3dp   |
-| Wave wavelength                          | 40dp  |
-| Indeterminate wave wavelength            | 20dp  |
-
-**[Deprecated] Linear — thick**
-
-| Attribute                                | Value |
-| ---------------------------------------- | ----- |
-| Overall height                           | 8dp   |
-| Overall height (with wave)               | 14dp  |
-| Active indicator thickness               | 8dp   |
-| Track thickness                          | 8dp   |
-| Stop indicator size                      | 4dp   |
-| Space between track and active indicator | 4dp   |
-| Stop indicator trailing space            | 2dp   |
-
-### Circular progress indicator
+Dimensions for linear progress indicators. To help creators modify the standard style for specific needs, thicker options are included as example measurements.
 
 ![Circular progress indicator measurements.](https://lh3.googleusercontent.com/8oX70XRFeRqxFH1vBkx8z4hy6nKrvShQvQsQuR8emIWoXRKU8OWnK5pdFx-Q8ZwF0d4w8qDLi5NqPYAqxekWoHy9ytjz-lz7Leo9TFNlWU8s=s0)
 
-**Circular — baseline**
-
-| Attribute                                | Value |
-| ---------------------------------------- | ----- |
-| Overall size                             | 40dp  |
-| Overall size (with wave)                 | 48dp  |
-| Active indicator thickness               | 4dp   |
-| Track thickness                          | 4dp   |
-| Space between track and active indicator | 4dp   |
-| Wave amplitude                           | 1.6dp |
-| Wave wavelength                          | 15dp  |
-
-**[Deprecated] Circular — thick**
-
-| Attribute                                | Value |
-| ---------------------------------------- | ----- |
-| Overall size                             | 52dp  |
-| Active indicator thickness               | 8dp   |
-| Track thickness                          | 8dp   |
-| Space between track and active indicator | 4dp   |
-
-### Inset
+Dimensions for circular progress indicators. To help creators modify the standard style for specific needs, thicker options are included as example measurements.
 
 ![4dp padding on the left and right of the linear progress indicator.](https://lh3.googleusercontent.com/6_sdBcuvKe2j9XDUC70bzaxi8QsZW1507V6pQ9ZQstst3B_Y8w26_5Yuz504uIxL_GcrMfNhJFvNiQotKPPEPlRgCczoR5ys0e8wM7Lv6L19=s0)
 
-The linear progress indicator is inset 4dp from the edges of its container (minimum padding, can be increased).
+A 4dp gap separates the linear progress indicator and the screen boundary.
 
----
+## Color
 
-## Color Tokens
+<!-- sources: specs (single-source) -->
 
 ![2 color roles of a linear progress indicator in light and dark themes: the active indicator and stop indicator are primary and the track is secondary container.](https://lh3.googleusercontent.com/CrzKce-9x2GrD2SOdyYCmDhdK37XcZoiMv9mT6N0NjUybL1GwXLN52_LbXb1AKfzmLUna1jMew5x0skKpMBEHrBJ82d-tJRr5DvoaUeR_J4=s0)
 
-### Common tokens (shared by linear and circular)
+1. Primary
+2. Secondary container
 
-**Color**
+## Tokens
 
-| Element          | Token                                               | Value                              |
-| ---------------- | --------------------------------------------------- | ---------------------------------- |
-| Active indicator | `md.comp.progress-indicator.active-indicator.color` | `md.sys.color.primary`             |
-| Track            | `md.comp.progress-indicator.track.color`            | `md.sys.color.secondary-container` |
-| Stop indicator   | `md.comp.progress-indicator.stop-indicator.color`   | `md.sys.color.primary`             |
+Moved to `progress-indicators.tokens.json`. Query it with `bash scripts/spec.sh tokens progress-indicators`.
 
-**Shape**
+## Responsive
 
-| Element          | Token                                               | Value                      |
-| ---------------- | --------------------------------------------------- | -------------------------- |
-| Active indicator | `md.comp.progress-indicator.active-indicator.shape` | `md.sys.shape.corner.full` |
-| Track            | `md.comp.progress-indicator.track.shape`            | `md.sys.shape.corner.full` |
-| Stop indicator   | `md.comp.progress-indicator.stop-indicator.shape`   | `md.sys.shape.corner.full` |
-
-### [Deprecated] Baseline tokens — Circular
-
-**Active indicator**
-
-| Element                               | Token                                                                         | Value                             |
-| ------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
-| Size                                  | `md.comp.circular-progress-indicator.size`                                    | 48dp                              |
-| Width                                 | `md.comp.circular-progress-indicator.active-indicator.width`                  | 4dp                               |
-| Shape                                 | `md.comp.circular-progress-indicator.active-indicator.shape`                  | `md.sys.shape.corner.none`        |
-| Color                                 | `md.comp.circular-progress-indicator.active-indicator.color`                  | `md.sys.color.primary`            |
-| Four-color active indicator — color 1 | `md.comp.circular-progress-indicator.four-color.active-indicator.one.color`   | `md.sys.color.primary`            |
-| Four-color active indicator — color 2 | `md.comp.circular-progress-indicator.four-color.active-indicator.two.color`   | `md.sys.color.primary-container`  |
-| Four-color active indicator — color 3 | `md.comp.circular-progress-indicator.four-color.active-indicator.three.color` | `md.sys.color.tertiary`           |
-| Four-color active indicator — color 4 | `md.comp.circular-progress-indicator.four-color.active-indicator.four.color`  | `md.sys.color.tertiary-container` |
-
-### [Deprecated] Baseline tokens — Linear
-
-**Track**
-
-| Element      | Token                                            | Value                                    |
-| ------------ | ------------------------------------------------ | ---------------------------------------- |
-| Track height | `md.comp.linear-progress-indicator.track.height` | 4dp                                      |
-| Track shape  | `md.comp.linear-progress-indicator.track.shape`  | `md.sys.shape.corner.none`               |
-| Track color  | `md.comp.linear-progress-indicator.track.color`  | `md.sys.color.surface-container-highest` |
-
-**Active indicator**
-
-| Element                               | Token                                                                       | Value                             |
-| ------------------------------------- | --------------------------------------------------------------------------- | --------------------------------- |
-| Height                                | `md.comp.linear-progress-indicator.active-indicator.height`                 | 4dp                               |
-| Shape                                 | `md.comp.linear-progress-indicator.active-indicator.shape`                  | `md.sys.shape.corner.none`        |
-| Color                                 | `md.comp.linear-progress-indicator.active-indicator.color`                  | `md.sys.color.primary`            |
-| Four-color active indicator — color 1 | `md.comp.linear-progress-indicator.four-color.active-indicator.one.color`   | `md.sys.color.primary`            |
-| Four-color active indicator — color 2 | `md.comp.linear-progress-indicator.four-color.active-indicator.two.color`   | `md.sys.color.primary-container`  |
-| Four-color active indicator — color 3 | `md.comp.linear-progress-indicator.four-color.active-indicator.three.color` | `md.sys.color.tertiary`           |
-| Four-color active indicator — color 4 | `md.comp.linear-progress-indicator.four-color.active-indicator.four.color`  | `md.sys.color.tertiary-container` |
-
----
-
-## Responsive / Adaptive Design
+<!-- sources: guidelines (single-source) -->
 
 ### Right-to-left languages
 
-Linear progress indicators should be mirrored horizontally for RTL languages. Circular indicators do not need to be mirrored.
+For products that employ right-to-left (RTL) languages, Linear progress indicators need to be mirrored horizontally.
 
-![Mirrored right-to-left progress indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep96rs-25.png?alt=media&token=75581f65-e1d4-4ac1-99a3-e8c371691127=s0)
+Mirroring is not required for Circular progress indicators.
+
+![Mirrored right-to-left progress indicator.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep96rs-25.png?alt=media)
+
+In languages that are right-to-left (RTL), linear progress indicators are capable of moving from right to left.
 
 ### Large screens
 
-- **Circular** indicators have flexible sizing from 24dp to 240dp depending on placement and window size. Reserve very large indicators for desktop-scale windows. The waveform should scale proportionally so it looks consistent across sizes.
+The dimensions of Circular progress indicators are adaptable. Based on the breakpoint and where they are placed, they may vary between 24dp and 240dp. Do not go beyond these minimum and maximum limits.
 
-![Circular progress indicators can range in size from 24dps to 240dps.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep9qg1-26.png?alt=media&token=3406dfaa-947f-4dec-8e16-66b6c3da848f=s0)
+Use very large progress indicators only on extra-large and large windows, like a desktop.
 
-- **Linear** indicators stretch to fill the width of their container. They should not be used in elements smaller than 40dp. The padding on each end should be at least 4dp.
+![Circular progress indicators can range in size from 24dps to 240dps.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlep9qg1-26.png?alt=media)
 
-![Linear progress indicators can dynamically adjust to any width.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepa8w9-27.png?alt=media&token=b5dada5d-07ab-408a-a520-1eee7956020e=s0)
+To maintain consistent proportions regardless of dimensions, the waveform must scale along with the size.
 
----
+Linear progress indicators automatically resize to match the horizontal space of their container, like a card, or the window. Avoid placing them inside components that measure less than 40dp.
+
+You may adjust the padding at both ends, provided it is at least 4dp.
+
+![Linear progress indicators can dynamically adjust to any width.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepa8w9-27.png?alt=media)
+
+A linear progress indicator must consistently cover the full width of its containing UI element.
 
 ## Accessibility
 
-### Contrast
+<!-- sources: accessibility (single-source) -->
 
-The active indicator must provide at least 3:1 visual contrast against most background colors. When embedded in another component (e.g., a button), use the same color as the component's label or icon for the active indicator and remove the track.
+### Use cases
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepcmau-02.png?alt=media&token=817a604f-513b-4d2b-bce8-576092f29233=s0" /><br/><b>Do:</b> Ensure at least 3:1 contrast between the indicator and its background surface.</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepd6dk-03.png?alt=media&token=28250ceb-a903-4145-9423-59a609cf5049=s0" /><br/><b>Don't:</b> Use colors with less than 3:1 contrast against the surface.</td>
-</tr></table>
+Assistive technology must enable users to perform these actions:
 
-### Stop indicator contrast
+- Go to the progress indicator
+- Grasp the specific progress the indicator conveys
 
-The stop indicator is required on linear determinate indicators when the track does not meet 3:1 contrast with surrounding containers and surfaces.
+### Interaction & style
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepdozy-04.png?alt=media&token=5c4c02ed-76e6-41bb-9431-d215f1cec071=s0" /><br/><b>Do:</b> Only remove the stop indicator when the track has at least 3:1 contrast with all adjacent containers and surfaces.</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepe18t-05.png?alt=media&token=58f9d951-ddc2-47c4-9ab8-3707bfac503d=s0" /><br/><b>Don't:</b> Remove the stop indicator if adjacent surfaces have insufficient contrast.</td>
-</tr></table>
+To show progress, the active indicator maintains a minimum 3:1 visual contrast ratio relative to most background colors.
 
-### Labeling
+![Dark line of progress indicator stands out against the lighter colored track.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepc1r2-01.png?alt=media)
 
-- Use the **progress bar** accessibility role.
-- Write a label describing both the process and the affected content (e.g., "Loading news article", "Refreshing page").
-- Users should be able to navigate to the indicator and understand what progress it communicates.
+A visual contrast of no less than 3:1 is offered by the stop indicator and progress indicator relative to most background colors.
 
-![Determinate linear progress indicator has an accessibility label of "loading news article" and role of "progressbar".](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepereg-06.png?alt=media&token=71630831-8fa7-41a6-acb2-ae63c344ab9f=s0)
+Ensure the active indicator maintains a minimum 3:1 visual contrast relative to the surrounding component, like a button, if it is embedded within one.
 
-![Indeterminate linear progress indicator has an accessibility label of "loading my episodes" and role of "progressbar."](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepf1vr-07.png?alt=media&token=31415e5b-41fb-4ebe-a455-8ebbc9f47abd=s0)
+Apply the color of the icon or label text to the active indicator. Delete the track.
 
----
+![Circular indicator on button passes 3 to 1 contrast test.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepcmau-02.png?alt=media)
 
-## M2 → M3 Differences
+✓ **Do:** Make sure a contrast ratio of 3:1 or more exists between the surface and the indicator’s color
 
-- **Color**: New color mappings compatible with dynamic color.
-- **Shape**: Rounded corners (M3) replace square corners (M2).
-- **Anatomy**: Stop indicator added for accessibility (Dec 2023).
-- **Contrast**: Higher contrast between track and active indicator.
-- **Motion**: New motion behavior.
+![Circular indicator on button fails 3 to 1 contrast test.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepd6dk-03.png?alt=media)
 
-<table><tr>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c2if7i-04.png?alt=media&token=2cccabb4-c40c-4db4-9321-51c34cae3d25=s0" /><br/><b>M2:</b> Boxier, neutral style</td>
-<td><img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c2jf26-05.png?alt=media&token=2ee132f7-2c47-46e2-8826-910fbdfe4547=s0" /><br/><b>M3:</b> Dynamic color compatible, rounded style</td>
-</tr></table>
+✗ **Don’t:** Refrain from employing colors with contrast lower than 3:1
 
-### M3 Expressive update (Aug 2024)
+A stop indicator must be used for linear progress indicators when the container or the surface it sits on has a contrast ratio of less than 3:1 with the track.
 
-- **Track height**: Configurable (was fixed at 4dp).
-- **Shape**: Wavy option for more expressive styling.
+Basically, identifying where the track finishes should be simple.
 
-![8 progress indicators configured to show different thickness and shape.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmleotj2q-01.png?alt=media&token=8d1f2405-86ed-4634-8847-af33a549410d=s0)
+![Bright container holding the progress bar is on a dark surface, passing the 3:1 color contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepdozy-04.png?alt=media)
+
+✓ **Do:** Ensure the linear progress indicator possesses a color contrast of at least 3:1 against adjacent surfaces and containers before deleting the stop indicator
+
+![Bright container holding progress indicator is on a bright surface, failing the 3:1 color contrast.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepe18t-05.png?alt=media)
+
+✗ **Don’t:** Keep the stop indicator when nearby surfaces or containers fail to meet the 3:1 color contrast
+
+### Labeling elements
+
+Because a progress indicator serves as a visual signal, an accessibility label is required to explain the type and quantity of progress achieved.
+
+Apply the **progress bar** accessibility role. Create an accessibility label explaining what the progress indicator does. This label must mention the action, like "loading," plus the specific item, such as an episode, article, or page. Examples include "Refreshing page" or "Loading news article."
+
+![Determinate linear progress indicator has an accessibility label of “loading news article” and role of “progressbar”.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepereg-06.png?alt=media)
+
+Use labels for progress indicators to clarify what is being loaded
+
+![Indeterminate linear progress indicator has an accessibility label of “loading my episodes” and role of “progressbar.”](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlepf1vr-07.png?alt=media)
+
+A screen loading several podcast episodes features an indeterminate progress indicator with a label
+
+## M2 to M3 differences
+
+<!-- sources: overview (single-source) -->
+
+**July 2022: Included in Material 3**
+
+- **Color:** Updated associations for colors and support for dynamic color
+
+![M2 linear and circular progress indicators.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c2if7i-04.png?alt=media)
+
+M2: A more neutral, square-like appearance characterizes progress indicators
+
+![M3 linear and circular progress indicators.](https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c2jf26-05.png?alt=media)
+
+M3: Dynamic color works with Progress indicators
+
