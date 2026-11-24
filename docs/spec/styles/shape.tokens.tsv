@@ -1,0 +1,24 @@
+Shape	-	-	Fully rounded	md.sys.shape.corner.full	Circular
+Shape	-	-	Extra large top rounding	md.sys.shape.corner.extra-large.top	Rounded corners
+Shape	-	-	Extra large rounding	md.sys.shape.corner.extra-large	Rounded corners
+Shape	-	-	Large top rounding	md.sys.shape.corner.large.top	Rounded corners
+Shape	-	-	Large end rounding	md.sys.shape.corner.large.end	Rounded corners
+Shape	-	-	Large start rounding	md.sys.shape.corner.large.start	Rounded corners
+Shape	-	-	Large rounding	md.sys.shape.corner.large	Rounded corners
+Shape	-	-	Medium rounding	md.sys.shape.corner.medium	Rounded corners
+Shape	-	-	Small rounding	md.sys.shape.corner.small	Rounded corners
+Shape	-	-	Extra small top rounding	md.sys.shape.corner.extra-small.top	Rounded corners
+Shape	-	-	Extra small rounding	md.sys.shape.corner.extra-small	Rounded corners
+Shape	-	-	No rounding	md.sys.shape.corner.none	Rounded corners
+Shape	-	-	Large increased rounding	md.sys.shape.corner.large-increased	Rounded corners
+Shape	-	-	Extra large increased rounding	md.sys.shape.corner.extra-large-increased	Rounded corners
+Shape	-	-	Extra extra large rounding	md.sys.shape.corner.extra-extra-large	Rounded corners
+Shape	-	-	No corner value	md.sys.shape.corner-value.none	0dp
+Shape	-	-	Extra small corner value	md.sys.shape.corner-value.extra-small	4dp
+Shape	-	-	Small corner value	md.sys.shape.corner-value.small	8dp
+Shape	-	-	Medium corner value	md.sys.shape.corner-value.medium	12dp
+Shape	-	-	Large corner value	md.sys.shape.corner-value.large	16dp
+Shape	-	-	Large increased corner value	md.sys.shape.corner-value.large-increased	20dp
+Shape	-	-	Extra large corner value	md.sys.shape.corner-value.extra-large	28dp
+Shape	-	-	Extra large increased corner value	md.sys.shape.corner-value.extra-large-increased	32dp
+Shape	-	-	Extra extra large corner value	md.sys.shape.corner-value.extra-extra-large	48dp

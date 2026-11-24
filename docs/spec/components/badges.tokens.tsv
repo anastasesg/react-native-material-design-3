@@ -1,0 +1,13 @@
+Badges	Enabled	Container	Badge color	md.comp.badge.color	md.sys.color.error
+Badges	Enabled	Container	Badge shape	md.comp.badge.shape	md.sys.shape.corner.full
+Badges	Enabled	Container	Badge size	md.comp.badge.size	6dp
+Badges	Enabled	Container	Badge large color	md.comp.badge.large.color	md.sys.color.error
+Badges	Enabled	Container	Badge large shape	md.comp.badge.large.shape	md.sys.shape.corner.full
+Badges	Enabled	Container	Badge large size	md.comp.badge.large.size	16dp
+Badges	Enabled	Label text	Badge large label text color	md.comp.badge.large.label-text.color	md.sys.color.on-error
+Badges	Enabled	Label text	Badge large label text font	md.comp.badge.large.label-text.font	md.sys.typescale.label-small.font
+Badges	Enabled	Label text	Badge large label text line height	md.comp.badge.large.label-text.line-height	md.sys.typescale.label-small.line-height
+Badges	Enabled	Label text	Badge large label text size	md.comp.badge.large.label-text.size	md.sys.typescale.label-small.size
+Badges	Enabled	Label text	Badge large label text tracking	md.comp.badge.large.label-text.tracking	md.sys.typescale.label-small.tracking
+Badges	Enabled	Label text	Badge large label text weight	md.comp.badge.large.label-text.weight	md.sys.typescale.label-small.weight
+Badges	Enabled	Label text	Badge large label text type	md.comp.badge.large.label-text.type	Aa

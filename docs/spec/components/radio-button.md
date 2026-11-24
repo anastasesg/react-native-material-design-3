@@ -223,7 +223,7 @@ Whether the button is in a selected state or not, its text color does not change
 
 ## Tokens
 
-Moved to `radio-button.tokens.json`. Query it with `bash scripts/spec.sh tokens radio-button`.
+Moved to `radio-button.tokens.json`. The current rows are in `radio-button.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens radio-button`.
 
 ## Interaction states
 

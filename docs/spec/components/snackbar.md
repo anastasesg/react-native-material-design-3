@@ -320,7 +320,7 @@ Design tokens are used to apply color values. This involves using tokens that ma
 
 ## Tokens
 
-Moved to `snackbar.tokens.json`. Query it with `bash scripts/spec.sh tokens snackbar`.
+Moved to `snackbar.tokens.json`. The current rows are in `snackbar.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens snackbar`.
 
 ## Responsive
 

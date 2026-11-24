@@ -1,0 +1,81 @@
+Card - Elevated	Enabled	Container	Elevated card container color	md.comp.elevated-card.container.color	md.sys.color.surface-container-low
+Card - Elevated	Enabled	Container	Elevated card container elevation	md.comp.elevated-card.container.elevation	md.sys.elevation.level1
+Card - Elevated	Enabled	Container	Elevated card container surface tint layer color	md.comp.elevated-card.container.surface-tint-layer.color	md.sys.color.surface-tint
+Card - Elevated	Enabled	Container	Elevated card container shape	md.comp.elevated-card.container.shape	md.sys.shape.corner.medium
+Card - Elevated	Enabled	Container	Elevated card container shadow color	md.comp.elevated-card.container.shadow-color	md.sys.color.shadow
+Card - Elevated	Enabled	Icon	Elevated card icon color	md.comp.elevated-card.icon.color	md.sys.color.primary
+Card - Elevated	Enabled	Icon	Elevated card icon size	md.comp.elevated-card.icon.size	24dp
+Card - Elevated	Disabled	Container	Elevated card disabled container elevation	md.comp.elevated-card.disabled.container.elevation	md.sys.elevation.level1
+Card - Elevated	Disabled	Container	Elevated card disabled container opacity	md.comp.elevated-card.disabled.container.opacity	0.38
+Card - Elevated	Disabled	Container	Elevated card disabled container color	md.comp.elevated-card.disabled.container.color	md.sys.color.surface
+Card - Elevated	Hovered	Container	Elevated card hover container elevation	md.comp.elevated-card.hover.container.elevation	md.sys.elevation.level2
+Card - Elevated	Hovered	State layer	Elevated card hover state layer color	md.comp.elevated-card.hover.state-layer.color	md.sys.color.on-surface
+Card - Elevated	Hovered	State layer	Elevated card hover state layer opacity	md.comp.elevated-card.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Card - Elevated	Focused	Focus indicator	Elevated card focus indicator color	md.comp.elevated-card.focus.indicator.color	md.sys.color.secondary
+Card - Elevated	Focused	Focus indicator	Elevated card focus indicator thickness	md.comp.elevated-card.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Card - Elevated	Focused	Focus indicator	Elevated card focus indicator offset	md.comp.elevated-card.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Card - Elevated	Focused	Container	Elevated card focus container elevation	md.comp.elevated-card.focus.container.elevation	md.sys.elevation.level1
+Card - Elevated	Focused	State layer	Elevated card focus state layer color	md.comp.elevated-card.focus.state-layer.color	md.sys.color.on-surface
+Card - Elevated	Focused	State layer	Elevated card focus state layer opacity	md.comp.elevated-card.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Card - Elevated	Pressed (ripple)	Container	Elevated card pressed container elevation	md.comp.elevated-card.pressed.container.elevation	md.sys.elevation.level1
+Card - Elevated	Pressed (ripple)	State layer	Elevated card pressed state layer color	md.comp.elevated-card.pressed.state-layer.color	md.sys.color.on-surface
+Card - Elevated	Pressed (ripple)	State layer	Elevated card pressed state layer opacity	md.comp.elevated-card.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Card - Elevated	Dragged	Container	Elevated card dragged container elevation	md.comp.elevated-card.dragged.container.elevation	md.sys.elevation.level4
+Card - Elevated	Dragged	State layer	Elevated card dragged state layer color	md.comp.elevated-card.dragged.state-layer.color	md.sys.color.on-surface
+Card - Elevated	Dragged	State layer	Elevated card dragged state layer opacity	md.comp.elevated-card.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Card - Filled	Enabled	Container	Filled card container color	md.comp.filled-card.container.color	md.sys.color.surface-container-highest
+Card - Filled	Enabled	Container	Filled card container elevation	md.comp.filled-card.container.elevation	md.sys.elevation.level0
+Card - Filled	Enabled	Container	Filled card container shape	md.comp.filled-card.container.shape	md.sys.shape.corner.medium
+Card - Filled	Enabled	Container	Filled card container shadow color	md.comp.filled-card.container.shadow-color	md.sys.color.shadow
+Card - Filled	Enabled	Container	Filled card container surface tint layer color	md.comp.filled-card.container.surface-tint-layer.color	md.sys.color.surface-tint
+Card - Filled	Enabled	Icon	Filled card icon color	md.comp.filled-card.icon.color	md.sys.color.primary
+Card - Filled	Enabled	Icon	Filled card icon size	md.comp.filled-card.icon.size	24dp
+Card - Filled	Disabled	Container	Filled card disabled container elevation	md.comp.filled-card.disabled.container.elevation	md.sys.elevation.level0
+Card - Filled	Disabled	Container	Filled card disabled container opacity	md.comp.filled-card.disabled.container.opacity	0.38
+Card - Filled	Disabled	Container	Filled card disabled container color	md.comp.filled-card.disabled.container.color	md.sys.color.on-surface
+Card - Filled	Hovered	Container	Filled card hover container elevation	md.comp.filled-card.hover.container.elevation	md.sys.elevation.level1
+Card - Filled	Hovered	State layer	Filled card hover state layer color	md.comp.filled-card.hover.state-layer.color	md.sys.color.on-surface
+Card - Filled	Hovered	State layer	Filled card hover state layer opacity	md.comp.filled-card.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Card - Filled	Focused	Focus indicator	Filled card focus indicator color	md.comp.filled-card.focus.indicator.color	md.sys.color.secondary
+Card - Filled	Focused	Focus indicator	Filled card focus indicator thickness	md.comp.filled-card.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Card - Filled	Focused	Focus indicator	Filled card focus indicator offset	md.comp.filled-card.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Card - Filled	Focused	Container	Filled card focus container elevation	md.comp.filled-card.focus.container.elevation	md.sys.elevation.level0
+Card - Filled	Focused	State layer	Filled card focus state layer color	md.comp.filled-card.focus.state-layer.color	md.sys.color.on-surface
+Card - Filled	Focused	State layer	Filled card focus state layer opacity	md.comp.filled-card.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Card - Filled	Pressed (ripple)	Container	Filled card pressed container elevation	md.comp.filled-card.pressed.container.elevation	md.sys.elevation.level0
+Card - Filled	Pressed (ripple)	State layer	Filled card pressed state layer color	md.comp.filled-card.pressed.state-layer.color	md.sys.color.on-surface
+Card - Filled	Pressed (ripple)	State layer	Filled card pressed state layer opacity	md.comp.filled-card.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Card - Filled	Dragged	Container	Filled card dragged container elevation	md.comp.filled-card.dragged.container.elevation	md.sys.elevation.level3
+Card - Filled	Dragged	State layer	Filled card dragged state layer color	md.comp.filled-card.dragged.state-layer.color	md.sys.color.on-surface
+Card - Filled	Dragged	State layer	Filled card dragged state layer opacity	md.comp.filled-card.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Card - Outlined	Enabled	Container	Outlined card container color	md.comp.outlined-card.container.color	md.sys.color.surface
+Card - Outlined	Enabled	Container	Outlined card container elevation	md.comp.outlined-card.container.elevation	md.sys.elevation.level0
+Card - Outlined	Enabled	Container	Outlined card container surface tint layer color	md.comp.outlined-card.container.surface-tint-layer.color	md.sys.color.surface-tint
+Card - Outlined	Enabled	Container	Outlined card container shape	md.comp.outlined-card.container.shape	md.sys.shape.corner.medium
+Card - Outlined	Enabled	Outline	Outlined card container shadow color	md.comp.outlined-card.container.shadow-color	md.sys.color.shadow
+Card - Outlined	Enabled	Outline	Outlined card outline width	md.comp.outlined-card.outline.width	1dp
+Card - Outlined	Enabled	Outline	Outlined card outline color	md.comp.outlined-card.outline.color	md.sys.color.outline-variant
+Card - Outlined	Enabled	Icon	Outlined card icon color	md.comp.outlined-card.icon.color	md.sys.color.primary
+Card - Outlined	Enabled	Icon	Outlined card icon size	md.comp.outlined-card.icon.size	24dp
+Card - Outlined	Disabled	Container	Outlined card disabled container elevation	md.comp.outlined-card.disabled.container.elevation	md.sys.elevation.level0
+Card - Outlined	Disabled	Outline	Outlined card disabled outline color	md.comp.outlined-card.disabled.outline.color	md.sys.color.outline
+Card - Outlined	Disabled	Outline	Outlined card disabled outline opacity	md.comp.outlined-card.disabled.outline.opacity	0.12
+Card - Outlined	Hovered	Container	Outlined card hover container elevation	md.comp.outlined-card.hover.container.elevation	md.sys.elevation.level1
+Card - Outlined	Hovered	State layer	Outlined card hover state layer color	md.comp.outlined-card.hover.state-layer.color	md.sys.color.on-surface
+Card - Outlined	Hovered	State layer	Outlined card hover state layer opacity	md.comp.outlined-card.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Card - Outlined	Hovered	Outline	Outlined card hover outline color	md.comp.outlined-card.hover.outline.color	md.sys.color.outline-variant
+Card - Outlined	Focused	Focus indicator	Outlined card focus indicator thickness	md.comp.outlined-card.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Card - Outlined	Focused	Focus indicator	Outlined card focus indicator offset	md.comp.outlined-card.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Card - Outlined	Focused	Focus indicator	Outlined card focus indicator color	md.comp.outlined-card.focus.indicator.color	md.sys.color.secondary
+Card - Outlined	Focused	Container	Outlined card focus container elevation	md.comp.outlined-card.focus.container.elevation	md.sys.elevation.level0
+Card - Outlined	Focused	State layer	Outlined card focus state layer color	md.comp.outlined-card.focus.state-layer.color	md.sys.color.on-surface
+Card - Outlined	Focused	State layer	Outlined card focus state layer opacity	md.comp.outlined-card.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Card - Outlined	Focused	Outline	Outlined card focus outline color	md.comp.outlined-card.focus.outline.color	md.sys.color.on-surface
+Card - Outlined	Pressed (ripple)	Container	Outlined card pressed container elevation	md.comp.outlined-card.pressed.container.elevation	md.sys.elevation.level0
+Card - Outlined	Pressed (ripple)	State layer	Outlined card pressed state layer color	md.comp.outlined-card.pressed.state-layer.color	md.sys.color.on-surface
+Card - Outlined	Pressed (ripple)	State layer	Outlined card pressed state layer opacity	md.comp.outlined-card.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Card - Outlined	Pressed (ripple)	Outline	Outlined card pressed outline color	md.comp.outlined-card.pressed.outline.color	md.sys.color.outline-variant
+Card - Outlined	Dragged	Container	Outlined card dragged container elevation	md.comp.outlined-card.dragged.container.elevation	md.sys.elevation.level3
+Card - Outlined	Dragged	State layer	Outlined card dragged state layer color	md.comp.outlined-card.dragged.state-layer.color	md.sys.color.on-surface
+Card - Outlined	Dragged	State layer	Outlined card dragged state layer opacity	md.comp.outlined-card.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Card - Outlined	Dragged	Outline	Outlined card dragged outline color	md.comp.outlined-card.dragged.outline.color	md.sys.color.outline-variant

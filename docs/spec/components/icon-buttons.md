@@ -380,7 +380,7 @@ Four integrated color styles exist: filled, tonal, outlined, and standard. For e
 
 ## Tokens
 
-Moved to `icon-buttons.tokens.json`. Query it with `bash scripts/spec.sh tokens icon-buttons`.
+Moved to `icon-buttons.tokens.json`. The current rows are in `icon-buttons.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens icon-buttons`.
 
 ## Interaction states
 

@@ -383,7 +383,7 @@ Refer to [divider specs](https://m3.material.io/m3/pages/divider/specs) for info
 
 ## Tokens
 
-Moved to `navigation-drawer.tokens.json`. Query it with `bash scripts/spec.sh tokens navigation-drawer`.
+Moved to `navigation-drawer.tokens.json`. The current rows are in `navigation-drawer.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens navigation-drawer`.
 
 ## Interaction states
 

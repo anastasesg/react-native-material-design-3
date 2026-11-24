@@ -336,7 +336,7 @@ Date pickers come in three variants:
 
 ## Tokens
 
-Moved to `date-pickers.tokens.json`. Query it with `bash scripts/spec.sh tokens date-pickers`.
+Moved to `date-pickers.tokens.json`. The current rows are in `date-pickers.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens date-pickers`.
 
 ## Docked date picker
 

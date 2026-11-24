@@ -1,0 +1,101 @@
+Dialog - Basic	Enabled	Container	Dialog container color	md.comp.dialog.container.color	md.sys.color.surface-container-high
+Dialog - Basic	Enabled	Container	Dialog container elevation	md.comp.dialog.container.elevation	md.sys.elevation.level3
+Dialog - Basic	Enabled	Container	Dialog container surface tint layer color	md.comp.dialog.container.surface-tint-layer.color	md.sys.color.surface-tint
+Dialog - Basic	Enabled	Container	Dialog container shape	md.comp.dialog.container.shape	md.sys.shape.corner.extra-large
+Dialog - Basic	Enabled	Label text	Dialog action label text font	md.comp.dialog.action.label-text.font	md.sys.typescale.label-large.font
+Dialog - Basic	Enabled	Label text	Dialog action label text line height	md.comp.dialog.action.label-text.line-height	md.sys.typescale.label-large.line-height
+Dialog - Basic	Enabled	Label text	Dialog action label text size	md.comp.dialog.action.label-text.size	md.sys.typescale.label-large.size
+Dialog - Basic	Enabled	Label text	Dialog action label text weight	md.comp.dialog.action.label-text.weight	md.sys.typescale.label-large.weight
+Dialog - Basic	Enabled	Label text	Dialog action label text tracking	md.comp.dialog.action.label-text.tracking	md.sys.typescale.label-large.tracking
+Dialog - Basic	Enabled	Label text	Label text type style	md.comp.dialog.action.label-text.type	Aa
+Dialog - Basic	Enabled	Label text	Dialog action label text color	md.comp.dialog.action.label-text.color	md.sys.color.primary
+Dialog - Basic	Enabled	Icon	Dialog icon size	md.comp.dialog.with-icon.icon.size	24dp
+Dialog - Basic	Enabled	Icon	Dialog icon color	md.comp.dialog.with-icon.icon.color	md.sys.color.secondary
+Dialog - Basic	Enabled	Subhead	Dialog subhead font	md.comp.dialog.subhead.font	md.sys.typescale.headline-small.font
+Dialog - Basic	Enabled	Subhead	Dialog subhead line height	md.comp.dialog.subhead.line-height	md.sys.typescale.headline-small.line-height
+Dialog - Basic	Enabled	Subhead	Dialog subhead size	md.comp.dialog.subhead.size	md.sys.typescale.headline-small.size
+Dialog - Basic	Enabled	Subhead	Dialog subhead weight	md.comp.dialog.subhead.weight	md.sys.typescale.headline-small.weight
+Dialog - Basic	Enabled	Subhead	Dialog subhead tracking	md.comp.dialog.subhead.tracking	md.sys.typescale.headline-small.tracking
+Dialog - Basic	Enabled	Subhead	Subhead type style	md.comp.dialog.subhead.type	Aa
+Dialog - Basic	Enabled	Subhead	Dialog subhead color	md.comp.dialog.subhead.color	md.sys.color.on-surface
+Dialog - Basic	Enabled	Headline	Dialog headline font	md.comp.dialog.headline.font	md.sys.typescale.headline-small.font
+Dialog - Basic	Enabled	Headline	Dialog headline line height	md.comp.dialog.headline.line-height	md.sys.typescale.headline-small.line-height
+Dialog - Basic	Enabled	Headline	Dialog headline size	md.comp.dialog.headline.size	md.sys.typescale.headline-small.size
+Dialog - Basic	Enabled	Headline	Dialog headline weight	md.comp.dialog.headline.weight	md.sys.typescale.headline-small.weight
+Dialog - Basic	Enabled	Headline	Dialog headline tracking	md.comp.dialog.headline.tracking	md.sys.typescale.headline-small.tracking
+Dialog - Basic	Enabled	Headline	headline type style	md.comp.dialog.headline.type	Aa
+Dialog - Basic	Enabled	Headline	Dialog headline color	md.comp.dialog.headline.color	md.sys.color.on-surface
+Dialog - Basic	Enabled	Divider	Dialog divider color	md.comp.dialog.with-divider.divider.color	md.sys.color.outline
+Dialog - Basic	Enabled	Divider	Dialog divider color	md.comp.dialog.with-divider.divider.height	1dp
+Dialog - Basic	Enabled	Supporting text	Dialog supporting text font	md.comp.dialog.supporting-text.font	md.sys.typescale.body-medium.font
+Dialog - Basic	Enabled	Supporting text	Dialog supporting text line height	md.comp.dialog.supporting-text.line-height	md.sys.typescale.body-medium.line-height
+Dialog - Basic	Enabled	Supporting text	Dialog supporting text size	md.comp.dialog.supporting-text.size	md.sys.typescale.body-medium.size
+Dialog - Basic	Enabled	Supporting text	Dialog supporting text weight	md.comp.dialog.supporting-text.weight	md.sys.typescale.body-medium.weight
+Dialog - Basic	Enabled	Supporting text	Dialog supporting text tracking	md.comp.dialog.supporting-text.tracking	md.sys.typescale.body-medium.tracking
+Dialog - Basic	Enabled	Supporting text	Supporting text type style	md.comp.dialog.supporting-text.type	Aa
+Dialog - Basic	Enabled	Supporting text	Dialog supporting text color	md.comp.dialog.supporting-text.color	md.sys.color.on-surface-variant
+Dialog - Basic	Hovered	Label text	Dialog action hover label text color	md.comp.dialog.action.hover.label-text.color	md.sys.color.primary
+Dialog - Basic	Hovered	State layer	Dialog action hover state layer color	md.comp.dialog.action.hover.state-layer.color	md.sys.color.primary
+Dialog - Basic	Hovered	State layer	Dialog action hover state layer opacity	md.comp.dialog.action.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Dialog - Basic	Focused	Label text	Dialog action focus label text color	md.comp.dialog.action.focus.label-text.color	md.sys.color.primary
+Dialog - Basic	Focused	State layer	Dialog action focus state layer color	md.comp.dialog.action.focus.state-layer.color	md.sys.color.primary
+Dialog - Basic	Focused	State layer	Dialog action focus state layer opacity	md.comp.dialog.action.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Dialog - Basic	Pressed (ripple)	Label text	Dialog action pressed label text color	md.comp.dialog.action.pressed.label-text.color	md.sys.color.primary
+Dialog - Basic	Pressed (ripple)	State layer	Dialog action pressed state layer color	md.comp.dialog.action.pressed.state-layer.color	md.sys.color.primary
+Dialog - Basic	Pressed (ripple)	State layer	Dialog action pressed state layer opacity	md.comp.dialog.action.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Dialog - Full screen	Enabled	Container	Full screen dialog on-scroll container color	md.comp.full-screen-dialog.header.on-scroll.container.color	md.sys.color.surface-container
+Dialog - Full screen	Enabled	Container	Full screen dialog container color	md.comp.full-screen-dialog.container.color	md.sys.color.surface
+Dialog - Full screen	Enabled	Container	Full screen dialog container elevation	md.comp.full-screen-dialog.container.elevation	md.sys.elevation.level0
+Dialog - Full screen	Enabled	Container	Full screen dialog container shape	md.comp.full-screen-dialog.container.shape	md.sys.shape.corner.none
+Dialog - Full screen	Enabled	Container	Full screen dialog header container height	md.comp.full-screen-dialog.header.container.height	56dp
+Dialog - Full screen	Enabled	Container	Full screen dialog header container color	md.comp.full-screen-dialog.header.container.color	md.sys.color.surface
+Dialog - Full screen	Enabled	Container	Full screen dialog header container elevation	md.comp.full-screen-dialog.header.container.elevation	md.sys.elevation.level0
+Dialog - Full screen	Enabled	Container	Full screen dialog header container surface tint layer color	md.comp.full-screen-dialog.header.container.surface-tint-layer.color	md.sys.color.surface-tint
+Dialog - Full screen	Enabled	Container	Full screen dialog header on scroll container elevation	md.comp.full-screen-dialog.header.on-scroll.container.elevation	md.sys.elevation.level2
+Dialog - Full screen	Enabled	Container	Full screen dialog action bar container height	md.comp.full-screen-dialog.action-bar.container.height	56dp
+Dialog - Full screen	Enabled	Container	Full screen dialog action bar container color	md.comp.full-screen-dialog.action-bar.container.color	md.sys.color.surface
+Dialog - Full screen	Enabled	Container	Full screen dialog action bar container elevation	md.comp.full-screen-dialog.action-bar.container.elevation	md.sys.elevation.level0
+Dialog - Full screen	Enabled	Container	Full screen dialog action bar on scroll container elevation	md.comp.full-screen-dialog.action-bar.on-scroll.container.elevation	md.sys.elevation.level2
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text font	md.comp.full-screen-dialog.header.action.label-text.font	md.sys.typescale.label-large.font
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text line height	md.comp.full-screen-dialog.header.action.label-text.line-height	md.sys.typescale.label-large.line-height
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text size	md.comp.full-screen-dialog.header.action.label-text.size	md.sys.typescale.label-large.size
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text weight	md.comp.full-screen-dialog.header.action.label-text.weight	md.sys.typescale.label-large.weight
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text tracking	md.comp.full-screen-dialog.header.action.label-text.tracking	md.sys.typescale.label-large.tracking
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text type	md.comp.full-screen-dialog.header.action.label-text.type	Aa
+Dialog - Full screen	Enabled	Label text	Full screen dialog header action label text color	md.comp.full-screen-dialog.header.action.label-text.color	md.sys.color.primary
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text font	md.comp.full-screen-dialog.action-bar.label-text.font	md.sys.typescale.label-large.font
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text line height	md.comp.full-screen-dialog.action-bar.label-text.line-height	md.sys.typescale.label-large.line-height
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text size	md.comp.full-screen-dialog.action-bar.label-text.size	md.sys.typescale.label-large.size
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text weight	md.comp.full-screen-dialog.action-bar.label-text.weight	md.sys.typescale.label-large.weight
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text tracking	md.comp.full-screen-dialog.action-bar.label-text.tracking	md.sys.typescale.label-large.tracking
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text type	md.comp.full-screen-dialog.action-bar.label-text.type	Aa
+Dialog - Full screen	Enabled	Label text	Full screen dialog action bar label text color	md.comp.full-screen-dialog.action-bar.label-text.color	md.sys.color.primary
+Dialog - Full screen	Enabled	Icon	Full screen dialog header icon color	md.comp.full-screen-dialog.header.icon.color	md.sys.color.on-surface
+Dialog - Full screen	Enabled	Icon	Full screen dialog header icon size	md.comp.full-screen-dialog.header.icon.size	24dp
+Dialog - Full screen	Enabled	Headline	Full screen dialog header headline color	md.comp.full-screen-dialog.header.headline.color	md.sys.color.on-surface
+Dialog - Full screen	Enabled	Headline	Full screen dialog header headline font	md.comp.full-screen-dialog.header.headline.font	md.sys.typescale.title-large.font
+Dialog - Full screen	Enabled	Headline	Full screen dialog header headline line height	md.comp.full-screen-dialog.header.headline.line-height	md.sys.typescale.title-large.line-height
+Dialog - Full screen	Enabled	Headline	Full screen dialog header headline size	md.comp.full-screen-dialog.header.headline.size	md.sys.typescale.title-large.size
+Dialog - Full screen	Enabled	Headline	Full screen dialog header headline weight	md.comp.full-screen-dialog.header.headline.weight	md.sys.typescale.title-large.weight
+Dialog - Full screen	Enabled	Headline	Full screen dialog header headline tracking	md.comp.full-screen-dialog.header.headline.tracking	md.sys.typescale.title-large.tracking
+Dialog - Full screen	Enabled	Headline	Header type style	md.comp.full-screen-dialog.header.headline.type	Aa
+Dialog - Full screen	Enabled	Divider	Full screen dialog divider color	md.comp.full-screen-dialog.with-divider.divider.color	md.sys.color.surface-variant
+Dialog - Full screen	Enabled	Divider	Full screen dialog divider height	md.comp.full-screen-dialog.with-divider.divider.height	1dp
+Dialog - Full screen	Hovered	Label text	Full screen dialog header action hover label text color	md.comp.full-screen-dialog.header.action.hover.label-text.color	md.sys.color.primary
+Dialog - Full screen	Hovered	Label text	Full screen dialog action bar hover label text color	md.comp.full-screen-dialog.action-bar.hover.label-text.color	md.sys.color.primary
+Dialog - Full screen	Hovered	State layer	Full screen dialog header action hover state layer color	md.comp.full-screen-dialog.header.action.hover.state-layer.color	md.sys.color.primary
+Dialog - Full screen	Hovered	State layer	Full screen dialog header action hover state layer opacity	md.comp.full-screen-dialog.header.action.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Dialog - Full screen	Hovered	State layer	Full screen dialog action bar hover state layer color	md.comp.full-screen-dialog.action-bar.hover.state-layer.color	md.sys.color.primary
+Dialog - Full screen	Hovered	State layer	Full screen dialog action bar hover state layer opacity	md.comp.full-screen-dialog.action-bar.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Dialog - Full screen	Focused	Label text	Full screen dialog header action focus label text color	md.comp.full-screen-dialog.header.action.focus.label-text.color	md.sys.color.primary
+Dialog - Full screen	Focused	Label text	Full screen dialog action bar focus label text color	md.comp.full-screen-dialog.action-bar.focus.label-text.color	md.sys.color.primary
+Dialog - Full screen	Focused	State layer	Full screen dialog header action focus state layer color	md.comp.full-screen-dialog.header.action.focus.state-layer.color	md.sys.color.primary
+Dialog - Full screen	Focused	State layer	Full screen dialog header action focus state layer opacity	md.comp.full-screen-dialog.header.action.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Dialog - Full screen	Focused	State layer	Full screen dialog action bar focus state layer color	md.comp.full-screen-dialog.action-bar.focus.state-layer.color	md.sys.color.primary
+Dialog - Full screen	Focused	State layer	Full screen dialog action bar focus state layer opacity	md.comp.full-screen-dialog.action-bar.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Dialog - Full screen	Pressed (ripple)	Label text	Full screen dialog header action pressed label text color	md.comp.full-screen-dialog.header.action.pressed.label-text.color	md.sys.color.primary
+Dialog - Full screen	Pressed (ripple)	Label text	Full screen dialog action bar pressed label text color	md.comp.full-screen-dialog.action-bar.pressed.label-text.color	md.sys.color.primary
+Dialog - Full screen	Pressed (ripple)	State layer	Full screen dialog header action pressed state layer color	md.comp.full-screen-dialog.header.action.pressed.state-layer.color	md.sys.color.primary
+Dialog - Full screen	Pressed (ripple)	State layer	Full screen dialog header action pressed state layer opacity	md.comp.full-screen-dialog.header.action.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Dialog - Full screen	Pressed (ripple)	State layer	Full screen dialog action bar pressed state layer color	md.comp.full-screen-dialog.action-bar.pressed.state-layer.color	md.sys.color.primary
+Dialog - Full screen	Pressed (ripple)	State layer	Full screen dialog action bar pressed state layer opacity	md.comp.full-screen-dialog.action-bar.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity

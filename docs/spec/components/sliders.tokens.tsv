@@ -1,0 +1,105 @@
+Slider	Enabled	Stop indicator	Slider stop indicator size	md.comp.slider.stop-indicator.size	4dp
+Slider	Enabled	Stop indicator	Slider stop indicator shape	md.comp.slider.stop-indicator.shape	md.sys.shape.corner.full
+Slider	Enabled	Stop indicator	Slider stop indicator trailing space	md.comp.slider.stop-indicator.trailing-space	md.sys.measurement.space50
+Slider	Enabled	Stop indicator	Slider stop indicator color	md.comp.slider.stop-indicator.color	md.sys.color.on-secondary-container
+Slider	Enabled	Stop indicator	Slider stop indicator color selected	md.comp.slider.stop-indicator.color-selected	md.sys.color.on-primary
+Slider	Enabled	Container	Slider with tick marks container size	md.comp.slider.with-tick-marks.container.size	2dp
+Slider	Enabled	Container	Slider with tick marks container shape	md.comp.slider.with-tick-marks.container.shape	md.sys.shape.corner.full
+Slider	Enabled	Container	Slider with tick marks active container color	md.comp.slider.with-tick-marks.active.container.color	md.sys.color.on-primary
+Slider	Enabled	Container	Slider active stop indicator container color	md.comp.slider.active.stop-indicator.container.color	md.sys.color.on-primary
+Slider	Enabled	Container	Slider with tick marks active container opacity	md.comp.slider.with-tick-marks.active.container.opacity	0.38
+Slider	Enabled	Container	Slider active stop indicator container opacity	md.comp.slider.active.stop-indicator.container.opacity	1
+Slider	Enabled	Container	Slider with tick marks inactive container color	md.comp.slider.with-tick-marks.inactive.container.color	md.sys.color.on-surface-variant
+Slider	Enabled	Container	Slider inactive stop indicator container color	md.comp.slider.inactive.stop-indicator.container.color	md.sys.color.on-secondary-container
+Slider	Enabled	Container	Slider with tick marks inactive container opacity	md.comp.slider.with-tick-marks.inactive.container.opacity	0.38
+Slider	Enabled	Container	Slider inactive stop indicator container opacity	md.comp.slider.inactive.stop-indicator.container.opacity	1
+Slider	Enabled	Container	Slider label container height	md.comp.slider.label.container.height	28dp
+Slider	Enabled	Container	Slider label container color	md.comp.slider.label.container.color	md.sys.color.primary
+Slider	Enabled	Container	Slider label container elevation	md.comp.slider.label.container.elevation	md.sys.elevation.level0
+Slider	Enabled	Container	Slider active container opacity	md.comp.slider.active.container.opacity	1
+Slider	Enabled	Container	Slider inactive container opacity	md.comp.slider.inactive.container.opacity	1
+Slider	Enabled	Track	Slider active track height	md.comp.slider.active.track.height	16dp
+Slider	Enabled	Track	Slider inactive track height	md.comp.slider.inactive.track.height	16dp
+Slider	Enabled	Track	Slider active track shape	md.comp.slider.active.track.shape	md.sys.shape.corner.full
+Slider	Enabled	Track	Slider active track outer corner size	md.comp.slider.active.track.outer-corner.corner-size	md.sys.shape.corner.full
+Slider	Enabled	Track	Slider active track inner corner size	md.comp.slider.active.track.inner-corner.corner-size	Rounded corners
+Slider	Enabled	Track	Slider inactive track shape	md.comp.slider.inactive.track.shape	md.sys.shape.corner.full
+Slider	Enabled	Track	Slider track elevation	md.comp.slider.track.elevation	md.sys.elevation.level0
+Slider	Enabled	Track	Slider active track color	md.comp.slider.active.track.color	md.sys.color.primary
+Slider	Enabled	Track	Slider inactive track color	md.comp.slider.inactive.track.color	md.sys.color.secondary-container
+Slider	Enabled	Handle	Slider handle height	md.comp.slider.handle.height	44dp
+Slider	Enabled	Handle	Slider handle width	md.comp.slider.handle.width	4dp
+Slider	Enabled	Handle	Slider handle shape	md.comp.slider.handle.shape	md.sys.shape.corner.full
+Slider	Enabled	Handle	Slider handle elevation	md.comp.slider.handle.elevation	md.sys.elevation.level1
+Slider	Enabled	Handle	Slider handle shadow color	md.comp.slider.handle.shadow-color	md.sys.color.shadow
+Slider	Enabled	Handle	Slider handle color	md.comp.slider.handle.color	md.sys.color.primary
+Slider	Enabled	Handle	Slider active handle color	md.comp.slider.active.handle.color	md.sys.color.primary
+Slider	Enabled	Handle	Slider active handle height	md.comp.slider.active.handle.height	44dp
+Slider	Enabled	Handle	Slider active handle width	md.comp.slider.active.handle.width	4dp
+Slider	Enabled	Handle	Slider with overlap handle outline color	md.comp.slider.with-overlap.handle.outline.color	md.sys.color.on-primary
+Slider	Enabled	Handle	Slider with overlap handle outline width	md.comp.slider.with-overlap.handle.outline.width	1dp
+Slider	Enabled	Handle	Slider active handle shape	md.comp.slider.active.handle.shape	md.sys.shape.corner.full
+Slider	Enabled	Handle	Slider active handle leading space	md.comp.slider.active.handle.leading-space	md.sys.measurement.space75
+Slider	Enabled	Handle	Slider active handle trailing space	md.comp.slider.active.handle.trailing-space	md.sys.measurement.space75
+Slider	Enabled	Handle	Slider active handle padding	md.comp.slider.active.handle.padding	md.sys.measurement.space75
+Slider	Disabled	Stop indicator	Slider disabled stop color inactive track	md.comp.slider.disabled.stop-indicator.color	md.sys.color.on-surface
+Slider	Disabled	Stop indicator	Slider disabled stop color active track	md.comp.slider.disabled.stop-indicator.color-selected	md.sys.color.inverse-on-surface
+Slider	Disabled	Stop indicator	Slider disabled active stop indicator container color	md.comp.slider.disabled.active.stop-indicator.container.color	md.sys.color.inverse-on-surface
+Slider	Disabled	Stop indicator	Slider disabled inactive stop indicator container color	md.comp.slider.disabled.inactive.stop-indicator.container.color	md.sys.color.on-surface
+Slider	Disabled	Track	Slider disabled active track color	md.comp.slider.disabled.active.track.color	md.sys.color.on-surface
+Slider	Disabled	Track	Slider disabled active track opacity	md.comp.slider.disabled.active.track.opacity	0.38
+Slider	Disabled	Track	Slider disabled inactive track color	md.comp.slider.disabled.inactive.track.color	md.sys.color.on-surface
+Slider	Disabled	Track	Slider disabled inactive track opacity	md.comp.slider.disabled.inactive.track.opacity	0.12
+Slider	Disabled	Handle	Slider disabled handle color	md.comp.slider.disabled.handle.color	md.sys.color.on-surface
+Slider	Disabled	Handle	Slider disabled handle elevation	md.comp.slider.disabled.handle.elevation	md.sys.elevation.level0
+Slider	Disabled	Handle	Slider disabled handle opacity	md.comp.slider.disabled.handle.opacity	0.38
+Slider	Disabled	Handle	Slider disabled handle width	md.comp.slider.disabled.handle.width	4dp
+Slider	Hovered	Handle	Slider hover handle color	md.comp.slider.hover.handle.color	md.sys.color.primary
+Slider	Hovered	Handle	Slider hover handle width	md.comp.slider.hover.handle.width	4dp
+Slider	Focused	Track	Slider focus active track color	md.comp.slider.focus.active.track.color	md.sys.color.primary
+Slider	Focused	Track	Slider focus inactive track color	md.comp.slider.focus.inactive.track.color	md.sys.color.secondary-container
+Slider	Focused	Handle	Slider focus handle color	md.comp.slider.focus.handle.color	md.sys.color.primary
+Slider	Focused	Handle	Slider focus handle width	md.comp.slider.focus.handle.width	2dp
+Slider	Pressed (ripple)	Handle	Slider pressed handle color	md.comp.slider.pressed.handle.color	md.sys.color.primary
+Slider	Pressed (ripple)	Handle	Slider pressed handle width	md.comp.slider.pressed.handle.width	2dp
+Slider	Pressed (ripple)	Track	Slider pressed active track color	md.comp.slider.pressed.active.track.color	md.sys.color.primary
+Slider	Pressed (ripple)	Track	Slider pressed inactive track color	md.comp.slider.pressed.inactive.track.color	md.sys.color.secondary-container
+Slider	Pressed (ripple)	Value indicator	Slider value indicator container color	md.comp.slider.value-indicator.container.color	md.sys.color.inverse-surface
+Slider	Pressed (ripple)	Value indicator	Slider value indicator label font	md.comp.slider.value-indicator.label.label-text.font	md.sys.typescale.label-large.font
+Slider	Pressed (ripple)	Value indicator	Slider value indicator label font color	md.comp.slider.value-indicator.label.label-text.color	md.sys.color.inverse-on-surface
+Slider	Pressed (ripple)	Value indicator	Slider value indicator label line height	md.comp.slider.value-indicator.label.label-text.line-height	md.sys.typescale.label-large.line-height
+Slider	Pressed (ripple)	Value indicator	Slider value indicator label size	md.comp.slider.value-indicator.label.label-text.size	md.sys.typescale.label-large.size
+Slider	Pressed (ripple)	Value indicator	Slider value indicator label tracking	md.comp.slider.value-indicator.label.label-text.tracking	md.sys.typescale.body-large.tracking
+Slider	Pressed (ripple)	Value indicator	Slider value indicator label weight	md.comp.slider.value-indicator.label.label-text.weight	md.sys.typescale.body-large.weight
+Slider	Pressed (ripple)	Value indicator	Slider value indicator active bottom space	md.comp.slider.value-indicator.active.bottom-space	md.sys.measurement.space150
+Slider - Size - Xsmall	Active track	-	Slider xsmall active track height	md.comp.slider.xsmall.active.track.height	16dp
+Slider - Size - Xsmall	Active track	-	Slider xsmall active track leading shape	md.comp.slider.xsmall.active.track.shape.leading	8dp
+Slider - Size - Xsmall	Inactive track	-	Slider xsmall inactive track height	md.comp.slider.xsmall.inactive.track.height	16dp
+Slider - Size - Xsmall	Inactive track	-	Slider xsmall inactive track trailing shape	md.comp.slider.xsmall.inactive.track.shape.trailing	8dp
+Slider - Size - Xsmall	Handle	-	Slider xsmall active handle height	md.comp.slider.xsmall.active.handle.height	44dp
+Slider - Size - Small	Active track	-	Slider small active track height	md.comp.slider.small.active.track.height	24dp
+Slider - Size - Small	Active track	-	Slider small active track leading shape	md.comp.slider.small.active.track.shape.leading	8dp
+Slider - Size - Small	Inactive track	-	Slider small inactive track height	md.comp.slider.small.inactive.track.height	24dp
+Slider - Size - Small	Inactive track	-	Slider small inactive track trailing shape	md.comp.slider.small.inactive.track.shape.trailing	8dp
+Slider - Size - Small	Handle	-	Slider small active handle height	md.comp.slider.small.active.handle.height	44dp
+Slider - Size - Medium	Active track	-	Slider medium active track height	md.comp.slider.medium.active.track.height	40dp
+Slider - Size - Medium	Active track	-	Slider medium active track leading shape	md.comp.slider.medium.active.track.shape.leading	12dp
+Slider - Size - Medium	Inactive track	-	Slider medium inactive track height	md.comp.slider.medium.inactive.track.height	40dp
+Slider - Size - Medium	Inactive track	-	Slider medium inactive track trailing shape	md.comp.slider.medium.inactive.track.shape.trailing	12dp
+Slider - Size - Medium	Handle	-	Slider medium active handle height	md.comp.slider.medium.active.handle.height	52dp
+Slider - Size - Medium	Icon	-	Slider medium icon padding	md.comp.slider.medium.icon.padding	6dp
+Slider - Size - Medium	Icon	-	Slider medium icon size	md.comp.slider.medium.icon.size	24dp
+Slider - Size - Large	Active track	-	Slider large active track height	md.comp.slider.large.active.track.height	56dp
+Slider - Size - Large	Active track	-	Slider large active track leading shape	md.comp.slider.large.active.track.shape.leading	16dp
+Slider - Size - Large	Inactive track	-	Slider large inactive track trailing shape	md.comp.slider.large.inactive.track.height	56dp
+Slider - Size - Large	Inactive track	-	Slider large inactive track trailing shape	md.comp.slider.large.inactive.track.shape.trailing	16dp
+Slider - Size - Large	Handle	-	Slider large active handle height	md.comp.slider.large.active.handle.height	68dp
+Slider - Size - Large	Icon	-	Slider large icon padding	md.comp.slider.large.icon.padding	6dp
+Slider - Size - Large	Icon	-	Slider large icon size	md.comp.slider.large.icon.size	24dp
+Slider - Size - Xlarge	Active track	-	Slider xlarge active track height	md.comp.slider.xlarge.active.track.height	96dp
+Slider - Size - Xlarge	Active track	-	Slider xlarge active track leading shape	md.comp.slider.xlarge.active.track.shape.leading	28dp
+Slider - Size - Xlarge	Inactive track	-	Slider xlarge inactive track height	md.comp.slider.xlarge.inactive.track.height	96dp
+Slider - Size - Xlarge	Inactive track	-	Slider xlarge inactive track trailing shape	md.comp.slider.xlarge.inactive.track.shape.trailing	28dp
+Slider - Size - Xlarge	Handle	-	Slider xlarge active handle height	md.comp.slider.xlarge.active.handle.height	108dp
+Slider - Size - Xlarge	Icon	-	Slider xlarge icon padding	md.comp.slider.xlarge.icon.padding	8dp
+Slider - Size - Xlarge	Icon	-	Slider xlarge icon size	md.comp.slider.xlarge.icon.size	32dp

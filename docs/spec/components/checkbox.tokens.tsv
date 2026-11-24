@@ -1,0 +1,81 @@
+Checkbox	Enabled	Container	Checkbox container width	md.comp.checkbox.container.width	18dp
+Checkbox	Enabled	Container	Checkbox container height	md.comp.checkbox.container.height	18dp
+Checkbox	Enabled	Container	Checkbox container size	md.comp.checkbox.container.size	18dp
+Checkbox	Enabled	Container	Checkbox container shape	md.comp.checkbox.container.shape	Rounded corners
+Checkbox	Enabled	Container	Checkbox unselected outline color	md.comp.checkbox.unselected.outline.color	md.sys.color.on-surface-variant
+Checkbox	Enabled	Container	Checkbox unselected outline width	md.comp.checkbox.unselected.outline.width	2dp
+Checkbox	Enabled	Container	Checkbox selected container color	md.comp.checkbox.selected.container.color	md.sys.color.primary
+Checkbox	Enabled	Container	Checkbox selected outline width	md.comp.checkbox.selected.outline.width	0dp
+Checkbox	Enabled	Container	Checkbox unselected error outline color	md.comp.checkbox.unselected.error.outline.color	md.sys.color.error
+Checkbox	Enabled	Container	Checkbox selected error container color	md.comp.checkbox.selected.error.container.color	md.sys.color.error
+Checkbox	Enabled	Icon	Checkbox icon size	md.comp.checkbox.icon.size	18dp
+Checkbox	Enabled	Icon	Checkbox selected icon color	md.comp.checkbox.selected.icon.color	md.sys.color.on-primary
+Checkbox	Enabled	Icon	Checkbox selected error icon color	md.comp.checkbox.selected.error.icon.color	md.sys.color.on-error
+Checkbox	Enabled	Icon	Checkbox unselected icon color	md.comp.checkbox.unselected.icon.color	md.sys.color.on-surface
+Checkbox	Enabled	State layer	Checkbox state layer size	md.comp.checkbox.state-layer.size	40dp
+Checkbox	Enabled	State layer	Checkbox state layer shape	md.comp.checkbox.state-layer.shape	md.sys.shape.corner.full
+Checkbox	Disabled	Container	Checkbox unselected disabled outline color	md.comp.checkbox.unselected.disabled.outline.color	md.sys.color.on-surface
+Checkbox	Disabled	Container	Checkbox unselected disabled outline width	md.comp.checkbox.unselected.disabled.outline.width	2dp
+Checkbox	Disabled	Container	Checkbox unselected disabled container opacity	md.comp.checkbox.unselected.disabled.container.opacity	0.38
+Checkbox	Disabled	Container	Checkbox selected disabled container color	md.comp.checkbox.selected.disabled.container.color	md.sys.color.on-surface
+Checkbox	Disabled	Container	Checkbox selected disabled container opacity	md.comp.checkbox.selected.disabled.container.opacity	0.38
+Checkbox	Disabled	Container	Checkbox selected disabled container outline width	md.comp.checkbox.selected.disabled.container.outline.width	0dp
+Checkbox	Disabled	Icon	Checkbox selected disabled icon color	md.comp.checkbox.selected.disabled.icon.color	md.sys.color.surface
+Checkbox	Disabled	Icon	Checkbox disabled selected icon color	md.comp.checkbox.disabled.selected.icon.color	md.sys.color.primary
+Checkbox	Disabled	Icon	Checkbox disabled selected icon opacity	md.comp.checkbox.disabled.selected.icon.opacity	0.38
+Checkbox	Disabled	Icon	Checkbox disabled unselected icon color	md.comp.checkbox.disabled.unselected.icon.color	md.sys.color.primary
+Checkbox	Disabled	Icon	Checkbox disabled unselected icon opacity	md.comp.checkbox.disabled.unselected.icon.opacity	0.38
+Checkbox	Hovered	Container	Checkbox unselected hover outline color	md.comp.checkbox.unselected.hover.outline.color	md.sys.color.on-surface
+Checkbox	Hovered	Container	Checkbox unselected hover outline width	md.comp.checkbox.unselected.hover.outline.width	2dp
+Checkbox	Hovered	Container	Checkbox selected hover container color	md.comp.checkbox.selected.hover.container.color	md.sys.color.primary
+Checkbox	Hovered	Container	Checkbox selected hover outline width	md.comp.checkbox.selected.hover.outline.width	0dp
+Checkbox	Hovered	Container	Checkbox unselected error hover outline color	md.comp.checkbox.unselected.error.hover.outline.color	md.sys.color.error
+Checkbox	Hovered	Container	Checkbox unselected error hover outline width	md.comp.checkbox.unselected.error.hover.outline.width	2dp
+Checkbox	Hovered	Container	Checkbox selected error hover container color	md.comp.checkbox.selected.error.hover.container.color	md.sys.color.error
+Checkbox	Hovered	Container	Checkbox selected error hover outline width	md.comp.checkbox.selected.error.hover.outline.width	0dp
+Checkbox	Hovered	State layer	Checkbox selected hover state layer color	md.comp.checkbox.selected.hover.state-layer.color	md.sys.color.primary
+Checkbox	Hovered	State layer	Checkbox selected hover state layer opacity	md.comp.checkbox.selected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Checkbox	Hovered	State layer	Checkbox unselected hover state layer color	md.comp.checkbox.unselected.hover.state-layer.color	md.sys.color.on-surface
+Checkbox	Hovered	State layer	Checkbox unselected hover state layer opacity	md.comp.checkbox.unselected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Checkbox	Hovered	State layer	Checkbox error hover state layer color	md.comp.checkbox.error.hover.state-layer.color	md.sys.color.error
+Checkbox	Hovered	State layer	Checkbox error hover state layer opacity	md.comp.checkbox.error.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Checkbox	Hovered	Icon	Checkbox selected hover icon color	md.comp.checkbox.selected.hover.icon.color	md.sys.color.on-primary
+Checkbox	Hovered	Icon	Checkbox selected error hover icon color	md.comp.checkbox.selected.error.hover.icon.color	md.sys.color.on-error
+Checkbox	Hovered	Icon	Checkbox unselected hover icon color	md.comp.checkbox.unselected.hover.icon.color	md.sys.color.on-surface
+Checkbox	Focused	Focus indicator	Checkbox focus indicator color	md.comp.checkbox.focus.indicator.color	md.sys.color.secondary
+Checkbox	Focused	Focus indicator	Checkbox focus indicator thickness	md.comp.checkbox.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Checkbox	Focused	Focus indicator	Checkbox focus indicator offset	md.comp.checkbox.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Checkbox	Focused	Container	Checkbox unselected focus outline color	md.comp.checkbox.unselected.focus.outline.color	md.sys.color.on-surface
+Checkbox	Focused	Container	Checkbox unselected focus outline width	md.comp.checkbox.unselected.focus.outline.width	2dp
+Checkbox	Focused	Container	Checkbox selected focus container color	md.comp.checkbox.selected.focus.container.color	md.sys.color.primary
+Checkbox	Focused	Container	Checkbox selected focus outline width	md.comp.checkbox.selected.focus.outline.width	0dp
+Checkbox	Focused	Container	Checkbox unselected error focus outline color	md.comp.checkbox.unselected.error.focus.outline.color	md.sys.color.error
+Checkbox	Focused	Container	Checkbox unselected error focusd outline width	md.comp.checkbox.unselected.error.focus.outline.width	2dp
+Checkbox	Focused	Container	Checkbox selected error focus container color	md.comp.checkbox.selected.error.focus.container.color	md.sys.color.error
+Checkbox	Focused	Container	Checkbox selected error focus outline width	md.comp.checkbox.selected.error.focus.outline.width	0dp
+Checkbox	Focused	State layer	Checkbox error focus state layer opacity	md.comp.checkbox.error.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Checkbox	Focused	State layer	Checkbox selected focus state layer color	md.comp.checkbox.selected.focus.state-layer.color	md.sys.color.primary
+Checkbox	Focused	State layer	Checkbox selected focus state layer opacity	md.comp.checkbox.selected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Checkbox	Focused	State layer	Checkbox unselected focus state layer color	md.comp.checkbox.unselected.focus.state-layer.color	md.sys.color.on-surface
+Checkbox	Focused	State layer	Checkbox unselected focus state layer opacity	md.comp.checkbox.unselected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Checkbox	Focused	State layer	Checkbox error focus state layer color	md.comp.checkbox.error.focus.state-layer.color	md.sys.color.error
+Checkbox	Focused	Icon	Checkbox selected focus icon color	md.comp.checkbox.selected.focus.icon.color	md.sys.color.on-primary
+Checkbox	Focused	Icon	Checkbox selected error focus icon color	md.comp.checkbox.selected.error.focus.icon.color	md.sys.color.on-error
+Checkbox	Focused	Icon	Checkbox unselected focus icon color	md.comp.checkbox.unselected.focus.icon.color	md.sys.color.on-surface
+Checkbox	Pressed (ripple)	Container	Checkbox unselected pressed outline color	md.comp.checkbox.unselected.pressed.outline.color	md.sys.color.on-surface
+Checkbox	Pressed (ripple)	Container	Checkbox unselected pressed outline width	md.comp.checkbox.unselected.pressed.outline.width	2dp
+Checkbox	Pressed (ripple)	Container	Checkbox selected pressed container color	md.comp.checkbox.selected.pressed.container.color	md.sys.color.primary
+Checkbox	Pressed (ripple)	Container	Checkbox selected pressed outline width	md.comp.checkbox.selected.pressed.outline.width	0dp
+Checkbox	Pressed (ripple)	Container	Checkbox unselected error pressed outline color	md.comp.checkbox.unselected.error.pressed.outline.color	md.sys.color.error
+Checkbox	Pressed (ripple)	Container	Checkbox unselected error pressed outline width	md.comp.checkbox.unselected.error.pressed.outline.width	2dp
+Checkbox	Pressed (ripple)	Container	Checkbox selected error pressed container color	md.comp.checkbox.selected.error.pressed.container.color	md.sys.color.error
+Checkbox	Pressed (ripple)	Container	Checkbox selected error pressed outline width	md.comp.checkbox.selected.error.pressed.outline.width	0dp
+Checkbox	Pressed (ripple)	State layer	Checkbox unselected pressed state layer color	md.comp.checkbox.unselected.pressed.state-layer.color	md.sys.color.primary
+Checkbox	Pressed (ripple)	State layer	Checkbox unselected pressed state layer opacity	md.comp.checkbox.unselected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Checkbox	Pressed (ripple)	State layer	Checkbox selected pressed state layer color	md.comp.checkbox.selected.pressed.state-layer.color	md.sys.color.on-surface
+Checkbox	Pressed (ripple)	State layer	Checkbox selected pressed state layer opacity	md.comp.checkbox.selected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Checkbox	Pressed (ripple)	State layer	Checkbox error pressed state layer color	md.comp.checkbox.error.pressed.state-layer.color	md.sys.color.error
+Checkbox	Pressed (ripple)	State layer	Checkbox error pressed state layer opacity	md.comp.checkbox.error.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Checkbox	Pressed (ripple)	Icon	Checkbox selected pressed icon color	md.comp.checkbox.selected.pressed.icon.color	md.sys.color.on-primary
+Checkbox	Pressed (ripple)	Icon	Checkbox selected error pressed icon color	md.comp.checkbox.selected.error.pressed.icon.color	md.sys.color.on-error
+Checkbox	Pressed (ripple)	Icon	Checkbox unselected pressed icon color	md.comp.checkbox.unselected.pressed.icon.color	md.sys.color.on-surface

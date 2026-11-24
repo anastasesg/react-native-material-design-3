@@ -344,7 +344,7 @@ As an illustration, employ filled text fields within one area and outlined text 
 
 ## Tokens
 
-Moved to `text-fields.tokens.json`. Query it with `bash scripts/spec.sh tokens text-fields`.
+Moved to `text-fields.tokens.json`. The current rows are in `text-fields.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens text-fields`.
 
 ## Filled text field
 

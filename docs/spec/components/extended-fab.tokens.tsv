@@ -1,0 +1,361 @@
+Extended FAB - Size - Small	-	-	Extended FAB small container height	md.comp.extended-fab.small.container.height	56dp
+Extended FAB - Size - Small	-	-	Extended FAB small label text	md.comp.extended-fab.small.label-text	md.sys.typescale.title-medium
+Extended FAB - Size - Small	-	-	Extended FAB small icon size	md.comp.extended-fab.small.icon.size	24dp
+Extended FAB - Size - Small	-	-	Extended FAB small container shape	md.comp.extended-fab.small.container.shape	md.sys.shape.corner.large
+Extended FAB - Size - Small	-	-	Extended FAB small leading space	md.comp.extended-fab.small.leading-space	md.sys.measurement.space200
+Extended FAB - Size - Small	-	-	Extended FAB small icon label space	md.comp.extended-fab.small.icon-label-space	md.sys.measurement.space100
+Extended FAB - Size - Small	-	-	Extended FAB small trailing space	md.comp.extended-fab.small.trailing-space	md.sys.measurement.space200
+Extended FAB - Size - Medium	-	-	Extended FAB medium container height	md.comp.extended-fab.medium.container.height	80dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium label text	md.comp.extended-fab.medium.label-text	md.sys.typescale.title-large
+Extended FAB - Size - Medium	-	-	Extended FAB medium icon size	md.comp.extended-fab.medium.icon.size	28dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium container shape	md.comp.extended-fab.medium.container.shape	md.sys.shape.corner.large-increased
+Extended FAB - Size - Medium	-	-	Extended FAB medium leading space	md.comp.extended-fab.medium.leading-space	26dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium icon label space	md.comp.extended-fab.medium.icon-label-space	md.sys.measurement.space150
+Extended FAB - Size - Medium	-	-	Extended FAB medium trailing space	md.comp.extended-fab.medium.trailing-space	26dp
+Extended FAB - Size - Large	-	-	Extended FAB large container height	md.comp.extended-fab.large.container.height	96dp
+Extended FAB - Size - Large	-	-	Extended FAB large label text	md.comp.extended-fab.large.label-text	md.sys.typescale.headline-small
+Extended FAB - Size - Large	-	-	Extended FAB large icon size	md.comp.extended-fab.large.icon.size	36dp
+Extended FAB - Size - Large	-	-	Extended FAB large container shape	md.comp.extended-fab.large.container.shape	md.sys.shape.corner.extra-large
+Extended FAB - Size - Large	-	-	Extended FAB large leading space	md.comp.extended-fab.large.leading-space	28dp
+Extended FAB - Size - Large	-	-	Extended FAB large icon label space	md.comp.extended-fab.large.icon-label-space	md.sys.measurement.space200
+Extended FAB - Size - Large	-	-	Extended FAB large trailing space	md.comp.extended-fab.large.trailing-space	28dp
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container color	md.comp.extended-fab.primary-container.container.color	md.sys.color.primary-container
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container elevation	md.comp.extended-fab.primary-container.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container shadow color	md.comp.extended-fab.primary-container.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary label text color	md.comp.extended-fab.primary-container.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container icon color	md.comp.extended-fab.primary-container.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered container elevation	md.comp.extended-fab.primary-container.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered state layer color	md.comp.extended-fab.primary-container.hovered.state-layer.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered state layer opacity	md.comp.extended-fab.primary-container.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered label text color	md.comp.extended-fab.primary-container.hovered.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered icon color	md.comp.extended-fab.primary-container.hovered.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused container elevation	md.comp.extended-fab.primary-container.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused state layer color	md.comp.extended-fab.primary-container.focused.state-layer.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused state layer opacity	md.comp.extended-fab.primary-container.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused label text color	md.comp.extended-fab.primary-container.focused.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused icon color	md.comp.extended-fab.primary-container.focused.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed container elevation	md.comp.extended-fab.primary-container.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed state layer color	md.comp.extended-fab.primary-container.pressed.state-layer.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed state layer opacity	md.comp.extended-fab.primary-container.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed label text color	md.comp.extended-fab.primary-container.pressed.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed icon color	md.comp.extended-fab.primary-container.pressed.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container color	md.comp.extended-fab.secondary-container.container.color	md.sys.color.secondary-container
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container elevation	md.comp.extended-fab.secondary-container.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container shadow color	md.comp.extended-fab.secondary-container.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary label text color	md.comp.extended-fab.secondary-container.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container icon color	md.comp.extended-fab.secondary-container.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered container elevation	md.comp.extended-fab.secondary-container.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered state layer color	md.comp.extended-fab.secondary-container.hovered.state-layer.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered state layer opacity	md.comp.extended-fab.secondary-container.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered label text color	md.comp.extended-fab.secondary-container.hovered.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered icon color	md.comp.extended-fab.secondary-container.hovered.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused container elevation	md.comp.extended-fab.secondary-container.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused state layer color	md.comp.extended-fab.secondary-container.focused.state-layer.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused state layer opacity	md.comp.extended-fab.secondary-container.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused label text color	md.comp.extended-fab.secondary-container.focused.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused icon color	md.comp.extended-fab.secondary-container.focused.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed container elevation	md.comp.extended-fab.secondary-container.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed state layer color	md.comp.extended-fab.secondary-container.pressed.state-layer.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed state layer opacity	md.comp.extended-fab.secondary-container.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed label text color	md.comp.extended-fab.secondary-container.pressed.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed icon color	md.comp.extended-fab.secondary-container.pressed.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container color	md.comp.extended-fab.tertiary-container.container.color	md.sys.color.tertiary-container
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container elevation	md.comp.extended-fab.tertiary-container.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container shadow color	md.comp.extended-fab.tertiary-container.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary label text color	md.comp.extended-fab.tertiary-container.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container icon color	md.comp.extended-fab.tertiary-container.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered container elevation	md.comp.extended-fab.tertiary-container.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered state layer color	md.comp.extended-fab.tertiary-container.hovered.state-layer.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered state layer opacity	md.comp.extended-fab.tertiary-container.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered label text color	md.comp.extended-fab.tertiary-container.hovered.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered icon color	md.comp.extended-fab.tertiary-container.hovered.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused container elevation	md.comp.extended-fab.tertiary-container.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused state layer color	md.comp.extended-fab.tertiary-container.focused.state-layer.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused state layer opacity	md.comp.extended-fab.tertiary-container.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused label text color	md.comp.extended-fab.tertiary-container.focused.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused icon color	md.comp.extended-fab.tertiary-container.focused.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed container elevation	md.comp.extended-fab.tertiary-container.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed state layer color	md.comp.extended-fab.tertiary-container.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed state layer opacity	md.comp.extended-fab.tertiary-container.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed label text color	md.comp.extended-fab.tertiary-container.pressed.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed icon color	md.comp.extended-fab.tertiary-container.pressed.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container color	md.comp.extended-fab.primary.container.color	md.sys.color.primary
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container elevation	md.comp.extended-fab.primary.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container shadow color	md.comp.extended-fab.primary.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary label text color	md.comp.extended-fab.primary.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container icon color	md.comp.extended-fab.primary.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered container elevation	md.comp.extended-fab.primary.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered state layer color	md.comp.extended-fab.primary.hovered.state-layer.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered state layer opacity	md.comp.extended-fab.primary.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered label text color	md.comp.extended-fab.primary.hovered.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered icon color	md.comp.extended-fab.primary.hovered.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused container elevation	md.comp.extended-fab.primary.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused state layer color	md.comp.extended-fab.primary.focused.state-layer.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused state layer opacity	md.comp.extended-fab.primary.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused label text color	md.comp.extended-fab.primary.focused.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused icon color	md.comp.extended-fab.primary.focused.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed container elevation	md.comp.extended-fab.primary.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed state layer color	md.comp.extended-fab.primary.pressed.state-layer.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed state layer opacity	md.comp.extended-fab.primary.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed label text color	md.comp.extended-fab.primary.pressed.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed icon color	md.comp.extended-fab.primary.pressed.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container color	md.comp.extended-fab.secondary.container.color	md.sys.color.secondary
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container elevation	md.comp.extended-fab.secondary.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container shadow color	md.comp.extended-fab.secondary.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary label text color	md.comp.extended-fab.secondary.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container icon color	md.comp.extended-fab.secondary.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered container elevation	md.comp.extended-fab.secondary.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered state layer color	md.comp.extended-fab.secondary.hovered.state-layer.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered state layer opacity	md.comp.extended-fab.secondary.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered label text color	md.comp.extended-fab.secondary.hovered.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered icon color	md.comp.extended-fab.secondary.hovered.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused container elevation	md.comp.extended-fab.secondary.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused state layer color	md.comp.extended-fab.secondary.focused.state-layer.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused state layer opacity	md.comp.extended-fab.secondary.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused label text color	md.comp.extended-fab.secondary.focused.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused icon color	md.comp.extended-fab.secondary.focused.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed container elevation	md.comp.extended-fab.secondary.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed state layer color	md.comp.extended-fab.secondary.pressed.state-layer.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed state layer opacity	md.comp.extended-fab.secondary.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed label text color	md.comp.extended-fab.secondary.pressed.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed icon color	md.comp.extended-fab.secondary.pressed.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container color	md.comp.extended-fab.tertiary.container.color	md.sys.color.tertiary
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container elevation	md.comp.extended-fab.tertiary.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container shadow color	md.comp.extended-fab.tertiary.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary label text color	md.comp.extended-fab.tertiary.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container icon color	md.comp.extended-fab.tertiary.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered container elevation	md.comp.extended-fab.tertiary.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered state layer color	md.comp.extended-fab.tertiary.hovered.state-layer.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered state layer opacity	md.comp.extended-fab.tertiary.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered label text color	md.comp.extended-fab.tertiary.hovered.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered icon color	md.comp.extended-fab.tertiary.hovered.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused container elevation	md.comp.extended-fab.tertiary.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused state layer color	md.comp.extended-fab.tertiary.focused.state-layer.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused state layer opacity	md.comp.extended-fab.tertiary.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused label text color	md.comp.extended-fab.tertiary.focused.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused icon color	md.comp.extended-fab.tertiary.focused.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed container elevation	md.comp.extended-fab.tertiary.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed state layer color	md.comp.extended-fab.tertiary.pressed.state-layer.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed state layer opacity	md.comp.extended-fab.tertiary.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed label text color	md.comp.extended-fab.tertiary.pressed.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed icon color	md.comp.extended-fab.tertiary.pressed.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container color	md.comp.extended-fab.primary-container.container.color	md.sys.color.primary-container
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container elevation	md.comp.extended-fab.primary-container.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container shadow color	md.comp.extended-fab.primary-container.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary label text color	md.comp.extended-fab.primary-container.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Enabled	-	Extended FAB tonal primary container icon color	md.comp.extended-fab.primary-container.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered container elevation	md.comp.extended-fab.primary-container.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered state layer color	md.comp.extended-fab.primary-container.hovered.state-layer.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered state layer opacity	md.comp.extended-fab.primary-container.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered label text color	md.comp.extended-fab.primary-container.hovered.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Hovered	-	Extended FAB tonal primary hovered icon color	md.comp.extended-fab.primary-container.hovered.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused container elevation	md.comp.extended-fab.primary-container.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused state layer color	md.comp.extended-fab.primary-container.focused.state-layer.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused state layer opacity	md.comp.extended-fab.primary-container.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused label text color	md.comp.extended-fab.primary-container.focused.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Focused	-	Extended FAB tonal primary focused icon color	md.comp.extended-fab.primary-container.focused.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed container elevation	md.comp.extended-fab.primary-container.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed state layer color	md.comp.extended-fab.primary-container.pressed.state-layer.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed state layer opacity	md.comp.extended-fab.primary-container.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed label text color	md.comp.extended-fab.primary-container.pressed.label-text.color	md.sys.color.on-primary-container
+Extended FAB - Color - Tonal primary	Pressed	-	Extended FAB tonal primary pressed icon color	md.comp.extended-fab.primary-container.pressed.icon.color	md.sys.color.on-primary-container
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container color	md.comp.extended-fab.primary.container.color	md.sys.color.primary
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container elevation	md.comp.extended-fab.primary.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container shadow color	md.comp.extended-fab.primary.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary label text color	md.comp.extended-fab.primary.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Enabled	-	Extended FAB primary container icon color	md.comp.extended-fab.primary.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered container elevation	md.comp.extended-fab.primary.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered state layer color	md.comp.extended-fab.primary.hovered.state-layer.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered state layer opacity	md.comp.extended-fab.primary.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered label text color	md.comp.extended-fab.primary.hovered.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Hovered	-	Extended FAB primary hovered icon color	md.comp.extended-fab.primary.hovered.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused container elevation	md.comp.extended-fab.primary.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused state layer color	md.comp.extended-fab.primary.focused.state-layer.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused state layer opacity	md.comp.extended-fab.primary.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused label text color	md.comp.extended-fab.primary.focused.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Focused	-	Extended FAB primary focused icon color	md.comp.extended-fab.primary.focused.icon.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed container elevation	md.comp.extended-fab.primary.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed state layer color	md.comp.extended-fab.primary.pressed.state-layer.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed state layer opacity	md.comp.extended-fab.primary.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed label text color	md.comp.extended-fab.primary.pressed.label-text.color	md.sys.color.on-primary
+Extended FAB - Color - Primary	Pressed	-	Extended FAB primary pressed icon color	md.comp.extended-fab.primary.pressed.icon.color	md.sys.color.on-primary
+Extended FAB - Size - Large	-	-	Extended FAB large container height	md.comp.extended-fab.large.container.height	96dp
+Extended FAB - Size - Large	-	-	Extended FAB large label text	md.comp.extended-fab.large.label-text	md.sys.typescale.headline-small
+Extended FAB - Size - Large	-	-	Extended FAB large icon size	md.comp.extended-fab.large.icon.size	36dp
+Extended FAB - Size - Large	-	-	Extended FAB large container shape	md.comp.extended-fab.large.container.shape	md.sys.shape.corner.extra-large
+Extended FAB - Size - Large	-	-	Extended FAB large leading space	md.comp.extended-fab.large.leading-space	28dp
+Extended FAB - Size - Large	-	-	Extended FAB large icon label space	md.comp.extended-fab.large.icon-label-space	md.sys.measurement.space200
+Extended FAB - Size - Large	-	-	Extended FAB large trailing space	md.comp.extended-fab.large.trailing-space	28dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium container height	md.comp.extended-fab.medium.container.height	80dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium label text	md.comp.extended-fab.medium.label-text	md.sys.typescale.title-large
+Extended FAB - Size - Medium	-	-	Extended FAB medium icon size	md.comp.extended-fab.medium.icon.size	28dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium container shape	md.comp.extended-fab.medium.container.shape	md.sys.shape.corner.large-increased
+Extended FAB - Size - Medium	-	-	Extended FAB medium leading space	md.comp.extended-fab.medium.leading-space	26dp
+Extended FAB - Size - Medium	-	-	Extended FAB medium icon label space	md.comp.extended-fab.medium.icon-label-space	md.sys.measurement.space150
+Extended FAB - Size - Medium	-	-	Extended FAB medium trailing space	md.comp.extended-fab.medium.trailing-space	26dp
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container color	md.comp.extended-fab.secondary-container.container.color	md.sys.color.secondary-container
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container elevation	md.comp.extended-fab.secondary-container.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container shadow color	md.comp.extended-fab.secondary-container.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary label text color	md.comp.extended-fab.secondary-container.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Enabled	-	Extended FAB tonal secondary container icon color	md.comp.extended-fab.secondary-container.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered container elevation	md.comp.extended-fab.secondary-container.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered state layer color	md.comp.extended-fab.secondary-container.hovered.state-layer.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered state layer opacity	md.comp.extended-fab.secondary-container.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered label text color	md.comp.extended-fab.secondary-container.hovered.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Hovered	-	Extended FAB tonal secondary hovered icon color	md.comp.extended-fab.secondary-container.hovered.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused container elevation	md.comp.extended-fab.secondary-container.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused state layer color	md.comp.extended-fab.secondary-container.focused.state-layer.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused state layer opacity	md.comp.extended-fab.secondary-container.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused label text color	md.comp.extended-fab.secondary-container.focused.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Focused	-	Extended FAB tonal secondary focused icon color	md.comp.extended-fab.secondary-container.focused.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed container elevation	md.comp.extended-fab.secondary-container.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed state layer color	md.comp.extended-fab.secondary-container.pressed.state-layer.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed state layer opacity	md.comp.extended-fab.secondary-container.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed label text color	md.comp.extended-fab.secondary-container.pressed.label-text.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal secondary	Pressed	-	Extended FAB tonal secondary pressed icon color	md.comp.extended-fab.secondary-container.pressed.icon.color	md.sys.color.on-secondary-container
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container color	md.comp.extended-fab.tertiary-container.container.color	md.sys.color.tertiary-container
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container elevation	md.comp.extended-fab.tertiary-container.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container shadow color	md.comp.extended-fab.tertiary-container.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary label text color	md.comp.extended-fab.tertiary-container.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Enabled	-	Extended FAB tonal tertiary container icon color	md.comp.extended-fab.tertiary-container.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered container elevation	md.comp.extended-fab.tertiary-container.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered state layer color	md.comp.extended-fab.tertiary-container.hovered.state-layer.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered state layer opacity	md.comp.extended-fab.tertiary-container.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered label text color	md.comp.extended-fab.tertiary-container.hovered.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Hovered	-	Extended FAB tonal tertiary hovered icon color	md.comp.extended-fab.tertiary-container.hovered.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused container elevation	md.comp.extended-fab.tertiary-container.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused state layer color	md.comp.extended-fab.tertiary-container.focused.state-layer.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused state layer opacity	md.comp.extended-fab.tertiary-container.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused label text color	md.comp.extended-fab.tertiary-container.focused.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Focused	-	Extended FAB tonal tertiary focused icon color	md.comp.extended-fab.tertiary-container.focused.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed container elevation	md.comp.extended-fab.tertiary-container.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed state layer color	md.comp.extended-fab.tertiary-container.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed state layer opacity	md.comp.extended-fab.tertiary-container.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed label text color	md.comp.extended-fab.tertiary-container.pressed.label-text.color	md.sys.color.on-tertiary-container
+Extended FAB - Color - Tonal tertiary	Pressed	-	Extended FAB tonal tertiary pressed icon color	md.comp.extended-fab.tertiary-container.pressed.icon.color	md.sys.color.on-tertiary-container
+Extended FAB - Size - Small	-	-	Extended FAB small container height	md.comp.extended-fab.small.container.height	56dp
+Extended FAB - Size - Small	-	-	Extended FAB small label text	md.comp.extended-fab.small.label-text	md.sys.typescale.title-medium
+Extended FAB - Size - Small	-	-	Extended FAB small icon size	md.comp.extended-fab.small.icon.size	24dp
+Extended FAB - Size - Small	-	-	Extended FAB small container shape	md.comp.extended-fab.small.container.shape	md.sys.shape.corner.large
+Extended FAB - Size - Small	-	-	Extended FAB small leading space	md.comp.extended-fab.small.leading-space	md.sys.measurement.space200
+Extended FAB - Size - Small	-	-	Extended FAB small icon label space	md.comp.extended-fab.small.icon-label-space	md.sys.measurement.space100
+Extended FAB - Size - Small	-	-	Extended FAB small trailing space	md.comp.extended-fab.small.trailing-space	md.sys.measurement.space200
+Extended FAB - Size - Baseline	-	-	Extended FAB container height	md.comp.extended-fab.container.height	56dp
+Extended FAB - Size - Baseline	-	-	Extended FAB label text	md.comp.extended-fab.label-text	md.sys.typescale.label-large
+Extended FAB - Size - Baseline	-	-	Extended FAB icon size	md.comp.extended-fab.icon.size	24dp
+Extended FAB - Size - Baseline	-	-	Extended FAB container shape	md.comp.extended-fab.container.shape	md.sys.shape.corner.large
+Extended FAB - Size - Baseline	-	-	Extended FAB leading space	md.comp.extended-fab.leading-space	md.sys.measurement.space200
+Extended FAB - Size - Baseline	-	-	Extended FAB icon label space	md.comp.extended-fab.icon-label-space	md.sys.measurement.space150
+Extended FAB - Size - Baseline	-	-	Extended FAB trailing space	md.comp.extended-fab.trailing-space	md.sys.measurement.space250
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container color	md.comp.extended-fab.tertiary.container.color	md.sys.color.tertiary
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container elevation	md.comp.extended-fab.tertiary.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container shadow color	md.comp.extended-fab.tertiary.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary label text color	md.comp.extended-fab.tertiary.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Enabled	-	Extended FAB tertiary container icon color	md.comp.extended-fab.tertiary.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered container elevation	md.comp.extended-fab.tertiary.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered state layer color	md.comp.extended-fab.tertiary.hovered.state-layer.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered state layer opacity	md.comp.extended-fab.tertiary.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered label text color	md.comp.extended-fab.tertiary.hovered.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Hovered	-	Extended FAB tertiary hovered icon color	md.comp.extended-fab.tertiary.hovered.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused container elevation	md.comp.extended-fab.tertiary.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused state layer color	md.comp.extended-fab.tertiary.focused.state-layer.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused state layer opacity	md.comp.extended-fab.tertiary.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused label text color	md.comp.extended-fab.tertiary.focused.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Focused	-	Extended FAB tertiary focused icon color	md.comp.extended-fab.tertiary.focused.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed container elevation	md.comp.extended-fab.tertiary.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed state layer color	md.comp.extended-fab.tertiary.pressed.state-layer.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed state layer opacity	md.comp.extended-fab.tertiary.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed label text color	md.comp.extended-fab.tertiary.pressed.label-text.color	md.sys.color.on-tertiary
+Extended FAB - Color - Tertiary	Pressed	-	Extended FAB tertiary pressed icon color	md.comp.extended-fab.tertiary.pressed.icon.color	md.sys.color.on-tertiary
+Extended FAB - Color - Surface	Enabled	Container	Extended FAB (primary) container color	md.comp.extended-fab.surface.container.color	md.sys.color.surface-container-high
+Extended FAB - Color - Surface	Enabled	Container	Extended FAB (surface) lowered container color	md.comp.extended-fab.surface.lowered.container.color	md.sys.color.surface-container-low
+Extended FAB - Color - Surface	Enabled	Container	Extended FAB (primary) container shape	md.comp.extended-fab.surface.container.shape	md.sys.shape.corner.large
+Extended FAB - Color - Surface	Enabled	Container	Extended FAB (primary) container height	md.comp.extended-fab.surface.container.height	56dp
+Extended FAB - Color - Surface	Enabled	Container	Extended FAB (primary) container elevation	md.comp.extended-fab.surface.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Surface	Enabled	Container	Extended FAB (primary) container surface tint layer color	md.comp.extended-fab.surface.container.surface-tint-layer.color	md.sys.color.surface-tint
+Extended FAB - Color - Surface	Enabled	Container	Surface extended FAB container shadow color	md.comp.extended-fab.surface.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Surface	Enabled	Container	Surface extended FAB lowered container elevation	md.comp.extended-fab.surface.lowered.container.elevation	md.sys.elevation.level1
+Extended FAB - Color - Surface	Enabled	Label text	Extended FAB (primary) font	md.comp.extended-fab.surface.label-text.font	md.sys.typescale.label-large.font
+Extended FAB - Color - Surface	Enabled	Label text	Extended FAB (primary) height	md.comp.extended-fab.surface.label-text.line-height	md.sys.typescale.label-large.line-height
+Extended FAB - Color - Surface	Enabled	Label text	Extended FAB (primary) size	md.comp.extended-fab.surface.label-text.size	md.sys.typescale.label-large.size
+Extended FAB - Color - Surface	Enabled	Label text	Extended FAB (primary) weight	md.comp.extended-fab.surface.label-text.weight	md.sys.typescale.label-large.weight
+Extended FAB - Color - Surface	Enabled	Label text	Extended FAB (primary) tracking	md.comp.extended-fab.surface.label-text.tracking	md.sys.typescale.label-large.tracking
+Extended FAB - Color - Surface	Enabled	Label text	Label text type style	md.comp.extended-fab.surface.label-text.type	Aa
+Extended FAB - Color - Surface	Enabled	Label text	Extended FAB (primary) color	md.comp.extended-fab.surface.label-text.color	md.sys.color.primary
+Extended FAB - Color - Surface	Enabled	Icon	Extended FAB (primary) icon size	md.comp.extended-fab.surface.icon.size	24dp
+Extended FAB - Color - Surface	Enabled	Icon	Extended FAB (primary) icon color	md.comp.extended-fab.surface.icon.color	md.sys.color.primary
+Extended FAB - Color - Surface	Hovered	Container	Extended FAB (primary) hover container elevation	md.comp.extended-fab.surface.hover.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Surface	Hovered	Container	Surface extended FAB lowered hover container elevation	md.comp.extended-fab.surface.lowered.hover.container.elevation	md.sys.elevation.level2
+Extended FAB - Color - Surface	Hovered	Label text	Extended FAB (primary) hover color	md.comp.extended-fab.surface.hover.label-text.color	md.sys.color.primary
+Extended FAB - Color - Surface	Hovered	State layer	Extended FAB (primary) hover state layer color	md.comp.extended-fab.surface.hover.state-layer.color	md.sys.color.primary
+Extended FAB - Color - Surface	Hovered	State layer	Extended FAB (primary) hover state layer opacity	md.comp.extended-fab.surface.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Surface	Hovered	Icon	Extended FAB (primary) hover icon color	md.comp.extended-fab.surface.hover.icon.color	md.sys.color.primary
+Extended FAB - Color - Surface	Focused	Focus indicator	Extended FAB (primary) focus indicator color	md.comp.extended-fab.surface.focus.indicator.color	md.sys.color.secondary
+Extended FAB - Color - Surface	Focused	Focus indicator	Extended FAB (primary) focus indicator thickness	md.comp.extended-fab.surface.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Extended FAB - Color - Surface	Focused	Focus indicator	Extended FAB (primary) focus indicator offset	md.comp.extended-fab.surface.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Extended FAB - Color - Surface	Focused	Container	Surface extended FAB focus container elevation	md.comp.extended-fab.surface.focus.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Surface	Focused	Container	Surface extended FAB lowered focus container elevation	md.comp.extended-fab.surface.lowered.focus.container.elevation	md.sys.elevation.level1
+Extended FAB - Color - Surface	Focused	Label text	Extended FAB (primary) focus color	md.comp.extended-fab.surface.focus.label-text.color	md.sys.color.primary
+Extended FAB - Color - Surface	Focused	State layer	Extended FAB (primary) focus state layer color	md.comp.extended-fab.surface.focus.state-layer.color	md.sys.color.primary
+Extended FAB - Color - Surface	Focused	State layer	Extended FAB (primary) focus state layer opacity	md.comp.extended-fab.surface.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Surface	Focused	Icon	Extended FAB (primary) focus icon color	md.comp.extended-fab.surface.focus.icon.color	md.sys.color.primary
+Extended FAB - Color - Surface	Pressed (ripple)	Container	Extended FAB (primary) pressed container elevation	md.comp.extended-fab.surface.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Surface	Pressed (ripple)	Container	Surface extended FAB lowered pressed container elevation	md.comp.extended-fab.surface.lowered.pressed.container.elevation	md.sys.elevation.level1
+Extended FAB - Color - Surface	Pressed (ripple)	Label text	Extended FAB (primary) pressed color	md.comp.extended-fab.surface.pressed.label-text.color	md.sys.color.primary
+Extended FAB - Color - Surface	Pressed (ripple)	State layer	Extended FAB (primary) pressed state layer color	md.comp.extended-fab.surface.pressed.state-layer.color	md.sys.color.primary
+Extended FAB - Color - Surface	Pressed (ripple)	State layer	Extended FAB (primary) pressed state layer opacity	md.comp.extended-fab.surface.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Surface	Pressed (ripple)	Icon	Extended FAB (primary) pressed icon color	md.comp.extended-fab.surface.pressed.icon.color	md.sys.color.primary
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container color	md.comp.extended-fab.secondary.container.color	md.sys.color.secondary
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container elevation	md.comp.extended-fab.secondary.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container shadow color	md.comp.extended-fab.secondary.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary label text color	md.comp.extended-fab.secondary.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Enabled	-	Extended FAB secondary container icon color	md.comp.extended-fab.secondary.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered container elevation	md.comp.extended-fab.secondary.hovered.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered state layer color	md.comp.extended-fab.secondary.hovered.state-layer.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered state layer opacity	md.comp.extended-fab.secondary.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered label text color	md.comp.extended-fab.secondary.hovered.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Hovered	-	Extended FAB secondary hovered icon color	md.comp.extended-fab.secondary.hovered.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused container elevation	md.comp.extended-fab.secondary.focused.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused state layer color	md.comp.extended-fab.secondary.focused.state-layer.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused state layer opacity	md.comp.extended-fab.secondary.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused label text color	md.comp.extended-fab.secondary.focused.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Focused	-	Extended FAB secondary focused icon color	md.comp.extended-fab.secondary.focused.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed container elevation	md.comp.extended-fab.secondary.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed state layer color	md.comp.extended-fab.secondary.pressed.state-layer.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed state layer opacity	md.comp.extended-fab.secondary.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed label text color	md.comp.extended-fab.secondary.pressed.label-text.color	md.sys.color.on-secondary
+Extended FAB - Color - Secondary	Pressed	-	Extended FAB secondary pressed icon color	md.comp.extended-fab.secondary.pressed.icon.color	md.sys.color.on-secondary
+Extended FAB - Color - Branded	Enabled	Container	Extended FAB (branded) container color	md.comp.extended-fab.branded.container.color	md.sys.color.surface-container-high
+Extended FAB - Color - Branded	Enabled	Container	Extended FAB (branded) lowered container color	md.comp.extended-fab.branded.lowered.container.color	md.sys.color.surface-container-low
+Extended FAB - Color - Branded	Enabled	Container	Extended FAB (branded) container shape	md.comp.extended-fab.branded.container.shape	md.sys.shape.corner.large
+Extended FAB - Color - Branded	Enabled	Container	Extended FAB (branded) container height	md.comp.extended-fab.branded.container.height	56dp
+Extended FAB - Color - Branded	Enabled	Container	Extended FAB (branded) container elevation	md.comp.extended-fab.branded.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Branded	Enabled	Container	Extended FAB (branded) container surface tint layer color	md.comp.extended-fab.branded.container.surface-tint-layer.color	md.sys.color.surface-tint
+Extended FAB - Color - Branded	Enabled	Container	Branded extended FAB container shadow color	md.comp.extended-fab.branded.container.shadow-color	md.sys.color.shadow
+Extended FAB - Color - Branded	Enabled	Container	Branded extended FAB lowered container elevation	md.comp.extended-fab.branded.lowered.container.elevation	md.sys.elevation.level1
+Extended FAB - Color - Branded	Enabled	Label text	Extended FAB (branded) font	md.comp.extended-fab.branded.label-text.font	md.sys.typescale.label-large.font
+Extended FAB - Color - Branded	Enabled	Label text	Extended FAB (branded) height	md.comp.extended-fab.branded.label-text.line-height	md.sys.typescale.label-large.line-height
+Extended FAB - Color - Branded	Enabled	Label text	Extended FAB (branded) size	md.comp.extended-fab.branded.label-text.size	md.sys.typescale.label-large.size
+Extended FAB - Color - Branded	Enabled	Label text	Extended FAB (branded) weight	md.comp.extended-fab.branded.label-text.weight	md.sys.typescale.label-large.weight
+Extended FAB - Color - Branded	Enabled	Label text	Extended FAB (branded) tracking	md.comp.extended-fab.branded.label-text.tracking	md.sys.typescale.label-large.tracking
+Extended FAB - Color - Branded	Enabled	Label text	Label text type style	md.comp.extended-fab.branded.label-text.type	Aa
+Extended FAB - Color - Branded	Enabled	Label text	Extended FAB (branded) color	md.comp.extended-fab.branded.label-text.color	md.sys.color.on-surface
+Extended FAB - Color - Branded	Enabled	Icon	Extended FAB (branded) icon size	md.comp.extended-fab.branded.icon.size	36dp
+Extended FAB - Color - Branded	Hovered	Container	Extended FAB (branded) hover container elevation	md.comp.extended-fab.branded.hover.container.elevation	md.sys.elevation.level4
+Extended FAB - Color - Branded	Hovered	Container	Branded extended FAB lowered hover container elevation	md.comp.extended-fab.branded.lowered.hover.container.elevation	md.sys.elevation.level2
+Extended FAB - Color - Branded	Hovered	Label text	Extended FAB (branded) hover color	md.comp.extended-fab.branded.hover.label-text.color	md.sys.color.primary
+Extended FAB - Color - Branded	Hovered	State layer	Extended FAB (branded) hover state layer color	md.comp.extended-fab.branded.hover.state-layer.color	md.sys.color.primary
+Extended FAB - Color - Branded	Hovered	State layer	Extended FAB (branded) hover state layer opacity	md.comp.extended-fab.branded.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Extended FAB - Color - Branded	Focused	Focus indicator	Extended FAB (branded) focus indicator color	md.comp.extended-fab.branded.focus.indicator.color	md.sys.color.secondary
+Extended FAB - Color - Branded	Focused	Focus indicator	Extended FAB (branded) focus indicator thickness	md.comp.extended-fab.branded.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Extended FAB - Color - Branded	Focused	Focus indicator	Extended FAB (branded) focus indicator offset	md.comp.extended-fab.branded.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Extended FAB - Color - Branded	Focused	Container	Branded extended FAB focus container elevation	md.comp.extended-fab.branded.focus.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Branded	Focused	Container	Branded extended FAB lowered focus container elevation	md.comp.extended-fab.branded.lowered.focus.container.elevation	md.sys.elevation.level1
+Extended FAB - Color - Branded	Focused	Label text	Extended FAB (branded) focus color	md.comp.extended-fab.branded.focus.label-text.color	md.sys.color.primary
+Extended FAB - Color - Branded	Focused	State layer	Extended FAB (branded) focus state layer color	md.comp.extended-fab.branded.focus.state-layer.color	md.sys.color.primary
+Extended FAB - Color - Branded	Focused	State layer	Extended FAB (branded) focus state layer opacity	md.comp.extended-fab.branded.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Extended FAB - Color - Branded	Pressed (ripple)	Container	Extended FAB (branded) pressed container elevation	md.comp.extended-fab.branded.pressed.container.elevation	md.sys.elevation.level3
+Extended FAB - Color - Branded	Pressed (ripple)	Container	Branded extended FAB lowered pressed container elevation	md.comp.extended-fab.branded.lowered.pressed.container.elevation	md.sys.elevation.level1
+Extended FAB - Color - Branded	Pressed (ripple)	Label text	Extended FAB (branded) pressed color	md.comp.extended-fab.branded.pressed.label-text.color	md.sys.color.primary
+Extended FAB - Color - Branded	Pressed (ripple)	State layer	Extended FAB (branded) pressed state layer color	md.comp.extended-fab.branded.pressed.state-layer.color	md.sys.color.primary
+Extended FAB - Color - Branded	Pressed (ripple)	State layer	Extended FAB (branded) pressed state layer opacity	md.comp.extended-fab.branded.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity

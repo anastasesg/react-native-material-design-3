@@ -521,7 +521,7 @@ Design tokens are used to apply color values. This requires designers to utilize
 
 ## Tokens
 
-Moved to `search.tokens.json`. Query it with `bash scripts/spec.sh tokens search`.
+Moved to `search.tokens.json`. The current rows are in `search.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens search`.
 
 ## Interaction states
 

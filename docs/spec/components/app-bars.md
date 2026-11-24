@@ -647,7 +647,7 @@ To keep visual contrast high on dark backgrounds, the **surface bright** role ma
 
 ## Tokens
 
-Moved to `app-bars.tokens.json`. Query it with `bash scripts/spec.sh tokens app-bars`.
+Moved to `app-bars.tokens.json`. The current rows are in `app-bars.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens app-bars`.
 
 ## Responsive
 

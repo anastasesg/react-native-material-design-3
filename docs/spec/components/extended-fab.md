@@ -967,7 +967,7 @@ Surface color styles are no longer suggested for Extended FABs. While these opti
 
 ## Tokens
 
-Moved to `extended-fab.tokens.json`. Query it with `bash scripts/spec.sh tokens extended-fab`.
+Moved to `extended-fab.tokens.json`. The current rows are in `extended-fab.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens extended-fab`.
 
 ## Interaction states
 

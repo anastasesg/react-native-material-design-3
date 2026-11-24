@@ -470,7 +470,7 @@ Does the product create the content (suggestion chip), or does the user (input c
 
 ## Tokens
 
-Moved to `chips.tokens.json`. Query it with `bash scripts/spec.sh tokens chips`.
+Moved to `chips.tokens.json`. The current rows are in `chips.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens chips`.
 
 ## Assist chip
 

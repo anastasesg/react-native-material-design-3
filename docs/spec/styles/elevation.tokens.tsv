@@ -1,0 +1,7 @@
+Elevation	-	-	Surface tint color	md.sys.elevation.surface-tint-color	md.sys.color.primary
+Elevation	-	-	+5	md.sys.elevation.level5	12dp
+Elevation	-	-	+4	md.sys.elevation.level4	8dp
+Elevation	-	-	+3	md.sys.elevation.level3	6dp
+Elevation	-	-	+2	md.sys.elevation.level2	3dp
+Elevation	-	-	+1	md.sys.elevation.level1	1dp
+Elevation	-	-	0	md.sys.elevation.level0	0dp

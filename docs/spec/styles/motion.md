@@ -365,7 +365,7 @@ Extended durations are utilized for transitions that stay visible or arrive on t
 
 ## Easing and duration: Tokens specs
 
-Moved to `motion.tokens.json`. Query it with `bash scripts/spec.sh tokens motion`.
+Moved to `motion.tokens.json`. The current rows are in `motion.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens motion`.
 
 ## Transitions: Applying transitions
 

@@ -580,7 +580,7 @@ The token module below displays the state layers and colors that split buttons s
 
 ## Tokens
 
-Moved to `split-button.tokens.json`. Query it with `bash scripts/spec.sh tokens split-button`.
+Moved to `split-button.tokens.json`. The current rows are in `split-button.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens split-button`.
 
 ## Interaction states
 

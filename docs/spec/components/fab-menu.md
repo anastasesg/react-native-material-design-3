@@ -344,7 +344,7 @@ Design tokens are used to apply color values. This requires designers to utilize
 
 ## Tokens
 
-Moved to `fab-menu.tokens.json`. Query it with `bash scripts/spec.sh tokens fab-menu`.
+Moved to `fab-menu.tokens.json`. The current rows are in `fab-menu.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens fab-menu`.
 
 ## Interaction states
 

@@ -721,7 +721,7 @@ Design tokens are used to apply color values. This implies that designers utiliz
 
 ## Tokens
 
-Moved to `navigation-rail.tokens.json`. Query it with `bash scripts/spec.sh tokens navigation-rail`.
+Moved to `navigation-rail.tokens.json`. The current rows are in `navigation-rail.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens navigation-rail`.
 
 ## Interaction states
 

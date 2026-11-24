@@ -289,7 +289,7 @@ Design tokens are used to apply color values. This involves using tokens that ma
 
 ## Tokens
 
-Moved to `bottom-sheets.tokens.json`. Query it with `bash scripts/spec.sh tokens bottom-sheets`.
+Moved to `bottom-sheets.tokens.json`. The current rows are in `bottom-sheets.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens bottom-sheets`.
 
 ## Responsive
 

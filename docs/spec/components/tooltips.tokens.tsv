@@ -1,0 +1,51 @@
+Tooltip - Plain	Container	-	Plain tooltip container color	md.comp.plain-tooltip.container.color	md.sys.color.inverse-surface
+Tooltip - Plain	Container	-	Plain tooltip container shape	md.comp.plain-tooltip.container.shape	md.sys.shape.corner.extra-small
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text color	md.comp.plain-tooltip.supporting-text.color	md.sys.color.inverse-on-surface
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text type style	md.comp.plain-tooltip.supporting-text.type	md.sys.typescale.body-small
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text font	md.comp.plain-tooltip.supporting-text.font	md.sys.typescale.body-small.font
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text line height	md.comp.plain-tooltip.supporting-text.line-height	md.sys.typescale.body-small.line-height
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text size	md.comp.plain-tooltip.supporting-text.size	md.sys.typescale.body-small.size
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text weight	md.comp.plain-tooltip.supporting-text.weight	md.sys.typescale.body-small.weight
+Tooltip - Plain	Supporting text	-	Plain tooltip supporting text tracking	md.comp.plain-tooltip.supporting-text.tracking	md.sys.typescale.body-small.tracking
+Tooltip - Plain	Layout	-	Plain tooltip min width	md.comp.plain-tooltip.min-width	40dp
+Tooltip - Plain	Layout	-	Plain tooltip min height	md.comp.plain-tooltip.min-height	24dp
+Tooltip - Plain	Layout	-	Plain tooltip max width	md.comp.plain-tooltip.max-width	320dp
+Tooltip - Plain	Layout	-	Plain tooltip max height	md.comp.plain-tooltip.max-height	56dp
+Tooltip - Plain	Layout	-	Plain tooltip gap between anchor	md.comp.plain-tooltip.gap.trigger-tooltip	md.sys.measurement.space50
+Tooltip - Plain	Layout	-	Plain tooltip vertical padding	md.comp.plain-tooltip.padding.vertical	md.sys.measurement.space50
+Tooltip - Plain	Layout	-	Plain tooltip horizontal padding	md.comp.plain-tooltip.padding.horizontal	md.sys.measurement.space100
+Tooltip - Rich	Enabled	Container	Rich tooltip container color	md.comp.rich-tooltip.container.color	md.sys.color.surface-container
+Tooltip - Rich	Enabled	Container	Rich tooltip container elevation	md.comp.rich-tooltip.container.elevation	md.sys.elevation.level2
+Tooltip - Rich	Enabled	Container	Rich tooltip container surface tint layer color	md.comp.rich-tooltip.container.surface-tint-layer.color	md.sys.color.surface-tint
+Tooltip - Rich	Enabled	Container	Rich tooltip container shadow color	md.comp.rich-tooltip.container.shadow-color	md.sys.color.shadow
+Tooltip - Rich	Enabled	Container	Rich tooltip container shape	md.comp.rich-tooltip.container.shape	md.sys.shape.corner.medium
+Tooltip - Rich	Enabled	Label text	Rich tooltip action label text font	md.comp.rich-tooltip.action.label-text.font	md.sys.typescale.label-large.font
+Tooltip - Rich	Enabled	Label text	Rich tooltip action label text line height	md.comp.rich-tooltip.action.label-text.line-height	md.sys.typescale.label-large.line-height
+Tooltip - Rich	Enabled	Label text	Rich tooltip action label text size	md.comp.rich-tooltip.action.label-text.size	md.sys.typescale.label-large.size
+Tooltip - Rich	Enabled	Label text	Rich tooltip action label text weight	md.comp.rich-tooltip.action.label-text.weight	md.sys.typescale.label-large.weight
+Tooltip - Rich	Enabled	Label text	Rich tooltip action label text tracking	md.comp.rich-tooltip.action.label-text.tracking	md.sys.typescale.label-large.tracking
+Tooltip - Rich	Enabled	Label text	Type style	md.comp.rich-tooltip.action.label-text.type	Aa
+Tooltip - Rich	Enabled	Label text	Rich tooltip action label text color	md.comp.rich-tooltip.action.label-text.color	md.sys.color.primary
+Tooltip - Rich	Enabled	Subhead	Rich tooltip subhead font	md.comp.rich-tooltip.subhead.font	md.sys.typescale.title-small.font
+Tooltip - Rich	Enabled	Subhead	Rich tooltip subhead line height	md.comp.rich-tooltip.subhead.line-height	md.sys.typescale.title-small.line-height
+Tooltip - Rich	Enabled	Subhead	Rich tooltip subhead size	md.comp.rich-tooltip.subhead.size	md.sys.typescale.title-small.size
+Tooltip - Rich	Enabled	Subhead	Rich tooltip subhead weight	md.comp.rich-tooltip.subhead.weight	md.sys.typescale.title-small.weight
+Tooltip - Rich	Enabled	Subhead	Rich tooltip subhead tracking	md.comp.rich-tooltip.subhead.tracking	md.sys.typescale.title-small.tracking
+Tooltip - Rich	Enabled	Subhead	Type style	md.comp.rich-tooltip.subhead.type	Aa
+Tooltip - Rich	Enabled	Subhead	Rich tooltip subhead color	md.comp.rich-tooltip.subhead.color	md.sys.color.on-surface-variant
+Tooltip - Rich	Enabled	Supporting text	Rich tooltip supporting text font	md.comp.rich-tooltip.supporting-text.font	md.sys.typescale.body-medium.font
+Tooltip - Rich	Enabled	Supporting text	Rich tooltip supporting text line height	md.comp.rich-tooltip.supporting-text.line-height	md.sys.typescale.body-medium.line-height
+Tooltip - Rich	Enabled	Supporting text	Rich tooltip supporting text size	md.comp.rich-tooltip.supporting-text.size	md.sys.typescale.body-medium.size
+Tooltip - Rich	Enabled	Supporting text	Rich tooltip supporting text weight	md.comp.rich-tooltip.supporting-text.weight	md.sys.typescale.body-medium.weight
+Tooltip - Rich	Enabled	Supporting text	Rich tooltip supporting text tracking	md.comp.rich-tooltip.supporting-text.tracking	md.sys.typescale.body-medium.tracking
+Tooltip - Rich	Enabled	Supporting text	Type style	md.comp.rich-tooltip.supporting-text.type	Aa
+Tooltip - Rich	Enabled	Supporting text	Rich tooltip supporting text color	md.comp.rich-tooltip.supporting-text.color	md.sys.color.on-surface-variant
+Tooltip - Rich	Hovered	Label text	Rich tooltip action hover label text color	md.comp.rich-tooltip.action.hover.label-text.color	md.sys.color.primary
+Tooltip - Rich	Hovered	State layer	Rich tooltip action hover state layer color	md.comp.rich-tooltip.action.hover.state-layer.color	md.sys.color.primary
+Tooltip - Rich	Hovered	State layer	Rich tooltip action hover state layer opacity	md.comp.rich-tooltip.action.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Tooltip - Rich	Focused	Label text	Rich tooltip action focus label text color	md.comp.rich-tooltip.action.focus.label-text.color	md.sys.color.primary
+Tooltip - Rich	Focused	State layer	Rich tooltip action focus state layer color	md.comp.rich-tooltip.action.focus.state-layer.color	md.sys.color.primary
+Tooltip - Rich	Focused	State layer	Rich tooltip action focus state layer opacity	md.comp.rich-tooltip.action.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Tooltip - Rich	Pressed (ripple)	Label text	Rich tooltip action pressed label text color	md.comp.rich-tooltip.action.pressed.label-text.color	md.sys.color.primary
+Tooltip - Rich	Pressed (ripple)	State layer	Rich tooltip action pressed state layer color	md.comp.rich-tooltip.action.pressed.state-layer.color	md.sys.color.primary
+Tooltip - Rich	Pressed (ripple)	State layer	Rich tooltip action pressed state layer opacity	md.comp.rich-tooltip.action.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity

@@ -1,0 +1,230 @@
+Time pickers	Enabled	-	Time pickers horizontal padding	md.comp.time-pickers.padding.horizontal	md.sys.measurement.space150
+Time pickers	Enabled	-	Time pickers vertical padding	md.comp.time-pickers.padding.vertical	md.sys.measurement.space150
+Time pickers	Enabled	-	Time pickers horizontal dial horizontal padding	md.comp.time-pickers.dial.horizontal.padding.horizontal	md.sys.measurement.space300
+Time pickers	Enabled	-	Time pickers horizontal dial vertical padding	md.comp.time-pickers.dial.horizontal.padding.vertical	md.sys.measurement.space300
+Time pickers	Enabled	-	Time pickers dial vertical gap	md.comp.time-pickers.dial.gap.vertical	md.sys.measurement.space150
+Time pickers	Enabled	-	Time pickers horizontal dial vertical gap	md.comp.time-pickers.dial.horizontal.gap.vertical	md.sys.measurement.space300
+Time pickers	Enabled	-	Time pickers horizontal dial horizontal gap	md.comp.time-pickers.dial.horizontal.gap.horizontal	52dp
+Time pickers	Enabled	-	Time pickers fields periods gap	md.comp.time-pickers.gap.fields-periods	md.sys.measurement.space100
+Time pickers	Enabled	-	Time pickers horizontal dial fields periods gap	md.comp.time-pickers.dial.horizontal.gap.fields-periods	md.sys.measurement.space200
+Time pickers	Enabled	-	Time pickers period selector gap	md.comp.time-pickers.period-selector.gap	md.sys.measurement.space100
+Time pickers	Enabled	-	Time pickers horizontal dial period selector gap	md.comp.time-pickers.dial.horizontal.period-selector.gap	md.sys.measurement.space200
+Time pickers	Enabled	-	Time pickers actions gap	md.comp.time-pickers.gap.actions	md.sys.measurement.space100
+Time pickers	Enabled	-	Time pickers inline periods input toggle gap	md.comp.time-pickers.inline.gap.periods-input-toggle	md.sys.measurement.space100
+Time pickers	Enabled	-	Time pickers modal container color	md.comp.time-pickers.modal.container.color	md.sys.color.surface-container
+Time pickers	Enabled	-	Time pickers modal container shape	md.comp.time-pickers.modal.container.shape	md.sys.shape.corner.extra-large
+Time pickers	Enabled	-	Time pickers separator color	md.comp.time-pickers.separator.color	md.sys.color.on-surface
+Time pickers	Enabled	-	Time pickers separator width	md.comp.time-pickers.separator.width	16dp
+Time pickers	Enabled	-	Time pickers separator label text type	md.comp.time-pickers.separator.label-text.type	md.sys.typescale.emphasized.display-large
+Time pickers	Enabled	-	Time pickers period selector unselected container color	md.comp.time-pickers.period-selector.unselected.container.color	md.sys.color.surface-container-lowest
+Time pickers	Enabled	-	Time pickers period selector selected container color	md.comp.time-pickers.period-selector.selected.container.color	md.sys.color.primary-container
+Time pickers	Enabled	-	Time pickers period selector unselected label text color	md.comp.time-pickers.period-selector.unselected.label-text.color	md.sys.color.on-surface-variant
+Time pickers	Enabled	-	Time pickers period selector selected label text color	md.comp.time-pickers.period-selector.selected.label-text.color	md.sys.color.on-primary-container
+Time pickers	Enabled	-	Time pickers period selector unselected label text type	md.comp.time-pickers.period-selector.unselected.label-text.type	md.sys.typescale.title-medium
+Time pickers	Enabled	-	Time pickers period selector selected label text type	md.comp.time-pickers.period-selector.selected.label-text.type	md.sys.typescale.emphasized.title-medium
+Time pickers	Enabled	-	Time pickers modal period selector unselected shape	md.comp.time-pickers.modal.period-selector.unselected.shape	md.sys.shape.corner.full
+Time pickers	Enabled	-	Time pickers modal period selector selected shape	md.comp.time-pickers.modal.period-selector.selected.shape	md.sys.shape.corner.large
+Time pickers	Enabled	-	Time pickers modal period selector width	md.comp.time-pickers.modal.period-selector.width	56dp
+Time pickers	Enabled	-	Time pickers modal period selector unselected state layer color	md.comp.time-pickers.modal.period-selector.unselected.state-layer.color	md.sys.color.on-surface
+Time pickers	Enabled	-	Time pickers modal period selector selected state layer color	md.comp.time-pickers.modal.period-selector.selected.state-layer.color	md.sys.color.on-primary-container
+Time pickers	Enabled	-	Time pickers inline period selector width	md.comp.time-pickers.inline.period-selector.width	40dp
+Time pickers	Enabled	-	Time pickers inline period selector selected shape	md.comp.time-pickers.inline.period-selector.selected.shape	md.sys.shape.corner.medium
+Time pickers	Enabled	-	Time pickers dial horizontal period selector width	md.comp.time-pickers.dial.horizontal.period-selector.width	100dp
+Time pickers	Enabled	-	Time pickers dial horizontal period selector selected shape	md.comp.time-pickers.dial.horizontal.period-selector.selected.shape	md.sys.shape.corner.medium
+Time pickers	Enabled	-	Time pickers scroll field container height	md.comp.time-pickers.scroll-field.container.height	120dp
+Time pickers	Enabled	-	Time pickers scroll field container width	md.comp.time-pickers.scroll-field.container.width	100dp
+Time pickers	Enabled	-	Time pickers inline scroll field items gap	md.comp.time-pickers.inline.scroll-field.items.gap	md.sys.measurement.space300
+Time pickers	Enabled	-	Time pickers vertical dial 24 hour scroll field container width	md.comp.time-pickers.dial.vertical.scroll-field.container.width	132dp
+Time pickers	Enabled	-	Time pickers dial face container size	md.comp.time-pickers.dial.face.container.size	256dp
+Time pickers	Enabled	-	Time pickers dial face container color	md.comp.time-pickers.dial.face.container.color	md.sys.color.surface-container-lowest
+Time pickers	Enabled	-	Time pickers dial hour unselected label text color	md.comp.time-pickers.dial.hour.unselected.label-text.color	md.sys.color.on-surface
+Time pickers	Enabled	-	Time pickers dial hour selected label text color	md.comp.time-pickers.dial.hour.selected.label-text.color	md.sys.color.on-primary
+Time pickers	Enabled	-	Time pickers dial hour label text type	md.comp.time-pickers.dial.hour.label-text.type	md.sys.typescale.body-large
+Time pickers	Enabled	-	Time pickers dial selector handle container size	md.comp.time-pickers.dial.selector.handle.container.size	48dp
+Time pickers	Enabled	-	Time pickers dial selector center container size	md.comp.time-pickers.dial.selector.center.container.size	8dp
+Time pickers	Enabled	-	Time pickers dial selector track width	md.comp.time-pickers.dial.selector.track.width	2dp
+Time pickers	Enabled	-	Time pickers dial selector handle container color	md.comp.time-pickers.dial.selector.handle.container.color	md.sys.color.primary
+Time pickers	Enabled	-	Time pickers dial selector center container color	md.comp.time-pickers.dial.selector.center.container.color	md.sys.color.primary
+Time pickers	Enabled	-	Time pickers dial selector track color	md.comp.time-pickers.dial.selector.track.color	md.sys.color.primary
+Time pickers	Enabled	-	Time pickers dial selector transition	md.comp.time-pickers.dial.selector.transition	md.sys.motion.spring.fast.spatial
+Time pickers	Enabled	-	Time pickers dial selector selected state layer color	md.comp.time-pickers.dial.selector.selected.state-layer.color	md.sys.color.on-primary
+Time pickers	Hovered	-	Time pickers hovered state layer opacity	md.comp.time-pickers.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Time pickers	Focused	-	Time pickers focused state layer opacity	md.comp.time-pickers.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Time pickers	Focused	-	Time pickers focused indicator color	md.comp.time-pickers.focused.indicator.color	md.sys.color.secondary
+Time pickers	Focused	-	Time pickers focused indicator thickness	md.comp.time-pickers.focused.indicator.thickness	md.sys.state.focus-indicator.thickness
+Time pickers	Focused	-	Time pickers focused indicator outline offset	md.comp.time-pickers.focused.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Time pickers	Pressed	-	Time pickers pressed state layer opacity	md.comp.time-pickers.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Time picker - Input	Enabled	Container	Time input container color	md.comp.time-input.container.color	md.sys.color.surface-container-high
+Time picker - Input	Enabled	Container	Time input container elevation	md.comp.time-input.container.elevation	md.sys.elevation.level3
+Time picker - Input	Enabled	Container	Time input surface tint layer color	md.comp.time-input.surface-tint-layer.color	md.sys.color.surface-tint
+Time picker - Input	Enabled	Container	Time input container shape	md.comp.time-input.container.shape	md.sys.shape.corner.extra-large
+Time picker - Input	Enabled	Container	Time input time input field container color	md.comp.time-input.time-input-field.container.color	md.sys.color.surface-container-highest
+Time picker - Input	Enabled	Container	Time input time input field container shape	md.comp.time-input.time-input-field.container.shape	md.sys.shape.corner.small
+Time picker - Input	Enabled	Container	Time input period selector selected container color	md.comp.time-input.period-selector.selected.container.color	md.sys.color.tertiary-container
+Time picker - Input	Enabled	Container	Time input period selector container shape	md.comp.time-input.period-selector.container.shape	md.sys.shape.corner.small
+Time picker - Input	Enabled	Container	Time input period selector outline color	md.comp.time-input.period-selector.outline.color	md.sys.color.outline
+Time picker - Input	Enabled	Container	Time input period selector outline width	md.comp.time-input.period-selector.outline.width	1dp
+Time picker - Input	Enabled	Container	Time input time input field container width	md.comp.time-input.time-input-field.container.width	96dp
+Time picker - Input	Enabled	Container	Time input time input field container height	md.comp.time-input.time-input-field.container.height	72dp
+Time picker - Input	Enabled	Container	Time input period selector container width	md.comp.time-input.period-selector.container.width	52dp
+Time picker - Input	Enabled	Container	Time input period selector container height	md.comp.time-input.period-selector.container.height	72dp
+Time picker - Input	Enabled	Label text	Time input time input field label text color	md.comp.time-input.time-input-field.label-text.color	md.sys.color.on-surface
+Time picker - Input	Enabled	Label text	Time input time input field label text font	md.comp.time-input.time-input-field.label-text.font	md.sys.typescale.display-medium.font
+Time picker - Input	Enabled	Label text	Time input time input field label text line height	md.comp.time-input.time-input-field.label-text.line-height	md.sys.typescale.display-medium.line-height
+Time picker - Input	Enabled	Label text	Time input time input field label text size	md.comp.time-input.time-input-field.label-text.size	md.sys.typescale.display-medium.size
+Time picker - Input	Enabled	Label text	Time input time input field label text weight	md.comp.time-input.time-input-field.label-text.weight	md.sys.typescale.display-medium.weight
+Time picker - Input	Enabled	Label text	Time input time input field label text tracking	md.comp.time-input.time-input-field.label-text.tracking	md.sys.typescale.display-medium.tracking
+Time picker - Input	Enabled	Label text	Time input time input field label text type	md.comp.time-input.time-input-field.label-text.type	Aa
+Time picker - Input	Enabled	Label text	Time input period selector selected label text color	md.comp.time-input.period-selector.selected.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Input	Enabled	Label text	Time input period selector unselected label text color	md.comp.time-input.period-selector.unselected.label-text.color	md.sys.color.on-surface-variant
+Time picker - Input	Enabled	Label text	Time input period selector label text font	md.comp.time-input.period-selector.label-text.font	md.sys.typescale.title-medium.font
+Time picker - Input	Enabled	Label text	Time input period selector label text line height	md.comp.time-input.period-selector.label-text.line-height	md.sys.typescale.title-medium.line-height
+Time picker - Input	Enabled	Label text	Time input period selector label text size	md.comp.time-input.period-selector.label-text.size	md.sys.typescale.title-medium.size
+Time picker - Input	Enabled	Label text	Time input period selector label text weight	md.comp.time-input.period-selector.label-text.weight	md.sys.typescale.title-medium.weight
+Time picker - Input	Enabled	Label text	Time input period selector label text tracking	md.comp.time-input.period-selector.label-text.tracking	md.sys.typescale.title-medium.tracking
+Time picker - Input	Enabled	Label text	Type style	md.comp.time-input.period-selector.label-text.type	Aa
+Time picker - Input	Enabled	Headline	Time input headline color	md.comp.time-input.headline.color	md.sys.color.on-surface-variant
+Time picker - Input	Enabled	Headline	Time input headline font	md.comp.time-input.headline.font	md.sys.typescale.label-medium.font
+Time picker - Input	Enabled	Headline	Time input headline line height	md.comp.time-input.headline.line-height	md.sys.typescale.label-medium.line-height
+Time picker - Input	Enabled	Headline	Time input headline size	md.comp.time-input.headline.size	md.sys.typescale.label-medium.size
+Time picker - Input	Enabled	Headline	Time input headline weight	md.comp.time-input.headline.weight	md.sys.typescale.label-medium.weight
+Time picker - Input	Enabled	Headline	Time input headline tracking	md.comp.time-input.headline.tracking	md.sys.typescale.label-medium.tracking
+Time picker - Input	Enabled	Headline	Time input headline type	md.comp.time-input.headline.type	Aa
+Time picker - Input	Enabled	Supporting text	Time input time input field supporting text color	md.comp.time-input.time-input-field.supporting-text.color	md.sys.color.on-surface-variant
+Time picker - Input	Enabled	Supporting text	Time input time input field supporting text font	md.comp.time-input.time-input-field.supporting-text.font	md.sys.typescale.body-small.font
+Time picker - Input	Enabled	Supporting text	Time input time input field supporting text line height	md.comp.time-input.time-input-field.supporting-text.line-height	md.sys.typescale.body-small.line-height
+Time picker - Input	Enabled	Supporting text	Time input time input field supporting text size	md.comp.time-input.time-input-field.supporting-text.size	md.sys.typescale.body-small.size
+Time picker - Input	Enabled	Supporting text	Time input time input field supporting text weight	md.comp.time-input.time-input-field.supporting-text.weight	md.sys.typescale.body-small.weight
+Time picker - Input	Enabled	Supporting text	Time input time input field supporting text tracking	md.comp.time-input.time-input-field.supporting-text.tracking	md.sys.typescale.body-small.tracking
+Time picker - Input	Enabled	Supporting text	Type style	md.comp.time-input.time-input-field.supporting-text.type	Aa
+Time picker - Input	Enabled	Separator	Time input time input field separator color	md.comp.time-input.time-input-field.separator.color	md.sys.color.on-surface
+Time picker - Input	Enabled	Separator	Time input time input field separator font	md.comp.time-input.time-input-field.separator.font	md.sys.typescale.display-large.font
+Time picker - Input	Enabled	Separator	Time input time input field separator line height	md.comp.time-input.time-input-field.separator.line-height	md.sys.typescale.display-large.line-height
+Time picker - Input	Enabled	Separator	Time input time input field separator size	md.comp.time-input.time-input-field.separator.size	md.sys.typescale.display-large.size
+Time picker - Input	Enabled	Separator	Time input time input field separator weight	md.comp.time-input.time-input-field.separator.weight	md.sys.typescale.display-large.weight
+Time picker - Input	Enabled	Separator	Time input time input field separator tracking	md.comp.time-input.time-input-field.separator.tracking	md.sys.typescale.display-large.tracking
+Time picker - Input	Enabled	Separator	Type style	md.comp.time-input.time-input-field.separator.type	Aa
+Time picker - Input	Hovered	Label text	Time input time input field hover label text color	md.comp.time-input.time-input-field.hover.label-text.color	md.sys.color.on-surface
+Time picker - Input	Hovered	Label text	Time input period selector selected hover label text color	md.comp.time-input.period-selector.selected.hover.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Input	Hovered	Label text	Time input period selector unselected hover label text color	md.comp.time-input.period-selector.unselected.hover.label-text.color	md.sys.color.on-surface-variant
+Time picker - Input	Hovered	State layer	Time input time input field hover state layer color	md.comp.time-input.time-input-field.hover.state-layer.color	md.sys.color.on-surface
+Time picker - Input	Hovered	State layer	Time input time input field hover state layer opacity	md.comp.time-input.time-input-field.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Time picker - Input	Hovered	State layer	Time input period selector selected hover state layer color	md.comp.time-input.period-selector.selected.hover.state-layer.color	md.sys.color.on-tertiary-container
+Time picker - Input	Hovered	State layer	Time input period selector unselected hover state layer color	md.comp.time-input.period-selector.unselected.hover.state-layer.color	md.sys.color.on-surface-variant
+Time picker - Input	Hovered	State layer	Time input period selector hover state layer opacity	md.comp.time-input.period-selector.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Time picker - Input	Focused	Focus indicator	Time input focus indicator color	md.comp.time-input.focus.indicator.color	md.sys.color.secondary
+Time picker - Input	Focused	Focus indicator	Time input focus indicator thickness	md.comp.time-input.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Time picker - Input	Focused	Focus indicator	Time input focus indicator offset	md.comp.time-input.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Time picker - Input	Focused	Container	Time input time input field focus container color	md.comp.time-input.time-input-field.focus.container.color	md.sys.color.primary-container
+Time picker - Input	Focused	Container	Time input time input field focus outline color	md.comp.time-input.time-input-field.focus.outline.color	md.sys.color.primary
+Time picker - Input	Focused	Container	Time input time input field focus outline width	md.comp.time-input.time-input-field.focus.outline.width	2dp
+Time picker - Input	Focused	Label text	Time input time input field focus label text color	md.comp.time-input.time-input-field.focus.label-text.color	md.sys.color.on-primary-container
+Time picker - Input	Focused	Label text	Time input period selector selected focus label text color	md.comp.time-input.period-selector.selected.focus.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Input	Focused	Label text	Time input period selector unselected focus label text color	md.comp.time-input.period-selector.unselected.focus.label-text.color	md.sys.color.on-surface-variant
+Time picker - Input	Focused	State layer	Time input period selector selected focus state layer color	md.comp.time-input.period-selector.selected.focus.state-layer.color	md.sys.color.on-tertiary-container
+Time picker - Input	Focused	State layer	Time input period selector unselected focus state layer color	md.comp.time-input.period-selector.unselected.focus.state-layer.color	md.sys.color.on-surface-variant
+Time picker - Input	Focused	State layer	Time input period selector focus state layer opacity	md.comp.time-input.period-selector.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Time picker - Input	Pressed (ripple)	Label text	Time input period selector selected pressed label text color	md.comp.time-input.period-selector.selected.pressed.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Input	Pressed (ripple)	Label text	Time input period selector unselected pressed label text color	md.comp.time-input.period-selector.unselected.pressed.label-text.color	md.sys.color.on-surface-variant
+Time picker - Input	Pressed (ripple)	State layer	Time input period selector selected pressed state layer color	md.comp.time-input.period-selector.selected.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Time picker - Input	Pressed (ripple)	State layer	Time input period selector unselected pressed state layer color	md.comp.time-input.period-selector.unselected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Time picker - Input	Pressed (ripple)	State layer	Time input period selector pressed state layer opacity	md.comp.time-input.period-selector.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Time picker - Dial	Enabled	Container	Time picker clock dial color	md.comp.time-picker.clock-dial.color	md.sys.color.surface-container-highest
+Time picker - Dial	Enabled	Container	Time picker clock dial shape	md.comp.time-picker.clock-dial.shape	md.sys.shape.corner.full
+Time picker - Dial	Enabled	Container	Time picker container color	md.comp.time-picker.container.color	md.sys.color.surface-container-high
+Time picker - Dial	Enabled	Container	Time picker container elevation	md.comp.time-picker.container.elevation	md.sys.elevation.level3
+Time picker - Dial	Enabled	Container	Time picker surface tint layer color	md.comp.time-picker.surface-tint-layer.color	md.sys.color.surface-tint
+Time picker - Dial	Enabled	Container	Time picker container shape	md.comp.time-picker.container.shape	md.sys.shape.corner.extra-large
+Time picker - Dial	Enabled	Container	Time picker time selector selected container color	md.comp.time-picker.time-selector.selected.container.color	md.sys.color.primary-container
+Time picker - Dial	Enabled	Container	Time picker time selector unselected container color	md.comp.time-picker.time-selector.unselected.container.color	md.sys.color.surface-container-highest
+Time picker - Dial	Enabled	Container	Time picker time selector container shape	md.comp.time-picker.time-selector.container.shape	md.sys.shape.corner.small
+Time picker - Dial	Enabled	Container	Time picker period selector selected container color	md.comp.time-picker.period-selector.selected.container.color	md.sys.color.tertiary-container
+Time picker - Dial	Enabled	Container	Time picker period selector container shape	md.comp.time-picker.period-selector.container.shape	md.sys.shape.corner.small
+Time picker - Dial	Enabled	Container	Time picker period selector outline color	md.comp.time-picker.period-selector.outline.color	md.sys.color.outline
+Time picker - Dial	Enabled	Container	Time picker period selector outline width	md.comp.time-picker.period-selector.outline.width	1dp
+Time picker - Dial	Enabled	Container	Time picker clock dial color ignore	md.comp.time-picker.clock-dial.color.ignore	md.sys.color.on-surface-variant
+Time picker - Dial	Enabled	Container	Time picker clock dial shape ignore	md.comp.time-picker.clock-dial.shape.ignore	md.sys.shape.corner.full
+Time picker - Dial	Enabled	Container	Time picker clock dial selector handle container color	md.comp.time-picker.clock-dial.selector.handle.container.color	md.sys.color.primary
+Time picker - Dial	Enabled	Container	Time picker clock dial selector handle container shape	md.comp.time-picker.clock-dial.selector.handle.container.shape	md.sys.shape.corner.full
+Time picker - Dial	Enabled	Container	Time picker clock dial selector center container color	md.comp.time-picker.clock-dial.selector.center.container.color	md.sys.color.primary
+Time picker - Dial	Enabled	Container	Time picker clock dial selector center container shape	md.comp.time-picker.clock-dial.selector.center.container.shape	md.sys.shape.corner.full
+Time picker - Dial	Enabled	Container	Time picker clock dial selector track container color	md.comp.time-picker.clock-dial.selector.track.container.color	md.sys.color.primary
+Time picker - Dial	Enabled	Container	Time picker time selector container width	md.comp.time-picker.time-selector.container.width	96dp
+Time picker - Dial	Enabled	Container	Time picker time selector 24h vertical container width	md.comp.time-picker.time-selector.24h-vertical.container.width	114dp
+Time picker - Dial	Enabled	Container	Time picker time selector container height	md.comp.time-picker.time-selector.container.height	80dp
+Time picker - Dial	Enabled	Container	Time picker period selector vertical container width	md.comp.time-picker.period-selector.vertical.container.width	52dp
+Time picker - Dial	Enabled	Container	Time picker period selector vertical container height	md.comp.time-picker.period-selector.vertical.container.height	80dp
+Time picker - Dial	Enabled	Container	Time picker period selector horizontal container width	md.comp.time-picker.period-selector.horizontal.container.width	216dp
+Time picker - Dial	Enabled	Container	Time picker period selector horizontal container height	md.comp.time-picker.period-selector.horizontal.container.height	38dp
+Time picker - Dial	Enabled	Container	Time picker clock dial container size	md.comp.time-picker.clock-dial.container.size	256dp
+Time picker - Dial	Enabled	Container	Time picker clock dial selector handle container size	md.comp.time-picker.clock-dial.selector.handle.container.size	48dp
+Time picker - Dial	Enabled	Container	Time picker clock dial selector center container size	md.comp.time-picker.clock-dial.selector.center.container.size	8dp
+Time picker - Dial	Enabled	Container	Time picker clock dial selector track container width	md.comp.time-picker.clock-dial.selector.track.container.width	2dp
+Time picker - Dial	Enabled	Label text	Time picker time selector selected label text color	md.comp.time-picker.time-selector.selected.label-text.color	md.sys.color.on-primary-container
+Time picker - Dial	Enabled	Label text	Time picker time selector unselected label text color	md.comp.time-picker.time-selector.unselected.label-text.color	md.sys.color.on-surface
+Time picker - Dial	Enabled	Label text	Time picker time selector label text font	md.comp.time-picker.time-selector.label-text.font	md.sys.typescale.display-large.font
+Time picker - Dial	Enabled	Label text	Time picker time selector label text line height	md.comp.time-picker.time-selector.label-text.line-height	md.sys.typescale.display-large.line-height
+Time picker - Dial	Enabled	Label text	Time picker time selector label text size	md.comp.time-picker.time-selector.label-text.size	md.sys.typescale.display-large.size
+Time picker - Dial	Enabled	Label text	Time picker time selector label text weight	md.comp.time-picker.time-selector.label-text.weight	md.sys.typescale.display-large.weight
+Time picker - Dial	Enabled	Label text	Time picker time selector label text tracking	md.comp.time-picker.time-selector.label-text.tracking	md.sys.typescale.display-large.tracking
+Time picker - Dial	Enabled	Label text	Time picker time selector label text type	md.comp.time-picker.time-selector.label-text.type	Aa
+Time picker - Dial	Enabled	Label text	Time picker period selector selected label text color	md.comp.time-picker.period-selector.selected.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Enabled	Label text	Time picker period selector unselected label text color	md.comp.time-picker.period-selector.unselected.label-text.color	md.sys.color.on-surface-variant
+Time picker - Dial	Enabled	Label text	Time picker period selector label text font	md.comp.time-picker.period-selector.label-text.font	md.sys.typescale.title-medium.font
+Time picker - Dial	Enabled	Label text	Time picker period selector label text line height	md.comp.time-picker.period-selector.label-text.line-height	md.sys.typescale.title-medium.line-height
+Time picker - Dial	Enabled	Label text	Time picker period selector label text size	md.comp.time-picker.period-selector.label-text.size	md.sys.typescale.title-medium.size
+Time picker - Dial	Enabled	Label text	Time picker period selector label text weight	md.comp.time-picker.period-selector.label-text.weight	md.sys.typescale.title-medium.weight
+Time picker - Dial	Enabled	Label text	Time picker period selector label text tracking	md.comp.time-picker.period-selector.label-text.tracking	md.sys.typescale.title-medium.tracking
+Time picker - Dial	Enabled	Label text	Time picker period selector label text type	md.comp.time-picker.period-selector.label-text.type	Aa
+Time picker - Dial	Enabled	Label text	Time picker clock dial selected label text color	md.comp.time-picker.clock-dial.selected.label-text.color	md.sys.color.on-primary
+Time picker - Dial	Enabled	Label text	Time picker clock dial unselected label text color	md.comp.time-picker.clock-dial.unselected.label-text.color	md.sys.color.on-surface
+Time picker - Dial	Enabled	Label text	Time picker clock dial label text font	md.comp.time-picker.clock-dial.label-text.font	md.sys.typescale.body-large.font
+Time picker - Dial	Enabled	Label text	Time picker clock dial label text line height	md.comp.time-picker.clock-dial.label-text.line-height	md.sys.typescale.body-large.line-height
+Time picker - Dial	Enabled	Label text	Time picker clock dial label text size	md.comp.time-picker.clock-dial.label-text.size	md.sys.typescale.body-large.size
+Time picker - Dial	Enabled	Label text	Time picker clock dial label text weight	md.comp.time-picker.clock-dial.label-text.weight	md.sys.typescale.body-large.weight
+Time picker - Dial	Enabled	Label text	Time picker clock dial label text tracking	md.comp.time-picker.clock-dial.label-text.tracking	md.sys.typescale.body-large.tracking
+Time picker - Dial	Enabled	Label text	Time picker clock dial label text type	md.comp.time-picker.clock-dial.label-text.type	Aa
+Time picker - Dial	Enabled	Headline	Time picker headline color	md.comp.time-picker.headline.color	md.sys.color.on-surface-variant
+Time picker - Dial	Enabled	Headline	Time picker headline font	md.comp.time-picker.headline.font	md.sys.typescale.label-medium.font
+Time picker - Dial	Enabled	Headline	Time picker headline line height	md.comp.time-picker.headline.line-height	md.sys.typescale.label-medium.line-height
+Time picker - Dial	Enabled	Headline	Time picker headline size	md.comp.time-picker.headline.size	md.sys.typescale.label-medium.size
+Time picker - Dial	Enabled	Headline	Time picker headline weight	md.comp.time-picker.headline.weight	md.sys.typescale.label-medium.weight
+Time picker - Dial	Enabled	Headline	Time picker headline tracking	md.comp.time-picker.headline.tracking	md.sys.typescale.label-medium.tracking
+Time picker - Dial	Enabled	Headline	Time picker headline type	md.comp.time-picker.headline.type	Aa
+Time picker - Dial	Enabled	Separator	Time picker time selector separator color	md.comp.time-picker.time-selector.separator.color	md.sys.color.on-surface
+Time picker - Dial	Enabled	Separator	Time picker time selector separator font	md.comp.time-picker.time-selector.separator.font	md.sys.typescale.display-large.font
+Time picker - Dial	Enabled	Separator	Time picker time selector separator line height	md.comp.time-picker.time-selector.separator.line-height	md.sys.typescale.display-large.line-height
+Time picker - Dial	Enabled	Separator	Time picker time selector separator size	md.comp.time-picker.time-selector.separator.size	md.sys.typescale.display-large.size
+Time picker - Dial	Enabled	Separator	Time picker time selector separator weight	md.comp.time-picker.time-selector.separator.weight	md.sys.typescale.display-large.weight
+Time picker - Dial	Enabled	Separator	Time picker time selector separator tracking	md.comp.time-picker.time-selector.separator.tracking	md.sys.typescale.display-large.tracking
+Time picker - Dial	Enabled	Separator	Time picker time selector separator type	md.comp.time-picker.time-selector.separator.type	Aa
+Time picker - Dial	Hovered	Label text	Time picker time selector selected hover label text color	md.comp.time-picker.time-selector.selected.hover.label-text.color	md.sys.color.on-primary-container
+Time picker - Dial	Hovered	Label text	Time picker time selector unselected hover label text color	md.comp.time-picker.time-selector.unselected.hover.label-text.color	md.sys.color.on-surface
+Time picker - Dial	Hovered	Label text	Time picker period selector selected hover label text color	md.comp.time-picker.period-selector.selected.hover.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Hovered	Label text	Time picker period selector unselected hover label text color	md.comp.time-picker.period-selector.unselected.hover.label-text.color	md.sys.color.on-surface-variant
+Time picker - Dial	Hovered	State layer	Time picker time selector selected hover state layer color	md.comp.time-picker.time-selector.selected.hover.state-layer.color	md.sys.color.on-primary-container
+Time picker - Dial	Hovered	State layer	Time picker time selector unselected hover state layer color	md.comp.time-picker.time-selector.unselected.hover.state-layer.color	md.sys.color.on-surface
+Time picker - Dial	Hovered	State layer	Time picker time selector hover state layer opacity	md.comp.time-picker.time-selector.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Time picker - Dial	Hovered	State layer	Time picker period selector selected hover state layer color	md.comp.time-picker.period-selector.selected.hover.state-layer.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Hovered	State layer	Time picker period selector unselected hover state layer color	md.comp.time-picker.period-selector.unselected.hover.state-layer.color	md.sys.color.on-surface-variant
+Time picker - Dial	Hovered	State layer	Time picker period selector hover state layer opacity	md.comp.time-picker.period-selector.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Time picker - Dial	Focused	Label text	Time picker time selector selected focus label text color	md.comp.time-picker.time-selector.selected.focus.label-text.color	md.sys.color.on-primary-container
+Time picker - Dial	Focused	Label text	Time picker time selector unselected focus label text color	md.comp.time-picker.time-selector.unselected.focus.label-text.color	md.sys.color.on-surface
+Time picker - Dial	Focused	Label text	Time picker period selector selected focus label text color	md.comp.time-picker.period-selector.selected.focus.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Focused	Label text	Time picker period selector unselected focus label text color	md.comp.time-picker.period-selector.unselected.focus.label-text.color	md.sys.color.on-surface-variant
+Time picker - Dial	Focused	State layer	Time picker time selector selected focus state layer color	md.comp.time-picker.time-selector.selected.focus.state-layer.color	md.sys.color.on-primary-container
+Time picker - Dial	Focused	State layer	Time picker time selector unselected focus state layer color	md.comp.time-picker.time-selector.unselected.focus.state-layer.color	md.sys.color.on-surface
+Time picker - Dial	Focused	State layer	Time picker time selector focus state layer opacity	md.comp.time-picker.time-selector.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Time picker - Dial	Focused	State layer	Time picker period selector selected focus state layer color	md.comp.time-picker.period-selector.selected.focus.state-layer.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Focused	State layer	Time picker period selector unselected focus state layer color	md.comp.time-picker.period-selector.unselected.focus.state-layer.color	md.sys.color.on-surface-variant
+Time picker - Dial	Focused	State layer	Time picker period selector focus state layer opacity	md.comp.time-picker.period-selector.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Time picker - Dial	Pressed (ripple)	Label text	Time picker time selector selected pressed label text color	md.comp.time-picker.time-selector.selected.pressed.label-text.color	md.sys.color.on-primary-container
+Time picker - Dial	Pressed (ripple)	Label text	Time picker time selector unselected pressed label text color	md.comp.time-picker.time-selector.unselected.pressed.label-text.color	md.sys.color.on-surface
+Time picker - Dial	Pressed (ripple)	Label text	Time picker period selector selected pressed label text color	md.comp.time-picker.period-selector.selected.pressed.label-text.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Pressed (ripple)	Label text	Time picker period selector unselected pressed label text color	md.comp.time-picker.period-selector.unselected.pressed.label-text.color	md.sys.color.on-surface-variant
+Time picker - Dial	Pressed (ripple)	State layer	Time picker time selector selected pressed state layer color	md.comp.time-picker.time-selector.selected.pressed.state-layer.color	md.sys.color.on-primary-container
+Time picker - Dial	Pressed (ripple)	State layer	Time picker time selector unselected pressed state layer color	md.comp.time-picker.time-selector.unselected.pressed.state-layer.color	md.sys.color.on-surface
+Time picker - Dial	Pressed (ripple)	State layer	Time picker time selector pressed state layer opacity	md.comp.time-picker.time-selector.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Time picker - Dial	Pressed (ripple)	State layer	Time picker period selector selected pressed state layer color	md.comp.time-picker.period-selector.selected.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Time picker - Dial	Pressed (ripple)	State layer	Time picker period selector unselected pressed state layer color	md.comp.time-picker.period-selector.unselected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Time picker - Dial	Pressed (ripple)	State layer	Time picker period selector pressed state layer opacity	md.comp.time-picker.period-selector.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity

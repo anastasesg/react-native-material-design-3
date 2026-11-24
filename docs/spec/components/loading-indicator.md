@@ -240,7 +240,7 @@ Design tokens are used to apply color values. This implies that designers utiliz
 
 ## Tokens
 
-Moved to `loading-indicator.tokens.json`. Query it with `bash scripts/spec.sh tokens loading-indicator`.
+Moved to `loading-indicator.tokens.json`. The current rows are in `loading-indicator.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens loading-indicator`.
 
 ## Responsive
 

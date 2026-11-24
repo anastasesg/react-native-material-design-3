@@ -331,7 +331,7 @@ Design tokens are used to apply color values. This involves using tokens that ma
 
 ## Tokens
 
-Moved to `carousel.tokens.json`. Query it with `bash scripts/spec.sh tokens carousel`.
+Moved to `carousel.tokens.json`. The current rows are in `carousel.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens carousel`.
 
 ## Interaction states
 

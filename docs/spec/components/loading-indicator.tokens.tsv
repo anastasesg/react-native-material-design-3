@@ -1,0 +1,8 @@
+Loading indicator	Color	-	Loading indicator active indicator color	md.comp.loading-indicator.active-indicator.color	md.sys.color.primary
+Loading indicator	Color	-	Loading indicator container color	md.comp.loading-indicator.container.color	md.sys.color.secondary-container
+Loading indicator	Color	-	Loading indicator contained container color	md.comp.loading-indicator.contained.container.color	md.sys.color.primary-container
+Loading indicator	Color	-	Loading indicator contained active indicator color	md.comp.loading-indicator.contained.active-indicator.color	md.sys.color.on-primary-container
+Loading indicator	Size	-	Loading indicator container width	md.comp.loading-indicator.active-indicator.size	38dp
+Loading indicator	Size	-	Loading indicator container height	md.comp.loading-indicator.container.height	48dp
+Loading indicator	Size	-	Loading indicator active indicator size	md.comp.loading-indicator.container.width	48dp
+Loading indicator	Shape	-	Loading indicator container shape	md.comp.loading-indicator.container.shape	md.sys.shape.corner.full

@@ -272,7 +272,7 @@ on surface is used for the text label. on surface variant can be used for suppor
 
 ## Tokens
 
-Moved to `switch.tokens.json`. Query it with `bash scripts/spec.sh tokens switch`.
+Moved to `switch.tokens.json`. The current rows are in `switch.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens switch`.
 
 ## Interaction states
 

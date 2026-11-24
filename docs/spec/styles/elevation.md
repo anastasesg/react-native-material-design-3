@@ -199,5 +199,5 @@ To highlight key components such as the navigation rail, scrims are used.
 
 ## Tokens
 
-Moved to `elevation.tokens.json`. Query it with `bash scripts/spec.sh tokens elevation`.
+Moved to `elevation.tokens.json`. The current rows are in `elevation.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens elevation`.
 

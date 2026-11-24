@@ -1,0 +1,13 @@
+Sheets - Bottom	Enabled	Container	Sheet bottom docked container color	md.comp.sheet.bottom.docked.container.color	md.sys.color.surface-container-low
+Sheets - Bottom	Enabled	Container	Sheet bottom docked container surface tint layer color	md.comp.sheet.bottom.docked.container.surface-tint-layer.color	md.sys.color.surface-tint
+Sheets - Bottom	Enabled	Container	Sheet bottom docked modal container elevation	md.comp.sheet.bottom.docked.modal.container.elevation	md.sys.elevation.level1
+Sheets - Bottom	Enabled	Container	Sheet bottom docked standard container elevation	md.comp.sheet.bottom.docked.standard.container.elevation	md.sys.elevation.level1
+Sheets - Bottom	Enabled	Container	Sheet bottom docked container shape	md.comp.sheet.bottom.docked.container.shape	md.sys.shape.corner.extra-large.top
+Sheets - Bottom	Enabled	Container	Sheet bottom docked minimized container shape	md.comp.sheet.bottom.docked.minimized.container.shape	md.sys.shape.corner.none
+Sheets - Bottom	Enabled	Drag handle	Sheet bottom docked drag handle color	md.comp.sheet.bottom.docked.drag-handle.color	md.sys.color.on-surface-variant
+Sheets - Bottom	Enabled	Drag handle	Sheet bottom docked drag handle opacity	md.comp.sheet.bottom.docked.drag-handle.opacity	0.4
+Sheets - Bottom	Enabled	Drag handle	Sheet bottom docked drag handle width	md.comp.sheet.bottom.docked.drag-handle.width	32dp
+Sheets - Bottom	Enabled	Drag handle	Sheet bottom docked drag handle height	md.comp.sheet.bottom.docked.drag-handle.height	4dp
+Sheets - Bottom	Enabled	Focus indicator	Sheet bottom focus indicator color	md.comp.sheet.bottom.focus.indicator.color	md.sys.color.secondary
+Sheets - Bottom	Enabled	Focus indicator	Sheet bottom focus indicator thickness	md.comp.sheet.bottom.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Sheets - Bottom	Enabled	Focus indicator	Sheet bottom focus indicator offset	md.comp.sheet.bottom.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset

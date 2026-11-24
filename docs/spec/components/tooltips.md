@@ -218,7 +218,7 @@ Do not apply persistent rich tooltips to icon buttons.
 
 ## Tokens
 
-Moved to `tooltips.tokens.json`. Query it with `bash scripts/spec.sh tokens tooltips`.
+Moved to `tooltips.tokens.json`. The current rows are in `tooltips.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens tooltips`.
 
 ## Plain tooltip
 

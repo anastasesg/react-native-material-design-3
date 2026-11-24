@@ -483,7 +483,7 @@ Design tokens are used to apply color values. This requires designers to utilize
 
 ## Tokens
 
-Moved to `buttons.tokens.json`. Query it with `bash scripts/spec.sh tokens buttons`.
+Moved to `buttons.tokens.json`. The current rows are in `buttons.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens buttons`.
 
 ## Interaction states
 

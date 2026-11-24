@@ -1,0 +1,289 @@
+Color schemes	Primary colors	-	Primary	md.sys.color.primary	md.ref.palette.primary40
+Color schemes	Primary colors	-	On primary	md.sys.color.on-primary	md.ref.palette.primary100
+Color schemes	Primary colors	-	Primary container	md.sys.color.primary-container	md.ref.palette.primary90
+Color schemes	Primary colors	-	On primary container	md.sys.color.on-primary-container	md.ref.palette.primary30
+Color schemes	Secondary colors	-	Secondary	md.sys.color.secondary	md.ref.palette.secondary40
+Color schemes	Secondary colors	-	On secondary	md.sys.color.on-secondary	md.ref.palette.secondary100
+Color schemes	Secondary colors	-	Secondary container	md.sys.color.secondary-container	md.ref.palette.secondary90
+Color schemes	Secondary colors	-	On secondary container	md.sys.color.on-secondary-container	md.ref.palette.secondary30
+Color schemes	Tertiary colors	-	Tertiary	md.sys.color.tertiary	md.ref.palette.tertiary40
+Color schemes	Tertiary colors	-	On tertiary	md.sys.color.on-tertiary	md.ref.palette.tertiary100
+Color schemes	Tertiary colors	-	Tertiary container	md.sys.color.tertiary-container	md.ref.palette.tertiary90
+Color schemes	Tertiary colors	-	On tertiary container	md.sys.color.on-tertiary-container	md.ref.palette.tertiary30
+Color schemes	Error colors	-	Error	md.sys.color.error	md.ref.palette.error40
+Color schemes	Error colors	-	On error	md.sys.color.on-error	md.ref.palette.error100
+Color schemes	Error colors	-	Error container	md.sys.color.error-container	md.ref.palette.error90
+Color schemes	Error colors	-	On error container	md.sys.color.on-error-container	md.ref.palette.error30
+Color schemes	Surface colors	-	Surface	md.sys.color.surface	md.ref.palette.neutral98
+Color schemes	Surface colors	-	On surface	md.sys.color.on-surface	md.ref.palette.neutral10
+Color schemes	Surface colors	-	Surface Variant	md.sys.color.surface-variant	md.ref.palette.neutral-variant90
+Color schemes	Surface colors	-	On surface variant	md.sys.color.on-surface-variant	md.ref.palette.neutral-variant30
+Color schemes	Surface colors	-	Surface Container Highest	md.sys.color.surface-container-highest	md.ref.palette.neutral90
+Color schemes	Surface colors	-	Surface Container High	md.sys.color.surface-container-high	md.ref.palette.neutral92
+Color schemes	Surface colors	-	Surface Container	md.sys.color.surface-container	md.ref.palette.neutral94
+Color schemes	Surface colors	-	Surface Container Low	md.sys.color.surface-container-low	md.ref.palette.neutral96
+Color schemes	Surface colors	-	Surface Container Lowest	md.sys.color.surface-container-lowest	md.ref.palette.neutral100
+Color schemes	Surface colors	-	Inverse surface	md.sys.color.inverse-surface	md.ref.palette.neutral20
+Color schemes	Surface colors	-	Inverse on surface	md.sys.color.inverse-on-surface	md.ref.palette.neutral95
+Color schemes	Surface colors	-	Surface tint	md.sys.color.surface-tint	md.sys.color.primary
+Color schemes	Surface colors	-	Surface tint color	md.sys.color.surface-tint-color	md.sys.color.primary
+Color schemes	Outline colors	-	Outline	md.sys.color.outline	md.ref.palette.neutral-variant50
+Color schemes	Outline colors	-	Outline Variant	md.sys.color.outline-variant	md.ref.palette.neutral-variant80
+Color schemes	Add-ons	Add-on primary colors	Primary fixed	md.sys.color.primary-fixed	md.ref.palette.primary90
+Color schemes	Add-ons	Add-on primary colors	On primary fixed	md.sys.color.on-primary-fixed	md.ref.palette.primary10
+Color schemes	Add-ons	Add-on primary colors	Primary fixed dim	md.sys.color.primary-fixed-dim	md.ref.palette.primary80
+Color schemes	Add-ons	Add-on primary colors	On primary fixed variant	md.sys.color.on-primary-fixed-variant	md.ref.palette.primary30
+Color schemes	Add-ons	Add-on primary colors	Inverse primary	md.sys.color.inverse-primary	md.ref.palette.primary80
+Color schemes	Add-ons	Add-on secondary colors	Secondary fixed	md.sys.color.secondary-fixed	md.ref.palette.secondary90
+Color schemes	Add-ons	Add-on secondary colors	On secondary fixed	md.sys.color.on-secondary-fixed	md.ref.palette.secondary10
+Color schemes	Add-ons	Add-on secondary colors	Secondary fixed dim	md.sys.color.secondary-fixed-dim	md.ref.palette.secondary80
+Color schemes	Add-ons	Add-on secondary colors	On secondary fixed variant	md.sys.color.on-secondary-fixed-variant	md.ref.palette.secondary30
+Color schemes	Add-ons	Add-on tertiary colors	Tertiary fixed	md.sys.color.tertiary-fixed	md.ref.palette.tertiary90
+Color schemes	Add-ons	Add-on tertiary colors	On tertiary fixed	md.sys.color.on-tertiary-fixed	md.ref.palette.tertiary10
+Color schemes	Add-ons	Add-on tertiary colors	Tertiary fixed dim	md.sys.color.tertiary-fixed-dim	md.ref.palette.tertiary80
+Color schemes	Add-ons	Add-on tertiary colors	On tertiary fixed variant	md.sys.color.on-tertiary-fixed-variant	md.ref.palette.tertiary30
+Color schemes	Add-ons	Add-on surface colors	Background	md.sys.color.background	md.ref.palette.neutral98
+Color schemes	Add-ons	Add-on surface colors	On background	md.sys.color.on-background	md.ref.palette.neutral10
+Color schemes	Add-ons	Add-on surface colors	Surface Bright	md.sys.color.surface-bright	md.ref.palette.neutral98
+Color schemes	Add-ons	Add-on surface colors	Surface Dim	md.sys.color.surface-dim	md.ref.palette.neutral87
+Color schemes	Add-ons	Add-on surface colors	Scrim	md.sys.color.scrim	md.ref.palette.neutral0
+Color schemes	Add-ons	Add-on surface colors	Shadow	md.sys.color.shadow	md.ref.palette.neutral0
+Palettes	Baseline palette	Baseline – Primary	Primary 100	md.ref.palette.primary100	#FFFFFF
+Palettes	Baseline palette	Baseline – Primary	Primary 99	md.ref.palette.primary99	#FFFBFE
+Palettes	Baseline palette	Baseline – Primary	Primary 98	md.ref.palette.primary98	#FEF7FF
+Palettes	Baseline palette	Baseline – Primary	Primary 95	md.ref.palette.primary95	#F6EDFF
+Palettes	Baseline palette	Baseline – Primary	Primary 90	md.ref.palette.primary90	#EADDFF
+Palettes	Baseline palette	Baseline – Primary	Primary 80	md.ref.palette.primary80	#D0BCFF
+Palettes	Baseline palette	Baseline – Primary	Primary 70	md.ref.palette.primary70	#B69DF8
+Palettes	Baseline palette	Baseline – Primary	Primary 60	md.ref.palette.primary60	#9A82DB
+Palettes	Baseline palette	Baseline – Primary	Primary 50	md.ref.palette.primary50	#7F67BE
+Palettes	Baseline palette	Baseline – Primary	Primary 40	md.ref.palette.primary40	#6750A4
+Palettes	Baseline palette	Baseline – Primary	Primary 30	md.ref.palette.primary30	#4F378B
+Palettes	Baseline palette	Baseline – Primary	Primary 20	md.ref.palette.primary20	#381E72
+Palettes	Baseline palette	Baseline – Primary	Primary 10	md.ref.palette.primary10	#21005D
+Palettes	Baseline palette	Baseline – Primary	Primary 0	md.ref.palette.primary0	#000000
+Palettes	Baseline palette	Baseline – Secondary	Secondary 100	md.ref.palette.secondary100	#FFFFFF
+Palettes	Baseline palette	Baseline – Secondary	Secondary 99	md.ref.palette.secondary99	#FFFBFE
+Palettes	Baseline palette	Baseline – Secondary	Secondary 98	md.ref.palette.secondary98	#FEF7FF
+Palettes	Baseline palette	Baseline – Secondary	Secondary 95	md.ref.palette.secondary95	#F6EDFF
+Palettes	Baseline palette	Baseline – Secondary	Secondary 90	md.ref.palette.secondary90	#E8DEF8
+Palettes	Baseline palette	Baseline – Secondary	Secondary 80	md.ref.palette.secondary80	#CCC2DC
+Palettes	Baseline palette	Baseline – Secondary	Secondary 70	md.ref.palette.secondary70	#B0A7C0
+Palettes	Baseline palette	Baseline – Secondary	Secondary 60	md.ref.palette.secondary60	#958DA5
+Palettes	Baseline palette	Baseline – Secondary	Secondary 50	md.ref.palette.secondary50	#7A7289
+Palettes	Baseline palette	Baseline – Secondary	Secondary 40	md.ref.palette.secondary40	#625B71
+Palettes	Baseline palette	Baseline – Secondary	Secondary 30	md.ref.palette.secondary30	#4A4458
+Palettes	Baseline palette	Baseline – Secondary	Secondary 20	md.ref.palette.secondary20	#332D41
+Palettes	Baseline palette	Baseline – Secondary	Secondary 10	md.ref.palette.secondary10	#1D192B
+Palettes	Baseline palette	Baseline – Secondary	Secondary 0	md.ref.palette.secondary0	#000000
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 100	md.ref.palette.tertiary100	#FFFFFF
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 99	md.ref.palette.tertiary99	#FFFBFA
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 98	md.ref.palette.tertiary98	#FFF8F8
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 95	md.ref.palette.tertiary95	#FFECF1
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 90	md.ref.palette.tertiary90	#FFD8E4
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 80	md.ref.palette.tertiary80	#EFB8C8
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 70	md.ref.palette.tertiary70	#D29DAC
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 60	md.ref.palette.tertiary60	#B58392
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 50	md.ref.palette.tertiary50	#986977
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 40	md.ref.palette.tertiary40	#7D5260
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 30	md.ref.palette.tertiary30	#633B48
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 20	md.ref.palette.tertiary20	#492532
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 10	md.ref.palette.tertiary10	#31111D
+Palettes	Baseline palette	Baseline – Tertiary	Tertiary 0	md.ref.palette.tertiary0	#000000
+Palettes	Baseline palette	Baseline – Error	Error 100	md.ref.palette.error100	#FFFFFF
+Palettes	Baseline palette	Baseline – Error	Error 99	md.ref.palette.error99	#FFFBF9
+Palettes	Baseline palette	Baseline – Error	Error 98	md.ref.palette.error98	#FFF8F7
+Palettes	Baseline palette	Baseline – Error	Error 95	md.ref.palette.error95	#FCEEEE
+Palettes	Baseline palette	Baseline – Error	Error 90	md.ref.palette.error90	#F9DEDC
+Palettes	Baseline palette	Baseline – Error	Error 80	md.ref.palette.error80	#F2B8B5
+Palettes	Baseline palette	Baseline – Error	Error 70	md.ref.palette.error70	#EC928E
+Palettes	Baseline palette	Baseline – Error	Error 60	md.ref.palette.error60	#E46962
+Palettes	Baseline palette	Baseline – Error	Error 50	md.ref.palette.error50	#DC362E
+Palettes	Baseline palette	Baseline – Error	Error 40	md.ref.palette.error40	#B3261E
+Palettes	Baseline palette	Baseline – Error	Error 30	md.ref.palette.error30	#8C1D18
+Palettes	Baseline palette	Baseline – Error	Error 20	md.ref.palette.error20	#601410
+Palettes	Baseline palette	Baseline – Error	Error 10	md.ref.palette.error10	#410E0B
+Palettes	Baseline palette	Baseline – Error	Error 0	md.ref.palette.error0	#000000
+Palettes	Baseline palette	Baseline – Neutral	Neutral 100	md.ref.palette.neutral100	#FFFFFF
+Palettes	Baseline palette	Baseline – Neutral	Neutral 99	md.ref.palette.neutral99	#FFFBFF
+Palettes	Baseline palette	Baseline – Neutral	Neutral 98	md.ref.palette.neutral98	#FEF7FF
+Palettes	Baseline palette	Baseline – Neutral	Neutral 96	md.ref.palette.neutral96	#F7F2FA
+Palettes	Baseline palette	Baseline – Neutral	Neutral 95	md.ref.palette.neutral95	#F5EFF7
+Palettes	Baseline palette	Baseline – Neutral	Neutral 94	md.ref.palette.neutral94	#F3EDF7
+Palettes	Baseline palette	Baseline – Neutral	Neutral 92	md.ref.palette.neutral92	#ECE6F0
+Palettes	Baseline palette	Baseline – Neutral	Neutral 90	md.ref.palette.neutral90	#E6E0E9
+Palettes	Baseline palette	Baseline – Neutral	Neutral 87	md.ref.palette.neutral87	#DED8E1
+Palettes	Baseline palette	Baseline – Neutral	Neutral 80	md.ref.palette.neutral80	#CAC5CD
+Palettes	Baseline palette	Baseline – Neutral	Neutral 70	md.ref.palette.neutral70	#AEA9B1
+Palettes	Baseline palette	Baseline – Neutral	Neutral 60	md.ref.palette.neutral60	#938F96
+Palettes	Baseline palette	Baseline – Neutral	Neutral 50	md.ref.palette.neutral50	#79767D
+Palettes	Baseline palette	Baseline – Neutral	Neutral 40	md.ref.palette.neutral40	#605D64
+Palettes	Baseline palette	Baseline – Neutral	Neutral 30	md.ref.palette.neutral30	#48464C
+Palettes	Baseline palette	Baseline – Neutral	Neutral 24	md.ref.palette.neutral24	#3B383E
+Palettes	Baseline palette	Baseline – Neutral	Neutral 22	md.ref.palette.neutral22	#36343B
+Palettes	Baseline palette	Baseline – Neutral	Neutral 20	md.ref.palette.neutral20	#322F35
+Palettes	Baseline palette	Baseline – Neutral	Neutral 17	md.ref.palette.neutral17	#2B2930
+Palettes	Baseline palette	Baseline – Neutral	Neutral 12	md.ref.palette.neutral12	#211F26
+Palettes	Baseline palette	Baseline – Neutral	Neutral 10	md.ref.palette.neutral10	#1D1B20
+Palettes	Baseline palette	Baseline – Neutral	Neutral 6	md.ref.palette.neutral6	#141218
+Palettes	Baseline palette	Baseline – Neutral	Neutral 4	md.ref.palette.neutral4	#0F0D13
+Palettes	Baseline palette	Baseline – Neutral	Neutral 0	md.ref.palette.neutral0	#000000
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 100	md.ref.palette.neutral-variant100	#FFFFFF
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 99	md.ref.palette.neutral-variant99	#FFFBFE
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 98	md.ref.palette.neutral-variant98	#FDF7FF
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 95	md.ref.palette.neutral-variant95	#F5EEFA
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 90	md.ref.palette.neutral-variant90	#E7E0EC
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 80	md.ref.palette.neutral-variant80	#CAC4D0
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 70	md.ref.palette.neutral-variant70	#AEA9B4
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 60	md.ref.palette.neutral-variant60	#938F99
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 50	md.ref.palette.neutral-variant50	#79747E
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 40	md.ref.palette.neutral-variant40	#605D66
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 30	md.ref.palette.neutral-variant30	#49454F
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 20	md.ref.palette.neutral-variant20	#322F37
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 10	md.ref.palette.neutral-variant10	#1D1A22
+Palettes	Baseline palette	Baseline – Neutral variant	Neutral Variant 0	md.ref.palette.neutral-variant0	#000000
+Palettes	Static palette	Static – Black white	White	md.ref.palette.white	#FFFFFF
+Palettes	Static palette	Static – Black white	Black	md.ref.palette.black	#000000
+Palettes	Static palette	Static – Blue	Blue 100	md.ref.palette.blue100	#FFFFFF
+Palettes	Static palette	Static – Blue	Blue 98	md.ref.palette.blue98	#F5FAFF
+Palettes	Static palette	Static – Blue	Blue 95	md.ref.palette.blue95	#E7F2FF
+Palettes	Static palette	Static – Blue	Blue 90	md.ref.palette.blue90	#D0E4FF
+Palettes	Static palette	Static – Blue	Blue 80	md.ref.palette.blue80	#A1C9FF
+Palettes	Static palette	Static – Blue	Blue 70	md.ref.palette.blue70	#76ACFF
+Palettes	Static palette	Static – Blue	Blue 60	md.ref.palette.blue60	#4E8FF8
+Palettes	Static palette	Static – Blue	Blue 50	md.ref.palette.blue50	#3271EA
+Palettes	Static palette	Static – Blue	Blue 40	md.ref.palette.blue40	#1157CE
+Palettes	Static palette	Static – Blue	Blue 30	md.ref.palette.blue30	#04409F
+Palettes	Static palette	Static – Blue	Blue 20	md.ref.palette.blue20	#012C6F
+Palettes	Static palette	Static – Blue	Blue 10	md.ref.palette.blue10	#001944
+Palettes	Static palette	Static – Blue	Blue 0	md.ref.palette.blue0	#000000
+Palettes	Static palette	Static – Yellow	Yellow 100	md.ref.palette.yellow100	#FFFFFF
+Palettes	Static palette	Static – Yellow	Yellow 98	md.ref.palette.yellow98	#FFFADE
+Palettes	Static palette	Static – Yellow	Yellow 95	md.ref.palette.yellow95	#FFF2B4
+Palettes	Static palette	Static – Yellow	Yellow 90	md.ref.palette.yellow90	#FFE07C
+Palettes	Static palette	Static – Yellow	Yellow 80	md.ref.palette.yellow80	#FCBD00
+Palettes	Static palette	Static – Yellow	Yellow 70	md.ref.palette.yellow70	#EF9800
+Palettes	Static palette	Static – Yellow	Yellow 60	md.ref.palette.yellow60	#D37B00
+Palettes	Static palette	Static – Yellow	Yellow 50	md.ref.palette.yellow50	#B16300
+Palettes	Static palette	Static – Yellow	Yellow 40	md.ref.palette.yellow40	#8F4E06
+Palettes	Static palette	Static – Yellow	Yellow 30	md.ref.palette.yellow30	#6D3A01
+Palettes	Static palette	Static – Yellow	Yellow 20	md.ref.palette.yellow20	#4D2600
+Palettes	Static palette	Static – Yellow	Yellow 10	md.ref.palette.yellow10	#2F1400
+Palettes	Static palette	Static – Yellow	Yellow 0	md.ref.palette.yellow0	#000000
+Palettes	Static palette	Static – Red	Red 100	md.ref.palette.red100	#FFFFFF
+Palettes	Static palette	Static – Red	Red 98	md.ref.palette.red98	#FFF8F8
+Palettes	Static palette	Static – Red	Red 95	md.ref.palette.red95	#FFECEE
+Palettes	Static palette	Static – Red	Red 90	md.ref.palette.red90	#FFDADC
+Palettes	Static palette	Static – Red	Red 80	md.ref.palette.red80	#FFB3AE
+Palettes	Static palette	Static – Red	Red 70	md.ref.palette.red70	#FF8983
+Palettes	Static palette	Static – Red	Red 60	md.ref.palette.red60	#F55E57
+Palettes	Static palette	Static – Red	Red 50	md.ref.palette.red50	#DB372D
+Palettes	Static palette	Static – Red	Red 40	md.ref.palette.red40	#B3251E
+Palettes	Static palette	Static – Red	Red 30	md.ref.palette.red30	#8A1A16
+Palettes	Static palette	Static – Red	Red 20	md.ref.palette.red20	#60150F
+Palettes	Static palette	Static – Red	Red 10	md.ref.palette.red10	#3A0907
+Palettes	Static palette	Static – Red	Red 0	md.ref.palette.red0	#000000
+Palettes	Static palette	Static – Purple	Purple 100	md.ref.palette.purple100	#FFFFFF
+Palettes	Static palette	Static – Purple	Purple 98	md.ref.palette.purple98	#FDF8FF
+Palettes	Static palette	Static – Purple	Purple 95	md.ref.palette.purple95	#F7ECFE
+Palettes	Static palette	Static – Purple	Purple 90	md.ref.palette.purple90	#EEDCFE
+Palettes	Static palette	Static – Purple	Purple 80	md.ref.palette.purple80	#D9BAFD
+Palettes	Static palette	Static – Purple	Purple 70	md.ref.palette.purple70	#C597FF
+Palettes	Static palette	Static – Purple	Purple 60	md.ref.palette.purple60	#AD72FF
+Palettes	Static palette	Static – Purple	Purple 50	md.ref.palette.purple50	#9254EA
+Palettes	Static palette	Static – Purple	Purple 40	md.ref.palette.purple40	#7438D2
+Palettes	Static palette	Static – Purple	Purple 30	md.ref.palette.purple30	#5629A4
+Palettes	Static palette	Static – Purple	Purple 20	md.ref.palette.purple20	#400B84
+Palettes	Static palette	Static – Purple	Purple 10	md.ref.palette.purple10	#280255
+Palettes	Static palette	Static – Purple	Purple 0	md.ref.palette.purple0	#000000
+Palettes	Static palette	Static – Blue variant	Blue Variant 100	md.ref.palette.blue-variant100	#FFFFFF
+Palettes	Static palette	Static – Blue variant	Blue Variant 98	md.ref.palette.blue-variant98	#F4FAFF
+Palettes	Static palette	Static – Blue variant	Blue Variant 95	md.ref.palette.blue-variant95	#E0F4FF
+Palettes	Static palette	Static – Blue variant	Blue Variant 90	md.ref.palette.blue-variant90	#BDE9FF
+Palettes	Static palette	Static – Blue variant	Blue Variant 80	md.ref.palette.blue-variant80	#67D4FF
+Palettes	Static palette	Static – Blue variant	Blue Variant 70	md.ref.palette.blue-variant70	#00BBEA
+Palettes	Static palette	Static – Blue variant	Blue Variant 60	md.ref.palette.blue-variant60	#009DC9
+Palettes	Static palette	Static – Blue variant	Blue Variant 50	md.ref.palette.blue-variant50	#0081A8
+Palettes	Static palette	Static – Blue variant	Blue Variant 40	md.ref.palette.blue-variant40	#006788
+Palettes	Static palette	Static – Blue variant	Blue Variant 30	md.ref.palette.blue-variant30	#004D68
+Palettes	Static palette	Static – Blue variant	Blue Variant 20	md.ref.palette.blue-variant20	#003549
+Palettes	Static palette	Static – Blue variant	Blue Variant 10	md.ref.palette.blue-variant10	#001F2D
+Palettes	Static palette	Static – Blue variant	Blue Variant 0	md.ref.palette.blue-variant0	#000000
+Palettes	Static palette	Static – Cyan	Cyan 100	md.ref.palette.cyan100	#FFFFFF
+Palettes	Static palette	Static – Cyan	Cyan 98	md.ref.palette.cyan98	#F0FBFF
+Palettes	Static palette	Static – Cyan	Cyan 95	md.ref.palette.cyan95	#D8F6FF
+Palettes	Static palette	Static – Cyan	Cyan 90	md.ref.palette.cyan90	#ACEDFF
+Palettes	Static palette	Static – Cyan	Cyan 80	md.ref.palette.cyan80	#60D5F3
+Palettes	Static palette	Static – Cyan	Cyan 70	md.ref.palette.cyan70	#00BBDF
+Palettes	Static palette	Static – Cyan	Cyan 60	md.ref.palette.cyan60	#009EBB
+Palettes	Static palette	Static – Cyan	Cyan 50	md.ref.palette.cyan50	#00839B
+Palettes	Static palette	Static – Cyan	Cyan 40	md.ref.palette.cyan40	#00687C
+Palettes	Static palette	Static – Cyan	Cyan 30	md.ref.palette.cyan30	#004E5D
+Palettes	Static palette	Static – Cyan	Cyan 20	md.ref.palette.cyan20	#003641
+Palettes	Static palette	Static – Cyan	Cyan 10	md.ref.palette.cyan10	#001F26
+Palettes	Static palette	Static – Cyan	Cyan 0	md.ref.palette.cyan0	#000000
+Palettes	Static palette	Static – Grey	Grey 100	md.ref.palette.grey100	#FFFFFF
+Palettes	Static palette	Static – Grey	Grey 98	md.ref.palette.grey98	#F9F9F9
+Palettes	Static palette	Static – Grey	Grey 95	md.ref.palette.grey95	#F2F2F2
+Palettes	Static palette	Static – Grey	Grey 90	md.ref.palette.grey90	#E3E3E3
+Palettes	Static palette	Static – Grey	Grey 80	md.ref.palette.grey80	#C7C7C7
+Palettes	Static palette	Static – Grey	Grey 70	md.ref.palette.grey70	#ABABAB
+Palettes	Static palette	Static – Grey	Grey 60	md.ref.palette.grey60	#919191
+Palettes	Static palette	Static – Grey	Grey 50	md.ref.palette.grey50	#777777
+Palettes	Static palette	Static – Grey	Grey 40	md.ref.palette.grey40	#5E5E5E
+Palettes	Static palette	Static – Grey	Grey 30	md.ref.palette.grey30	#474747
+Palettes	Static palette	Static – Grey	Grey 20	md.ref.palette.grey20	#303030
+Palettes	Static palette	Static – Grey	Grey 10	md.ref.palette.grey10	#1B1B1C
+Palettes	Static palette	Static – Grey	Grey 0	md.ref.palette.grey0	#000000
+Palettes	Static palette	Static – Green	Green 100	md.ref.palette.green100	#FFFFFF
+Palettes	Static palette	Static – Green	Green 98	md.ref.palette.green98	#F2FCEF
+Palettes	Static palette	Static – Green	Green 95	md.ref.palette.green95	#DDF8D8
+Palettes	Static palette	Static – Green	Green 90	md.ref.palette.green90	#BEEFBB
+Palettes	Static palette	Static – Green	Green 80	md.ref.palette.green80	#80DA88
+Palettes	Static palette	Static – Green	Green 70	md.ref.palette.green70	#44C265
+Palettes	Static palette	Static – Green	Green 60	md.ref.palette.green60	#1AA64A
+Palettes	Static palette	Static – Green	Green 50	md.ref.palette.green50	#128937
+Palettes	Static palette	Static – Green	Green 40	md.ref.palette.green40	#006C35
+Palettes	Static palette	Static – Green	Green 30	md.ref.palette.green30	#00522C
+Palettes	Static palette	Static – Green	Green 20	md.ref.palette.green20	#00381F
+Palettes	Static palette	Static – Green	Green 10	md.ref.palette.green10	#002110
+Palettes	Static palette	Static – Green	Green 0	md.ref.palette.green0	#000000
+Palettes	Static palette	Static – Grey variant	Grey Variant 100	md.ref.palette.grey-variant100	#FFFFFF
+Palettes	Static palette	Static – Grey variant	Grey Variant 98	md.ref.palette.grey-variant98	#F7FAF7
+Palettes	Static palette	Static – Grey variant	Grey Variant 95	md.ref.palette.grey-variant95	#EFF2EF
+Palettes	Static palette	Static – Grey variant	Grey Variant 90	md.ref.palette.grey-variant90	#E1E3E1
+Palettes	Static palette	Static – Grey variant	Grey Variant 80	md.ref.palette.grey-variant80	#C4C7C5
+Palettes	Static palette	Static – Grey variant	Grey Variant 70	md.ref.palette.grey-variant70	#A9ACAA
+Palettes	Static palette	Static – Grey variant	Grey Variant 60	md.ref.palette.grey-variant60	#8E918F
+Palettes	Static palette	Static – Grey variant	Grey Variant 50	md.ref.palette.grey-variant50	#747775
+Palettes	Static palette	Static – Grey variant	Grey Variant 40	md.ref.palette.grey-variant40	#5C5F5E
+Palettes	Static palette	Static – Grey variant	Grey Variant 30	md.ref.palette.grey-variant30	#444746
+Palettes	Static palette	Static – Grey variant	Grey Variant 20	md.ref.palette.grey-variant20	#2D312F
+Palettes	Static palette	Static – Grey variant	Grey Variant 10	md.ref.palette.grey-variant10	#191D1C
+Palettes	Static palette	Static – Grey variant	Grey Variant 0	md.ref.palette.grey-variant0	#000000
+Palettes	Static palette	Static – Orange	Orange 100	md.ref.palette.orange100	#FFFFFF
+Palettes	Static palette	Static – Orange	Orange 98	md.ref.palette.orange98	#FFF8F4
+Palettes	Static palette	Static – Orange	Orange 95	md.ref.palette.orange95	#FFEDE1
+Palettes	Static palette	Static – Orange	Orange 90	md.ref.palette.orange90	#FFDCC3
+Palettes	Static palette	Static – Orange	Orange 80	md.ref.palette.orange80	#FFB683
+Palettes	Static palette	Static – Orange	Orange 70	md.ref.palette.orange70	#FF8D41
+Palettes	Static palette	Static – Orange	Orange 60	md.ref.palette.orange60	#E86E00
+Palettes	Static palette	Static – Orange	Orange 50	md.ref.palette.orange50	#C05A01
+Palettes	Static palette	Static – Orange	Orange 40	md.ref.palette.orange40	#9A4600
+Palettes	Static palette	Static – Orange	Orange 30	md.ref.palette.orange30	#753403
+Palettes	Static palette	Static – Orange	Orange 20	md.ref.palette.orange20	#522302
+Palettes	Static palette	Static – Orange	Orange 10	md.ref.palette.orange10	#321200
+Palettes	Static palette	Static – Orange	Orange 0	md.ref.palette.orange0	#000000
+Palettes	Static palette	Static – Pink	Pink 100	md.ref.palette.pink100	#FFFFFF
+Palettes	Static palette	Static – Pink	Pink 98	md.ref.palette.pink98	#FFF7FC
+Palettes	Static palette	Static – Pink	Pink 95	md.ref.palette.pink95	#FFECF6
+Palettes	Static palette	Static – Pink	Pink 90	md.ref.palette.pink90	#FFD8EF
+Palettes	Static palette	Static – Pink	Pink 80	md.ref.palette.pink80	#FFAEE4
+Palettes	Static palette	Static – Pink	Pink 70	md.ref.palette.pink70	#FF7DD2
+Palettes	Static palette	Static – Pink	Pink 60	md.ref.palette.pink60	#F94AAB
+Palettes	Static palette	Static – Pink	Pink 50	md.ref.palette.pink50	#DC258D
+Palettes	Static palette	Static – Pink	Pink 40	md.ref.palette.pink40	#B60D6E
+Palettes	Static palette	Static – Pink	Pink 30	md.ref.palette.pink30	#8D0053
+Palettes	Static palette	Static – Pink	Pink 20	md.ref.palette.pink20	#620438
+Palettes	Static palette	Static – Pink	Pink 10	md.ref.palette.pink10	#3D0023
+Palettes	Static palette	Static – Pink	Pink 0	md.ref.palette.pink0	#000000

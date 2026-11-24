@@ -739,7 +739,7 @@ Different levels of visual weight are offered by these mappings. Because vibrant
 
 ## Tokens
 
-Moved to `menus.tokens.json`. Query it with `bash scripts/spec.sh tokens menus`.
+Moved to `menus.tokens.json`. The current rows are in `menus.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens menus`.
 
 ## Interaction states
 

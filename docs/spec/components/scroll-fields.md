@@ -259,7 +259,7 @@ Design tokens are used to apply color values. This involves using tokens that ma
 
 ## Tokens
 
-Moved to `scroll-fields.tokens.json`. Query it with `bash scripts/spec.sh tokens scroll-fields`.
+Moved to `scroll-fields.tokens.json`. The current rows are in `scroll-fields.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens scroll-fields`.
 
 ## Interaction states
 

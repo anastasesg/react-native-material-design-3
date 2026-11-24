@@ -1,0 +1,163 @@
+Nav rail - Common	Enabled	-	Nav rail item active indicator color	md.comp.nav-rail.item.active.indicator.color	md.sys.color.secondary-container
+Nav rail - Common	Enabled	-	Nav rail item active label text color	md.comp.nav-rail.item.active.label-text.color	md.sys.color.secondary
+Nav rail - Common	Enabled	-	Nav rail item inactive label text color	md.comp.nav-rail.item.inactive.label-text.color	md.sys.color.on-surface-variant
+Nav rail - Common	Enabled	-	Nav rail item active icon color	md.comp.nav-rail.item.active.icon.color	md.sys.color.on-secondary-container
+Nav rail - Common	Enabled	-	Nav rail item inactive icon color	md.comp.nav-rail.item.inactive.icon.color	md.sys.color.on-surface-variant
+Nav rail - Common	Hovered	-	Nav rail item active hovered state layer color	md.comp.nav-rail.item.active.hovered.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Hovered	-	Nav rail item active hovered state layer opacity	md.comp.nav-rail.item.active.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Nav rail - Common	Hovered	-	Nav rail item inactive hovered state layer color	md.comp.nav-rail.item.inactive.hovered.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Focused	-	Nav rail item active focused state layer color	md.comp.nav-rail.item.active.focused.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Focused	-	Nav rail item active focused state layer opacity	md.comp.nav-rail.item.active.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Nav rail - Common	Focused	-	Nav rail item inactive focused state layer color	md.comp.nav-rail.item.inactive.focused.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Pressed	-	Nav rail item active pressed state layer color	md.comp.nav-rail.item.active.pressed.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Pressed	-	Nav rail item active pressed state layer opacity	md.comp.nav-rail.item.active.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Nav rail - Common	Pressed	-	Nav rail item inactive pressed state layer color	md.comp.nav-rail.item.inactive.pressed.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Collapsed	-	-	Nav rail collapsed container width	md.comp.nav-rail.collapsed.container.width	96dp
+Nav rail - Collapsed	-	-	Nav rail collapsed narrow container width	md.comp.nav-rail.collapsed.narrow.container.width	80dp
+Nav rail - Collapsed	-	-	Nav rail collapsed container elevation	md.comp.nav-rail.collapsed.container.elevation	md.sys.elevation.level0
+Nav rail - Collapsed	-	-	Nav rail collapsed container shape	md.comp.nav-rail.collapsed.container.shape	md.sys.shape.corner.none
+Nav rail - Collapsed	-	-	Nav rail collapsed container color	md.comp.nav-rail.collapsed.container.color	md.sys.color.surface
+Nav rail - Collapsed	-	-	Nav rail collapsed item vertical space	md.comp.nav-rail.collapsed.item.vertical-space	md.sys.measurement.space50
+Nav rail - Collapsed	-	-	Nav rail collapsed item top space	md.comp.nav-rail.collapsed.top-space	44dp
+Nav rail - Expanded	-	-	Nav rail expanded container width minimum	md.comp.nav-rail.expanded.container.width.minimum	220dp
+Nav rail - Expanded	-	-	Nav rail expanded container width maximum	md.comp.nav-rail.expanded.container.width.maximum	360dp
+Nav rail - Expanded	-	-	Nav rail expanded top space	md.comp.nav-rail.expanded.top-space	44dp
+Nav rail - Expanded	-	-	Nav rail expanded container elevation	md.comp.nav-rail.expanded.container.elevation	md.sys.elevation.level0
+Nav rail - Expanded	-	-	Nav rail expanded modal container elevation	md.comp.nav-rail.expanded.modal.container.elevation	md.sys.elevation.level2
+Nav rail - Expanded	-	-	Nav rail expanded container color	md.comp.nav-rail.expanded.container.color	md.sys.color.surface
+Nav rail - Expanded	-	-	Nav rail expanded modal container color	md.comp.nav-rail.expanded.modal.container.color	md.sys.color.surface-container
+Nav rail - Expanded	-	-	Nav rail expanded container shape	md.comp.nav-rail.expanded.container.shape	md.sys.shape.corner.none
+Nav rail - Expanded	-	-	Nav rail expanded modal container shape	md.comp.nav-rail.expanded.modal.container.shape	md.sys.shape.corner.large
+Nav rail - Expanded	-	-	Nav rail expanded between item space	md.comp.nav-rail.expanded.between-item-space	0dp
+Nav rail - Expanded	-	-	Nav rail expanded vertical trailing space	md.comp.nav-rail.expanded.vertical.trailing-space	20dp
+Nav rail item - Common	-	-	Nav rail item icon size	md.comp.nav-rail.item.icon.size	24dp
+Nav rail item - Common	-	-	Nav rail item active indicator shape	md.comp.nav-rail.item.active-indicator.shape	md.sys.shape.corner.full
+Nav rail item - Common	-	-	Nav rail item active indicator leading space	md.comp.nav-rail.item.active-indicator.leading-space	md.sys.measurement.space200
+Nav rail item - Common	-	-	Nav rail item active indicator icon label space	md.comp.nav-rail.item.active-indicator.icon-label-space	md.sys.measurement.space100
+Nav rail item - Common	-	-	Nav rail item active indicator trailing space	md.comp.nav-rail.item.active-indicator.trailing-space	md.sys.measurement.space200
+Nav rail item - Common	-	-	Nav rail item container height	md.comp.nav-rail.item.container.height	64dp
+Nav rail item - Common	-	-	Nav rail item short container height	md.comp.nav-rail.item.short.container.height	56dp
+Nav rail item - Common	-	-	Nav rail item container shape	md.comp.nav-rail.item.container.shape	md.sys.shape.corner.none
+Nav rail item - Common	-	-	Nav rail item container vertical space	md.comp.nav-rail.item.container.vertical-space	md.sys.measurement.space75
+Nav rail item - Common	-	-	Nav rail item header space minimum	md.comp.nav-rail.item.header-space-minimum	md.sys.measurement.space500
+Nav rail item - Vertical	-	-	Nav rail item vertical active indicator height	md.comp.nav-rail.item.vertical.active-indicator.height	32dp
+Nav rail item - Vertical	-	-	Nav rail item vertical active indicator width	md.comp.nav-rail.item.vertical.active-indicator.width	56dp
+Nav rail item - Vertical	-	-	Nav rail item vertical label text	md.comp.nav-rail.item.vertical.label-text.font	md.sys.typescale.label-medium
+Nav rail item - Vertical	-	-	Nav rail item vertical icon label space	md.comp.nav-rail.item.vertical.icon-label-space	md.sys.measurement.space50
+Nav rail item - Vertical	-	-	Nav rail item vertical icon leading-space	md.comp.nav-rail.item.vertical.leading-space	md.sys.measurement.space200
+Nav rail item - Vertical	-	-	Nav rail item vertical icon trailing space	md.comp.nav-rail.item.vertical.trailing-space	md.sys.measurement.space200
+Nav rail item - Horizontal	-	-	Nav rail item horizontal label text	md.comp.nav-rail.item.horizontal.label-text.font	md.sys.typescale.label-large
+Nav rail item - Horizontal	-	-	Nav rail item horizontal active indicator height	md.comp.nav-rail.item.horizontal.active-indicator.height	56dp
+Nav rail item - Horizontal	-	-	Nav rail item horizontal full width leading space	md.comp.nav-rail.item.horizontal.full-width.leading-space	md.sys.measurement.space200
+Nav rail item - Horizontal	-	-	Nav rail item horizontal full width trailing space	md.comp.nav-rail.item.horizontal.full-width.trailing-space	md.sys.measurement.space200
+Nav rail item - Horizontal	-	-	Nav rail item horizontal icon-label-space	md.comp.nav-rail.item.horizontal.icon-label-space	md.sys.measurement.space100
+Navigation rail (baseline)	Enabled	Container	Navigation rail container color	md.comp.navigation-rail.container.color	md.sys.color.surface
+Navigation rail (baseline)	Enabled	Container	Navigation rail container shape	md.comp.navigation-rail.container.shape	md.sys.shape.corner.none
+Navigation rail (baseline)	Enabled	Container	Navigation rail container width	md.comp.navigation-rail.container.width	80dp
+Navigation rail (baseline)	Enabled	Container	Navigation rail container elevation	md.comp.navigation-rail.container.elevation	md.sys.elevation.level0
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label font	md.comp.navigation-rail.label-text.font	md.sys.typescale.label-medium.font
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label line height	md.comp.navigation-rail.label-text.line-height	md.sys.typescale.label-medium.line-height
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label size	md.comp.navigation-rail.label-text.size	md.sys.typescale.label-medium.size
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label weight	md.comp.navigation-rail.label-text.weight	md.sys.typescale.label-medium.weight
+Navigation rail (baseline)	Enabled	Label text	Navigation rail active label weight	md.comp.navigation-rail.active.label-text.weight	md.sys.typescale.label-medium.weight.prominent
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label tracking	md.comp.navigation-rail.label-text.tracking	md.sys.typescale.label-medium.tracking
+Navigation rail (baseline)	Enabled	Label text	Label text type style	md.comp.navigation-rail.label-text.type	Aa
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label active text color	md.comp.navigation-rail.active.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label inactive text color	md.comp.navigation-rail.inactive.label-text.color	md.sys.color.on-surface-variant
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label font family	md.comp.navigation-rail.label-text.font-family	md.sys.typescale.label-medium.font
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label font size	md.comp.navigation-rail.label-text.font-size	md.sys.typescale.label-medium.size
+Navigation rail (baseline)	Enabled	Label text	Navigation rail label letter spacing	md.comp.navigation-rail.label-text.letter-spacing	md.sys.typescale.label-medium.tracking
+Navigation rail (baseline)	Enabled	Icon	Navigation rail icon size	md.comp.navigation-rail.icon.size	24dp
+Navigation rail (baseline)	Enabled	Icon	Navigation rail active icon color	md.comp.navigation-rail.active.icon.color	md.sys.color.on-secondary-container
+Navigation rail (baseline)	Enabled	Icon	Navigation rail inactive icon color	md.comp.navigation-rail.inactive.icon.color	md.sys.color.on-surface-variant
+Navigation rail (baseline)	Enabled	Icon	Navigation rail menu icon color	md.comp.navigation-rail.menu.icon.color	md.sys.color.on-surface-variant
+Navigation rail (baseline)	Enabled	Icon	Navigation rail menu icon size	md.comp.navigation-rail.menu.icon.size	24dp
+Navigation rail (baseline)	Enabled	Active indicator	Navigation rail active indicator color	md.comp.navigation-rail.active-indicator.color	md.sys.color.secondary-container
+Navigation rail (baseline)	Enabled	Active indicator	Navigation rail active indicator height	md.comp.navigation-rail.active-indicator.height	32dp
+Navigation rail (baseline)	Enabled	Active indicator	Navigation rail no label active indicator height	md.comp.navigation-rail.no-label.active-indicator.height	56dp
+Navigation rail (baseline)	Enabled	Active indicator	Navigation rail active indicator shape	md.comp.navigation-rail.active-indicator.shape	md.sys.shape.corner.full
+Navigation rail (baseline)	Enabled	Active indicator	Navigation rail no label active indicator shape	md.comp.navigation-rail.no-label.active-indicator.shape	md.sys.shape.corner.full
+Navigation rail (baseline)	Enabled	Active indicator	Navigation rail active indicator width	md.comp.navigation-rail.active-indicator.width	56dp
+Navigation rail (baseline)	Hovered	Label text	Navigation rail active hover label text color	md.comp.navigation-rail.active.hover.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Hovered	Label text	Navigation rail inactive hover label text color	md.comp.navigation-rail.inactive.hover.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Hovered	State layer	Navigation rail active hover state layer color	md.comp.navigation-rail.active.hover.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Hovered	State layer	Navigation rail inactive hover state layer color	md.comp.navigation-rail.inactive.hover.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Hovered	State layer	Navigation rail hover state layer opacity	md.comp.navigation-rail.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Navigation rail (baseline)	Hovered	State layer	Navigation rail menu hover state layer color	md.comp.navigation-rail.menu.hover.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Hovered	State layer	Navigation rail menu hover state layer opacity	md.comp.navigation-rail.menu.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Navigation rail (baseline)	Hovered	Icon	Navigation rail active hover icon color	md.comp.navigation-rail.active.hover.icon.color	md.sys.color.on-secondary-container
+Navigation rail (baseline)	Hovered	Icon	Navigation rail inactive hover icon color	md.comp.navigation-rail.inactive.hover.icon.color	md.sys.color.on-surface
+Navigation rail (baseline)	Hovered	Icon	Navigation rail menu hover icon color	md.comp.navigation-rail.menu.hover.icon.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	Label text	Navigation rail focus label text color	md.comp.navigation-rail.active.focus.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	Label text	Navigation rail inactive focus label text color	md.comp.navigation-rail.inactive.focus.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	State layer	Navigation rail active focus state layer color	md.comp.navigation-rail.active.focus.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	State layer	Navigation rail inactive focus state layer color	md.comp.navigation-rail.inactive.focus.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	State layer	Navigation rail active focus state layer color	md.comp.navigation-rail.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Navigation rail (baseline)	Focused	State layer	Navigation rail menu focus state layer color	md.comp.navigation-rail.menu.focus.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	State layer	Navigation rail menu focus state layer opacity	md.comp.navigation-rail.menu.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Navigation rail (baseline)	Focused	Icon	Navigation rail active focus icon color	md.comp.navigation-rail.active.focus.icon.color	md.sys.color.on-secondary-container
+Navigation rail (baseline)	Focused	Icon	Navigation rail inactive focus icon color	md.comp.navigation-rail.inactive.focus.icon.color	md.sys.color.on-surface
+Navigation rail (baseline)	Focused	Icon	Navigation rail menu focus icon color	md.comp.navigation-rail.menu.focus.icon.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	Label text	Navigation rail active pressed label text color	md.comp.navigation-rail.active.pressed.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	Label text	Navigation rail inactive pressed label text color	md.comp.navigation-rail.inactive.pressed.label-text.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	State layer	Navigation rail active pressed state layer color	md.comp.navigation-rail.active.pressed.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	State layer	Navigation rail inactive pressed state layer color	md.comp.navigation-rail.inactive.pressed.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	State layer	Navigation rail pressed state layer opacity	md.comp.navigation-rail.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Navigation rail (baseline)	Pressed (ripple)	State layer	Navigation rail menu pressed state layer color	md.comp.navigation-rail.menu.pressed.state-layer.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	State layer	Navigation rail menu pressed state layer opacity	md.comp.navigation-rail.menu.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Navigation rail (baseline)	Pressed (ripple)	Icon	Navigation rail active pressed icon color	md.comp.navigation-rail.active.pressed.icon.color	md.sys.color.on-secondary-container
+Navigation rail (baseline)	Pressed (ripple)	Icon	Navigation rail inactive pressed icon color	md.comp.navigation-rail.inactive.pressed.icon.color	md.sys.color.on-surface
+Navigation rail (baseline)	Pressed (ripple)	Icon	Navigation rail menu pressed icon color	md.comp.navigation-rail.menu.pressed.icon.color	md.sys.color.on-surface
+Nav rail item - Horizontal	-	-	Nav rail item horizontal label text	md.comp.nav-rail.item.horizontal.label-text.font	md.sys.typescale.label-large
+Nav rail item - Horizontal	-	-	Nav rail item horizontal active indicator height	md.comp.nav-rail.item.horizontal.active-indicator.height	56dp
+Nav rail item - Horizontal	-	-	Nav rail item horizontal full width leading space	md.comp.nav-rail.item.horizontal.full-width.leading-space	md.sys.measurement.space200
+Nav rail item - Horizontal	-	-	Nav rail item horizontal full width trailing space	md.comp.nav-rail.item.horizontal.full-width.trailing-space	md.sys.measurement.space200
+Nav rail item - Horizontal	-	-	Nav rail item horizontal icon-label-space	md.comp.nav-rail.item.horizontal.icon-label-space	md.sys.measurement.space100
+Nav rail item - Common	-	-	Nav rail item icon size	md.comp.nav-rail.item.icon.size	24dp
+Nav rail item - Common	-	-	Nav rail item active indicator shape	md.comp.nav-rail.item.active-indicator.shape	md.sys.shape.corner.full
+Nav rail item - Common	-	-	Nav rail item active indicator leading space	md.comp.nav-rail.item.active-indicator.leading-space	md.sys.measurement.space200
+Nav rail item - Common	-	-	Nav rail item active indicator icon label space	md.comp.nav-rail.item.active-indicator.icon-label-space	md.sys.measurement.space100
+Nav rail item - Common	-	-	Nav rail item active indicator trailing space	md.comp.nav-rail.item.active-indicator.trailing-space	md.sys.measurement.space200
+Nav rail item - Common	-	-	Nav rail item container height	md.comp.nav-rail.item.container.height	64dp
+Nav rail item - Common	-	-	Nav rail item short container height	md.comp.nav-rail.item.short.container.height	56dp
+Nav rail item - Common	-	-	Nav rail item container shape	md.comp.nav-rail.item.container.shape	md.sys.shape.corner.none
+Nav rail item - Common	-	-	Nav rail item container vertical space	md.comp.nav-rail.item.container.vertical-space	md.sys.measurement.space75
+Nav rail item - Common	-	-	Nav rail item header space minimum	md.comp.nav-rail.item.header-space-minimum	md.sys.measurement.space500
+Nav rail - Common	Enabled	-	Nav rail item active indicator color	md.comp.nav-rail.item.active.indicator.color	md.sys.color.secondary-container
+Nav rail - Common	Enabled	-	Nav rail item active label text color	md.comp.nav-rail.item.active.label-text.color	md.sys.color.secondary
+Nav rail - Common	Enabled	-	Nav rail item inactive label text color	md.comp.nav-rail.item.inactive.label-text.color	md.sys.color.on-surface-variant
+Nav rail - Common	Enabled	-	Nav rail item active icon color	md.comp.nav-rail.item.active.icon.color	md.sys.color.on-secondary-container
+Nav rail - Common	Enabled	-	Nav rail item inactive icon color	md.comp.nav-rail.item.inactive.icon.color	md.sys.color.on-surface-variant
+Nav rail - Common	Hovered	-	Nav rail item active hovered state layer color	md.comp.nav-rail.item.active.hovered.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Hovered	-	Nav rail item active hovered state layer opacity	md.comp.nav-rail.item.active.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Nav rail - Common	Hovered	-	Nav rail item inactive hovered state layer color	md.comp.nav-rail.item.inactive.hovered.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Focused	-	Nav rail item active focused state layer color	md.comp.nav-rail.item.active.focused.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Focused	-	Nav rail item active focused state layer opacity	md.comp.nav-rail.item.active.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Nav rail - Common	Focused	-	Nav rail item inactive focused state layer color	md.comp.nav-rail.item.inactive.focused.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Pressed	-	Nav rail item active pressed state layer color	md.comp.nav-rail.item.active.pressed.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Common	Pressed	-	Nav rail item active pressed state layer opacity	md.comp.nav-rail.item.active.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Nav rail - Common	Pressed	-	Nav rail item inactive pressed state layer color	md.comp.nav-rail.item.inactive.pressed.state-layer.color	md.sys.color.on-secondary-container
+Nav rail - Collapsed	-	-	Nav rail collapsed container width	md.comp.nav-rail.collapsed.container.width	96dp
+Nav rail - Collapsed	-	-	Nav rail collapsed narrow container width	md.comp.nav-rail.collapsed.narrow.container.width	80dp
+Nav rail - Collapsed	-	-	Nav rail collapsed container elevation	md.comp.nav-rail.collapsed.container.elevation	md.sys.elevation.level0
+Nav rail - Collapsed	-	-	Nav rail collapsed container shape	md.comp.nav-rail.collapsed.container.shape	md.sys.shape.corner.none
+Nav rail - Collapsed	-	-	Nav rail collapsed container color	md.comp.nav-rail.collapsed.container.color	md.sys.color.surface
+Nav rail - Collapsed	-	-	Nav rail collapsed item vertical space	md.comp.nav-rail.collapsed.item.vertical-space	md.sys.measurement.space50
+Nav rail - Collapsed	-	-	Nav rail collapsed item top space	md.comp.nav-rail.collapsed.top-space	44dp
+Nav rail - Expanded	-	-	Nav rail expanded container width minimum	md.comp.nav-rail.expanded.container.width.minimum	220dp
+Nav rail - Expanded	-	-	Nav rail expanded container width maximum	md.comp.nav-rail.expanded.container.width.maximum	360dp
+Nav rail - Expanded	-	-	Nav rail expanded top space	md.comp.nav-rail.expanded.top-space	44dp
+Nav rail - Expanded	-	-	Nav rail expanded container elevation	md.comp.nav-rail.expanded.container.elevation	md.sys.elevation.level0
+Nav rail - Expanded	-	-	Nav rail expanded modal container elevation	md.comp.nav-rail.expanded.modal.container.elevation	md.sys.elevation.level2
+Nav rail - Expanded	-	-	Nav rail expanded container color	md.comp.nav-rail.expanded.container.color	md.sys.color.surface
+Nav rail - Expanded	-	-	Nav rail expanded modal container color	md.comp.nav-rail.expanded.modal.container.color	md.sys.color.surface-container
+Nav rail - Expanded	-	-	Nav rail expanded container shape	md.comp.nav-rail.expanded.container.shape	md.sys.shape.corner.none
+Nav rail - Expanded	-	-	Nav rail expanded modal container shape	md.comp.nav-rail.expanded.modal.container.shape	md.sys.shape.corner.large
+Nav rail - Expanded	-	-	Nav rail expanded between item space	md.comp.nav-rail.expanded.between-item-space	0dp
+Nav rail - Expanded	-	-	Nav rail expanded vertical trailing space	md.comp.nav-rail.expanded.vertical.trailing-space	20dp
+Nav rail item - Vertical	-	-	Nav rail item vertical active indicator height	md.comp.nav-rail.item.vertical.active-indicator.height	32dp
+Nav rail item - Vertical	-	-	Nav rail item vertical active indicator width	md.comp.nav-rail.item.vertical.active-indicator.width	56dp
+Nav rail item - Vertical	-	-	Nav rail item vertical label text	md.comp.nav-rail.item.vertical.label-text.font	md.sys.typescale.label-medium
+Nav rail item - Vertical	-	-	Nav rail item vertical icon label space	md.comp.nav-rail.item.vertical.icon-label-space	md.sys.measurement.space50
+Nav rail item - Vertical	-	-	Nav rail item vertical icon leading-space	md.comp.nav-rail.item.vertical.leading-space	md.sys.measurement.space200
+Nav rail item - Vertical	-	-	Nav rail item vertical icon trailing space	md.comp.nav-rail.item.vertical.trailing-space	md.sys.measurement.space200

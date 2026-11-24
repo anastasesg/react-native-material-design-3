@@ -212,7 +212,7 @@ In cases where predictive back is employed:
 
 ## Tokens
 
-Moved to `side-sheets.tokens.json`. Query it with `bash scripts/spec.sh tokens side-sheets`.
+Moved to `side-sheets.tokens.json`. The current rows are in `side-sheets.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens side-sheets`.
 
 ## Standard side sheet
 

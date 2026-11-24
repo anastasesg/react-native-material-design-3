@@ -610,5 +610,5 @@ When transitioning from Roboto Flex to Roboto and then to Noto Sans Japanese, th
 
 ## Type scale tokens
 
-Moved to `typography.tokens.json`. Query it with `bash scripts/spec.sh tokens typography`.
+Moved to `typography.tokens.json`. The current rows are in `typography.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens typography`.
 

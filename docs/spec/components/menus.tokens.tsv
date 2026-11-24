@@ -1,0 +1,262 @@
+Menus - Common	Typography	-	Menu item label text font	md.comp.menus.menu-item.label-text.font	md.sys.typescale.label-large.font
+Menus - Common	Typography	-	Menu item label text line height	md.comp.menus.menu-item.label-text.line-height	md.sys.typescale.label-large.line-height
+Menus - Common	Typography	-	Menu item label text size	md.comp.menus.menu-item.label-text.size	md.sys.typescale.label-large.size
+Menus - Common	Typography	-	Menu item label text tracking	md.comp.menus.menu-item.label-text.tracking	md.sys.typescale.label-large.tracking
+Menus - Common	Typography	-	Menu item label text weight	md.comp.menus.menu-item.label-text.weight	md.sys.typescale.label-large.weight
+Menus - Common	Typography	-	Menu item supporting text font	md.comp.menus.menu-item.supporting-text.font	md.sys.typescale.body-small.font
+Menus - Common	Typography	-	Menu item supporting text line height	md.comp.menus.menu-item.supporting-text.line-height	md.sys.typescale.body-small.line-height
+Menus - Common	Typography	-	Menu item supporting text size	md.comp.menus.menu-item.supporting-text.size	md.sys.typescale.body-small.size
+Menus - Common	Typography	-	Menu item supporting text tracking	md.comp.menus.menu-item.supporting-text.tracking	md.sys.typescale.body-small.tracking
+Menus - Common	Typography	-	Menu item supporting text weight	md.comp.menus.menu-item.supporting-text.weight	md.sys.typescale.body-small.weight
+Menus - Common	Typography	-	Menu item trailing supporting text font	md.comp.menus.menu-item.trailing-supporting-text.font	md.sys.typescale.label-large.font
+Menus - Common	Typography	-	Menu item trailing supporting text line height	md.comp.menus.menu-item.trailing-supporting-text.line-height	md.sys.typescale.label-large.line-height
+Menus - Common	Typography	-	Menu item trailing supporting text size	md.comp.menus.menu-item.trailing-supporting-text.size	md.sys.typescale.label-large.size
+Menus - Common	Typography	-	Menu item trailing supporting text tracking	md.comp.menus.menu-item.trailing-supporting-text.tracking	md.sys.typescale.label-large.tracking
+Menus - Common	Typography	-	Menu item trailing supporting text weight	md.comp.menus.menu-item.trailing-supporting-text.weight	md.sys.typescale.label-large.weight
+Menus - Common	Shape	Default	Menu container shape	md.comp.menus.container.shape	md.sys.shape.corner.large
+Menus - Common	Shape	Default	Menu active container shape	md.comp.menus.active.container.shape	md.sys.shape.corner.large
+Menus - Common	Shape	Default	Menu inactive container shape	md.comp.menus.inactive.container.shape	md.sys.shape.corner.small
+Menus - Common	Shape	Default	Menu group shape	md.comp.menus.group.shape	md.sys.shape.corner.small
+Menus - Common	Shape	Default	Menu item shape	md.comp.menus.menu-item.shape	md.sys.shape.corner.extra-small
+Menus - Common	Shape	Default	Menu item first child shape	md.comp.menus.menu-item.first-child.shape	md.sys.shape.corner.medium
+Menus - Common	Shape	Default	Menu item first child inner corner corner size	md.comp.menus.menu-item.first-child.inner-corner.corner-size	md.sys.shape.corner.extra-small
+Menus - Common	Shape	Default	Menu item last child shape	md.comp.menus.menu-item.last-child.shape	md.sys.shape.corner.medium
+Menus - Common	Shape	Default	Menu item last child inner corner corner size	md.comp.menus.menu-item.last-child.inner-corner.corner-size	md.sys.shape.corner.extra-small
+Menus - Common	Shape	Selected	Menu item selected shape	md.comp.menus.menu-item.selected.shape	md.sys.shape.corner.medium
+Menus - Common	Shape	Horizontal, Default	Menu horizontal container shape	md.comp.menus.horizontal.container.shape	md.sys.shape.corner.full
+Menus - Common	Shape	Horizontal, Default	Menu horizontal menu item hovered shape	md.comp.menus.horizontal.menu-item.hovered.shape	md.sys.shape.corner.medium
+Menus - Common	Shape	Horizontal, Default	Menu horizontal menu item focused shape	md.comp.menus.horizontal.menu-item.focused.shape	md.sys.shape.corner.medium
+Menus - Common	Shape	Horizontal, Default	Menu horizontal menu item pressed shape	md.comp.menus.horizontal.menu-item.pressed.shape	md.sys.shape.corner.medium
+Menus - Common	Shape	Horizontal, Selected	Menu horizontal menu item selected hovered shape	md.comp.menus.horizontal.menu-item.selected.hovered.shape	md.sys.shape.corner.full
+Menus - Common	Shape	Horizontal, Selected	Menu horizontal menu item selected focused shape	md.comp.menus.horizontal.menu-item.selected.focused.shape	md.sys.shape.corner.full
+Menus - Common	Shape	Horizontal, Selected	Menu horizontal menu item selected pressed shape	md.comp.menus.horizontal.menu-item.selected.pressed.shape	md.sys.shape.corner.full
+Menus - Common	Shape	Horizontal icon-only, selected	Menu horizontal icon only menu item selected shape	md.comp.menus.horizontal.icon-only.menu-item.selected.shape	md.sys.shape.corner.full
+Menus - Common	Layout	Default	Menu gap	md.comp.menus.gap	md.sys.measurement.space25
+Menus - Common	Layout	Default	Menu group padding	md.comp.menus.group.padding	md.sys.measurement.space25
+Menus - Common	Layout	Default	Menu container elevation	md.comp.menus.container.elevation	md.sys.elevation.level2
+Menus - Common	Layout	Default	Menu item height	md.comp.menus.menu-item.height	44dp
+Menus - Common	Layout	Default	Menu item top space	md.comp.menus.menu-item.top-space	md.sys.measurement.space100
+Menus - Common	Layout	Default	Menu item bottom space	md.comp.menus.menu-item.bottom-space	md.sys.measurement.space100
+Menus - Common	Layout	Default	Menu item leading space	md.comp.menus.menu-item.leading-space	md.sys.measurement.space200
+Menus - Common	Layout	Default	Menu item trailing space	md.comp.menus.menu-item.trailing-space	md.sys.measurement.space200
+Menus - Common	Layout	Default	Menu item between space	md.comp.menus.menu-item.between-space	md.sys.measurement.space150
+Menus - Common	Layout	Default	Menu item leading icon size	md.comp.menus.menu-item.leading-icon.size	20dp
+Menus - Common	Layout	Default	Menu item trailing icon size	md.comp.menus.menu-item.trailing-icon.size	20dp
+Menus - Common	Layout	Horizontal	Menu horizontal container top space	md.comp.menus.horizontal.container.top-space	md.sys.measurement.space100
+Menus - Common	Layout	Horizontal	Menu horizontal container bottom space	md.comp.menus.horizontal.container.bottom-space	md.sys.measurement.space100
+Menus - Common	Layout	Horizontal	Menu horizontal menu item leading space	md.comp.menus.horizontal.menu-item.leading-space	md.sys.measurement.space150
+Menus - Common	Layout	Horizontal	Menu horizontal menu item trailing space	md.comp.menus.horizontal.menu-item.trailing-space	md.sys.measurement.space150
+Menus - Common	Layout	Horizontal	Menu horizontal menu item between space	md.comp.menus.horizontal.menu-item.between-space	md.sys.measurement.space150
+Menus - Common	Layout	Horizontal	Menu horizontal menu item top space	md.comp.menus.horizontal.menu-item.top-space	md.sys.measurement.space75
+Menus - Common	Layout	Horizontal	Menu horizontal menu item bottom space	md.comp.menus.horizontal.menu-item.bottom-space	md.sys.measurement.space75
+Menus - Common	Layout	Horizontal icon-only	Menu horizontal icon only menu item leading space	md.comp.menus.horizontal.icon-only.menu-item.leading-space	md.sys.measurement.space200
+Menus - Common	Layout	Horizontal icon-only	Menu horizontal icon only menu item trailing space	md.comp.menus.horizontal.icon-only.menu-item.trailing-space	md.sys.measurement.space200
+Menus - Common	Layout	Horizontal icon-only	Menu horizontal icon only menu item top space	md.comp.menus.horizontal.icon-only.menu-item.top-space	md.sys.measurement.space200
+Menus - Common	Layout	Horizontal icon-only	Menu horizontal icon only menu item bottom space	md.comp.menus.horizontal.icon-only.menu-item.bottom-space	md.sys.measurement.space200
+Menus - Common	Layout	Horizontal icon-only	Menu horizontal icon only gap	md.comp.menus.horizontal.icon-only.gap	md.sys.measurement.space50
+Menus - Common	Focus ring	-	Menu item focus indicator color	md.comp.menus.menu-item.focus.indicator.color	md.sys.color.secondary
+Menus - Common	Focus ring	-	Menu item focus indicator thickness	md.comp.menus.menu-item.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Menus - Common	Focus ring	-	Menu item focus indicator outline offset	md.comp.menus.menu-item.focus.indicator.outline.offset	md.sys.state.focus-indicator.inner-offset
+Menus - Color - Vibrant	Enabled	-	Menu vibrant container color	md.comp.menus.vibrant.container.color	md.sys.color.tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant menu item color	md.comp.menus.vibrant.menu-item.color	md.sys.color.tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant section label text color	md.comp.menus.vibrant.section-label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant menu item label text color	md.comp.menus.vibrant.menu-item.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant menu item supporting text color	md.comp.menus.vibrant.menu-item.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant menu item trailing supporting text color	md.comp.menus.vibrant.menu-item.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant menu item leading icon color	md.comp.menus.vibrant.menu-item.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant menu item trailing icon color	md.comp.menus.vibrant.menu-item.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant icon button container color	md.comp.menus.vibrant.icon-button.container.color	md.sys.color.tertiary-container
+Menus - Color - Vibrant	Enabled	-	Menu vibrant icon button icon color	md.comp.menus.vibrant.icon-button.icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled label text color	md.comp.menus.vibrant.menu-item.disabled.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled label text opacity	md.comp.menus.vibrant.menu-item.disabled.label-text.opacity	0.38
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled supporting text color	md.comp.menus.vibrant.menu-item.disabled.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled supporting text opacity	md.comp.menus.vibrant.menu-item.disabled.supporting-text.opacity	0.38
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled trailing supporting text color	md.comp.menus.vibrant.menu-item.disabled.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled trailing supporting text opacity	md.comp.menus.vibrant.menu-item.disabled.trailing-supporting-text.opacity	0.38
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled leading icon color	md.comp.menus.vibrant.menu-item.disabled.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled leading icon opacity	md.comp.menus.vibrant.menu-item.disabled.leading-icon.opacity	0.38
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled trailing icon color	md.comp.menus.vibrant.menu-item.disabled.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Disabled	-	Menu vibrant menu item disabled trailing icon opacity	md.comp.menus.vibrant.menu-item.disabled.trailing-icon.opacity	0.38
+Menus - Color - Vibrant	Disabled	-	Menu vibrant icon button disabled icon color	md.comp.menus.vibrant.icon-button.disabled.icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered state layer color	md.comp.menus.vibrant.menu-item.hovered.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered state layer opacity	md.comp.menus.vibrant.menu-item.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered label text color	md.comp.menus.vibrant.menu-item.hovered.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered supporting text color	md.comp.menus.vibrant.menu-item.hovered.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered trailing supporting text color	md.comp.menus.vibrant.menu-item.hovered.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered leading icon color	md.comp.menus.vibrant.menu-item.hovered.leading-icon.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Hovered	-	Menu vibrant menu item hovered trailing icon color	md.comp.menus.vibrant.menu-item.hovered.trailing-icon.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Hovered	-	Menu vibrant icon button hovered state layer color	md.comp.menus.vibrant.icon-button.hovered.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused state layer color	md.comp.menus.vibrant.menu-item.focused.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused state layer opacity	md.comp.menus.vibrant.menu-item.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused label text color	md.comp.menus.vibrant.menu-item.focused.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused supporting text color	md.comp.menus.vibrant.menu-item.focused.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused trailing supporting text color	md.comp.menus.vibrant.menu-item.focused.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused leading icon color	md.comp.menus.vibrant.menu-item.focused.leading-icon.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Focused	-	Menu vibrant menu item focused trailing icon color	md.comp.menus.vibrant.menu-item.focused.trailing-icon.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Focused	-	Menu vibrant icon button focused state layer color	md.comp.menus.vibrant.icon-button.focused.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed state layer color	md.comp.menus.vibrant.menu-item.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed state layer opacity	md.comp.menus.vibrant.menu-item.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed label text color	md.comp.menus.vibrant.menu-item.pressed.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed supporting text color	md.comp.menus.vibrant.menu-item.pressed.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed trailing supporting text color	md.comp.menus.vibrant.menu-item.pressed.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed leading icon color	md.comp.menus.vibrant.menu-item.pressed.leading-icon.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Pressed	-	Menu vibrant menu item pressed trailing icon color	md.comp.menus.vibrant.menu-item.pressed.trailing-icon.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Pressed	-	Menu vibrant icon button pressed state layer color	md.comp.menus.vibrant.icon-button.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled, Active	-	Menu vibrant menu item active state layer color	md.comp.menus.vibrant.menu-item.active.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Vibrant	Enabled, Active	-	Menu vibrant menu item active state layer opacity	md.comp.menus.vibrant.menu-item.active.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant menu item selected container color	md.comp.menus.vibrant.menu-item.selected.container.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant menu item selected supporting text color	md.comp.menus.vibrant.menu-item.selected.supporting-text.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant menu item selected trailing supporting text color	md.comp.menus.vibrant.menu-item.selected.trailing-supporting-text.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant menu item selected label text color	md.comp.menus.vibrant.menu-item.selected.label-text.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant menu item selected leading icon color	md.comp.menus.vibrant.menu-item.selected.leading-icon.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant menu item selected trailing icon color	md.comp.menus.vibrant.menu-item.selected.trailing-icon.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant icon button selected container color	md.comp.menus.vibrant.icon-button.selected.container.color	md.sys.color.tertiary
+Menus - Color - Vibrant	Enabled, Selected	-	Menu vibrant icon button selected icon color	md.comp.menus.vibrant.icon-button.selected.icon.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Disabled, Selected	-	Menu vibrant menu item selected disabled label text opacity	md.comp.menus.vibrant.menu-item.selected.disabled.label-text.opacity	0.38
+Menus - Color - Vibrant	Disabled, Selected	-	Menu vibrant menu item selected disabled supporting text opacity	md.comp.menus.vibrant.menu-item.selected.disabled.supporting-text.opacity	0.38
+Menus - Color - Vibrant	Disabled, Selected	-	Menu vibrant menu item selected disabled trailing supporting text opacity	md.comp.menus.vibrant.menu-item.selected.disabled.trailing-supporting-text.opacity	0.38
+Menus - Color - Vibrant	Disabled, Selected	-	Menu vibrant menu item selected disabled leading icon opacity	md.comp.menus.vibrant.menu-item.selected.disabled.leading-icon.opacity	0.38
+Menus - Color - Vibrant	Disabled, Selected	-	Menu vibrant menu item selected disabled trailing icon opacity	md.comp.menus.vibrant.menu-item.selected.disabled.trailing-icon.opacity	0.38
+Menus - Color - Vibrant	Disabled, Selected	-	Menu vibrant icon button selected disabled icon color	md.comp.menus.vibrant.icon-button.selected.disabled.icon.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Hovered, Selected	-	Menu vibrant menu item selected hovered state layer color	md.comp.menus.vibrant.menu-item.selected.hovered.state-layer.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Hovered, Selected	-	Menu vibrant menu item selected hovered state layer opacity	md.comp.menus.vibrant.menu-item.selected.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menus - Color - Vibrant	Hovered, Selected	-	Menu vibrant menu item selected hovered label text color	md.comp.menus.vibrant.menu-item.selected.hovered.label-text.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Focused, Selected	-	Menu vibrant menu item selected focused state layer color	md.comp.menus.vibrant.menu-item.selected.focused.state-layer.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Focused, Selected	-	Menu vibrant menu item selected focused state layer opacity	md.comp.menus.vibrant.menu-item.selected.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Menus - Color - Vibrant	Focused, Selected	-	Menu vibrant menu item selected focused label text color	md.comp.menus.vibrant.menu-item.selected.focused.label-text.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Pressed, Selected	-	Menu vibrant menu item selected pressed state layer color	md.comp.menus.vibrant.menu-item.selected.pressed.state-layer.color	md.sys.color.on-tertiary
+Menus - Color - Vibrant	Pressed, Selected	-	Menu vibrant menu item selected pressed state layer opacity	md.comp.menus.vibrant.menu-item.selected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Menus - Color - Vibrant	Pressed, Selected	-	Menu vibrant menu item selected pressed label text color	md.comp.menus.vibrant.menu-item.selected.pressed.label-text.color	md.sys.color.on-tertiary
+Menus - Color - Standard	Enabled	-	Menu standard container color	md.comp.menus.standard.container.color	md.sys.color.surface-container-low
+Menus - Color - Standard	Enabled	-	Menu standard section label text color	md.comp.menus.standard.section-label-text.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Enabled	-	Menu standard menu item container color	md.comp.menus.standard.menu-item.container.color	md.sys.color.surface-container-low
+Menus - Color - Standard	Enabled	-	Menu standard menu item label text color	md.comp.menus.standard.menu-item.label-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Enabled	-	Menu standard menu item supporting text color	md.comp.menus.standard.menu-item.supporting-text.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Enabled	-	Menu standard container shadow color	md.comp.menus.standard.container.shadow-color	md.sys.color.shadow
+Menus - Color - Standard	Enabled	-	Menu standard menu item leading icon color	md.comp.menus.standard.menu-item.leading-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Enabled	-	Menu standard menu item trailing icon color	md.comp.menus.standard.menu-item.trailing-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Enabled	-	Menu standard menu item trailing supporting text color	md.comp.menus.standard.menu-item.trailing-supporting-text.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Enabled	-	Menu standard icon button container color	md.comp.menus.standard.icon-button.container.color	md.sys.color.surface-container-low
+Menus - Color - Standard	Enabled	-	Menu standard icon button icon color	md.comp.menus.standard.icon-button.icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled label text color	md.comp.menus.standard.menu-item.disabled.label-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled label text opacity	md.comp.menus.standard.menu-item.disabled.label-text.opacity	0.38
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled supporting text color	md.comp.menus.standard.menu-item.disabled.supporting-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled supporting text opacity	md.comp.menus.standard.menu-item.disabled.supporting-text.opacity	0.38
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled trailing supporting text color	md.comp.menus.standard.menu-item.disabled.trailing-supporting-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled trailing supporting text opacity	md.comp.menus.standard.menu-item.disabled.trailing-supporting-text.opacity	0.38
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled leading icon color	md.comp.menus.standard.menu-item.disabled.leading-icon.color	md.sys.color.on-surface
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled leading icon opacity	md.comp.menus.standard.menu-item.disabled.leading-icon.opacity	0.38
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled trailing icon color	md.comp.menus.standard.menu-item.disabled.trailing-icon.color	md.sys.color.on-surface
+Menus - Color - Standard	Disabled	-	Menu standard menu item disabled trailing icon opacity	md.comp.menus.standard.menu-item.disabled.trailing-icon.opacity	0.38
+Menus - Color - Standard	Disabled	-	Menu standard disabled icon button icon color	md.comp.menus.standard.disabled.icon-button.icon.color	md.sys.color.on-surface
+Menus - Color - Standard	Hovered	-	Menu standard menu item hovered state layer color	md.comp.menus.standard.menu-item.hovered.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Hovered	-	Menu standard menu item hovered state layer opacity	md.comp.menus.standard.menu-item.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menus - Color - Standard	Hovered	-	Menu standard menu item hovered label text color	md.comp.menus.standard.menu-item.hovered.label-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Hovered	-	Menu standard menu item hovered leading icon color	md.comp.menus.standard.menu-item.hovered.leading-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Hovered	-	Menu standard menu item hovered trailing icon color	md.comp.menus.standard.menu-item.hovered.trailing-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Hovered	-	Menu standard icon button hovered state layer color	md.comp.menus.standard.icon-button.hovered.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Focused	-	Menu standard menu item focused state layer color	md.comp.menus.standard.menu-item.focused.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Focused	-	Menu standard menu item focused state layer opacity	md.comp.menus.standard.menu-item.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Menus - Color - Standard	Focused	-	Menu standard menu item focused label text color	md.comp.menus.standard.menu-item.focused.label-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Focused	-	Menu standard menu item focused leading icon color	md.comp.menus.standard.menu-item.focused.leading-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Focused	-	Menu standard menu item focused trailing icon color	md.comp.menus.standard.menu-item.focused.trailing-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Focused	-	Menu standard icon button focused state layer color	md.comp.menus.standard.icon-button.focused.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Pressed	-	Menu standard menu item pressed state layer color	md.comp.menus.standard.menu-item.pressed.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Pressed	-	Menu standard menu item pressed state layer opacity	md.comp.menus.standard.menu-item.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Menus - Color - Standard	Pressed	-	Menu standard menu item pressed label text color	md.comp.menus.standard.menu-item.pressed.label-text.color	md.sys.color.on-surface
+Menus - Color - Standard	Pressed	-	Menu standard menu item pressed leading icon color	md.comp.menus.standard.menu-item.pressed.leading-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Pressed	-	Menu standard menu item pressed trailing icon color	md.comp.menus.standard.menu-item.pressed.trailing-icon.color	md.sys.color.on-surface-variant
+Menus - Color - Standard	Pressed	-	Menu standard icon button pressed state layer color	md.comp.menus.standard.icon-button.pressed.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Enabled, Active	-	Menu standard menu item active state layer color	md.comp.menus.standard.menu-item.active.state-layer.color	md.sys.color.on-surface
+Menus - Color - Standard	Enabled, Active	-	Menu standard menu item active state layer opacity	md.comp.menus.standard.menu-item.active.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menus - Color - Standard	Enabled, Selected	-	Menu standard menu item selected container color	md.comp.menus.standard.menu-item.selected.container.color	md.sys.color.tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard menu item selected label text color	md.comp.menus.standard.menu-item.selected.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard menu item selected supporting text color	md.comp.menus.standard.menu-item.selected.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard menu item selected leading icon color	md.comp.menus.standard.menu-item.selected.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard menu item selected trailing icon color	md.comp.menus.standard.menu-item.selected.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard menu item selected trailing supporting text color	md.comp.menus.standard.menu-item.selected.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard icon button selected container color	md.comp.menus.standard.icon-button.selected.container.color	md.sys.color.tertiary-container
+Menus - Color - Standard	Enabled, Selected	-	Menu standard icon button selected icon color	md.comp.menus.standard.icon-button.selected.icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled container color	md.comp.menus.standard.menu-item.selected.disabled.container.color	md.sys.color.tertiary-container
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled container opacity	md.comp.menus.standard.menu-item.selected.disabled.container.opacity	0.38
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled label text color	md.comp.menus.standard.menu-item.selected.disabled.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled label text opacity	md.comp.menus.standard.menu-item.selected.disabled.label-text.opacity	0.38
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled leading icon color	md.comp.menus.standard.menu-item.selected.disabled.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled leading icon opacity	md.comp.menus.standard.menu-item.selected.disabled.leading-icon.opacity	0.38
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled trailing icon color	md.comp.menus.standard.menu-item.selected.disabled.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled trailing icon opacity	md.comp.menus.standard.menu-item.selected.disabled.trailing-icon.opacity	0.38
+Menus - Color - Standard	Disabled, Selected	-	Menu standard menu item selected disabled trailing supporting text color	md.comp.menus.standard.menu-item.selected.disabled.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Disabled, Selected	-	Menu standard icon button disabled icon color	md.comp.menus.standard.icon-button.disabled.icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered state layer color	md.comp.menus.standard.menu-item.selected.hovered.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered state layer opacity	md.comp.menus.standard.menu-item.selected.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered label text color	md.comp.menus.standard.menu-item.selected.hovered.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered supporting text color	md.comp.menus.standard.menu-item.selected.hovered.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered trailing supporting text color	md.comp.menus.standard.menu-item.selected.hovered.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered leading icon color	md.comp.menus.standard.menu-item.selected.hovered.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard menu item selected hovered trailing icon color	md.comp.menus.standard.menu-item.selected.hovered.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Hovered, Selected	-	Menu standard icon button selected hovered state layer color	md.comp.menus.standard.icon-button.selected.hovered.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused state layer color	md.comp.menus.standard.menu-item.selected.focused.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused state layer opacity	md.comp.menus.standard.menu-item.selected.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused label text color	md.comp.menus.standard.menu-item.selected.focused.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused supporting text color	md.comp.menus.standard.menu-item.selected.focused.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused trailing supporting text color	md.comp.menus.standard.menu-item.selected.focused.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused leading icon color	md.comp.menus.standard.menu-item.selected.focused.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard menu item selected focused trailing icon color	md.comp.menus.standard.menu-item.selected.focused.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Focused, Selected	-	Menu standard icon button selected focused state layer color	md.comp.menus.standard.icon-button.selected.focused.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed state layer color	md.comp.menus.standard.menu-item.selected.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed state layer opacity	md.comp.menus.standard.menu-item.selected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed label text color	md.comp.menus.standard.menu-item.selected.pressed.label-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed supporting text color	md.comp.menus.standard.menu-item.selected.pressed.supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed trailing supporting text color	md.comp.menus.standard.menu-item.selected.pressed.trailing-supporting-text.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed leading icon color	md.comp.menus.standard.menu-item.selected.pressed.leading-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard menu item selected pressed trailing icon color	md.comp.menus.standard.menu-item.selected.pressed.trailing-icon.color	md.sys.color.on-tertiary-container
+Menus - Color - Standard	Pressed, Selected	-	Menu standard icon button selected pressed state layer color	md.comp.menus.standard.icon-button.selected.pressed.state-layer.color	md.sys.color.on-tertiary-container
+Menu (baseline)	Enabled	-	Menu container color	md.comp.menu.container.color	md.sys.color.surface-container
+Menu (baseline)	Enabled	-	Menu container shape	md.comp.menu.container.shape	md.sys.shape.corner.extra-small
+Menu (baseline)	Enabled	-	Menu container shadow color	md.comp.menu.container.shadow-color	md.sys.color.shadow
+Menu (baseline)	Enabled	-	Menu container elevation	md.comp.menu.container.elevation	md.sys.elevation.level2
+Menu (baseline)	Enabled	Container	Menu list item selected label text color	md.comp.menu.list-item.selected.label-text.color	md.sys.color.on-secondary-container
+Menu (baseline)	Enabled	Container	Menu list item with leading icon - icon color	md.comp.menu.list-item.selected.with-leading-icon.leading-icon.color	md.sys.color.on-secondary-container
+Menu (baseline)	Enabled	Container	Menu list item with trailing icon - icon color	md.comp.menu.list-item.selected.with-leading-icon.trailing-icon.color	md.sys.color.on-secondary-container
+Menu (baseline)	Enabled	Container	Menu container surface tint layer color	md.comp.menu.container.surface-tint-layer.color	md.sys.color.surface-tint
+Menu (baseline)	Enabled	Container	Menu list item container height	md.comp.menu.list-item.container.height	48dp
+Menu (baseline)	Enabled	Container	Menu list item selected container color	md.comp.menu.list-item.selected.container.color	md.sys.color.secondary-container
+Menu (baseline)	Enabled	Label text	Menu list item label text color	md.comp.menu.list-item.label-text.color	md.sys.color.on-surface
+Menu (baseline)	Enabled	Label text	Menu list item label text font	md.comp.menu.list-item.label-text.font	md.sys.typescale.label-large.font
+Menu (baseline)	Enabled	Label text	Menu list item label text line height	md.comp.menu.list-item.label-text.line-height	md.sys.typescale.label-large.line-height
+Menu (baseline)	Enabled	Label text	Menu list item label text size	md.comp.menu.list-item.label-text.size	md.sys.typescale.label-large.size
+Menu (baseline)	Enabled	Label text	Menu list item label text tracking	md.comp.menu.list-item.label-text.tracking	md.sys.typescale.label-large.tracking
+Menu (baseline)	Enabled	Label text	Menu list item label text weight	md.comp.menu.list-item.label-text.weight	md.sys.typescale.label-large.weight
+Menu (baseline)	Enabled	Label text	Label text type style	md.comp.menu.list-item.label-text.type	Aa
+Menu (baseline)	Enabled	Icon	Menu icon color	md.comp.menu.cascading-menu-indicator.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Enabled	Icon	Menu icon size	md.comp.menu.cascading-menu-indicator.icon.size	24dp
+Menu (baseline)	Enabled	Leading icon	Menu list item leading icon size	md.comp.menu.list-item.with-leading-icon.leading-icon.size	24dp
+Menu (baseline)	Enabled	Leading icon	Menu list item leading icon color	md.comp.menu.list-item.with-leading-icon.leading-icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Enabled	Trailing icon	Menu list item trailing icon size	md.comp.menu.list-item.with-trailing-icon.trailing-icon.size	24dp
+Menu (baseline)	Enabled	Trailing icon	Menu list item trailing icon color	md.comp.menu.list-item.with-trailing-icon.trailing-icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Enabled	Divider	Menu divider color	md.comp.menu.divider.color	md.sys.color.surface-variant
+Menu (baseline)	Enabled	Divider	Menu divider height	md.comp.menu.divider.height	1dp
+Menu (baseline)	Disabled	Label text	Menu list item disabled label text color	md.comp.menu.list-item.disabled.label-text.color	md.sys.color.on-surface
+Menu (baseline)	Disabled	Label text	Menu list item disabled label text opacity	md.comp.menu.list-item.disabled.label-text.opacity	0.38
+Menu (baseline)	Disabled	Leading icon	Menu list item disabled leading icon color	md.comp.menu.list-item.with-leading-icon.disabled.leading-icon.color	md.sys.color.on-surface
+Menu (baseline)	Disabled	Leading icon	Menu list item disabled leading icon opacity	md.comp.menu.list-item.with-leading-icon.disabled.leading-icon.opacity	0.38
+Menu (baseline)	Disabled	Trailing icon	Menu list item disabled trailing icon color	md.comp.menu.list-item.with-trailing-icon.disabled.trailing-icon.color	md.sys.color.on-surface
+Menu (baseline)	Disabled	Trailing icon	Menu list item disabled trailing icon opacity	md.comp.menu.list-item.with-trailing-icon.disabled.trailing-icon.opacity	0.38
+Menu (baseline)	Hover	Label text	Menu list item hover label text color	md.comp.menu.list-item.hover.label-text.color	md.sys.color.on-surface
+Menu (baseline)	Hover	Leading icon	Menu list item hover leading icon color	md.comp.menu.list-item.with-leading-icon.hover.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Hover	Trailing icon	Menu list item hover trailing icon color	md.comp.menu.list-item.with-trailing-icon.hover.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Hover	State layer	Menu list item hover state layer color	md.comp.menu.list-item.hover.state-layer.color	md.sys.color.on-surface
+Menu (baseline)	Hover	State layer	Menu list item hover state layer opacity	md.comp.menu.list-item.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Menu (baseline)	Focus	Label text	Menu list item focus label text color	md.comp.menu.list-item.focus.label-text.color	md.sys.color.on-surface
+Menu (baseline)	Focus	Leading icon	Menu list item focus leading icon color	md.comp.menu.list-item.with-leading-icon.focus.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Focus	Trailing icon	Menu list item focus trailing icon color	md.comp.menu.list-item.with-trailing-icon.focus.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Focus	State layer	Menu list item focus state layer color	md.comp.menu.list-item.focus.state-layer.color	md.sys.color.on-surface
+Menu (baseline)	Focus	State layer	Menu list item focus state layer opacity	md.comp.menu.list-item.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Menu (baseline)	Pressed	Label text	Menu list item pressed label text color	md.comp.menu.list-item.pressed.label-text.color	md.sys.color.on-surface
+Menu (baseline)	Pressed	Leading icon	Menu list item pressed leading icon color	md.comp.menu.list-item.with-leading-icon.pressed.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Pressed	Trailing icon	Menu list item pressed trailing icon color	md.comp.menu.list-item.with-trailing-icon.pressed.icon.color	md.sys.color.on-surface-variant
+Menu (baseline)	Pressed	State layer	Menu list item pressed state layer color	md.comp.menu.list-item.pressed.state-layer.color	md.sys.color.on-surface
+Menu (baseline)	Pressed	State layer	Menu list item pressed state layer opacity	md.comp.menu.list-item.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Menu (baseline)	Focus indicator	-	Menu item focus indicator color	md.comp.menu.focus.indicator.color	md.sys.color.secondary
+Menu (baseline)	Focus indicator	-	Menu item focus indicator thickness	md.comp.menu.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Menu (baseline)	Focus indicator	-	Menu item focus indicator offset	md.comp.menu.focus.indicator.outline.offset	md.sys.state.focus-indicator.inner-offset

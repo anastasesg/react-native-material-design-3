@@ -315,7 +315,7 @@ A 4dp gap separates the linear progress indicator and the screen boundary.
 
 ## Tokens
 
-Moved to `progress-indicators.tokens.json`. Query it with `bash scripts/spec.sh tokens progress-indicators`.
+Moved to `progress-indicators.tokens.json`. The current rows are in `progress-indicators.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens progress-indicators`.
 
 ## Responsive
 

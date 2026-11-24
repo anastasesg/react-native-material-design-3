@@ -175,7 +175,7 @@ Whether the checkbox is checked or not, the color of the text does not change
 
 ## Tokens
 
-Moved to `checkbox.tokens.json`. Query it with `bash scripts/spec.sh tokens checkbox`.
+Moved to `checkbox.tokens.json`. The current rows are in `checkbox.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens checkbox`.
 
 ## Checkbox
 

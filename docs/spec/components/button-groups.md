@@ -323,7 +323,7 @@ The height of internal buttons, even with density, determines how Button groups 
 
 ## Tokens
 
-Moved to `button-groups.tokens.json`. Query it with `bash scripts/spec.sh tokens button-groups`.
+Moved to `button-groups.tokens.json`. The current rows are in `button-groups.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens button-groups`.
 
 ## Interaction states
 

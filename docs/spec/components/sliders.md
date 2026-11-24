@@ -399,7 +399,7 @@ Dimensions for size and padding regarding XL, L, M, S, and XS sliders
 
 ## Tokens
 
-Moved to `sliders.tokens.json`. Query it with `bash scripts/spec.sh tokens sliders`.
+Moved to `sliders.tokens.json`. The current rows are in `sliders.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens sliders`.
 
 ## Interaction states
 

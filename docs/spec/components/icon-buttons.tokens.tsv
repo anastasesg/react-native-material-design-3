@@ -1,0 +1,201 @@
+Icon button - Color - Filled	Enabled	-	Icon button filled container color	md.comp.icon-button.filled.container.color	md.sys.color.primary
+Icon button - Color - Filled	Enabled	-	Icon button filled container color - toggle (unselected)	md.comp.icon-button.filled.unselected.container.color	md.sys.color.surface-container
+Icon button - Color - Filled	Enabled	-	Icon button filled container color - toggle (selected)	md.comp.icon-button.filled.selected.container.color	md.sys.color.primary
+Icon button - Color - Filled	Enabled	-	Icon button filled icon color	md.comp.icon-button.filled.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Enabled	-	Icon button filled icon color - toggle (unselected)	md.comp.icon-button.filled.unselected.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Enabled	-	Icon button filled icon color - toggle (selected)	md.comp.icon-button.filled.selected.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Disabled	-	Icon button filled disabled container color	md.comp.icon-button.filled.disabled.container.color	md.sys.color.on-surface
+Icon button - Color - Filled	Disabled	-	Icon button filled disabled container opacity	md.comp.icon-button.filled.disabled.container.opacity	0.1
+Icon button - Color - Filled	Disabled	-	Icon button filled disabled icon color	md.comp.icon-button.filled.disabled.icon.color	md.sys.color.on-surface
+Icon button - Color - Filled	Disabled	-	Icon button filled disabled icon opacity	md.comp.icon-button.filled.disabled.icon.opacity	0.38
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered state layer color	md.comp.icon-button.filled.hovered.state-layer.color	md.sys.color.on-primary
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered state layer color - toggle (unselected)	md.comp.icon-button.filled.unselected.hovered.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered state layer color - toggle (selected)	md.comp.icon-button.filled.selected.hovered.state-layer.color	md.sys.color.on-primary
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered state layer opacity	md.comp.icon-button.filled.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered icon color	md.comp.icon-button.filled.hovered.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered icon color - toggle (unselected)	md.comp.icon-button.filled.unselected.hovered.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Hovered	-	Icon button filled hovered icon color - toggle (selected)	md.comp.icon-button.filled.selected.hovered.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Focused	-	Icon button filled focused state layer color	md.comp.icon-button.filled.focused.state-layer.color	md.sys.color.on-primary
+Icon button - Color - Filled	Focused	-	Icon button filled focused state layer color - toggle (unselected)	md.comp.icon-button.filled.unselected.focused.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Focused	-	Icon button filled focused state layer color - toggle (selected)	md.comp.icon-button.filled.selected.focused.state-layer.color	md.sys.color.on-primary
+Icon button - Color - Filled	Focused	-	Icon button filled focused state layer opacity	md.comp.icon-button.filled.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Icon button - Color - Filled	Focused	-	Icon button filled focused icon color	md.comp.icon-button.filled.focused.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Focused	-	Icon button filled focused icon color - toggle (unselected)	md.comp.icon-button.filled.unselected.focused.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Focused	-	Icon button filled focused icon color - toggle (selected)	md.comp.icon-button.filled.selected.focused.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed state layer color	md.comp.icon-button.filled.pressed.state-layer.color	md.sys.color.on-primary
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed state layer color - toggle (unselected)	md.comp.icon-button.filled.unselected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed state layer color - toggle (selected)	md.comp.icon-button.filled.selected.pressed.state-layer.color	md.sys.color.on-primary
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed state layer opacity	md.comp.icon-button.filled.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed icon color	md.comp.icon-button.filled.pressed.icon.color	md.sys.color.on-primary
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed icon color - toggle (unselected)	md.comp.icon-button.filled.unselected.pressed.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Filled	Pressed	-	Icon button filled pressed icon color - toggle (selected)	md.comp.icon-button.filled.selected.pressed.icon.color	md.sys.color.on-primary
+Icon button - Color - Tonal	Enabled	-	Icon button tonal container color	md.comp.icon-button.tonal.container.color	md.sys.color.secondary-container
+Icon button - Color - Tonal	Enabled	-	Icon button tonal container color - toggle (unselected)	md.comp.icon-button.tonal.unselected.container.color	md.sys.color.secondary-container
+Icon button - Color - Tonal	Enabled	-	Icon button tonal container color - toggle (selected)	md.comp.icon-button.tonal.selected.container.color	md.sys.color.secondary
+Icon button - Color - Tonal	Enabled	-	Icon button tonal icon color	md.comp.icon-button.tonal.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Enabled	-	Icon button tonal icon color - toggle (unselected)	md.comp.icon-button.tonal.unselected.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Enabled	-	Icon button tonal icon color - toggle (selected)	md.comp.icon-button.tonal.selected.icon.color	md.sys.color.on-secondary
+Icon button - Color - Tonal	Disabled	-	Icon button tonal disabled container color	md.comp.icon-button.tonal.disabled.container.color	md.sys.color.on-surface
+Icon button - Color - Tonal	Disabled	-	Icon button tonal disabled container opacity	md.comp.icon-button.tonal.disabled.container.opacity	0.1
+Icon button - Color - Tonal	Disabled	-	Icon button tonal disabled icon color	md.comp.icon-button.tonal.disabled.icon.color	md.sys.color.on-surface
+Icon button - Color - Tonal	Disabled	-	Icon button tonal disabled icon opacity	md.comp.icon-button.tonal.disabled.icon.opacity	0.38
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered state layer color	md.comp.icon-button.tonal.hovered.state-layer.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered state layer color - toggle (unselected)	md.comp.icon-button.tonal.unselected.hovered.state-layer.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered state layer color - toggle (selected)	md.comp.icon-button.tonal.selected.hovered.state-layer.color	md.sys.color.on-secondary
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered state layer opacity	md.comp.icon-button.tonal.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered icon color	md.comp.icon-button.tonal.hovered.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered icon color - toggle (unselected)	md.comp.icon-button.tonal.unselected.hovered.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Hovered	-	Icon button tonal hovered icon color - toggle (selected)	md.comp.icon-button.tonal.selected.hovered.icon.color	md.sys.color.on-secondary
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused state layer color	md.comp.icon-button.tonal.focused.state-layer.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused state layer color - toggle (unselected)	md.comp.icon-button.tonal.unselected.focused.state-layer.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused state layer color - toggle (selected)	md.comp.icon-button.tonal.selected.focused.state-layer.color	md.sys.color.on-secondary
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused state layer opacity	md.comp.icon-button.tonal.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused icon color	md.comp.icon-button.tonal.focused.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused icon color - toggle (unselected)	md.comp.icon-button.tonal.unselected.focused.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Focused	-	Icon button tonal focused icon color - toggle (selected)	md.comp.icon-button.tonal.selected.focused.icon.color	md.sys.color.on-secondary
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed state layer color	md.comp.icon-button.tonal.pressed.state-layer.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed state layer color - toggle (unselected)	md.comp.icon-button.tonal.unselected.pressed.state-layer.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed state layer color - toggle (selected)	md.comp.icon-button.tonal.selected.pressed.state-layer.color	md.sys.color.on-secondary
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed state layer opacity	md.comp.icon-button.tonal.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed icon color	md.comp.icon-button.tonal.pressed.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed icon color - toggle (unselected)	md.comp.icon-button.tonal.unselected.pressed.icon.color	md.sys.color.on-secondary-container
+Icon button - Color - Tonal	Pressed	-	Icon button tonal pressed icon color - toggle (selected)	md.comp.icon-button.tonal.selected.pressed.icon.color	md.sys.color.on-secondary
+Icon button - Color - Outlined	Enabled	-	Icon button outlined color	md.comp.icon-button.outlined.outline.color	md.sys.color.outline-variant
+Icon button - Color - Outlined	Enabled	-	Icon button outlined color - toggle (unselected)	md.comp.icon-button.outlined.unselected.outline.color	md.sys.color.outline-variant
+Icon button - Color - Outlined	Enabled	-	Icon button outlined container color - toggle (selected)	md.comp.icon-button.outlined.selected.container.color	md.sys.color.inverse-surface
+Icon button - Color - Outlined	Enabled	-	Icon button outlined icon color	md.comp.icon-button.outlined.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Enabled	-	Icon button outlined icon color - toggle (unselected)	md.comp.icon-button.outlined.unselected.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Enabled	-	Icon button outlined icon color - toggle (selected)	md.comp.icon-button.outlined.selected.icon.color	md.sys.color.inverse-on-surface
+Icon button - Color - Outlined	Disabled	-	Icon button outlined disabled outline color	md.comp.icon-button.outlined.disabled.outline.color	md.sys.color.outline-variant
+Icon button - Color - Outlined	Disabled	-	Icon button outlined disabled outline color (unselected)	md.comp.icon-button.outlined.unselected.disabled.outline.color	md.sys.color.outline-variant
+Icon button - Color - Outlined	Disabled	-	Icon button outlined disabled container color (selected)	md.comp.icon-button.outlined.selected.disabled.container.color	md.sys.color.on-surface
+Icon button - Color - Outlined	Disabled	-	Icon button outlined disabled container opacity (selected)	md.comp.icon-button.outlined.selected.disabled.container.opacity	0.1
+Icon button - Color - Outlined	Disabled	-	Icon button outlined disabled icon color	md.comp.icon-button.outlined.disabled.icon.color	md.sys.color.on-surface
+Icon button - Color - Outlined	Disabled	-	Icon button outlined disabled icon opacity	md.comp.icon-button.outlined.disabled.icon.opacity	0.38
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered state layer color	md.comp.icon-button.outlined.hovered.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered state layer color - toggle (unselected)	md.comp.icon-button.outlined.unselected.hovered.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered state layer color - toggle (selected)	md.comp.icon-button.outlined.selected.hovered.state-layer.color	md.sys.color.inverse-on-surface
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered state layer opacity	md.comp.icon-button.outlined.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered icon color	md.comp.icon-button.outlined.hovered.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered icon color - toggle (unselected)	md.comp.icon-button.outlined.unselected.hovered.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Hovered	-	Icon button outlined hovered icon color - toggle (selected)	md.comp.icon-button.outlined.selected.hovered.icon.color	md.sys.color.inverse-on-surface
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused state layer color	md.comp.icon-button.outlined.focused.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused state layer color - toggle (unselected)	md.comp.icon-button.outlined.unselected.focused.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused state layer color - toggle (selected)	md.comp.icon-button.outlined.selected.focused.state-layer.color	md.sys.color.inverse-on-surface
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused state layer opacity	md.comp.icon-button.outlined.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused icon color	md.comp.icon-button.outlined.focused.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused icon color - toggle (unselected)	md.comp.icon-button.outlined.unselected.focused.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Focused	-	Icon button outlined focused icon color - toggle (selected)	md.comp.icon-button.outlined.selected.focused.icon.color	md.sys.color.inverse-on-surface
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed state layer color	md.comp.icon-button.outlined.pressed.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed state layer color - toggle (unselected)	md.comp.icon-button.outlined.unselected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed state layer color - toggle (selected)	md.comp.icon-button.outlined.selected.pressed.state-layer.color	md.sys.color.inverse-on-surface
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed state layer opacity	md.comp.icon-button.outlined.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed icon color	md.comp.icon-button.outlined.pressed.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed icon color - toggle (unselected)	md.comp.icon-button.outlined.unselected.pressed.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Outlined	Pressed	-	Icon button outlined pressed icon color - toggle (selected)	md.comp.icon-button.outlined.selected.pressed.icon.color	md.sys.color.inverse-on-surface
+Icon button - Color - Standard	Enabled	-	Icon button icon color	md.comp.icon-button.standard.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Enabled	-	Icon button icon color - toggle (unselected)	md.comp.icon-button.standard.unselected.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Enabled	-	Icon button icon color - toggle (selected)	md.comp.icon-button.standard.selected.icon.color	md.sys.color.primary
+Icon button - Color - Standard	Disabled	-	Icon button disabled icon color	md.comp.icon-button.standard.disabled.icon.color	md.sys.color.on-surface
+Icon button - Color - Standard	Disabled	-	Icon button disabled opacity	md.comp.icon-button.standard.disabled.icon.opacity	0.38
+Icon button - Color - Standard	Hovered	-	Icon button hovered state layer color	md.comp.icon-button.standard.hovered.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Hovered	-	Icon button hovered state layer color - toggle (unselected)	md.comp.icon-button.standard.unselected.hovered.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Hovered	-	Icon button hovered state layer color - toggle (selected)	md.comp.icon-button.standard.selected.hovered.state-layer.color	md.sys.color.primary
+Icon button - Color - Standard	Hovered	-	Icon button hovered state layer opacity	md.comp.icon-button.standard.hovered.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Icon button - Color - Standard	Hovered	-	Icon button hovered icon color	md.comp.icon-button.standard.hovered.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Hovered	-	Icon button hovered icon color - toggle (unselected)	md.comp.icon-button.standard.unselected.hovered.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Hovered	-	Icon button hovered icon color - toggle (selected)	md.comp.icon-button.standard.selected.hovered.icon.color	md.sys.color.primary
+Icon button - Color - Standard	Focused	-	Icon button focused state layer color	md.comp.icon-button.standard.focused.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Focused	-	Icon button focused state layer color - toggle (unselected)	md.comp.icon-button.standard.unselected.focused.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Focused	-	Icon button focused state layer color - toggle (selected)	md.comp.icon-button.standard.selected.focused.state-layer.color	md.sys.color.primary
+Icon button - Color - Standard	Focused	-	Icon button focused state layer opacity	md.comp.icon-button.standard.focused.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Icon button - Color - Standard	Focused	-	Icon button focused icon color	md.comp.icon-button.standard.focused.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Focused	-	Icon button focused icon color - toggle (unselected)	md.comp.icon-button.standard.unselected.focused.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Focused	-	Icon button focused icon color - toggle (selected)	md.comp.icon-button.standard.selected.focused.icon.color	md.sys.color.primary
+Icon button - Color - Standard	Pressed	-	Icon button pressed state layer color	md.comp.icon-button.standard.pressed.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Pressed	-	Icon button pressed state layer color - toggle (unselected)	md.comp.icon-button.standard.unselected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Pressed	-	Icon button pressed state layer color - toggle (selected)	md.comp.icon-button.standard.selected.pressed.state-layer.color	md.sys.color.primary
+Icon button - Color - Standard	Pressed	-	Icon button pressed state layer opacity	md.comp.icon-button.standard.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Icon button - Color - Standard	Pressed	-	Icon button pressed icon color	md.comp.icon-button.standard.pressed.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Pressed	-	Icon button pressed icon color - toggle (unselected)	md.comp.icon-button.standard.unselected.pressed.icon.color	md.sys.color.on-surface-variant
+Icon button - Color - Standard	Pressed	-	Icon button pressed icon color - toggle (selected)	md.comp.icon-button.standard.selected.pressed.icon.color	md.sys.color.primary
+Icon button - Size - Xsmall	-	-	Icon button xsmall container height	md.comp.icon-button.xsmall.container.height	32dp
+Icon button - Size - Xsmall	-	-	Icon button xsmall icon size	md.comp.icon-button.xsmall.icon.size	20dp
+Icon button - Size - Xsmall	-	-	Icon button xsmall narrow leading space	md.comp.icon-button.xsmall.narrow.leading-space	md.sys.measurement.space50
+Icon button - Size - Xsmall	-	-	Icon button xsmall narrow trailing space	md.comp.icon-button.xsmall.narrow.trailing-space	md.sys.measurement.space50
+Icon button - Size - Xsmall	-	-	Icon button xsmall default leading space	md.comp.icon-button.xsmall.default.leading-space	md.sys.measurement.space75
+Icon button - Size - Xsmall	-	-	Icon button xsmall default trailing space	md.comp.icon-button.xsmall.default.trailing-space	md.sys.measurement.space75
+Icon button - Size - Xsmall	-	-	Icon button xsmall wide leading space	md.comp.icon-button.xsmall.wide.leading-space	md.sys.measurement.space125
+Icon button - Size - Xsmall	-	-	Icon button xsmall wide trailing space	md.comp.icon-button.xsmall.wide.trailing-space	md.sys.measurement.space125
+Icon button - Size - Xsmall	-	-	Icon button xsmall container shape round	md.comp.icon-button.xsmall.container.shape.round	md.sys.shape.corner.full
+Icon button - Size - Xsmall	-	-	Icon button xsmall container shape square	md.comp.icon-button.xsmall.container.shape.square	md.sys.shape.corner.medium
+Icon button - Size - Xsmall	-	-	Icon button xsmall outline width	md.comp.icon-button.xsmall.outlined.outline.width	1dp
+Icon button - Size - Xsmall	-	-	Icon button xsmall shape pressed morph	md.comp.icon-button.xsmall.pressed.container.shape	md.sys.shape.corner.small
+Icon button - Size - Xsmall	-	-	Icon button xsmall shape spring animation damping	md.comp.icon-button.xsmall.pressed.container.corner-size.motion.spring.damping	md.sys.motion.spring.fast.spatial.damping
+Icon button - Size - Xsmall	-	-	Icon button xsmall shape spring animation stiffness	md.comp.icon-button.xsmall.pressed.container.corner-size.motion.spring.stiffness	md.sys.motion.spring.fast.spatial.stiffness
+Icon button - Size - Xsmall	-	-	Icon button xsmall selected container shape round	md.comp.icon-button.xsmall.selected.container.shape.round	md.sys.shape.corner.medium
+Icon button - Size - Xsmall	-	-	Icon button xsmall selected container shape square	md.comp.icon-button.xsmall.selected.container.shape.square	md.sys.shape.corner.full
+Icon button - Size - Small	-	-	Icon button small container height	md.comp.icon-button.small.container.height	40dp
+Icon button - Size - Small	-	-	Icon button small icon size	md.comp.icon-button.small.icon.size	24dp
+Icon button - Size - Small	-	-	Icon button small narrow leading space	md.comp.icon-button.small.narrow.leading-space	md.sys.measurement.space50
+Icon button - Size - Small	-	-	Icon button small narrow trailing space	md.comp.icon-button.small.narrow.trailing-space	md.sys.measurement.space50
+Icon button - Size - Small	-	-	Icon button small default leading space	md.comp.icon-button.small.default.leading-space	md.sys.measurement.space100
+Icon button - Size - Small	-	-	Icon button small default trailing space	md.comp.icon-button.small.default.trailing-space	md.sys.measurement.space100
+Icon button - Size - Small	-	-	Icon button small wide leading space	md.comp.icon-button.small.wide.leading-space	md.sys.measurement.space175
+Icon button - Size - Small	-	-	Icon button small wide trailing space	md.comp.icon-button.small.wide.trailing-space	md.sys.measurement.space175
+Icon button - Size - Small	-	-	Icon button small container shape round	md.comp.icon-button.small.container.shape.round	md.sys.shape.corner.full
+Icon button - Size - Small	-	-	Icon button small container shape square	md.comp.icon-button.small.container.shape.square	md.sys.shape.corner.medium
+Icon button - Size - Small	-	-	Icon button small outline width	md.comp.icon-button.small.outlined.outline.width	1dp
+Icon button - Size - Small	-	-	Icon button small shape pressed morph	md.comp.icon-button.small.pressed.container.shape	md.sys.shape.corner.small
+Icon button - Size - Small	-	-	Icon button small shape spring animation damping	md.comp.icon-button.small.pressed.container.corner-size.motion.spring.damping	md.sys.motion.spring.fast.spatial.damping
+Icon button - Size - Small	-	-	Icon button small shape spring animation stiffness	md.comp.icon-button.small.pressed.container.corner-size.motion.spring.stiffness	md.sys.motion.spring.fast.spatial.stiffness
+Icon button - Size - Small	-	-	Icon button small selected container shape round	md.comp.icon-button.small.selected.container.shape.round	md.sys.shape.corner.medium
+Icon button - Size - Small	-	-	Icon button small selected container shape square	md.comp.icon-button.small.selected.container.shape.square	md.sys.shape.corner.full
+Icon button - Size - Medium	-	-	Icon button medium container height	md.comp.icon-button.medium.container.height	56dp
+Icon button - Size - Medium	-	-	Icon button medium icon size	md.comp.icon-button.medium.icon.size	24dp
+Icon button - Size - Medium	-	-	Icon button medium narrow leading space	md.comp.icon-button.medium.narrow.leading-space	md.sys.measurement.space150
+Icon button - Size - Medium	-	-	Icon button medium narrow trailing space	md.comp.icon-button.medium.narrow.trailing-space	md.sys.measurement.space150
+Icon button - Size - Medium	-	-	Icon button medium default leading space	md.comp.icon-button.medium.default.leading-space	md.sys.measurement.space200
+Icon button - Size - Medium	-	-	Icon button medium default trailing space	md.comp.icon-button.medium.default.trailing-space	md.sys.measurement.space200
+Icon button - Size - Medium	-	-	Icon button medium wide leading space	md.comp.icon-button.medium.wide.leading-space	md.sys.measurement.space300
+Icon button - Size - Medium	-	-	Icon button medium wide trailing space	md.comp.icon-button.medium.wide.trailing-space	md.sys.measurement.space300
+Icon button - Size - Medium	-	-	Icon button medium container shape round	md.comp.icon-button.medium.container.shape.round	md.sys.shape.corner.full
+Icon button - Size - Medium	-	-	Icon button medium container shape square	md.comp.icon-button.medium.container.shape.square	md.sys.shape.corner.large
+Icon button - Size - Medium	-	-	Icon button medium outline width	md.comp.icon-button.medium.outlined.outline.width	1dp
+Icon button - Size - Medium	-	-	Icon button medium shape pressed morph	md.comp.icon-button.medium.pressed.container.shape	md.sys.shape.corner.medium
+Icon button - Size - Medium	-	-	Icon button medium shape spring animation damping	md.comp.icon-button.medium.pressed.container.corner-size.motion.spring.damping	md.sys.motion.spring.fast.spatial.damping
+Icon button - Size - Medium	-	-	Icon button medium shape spring animation stiffness	md.comp.icon-button.medium.pressed.container.corner-size.motion.spring.stiffness	md.sys.motion.spring.fast.spatial.stiffness
+Icon button - Size - Medium	-	-	Icon button medium selected container shape round	md.comp.icon-button.medium.selected.container.shape.round	md.sys.shape.corner.large
+Icon button - Size - Medium	-	-	Icon button medium selected container shape square	md.comp.icon-button.medium.selected.container.shape.square	md.sys.shape.corner.full
+Icon button - Size - Large	-	-	Icon button large container height	md.comp.icon-button.large.container.height	96dp
+Icon button - Size - Large	-	-	Icon button large icon size	md.comp.icon-button.large.icon.size	32dp
+Icon button - Size - Large	-	-	Icon button large narrow leading space	md.comp.icon-button.large.narrow.leading-space	md.sys.measurement.space200
+Icon button - Size - Large	-	-	Icon button large narrow trailing space	md.comp.icon-button.large.narrow.trailing-space	md.sys.measurement.space200
+Icon button - Size - Large	-	-	Icon button large default leading space	md.comp.icon-button.large.default.leading-space	md.sys.measurement.space400
+Icon button - Size - Large	-	-	Icon button large default trailing space	md.comp.icon-button.large.default.trailing-space	md.sys.measurement.space400
+Icon button - Size - Large	-	-	Icon button large wide leading space	md.comp.icon-button.large.wide.leading-space	md.sys.measurement.space600
+Icon button - Size - Large	-	-	Icon button large wide trailing space	md.comp.icon-button.large.wide.trailing-space	md.sys.measurement.space600
+Icon button - Size - Large	-	-	Icon button large container shape round	md.comp.icon-button.large.container.shape.round	md.sys.shape.corner.full
+Icon button - Size - Large	-	-	Icon button large container shape square	md.comp.icon-button.large.container.shape.square	md.sys.shape.corner.extra-large
+Icon button - Size - Large	-	-	Icon button large outline width	md.comp.icon-button.large.outlined.outline.width	2dp
+Icon button - Size - Large	-	-	Icon button large shape pressed morph	md.comp.icon-button.large.pressed.container.shape	md.sys.shape.corner.large
+Icon button - Size - Large	-	-	Icon button large shape spring animation damping	md.comp.icon-button.large.pressed.container.corner-size.motion.spring.damping	md.sys.motion.spring.fast.spatial.damping
+Icon button - Size - Large	-	-	Icon button large shape spring animation stiffness	md.comp.icon-button.large.pressed.container.corner-size.motion.spring.stiffness	md.sys.motion.spring.fast.spatial.stiffness
+Icon button - Size - Large	-	-	Icon button large selected container shape round	md.comp.icon-button.large.selected.container.shape.round	md.sys.shape.corner.extra-large
+Icon button - Size - Large	-	-	Icon button large selected container shape square	md.comp.icon-button.large.selected.container.shape.square	md.sys.shape.corner.full
+Icon button - Size - Xlarge	-	-	Icon button xlarge container height	md.comp.icon-button.xlarge.container.height	136dp
+Icon button - Size - Xlarge	-	-	Icon button xlarge icon size	md.comp.icon-button.xlarge.icon.size	40dp
+Icon button - Size - Xlarge	-	-	Icon button xlarge narrow leading space	md.comp.icon-button.xlarge.narrow.leading-space	md.sys.measurement.space400
+Icon button - Size - Xlarge	-	-	Icon button xlarge narrow trailing space	md.comp.icon-button.xlarge.narrow.trailing-space	md.sys.measurement.space400
+Icon button - Size - Xlarge	-	-	Icon button xlarge default leading space	md.comp.icon-button.xlarge.default.leading-space	md.sys.measurement.space600
+Icon button - Size - Xlarge	-	-	Icon button xlarge default trailing space	md.comp.icon-button.xlarge.default.trailing-space	md.sys.measurement.space600
+Icon button - Size - Xlarge	-	-	Icon button xlarge wide leading space	md.comp.icon-button.xlarge.wide.leading-space	md.sys.measurement.space900
+Icon button - Size - Xlarge	-	-	Icon button xlarge wide trailing space	md.comp.icon-button.xlarge.wide.trailing-space	md.sys.measurement.space900
+Icon button - Size - Xlarge	-	-	Icon button xlarge container shape round	md.comp.icon-button.xlarge.container.shape.round	md.sys.shape.corner.full
+Icon button - Size - Xlarge	-	-	Icon button xlarge container shape square	md.comp.icon-button.xlarge.container.shape.square	md.sys.shape.corner.extra-large
+Icon button - Size - Xlarge	-	-	Icon button xlarge outline width	md.comp.icon-button.xlarge.outlined.outline.width	3dp
+Icon button - Size - Xlarge	-	-	Icon button xlarge shape pressed morph	md.comp.icon-button.xlarge.pressed.container.shape	md.sys.shape.corner.large
+Icon button - Size - Xlarge	-	-	Icon button xlarge shape spring animation damping	md.comp.icon-button.xlarge.pressed.container.corner-size.motion.spring.damping	md.sys.motion.spring.fast.spatial.damping
+Icon button - Size - Xlarge	-	-	Icon button xlarge shape spring animation stiffness	md.comp.icon-button.xlarge.pressed.container.corner-size.motion.spring.stiffness	md.sys.motion.spring.fast.spatial.stiffness
+Icon button - Size - Xlarge	-	-	Icon button xlarge selected container shape round	md.comp.icon-button.xlarge.selected.container.shape.round	md.sys.shape.corner.extra-large
+Icon button - Size - Xlarge	-	-	Icon button xlarge selected container shape square	md.comp.icon-button.xlarge.selected.container.shape.square	md.sys.shape.corner.full

@@ -1,0 +1,78 @@
+Switch	Enabled	Icon	Switch selected icon color	md.comp.switch.selected.icon.color	md.sys.color.primary
+Switch	Enabled	Icon	Switch selected icon size	md.comp.switch.selected.icon.size	16dp
+Switch	Enabled	Icon	Switch unselected icon color	md.comp.switch.unselected.icon.color	md.sys.color.surface-container-highest
+Switch	Enabled	Icon	Switch unselected icon size	md.comp.switch.unselected.icon.size	16dp
+Switch	Enabled	Track	Switch track height	md.comp.switch.track.height	32dp
+Switch	Enabled	Track	Switch track width	md.comp.switch.track.width	52dp
+Switch	Enabled	Track	Switch track outline color	md.comp.switch.unselected.track.outline.color	md.sys.color.outline
+Switch	Enabled	Track	Switch track outline width	md.comp.switch.track.outline.width	2dp
+Switch	Enabled	Track	Switch track shape	md.comp.switch.track.shape	md.sys.shape.corner.full
+Switch	Enabled	Track	Switch selected track color	md.comp.switch.selected.track.color	md.sys.color.primary
+Switch	Enabled	Track	Switch unselected track color	md.comp.switch.unselected.track.color	md.sys.color.surface-container-highest
+Switch	Enabled	Handle	Switch unselected handle height	md.comp.switch.unselected.handle.height	16dp
+Switch	Enabled	Handle	Switch with icon handle height	md.comp.switch.with-icon.handle.height	24dp
+Switch	Enabled	Handle	Switch selected handle height	md.comp.switch.selected.handle.height	24dp
+Switch	Enabled	Handle	Switch pressed handle height	md.comp.switch.pressed.handle.height	28dp
+Switch	Enabled	Handle	Switch unselected handle width	md.comp.switch.unselected.handle.width	16dp
+Switch	Enabled	Handle	Switch with icon handle width	md.comp.switch.with-icon.handle.width	24dp
+Switch	Enabled	Handle	Switch selected handle width	md.comp.switch.selected.handle.width	24dp
+Switch	Enabled	Handle	Switch pressed handle width	md.comp.switch.pressed.handle.width	28dp
+Switch	Enabled	Handle	Switch handle shape	md.comp.switch.handle.shape	md.sys.shape.corner.full
+Switch	Enabled	Handle	Switch selected handle color	md.comp.switch.selected.handle.color	md.sys.color.on-primary
+Switch	Enabled	Handle	Switch unselected handle color	md.comp.switch.unselected.handle.color	md.sys.color.outline
+Switch	Enabled	Handle	Switch handle shadow color	md.comp.switch.handle.shadow-color	md.sys.color.shadow
+Switch	Enabled	Handle	Switch handle elevation	md.comp.switch.handle.elevation	md.sys.elevation.level1
+Switch	Enabled	Handle	Switch handle height	md.comp.switch.handle.height	20dp
+Switch	Enabled	Handle	Switch handle width	md.comp.switch.handle.width	20dp
+Switch	Enabled	State layer	Switch state layer size	md.comp.switch.state-layer.size	40dp
+Switch	Enabled	State layer	Switch state layer shape	md.comp.switch.state-layer.shape	md.sys.shape.corner.full
+Switch	Disabled	Icon	Switch disabled selected icon color	md.comp.switch.disabled.selected.icon.color	md.sys.color.on-surface
+Switch	Disabled	Icon	Switch disabled selected icon opacity	md.comp.switch.disabled.selected.icon.opacity	0.38
+Switch	Disabled	Icon	Switch disabled unselected icon color	md.comp.switch.disabled.unselected.icon.color	md.sys.color.surface-container-highest
+Switch	Disabled	Icon	Switch disabled unselected icon opacity	md.comp.switch.disabled.unselected.icon.opacity	0.38
+Switch	Disabled	Track	Switch disabled track opacity	md.comp.switch.disabled.track.opacity	0.12
+Switch	Disabled	Track	Switch disabled selected track color	md.comp.switch.disabled.selected.track.color	md.sys.color.on-surface
+Switch	Disabled	Track	Switch disabled unselected track color	md.comp.switch.disabled.unselected.track.color	md.sys.color.surface-container-highest
+Switch	Disabled	Track	Switch disabled unselected track outline color	md.comp.switch.disabled.unselected.track.outline.color	md.sys.color.on-surface
+Switch	Disabled	Handle	Switch disabled unselected handle opacity	md.comp.switch.disabled.unselected.handle.opacity	0.38
+Switch	Disabled	Handle	Switch disabled selected handle opacity	md.comp.switch.disabled.selected.handle.opacity	1
+Switch	Disabled	Handle	Switch disabled selected handle color	md.comp.switch.disabled.selected.handle.color	md.sys.color.surface
+Switch	Disabled	Handle	Switch disabled unselected handle color	md.comp.switch.disabled.unselected.handle.color	md.sys.color.on-surface
+Switch	Disabled	Handle	Switch disabled handle opacity	md.comp.switch.disabled.handle.opacity	0.38
+Switch	Disabled	Handle	Switch disabled handle elevation	md.comp.switch.disabled.handle.elevation	md.sys.elevation.level0
+Switch	Hovered	Icon	Switch selected hover icon color	md.comp.switch.selected.hover.icon.color	md.sys.color.primary
+Switch	Hovered	Icon	Switch unselected hover icon color	md.comp.switch.unselected.hover.icon.color	md.sys.color.surface-container-highest
+Switch	Hovered	Track	Switch selected hover track color	md.comp.switch.selected.hover.track.color	md.sys.color.primary
+Switch	Hovered	Track	Switch selected hover state layer color	md.comp.switch.selected.hover.state-layer.color	md.sys.color.primary
+Switch	Hovered	Track	Switch selected hover state layer opacity	md.comp.switch.selected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Switch	Hovered	Track	Switch unselected hover track color	md.comp.switch.unselected.hover.track.color	md.sys.color.surface-container-highest
+Switch	Hovered	Track	Switch unselected hover track outline color	md.comp.switch.unselected.hover.track.outline.color	md.sys.color.outline
+Switch	Hovered	Track	Switch unselected hover state layer color	md.comp.switch.unselected.hover.state-layer.color	md.sys.color.on-surface
+Switch	Hovered	Track	Switch unselected hover state layer opacity	md.comp.switch.unselected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Switch	Hovered	Handle	Switch selected hover handle color	md.comp.switch.selected.hover.handle.color	md.sys.color.primary-container
+Switch	Hovered	Handle	Switch unselected hover handle color	md.comp.switch.unselected.hover.handle.color	md.sys.color.on-surface-variant
+Switch	Focused	Focus indicator	Switch focus indicator color	md.comp.switch.focus.indicator.color	md.sys.color.secondary
+Switch	Focused	Focus indicator	Switch focus indicator thickness	md.comp.switch.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Switch	Focused	Focus indicator	Switch focus indicator offset	md.comp.switch.focus.indicator.offset	md.sys.state.focus-indicator.outer-offset
+Switch	Focused	Icon	Switch selected focus icon color	md.comp.switch.selected.focus.icon.color	md.sys.color.primary
+Switch	Focused	Icon	Switch unselected focus icon color	md.comp.switch.unselected.focus.icon.color	md.sys.color.surface-container-highest
+Switch	Focused	Track	Switch selected focus track color	md.comp.switch.selected.focus.track.color	md.sys.color.primary
+Switch	Focused	Track	Switch selected focus state layer color	md.comp.switch.selected.focus.state-layer.color	md.sys.color.primary
+Switch	Focused	Track	Switch selected focus state layer opacity	md.comp.switch.selected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Switch	Focused	Track	Switch unselected focus track color	md.comp.switch.unselected.focus.track.color	md.sys.color.surface-container-highest
+Switch	Focused	Track	Switch unselected focus track outline color	md.comp.switch.unselected.focus.track.outline.color	md.sys.color.outline
+Switch	Focused	Track	Switch unselected focus state layer color	md.comp.switch.unselected.focus.state-layer.color	md.sys.color.on-surface
+Switch	Focused	Track	Switch unselected focus state layer opacity	md.comp.switch.unselected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Switch	Focused	Handle	Switch selected focus handle color	md.comp.switch.selected.focus.handle.color	md.sys.color.primary-container
+Switch	Focused	Handle	Switch unselected focus handle color	md.comp.switch.unselected.focus.handle.color	md.sys.color.on-surface-variant
+Switch	Pressed (ripple)	Icon	Switch selected pressed icon color	md.comp.switch.selected.pressed.icon.color	md.sys.color.primary
+Switch	Pressed (ripple)	Icon	Switch unselected pressed icon color	md.comp.switch.unselected.pressed.icon.color	md.sys.color.surface-container-highest
+Switch	Pressed (ripple)	Track	Switch selected pressed track color	md.comp.switch.selected.pressed.track.color	md.sys.color.primary
+Switch	Pressed (ripple)	Track	Switch selected pressed state layer color	md.comp.switch.selected.pressed.state-layer.color	md.sys.color.primary
+Switch	Pressed (ripple)	Track	Switch selected pressed state layer opacity	md.comp.switch.selected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Switch	Pressed (ripple)	Track	Switch unselected pressed track color	md.comp.switch.unselected.pressed.track.color	md.sys.color.surface-container-highest
+Switch	Pressed (ripple)	Track	Switch unselected pressed track outline color	md.comp.switch.unselected.pressed.track.outline.color	md.sys.color.outline
+Switch	Pressed (ripple)	Track	Switch unselected pressed state layer color	md.comp.switch.unselected.pressed.state-layer.color	md.sys.color.on-surface
+Switch	Pressed (ripple)	Track	Switch unselected pressed state layer opacity	md.comp.switch.unselected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Switch	Pressed (ripple)	Handle	Switch selected pressed handle color	md.comp.switch.selected.pressed.handle.color	md.sys.color.primary-container
+Switch	Pressed (ripple)	Handle	Switch unselected pressed handle color	md.comp.switch.unselected.pressed.handle.color	md.sys.color.on-surface-variant

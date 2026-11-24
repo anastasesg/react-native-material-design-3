@@ -1,0 +1,173 @@
+Text field - Filled	Enabled	Container	Filled text field container color	md.comp.filled-text-field.container.color	md.sys.color.surface-container-highest
+Text field - Filled	Enabled	Container	Filled text field container height	md.comp.filled-text-field.container.height	56dp
+Text field - Filled	Enabled	Container	Filled text field container shape	md.comp.filled-text-field.container.shape	md.sys.shape.corner.extra-small.top
+Text field - Filled	Enabled	Label text	Filled text field label text color	md.comp.filled-text-field.label-text.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Label text	Filled text field label text font	md.comp.filled-text-field.label-text.font	md.sys.typescale.body-large.font
+Text field - Filled	Enabled	Label text	Filled text field label text line height	md.comp.filled-text-field.label-text.line-height	md.sys.typescale.body-large.line-height
+Text field - Filled	Enabled	Label text	Filled text field label text size	md.comp.filled-text-field.label-text.size	md.sys.typescale.body-large.size
+Text field - Filled	Enabled	Label text	Filled text field label text weight	md.comp.filled-text-field.label-text.weight	md.sys.typescale.body-large.weight
+Text field - Filled	Enabled	Label text	Filled text field label text tracking	md.comp.filled-text-field.label-text.tracking	md.sys.typescale.body-large.tracking
+Text field - Filled	Enabled	Label text	Filled text field label text type	md.comp.filled-text-field.label-text.type	Aa
+Text field - Filled	Enabled	Label text	Filled text field label text populated line height	md.comp.filled-text-field.label-text.populated.line-height	md.sys.typescale.body-small.line-height
+Text field - Filled	Enabled	Label text	Filled text field label text populated size	md.comp.filled-text-field.label-text.populated.size	md.sys.typescale.body-small.size
+Text field - Filled	Enabled	Leading icon	Filled text field leading icon color	md.comp.filled-text-field.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Leading icon	Filled text field leading icon size	md.comp.filled-text-field.leading-icon.size	24dp
+Text field - Filled	Enabled	Trailing icon	Filled text field trailing icon color	md.comp.filled-text-field.trailing-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Trailing icon	Filled text field trailing icon size	md.comp.filled-text-field.trailing-icon.size	24dp
+Text field - Filled	Enabled	Active indicator	Filled text field active indicator height	md.comp.filled-text-field.active-indicator.height	1dp
+Text field - Filled	Enabled	Active indicator	Filled text field active indicator color	md.comp.filled-text-field.active-indicator.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text type	md.comp.filled-text-field.supporting-text.type	Aa
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text color	md.comp.filled-text-field.supporting-text.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text font	md.comp.filled-text-field.supporting-text.font	md.sys.typescale.body-small.font
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text line height	md.comp.filled-text-field.supporting-text.line-height	md.sys.typescale.body-small.line-height
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text size	md.comp.filled-text-field.supporting-text.size	md.sys.typescale.body-small.size
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text weight	md.comp.filled-text-field.supporting-text.weight	md.sys.typescale.body-small.weight
+Text field - Filled	Enabled	Supporting text	Filled text field supporting text tracking	md.comp.filled-text-field.supporting-text.tracking	md.sys.typescale.body-small.tracking
+Text field - Filled	Enabled	Input text	Filled text field input text color	md.comp.filled-text-field.input-text.color	md.sys.color.on-surface
+Text field - Filled	Enabled	Input text	Filled text field input text font	md.comp.filled-text-field.input-text.font	md.sys.typescale.body-large.font
+Text field - Filled	Enabled	Input text	Filled text field input text line height	md.comp.filled-text-field.input-text.line-height	md.sys.typescale.body-large.line-height
+Text field - Filled	Enabled	Input text	Filled text field input text size	md.comp.filled-text-field.input-text.size	md.sys.typescale.body-large.size
+Text field - Filled	Enabled	Input text	Filled text field input text weight	md.comp.filled-text-field.input-text.weight	md.sys.typescale.body-large.weight
+Text field - Filled	Enabled	Input text	Filled text field input text tracking	md.comp.filled-text-field.input-text.tracking	md.sys.typescale.body-large.tracking
+Text field - Filled	Enabled	Input text	Filled text field input text type	md.comp.filled-text-field.input-text.type	Aa
+Text field - Filled	Enabled	Input text	Filled text field input text prefix color	md.comp.filled-text-field.input-text.prefix.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Input text	Filled text field input text suffix color	md.comp.filled-text-field.input-text.suffix.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Input text	Filled text field input text placeholder color	md.comp.filled-text-field.input-text.placeholder.color	md.sys.color.on-surface-variant
+Text field - Filled	Enabled	Caret	Filled text field caret color	md.comp.filled-text-field.caret.color	md.sys.color.primary
+Text field - Filled	Disabled	Container	Filled text field disabled container color	md.comp.filled-text-field.disabled.container.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Container	Filled text field disabled container opacity	md.comp.filled-text-field.disabled.container.opacity	0.04
+Text field - Filled	Disabled	Label text	Filled text field disabled label text color	md.comp.filled-text-field.disabled.label-text.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Label text	Filled text field disabled label text opacity	md.comp.filled-text-field.disabled.label-text.opacity	0.38
+Text field - Filled	Disabled	Leading icon	Filled text field disabled leading icon color	md.comp.filled-text-field.disabled.leading-icon.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Leading icon	Filled text field disabled leading icon opacity	md.comp.filled-text-field.disabled.leading-icon.opacity	0.38
+Text field - Filled	Disabled	Trailing icon	Filled text field disabled trailing icon color	md.comp.filled-text-field.disabled.trailing-icon.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Trailing icon	Filled text field disabled trailing icon opacity	md.comp.filled-text-field.disabled.trailing-icon.opacity	0.38
+Text field - Filled	Disabled	Supporting text	Filled text field disabled supporting text color	md.comp.filled-text-field.disabled.supporting-text.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Supporting text	Filled text field disabled supporting text opacity	md.comp.filled-text-field.disabled.supporting-text.opacity	0.38
+Text field - Filled	Disabled	Input text	Filled text field disabled input text color	md.comp.filled-text-field.disabled.input-text.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Input text	Filled text field disabled input text opacity	md.comp.filled-text-field.disabled.input-text.opacity	0.38
+Text field - Filled	Disabled	Active indicator	Filled text field disabled active indicator height	md.comp.filled-text-field.disabled.active-indicator.height	1dp
+Text field - Filled	Disabled	Active indicator	Filled text field disabled active indicator color	md.comp.filled-text-field.disabled.active-indicator.color	md.sys.color.on-surface
+Text field - Filled	Disabled	Active indicator	Filled text field disabled active indicator opacity	md.comp.filled-text-field.disabled.active-indicator.opacity	0.38
+Text field - Filled	Hovered	Label text	Filled text field hover label text color	md.comp.filled-text-field.hover.label-text.color	md.sys.color.on-surface-variant
+Text field - Filled	Hovered	State layer	Filled text field hover state layer color	md.comp.filled-text-field.hover.state-layer.color	md.sys.color.on-surface
+Text field - Filled	Hovered	State layer	Filled text field hover state layer opacity	md.comp.filled-text-field.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Text field - Filled	Hovered	Leading icon	Filled text field hover leading icon color	md.comp.filled-text-field.hover.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Hovered	Trailing icon	Filled text field hover trailing icon color	md.comp.filled-text-field.hover.trailing-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Hovered	Input text	Filled text field hover input text color	md.comp.filled-text-field.hover.input-text.color	md.sys.color.on-surface
+Text field - Filled	Hovered	Supporting text	Filled text field hover supporting text color	md.comp.filled-text-field.hover.supporting-text.color	md.sys.color.on-surface-variant
+Text field - Filled	Hovered	Active indicator	Filled text field hover active indicator height	md.comp.filled-text-field.hover.active-indicator.height	1dp
+Text field - Filled	Hovered	Active indicator	Filled text field hover active indicator color	md.comp.filled-text-field.hover.active-indicator.color	md.sys.color.on-surface
+Text field - Filled	Focused	Label text	Filled text field focus label text color	md.comp.filled-text-field.focus.label-text.color	md.sys.color.primary
+Text field - Filled	Focused	Leading icon	Filled text field focus leading icon color	md.comp.filled-text-field.focus.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Focused	Trailing icon	Filled text field focus trailing icon color	md.comp.filled-text-field.focus.trailing-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Focused	Input text	Filled text field focus input text color	md.comp.filled-text-field.focus.input-text.color	md.sys.color.on-surface
+Text field - Filled	Focused	Supporting text	Filled text field focus supporting text color	md.comp.filled-text-field.focus.supporting-text.color	md.sys.color.on-surface-variant
+Text field - Filled	Focused	Active indicator	Filled text field focus active indicator height	md.comp.filled-text-field.focus.active-indicator.height	2dp
+Text field - Filled	Focused	Active indicator	Filled text field focus active indicator color	md.comp.filled-text-field.focus.active-indicator.color	md.sys.color.primary
+Text field - Filled	Focused	Active indicator	Filled text field focus active indicator thickness	md.comp.filled-text-field.focus.active-indicator.thickness	md.sys.state.focus-indicator.thickness
+Text field - Filled	Error	-	Filled text field error active indicator color	md.comp.filled-text-field.error.active-indicator.color	md.sys.color.error
+Text field - Filled	Error	-	Filled text field error label text color	md.comp.filled-text-field.error.label-text.color	md.sys.color.error
+Text field - Filled	Error	-	Filled text field error input text color	md.comp.filled-text-field.error.input-text.color	md.sys.color.on-surface
+Text field - Filled	Error	-	Filled text field error supporting text color	md.comp.filled-text-field.error.supporting-text.color	md.sys.color.error
+Text field - Filled	Error	-	Filled text field error leading icon color	md.comp.filled-text-field.error.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Error	-	Filled text field error trailing icon color	md.comp.filled-text-field.error.trailing-icon.color	md.sys.color.error
+Text field - Filled	Error	Focus	Filled text field error focus active indicator color	md.comp.filled-text-field.error.focus.active-indicator.color	md.sys.color.error
+Text field - Filled	Error	Focus	Filled text field error focus label text color	md.comp.filled-text-field.error.focus.label-text.color	md.sys.color.error
+Text field - Filled	Error	Focus	Filled text field error focus input text color	md.comp.filled-text-field.error.focus.input-text.color	md.sys.color.on-surface
+Text field - Filled	Error	Focus	Filled text field error focus supporting text color	md.comp.filled-text-field.error.focus.supporting-text.color	md.sys.color.error
+Text field - Filled	Error	Focus	Filled text field error focus leading icon color	md.comp.filled-text-field.error.focus.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Error	Focus	Filled text field error focus trailing icon color	md.comp.filled-text-field.error.focus.trailing-icon.color	md.sys.color.error
+Text field - Filled	Error	Focus	Filled text field error focus caret color	md.comp.filled-text-field.error.focus.caret.color	md.sys.color.error
+Text field - Filled	Error	Hover	Filled text field error hover active indicator color	md.comp.filled-text-field.error.hover.active-indicator.color	md.sys.color.on-error-container
+Text field - Filled	Error	Hover	Filled text field error hover label text color	md.comp.filled-text-field.error.hover.label-text.color	md.sys.color.on-error-container
+Text field - Filled	Error	Hover	Filled text field error hover input text color	md.comp.filled-text-field.error.hover.input-text.color	md.sys.color.on-surface
+Text field - Filled	Error	Hover	Filled text field error hover supporting text color	md.comp.filled-text-field.error.hover.supporting-text.color	md.sys.color.error
+Text field - Filled	Error	Hover	Filled text field error hover leading icon color	md.comp.filled-text-field.error.hover.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Filled	Error	Hover	Filled text field error hover trailing icon color	md.comp.filled-text-field.error.hover.trailing-icon.color	md.sys.color.on-error-container
+Text field - Filled	Error	Hover	Filled text field error hover state layer color	md.comp.filled-text-field.error.hover.state-layer.color	md.sys.color.on-surface
+Text field - Filled	Error	Hover	Filled text field error hover state layer opacity	md.comp.filled-text-field.error.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Text field - Outlined	Enabled	Container	Outlined text field container height	md.comp.outlined-text-field.container.height	56dp
+Text field - Outlined	Enabled	Container	Outlined text field container shape	md.comp.outlined-text-field.container.shape	md.sys.shape.corner.extra-small
+Text field - Outlined	Enabled	Outline	Outlined text field outline width	md.comp.outlined-text-field.outline.width	1dp
+Text field - Outlined	Enabled	Outline	Outlined text field outline color	md.comp.outlined-text-field.outline.color	md.sys.color.outline
+Text field - Outlined	Enabled	Label text	Outlined text field label text color	md.comp.outlined-text-field.label-text.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Label text	Outlined text field label text font	md.comp.outlined-text-field.label-text.font	md.sys.typescale.body-large.font
+Text field - Outlined	Enabled	Label text	Outlined text field label text line height	md.comp.outlined-text-field.label-text.line-height	md.sys.typescale.body-large.line-height
+Text field - Outlined	Enabled	Label text	Outlined text field label text size	md.comp.outlined-text-field.label-text.size	md.sys.typescale.body-large.size
+Text field - Outlined	Enabled	Label text	Outlined text field label text weight	md.comp.outlined-text-field.label-text.weight	md.sys.typescale.body-large.weight
+Text field - Outlined	Enabled	Label text	Outlined text field label text tracking	md.comp.outlined-text-field.label-text.tracking	md.sys.typescale.body-large.tracking
+Text field - Outlined	Enabled	Label text	Outlined text field label text type	md.comp.outlined-text-field.label-text.type	Aa
+Text field - Outlined	Enabled	Label text	Outlined text field label text populated line height	md.comp.outlined-text-field.label-text.populated.line-height	md.sys.typescale.body-small.line-height
+Text field - Outlined	Enabled	Label text	Outlined text field label text populated size	md.comp.outlined-text-field.label-text.populated.size	md.sys.typescale.body-small.size
+Text field - Outlined	Enabled	Leading icon	Outlined text field leading icon color	md.comp.outlined-text-field.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Leading icon	Outlined text field leading icon size	md.comp.outlined-text-field.leading-icon.size	24dp
+Text field - Outlined	Enabled	Trailing icon	Outlined text field trailing icon color	md.comp.outlined-text-field.trailing-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Trailing icon	Outlined text field trailing icon size	md.comp.outlined-text-field.trailing-icon.size	24dp
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text color	md.comp.outlined-text-field.supporting-text.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text font	md.comp.outlined-text-field.supporting-text.font	md.sys.typescale.body-small.font
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text line height	md.comp.outlined-text-field.supporting-text.line-height	md.sys.typescale.body-small.line-height
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text size	md.comp.outlined-text-field.supporting-text.size	md.sys.typescale.body-small.size
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text weight	md.comp.outlined-text-field.supporting-text.weight	md.sys.typescale.body-small.weight
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text tracking	md.comp.outlined-text-field.supporting-text.tracking	md.sys.typescale.body-small.tracking
+Text field - Outlined	Enabled	Supporting text	Outlined text field supporting text type	md.comp.outlined-text-field.supporting-text.type	Aa
+Text field - Outlined	Enabled	Input text	Outlined text field input text color	md.comp.outlined-text-field.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Enabled	Input text	Outlined text field input text font	md.comp.outlined-text-field.input-text.font	md.sys.typescale.body-large.font
+Text field - Outlined	Enabled	Input text	Outlined text field input text line height	md.comp.outlined-text-field.input-text.line-height	md.sys.typescale.body-large.line-height
+Text field - Outlined	Enabled	Input text	Outlined text field input text size	md.comp.outlined-text-field.input-text.size	md.sys.typescale.body-large.size
+Text field - Outlined	Enabled	Input text	Outlined text field input text weight	md.comp.outlined-text-field.input-text.weight	md.sys.typescale.body-large.weight
+Text field - Outlined	Enabled	Input text	Outlined text field input text tracking	md.comp.outlined-text-field.input-text.tracking	md.sys.typescale.body-large.tracking
+Text field - Outlined	Enabled	Input text	Outlined text field input text type	md.comp.outlined-text-field.input-text.type	Aa
+Text field - Outlined	Enabled	Input text	Outlined text field input text suffix color	md.comp.outlined-text-field.input-text.suffix.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Input text	Outlined text field input text prefix color	md.comp.outlined-text-field.input-text.prefix.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Input text	Outlined text field input text placeholder color	md.comp.outlined-text-field.input-text.placeholder.color	md.sys.color.on-surface-variant
+Text field - Outlined	Enabled	Caret	Outlined text field caret color	md.comp.outlined-text-field.caret.color	md.sys.color.primary
+Text field - Outlined	Enabled	Caret	Outlined text field error focus caret color	md.comp.outlined-text-field.error.focus.caret.color	md.sys.color.error
+Text field - Outlined	Disabled	Label text	Outlined text field disabled label text color	md.comp.outlined-text-field.disabled.label-text.color	md.sys.color.on-surface
+Text field - Outlined	Disabled	Label text	Outlined text field disabled label text opacity	md.comp.outlined-text-field.disabled.label-text.opacity	0.38
+Text field - Outlined	Disabled	Leading icon	Outlined text field disabled leading icon color	md.comp.outlined-text-field.disabled.leading-icon.color	md.sys.color.on-surface
+Text field - Outlined	Disabled	Leading icon	Outlined text field disabled leading icon opacity	md.comp.outlined-text-field.disabled.leading-icon.opacity	0.38
+Text field - Outlined	Disabled	Trailing icon	Outlined text field disabled trailing-icon color	md.comp.outlined-text-field.disabled.trailing-icon.color	md.sys.color.on-surface
+Text field - Outlined	Disabled	Trailing icon	Outlined text field disabled trailing-icon opacity	md.comp.outlined-text-field.disabled.trailing-icon.opacity	0.38
+Text field - Outlined	Disabled	Outline	Outlined text field disabled outline width	md.comp.outlined-text-field.disabled.outline.width	1dp
+Text field - Outlined	Disabled	Outline	Outlined text field disabled outline color	md.comp.outlined-text-field.disabled.outline.color	md.sys.color.on-surface
+Text field - Outlined	Disabled	Outline	Outlined text field disabled outline opacity	md.comp.outlined-text-field.disabled.outline.opacity	0.12
+Text field - Outlined	Disabled	Supporting text	Outlined text field disabled supporting text color	md.comp.outlined-text-field.disabled.supporting-text.color	md.sys.color.on-surface
+Text field - Outlined	Disabled	Supporting text	Outlined text field disabled supporting text opacity	md.comp.outlined-text-field.disabled.supporting-text.opacity	0.38
+Text field - Outlined	Disabled	Input text	Outlined text field disabled input text color	md.comp.outlined-text-field.disabled.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Disabled	Input text	Outlined text field disabled input text opacity	md.comp.outlined-text-field.disabled.input-text.opacity	0.38
+Text field - Outlined	Hovered	Label text	Outlined text field hover label text color	md.comp.outlined-text-field.hover.label-text.color	md.sys.color.on-surface
+Text field - Outlined	Hovered	Leading icon	Outlined text field hover leading icon color	md.comp.outlined-text-field.hover.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Hovered	Trailing icon	Outlined text field hover trailing icon color	md.comp.outlined-text-field.hover.trailing-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Hovered	Outline	Outlined text field hover outline width	md.comp.outlined-text-field.hover.outline.width	1dp
+Text field - Outlined	Hovered	Outline	Outlined text field hover outline color	md.comp.outlined-text-field.hover.outline.color	md.sys.color.on-surface
+Text field - Outlined	Hovered	Input text	Outlined text field hover input text color	md.comp.outlined-text-field.hover.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Hovered	Supporting text	Outlined text field hover supporting text color	md.comp.outlined-text-field.hover.supporting-text.color	md.sys.color.on-surface-variant
+Text field - Outlined	Focused	Label text	Outlined text field focus label text color	md.comp.outlined-text-field.focus.label-text.color	md.sys.color.primary
+Text field - Outlined	Focused	Leading icon	Outlined text field focus leading icon color	md.comp.outlined-text-field.focus.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Focused	Trailing icon	Outlined text field focus trailing icon color	md.comp.outlined-text-field.focus.trailing-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Focused	Outline	Outlined text field focus outline width	md.comp.outlined-text-field.focus.outline.width	3dp
+Text field - Outlined	Focused	Outline	Outlined text field focus outline color	md.comp.outlined-text-field.focus.outline.color	md.sys.color.primary
+Text field - Outlined	Focused	Input text	Outlined text field focus input text color	md.comp.outlined-text-field.focus.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Focused	Supporting text	Outlined text field focus supporting text color	md.comp.outlined-text-field.focus.supporting-text.color	md.sys.color.on-surface-variant
+Text field - Outlined	Focused	Focus indicator	Outlined text field focus indicator color	md.comp.outlined-text-field.focus.indicator.outline.color	md.sys.color.secondary
+Text field - Outlined	Focused	Focus indicator	Outlined text field focus indicator color - error	md.comp.outlined-text-field.error.focus.indicator.outline.color	md.sys.color.error
+Text field - Outlined	Focused	Focus indicator	Outlined text field focus indicator thickness	md.comp.outlined-text-field.focus.indicator.outline.thickness	md.sys.state.focus-indicator.thickness
+Text field - Outlined	Error	-	Outlined text field error outline color	md.comp.outlined-text-field.error.outline.color	md.sys.color.error
+Text field - Outlined	Error	-	Outlined text field error label text color	md.comp.outlined-text-field.error.label-text.color	md.sys.color.error
+Text field - Outlined	Error	-	Outlined text field error input text color	md.comp.outlined-text-field.error.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Error	-	Outlined text field error supporting text color	md.comp.outlined-text-field.error.supporting-text.color	md.sys.color.error
+Text field - Outlined	Error	-	Outlined text field error leading icon color	md.comp.outlined-text-field.error.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Error	-	Outlined text field error trailing icon color	md.comp.outlined-text-field.error.trailing-icon.color	md.sys.color.error
+Text field - Outlined	Error	Focus	Outlined text field error focus outline color	md.comp.outlined-text-field.error.focus.outline.color	md.sys.color.error
+Text field - Outlined	Error	Focus	Outlined text field error focus label text color	md.comp.outlined-text-field.error.focus.label-text.color	md.sys.color.error
+Text field - Outlined	Error	Focus	Outlined text field error focus input text color	md.comp.outlined-text-field.error.focus.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Error	Focus	Outlined text field error focus supporting text color	md.comp.outlined-text-field.error.focus.supporting-text.color	md.sys.color.error
+Text field - Outlined	Error	Focus	Outlined text field error focus leading icon color	md.comp.outlined-text-field.error.focus.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Error	Focus	Outlined text field error focus trailing icon color	md.comp.outlined-text-field.error.focus.trailing-icon.color	md.sys.color.error
+Text field - Outlined	Error	Hover	Outlined text field error hover outline color	md.comp.outlined-text-field.error.hover.outline.color	md.sys.color.on-error-container
+Text field - Outlined	Error	Hover	Outlined text field error hover label text color	md.comp.outlined-text-field.error.hover.label-text.color	md.sys.color.on-error-container
+Text field - Outlined	Error	Hover	Outlined text field error hover input text color	md.comp.outlined-text-field.error.hover.input-text.color	md.sys.color.on-surface
+Text field - Outlined	Error	Hover	Outlined text field error hover supporting text color	md.comp.outlined-text-field.error.hover.supporting-text.color	md.sys.color.error
+Text field - Outlined	Error	Hover	Outlined text field error hover leading icon color	md.comp.outlined-text-field.error.hover.leading-icon.color	md.sys.color.on-surface-variant
+Text field - Outlined	Error	Hover	Outlined text field error hover trailing icon color	md.comp.outlined-text-field.error.hover.trailing-icon.color	md.sys.color.on-error-container

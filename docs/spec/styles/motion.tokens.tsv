@@ -1,0 +1,94 @@
+Motion	Spring	-	Motion spring fast spatial damping	md.sys.motion.spring.fast.spatial.damping	0.9
+Motion	Spring	-	Motion spring fast spatial stiffness	md.sys.motion.spring.fast.spatial.stiffness	1400
+Motion	Spring	-	Motion spring fast effects damping	md.sys.motion.spring.fast.effects.damping	1
+Motion	Spring	-	Motion spring fast effects stiffness	md.sys.motion.spring.fast.effects.stiffness	3800
+Motion	Spring	-	Motion spring default spatial damping	md.sys.motion.spring.default.spatial.damping	0.9
+Motion	Spring	-	Motion spring default spatial stiffness	md.sys.motion.spring.default.spatial.stiffness	700
+Motion	Spring	-	Motion spring default effects damping	md.sys.motion.spring.default.effects.damping	1
+Motion	Spring	-	Motion spring default effects stiffness	md.sys.motion.spring.default.effects.stiffness	1600
+Motion	Spring	-	Motion spring slow spatial damping	md.sys.motion.spring.slow.spatial.damping	0.9
+Motion	Spring	-	Motion spring slow spatial stiffness	md.sys.motion.spring.slow.spatial.stiffness	300
+Motion	Spring	-	Motion spring slow effects damping	md.sys.motion.spring.slow.effects.damping	1
+Motion	Spring	-	Motion spring slow effects stiffness	md.sys.motion.spring.slow.effects.stiffness	800
+Motion	Easing	-	Emphasized	md.sys.motion.easing.emphasized	M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1
+Motion	Easing	-	Emphasized accelerate	md.sys.motion.easing.emphasized.accelerate	.3, 0, .8, .15
+Motion	Easing	-	Emphasized decelerate	md.sys.motion.easing.emphasized.decelerate	.05, .7, .1, 1
+Motion	Easing	-	Standard	md.sys.motion.easing.standard	.2, 0, 0, 1
+Motion	Easing	-	Standard accelerate	md.sys.motion.easing.standard.accelerate	.3, 0, 1, 1
+Motion	Easing	-	Standard decelerate	md.sys.motion.easing.standard.decelerate	0, 0, 0, 1
+Motion	Easing	-	Legacy	md.sys.motion.easing.legacy	.4, 0, .2, 1
+Motion	Easing	-	Legacy accelerate	md.sys.motion.easing.legacy.accelerate	.4, 0, 1, 1
+Motion	Easing	-	Legacy decelerate	md.sys.motion.easing.legacy.decelerate	0, 0, .2, 1
+Motion	Easing	-	Linear	md.sys.motion.easing.linear	0, 0, 1, 1
+Motion	Duration	-	Short 1	md.sys.motion.duration.short1	50
+Motion	Duration	-	Short 2	md.sys.motion.duration.short2	100
+Motion	Duration	-	Short 3	md.sys.motion.duration.short3	150
+Motion	Duration	-	Short 4	md.sys.motion.duration.short4	200
+Motion	Duration	-	Medium 1	md.sys.motion.duration.medium1	250
+Motion	Duration	-	Medium 2	md.sys.motion.duration.medium2	300
+Motion	Duration	-	Medium 3	md.sys.motion.duration.medium3	350
+Motion	Duration	-	Medium 4	md.sys.motion.duration.medium4	400
+Motion	Duration	-	Long 1	md.sys.motion.duration.long1	450
+Motion	Duration	-	Long 2	md.sys.motion.duration.long2	500
+Motion	Duration	-	Long 3	md.sys.motion.duration.long3	550
+Motion	Duration	-	Long 4	md.sys.motion.duration.long4	600
+Motion	Duration	-	Extra long 1	md.sys.motion.duration.extra-long1	700
+Motion	Duration	-	Extra long 2	md.sys.motion.duration.extra-long2	800
+Motion	Duration	-	Extra long 3	md.sys.motion.duration.extra-long3	900
+Motion	Duration	-	Extra long 4	md.sys.motion.duration.extra-long4	1000
+Motion	Style	-	Motion path	md.sys.motion.path	Linear
+Motion	Spring	-	Motion spring fast spatial damping	md.sys.motion.spring.fast.spatial.damping	0.9
+Motion	Spring	-	Motion spring fast spatial stiffness	md.sys.motion.spring.fast.spatial.stiffness	1400
+Motion	Spring	-	Motion spring fast effects damping	md.sys.motion.spring.fast.effects.damping	1
+Motion	Spring	-	Motion spring fast effects stiffness	md.sys.motion.spring.fast.effects.stiffness	3800
+Motion	Spring	-	Motion spring default spatial damping	md.sys.motion.spring.default.spatial.damping	0.9
+Motion	Spring	-	Motion spring default spatial stiffness	md.sys.motion.spring.default.spatial.stiffness	700
+Motion	Spring	-	Motion spring default effects damping	md.sys.motion.spring.default.effects.damping	1
+Motion	Spring	-	Motion spring default effects stiffness	md.sys.motion.spring.default.effects.stiffness	1600
+Motion	Spring	-	Motion spring slow spatial damping	md.sys.motion.spring.slow.spatial.damping	0.9
+Motion	Spring	-	Motion spring slow spatial stiffness	md.sys.motion.spring.slow.spatial.stiffness	300
+Motion	Spring	-	Motion spring slow effects damping	md.sys.motion.spring.slow.effects.damping	1
+Motion	Spring	-	Motion spring slow effects stiffness	md.sys.motion.spring.slow.effects.stiffness	800
+Motion	Easing	-	Emphasized	md.sys.motion.easing.emphasized	M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1
+Motion	Easing	-	Emphasized accelerate	md.sys.motion.easing.emphasized.accelerate	.3, 0, .8, .15
+Motion	Easing	-	Emphasized decelerate	md.sys.motion.easing.emphasized.decelerate	.05, .7, .1, 1
+Motion	Easing	-	Standard	md.sys.motion.easing.standard	.2, 0, 0, 1
+Motion	Easing	-	Standard accelerate	md.sys.motion.easing.standard.accelerate	.3, 0, 1, 1
+Motion	Easing	-	Standard decelerate	md.sys.motion.easing.standard.decelerate	0, 0, 0, 1
+Motion	Easing	-	Legacy	md.sys.motion.easing.legacy	.4, 0, .2, 1
+Motion	Easing	-	Legacy accelerate	md.sys.motion.easing.legacy.accelerate	.4, 0, 1, 1
+Motion	Easing	-	Legacy decelerate	md.sys.motion.easing.legacy.decelerate	0, 0, .2, 1
+Motion	Easing	-	Linear	md.sys.motion.easing.linear	0, 0, 1, 1
+Motion	Duration	-	Short 1	md.sys.motion.duration.short1	50
+Motion	Duration	-	Short 2	md.sys.motion.duration.short2	100
+Motion	Duration	-	Short 3	md.sys.motion.duration.short3	150
+Motion	Duration	-	Short 4	md.sys.motion.duration.short4	200
+Motion	Duration	-	Medium 1	md.sys.motion.duration.medium1	250
+Motion	Duration	-	Medium 2	md.sys.motion.duration.medium2	300
+Motion	Duration	-	Medium 3	md.sys.motion.duration.medium3	350
+Motion	Duration	-	Medium 4	md.sys.motion.duration.medium4	400
+Motion	Duration	-	Long 1	md.sys.motion.duration.long1	450
+Motion	Duration	-	Long 2	md.sys.motion.duration.long2	500
+Motion	Duration	-	Long 3	md.sys.motion.duration.long3	550
+Motion	Duration	-	Long 4	md.sys.motion.duration.long4	600
+Motion	Duration	-	Extra long 1	md.sys.motion.duration.extra-long1	700
+Motion	Duration	-	Extra long 2	md.sys.motion.duration.extra-long2	800
+Motion	Duration	-	Extra long 3	md.sys.motion.duration.extra-long3	900
+Motion	Duration	-	Extra long 4	md.sys.motion.duration.extra-long4	1000
+Motion	Style	-	Motion path	md.sys.motion.path	Linear
+-	-	-		md.sys.motion.duration.short1	50ms
+-	-	-		md.sys.motion.duration.short2	100ms
+-	-	-		md.sys.motion.duration.short3	150ms
+-	-	-		md.sys.motion.duration.short4	200ms
+-	-	-		md.sys.motion.duration.medium1	250ms
+-	-	-		md.sys.motion.duration.medium2	300ms
+-	-	-		md.sys.motion.duration.medium3	350ms
+-	-	-		md.sys.motion.duration.medium4	400ms
+-	-	-		md.sys.motion.duration.long1	450ms
+-	-	-		md.sys.motion.duration.long2	500ms
+-	-	-		md.sys.motion.duration.long3	550ms
+-	-	-		md.sys.motion.duration.long4	600ms
+-	-	-		md.sys.motion.duration.extra-long1	700ms
+-	-	-		md.sys.motion.duration.extra-long2	800ms
+-	-	-		md.sys.motion.duration.extra-long3	900ms
+-	-	-		md.sys.motion.duration.extra-long4	1000ms

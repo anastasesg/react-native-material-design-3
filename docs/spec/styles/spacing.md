@@ -229,5 +229,5 @@ Apply this method if you need a single core component to look distinct depending
 
 ## Tokens
 
-Moved to `spacing.tokens.json`. Query it with `bash scripts/spec.sh tokens spacing`.
+Moved to `spacing.tokens.json`. The current rows are in `spacing.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens spacing`.
 

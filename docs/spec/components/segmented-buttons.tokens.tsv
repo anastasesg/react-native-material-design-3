@@ -1,0 +1,46 @@
+Segmented button - Outlined	Enabled	Container	Outlined segmented button outline color	md.comp.outlined-segmented-button.outline.color	md.sys.color.outline
+Segmented button - Outlined	Enabled	Container	Outlined segmented button outline width	md.comp.outlined-segmented-button.outline.width	1dp
+Segmented button - Outlined	Enabled	Container	Outlined segmented button container height	md.comp.outlined-segmented-button.container.height	40dp
+Segmented button - Outlined	Enabled	Container	Outlined segmented button selected container color	md.comp.outlined-segmented-button.selected.container.color	md.sys.color.secondary-container
+Segmented button - Outlined	Enabled	Container	Outlined segmented button shape	md.comp.outlined-segmented-button.shape	md.sys.shape.corner.full
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button unselected label text color	md.comp.outlined-segmented-button.unselected.label-text.color	md.sys.color.on-surface
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button selected label text color	md.comp.outlined-segmented-button.selected.label-text.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button label text font	md.comp.outlined-segmented-button.label-text.font	md.sys.typescale.label-large.font
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button label text line height	md.comp.outlined-segmented-button.label-text.line-height	md.sys.typescale.label-large.line-height
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button label text size	md.comp.outlined-segmented-button.label-text.size	md.sys.typescale.label-large.size
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button label text tracking	md.comp.outlined-segmented-button.label-text.tracking	md.sys.typescale.label-large.tracking
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button label text weight	md.comp.outlined-segmented-button.label-text.weight	md.sys.typescale.label-large.weight
+Segmented button - Outlined	Enabled	Label text	Outlined segmented button label text type	md.comp.outlined-segmented-button.label-text.type	Aa
+Segmented button - Outlined	Enabled	Icon	Outlined segmented button unselected icon color	md.comp.outlined-segmented-button.unselected.with-icon.icon.color	md.sys.color.on-surface
+Segmented button - Outlined	Enabled	Icon	Outlined segmented button selected icon color	md.comp.outlined-segmented-button.selected.with-icon.icon.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Enabled	Icon	Outlined segmented button icon size	md.comp.outlined-segmented-button.with-icon.icon.size	18dp
+Segmented button - Outlined	Disabled	Container	Outlined segmented button disabled outline color	md.comp.outlined-segmented-button.disabled.outline.color	md.sys.color.on-surface
+Segmented button - Outlined	Disabled	Container	Outlined segmented button disabled outline opacity	md.comp.outlined-segmented-button.disabled.outline.opacity	0.12
+Segmented button - Outlined	Disabled	Label text	Outlined segmented button disabled label text color	md.comp.outlined-segmented-button.disabled.label-text.color	md.sys.color.on-surface
+Segmented button - Outlined	Disabled	Label text	Outlined segmented button disabled label text opacity	md.comp.outlined-segmented-button.disabled.label-text.opacity	0.38
+Segmented button - Outlined	Disabled	Icon	Outlined segmented button disabled icon color	md.comp.outlined-segmented-button.disabled.icon.color	md.sys.color.on-surface
+Segmented button - Outlined	Disabled	Icon	Outlined segmented button disabled icon opacity	md.comp.outlined-segmented-button.disabled.icon.opacity	0.38
+Segmented button - Outlined	Hovered	Label text	Outlined segmented button unselected hover label text color	md.comp.outlined-segmented-button.unselected.hover.label-text.color	md.sys.color.on-surface
+Segmented button - Outlined	Hovered	Label text	Outlined segmented button selected hover label text color	md.comp.outlined-segmented-button.selected.hover.label-text.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Hovered	State layer	Outlined segmented button unselected hover state layer color	md.comp.outlined-segmented-button.unselected.hover.state-layer.color	md.sys.color.on-surface
+Segmented button - Outlined	Hovered	State layer	Outlined segmented button selected hover state layer color	md.comp.outlined-segmented-button.selected.hover.state-layer.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Hovered	State layer	Outlined segmented button hover state layer opacity	md.comp.outlined-segmented-button.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Segmented button - Outlined	Hovered	Icon	Outlined segmented button unselected hover icon color	md.comp.outlined-segmented-button.unselected.hover.icon.color	md.sys.color.on-surface
+Segmented button - Outlined	Hovered	Icon	Outlined segmented button selected hover icon color	md.comp.outlined-segmented-button.selected.hover.icon.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Focused	Focus indicator	Outlined segmented button focus indicator color	md.comp.outlined-segmented-button.focus.indicator.color	md.sys.color.secondary
+Segmented button - Outlined	Focused	Focus indicator	Outlined segmented button focus indicator thickness	md.comp.outlined-segmented-button.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Segmented button - Outlined	Focused	Focus indicator	Outlined segmented button focus indicator offset	md.comp.outlined-segmented-button.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Segmented button - Outlined	Focused	Label text	Outlined segmented button unselected focus label text color	md.comp.outlined-segmented-button.unselected.focus.label-text.color	md.sys.color.on-surface
+Segmented button - Outlined	Focused	Label text	Outlined segmented button selected focus label text color	md.comp.outlined-segmented-button.selected.focus.label-text.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Focused	State layer	Outlined segmented button unselected focus state layer color	md.comp.outlined-segmented-button.unselected.focus.state-layer.color	md.sys.color.on-surface
+Segmented button - Outlined	Focused	State layer	Outlined segmented button selected focus state layer color	md.comp.outlined-segmented-button.selected.focus.state-layer.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Focused	State layer	Outlined segmented button focus state layer opacity	md.comp.outlined-segmented-button.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Segmented button - Outlined	Focused	Icon	Outlined segmented button unselected focus icon color	md.comp.outlined-segmented-button.unselected.focus.icon.color	md.sys.color.on-surface
+Segmented button - Outlined	Focused	Icon	Outlined segmented button selected focus icon color	md.comp.outlined-segmented-button.selected.focus.icon.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Pressed (ripple)	Label text	Outlined segmented button unselected pressed label text color	md.comp.outlined-segmented-button.unselected.pressed.label-text.color	md.sys.color.on-surface
+Segmented button - Outlined	Pressed (ripple)	Label text	Outlined segmented button selected pressed label text color	md.comp.outlined-segmented-button.selected.pressed.label-text.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Pressed (ripple)	State layer	Outlined segmented button unselected pressed state layer color	md.comp.outlined-segmented-button.unselected.pressed.state-layer.color	md.sys.color.on-surface
+Segmented button - Outlined	Pressed (ripple)	State layer	Outlined segmented button selected pressed state layer color	md.comp.outlined-segmented-button.selected.pressed.state-layer.color	md.sys.color.on-secondary-container
+Segmented button - Outlined	Pressed (ripple)	State layer	Outlined segmented button pressed state layer opacity	md.comp.outlined-segmented-button.pressed.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Segmented button - Outlined	Pressed (ripple)	Icon	Outlined segmented button unselected pressed icon color	md.comp.outlined-segmented-button.unselected.pressed.icon.color	md.sys.color.on-surface
+Segmented button - Outlined	Pressed (ripple)	Icon	Outlined segmented button selected pressed icon color	md.comp.outlined-segmented-button.selected.pressed.icon.color	md.sys.color.on-secondary-container

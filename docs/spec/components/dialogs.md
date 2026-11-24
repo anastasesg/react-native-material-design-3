@@ -336,7 +336,7 @@ Backgrounds and other external components do not scroll along with Dialogs.
 
 ## Tokens
 
-Moved to `dialogs.tokens.json`. Query it with `bash scripts/spec.sh tokens dialogs`.
+Moved to `dialogs.tokens.json`. The current rows are in `dialogs.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens dialogs`.
 
 ## Basic dialogs
 

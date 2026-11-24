@@ -1,0 +1,509 @@
+Type scale	Display styles	Display Large	Display Large	md.sys.typescale.display-large	md.sys.typescale.display-large.font
+Type scale	Display styles	Display Large	Display Large font name	md.sys.typescale.display-large.font	md.ref.typeface.brand
+Type scale	Display styles	Display Large	Display Large font weight	md.sys.typescale.display-large.weight	md.ref.typeface.weight-regular
+Type scale	Display styles	Display Large	Display Large font size	md.sys.typescale.display-large.size	57pt
+Type scale	Display styles	Display Large	Display Large font tracking	md.sys.typescale.display-large.tracking	-0.25pt
+Type scale	Display styles	Display Large	Display Large line height	md.sys.typescale.display-large.line-height	64pt
+Type scale	Display styles	Display Large	Display Large wght	md.sys.typescale.display-large.wght	wght 400
+Type scale	Display styles	Display Large	Display Large grad	md.sys.typescale.display-large.grad	GRAD
+Type scale	Display styles	Display Large	Display Large wdth	md.sys.typescale.display-large.wdth	wdth 100
+Type scale	Display styles	Display Large	Display Large rond	md.sys.typescale.display-large.rond	ROND
+Type scale	Display styles	Display Large	Display Large opsz	md.sys.typescale.display-large.opsz	opsz 57
+Type scale	Display styles	Display Large	Display Large crsv	md.sys.typescale.display-large.crsv	CRSV
+Type scale	Display styles	Display Large	Display Large slnt	md.sys.typescale.display-large.slnt	slnt
+Type scale	Display styles	Display Large	Display Large fill	md.sys.typescale.display-large.fill	FILL
+Type scale	Display styles	Display Large	Display Large hexp	md.sys.typescale.display-large.hexp	HEXP
+Type scale	Display styles	Display Medium	Display Medium	md.sys.typescale.display-medium	md.sys.typescale.display-medium.font
+Type scale	Display styles	Display Medium	Display Medium font name	md.sys.typescale.display-medium.font	md.ref.typeface.brand
+Type scale	Display styles	Display Medium	Display Medium font weight	md.sys.typescale.display-medium.weight	md.ref.typeface.weight-regular
+Type scale	Display styles	Display Medium	Display Medium font size	md.sys.typescale.display-medium.size	45pt
+Type scale	Display styles	Display Medium	Display Medium font tracking	md.sys.typescale.display-medium.tracking	0pt
+Type scale	Display styles	Display Medium	Display Medium line height	md.sys.typescale.display-medium.line-height	52pt
+Type scale	Display styles	Display Medium	Display Medium wght	md.sys.typescale.display-medium.wght	wght 400
+Type scale	Display styles	Display Medium	Display Medium grad	md.sys.typescale.display-medium.grad	GRAD
+Type scale	Display styles	Display Medium	Display Medium wdth	md.sys.typescale.display-medium.wdth	wdth 100
+Type scale	Display styles	Display Medium	Display Medium rond	md.sys.typescale.display-medium.rond	ROND
+Type scale	Display styles	Display Medium	Display Medium opsz	md.sys.typescale.display-medium.opsz	opsz 45
+Type scale	Display styles	Display Medium	Display Medium crsv	md.sys.typescale.display-medium.crsv	CRSV
+Type scale	Display styles	Display Medium	Display Medium slnt	md.sys.typescale.display-medium.slnt	slnt
+Type scale	Display styles	Display Medium	Display Medium fill	md.sys.typescale.display-medium.fill	FILL
+Type scale	Display styles	Display Medium	Display Medium hexp	md.sys.typescale.display-medium.hexp	HEXP
+Type scale	Display styles	Display Small	Display Small	md.sys.typescale.display-small	md.sys.typescale.display-small.font
+Type scale	Display styles	Display Small	Display Small font name	md.sys.typescale.display-small.font	md.ref.typeface.brand
+Type scale	Display styles	Display Small	Display Small font weight	md.sys.typescale.display-small.weight	md.ref.typeface.weight-regular
+Type scale	Display styles	Display Small	Display Small font size	md.sys.typescale.display-small.size	36pt
+Type scale	Display styles	Display Small	Display Small font tracking	md.sys.typescale.display-small.tracking	0pt
+Type scale	Display styles	Display Small	Display Small line height	md.sys.typescale.display-small.line-height	44pt
+Type scale	Display styles	Display Small	Display Small wght	md.sys.typescale.display-small.wght	wght 400
+Type scale	Display styles	Display Small	Display Small grad	md.sys.typescale.display-small.grad	GRAD
+Type scale	Display styles	Display Small	Display Small wdth	md.sys.typescale.display-small.wdth	wdth 100
+Type scale	Display styles	Display Small	Display Small rond	md.sys.typescale.display-small.rond	ROND
+Type scale	Display styles	Display Small	Display Small opsz	md.sys.typescale.display-small.opsz	opsz 36
+Type scale	Display styles	Display Small	Display Small crsv	md.sys.typescale.display-small.crsv	CRSV
+Type scale	Display styles	Display Small	Display Small slnt	md.sys.typescale.display-small.slnt	slnt
+Type scale	Display styles	Display Small	Display Small fill	md.sys.typescale.display-small.fill	FILL
+Type scale	Display styles	Display Small	Display Small hexp	md.sys.typescale.display-small.hexp	HEXP
+Type scale	Headline styles	Headline Large	Headline Large	md.sys.typescale.headline-large	md.sys.typescale.headline-large.font
+Type scale	Headline styles	Headline Large	Headline Large font name	md.sys.typescale.headline-large.font	md.ref.typeface.brand
+Type scale	Headline styles	Headline Large	Headline Large font weight	md.sys.typescale.headline-large.weight	md.ref.typeface.weight-regular
+Type scale	Headline styles	Headline Large	Headline Large font size	md.sys.typescale.headline-large.size	32pt
+Type scale	Headline styles	Headline Large	Headline Large font tracking	md.sys.typescale.headline-large.tracking	0pt
+Type scale	Headline styles	Headline Large	Headline Large line height	md.sys.typescale.headline-large.line-height	40pt
+Type scale	Headline styles	Headline Large	Headline Large wght	md.sys.typescale.headline-large.wght	wght 400
+Type scale	Headline styles	Headline Large	Headline Large grad	md.sys.typescale.headline-large.grad	GRAD
+Type scale	Headline styles	Headline Large	Headline Large wdth	md.sys.typescale.headline-large.wdth	wdth 100
+Type scale	Headline styles	Headline Large	Headline Large rond	md.sys.typescale.headline-large.rond	ROND
+Type scale	Headline styles	Headline Large	Headline Large opsz	md.sys.typescale.headline-large.opsz	opsz 32
+Type scale	Headline styles	Headline Large	Headline Large crsv	md.sys.typescale.headline-large.crsv	CRSV
+Type scale	Headline styles	Headline Large	Headline Large slnt	md.sys.typescale.headline-large.slnt	slnt
+Type scale	Headline styles	Headline Large	Headline Large fill	md.sys.typescale.headline-large.fill	FILL
+Type scale	Headline styles	Headline Large	Headline Large hexp	md.sys.typescale.headline-large.hexp	HEXP
+Type scale	Headline styles	Headline Medium	Headline Medium	md.sys.typescale.headline-medium	md.sys.typescale.headline-medium.font
+Type scale	Headline styles	Headline Medium	Headline Medium font name	md.sys.typescale.headline-medium.font	md.ref.typeface.brand
+Type scale	Headline styles	Headline Medium	Headline Medium font weight	md.sys.typescale.headline-medium.weight	md.ref.typeface.weight-regular
+Type scale	Headline styles	Headline Medium	Headline Medium font size	md.sys.typescale.headline-medium.size	28pt
+Type scale	Headline styles	Headline Medium	Headline Medium font tracking	md.sys.typescale.headline-medium.tracking	0pt
+Type scale	Headline styles	Headline Medium	Headline Medium line height	md.sys.typescale.headline-medium.line-height	36pt
+Type scale	Headline styles	Headline Medium	Headline Medium wght	md.sys.typescale.headline-medium.wght	wght 400
+Type scale	Headline styles	Headline Medium	Headline Medium grad	md.sys.typescale.headline-medium.grad	GRAD
+Type scale	Headline styles	Headline Medium	Headline Medium wdth	md.sys.typescale.headline-medium.wdth	wdth 100
+Type scale	Headline styles	Headline Medium	Headline Medium rond	md.sys.typescale.headline-medium.rond	ROND
+Type scale	Headline styles	Headline Medium	Headline Medium opsz	md.sys.typescale.headline-medium.opsz	opsz 28
+Type scale	Headline styles	Headline Medium	Headline Medium crsv	md.sys.typescale.headline-medium.crsv	CRSV
+Type scale	Headline styles	Headline Medium	Headline Medium slnt	md.sys.typescale.headline-medium.slnt	slnt
+Type scale	Headline styles	Headline Medium	Headline Medium fill	md.sys.typescale.headline-medium.fill	FILL
+Type scale	Headline styles	Headline Medium	Headline Medium hexp	md.sys.typescale.headline-medium.hexp	HEXP
+Type scale	Headline styles	Headline Small	Headline Small	md.sys.typescale.headline-small	md.sys.typescale.headline-small.font
+Type scale	Headline styles	Headline Small	Headline Small font name	md.sys.typescale.headline-small.font	md.ref.typeface.brand
+Type scale	Headline styles	Headline Small	Headline Small font weight	md.sys.typescale.headline-small.weight	md.ref.typeface.weight-regular
+Type scale	Headline styles	Headline Small	Headline Small font size	md.sys.typescale.headline-small.size	24pt
+Type scale	Headline styles	Headline Small	Headline Small font tracking	md.sys.typescale.headline-small.tracking	0pt
+Type scale	Headline styles	Headline Small	Headline Small line height	md.sys.typescale.headline-small.line-height	32pt
+Type scale	Headline styles	Headline Small	Headline Small wght	md.sys.typescale.headline-small.wght	wght 400
+Type scale	Headline styles	Headline Small	Headline Small grad	md.sys.typescale.headline-small.grad	GRAD
+Type scale	Headline styles	Headline Small	Headline Small wdth	md.sys.typescale.headline-small.wdth	wdth 100
+Type scale	Headline styles	Headline Small	Headline Small rond	md.sys.typescale.headline-small.rond	ROND
+Type scale	Headline styles	Headline Small	Headline Small opsz	md.sys.typescale.headline-small.opsz	opsz 24
+Type scale	Headline styles	Headline Small	Headline Small crsv	md.sys.typescale.headline-small.crsv	CRSV
+Type scale	Headline styles	Headline Small	Headline Small slnt	md.sys.typescale.headline-small.slnt	slnt
+Type scale	Headline styles	Headline Small	Headline Small fill	md.sys.typescale.headline-small.fill	FILL
+Type scale	Headline styles	Headline Small	Headline Small hexp	md.sys.typescale.headline-small.hexp	HEXP
+Type scale	Title styles	Title Large	Title Large	md.sys.typescale.title-large	md.sys.typescale.title-large.font
+Type scale	Title styles	Title Large	Title Large font name	md.sys.typescale.title-large.font	md.ref.typeface.brand
+Type scale	Title styles	Title Large	Title Large font weight	md.sys.typescale.title-large.weight	md.ref.typeface.weight-regular
+Type scale	Title styles	Title Large	Title Large font size	md.sys.typescale.title-large.size	22pt
+Type scale	Title styles	Title Large	Title Large font tracking	md.sys.typescale.title-large.tracking	0pt
+Type scale	Title styles	Title Large	Title Large line height	md.sys.typescale.title-large.line-height	28pt
+Type scale	Title styles	Title Large	Title Large wght	md.sys.typescale.title-large.wght	wght 400
+Type scale	Title styles	Title Large	Title Large grad	md.sys.typescale.title-large.grad	GRAD
+Type scale	Title styles	Title Large	Title Large wdth	md.sys.typescale.title-large.wdth	wdth 100
+Type scale	Title styles	Title Large	Title Large rond	md.sys.typescale.title-large.rond	ROND
+Type scale	Title styles	Title Large	Title Large opsz	md.sys.typescale.title-large.opsz	opsz 22
+Type scale	Title styles	Title Large	Title Large crsv	md.sys.typescale.title-large.crsv	CRSV
+Type scale	Title styles	Title Large	Title Large slnt	md.sys.typescale.title-large.slnt	slnt
+Type scale	Title styles	Title Large	Title Large fill	md.sys.typescale.title-large.fill	FILL
+Type scale	Title styles	Title Large	Title Large hexp	md.sys.typescale.title-large.hexp	HEXP
+Type scale	Title styles	Title Medium	Title Medium	md.sys.typescale.title-medium	md.sys.typescale.title-medium.font
+Type scale	Title styles	Title Medium	Title Medium font name	md.sys.typescale.title-medium.font	md.ref.typeface.plain
+Type scale	Title styles	Title Medium	Title Medium font weight	md.sys.typescale.title-medium.weight	md.ref.typeface.weight-medium
+Type scale	Title styles	Title Medium	Title Medium font size	md.sys.typescale.title-medium.size	16pt
+Type scale	Title styles	Title Medium	Title Medium font tracking	md.sys.typescale.title-medium.tracking	0.15pt
+Type scale	Title styles	Title Medium	Title Medium line height	md.sys.typescale.title-medium.line-height	24pt
+Type scale	Title styles	Title Medium	Title Medium wght	md.sys.typescale.title-medium.wght	wght 500
+Type scale	Title styles	Title Medium	Title Medium grad	md.sys.typescale.title-medium.grad	GRAD
+Type scale	Title styles	Title Medium	Title Medium wdth	md.sys.typescale.title-medium.wdth	wdth 100
+Type scale	Title styles	Title Medium	Title Medium rond	md.sys.typescale.title-medium.rond	ROND
+Type scale	Title styles	Title Medium	Title Medium opsz	md.sys.typescale.title-medium.opsz	opsz 16
+Type scale	Title styles	Title Medium	Title Medium crsv	md.sys.typescale.title-medium.crsv	CRSV
+Type scale	Title styles	Title Medium	Title Medium slnt	md.sys.typescale.title-medium.slnt	slnt
+Type scale	Title styles	Title Medium	Title Medium fill	md.sys.typescale.title-medium.fill	FILL
+Type scale	Title styles	Title Medium	Title Medium hexp	md.sys.typescale.title-medium.hexp	HEXP
+Type scale	Title styles	Title Small	Title Small	md.sys.typescale.title-small	md.sys.typescale.title-small.font
+Type scale	Title styles	Title Small	Title Small font name	md.sys.typescale.title-small.font	md.ref.typeface.plain
+Type scale	Title styles	Title Small	Title Small font weight	md.sys.typescale.title-small.weight	md.ref.typeface.weight-medium
+Type scale	Title styles	Title Small	Title Small font size	md.sys.typescale.title-small.size	14pt
+Type scale	Title styles	Title Small	Title Small font tracking	md.sys.typescale.title-small.tracking	0.1pt
+Type scale	Title styles	Title Small	Title Small line height	md.sys.typescale.title-small.line-height	20pt
+Type scale	Title styles	Title Small	Title Small wght	md.sys.typescale.title-small.wght	wght 500
+Type scale	Title styles	Title Small	Title Small grad	md.sys.typescale.title-small.grad	GRAD
+Type scale	Title styles	Title Small	Title Small wdth	md.sys.typescale.title-small.wdth	wdth 100
+Type scale	Title styles	Title Small	Title Small rond	md.sys.typescale.title-small.rond	ROND
+Type scale	Title styles	Title Small	Title Small opsz	md.sys.typescale.title-small.opsz	opsz 14
+Type scale	Title styles	Title Small	Title Small crsv	md.sys.typescale.title-small.crsv	CRSV
+Type scale	Title styles	Title Small	Title Small slnt	md.sys.typescale.title-small.slnt	slnt
+Type scale	Title styles	Title Small	Title Small fill	md.sys.typescale.title-small.fill	FILL
+Type scale	Title styles	Title Small	Title Small hexp	md.sys.typescale.title-small.hexp	HEXP
+Type scale	Body styles	Body Large	Body Large	md.sys.typescale.body-large	md.sys.typescale.body-large.font
+Type scale	Body styles	Body Large	Body Large font name	md.sys.typescale.body-large.font	md.ref.typeface.plain
+Type scale	Body styles	Body Large	Body Large font weight	md.sys.typescale.body-large.weight	md.ref.typeface.weight-regular
+Type scale	Body styles	Body Large	Body Large font size	md.sys.typescale.body-large.size	16pt
+Type scale	Body styles	Body Large	Body Large font tracking	md.sys.typescale.body-large.tracking	0.5pt
+Type scale	Body styles	Body Large	Body Large line height	md.sys.typescale.body-large.line-height	24pt
+Type scale	Body styles	Body Large	Body Large wght	md.sys.typescale.body-large.wght	wght 400
+Type scale	Body styles	Body Large	Body Large grad	md.sys.typescale.body-large.grad	GRAD
+Type scale	Body styles	Body Large	Body Large wdth	md.sys.typescale.body-large.wdth	wdth 100
+Type scale	Body styles	Body Large	Body Large rond	md.sys.typescale.body-large.rond	ROND
+Type scale	Body styles	Body Large	Body Large opsz	md.sys.typescale.body-large.opsz	opsz 16
+Type scale	Body styles	Body Large	Body Large crsv	md.sys.typescale.body-large.crsv	CRSV
+Type scale	Body styles	Body Large	Body Large slnt	md.sys.typescale.body-large.slnt	slnt
+Type scale	Body styles	Body Large	Body Large fill	md.sys.typescale.body-large.fill	FILL
+Type scale	Body styles	Body Large	Body Large hexp	md.sys.typescale.body-large.hexp	HEXP
+Type scale	Body styles	Body Medium	Body Medium	md.sys.typescale.body-medium	md.sys.typescale.body-medium.font
+Type scale	Body styles	Body Medium	Body Medium font name	md.sys.typescale.body-medium.font	md.ref.typeface.plain
+Type scale	Body styles	Body Medium	Body Medium font weight	md.sys.typescale.body-medium.weight	md.ref.typeface.weight-regular
+Type scale	Body styles	Body Medium	Body Medium font size	md.sys.typescale.body-medium.size	14pt
+Type scale	Body styles	Body Medium	Body Medium font tracking	md.sys.typescale.body-medium.tracking	0.25pt
+Type scale	Body styles	Body Medium	Body Medium line height	md.sys.typescale.body-medium.line-height	20pt
+Type scale	Body styles	Body Medium	Body Medium wght	md.sys.typescale.body-medium.wght	wght 400
+Type scale	Body styles	Body Medium	Body Medium grad	md.sys.typescale.body-medium.grad	GRAD
+Type scale	Body styles	Body Medium	Body Medium wdth	md.sys.typescale.body-medium.wdth	wdth 100
+Type scale	Body styles	Body Medium	Body Medium rond	md.sys.typescale.body-medium.rond	ROND
+Type scale	Body styles	Body Medium	Body Medium opsz	md.sys.typescale.body-medium.opsz	opsz 14
+Type scale	Body styles	Body Medium	Body Medium crsv	md.sys.typescale.body-medium.crsv	CRSV
+Type scale	Body styles	Body Medium	Body Medium slnt	md.sys.typescale.body-medium.slnt	slnt
+Type scale	Body styles	Body Medium	Body Medium fill	md.sys.typescale.body-medium.fill	FILL
+Type scale	Body styles	Body Medium	Body Medium hexp	md.sys.typescale.body-medium.hexp	HEXP
+Type scale	Body styles	Body Small	Body Small	md.sys.typescale.body-small	md.sys.typescale.body-small.font
+Type scale	Body styles	Body Small	Body Small font name	md.sys.typescale.body-small.font	md.ref.typeface.plain
+Type scale	Body styles	Body Small	Body Small font weight	md.sys.typescale.body-small.weight	md.ref.typeface.weight-regular
+Type scale	Body styles	Body Small	Body Small font size	md.sys.typescale.body-small.size	12pt
+Type scale	Body styles	Body Small	Body Small font tracking	md.sys.typescale.body-small.tracking	0.4pt
+Type scale	Body styles	Body Small	Body Small line height	md.sys.typescale.body-small.line-height	16pt
+Type scale	Body styles	Body Small	Body Small wght	md.sys.typescale.body-small.wght	wght 400
+Type scale	Body styles	Body Small	Body Small grad	md.sys.typescale.body-small.grad	GRAD
+Type scale	Body styles	Body Small	Body Small wdth	md.sys.typescale.body-small.wdth	wdth 100
+Type scale	Body styles	Body Small	Body Small rond	md.sys.typescale.body-small.rond	ROND
+Type scale	Body styles	Body Small	Body Small opsz	md.sys.typescale.body-small.opsz	opsz 12
+Type scale	Body styles	Body Small	Body Small crsv	md.sys.typescale.body-small.crsv	CRSV
+Type scale	Body styles	Body Small	Body Small slnt	md.sys.typescale.body-small.slnt	slnt
+Type scale	Body styles	Body Small	Body Small fill	md.sys.typescale.body-small.fill	FILL
+Type scale	Body styles	Body Small	Body Small hexp	md.sys.typescale.body-small.hexp	HEXP
+Type scale	Label styles	Label Large	Label Large	md.sys.typescale.label-large	md.sys.typescale.label-large.font
+Type scale	Label styles	Label Large	Label Large font name	md.sys.typescale.label-large.font	md.ref.typeface.plain
+Type scale	Label styles	Label Large	Label Large font weight	md.sys.typescale.label-large.weight	md.ref.typeface.weight-medium
+Type scale	Label styles	Label Large	Label Large font weight prominent	md.sys.typescale.label-large.weight.prominent	md.ref.typeface.weight-bold
+Type scale	Label styles	Label Large	Label Large font size	md.sys.typescale.label-large.size	14pt
+Type scale	Label styles	Label Large	Label Large font tracking	md.sys.typescale.label-large.tracking	0.1pt
+Type scale	Label styles	Label Large	Label Large line height	md.sys.typescale.label-large.line-height	20pt
+Type scale	Label styles	Label Large	Label Large wght	md.sys.typescale.label-large.wght	wght 500
+Type scale	Label styles	Label Large	Label Large grad	md.sys.typescale.label-large.grad	GRAD
+Type scale	Label styles	Label Large	Label Large wdth	md.sys.typescale.label-large.wdth	wdth 100
+Type scale	Label styles	Label Large	Label Large rond	md.sys.typescale.label-large.rond	ROND
+Type scale	Label styles	Label Large	Label Large opsz	md.sys.typescale.label-large.opsz	opsz 14
+Type scale	Label styles	Label Large	Label Large crsv	md.sys.typescale.label-large.crsv	CRSV
+Type scale	Label styles	Label Large	Label Large slnt	md.sys.typescale.label-large.slnt	slnt
+Type scale	Label styles	Label Large	Label Large fill	md.sys.typescale.label-large-fill	FILL
+Type scale	Label styles	Label Large	Label Large hexp	md.sys.typescale.label-large.hexp	HEXP
+Type scale	Label styles	Label Medium	Label Medium text transform	md.sys.typescale.label-medium.text-transform	none
+Type scale	Label styles	Label Medium	Label Medium	md.sys.typescale.label-medium	md.sys.typescale.label-medium.font
+Type scale	Label styles	Label Medium	Label Medium font name	md.sys.typescale.label-medium.font	md.ref.typeface.plain
+Type scale	Label styles	Label Medium	Label Medium font weight	md.sys.typescale.label-medium.weight	md.ref.typeface.weight-medium
+Type scale	Label styles	Label Medium	Label Medium font weight prominent	md.sys.typescale.label-medium.weight.prominent	md.ref.typeface.weight-bold
+Type scale	Label styles	Label Medium	Label Medium font size	md.sys.typescale.label-medium.size	12pt
+Type scale	Label styles	Label Medium	Label Medium font tracking	md.sys.typescale.label-medium.tracking	0.5pt
+Type scale	Label styles	Label Medium	Label Medium line height	md.sys.typescale.label-medium.line-height	16pt
+Type scale	Label styles	Label Medium	Label Medium wght	md.sys.typescale.label-medium.wght	wght 500
+Type scale	Label styles	Label Medium	Label Medium grad	md.sys.typescale.label-medium.grad	GRAD
+Type scale	Label styles	Label Medium	Label Medium wdth	md.sys.typescale.label-medium.wdth	wdth 100
+Type scale	Label styles	Label Medium	Label Medium rond	md.sys.typescale.label-medium.rond	ROND
+Type scale	Label styles	Label Medium	Label Medium opsz	md.sys.typescale.label-medium.opsz	opsz 12
+Type scale	Label styles	Label Medium	Label Medium crsv	md.sys.typescale.label-medium.crsv	CRSV
+Type scale	Label styles	Label Medium	Label Medium slnt	md.sys.typescale.label-medium.slnt	slnt
+Type scale	Label styles	Label Medium	Label Medium fill	md.sys.typescale.label-medium.fill	FILL
+Type scale	Label styles	Label Medium	Label Medium hexp	md.sys.typescale.label-medium.hexp	HEXP
+Type scale	Label styles	Label Small	Label Small	md.sys.typescale.label-small	md.sys.typescale.label-small.font
+Type scale	Label styles	Label Small	Label Small font name	md.sys.typescale.label-small.font	md.ref.typeface.plain
+Type scale	Label styles	Label Small	Label Small font weight	md.sys.typescale.label-small.weight	md.ref.typeface.weight-medium
+Type scale	Label styles	Label Small	Label Small font size	md.sys.typescale.label-small.size	11pt
+Type scale	Label styles	Label Small	Label Small font tracking	md.sys.typescale.label-small.tracking	0.5pt
+Type scale	Label styles	Label Small	Label Small line height	md.sys.typescale.label-small.line-height	16pt
+Type scale	Label styles	Label Small	Label Small wght	md.sys.typescale.label-small.wght	wght 500
+Type scale	Label styles	Label Small	Label Small grad	md.sys.typescale.label-small.grad	GRAD
+Type scale	Label styles	Label Small	Label Small wdth	md.sys.typescale.label-small.wdth	wdth 100
+Type scale	Label styles	Label Small	Label Small rond	md.sys.typescale.label-small.rond	ROND
+Type scale	Label styles	Label Small	Label Small opsz	md.sys.typescale.label-small.opsz	opsz 11
+Type scale	Label styles	Label Small	Label Small crsv	md.sys.typescale.label-small.crsv	CRSV
+Type scale	Label styles	Label Small	Label Small slnt	md.sys.typescale.label-small.slnt	slnt
+Type scale	Label styles	Label Small	Label Small fill	md.sys.typescale.label-small.fill	FILL
+Type scale	Label styles	Label Small	Label Small hexp	md.sys.typescale.label-small.hexp	HEXP
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large	md.sys.typescale.emphasized.display-large	md.sys.typescale.emphasized.display-large.font
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large font	md.sys.typescale.emphasized.display-large.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large line height	md.sys.typescale.emphasized.display-large.line-height	64pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large size	md.sys.typescale.emphasized.display-large.size	57pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large weight	md.sys.typescale.emphasized.display-large.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large tracking	md.sys.typescale.emphasized.display-large.tracking	-0.25pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large wght	md.sys.typescale.emphasized.display-large.wght	wght 500
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large grad	md.sys.typescale.emphasized.display-large.grad	GRAD
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large wdth	md.sys.typescale.emphasized.display-large.wdth	wdth 100
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large rond	md.sys.typescale.emphasized.display-large.rond	ROND
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large opsz	md.sys.typescale.emphasized.display-large.opsz	opsz 57
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large crsv	md.sys.typescale.emphasized.display-large.crsv	CRSV
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large slnt	md.sys.typescale.emphasized.display-large.slnt	slnt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large fill	md.sys.typescale.emphasized.display-large.fill	FILL
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Large	Emphasized Display Large hexp	md.sys.typescale.emphasized.display-large.hexp	HEXP
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium	md.sys.typescale.emphasized.display-medium	md.sys.typescale.emphasized.display-medium.font
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium font	md.sys.typescale.emphasized.display-medium.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium line height	md.sys.typescale.emphasized.display-medium.line-height	52pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium size	md.sys.typescale.emphasized.display-medium.size	45pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium weight	md.sys.typescale.emphasized.display-medium.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium tracking	md.sys.typescale.emphasized.display-medium.tracking	0pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium wght	md.sys.typescale.emphasized.display-medium.wght	wght 500
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium grad	md.sys.typescale.emphasized.display-medium.grad	GRAD
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium wdth	md.sys.typescale.emphasized.display-medium.wdth	wdth 100
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium rond	md.sys.typescale.emphasized.display-medium.rond	ROND
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium opsz	md.sys.typescale.emphasized.display-medium.opsz	opsz 45
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium crsv	md.sys.typescale.emphasized.display-medium.crsv	CRSV
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium slnt	md.sys.typescale.emphasized.display-medium.slnt	slnt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium fill	md.sys.typescale.emphasized.display-medium.fill	FILL
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Medium	Emphasized Display Medium hexp	md.sys.typescale.emphasized.display-medium.hexp	HEXP
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small	md.sys.typescale.emphasized.display-small	md.sys.typescale.emphasized.display-small.font
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small font	md.sys.typescale.emphasized.display-small.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small line height	md.sys.typescale.emphasized.display-small.line-height	44pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small size	md.sys.typescale.emphasized.display-small.size	36pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small weight	md.sys.typescale.emphasized.display-small.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small tracking	md.sys.typescale.emphasized.display-small.tracking	0pt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small wght	md.sys.typescale.emphasized.display-small.wght	wght 500
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small grad	md.sys.typescale.emphasized.display-small.grad	GRAD
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small wdth	md.sys.typescale.emphasized.display-small.wdth	wdth 100
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small rond	md.sys.typescale.emphasized.display-small.rond	ROND
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small opsz	md.sys.typescale.emphasized.display-small.opsz	opsz 36
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small crsv	md.sys.typescale.emphasized.display-small.crsv	CRSV
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small slnt	md.sys.typescale.emphasized.display-small.slnt	slnt
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small fill	md.sys.typescale.emphasized.display-small.fill	FILL
+Type scale - Emphasized	Emphasized Display styles	Emphasized Display Small	Emphasized Display Small hexp	md.sys.typescale.emphasized.display-small.hexp	HEXP
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large	md.sys.typescale.emphasized.headline-large	md.sys.typescale.emphasized.headline-large.font
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large font	md.sys.typescale.emphasized.headline-large.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large line height	md.sys.typescale.emphasized.headline-large.line-height	40pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large size	md.sys.typescale.emphasized.headline-large.size	32pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large weight	md.sys.typescale.emphasized.headline-large.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large tracking	md.sys.typescale.emphasized.headline-large.tracking	0pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large wght	md.sys.typescale.emphasized.headline-large.wght	wght 500
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large grad	md.sys.typescale.emphasized.headline-large.grad	GRAD
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large wdth	md.sys.typescale.emphasized.headline-large.wdth	wdth 100
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large rond	md.sys.typescale.emphasized.headline-large.rond	ROND
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large opsz	md.sys.typescale.emphasized.headline-large.opsz	opsz 32
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large crsv	md.sys.typescale.emphasized.headline-large.crsv	CRSV
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large slnt	md.sys.typescale.emphasized.headline-large.slnt	slnt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large fill	md.sys.typescale.emphasized.headline-large.fill	FILL
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Large	Emphasized Headline Large hexp	md.sys.typescale.emphasized.headline-large.hexp	HEXP
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium	md.sys.typescale.emphasized.headline-medium	md.sys.typescale.emphasized.headline-medium.font
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium font	md.sys.typescale.emphasized.headline-medium.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium line height	md.sys.typescale.emphasized.headline-medium.line-height	36pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium size	md.sys.typescale.emphasized.headline-medium.size	28pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium weight	md.sys.typescale.emphasized.headline-medium.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium tracking	md.sys.typescale.emphasized.headline-medium.tracking	0pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium wght	md.sys.typescale.emphasized.headline-medium.wght	wght 500
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium grad	md.sys.typescale.emphasized.headline-medium.grad	GRAD
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium wdth	md.sys.typescale.emphasized.headline-medium.wdth	wdth 100
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium rond	md.sys.typescale.emphasized.headline-medium.rond	ROND
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium opsz	md.sys.typescale.emphasized.headline-medium.opsz	opsz 28
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium crsv	md.sys.typescale.emphasized.headline-medium.crsv	CRSV
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium slnt	md.sys.typescale.emphasized.headline-medium.slnt	slnt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium fill	md.sys.typescale.emphasized.headline-medium.fill	FILL
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Medium	Emphasized Headline Medium hexp	md.sys.typescale.emphasized.headline-medium.hexp	HEXP
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small	md.sys.typescale.emphasized.headline-small	md.sys.typescale.emphasized.headline-small.font
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small font	md.sys.typescale.emphasized.headline-small.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small line height	md.sys.typescale.emphasized.headline-small.line-height	32pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small size	md.sys.typescale.emphasized.headline-small.size	24pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small weight	md.sys.typescale.emphasized.headline-small.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small tracking	md.sys.typescale.emphasized.headline-small.tracking	0pt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small wght	md.sys.typescale.emphasized.headline-small.wght	wght 500
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small grad	md.sys.typescale.emphasized.headline-small.grad	GRAD
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small wdth	md.sys.typescale.emphasized.headline-small.wdth	wdth 100
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small rond	md.sys.typescale.emphasized.headline-small.rond	ROND
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small opsz	md.sys.typescale.emphasized.headline-small.opsz	opsz 24
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small crsv	md.sys.typescale.emphasized.headline-small.crsv	CRSV
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small slnt	md.sys.typescale.emphasized.headline-small.slnt	slnt
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small fill	md.sys.typescale.emphasized.headline-small.fill	FILL
+Type scale - Emphasized	Emphasized Headline styles	Emphasized Headline Small	Emphasized Headline Small hexp	md.sys.typescale.emphasized.headline-small.hexp	HEXP
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large	md.sys.typescale.emphasized.title-large	md.sys.typescale.emphasized.title-large.font
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large font	md.sys.typescale.emphasized.title-large.font	md.ref.typeface.brand
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large line height	md.sys.typescale.emphasized.title-large.line-height	28pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large size	md.sys.typescale.emphasized.title-large.size	22pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large weight	md.sys.typescale.emphasized.title-large.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large tracking	md.sys.typescale.emphasized.title-large.tracking	0pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large wght	md.sys.typescale.emphasized.title-large.wght	wght 500
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large grad	md.sys.typescale.emphasized.title-large.grad	GRAD
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large wdth	md.sys.typescale.emphasized.title-large.wdth	wdth 100
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large rond	md.sys.typescale.emphasized.title-large.rond	ROND
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large opsz	md.sys.typescale.emphasized.title-large.opsz	opsz 22
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large crsv	md.sys.typescale.emphasized.title-large.crsv	CRSV
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large slnt	md.sys.typescale.emphasized.title-large.slnt	slnt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large fill	md.sys.typescale.emphasized.title-large.fill	FILL
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Large	Emphasized Title Large hexp	md.sys.typescale.emphasized.title-large.hexp	HEXP
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium	md.sys.typescale.emphasized.title-medium	md.sys.typescale.emphasized.title-medium.font
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium font	md.sys.typescale.emphasized.title-medium.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium line height	md.sys.typescale.emphasized.title-medium.line-height	24pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium size	md.sys.typescale.emphasized.title-medium.size	16pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium weight	md.sys.typescale.emphasized.title-medium.weight	md.ref.typeface.weight-bold
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium tracking	md.sys.typescale.emphasized.title-medium.tracking	0.15pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium wght	md.sys.typescale.emphasized.title-medium.wght	wght 600
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium grad	md.sys.typescale.emphasized.title-medium.grad	GRAD
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium wdth	md.sys.typescale.emphasized.title-medium.wdth	wdth 100
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium rond	md.sys.typescale.emphasized.title-medium.rond	ROND
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium opsz	md.sys.typescale.emphasized.title-medium.opsz	opsz 16
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium crsv	md.sys.typescale.emphasized.title-medium.crsv	CRSV
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium slnt	md.sys.typescale.emphasized.title-medium.slnt	slnt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium fill	md.sys.typescale.emphasized.title-medium.fill	FILL
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Medium	Emphasized Title Medium hexp	md.sys.typescale.emphasized.title-medium.hexp	HEXP
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small	md.sys.typescale.emphasized.title-small	md.sys.typescale.emphasized.title-small.font
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small font	md.sys.typescale.emphasized.title-small.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small line height	md.sys.typescale.emphasized.title-small.line-height	20pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small size	md.sys.typescale.emphasized.title-small.size	14pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small weight	md.sys.typescale.emphasized.title-small.weight	md.ref.typeface.weight-bold
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small tracking	md.sys.typescale.emphasized.title-small.tracking	0.1pt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small wght	md.sys.typescale.emphasized.title-small.wght	wght 600
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small grad	md.sys.typescale.emphasized.title-small.grad	GRAD
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small wdth	md.sys.typescale.emphasized.title-small.wdth	wdth 100
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small rond	md.sys.typescale.emphasized.title-small.rond	ROND
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small opsz	md.sys.typescale.emphasized.title-small.opsz	opsz 14
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small crsv	md.sys.typescale.emphasized.title-small.crsv	CRSV
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small slnt	md.sys.typescale.emphasized.title-small.slnt	slnt
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small fill	md.sys.typescale.emphasized.title-small.fill	FILL
+Type scale - Emphasized	Emphasized Title styles	Emphasized Title Small	Emphasized Title Small hexp	md.sys.typescale.emphasized.title-small.hexp	HEXP
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large	md.sys.typescale.emphasized.body-large	md.sys.typescale.emphasized.body-large.font
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large font	md.sys.typescale.emphasized.body-large.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large line height	md.sys.typescale.emphasized.body-large.line-height	24pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large size	md.sys.typescale.emphasized.body-large.size	16pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large weight	md.sys.typescale.emphasized.body-large.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large tracking	md.sys.typescale.emphasized.body-large.tracking	0.5pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large wght	md.sys.typescale.emphasized.body-large.wght	wght 500
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large grad	md.sys.typescale.emphasized.body-large.grad	GRAD
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large wdth	md.sys.typescale.emphasized.body-large.wdth	wdth 100
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large rond	md.sys.typescale.emphasized.body-large.rond	ROND
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large opsz	md.sys.typescale.emphasized.body-large.opsz	opsz 16
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large crsv	md.sys.typescale.emphasized.body-large.crsv	CRSV
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large slnt	md.sys.typescale.emphasized.body-large.slnt	slnt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large fill	md.sys.typescale.emphasized.body-large.fill	FILL
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Large	Emphasized Body Large hexp	md.sys.typescale.emphasized.body-large.hexp	HEXP
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium	md.sys.typescale.emphasized.body-medium	md.sys.typescale.emphasized.body-medium.font
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium font	md.sys.typescale.emphasized.body-medium.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium line height	md.sys.typescale.emphasized.body-medium.line-height	20pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium size	md.sys.typescale.emphasized.body-medium.size	14pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium weight	md.sys.typescale.emphasized.body-medium.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium tracking	md.sys.typescale.emphasized.body-medium.tracking	0.25pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium wght	md.sys.typescale.emphasized.body-medium.wght	wght 500
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium grad	md.sys.typescale.emphasized.body-medium.grad	GRAD
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium wdth	md.sys.typescale.emphasized.body-medium.wdth	wdth 100
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium rond	md.sys.typescale.emphasized.body-medium.rond	ROND
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium opsz	md.sys.typescale.emphasized.body-medium.opsz	opsz 14
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium crsv	md.sys.typescale.emphasized.body-medium.crsv	CRSV
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium slnt	md.sys.typescale.emphasized.body-medium.slnt	slnt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium fill	md.sys.typescale.emphasized.body-medium.fill	FILL
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Medium	Emphasized Body Medium hexp	md.sys.typescale.emphasized.body-medium.hexp	HEXP
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small	md.sys.typescale.emphasized.body-small	md.sys.typescale.emphasized.body-small.font
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small font	md.sys.typescale.emphasized.body-small.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small line height	md.sys.typescale.emphasized.body-small.line-height	16pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small size	md.sys.typescale.emphasized.body-small.size	12pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small weight	md.sys.typescale.emphasized.body-small.weight	md.ref.typeface.weight-medium
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small tracking	md.sys.typescale.emphasized.body-small.tracking	0.4pt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small wght	md.sys.typescale.emphasized.body-small.wght	wght 500
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small grad	md.sys.typescale.emphasized.body-small.grad	GRAD
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small wdth	md.sys.typescale.emphasized.body-small.wdth	wdth 100
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small rond	md.sys.typescale.emphasized.body-small.rond	ROND
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small opsz	md.sys.typescale.emphasized.body-small.opsz	opsz 12
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small crsv	md.sys.typescale.emphasized.body-small.crsv	CRSV
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small slnt	md.sys.typescale.emphasized.body-small.slnt	slnt
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small fill	md.sys.typescale.emphasized.body-small.fill	FILL
+Type scale - Emphasized	Emphasized Body styles	Emphasized Body Small	Emphasized Body Small hexp	md.sys.typescale.emphasized.body-small.hexp	HEXP
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large	md.sys.typescale.emphasized.label-large	md.sys.typescale.emphasized.label-large.font
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large font	md.sys.typescale.emphasized.label-large.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large line height	md.sys.typescale.emphasized.label-large.line-height	20pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large size	md.sys.typescale.emphasized.label-large.size	14pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large weight	md.sys.typescale.emphasized.label-large.weight	md.ref.typeface.weight-bold
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large tracking	md.sys.typescale.emphasized.label-large.tracking	0.1pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large wght	md.sys.typescale.emphasized.label-large.wght	wght 600
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large grad	md.sys.typescale.emphasized.label-large.grad	GRAD
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large wdth	md.sys.typescale.emphasized.label-large.wdth	wdth 100
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large rond	md.sys.typescale.emphasized.label-large.rond	ROND
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large opsz	md.sys.typescale.emphasized.label-large.opsz	opsz 14
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large crsv	md.sys.typescale.emphasized.label-large.crsv	CRSV
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large slnt	md.sys.typescale.emphasized.label-large.slnt	slnt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large fill	md.sys.typescale.emphasized.label-large.fill	FILL
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Large	Emphasized Label Large hexp	md.sys.typescale.emphasized.label-large.hexp	HEXP
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium	md.sys.typescale.emphasized.label-medium	md.sys.typescale.emphasized.label-medium.font
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium font	md.sys.typescale.emphasized.label-medium.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium line height	md.sys.typescale.emphasized.label-medium.line-height	16pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium size	md.sys.typescale.emphasized.label-medium.size	12pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium weight	md.sys.typescale.emphasized.label-medium.weight	md.ref.typeface.weight-bold
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium tracking	md.sys.typescale.emphasized.label-medium.tracking	0.5pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium wght	md.sys.typescale.emphasized.label-medium.wght	wght 600
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium grad	md.sys.typescale.emphasized.label-medium.grad	GRAD
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium wdth	md.sys.typescale.emphasized.label-medium.wdth	wdth 100
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium rond	md.sys.typescale.emphasized.label-medium.rond	ROND
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium opsz	md.sys.typescale.emphasized.label-medium.opsz	opsz 12
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium crsv	md.sys.typescale.emphasized.label-medium.crsv	CRSV
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium slnt	md.sys.typescale.emphasized.label-medium.slnt	slnt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium fill	md.sys.typescale.emphasized.label-medium.fill	FILL
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Medium	Emphasized Label Medium hexp	md.sys.typescale.emphasized.label-medium.hexp	HEXP
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small	md.sys.typescale.emphasized.label-small	md.sys.typescale.emphasized.label-small.font
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small font	md.sys.typescale.emphasized.label-small.font	md.ref.typeface.plain
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small line height	md.sys.typescale.emphasized.label-small.line-height	16pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small size	md.sys.typescale.emphasized.label-small.size	11pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small weight	md.sys.typescale.emphasized.label-small.weight	md.ref.typeface.weight-bold
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small tracking	md.sys.typescale.emphasized.label-small.tracking	0.5pt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small wght	md.sys.typescale.emphasized.label-small.wght	wght 600
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small grad	md.sys.typescale.emphasized.label-small.grad	GRAD
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small wdth	md.sys.typescale.emphasized.label-small.wdth	wdth 100
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small rond	md.sys.typescale.emphasized.label-small.rond	ROND
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small opsz	md.sys.typescale.emphasized.label-small.opsz	opsz 11
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small crsv	md.sys.typescale.emphasized.label-small.crsv	CRSV
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small slnt	md.sys.typescale.emphasized.label-small.slnt	slnt
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small fill	md.sys.typescale.emphasized.label-small.fill	FILL
+Type scale - Emphasized	Emphasized Label styles	Emphasized Label Small	Emphasized Label Small hexp	md.sys.typescale.emphasized.label-small.hexp	HEXP
+Fonts & weights	Brand	-	Brand typeface	md.ref.typeface.brand	Roboto
+Fonts & weights	Plain	-	Plain typeface	md.ref.typeface.plain	Roboto
+Fonts & weights	Variable	-	Variable plain typeface	md.ref.typeface.variable.plain	Roboto Flex
+Fonts & weights	Variable	-	Variable brand typeface	md.ref.typeface.variable.brand	Roboto Flex
+Fonts & weights	Weight	-	Regular weight	md.ref.typeface.weight-regular	400
+Fonts & weights	Weight	-	Medium weight	md.ref.typeface.weight-medium	500
+Fonts & weights	Weight	-	Semi bold weight	md.ref.typeface.weight-semibold	600
+Fonts & weights	Weight	-	Bold weight	md.ref.typeface.weight-bold	700
+Fonts & weights	Variable wght	-	Variable regular wght	md.ref.typeface.variable.wght-regular	wght 400
+Fonts & weights	Variable wght	-	Variable medium wght	md.ref.typeface.variable.wght-medium	wght 500
+Fonts & weights	Variable wght	-	Variable semi bold wght	md.ref.typeface.variable.wght-semibold	wght 600
+Fonts & weights	Variable wght	-	Variable bold wght	md.ref.typeface.variable.wght-bold	wght 700
+Fonts & weights	Roundness	-	Emphasized rond	md.ref.typeface.emphasized.rond	ROND
+Fonts & weights	Line height	-	Display large line height	md.ref.typeface.display-large.line-height	64pt
+Fonts & weights	Line height	-	Display medium line height	md.ref.typeface.display-medium.line-height	52pt
+Fonts & weights	Line height	-	Display small line height	md.ref.typeface.display-small.line-height	44pt
+Fonts & weights	Line height	-	Headline large line height	md.ref.typeface.headline-large.line-height	40pt
+Fonts & weights	Line height	-	Headline medium line height	md.ref.typeface.headline-medium.line-height	36pt
+Fonts & weights	Line height	-	Headline small line height	md.ref.typeface.headline-small.line-height	32pt
+Fonts & weights	Line height	-	Title large line height	md.ref.typeface.title-large.line-height	28pt
+Fonts & weights	Line height	-	Title medium line height	md.ref.typeface.title-medium.line-height	24pt
+Fonts & weights	Line height	-	Title small line height	md.ref.typeface.title-small.line-height	20pt
+Fonts & weights	Line height	-	Label large line height	md.ref.typeface.label-large.line-height	20pt
+Fonts & weights	Line height	-	Label medium line height	md.ref.typeface.label-medium.line-height	16pt
+Fonts & weights	Line height	-	Label small line height	md.ref.typeface.label-small.line-height	16pt
+Fonts & weights	Line height	-	Body large line height	md.ref.typeface.body-large.line-height	24pt
+Fonts & weights	Line height	-	Body medium line height	md.ref.typeface.body-medium.line-height	20pt
+Fonts & weights	Line height	-	Body small line height	md.ref.typeface.body-small.line-height	16pt
+Fonts & weights	Brand	-	Brand typeface	md.ref.typeface.brand	Roboto
+Fonts & weights	Plain	-	Plain typeface	md.ref.typeface.plain	Roboto
+Fonts & weights	Variable	-	Variable plain typeface	md.ref.typeface.variable.plain	Roboto Flex
+Fonts & weights	Variable	-	Variable brand typeface	md.ref.typeface.variable.brand	Roboto Flex
+Fonts & weights	Weight	-	Regular weight	md.ref.typeface.weight-regular	400
+Fonts & weights	Weight	-	Medium weight	md.ref.typeface.weight-medium	500
+Fonts & weights	Weight	-	Semi bold weight	md.ref.typeface.weight-semibold	600
+Fonts & weights	Weight	-	Bold weight	md.ref.typeface.weight-bold	700
+Fonts & weights	Variable wght	-	Variable regular wght	md.ref.typeface.variable.wght-regular	wght 400
+Fonts & weights	Variable wght	-	Variable medium wght	md.ref.typeface.variable.wght-medium	wght 500
+Fonts & weights	Variable wght	-	Variable semi bold wght	md.ref.typeface.variable.wght-semibold	wght 600
+Fonts & weights	Variable wght	-	Variable bold wght	md.ref.typeface.variable.wght-bold	wght 700
+Fonts & weights	Roundness	-	Emphasized rond	md.ref.typeface.emphasized.rond	ROND
+Fonts & weights	Line height	-	Display large line height	md.ref.typeface.display-large.line-height	64pt
+Fonts & weights	Line height	-	Display medium line height	md.ref.typeface.display-medium.line-height	52pt
+Fonts & weights	Line height	-	Display small line height	md.ref.typeface.display-small.line-height	44pt
+Fonts & weights	Line height	-	Headline large line height	md.ref.typeface.headline-large.line-height	40pt
+Fonts & weights	Line height	-	Headline medium line height	md.ref.typeface.headline-medium.line-height	36pt
+Fonts & weights	Line height	-	Headline small line height	md.ref.typeface.headline-small.line-height	32pt
+Fonts & weights	Line height	-	Title large line height	md.ref.typeface.title-large.line-height	28pt
+Fonts & weights	Line height	-	Title medium line height	md.ref.typeface.title-medium.line-height	24pt
+Fonts & weights	Line height	-	Title small line height	md.ref.typeface.title-small.line-height	20pt
+Fonts & weights	Line height	-	Label large line height	md.ref.typeface.label-large.line-height	20pt
+Fonts & weights	Line height	-	Label medium line height	md.ref.typeface.label-medium.line-height	16pt
+Fonts & weights	Line height	-	Label small line height	md.ref.typeface.label-small.line-height	16pt
+Fonts & weights	Line height	-	Body large line height	md.ref.typeface.body-large.line-height	24pt
+Fonts & weights	Line height	-	Body medium line height	md.ref.typeface.body-medium.line-height	20pt
+Fonts & weights	Line height	-	Body small line height	md.ref.typeface.body-small.line-height	16pt

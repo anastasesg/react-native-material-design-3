@@ -191,7 +191,7 @@ Design tokens are used to apply color values. This involves using tokens that ma
 
 ## Tokens
 
-Moved to `divider.tokens.json`. Query it with `bash scripts/spec.sh tokens divider`.
+Moved to `divider.tokens.json`. The current rows are in `divider.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens divider`.
 
 ## M2 to M3 differences
 

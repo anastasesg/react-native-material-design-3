@@ -355,7 +355,7 @@ While color styles for Surface FAB remain accessible, they are not suggested any
 
 ## Tokens
 
-Moved to `floating-action-button.tokens.json`. Query it with `bash scripts/spec.sh tokens floating-action-button`.
+Moved to `floating-action-button.tokens.json`. The current rows are in `floating-action-button.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens floating-action-button`.
 
 ## Interaction states
 

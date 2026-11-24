@@ -280,7 +280,7 @@ For active indicators of Primary tab, a minimum length of 24dp is required, with
 
 ## Tokens
 
-Moved to `tabs.tokens.json`. Query it with `bash scripts/spec.sh tokens tabs`.
+Moved to `tabs.tokens.json`. The current rows are in `tabs.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens tabs`.
 
 ## Primary tabs
 

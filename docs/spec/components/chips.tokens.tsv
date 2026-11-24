@@ -1,0 +1,316 @@
+Chip - Assist	Enabled	Container	Assist chip container shape	md.comp.assist-chip.container.shape	md.sys.shape.corner.small
+Chip - Assist	Enabled	Container	Assist chip container height	md.comp.assist-chip.container.height	32dp
+Chip - Assist	Enabled	Container	Assist chip container elevation	md.comp.assist-chip.flat.container.elevation	md.sys.elevation.level0
+Chip - Assist	Enabled	Container	Assist chip container outline color	md.comp.assist-chip.flat.outline.color	md.sys.color.outline-variant
+Chip - Assist	Enabled	Container	Assist chip container outline width	md.comp.assist-chip.flat.outline.width	1dp
+Chip - Assist	Enabled	Container	Assist chip elevated container elevation	md.comp.assist-chip.elevated.container.elevation	md.sys.elevation.level1
+Chip - Assist	Enabled	Container	Assist chip elevated container color	md.comp.assist-chip.elevated.container.color	md.sys.color.surface-container-low
+Chip - Assist	Enabled	Container	Assist chip elevated container shadow color	md.comp.assist-chip.elevated.container.shadow-color	md.sys.color.shadow
+Chip - Assist	Enabled	Container	Assist chip container surface tint	md.comp.assist-chip.container.surface-tint-layer.color	md.sys.color.surface-tint
+Chip - Assist	Enabled	Label text	Assist chip label text font	md.comp.assist-chip.label-text.font	md.sys.typescale.label-large.font
+Chip - Assist	Enabled	Label text	Assist chip label text line height	md.comp.assist-chip.label-text.line-height	md.sys.typescale.label-large.line-height
+Chip - Assist	Enabled	Label text	Assist chip label text size	md.comp.assist-chip.label-text.size	md.sys.typescale.label-large.size
+Chip - Assist	Enabled	Label text	Assist chip label text weight	md.comp.assist-chip.label-text.weight	md.sys.typescale.label-large.weight
+Chip - Assist	Enabled	Label text	Assist chip label text tracking	md.comp.assist-chip.label-text.tracking	md.sys.typescale.label-large.tracking
+Chip - Assist	Enabled	Label text	Assist chip label text type	md.comp.assist-chip.label-text.type	Aa
+Chip - Assist	Enabled	Label text	Assist chip label text color	md.comp.assist-chip.label-text.color	md.sys.color.on-surface
+Chip - Assist	Enabled	Icon	Assist chip icon size	md.comp.assist-chip.with-icon.icon.size	18dp
+Chip - Assist	Enabled	Icon	Assist chip icon color	md.comp.assist-chip.with-icon.icon.color	md.sys.color.primary
+Chip - Assist	Disabled	Container	Assist chip disabled outline color	md.comp.assist-chip.flat.disabled.outline.color	md.sys.color.on-surface
+Chip - Assist	Disabled	Container	Assist chip disabled outline opacity	md.comp.assist-chip.flat.disabled.outline.opacity	0.12
+Chip - Assist	Disabled	Container	Assist chip elevated disabled container elevation	md.comp.assist-chip.elevated.disabled.container.elevation	md.sys.elevation.level0
+Chip - Assist	Disabled	Container	Assist chip elevated disabled container color	md.comp.assist-chip.elevated.disabled.container.color	md.sys.color.on-surface
+Chip - Assist	Disabled	Container	Assist chip elevated disabled container opacity	md.comp.assist-chip.elevated.disabled.container.opacity	0.12
+Chip - Assist	Disabled	Label text	Assist chip disabled label text color	md.comp.assist-chip.disabled.label-text.color	md.sys.color.on-surface
+Chip - Assist	Disabled	Label text	Assist chip disabled label text opacity	md.comp.assist-chip.disabled.label-text.opacity	0.38
+Chip - Assist	Disabled	Icon	Assist chip with icon disabled icon color	md.comp.assist-chip.with-icon.disabled.icon.color	md.sys.color.on-surface
+Chip - Assist	Disabled	Icon	Assist chip with icon disabled icon opacity	md.comp.assist-chip.with-icon.disabled.icon.opacity	0.38
+Chip - Assist	Hovered	Container	Assist chip elevated hover container elevation	md.comp.assist-chip.elevated.hover.container.elevation	md.sys.elevation.level2
+Chip - Assist	Hovered	Label text	Assist chip hover label text color	md.comp.assist-chip.hover.label-text.color	md.sys.color.on-surface
+Chip - Assist	Hovered	State layer	Assist chip hover state layer color	md.comp.assist-chip.hover.state-layer.color	md.sys.color.on-surface
+Chip - Assist	Hovered	State layer	Assist chip hover state layer opacity	md.comp.assist-chip.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Assist	Hovered	Icon	Assist chip with icon hover icon color	md.comp.assist-chip.with-icon.hover.icon.color	md.sys.color.primary
+Chip - Assist	Focused	Focus indicator	Assist chip focus indicator color	md.comp.assist-chip.focus.indicator.color	md.sys.color.secondary
+Chip - Assist	Focused	Focus indicator	Assist chip focus indicator thickness	md.comp.assist-chip.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Chip - Assist	Focused	Focus indicator	Assist chip focus indicator offset	md.comp.assist-chip.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Chip - Assist	Focused	Container	Assist chip focus outline color	md.comp.assist-chip.flat.focus.outline.color	md.sys.color.on-surface
+Chip - Assist	Focused	Container	Assist chip elevated focus container elevation	md.comp.assist-chip.elevated.focus.container.elevation	md.sys.elevation.level1
+Chip - Assist	Focused	Label text	Assist chip focus label text color	md.comp.assist-chip.focus.label-text.color	md.sys.color.on-surface
+Chip - Assist	Focused	State layer	Assist chip focus state layer color	md.comp.assist-chip.focus.state-layer.color	md.sys.color.on-surface
+Chip - Assist	Focused	State layer	Assist chip focus state layer opacity	md.comp.assist-chip.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Assist	Focused	Icon	Assist chip with icon focus icon color	md.comp.assist-chip.with-icon.focus.icon.color	md.sys.color.primary
+Chip - Assist	Pressed (ripple)	Container	Assist chip elevated pressed container elevation	md.comp.assist-chip.elevated.pressed.container.elevation	md.sys.elevation.level1
+Chip - Assist	Pressed (ripple)	Label text	Assist chip pressed label text color	md.comp.assist-chip.pressed.label-text.color	md.sys.color.on-surface
+Chip - Assist	Pressed (ripple)	State layer	Assist chip pressed state layer color	md.comp.assist-chip.pressed.state-layer.color	md.sys.color.on-surface
+Chip - Assist	Pressed (ripple)	State layer	Assist chip pressed state layer opacity	md.comp.assist-chip.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Assist	Pressed (ripple)	Icon	Assist chip with icon pressed icon color	md.comp.assist-chip.with-icon.pressed.icon.color	md.sys.color.primary
+Chip - Assist	Dragged	Container	Assist chip dragged container elevation	md.comp.assist-chip.dragged.container.elevation	md.sys.elevation.level4
+Chip - Assist	Dragged	Label text	Assist chip dragged label text color	md.comp.assist-chip.dragged.label-text.color	md.sys.color.on-surface
+Chip - Assist	Dragged	State layer	Assist chip dragged state layer color	md.comp.assist-chip.dragged.state-layer.color	md.sys.color.on-surface
+Chip - Assist	Dragged	State layer	Assist chip dragged state layer opacity	md.comp.assist-chip.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Chip - Assist	Dragged	Icon	Assist chip with icon dragged icon color	md.comp.assist-chip.with-icon.dragged.icon.color	md.sys.color.primary
+Chip - Filter	Enabled	Container	Filter chip container shape	md.comp.filter-chip.container.shape	md.sys.shape.corner.small
+Chip - Filter	Enabled	Container	Filter chip container height	md.comp.filter-chip.container.height	32dp
+Chip - Filter	Enabled	Container	Filter chip container shadow color	md.comp.filter-chip.container.shadow-color	md.sys.color.shadow
+Chip - Filter	Enabled	Container	Filter chip container surface tint layer color	md.comp.filter-chip.container.surface-tint-layer.color	md.sys.color.surface-tint
+Chip - Filter	Enabled	Container	Filter chip container elevation	md.comp.filter-chip.flat.container.elevation	md.sys.elevation.level0
+Chip - Filter	Enabled	Container	Filter chip (unselected) outline color	md.comp.filter-chip.flat.unselected.outline.color	md.sys.color.outline-variant
+Chip - Filter	Enabled	Container	Filter chip (unselected) outline width	md.comp.filter-chip.flat.unselected.outline.width	1dp
+Chip - Filter	Enabled	Container	Filter chip (selected) outline color	md.comp.filter-chip.flat.selected.container.color	md.sys.color.secondary-container
+Chip - Filter	Enabled	Container	Filter chip (selected) outline width	md.comp.filter-chip.flat.selected.outline.width	0dp
+Chip - Filter	Enabled	Container	Filter chip elevated container elevation	md.comp.filter-chip.elevated.container.elevation	md.sys.elevation.level1
+Chip - Filter	Enabled	Container	Filter chip elevated container shadow color	md.comp.filter-chip.elevated.container.shadow-color	md.sys.color.shadow
+Chip - Filter	Enabled	Container	Filter chip elevated (unselected) container color	md.comp.filter-chip.elevated.unselected.container.color	md.sys.color.surface-container-low
+Chip - Filter	Enabled	Container	Filter chip elevated (selected) container color	md.comp.filter-chip.elevated.selected.container.color	md.sys.color.secondary-container
+Chip - Filter	Enabled	Label text	Filter chip label text font	md.comp.filter-chip.label-text.font	md.sys.typescale.label-large.font
+Chip - Filter	Enabled	Label text	Filter chip label text line height	md.comp.filter-chip.label-text.line-height	md.sys.typescale.label-large.line-height
+Chip - Filter	Enabled	Label text	Filter chip label text size	md.comp.filter-chip.label-text.size	md.sys.typescale.label-large.size
+Chip - Filter	Enabled	Label text	Filter chip label text weight	md.comp.filter-chip.label-text.weight	md.sys.typescale.label-large.weight
+Chip - Filter	Enabled	Label text	Filter chip label text tracking	md.comp.filter-chip.label-text.tracking	md.sys.typescale.label-large.tracking
+Chip - Filter	Enabled	Label text	Filter chip label text type style	md.comp.filter-chip.label-text.type	Aa
+Chip - Filter	Enabled	Label text	Filter chip (unselected) label text color	md.comp.filter-chip.unselected.label-text.color	md.sys.color.on-surface-variant
+Chip - Filter	Enabled	Label text	Filter chip (selected) label text color	md.comp.filter-chip.selected.label-text.color	md.sys.color.on-secondary-container
+Chip - Filter	Enabled	Icon	Filter chip with icon icon size	md.comp.filter-chip.with-icon.icon.size	18dp
+Chip - Filter	Enabled	Icon	Filter chip with leading icon selected leading icon color	md.comp.filter-chip.with-leading-icon.selected.leading-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Enabled	Icon	Filter chip with leading icon unselected leading icon color	md.comp.filter-chip.with-leading-icon.unselected.leading-icon.color	md.sys.color.primary
+Chip - Filter	Enabled	Icon	Filter chip with trailing icon selected trailing icon color	md.comp.filter-chip.with-trailing-icon.selected.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Enabled	Icon	Filter chip with trailing icon unselected trailing icon color	md.comp.filter-chip.with-trailing-icon.unselected.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Enabled	Icon	Filter chip with icon (unselected) icon color	md.comp.filter-chip.with-icon.unselected.icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Enabled	Icon	Filter chip with icon (selected) icon color	md.comp.filter-chip.with-icon.selected.icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Enabled	Icon	Filter chip (unselected) with trailing icon	md.comp.filter-chip.with-trailing-icon.trailing-icon.unselected.color	md.sys.color.on-surface-variant
+Chip - Filter	Enabled	Icon	Filter chip (unselected) with leading icon	md.comp.filter-chip.with-leading-icon.leading-icon.unselected.color	md.sys.color.primary
+Chip - Filter	Disabled	Container	Filter chip disabled (unselected) outline color	md.comp.filter-chip.flat.disabled.unselected.outline.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Container	Filter chip disabled (unselected) outline opacity	md.comp.filter-chip.flat.disabled.unselected.outline.opacity	0.12
+Chip - Filter	Disabled	Container	Filter chip disabled (selected) container color	md.comp.filter-chip.flat.disabled.selected.container.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Container	Filter chip disabled (selected) container opacity	md.comp.filter-chip.flat.disabled.selected.container.opacity	0.12
+Chip - Filter	Disabled	Container	Filter chip elevated disabled container elevation	md.comp.filter-chip.elevated.disabled.container.elevation	md.sys.elevation.level0
+Chip - Filter	Disabled	Container	Filter chip elevated disabled container color	md.comp.filter-chip.elevated.disabled.container.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Container	Filter chip elevated disabled container opacity	md.comp.filter-chip.elevated.disabled.container.opacity	0.12
+Chip - Filter	Disabled	Label text	Filter chip disabled label text color	md.comp.filter-chip.disabled.label-text.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Label text	Filter chip disabled label text opacity	md.comp.filter-chip.disabled.label-text.opacity	0.38
+Chip - Filter	Disabled	Icon	Filter chip with leading icon disabled icon color	md.comp.filter-chip.with-leading-icon.disabled.leading-icon.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Icon	Filter chip with leading icon disabled leading icon opacity	md.comp.filter-chip.with-leading-icon.disabled.leading-icon.opacity	0.38
+Chip - Filter	Disabled	Icon	Filter chip with trailing icon disabled icon color	md.comp.filter-chip.with-trailing-icon.disabled.trailing-icon.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Icon	Filter chip with trailing icon disabled trailing icon opacity	md.comp.filter-chip.with-trailing-icon.disabled.trailing-icon.opacity	0.38
+Chip - Filter	Disabled	Icon	Filter chip with icon disabled icon color	md.comp.filter-chip.with-icon.disabled.icon.color	md.sys.color.on-surface
+Chip - Filter	Disabled	Icon	Filter chip with icon disabled icon opacity	md.comp.filter-chip.with-icon.disabled.icon.opacity	0.38
+Chip - Filter	Focused	Focus indicator	Filter chip focus indicator color	md.comp.filter-chip.focus.indicator.color	md.sys.color.secondary
+Chip - Filter	Focused	Focus indicator	Filter chip focus indicator thickness	md.comp.filter-chip.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Chip - Filter	Focused	Focus indicator	Filter chip focus indicator offset	md.comp.filter-chip.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Chip - Filter	Focused	Container	Filter chip (unselected) focus outline color	md.comp.filter-chip.flat.unselected.focus.outline.color	md.sys.color.on-surface-variant
+Chip - Filter	Focused	Container	Filter chip elevated focus container elevation	md.comp.filter-chip.elevated.focus.container.elevation	md.sys.elevation.level1
+Chip - Filter	Focused	Container	Filter chip (selected) focus container elevation	md.comp.filter-chip.flat.selected.focus.container.elevation	md.sys.elevation.level0
+Chip - Filter	Focused	Container	Filter chip (unselected) focus container elevation	md.comp.filter-chip.flat.unselected.focus.container.elevation	md.sys.elevation.level0
+Chip - Filter	Focused	Label text	Filter chip (unselected) focus label text color	md.comp.filter-chip.unselected.focus.label-text.color	md.sys.color.on-surface-variant
+Chip - Filter	Focused	Label text	Filter chip (selected) focus label text color	md.comp.filter-chip.selected.focus.label-text.color	md.sys.color.on-secondary-container
+Chip - Filter	Focused	State layer	Filter chip (unselected) focus state layer color	md.comp.filter-chip.unselected.focus.state-layer.color	md.sys.color.on-surface-variant
+Chip - Filter	Focused	State layer	Filter chip (unselected) focus state layer opacity	md.comp.filter-chip.unselected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Filter	Focused	State layer	Filter chip (selected) focus state layer color	md.comp.filter-chip.selected.focus.state-layer.color	md.sys.color.on-secondary-container
+Chip - Filter	Focused	State layer	Filter chip (selected) focus state layer opacity	md.comp.filter-chip.selected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Filter	Focused	Icon	Filter chip with leading icon (selected) focus icon color	md.comp.filter-chip.with-leading-icon.selected.focus.leading-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Focused	Icon	Filter chip with leading icon (unselected) focus icon color	md.comp.filter-chip.with-leading-icon.unselected.focus.leading-icon.color	md.sys.color.primary
+Chip - Filter	Focused	Icon	Filter chip with trailing icon (selected) focus icon color	md.comp.filter-chip.with-trailing-icon.selected.focus.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Focused	Icon	Filter chip with trailing icon (unselected) focus icon color	md.comp.filter-chip.with-trailing-icon.unselected.focus.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Focused	Icon	Filter chip with icon (unselected) focus icon color	md.comp.filter-chip.with-icon.unselected.focus.icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Focused	Icon	Filter chip with icon (selected) focus icon color	md.comp.filter-chip.with-icon.selected.focus.icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Hovered	Container	Filter chip elevated hover container elevation	md.comp.filter-chip.elevated.hover.container.elevation	md.sys.elevation.level2
+Chip - Filter	Hovered	Container	Filter chip (selected) hover container elevation	md.comp.filter-chip.flat.selected.hover.container.elevation	md.sys.elevation.level1
+Chip - Filter	Hovered	Container	Filter chip (unselected) hover container elevation	md.comp.filter-chip.flat.unselected.hover.container.elevation	md.sys.elevation.level0
+Chip - Filter	Hovered	Label text	Filter chip (unselected) hover label text color	md.comp.filter-chip.unselected.hover.label-text.color	md.sys.color.on-surface-variant
+Chip - Filter	Hovered	Label text	Filter chip (selected) hover label text color	md.comp.filter-chip.selected.hover.label-text.color	md.sys.color.on-secondary-container
+Chip - Filter	Hovered	State layer	Filter chip (unselected) hover state layer color	md.comp.filter-chip.unselected.hover.state-layer.color	md.sys.color.on-surface-variant
+Chip - Filter	Hovered	State layer	Filter chip (unselected) hover state layer opacity	md.comp.filter-chip.unselected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Filter	Hovered	State layer	Filter chip (selected) hover state layer color	md.comp.filter-chip.selected.hover.state-layer.color	md.sys.color.on-secondary-container
+Chip - Filter	Hovered	State layer	Filter chip (selected) hover state layer opacity	md.comp.filter-chip.selected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Filter	Hovered	Icon	Filter chip with leading icon (selected) hover icon color	md.comp.filter-chip.with-leading-icon.selected.hover.leading-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Hovered	Icon	Filter chip with leading icon (unselected) hover icon color	md.comp.filter-chip.with-leading-icon.unselected.hover.leading-icon.color	md.sys.color.primary
+Chip - Filter	Hovered	Icon	Filter chip with trailing icon (selected) hover icon color	md.comp.filter-chip.with-trailing-icon.selected.hover.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Hovered	Icon	Filter chip with trailing icon (unselected) hover icon color	md.comp.filter-chip.with-trailing-icon.unselected.hover.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Hovered	Icon	Filter chip with icon (unselected) hover icon color	md.comp.filter-chip.with-icon.unselected.hover.icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Hovered	Icon	Filter chip with icon (selected) hover icon color	md.comp.filter-chip.with-icon.selected.hover.icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Pressed (ripple)	Container	Filter chip (Elevated style) pressed container elevation	md.comp.filter-chip.elevated.pressed.container.elevation	md.sys.elevation.level1
+Chip - Filter	Pressed (ripple)	Container	Filter chip (selected) pressed container elevation	md.comp.filter-chip.flat.selected.pressed.container.elevation	md.sys.elevation.level0
+Chip - Filter	Pressed (ripple)	Container	Filter chip (unselected) pressed container elevation	md.comp.filter-chip.flat.unselected.pressed.container.elevation	md.sys.elevation.level0
+Chip - Filter	Pressed (ripple)	Label text	Filter chip (unselected) pressed label text color	md.comp.filter-chip.unselected.pressed.label-text.color	md.sys.color.on-surface-variant
+Chip - Filter	Pressed (ripple)	Label text	Filter chip (selected) pressed label text color	md.comp.filter-chip.selected.pressed.label-text.color	md.sys.color.on-secondary-container
+Chip - Filter	Pressed (ripple)	State layer	Filter chip (unselected) pressed state layer color	md.comp.filter-chip.unselected.pressed.state-layer.color	md.sys.color.on-secondary-container
+Chip - Filter	Pressed (ripple)	State layer	Filter chip (unselected) pressed state layer opacity	md.comp.filter-chip.unselected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Filter	Pressed (ripple)	State layer	Filter chip (selected) pressed state layer color	md.comp.filter-chip.selected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Chip - Filter	Pressed (ripple)	State layer	Filter chip (selected) pressed state layer opacity	md.comp.filter-chip.selected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Filter	Pressed (ripple)	Icon	Filter chip with leading icon (selected) pressed icon color	md.comp.filter-chip.with-leading-icon.selected.pressed.leading-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Pressed (ripple)	Icon	Filter chip with leading icon (unselected) pressed icon color	md.comp.filter-chip.with-leading-icon.unselected.pressed.leading-icon.color	md.sys.color.primary
+Chip - Filter	Pressed (ripple)	Icon	Filter chip with trailing icon (selected) pressed icon color	md.comp.filter-chip.with-trailing-icon.selected.pressed.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Pressed (ripple)	Icon	Filter chip with trailing icon (unselected) pressed icon color	md.comp.filter-chip.with-trailing-icon.unselected.pressed.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Pressed (ripple)	Icon	Filter chip with icon (unselected) pressed icon color	md.comp.filter-chip.with-icon.unselected.pressed.icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Pressed (ripple)	Icon	Filter chip with icon (selected) pressed icon color	md.comp.filter-chip.with-icon.selected.pressed.icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Dragged	Container	Filter chip dragged container elevation	md.comp.filter-chip.dragged.container.elevation	md.sys.elevation.level4
+Chip - Filter	Dragged	Label text	Filter chip (unselected) dragged label text color	md.comp.filter-chip.unselected.dragged.label-text.color	md.sys.color.on-surface-variant
+Chip - Filter	Dragged	Label text	Filter chip (selected) dragged label text color	md.comp.filter-chip.selected.dragged.label-text.color	md.sys.color.on-secondary-container
+Chip - Filter	Dragged	State layer	Filter chip (unselected) dragged state layer color	md.comp.filter-chip.unselected.dragged.state-layer.color	md.sys.color.on-surface-variant
+Chip - Filter	Dragged	State layer	Filter chip (unselected) dragged state layer opacity	md.comp.filter-chip.unselected.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Chip - Filter	Dragged	State layer	Filter chip (selected) dragged state layer color	md.comp.filter-chip.selected.dragged.state-layer.color	md.sys.color.on-secondary-container
+Chip - Filter	Dragged	State layer	Filter chip (selected) dragged state layer opacity	md.comp.filter-chip.selected.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Chip - Filter	Dragged	Icon	Filter chip with leading icon (selected) dragged icon color	md.comp.filter-chip.with-leading-icon.selected.dragged.leading-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Dragged	Icon	Filter chip with leading icon (unselected) dragged icon color	md.comp.filter-chip.with-leading-icon.unselected.dragged.leading-icon.color	md.sys.color.primary
+Chip - Filter	Dragged	Icon	Filter chip with trailing icon (selected) dragged icon color	md.comp.filter-chip.with-trailing-icon.selected.dragged.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Filter	Dragged	Icon	Filter chip with trailing icon (unselected) dragged icon color	md.comp.filter-chip.with-trailing-icon.unselected.dragged.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Dragged	Icon	Filter chip with icon (unselected) dragged icon color	md.comp.filter-chip.with-icon.unselected.dragged.icon.color	md.sys.color.on-surface-variant
+Chip - Filter	Dragged	Icon	Filter chip with icon (unselected) dragged icon color	md.comp.filter-chip.with-icon.selected.dragged.icon.color	md.sys.color.on-secondary-container
+Chip - Input	Enabled	Avatar	Input chip with avatar avatar size	md.comp.input-chip.with-avatar.avatar.size	24dp
+Chip - Input	Enabled	Avatar	Input chip with avatar avatar shape	md.comp.input-chip.with-avatar.avatar.shape	md.sys.shape.corner.full
+Chip - Input	Enabled	Container	Input chip container shape	md.comp.input-chip.container.shape	md.sys.shape.corner.small
+Chip - Input	Enabled	Container	Input chip container height	md.comp.input-chip.container.height	32dp
+Chip - Input	Enabled	Container	Input chip container elevation	md.comp.input-chip.container.elevation	md.sys.elevation.level0
+Chip - Input	Enabled	Container	Input chip unselected outline color	md.comp.input-chip.unselected.outline.color	md.sys.color.outline-variant
+Chip - Input	Enabled	Container	Input chip unselected outline width	md.comp.input-chip.unselected.outline.width	1dp
+Chip - Input	Enabled	Container	Input chip selected container color	md.comp.input-chip.selected.container.color	md.sys.color.secondary-container
+Chip - Input	Enabled	Container	Input chip selected outline width	md.comp.input-chip.selected.outline.width	0dp
+Chip - Input	Enabled	Container	Input chip outline color	md.comp.input-chip.outline.color	md.sys.color.outline
+Chip - Input	Enabled	Container	Input chip outline width	md.comp.input-chip.outline.width	1dp
+Chip - Input	Enabled	Label text	Input chip label text font	md.comp.input-chip.label-text.font	md.sys.typescale.label-large.font
+Chip - Input	Enabled	Label text	Input chip label text line height	md.comp.input-chip.label-text.line-height	md.sys.typescale.label-large.line-height
+Chip - Input	Enabled	Label text	Input chip label text size	md.comp.input-chip.label-text.size	md.sys.typescale.label-large.size
+Chip - Input	Enabled	Label text	Input chip label text weight	md.comp.input-chip.label-text.weight	md.sys.typescale.label-large.weight
+Chip - Input	Enabled	Label text	Input chip label text tracking	md.comp.input-chip.label-text.tracking	md.sys.typescale.label-large.tracking
+Chip - Input	Enabled	Label text	Input chip label text type style	md.comp.input-chip.label-text.type	Aa
+Chip - Input	Enabled	Label text	Input chip selected label text color	md.comp.input-chip.selected.label-text.color	md.sys.color.on-secondary-container
+Chip - Input	Enabled	Label text	Input chip unselected label text color	md.comp.input-chip.unselected.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Enabled	Label text	Input chip label text color	md.comp.input-chip.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Enabled	Leading icon	Input chip leading icon size	md.comp.input-chip.with-leading-icon.leading-icon.size	18dp
+Chip - Input	Enabled	Leading icon	Input chip with leading icon selected leading icon color	md.comp.input-chip.with-leading-icon.selected.leading-icon.color	md.sys.color.primary
+Chip - Input	Enabled	Leading icon	Input chip with leading icon unselected leading icon color	md.comp.input-chip.with-leading-icon.unselected.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Enabled	Leading icon	Input chip leading icon color	md.comp.input-chip.with-leading-icon.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Enabled	Trailing icon	Input chip trailing icon size	md.comp.input-chip.with-trailing-icon.trailing-icon.size	18dp
+Chip - Input	Enabled	Trailing icon	Input chip with trailing icon selected trailing icon color	md.comp.input-chip.with-trailing-icon.selected.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Input	Enabled	Trailing icon	Input chip with trailing icon unselected trailing icon color	md.comp.input-chip.with-trailing-icon.unselected.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Enabled	Trailing icon	Input chip trailing icon color	md.comp.input-chip.with-trailing-icon.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Disabled	Container	Input chip disabled unselected outline color	md.comp.input-chip.disabled.unselected.outline.color	md.sys.color.on-surface
+Chip - Input	Disabled	Container	Input chip disabled unselected outline opacity	md.comp.input-chip.disabled.unselected.outline.opacity	0.12
+Chip - Input	Disabled	Container	Input chip disabled selected container color	md.comp.input-chip.disabled.selected.container.color	md.sys.color.on-surface
+Chip - Input	Disabled	Container	Input chip disabled selected container opacity	md.comp.input-chip.disabled.selected.container.opacity	0.12
+Chip - Input	Disabled	Container	Input chip disabled outline color	md.comp.input-chip.disabled.outline.color	md.sys.color.on-surface
+Chip - Input	Disabled	Container	Input chip disabled outline opacity	md.comp.input-chip.disabled.outline.opacity	0.12
+Chip - Input	Disabled	Label text	Input chip disabled label text color	md.comp.input-chip.disabled.label-text.color	md.sys.color.on-surface
+Chip - Input	Disabled	Label text	Input chip disabled label text opacity	md.comp.input-chip.disabled.label-text.opacity	0.38
+Chip - Input	Disabled	Leading icon	Input chip with leading icon disabled leading icon color	md.comp.input-chip.with-leading-icon.disabled.leading-icon.color	md.sys.color.on-surface
+Chip - Input	Disabled	Leading icon	Input chip with leading icon disabled leading icon opacity	md.comp.input-chip.with-leading-icon.disabled.leading-icon.opacity	0.38
+Chip - Input	Disabled	Trailing icon	Input chip with trailing icon disabled trailing icon color	md.comp.input-chip.with-trailing-icon.disabled.trailing-icon.color	md.sys.color.on-surface
+Chip - Input	Disabled	Trailing icon	Input chip with trailing icon disabled trailing icon opacity	md.comp.input-chip.with-trailing-icon.disabled.trailing-icon.opacity	0.38
+Chip - Input	Disabled	Avatar	Input chip with avatar disabled avatar opacity	md.comp.input-chip.with-avatar.disabled.avatar.opacity	0.38
+Chip - Input	Hovered	Label text	Input chip unselected hover label text color	md.comp.input-chip.unselected.hover.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Hovered	Label text	Input chip selected hover label text color	md.comp.input-chip.selected.hover.label-text.color	md.sys.color.on-secondary-container
+Chip - Input	Hovered	Label text	Input chip hover label text color	md.comp.input-chip.hover.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Hovered	State layer	Input chip unselected hover state layer color	md.comp.input-chip.unselected.hover.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Hovered	State layer	Input chip unselected hover state layer opacity	md.comp.input-chip.unselected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Input	Hovered	State layer	Input chip selected hover state layer color	md.comp.input-chip.selected.hover.state-layer.color	md.sys.color.on-secondary-container
+Chip - Input	Hovered	State layer	Input chip selected hover state layer opacity	md.comp.input-chip.selected.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Input	Hovered	State layer	Input chip hover state layer color	md.comp.input-chip.hover.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Hovered	State layer	Input chip hover state layer opacity	md.comp.input-chip.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Input	Hovered	Leading icon	Input chip with leading icon unselected hover leading icon color	md.comp.input-chip.with-leading-icon.unselected.hover.leading-icon.color	md.sys.color.primary
+Chip - Input	Hovered	Leading icon	Input chip with leading icon selected hover leading icon color	md.comp.input-chip.with-leading-icon.selected.hover.leading-icon.color	md.sys.color.primary
+Chip - Input	Hovered	Leading icon	Input chip with leading icon hover leading icon color	md.comp.input-chip.with-leading-icon.hover.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Hovered	Trailing icon	Input chip with trailing icon unselected hover trailing icon color	md.comp.input-chip.with-trailing-icon.unselected.hover.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Hovered	Trailing icon	Input chip with trailing icon selected hover trailing icon color	md.comp.input-chip.with-trailing-icon.selected.hover.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Input	Hovered	Trailing icon	Input chip with trailing icon hover trailing icon color	md.comp.input-chip.with-trailing-icon.hover.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	Focus indicator	Input chip focus indicator color	md.comp.input-chip.focus.indicator.color	md.sys.color.secondary
+Chip - Input	Focused	Focus indicator	Input chip focus indicator thickness	md.comp.input-chip.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Chip - Input	Focused	Focus indicator	Input chip focus indicator offset	md.comp.input-chip.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Chip - Input	Focused	Container	Input chip unselected focus outline color	md.comp.input-chip.unselected.focus.outline.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	Container	Input chip focus outline color	md.comp.input-chip.focus.outline.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	Label text	Input chip unselected focus label text color	md.comp.input-chip.unselected.focus.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	Label text	Input chip selected focus label text color	md.comp.input-chip.selected.focus.label-text.color	md.sys.color.on-secondary-container
+Chip - Input	Focused	Label text	Input chip focus label text color	md.comp.input-chip.focus.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	State layer	Input chip unselected focus state layer color	md.comp.input-chip.unselected.focus.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	State layer	Input chip unselected focus state layer opacity	md.comp.input-chip.unselected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Input	Focused	State layer	Input chip selected focus state layer color	md.comp.input-chip.selected.focus.state-layer.color	md.sys.color.on-secondary-container
+Chip - Input	Focused	State layer	Input chip selected focus state layer opacity	md.comp.input-chip.selected.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Input	Focused	State layer	Input chip focus state layer color	md.comp.input-chip.focus.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	State layer	Input chip focus state layer opacity	md.comp.input-chip.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Input	Focused	Leading icon	Input chip with leading icon unselected focus leading icon color	md.comp.input-chip.with-leading-icon.unselected.focus.leading-icon.color	md.sys.color.primary
+Chip - Input	Focused	Leading icon	Input chip with leading icon selected focus leading icon color	md.comp.input-chip.with-leading-icon.selected.focus.leading-icon.color	md.sys.color.primary
+Chip - Input	Focused	Leading icon	Input chip with leading icon focus leading icon color	md.comp.input-chip.with-leading-icon.focus.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	Trailing icon	Input chip with trailing icon unselected focus trailing icon color	md.comp.input-chip.with-trailing-icon.unselected.focus.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Focused	Trailing icon	Input chip with trailing icon selected focus trailing icon color	md.comp.input-chip.with-trailing-icon.selected.focus.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Input	Focused	Trailing icon	Input chip with trailing icon focus trailing icon color	md.comp.input-chip.with-trailing-icon.focus.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	Label text	Input chip unselected pressed label text color	md.comp.input-chip.unselected.pressed.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	Label text	Input chip selected pressed label text color	md.comp.input-chip.selected.pressed.label-text.color	md.sys.color.on-secondary-container
+Chip - Input	Pressed (ripple)	Label text	Input chip pressed label text color	md.comp.input-chip.pressed.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	State layer	Input chip unselected pressed state layer color	md.comp.input-chip.unselected.pressed.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	State layer	Input chip unselected pressed state layer opacity	md.comp.input-chip.unselected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Input	Pressed (ripple)	State layer	Input chip selected pressed state layer color	md.comp.input-chip.selected.pressed.state-layer.color	md.sys.color.on-secondary-container
+Chip - Input	Pressed (ripple)	State layer	Input chip selected pressed state layer opacity	md.comp.input-chip.selected.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Input	Pressed (ripple)	State layer	Input chip pressed state layer color	md.comp.input-chip.pressed.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	State layer	Input chip pressed state layer opacity	md.comp.input-chip.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Input	Pressed (ripple)	Leading icon	Input chip with leading icon unselected pressed leading icon color	md.comp.input-chip.with-leading-icon.unselected.pressed.leading-icon.color	md.sys.color.primary
+Chip - Input	Pressed (ripple)	Leading icon	Input chip with leading icon selected pressed leading icon color	md.comp.input-chip.with-leading-icon.selected.pressed.leading-icon.color	md.sys.color.primary
+Chip - Input	Pressed (ripple)	Leading icon	Input chip with leading icon pressed leading icon color	md.comp.input-chip.with-leading-icon.pressed.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	Trailing icon	Input chip with trailing icon unselected pressed trailing icon color	md.comp.input-chip.with-trailing-icon.unselected.pressed.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Pressed (ripple)	Trailing icon	Input chip with trailing icon selected pressed trailing icon color	md.comp.input-chip.with-trailing-icon.selected.pressed.trailing-icon.color	md.sys.color.on-secondary-container
+Chip - Input	Pressed (ripple)	Trailing icon	Input chip with trailing icon pressed trailing icon color	md.comp.input-chip.with-trailing-icon.pressed.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	Container	Input chip dragged container elevation	md.comp.input-chip.dragged.container.elevation	md.sys.elevation.level4
+Chip - Input	Dragged	Label text	Input chip unselected dragged label text color	md.comp.input-chip.unselected.dragged.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	Label text	Input chip selected dragged label text color	md.comp.input-chip.selected.dragged.label-text.color	md.sys.color.on-secondary-container
+Chip - Input	Dragged	Label text	Input chip dragged label text color	md.comp.input-chip.dragged.label-text.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	State layer	Input chip unselected dragged state layer color	md.comp.input-chip.unselected.dragged.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	State layer	Input chip unselected dragged state layer opacity	md.comp.input-chip.unselected.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Chip - Input	Dragged	State layer	Input chip selected dragged state layer color	md.comp.input-chip.selected.dragged.state-layer.color	md.sys.color.on-secondary-container
+Chip - Input	Dragged	State layer	Input chip selected dragged state layer opacity	md.comp.input-chip.selected.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Chip - Input	Dragged	State layer	Input chip dragged state layer color	md.comp.input-chip.dragged.state-layer.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	State layer	Input chip dragged state layer opacity	md.comp.input-chip.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity
+Chip - Input	Dragged	Trailing icon	Input chip with trailing icon unselected dragged trailing icon color	md.comp.input-chip.with-trailing-icon.unselected.dragged.trailing-icon.color	md.sys.color.primary
+Chip - Input	Dragged	Trailing icon	Input chip with trailing icon selected dragged trailing icon color	md.comp.input-chip.with-trailing-icon.selected.dragged.trailing-icon.color	md.sys.color.primary
+Chip - Input	Dragged	Trailing icon	Input chip with trailing icon dragged trailing icon color	md.comp.input-chip.with-trailing-icon.dragged.trailing-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	Leading icon	Input chip with leading icon unselected dragged leading icon color	md.comp.input-chip.with-leading-icon.unselected.dragged.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Input	Dragged	Leading icon	Input chip with leading icon selected dragged leading icon color	md.comp.input-chip.with-leading-icon.selected.dragged.leading-icon.color	md.sys.color.on-secondary-container
+Chip - Input	Dragged	Leading icon	Input chip with leading icon draged leading icon color	md.comp.input-chip.with-leading-icon.dragged.leading-icon.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Enabled	Container	Suggestion chip container shape	md.comp.suggestion-chip.container.shape	md.sys.shape.corner.small
+Chip - Suggestion	Enabled	Container	Suggestion chip container height	md.comp.suggestion-chip.container.height	32dp
+Chip - Suggestion	Enabled	Container	Suggestion chip container elevation	md.comp.suggestion-chip.flat.container.elevation	md.sys.elevation.level0
+Chip - Suggestion	Enabled	Container	Suggestion chip container outline color	md.comp.suggestion-chip.flat.outline.color	md.sys.color.outline-variant
+Chip - Suggestion	Enabled	Container	Suggestion chip container outline width	md.comp.suggestion-chip.flat.outline.width	1dp
+Chip - Suggestion	Enabled	Container	Suggestion chip elevated container elevation	md.comp.suggestion-chip.elevated.container.elevation	md.sys.elevation.level1
+Chip - Suggestion	Enabled	Container	Suggestion chip elevated container color	md.comp.suggestion-chip.elevated.container.color	md.sys.color.surface-container-low
+Chip - Suggestion	Enabled	Container	Suggestion chip elevated container shadow color	md.comp.suggestion-chip.elevated.container.shadow-color	md.sys.color.shadow
+Chip - Suggestion	Enabled	Container	Suggestion chip container surface tint color	md.comp.suggestion-chip.container.surface-tint-layer.color	md.sys.color.surface-tint
+Chip - Suggestion	Enabled	Icon	Suggestion chip leading icon color	md.comp.suggestion-chip.with-leading-icon.leading-icon.color	md.sys.color.primary
+Chip - Suggestion	Enabled	Icon	Suggestion chip leading icon size	md.comp.suggestion-chip.with-leading-icon.leading-icon.size	18dp
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text font	md.comp.suggestion-chip.label-text.font	md.sys.typescale.label-large.font
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text line height	md.comp.suggestion-chip.label-text.line-height	md.sys.typescale.label-large.line-height
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text size	md.comp.suggestion-chip.label-text.size	md.sys.typescale.label-large.size
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text weight	md.comp.suggestion-chip.label-text.weight	md.sys.typescale.label-large.weight
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text tracking	md.comp.suggestion-chip.label-text.tracking	md.sys.typescale.label-large.tracking
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text type style	md.comp.suggestion-chip.label-text.type	Aa
+Chip - Suggestion	Enabled	Label text	Suggestion chip label text color	md.comp.suggestion-chip.label-text.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Disabled	Container	Suggestion chip disabled outline color	md.comp.suggestion-chip.flat.disabled.outline.color	md.sys.color.on-surface
+Chip - Suggestion	Disabled	Container	Suggestion chip disabled outline opacity	md.comp.suggestion-chip.flat.disabled.outline.opacity	0.12
+Chip - Suggestion	Disabled	Container	Suggestion chip elevated disabled container elevation	md.comp.suggestion-chip.elevated.disabled.container.elevation	md.sys.elevation.level0
+Chip - Suggestion	Disabled	Container	Suggestion chip elevated disabled container color	md.comp.suggestion-chip.elevated.disabled.container.color	md.sys.color.on-surface
+Chip - Suggestion	Disabled	Container	Suggestion chip elevated disabled container opacity	md.comp.suggestion-chip.elevated.disabled.container.opacity	0.12
+Chip - Suggestion	Disabled	Icon	Suggestion chip disabled leading icon color	md.comp.suggestion-chip.with-leading-icon.disabled.leading-icon.color	md.sys.color.on-surface
+Chip - Suggestion	Disabled	Icon	Suggestion chip disabled leading icon opacity	md.comp.suggestion-chip.with-leading-icon.disabled.leading-icon.opacity	0.38
+Chip - Suggestion	Disabled	Label text	Suggestion chip disabled label text color	md.comp.suggestion-chip.disabled.label-text.color	md.sys.color.on-surface
+Chip - Suggestion	Disabled	Label text	Suggestion chip disabled label text opacity	md.comp.suggestion-chip.disabled.label-text.opacity	0.38
+Chip - Suggestion	Hovered	Container	Suggestion chip elevated hover container elevation	md.comp.suggestion-chip.elevated.hover.container.elevation	md.sys.elevation.level2
+Chip - Suggestion	Hovered	Icon	Suggestion chip hover leading icon color	md.comp.suggestion-chip.with-leading-icon.hover.leading-icon.color	md.sys.color.primary
+Chip - Suggestion	Hovered	Label text	Suggestion chip hover label text color	md.comp.suggestion-chip.hover.label-text.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Hovered	State layer	Suggestion chip elevated hover state layer color	md.comp.suggestion-chip.hover.state-layer.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Hovered	State layer	Suggestion chip elevated hover state layer opacity	md.comp.suggestion-chip.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+Chip - Suggestion	Focused	Focus indicator	Suggestion chip focus indicator color	md.comp.suggestion-chip.focus.indicator.color	md.sys.color.secondary
+Chip - Suggestion	Focused	Focus indicator	Suggestion chip focus indicator thickness	md.comp.suggestion-chip.focus.indicator.thickness	md.sys.state.focus-indicator.thickness
+Chip - Suggestion	Focused	Focus indicator	Suggestion chip focus indicator offset	md.comp.suggestion-chip.focus.indicator.outline.offset	md.sys.state.focus-indicator.outer-offset
+Chip - Suggestion	Focused	Container	Suggestion chip focus outline color	md.comp.suggestion-chip.flat.focus.outline.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Focused	Container	Suggestion chip elevated focus container elevation	md.comp.suggestion-chip.elevated.focus.container.elevation	md.sys.elevation.level1
+Chip - Suggestion	Focused	Icon	Suggestion chip focus leading icon color	md.comp.suggestion-chip.with-leading-icon.focus.leading-icon.color	md.sys.color.primary
+Chip - Suggestion	Focused	Label text	Suggestion chip focus label text color	md.comp.suggestion-chip.focus.label-text.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Focused	State layer	Suggestion chip focus state layer color	md.comp.suggestion-chip.focus.state-layer.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Focused	State layer	Suggestion chip focus state layer opacity	md.comp.suggestion-chip.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+Chip - Suggestion	Pressed (ripple)	Container	Suggestion chip elevated pressed container elevation	md.comp.suggestion-chip.elevated.pressed.container.elevation	md.sys.elevation.level1
+Chip - Suggestion	Pressed (ripple)	Icon	Suggestion chip pressed leading icon color	md.comp.suggestion-chip.with-leading-icon.pressed.leading-icon.color	md.sys.color.primary
+Chip - Suggestion	Pressed (ripple)	Label text	Suggestion chip elevated pressed label text color	md.comp.suggestion-chip.pressed.label-text.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Pressed (ripple)	State layer	Suggestion chip elevated pressed state layer color	md.comp.suggestion-chip.pressed.state-layer.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Pressed (ripple)	State layer	Suggestion chip elevated pressed state layer opacity	md.comp.suggestion-chip.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+Chip - Suggestion	Dragged	Container	Suggestion chip dragged container elevation	md.comp.suggestion-chip.dragged.container.elevation	md.sys.elevation.level4
+Chip - Suggestion	Dragged	Icon	Suggestion chip dragged leading icon color	md.comp.suggestion-chip.with-leading-icon.dragged.leading-icon.color	md.sys.color.primary
+Chip - Suggestion	Dragged	Label text	Suggestion chip dragged label text color	md.comp.suggestion-chip.dragged.label-text.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Dragged	State layer	Suggestion chip dragged state layer color	md.comp.suggestion-chip.dragged.state-layer.color	md.sys.color.on-surface-variant
+Chip - Suggestion	Dragged	State layer	Suggestion chip dragged state layer opacity	md.comp.suggestion-chip.dragged.state-layer.opacity	md.sys.state.dragged.state-layer-opacity

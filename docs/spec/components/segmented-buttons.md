@@ -283,7 +283,7 @@ Design tokens are used to apply color values. This involves using tokens that ma
 
 ## Tokens
 
-Moved to `segmented-buttons.tokens.json`. Query it with `bash scripts/spec.sh tokens segmented-buttons`.
+Moved to `segmented-buttons.tokens.json`. The current rows are in `segmented-buttons.tokens.tsv` (set, state, element, name, token, value), also printed by `bash scripts/spec.sh tokens segmented-buttons`.
 
 ## Interaction states
 
