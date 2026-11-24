@@ -1,0 +1,13 @@
+# doc<TAB>source paths (files or directories, space-separated). check-docs.sh compares a content hash of these with the docs-sync marker in the doc.
+# After verifying a doc against its sources: bash scripts/check-docs.sh --stamp <doc>
+docs/architecture.md	src/components/custom/pressable.tsx src/components/custom/surface.tsx src/components/custom/state-layer.tsx src/hooks src/utilities/create-component-context.ts
+docs/setup.md	src/configure.ts src/init.ts src/index.ts src/theme/settings.ts src/utilities/load-fonts.ts
+docs/building-blocks/pressable.md	src/components/custom/pressable.tsx
+docs/building-blocks/surface.md	src/components/custom/surface.tsx
+docs/building-blocks/state-layer.md	src/components/custom/state-layer.tsx
+docs/building-blocks/context-and-hooks.md	src/utilities/create-component-context.ts src/hooks
+docs/components/button.md	src/components/ui/button.tsx
+docs/components/icon-button.md	src/components/ui/icon-button.tsx
+docs/components/split-button.md	src/components/ui/split-button.tsx
+docs/components/fab.md	src/components/ui/fab.tsx
+docs/components/extended-fab.md	src/components/ui/extended-fab.tsx

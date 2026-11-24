@@ -61,6 +61,7 @@
     "typecheck:example": "tsc -p example/tsconfig.json --noEmit",
     "check:components": "bash scripts/check-components.sh",
     "check:demos": "bash scripts/check-demos.sh",
+    "check:docs": "bash scripts/check-docs.sh",
     "verify": "bash scripts/verify.sh",
     "package": "npm pack",
     "example": "bun run build && bun run --cwd example start",

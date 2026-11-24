@@ -6,12 +6,12 @@ This library is Expressive first. When the M3 spec gives baseline and Expressive
 
 ## Commands
 
-`bun run verify` runs every check in order and stops at the first failure: `lint:fix`, `typecheck`, `check:components`, `check:demos`, `build`, `typecheck:example`. It tees each step to `logs/tooling/<step>.txt`; read the log on failure instead of re-running. Lint runs with `--max-warnings=0`, so a warning is a failure. A failing check stops the work, whoever caused it. Green means all six steps passed; anything less is unverified.
+`bun run verify` runs every check in order and stops at the first failure: `lint:fix`, `typecheck`, `check:components`, `check:demos`, `check:docs`, `build`, `typecheck:example`. It tees each step to `logs/tooling/<step>.txt`; read the log on failure instead of re-running. Lint runs with `--max-warnings=0`, so a warning is a failure. A failing check stops the work, whoever caused it. Green means all seven steps passed; anything less is unverified.
 
 Single checks, when one is enough:
 
 - `bun run typecheck`, `bun run typecheck:example`, `bun run lint`, `bun run lint:fix`
-- `bun run check:components` (conformance checker for `src/components/`), `bun run check:demos` (example screens)
+- `bun run check:components` (conformance checker for `src/components/`), `bun run check:demos` (example screens), `bun run check:docs` (docs against code, see Docs)
 - `bun run build` (builder-bob, then `scripts/fix-dts-aliases.mjs`), `bun run watch`, `bun run clean`, `bun run package`
 - `bun run example`, `example:ios`, `example:android`, `example:web` (each builds the library first)
 - `bash scripts/check-stack.sh` after a dependency bump: compares installed versions with the claims in `docs/stack-playbook.md`
@@ -55,6 +55,14 @@ Skills (`.claude/skills/`):
 - `unistyles`: deep lookup into the official unistyles docs, for what the rule does not answer
 
 Agents: `component-reviewer` (after writing a component), `demo-reviewer` (after writing a screen), and the six `m3-audit-*` agents that `/m3-audit` runs.
+
+## Docs
+
+`bun run check:docs` (`scripts/check-docs.sh`) checks `README.md`, `docs/*.md`, `docs/building-blocks/` and `docs/components/` against the code: every file path a doc mentions exists, no doc mentions a removed thing, `pkg@range` strings match the `package.json` peer ranges, and each mapped doc's `<!-- docs-sync: <hash> -->` marker matches a hash of its source files. `scripts/docs-map.tsv` maps each doc to its sources, and a new doc under `docs/components/` or `docs/building-blocks/` needs a row there. `scripts/docs-ignore-paths.txt` lists intentional references to files that no longer exist.
+
+When a doc is out of sync, read its sources, correct the doc, then run `bash scripts/check-docs.sh --stamp <doc>`. Stamping asserts you verified the doc, so never stamp one you did not read against the source.
+
+A `Stop` hook (`scripts/docs-stop-hook.sh`, registered in `.claude/settings.json`) runs the checker at the end of a turn when `src/`, `docs/`, `README.md` or `package.json` have uncommitted changes, and sends Claude back to fix any drift once. `docs/spec/` and the two `*_PLAN.md` files are not checked.
 
 ## Theming and exports
 
