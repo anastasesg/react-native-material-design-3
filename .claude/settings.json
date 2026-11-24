@@ -16,5 +16,8 @@
       "Bash(bat --plain --paging=never:*)",
       "Bash(jq:*)"
     ]
+  },
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/docs-stop-hook.sh\"" }] }]
   }
 }
