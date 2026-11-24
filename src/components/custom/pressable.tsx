@@ -2,9 +2,9 @@ import React, { useImperativeHandle, useMemo } from 'react';
 import type { Insets, NativeSyntheticEvent, StyleProp, TargetedEvent, ViewProps, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import type {
-  ComposedGesture,
   GestureStateChangeEvent,
   GestureType,
+  LegacyComposedGesture,
   LongPressGestureHandlerEventPayload,
   TapGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
@@ -305,12 +305,12 @@ function Pressable({
   // --- Compose gestures ---
   // Only include gestures that are actually needed to avoid RNGH recognition latency.
   // Disabled gestures in Simultaneous/Exclusive trees can still add processing overhead.
-  let pressGesture: GestureType | ComposedGesture = tap;
+  let pressGesture: GestureType | LegacyComposedGesture = tap;
   if (onLongPress) {
     pressGesture = Gesture.Exclusive(longPress, tap);
   }
 
-  const parts: (GestureType | ComposedGesture)[] = [pressGesture, hoverGesture];
+  const parts: (GestureType | LegacyComposedGesture)[] = [pressGesture, hoverGesture];
   if (draggable) parts.push(dragGesture);
   if (externalGesture) parts.push(externalGesture);
 

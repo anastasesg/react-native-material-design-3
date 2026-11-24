@@ -41,9 +41,14 @@ const interpolateTypography = (
   x: number,
   inputRange: readonly number[],
   outputRange: readonly TypographyStyle[],
-  type: Extrapolation = Extrapolation.CLAMP,
+  type?: Extrapolation,
 ): TypographyStyle => {
   'worklet';
+
+  // Resolved in the body, not as a parameter default: the worklets Babel plugin (0.13) does not
+  // capture closure variables referenced in parameter initializers, so `Extrapolation` would be
+  // undefined on the UI runtime.
+  const extrapolation = type ?? Extrapolation.CLAMP;
 
   const fontSizes = outputRange.map((s) => s.fontSize);
   const letterSpacings = outputRange.map((s) => s.letterSpacing);
@@ -55,9 +60,9 @@ const interpolateTypography = (
 
   return {
     fontFamily: target.fontFamily,
-    fontSize: interpolate(x, inputRange, fontSizes, type),
+    fontSize: interpolate(x, inputRange, fontSizes, extrapolation),
     lineHeight: undefined,
-    letterSpacing: interpolate(x, inputRange, letterSpacings, type),
+    letterSpacing: interpolate(x, inputRange, letterSpacings, extrapolation),
     fontWeight: target.fontWeight,
     fontStyle: target.fontStyle ?? 'normal',
   };

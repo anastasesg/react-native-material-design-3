@@ -612,9 +612,11 @@ NavigationRailIcon.displayName = 'NavigationRailIcon';
 
 function NavigationRailLabel({ style, ...props }: NavigationRailLabelProps) {
   const { active, variant: railVariant } = useRailItem();
-  styles.useVariants({ active, railVariant });
+  styles.useVariants({ active });
 
-  return <Text style={[styles.label, style]} numberOfLines={1} {...props} />;
+  const typography = railVariant === 'expanded' ? styles.labelExpanded : styles.labelCollapsed;
+
+  return <Text style={[styles.label, typography, style]} numberOfLines={1} {...props} />;
 }
 
 NavigationRailLabel.displayName = 'NavigationRailLabel';
@@ -841,23 +843,21 @@ const styles = StyleSheet.create((theme, rt) => ({
       active: {
         true: {
           color: theme.scheme.secondary,
-          fontWeight: '500',
         },
         false: {
           color: theme.scheme.onSurfaceVariant,
-          fontWeight: '500',
-        },
-      },
-      railVariant: {
-        collapsed: {
-          ...theme.typography.label.large,
-        },
-        expanded: {
-          ...theme.typography.title.medium,
-          textAlign: 'left',
         },
       },
     },
+  },
+  // Typography lives outside `variants`: unistyles 3.8 widens spread theme tokens inside
+  // variant objects (fontWeight -> string), which RN's TextStyle rejects.
+  labelCollapsed: {
+    ...theme.typography.label.large,
+  },
+  labelExpanded: {
+    ...theme.typography.title.medium,
+    textAlign: 'left',
   },
 
   // --- Badge text ---

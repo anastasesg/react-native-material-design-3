@@ -56,14 +56,15 @@ type ExtendedFABSize = 'small' | 'medium' | 'large';
  * | surface            | surfaceContainerHigh    | primary                 | primary                |
  */
 type ExtendedFABColorStyle =
-  | 'primaryContainer'
-  | 'secondaryContainer'
-  | 'tertiaryContainer'
-  | 'primary'
-  | 'secondary'
-  | 'tertiary'
-  /** @deprecated M3 Expressive: "No longer recommended." Use a container variant instead. */
-  | 'surface';
+
+    | 'primaryContainer'
+    | 'secondaryContainer'
+    | 'tertiaryContainer'
+    | 'primary'
+    | 'secondary'
+    | 'tertiary'
+    /** @deprecated M3 Expressive: "No longer recommended." Use a container variant instead. */
+    | 'surface';
 
 /**
  * M3 Extended FAB spec tokens per size:
@@ -586,28 +587,7 @@ const ExtendedFABLabel = React.memo(function ExtendedFABLabel({ style, ...props 
 const styles = StyleSheet.create((theme) => ({
   // Empty root style — exists as the anchor for consumer `style` prop overrides
   // applied via `[styles.root, style]` on the Pressable wrapper.
-  root: {
-    variants: {
-      size: {
-        small: {},
-        medium: {},
-        large: {},
-      },
-      colorStyle: {
-        primaryContainer: {},
-        secondaryContainer: {},
-        tertiaryContainer: {},
-        primary: {},
-        secondary: {},
-        tertiary: {},
-        surface: {},
-      },
-      disabled: {
-        true: {},
-        false: {},
-      },
-    },
-  },
+  root: {},
   // The visible FAB container. Rendered inside Surface (which clips to
   // animated borderRadius). Layout, colors, and dimensions are all variant-driven.
   container: {
