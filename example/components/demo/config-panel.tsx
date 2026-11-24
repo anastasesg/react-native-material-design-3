@@ -7,7 +7,12 @@ import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon
 import { Slider } from 'react-native-material-design/ui/slider';
 import { Switch, SwitchLabel, SwitchToggle } from 'react-native-material-design/ui/switch';
 import { Text } from 'react-native-material-design/ui/text';
-import { TextField, TextFieldInput } from 'react-native-material-design/ui/text-field';
+import {
+  TextField,
+  TextFieldContainer,
+  TextFieldInput,
+  TextFieldLabel,
+} from 'react-native-material-design/ui/text-field';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { IconPicker } from './icon-picker';
@@ -77,8 +82,11 @@ function TextControl({
   onChange: (v: string) => void;
 }) {
   return (
-    <TextField label={field.label} variant="outlined">
-      <TextFieldInput value={value} onChangeText={onChange} />
+    <TextField variant="outlined">
+      <TextFieldContainer>
+        <TextFieldInput value={value} onChangeText={onChange} />
+        <TextFieldLabel>{field.label}</TextFieldLabel>
+      </TextFieldContainer>
     </TextField>
   );
 }
@@ -133,15 +141,18 @@ function NumberControl({
         <IconButtonIcon name="remove" />
       </IconButton>
       <View style={styles.numberFieldWrapper}>
-        <TextField label={field.label} variant="outlined">
-          <TextFieldInput
-            value={String(value)}
-            onChangeText={(text) => {
-              const n = Number(text);
-              if (!Number.isNaN(n)) onChange(Math.min(field.max, Math.max(field.min, n)));
-            }}
-            keyboardType="numeric"
-          />
+        <TextField variant="outlined">
+          <TextFieldContainer>
+            <TextFieldInput
+              value={String(value)}
+              onChangeText={(text) => {
+                const n = Number(text);
+                if (!Number.isNaN(n)) onChange(Math.min(field.max, Math.max(field.min, n)));
+              }}
+              keyboardType="numeric"
+            />
+            <TextFieldLabel>{field.label}</TextFieldLabel>
+          </TextFieldContainer>
         </TextField>
       </View>
       <IconButton

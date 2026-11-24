@@ -9,13 +9,16 @@ import {
   AppbarTitle,
 } from 'react-native-material-design/ui/app-bar';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 import {
   Search,
+  SearchBack,
+  SearchBar,
   SearchContent,
+  SearchHeader,
   SearchInput,
   SearchLeadingIcon,
-  SearchTrailingIcon,
+  SearchView,
 } from 'react-native-material-design/ui/search';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
@@ -76,16 +79,29 @@ export default function AppBarsScreen() {
             <Appbar variant="search" elevation={v.elevation}>
               <AppbarSearch>
                 <Search open={searchExpanded} onOpenChange={setSearchExpanded} layout="docked">
-                  <SearchLeadingIcon name="search" />
-                  <SearchInput placeholder="Search" />
-                  <SearchTrailingIcon name="mic" />
-                  <SearchContent>
-                    <View style={styles.searchPlaceholder}>
-                      <Text variant="body" size="medium" style={styles.muted}>
-                        Search suggestions appear here
-                      </Text>
-                    </View>
-                  </SearchContent>
+                  <SearchBar>
+                    <SearchLeadingIcon name="search" />
+                    <SearchInput placeholder="Search" />
+                    <IconButton accessibilityLabel="Voice search">
+                      <IconButtonIcon name="mic" />
+                    </IconButton>
+                  </SearchBar>
+                  <SearchView>
+                    <SearchHeader>
+                      <SearchBack />
+                      <SearchInput placeholder="Search" />
+                      <IconButton accessibilityLabel="Voice search">
+                        <IconButtonIcon name="mic" />
+                      </IconButton>
+                    </SearchHeader>
+                    <SearchContent>
+                      <View style={styles.searchPlaceholder}>
+                        <Text variant="body" size="medium" style={styles.muted}>
+                          Search suggestions appear here
+                        </Text>
+                      </View>
+                    </SearchContent>
+                  </SearchView>
                 </Search>
               </AppbarSearch>
               {v.trailingCount > 0 && (

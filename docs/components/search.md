@@ -1,0 +1,145 @@
+# Search — Implementation Reference
+
+> Search lets people enter a keyword or phrase and see results. This document describes the library's `Search` implementation, its API, its motion, and how it maps to the M3 spec.
+
+Source: [`src/components/ui/search.tsx`](../../src/components/ui/search.tsx) · Example screen: [`example/app/components/search.tsx`](../../example/app/components/search.tsx) · Local spec: [`docs/spec/components/search.md`](../spec/components/search.md)
+
+Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`ambients`](../building-blocks/ambients.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
+
+M3 Spec: [Overview](https://m3.material.io/components/search/overview) · [Specs](https://m3.material.io/components/search/specs) · [Guidelines](https://m3.material.io/components/search/guidelines) · [Accessibility](https://m3.material.io/components/search/accessibility)
+
+---
+
+## Composition Pattern
+
+`Search` is a compound component with two halves: `SearchBar`, the collapsed pill that sits in the page, and `SearchView`, the expanded overlay. Each half holds its own `SearchInput`, because the bar shows a placeholder and the view's header holds the text field.
+
+```tsx
+import {
+  Search,
+  SearchBack,
+  SearchBar,
+  SearchContent,
+  SearchHeader,
+  SearchInput,
+  SearchLeadingIcon,
+  SearchView,
+} from 'react-native-material-design/ui/search';
+import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+
+<Search open={open} onOpenChange={setOpen} layout="docked">
+  <SearchBar>
+    <SearchLeadingIcon name="search" />
+    <SearchInput placeholder="Search" value={query} />
+    <IconButton accessibilityLabel="Voice search">
+      <IconButtonIcon name="mic" />
+    </IconButton>
+  </SearchBar>
+  <SearchView>
+    <SearchHeader>
+      <SearchBack />
+      <SearchInput placeholder="Search" value={query} onChangeText={setQuery} />
+    </SearchHeader>
+    <SearchContent>{/* suggestions or results */}</SearchContent>
+  </SearchView>
+</Search>;
+```
+
+Nothing scans `children`. `SearchBar` renders where the consumer puts it, `SearchView` renders its overlay in a `Modal`, and every part reads the state it needs from context with `useSearch()`.
+
+### Sub-components
+
+- `Search` is the root. It owns the open state and the expand and collapse motion.
+- `SearchBar` is the collapsed pill. It is a `Pressable`, a `Surface` and a `StateLayer`, and a press opens the view.
+- `SearchLeadingIcon` is a decorative leading icon, hidden from the accessibility tree. For a pressable one, place an `IconButton`.
+- `SearchInput` is the placeholder text (or the current `value`) in the bar, and a `TextInput` in the header. It takes the props of a `TextInput`.
+- `SearchView` is the expanded overlay. It renders nothing while the search is closed.
+- `SearchHeader` is the pill at the top of the view. It starts over the bar and moves up to its place.
+- `SearchBack` is the header's back button. It closes the view.
+- `SearchContent` is the results area. Full screen it fills the rest of the screen, docked it is a dropdown under the header.
+
+Trailing actions are plain `IconButton`s, so every one needs an `accessibilityLabel`.
+
+---
+
+## Props
+
+### SearchProps
+
+- `open`, `defaultOpen` and `onOpenChange` control the state. `defaultOpen` is `false`.
+- `layout` is `'full-screen'` (default) or `'docked'`.
+- `disabled` stops the bar from opening and disables the icon buttons in it. Default `false`.
+- `style` applies to the wrapper around the bar, after the animated horizontal margin, so a `marginHorizontal` here replaces the animation. An app bar uses this to zero the margin.
+
+### SearchBarProps
+
+`Pressable` props except `disabled`, `style` and `children`. `onPress` runs after the bar has started opening. `style` is applied to the bar container for background, padding and layout. `accessibilityLabel` defaults to `'Search'`.
+
+### SearchInputProps
+
+`TextInput` props except `style` and `editable`. `placeholder` defaults to `'Search'`. `autoFocus` defaults to `true` and only applies in a `SearchHeader`, where the input takes focus about 100ms after the view opens.
+
+### SearchBackProps
+
+`IconButton` props except `children`. `accessibilityLabel` defaults to `'Back'`.
+
+---
+
+## Layouts
+
+`full-screen` puts a surface (`surfaceContainerLow`) over the whole screen, with the header under the status bar and the content filling the rest.
+
+`docked` dims the page with a scrim, keeps the header at the bar's place, and shows the content in a dropdown 2dp below it. The dropdown is 360dp to 720dp wide, at least 240dp and at most two thirds of the screen high (bar included), with the medium corner (`md.comp.search-view.contained.docked.results.shape`).
+
+Only the contained style is built. The divided style is the M3 baseline and the spec says to use contained with Expressive.
+
+---
+
+## Motion
+
+One `progress` shared value (0 collapsed, 1 expanded) runs on the fast spatial spring (`md.comp.search-bar.contained.motion.spring`) and everything derives from it:
+
+- The horizontal margin of the bar and the header goes from 24dp to 12dp. It is a layout property on purpose, because the bar grows and its neighbours must reflow.
+- The header translates from the bar's measured position to its place under the status bar. The distance is measured when a press starts the expansion, and when `open` or `defaultOpen` opens the search from outside, so a search opened by state starts from the bar too.
+- The full-screen surface, the docked dropdown and the scrim fade with `progress`, clamped.
+
+The overlay stays mounted until the close spring finishes. Under reduced motion the spring becomes a near-instant snap through `useMotionConfig`.
+
+The overlay is an RN `Modal`, like the library's other overlays. The library has no portal host yet, so `.claude/rules/motion.md`'s always-mounted overlay is not possible here.
+
+---
+
+## Ambients
+
+`SearchBar` and `SearchHeader` set `Defaults` for `iconButton` to small and standard (and disabled when the search is), so the icon buttons a consumer places in either row look as the spec draws them. The `Defaults` sit on the two rows only, so a button inside `SearchContent` keeps its own look. A prop on an icon button still wins.
+
+`Search` reads and resets no `Edges` or `Selection`.
+
+---
+
+## Layout details
+
+- The bar and the header are 56dp high with 4dp padding at the sides and a 4dp gap. A leading icon or back button is a 48dp box, so the text starts one gap after it. With no leading icon the input adds 12dp, which puts the text 16dp from the edge.
+- Whether a leading icon is there is not read from `children`: `SearchLeadingIcon` and `SearchBack` register with their row in a layout effect, and the row counts them.
+- The bar has elevation level 3 (`md.comp.search-bar.container.elevation`) and no elevation while disabled. A disabled bar is dimmed with the state layer's disabled overlay, and its text and icon with the disabled content opacity. The header is a plain pill. The docked dropdown has no shadow, because `Surface` needs a `Pressable` and the library does not hand-roll shadows.
+
+---
+
+## Accessibility
+
+- The bar has `accessibilityRole="search"`, an `accessibilityLabel` (default `'Search'`) and `accessibilityState` with `disabled` and `expanded`.
+- The leading icon is hidden from the accessibility tree.
+- The scrim of the docked layout is a button labelled `'Close search'`.
+- `SearchBack` is labelled `'Back'` and the hardware back button closes the overlay through `onRequestClose`.
+- Trailing icon buttons need their own `accessibilityLabel`.
+
+---
+
+## Known limits
+
+- With no trailing action the text can run to 4dp from the edge, where the spec has 16dp, because the bar cannot see that no icon button follows.
+- The `autoFocus` timer is a fixed 100ms.
+- `usePresence` is not used because it ignores reduced motion; the root keeps its own presence on `useMotionConfig`.
+- The divided style and predictive back are not built.
+
+<!-- docs-sync: b14a89275b67 -->

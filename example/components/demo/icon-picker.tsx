@@ -3,7 +3,12 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { Icon, Icons, MaterialSymbol } from 'react-native-material-design/ui/icon';
 import { Menu, MenuItem, MenuItemLabel, MenuItemLeadingIcon } from 'react-native-material-design/ui/menus';
 import { Text } from 'react-native-material-design/ui/text';
-import { TextField, TextFieldInput } from 'react-native-material-design/ui/text-field';
+import {
+  TextField,
+  TextFieldContainer,
+  TextFieldInput,
+  TextFieldLabel,
+} from 'react-native-material-design/ui/text-field';
 import { StyleSheet } from 'react-native-unistyles';
 
 type IconPickerProps = {
@@ -56,8 +61,11 @@ export function IconPicker({ value, onChange, clearable = false, placeholder = '
       style={styles.menu}
     >
       <View style={styles.searchContainer}>
-        <TextField label={placeholder} variant="outlined">
-          <TextFieldInput value={query} onChangeText={setQuery} autoCapitalize="none" />
+        <TextField variant="outlined">
+          <TextFieldContainer>
+            <TextFieldInput value={query} onChangeText={setQuery} autoCapitalize="none" />
+            <TextFieldLabel>{placeholder}</TextFieldLabel>
+          </TextFieldContainer>
         </TextField>
       </View>
       <ScrollView style={styles.list} keyboardShouldPersistTaps="handled">

@@ -1,8 +1,13 @@
 import React from 'react';
+import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 import {
   TextField,
+  TextFieldContainer,
   TextFieldInput,
+  TextFieldLabel,
   TextFieldLeadingIcon,
+  TextFieldPrefix,
+  TextFieldSuffix,
   TextFieldSupportingText,
   TextFieldTrailingIcon,
 } from 'react-native-material-design/ui/text-field';
@@ -21,8 +26,14 @@ const schema = {
   error: { type: 'switch', label: 'Error', default: false },
   disabled: { type: 'switch', label: 'Disabled', default: false },
   leadingIcon: { type: 'switch', label: 'Leading icon', default: false },
-  trailingIcon: { type: 'switch', label: 'Trailing icon', default: false },
-  supportText: { type: 'switch', label: 'Supporting text', default: false },
+  trailingIcon: {
+    type: 'select',
+    label: 'Trailing',
+    options: ['none', 'icon', 'button'],
+    default: 'none',
+  },
+  supportingText: { type: 'text', label: 'Supporting text', default: '' },
+  multiline: { type: 'switch', label: 'Multiline', default: false },
   label: { type: 'text', label: 'Label', default: 'Label' },
   placeholder: { type: 'text', label: 'Placeholder', default: 'Placeholder' },
   prefix: { type: 'text', label: 'Prefix', default: '' },
@@ -39,11 +50,21 @@ export default function TextFieldScreen() {
       schema={schema}
       config={config}
       renderPreview={(v) => (
-        <TextField variant={v.variant} label={v.label} error={v.error} disabled={v.disabled}>
-          {v.leadingIcon && <TextFieldLeadingIcon name="search" />}
-          <TextFieldInput placeholder={v.placeholder} prefix={v.prefix || undefined} suffix={v.suffix || undefined} />
-          {v.trailingIcon && <TextFieldTrailingIcon name="cancel" />}
-          {v.supportText && <TextFieldSupportingText>Supporting text</TextFieldSupportingText>}
+        <TextField variant={v.variant} error={v.error} disabled={v.disabled}>
+          <TextFieldContainer>
+            {v.leadingIcon && <TextFieldLeadingIcon name="search" />}
+            {v.prefix !== '' && <TextFieldPrefix>{v.prefix}</TextFieldPrefix>}
+            <TextFieldInput placeholder={v.placeholder} multiline={v.multiline} />
+            {v.suffix !== '' && <TextFieldSuffix>{v.suffix}</TextFieldSuffix>}
+            {v.trailingIcon === 'icon' && <TextFieldTrailingIcon name="error" />}
+            {v.trailingIcon === 'button' && (
+              <IconButton accessibilityLabel="Clear">
+                <IconButtonIcon name="cancel" />
+              </IconButton>
+            )}
+            <TextFieldLabel>{v.label}</TextFieldLabel>
+          </TextFieldContainer>
+          {v.supportingText !== '' && <TextFieldSupportingText>{v.supportingText}</TextFieldSupportingText>}
         </TextField>
       )}
     />

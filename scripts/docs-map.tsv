@@ -14,3 +14,5 @@ docs/components/extended-fab.md	src/components/ui/extended-fab.tsx
 docs/building-blocks/ambients.md	src/utilities/create-ambient.ts src/utilities/defaults.ts src/utilities/edges.ts src/utilities/selection.ts
 docs/building-blocks/scope.md	src/utilities/create-scope.tsx src/utilities/seam-scope.tsx
 docs/components/button-group.md	src/components/ui/button-group.tsx
+docs/components/search.md	src/components/ui/search.tsx
+docs/components/text-field.md	src/components/ui/text-field.tsx

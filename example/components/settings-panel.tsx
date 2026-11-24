@@ -18,7 +18,13 @@ import {
   SideSheetHeadline,
 } from 'react-native-material-design/ui/side-sheets';
 import { Text } from 'react-native-material-design/ui/text';
-import { TextField, TextFieldInput, TextFieldLeadingIcon } from 'react-native-material-design/ui/text-field';
+import {
+  TextField,
+  TextFieldContainer,
+  TextFieldInput,
+  TextFieldLabel,
+  TextFieldLeadingIcon,
+} from 'react-native-material-design/ui/text-field';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { EXPANDED_BREAKPOINT } from '../constants/breakpoints';
@@ -93,15 +99,18 @@ function SettingsContent() {
           </Pressable>
         ))}
       </View>
-      <TextField variant="outlined" label="Custom hex" style={styles.hexField}>
-        <TextFieldLeadingIcon name="palette" />
-        <TextFieldInput
-          value={hexInput}
-          onChangeText={setHexInput}
-          onSubmitEditing={handleHexSubmit}
-          placeholder="#FF5722"
-          autoCapitalize="characters"
-        />
+      <TextField variant="outlined" style={styles.hexField}>
+        <TextFieldContainer>
+          <TextFieldLeadingIcon name="palette" />
+          <TextFieldInput
+            value={hexInput}
+            onChangeText={setHexInput}
+            onSubmitEditing={handleHexSubmit}
+            placeholder="#FF5722"
+            autoCapitalize="characters"
+          />
+          <TextFieldLabel>Custom hex</TextFieldLabel>
+        </TextFieldContainer>
       </TextField>
 
       <Divider />

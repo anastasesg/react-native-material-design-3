@@ -17,10 +17,8 @@ src/components/ui/navigation-bar.tsx
 src/components/ui/navigation-drawer.tsx
 src/components/ui/navigation-rail.tsx
 src/components/ui/progress-indicator.tsx
-src/components/ui/search.tsx
 src/components/ui/slider.tsx
 src/components/ui/tabs.tsx
-src/components/ui/text-field.tsx
 src/components/ui/time-picker.tsx
 src/components/ui/toolbars.tsx
 src/components/ui/tooltips.tsx
