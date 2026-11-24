@@ -10,7 +10,7 @@ Source: [`src/components/custom/surface.tsx`](../../src/components/custom/surfac
 
 Surface is the foundational container for every M3 component in this library. It gives components their shape (the rounded pill of a Button, the rectangle of a Card), their shadow (elevation that lifts on hover), and their keyboard focus ring — all animated and driven by interaction progress from the nearest [Pressable](./pressable.md).
 
-Previously, these concerns were split across `ShapeContainer` (borderRadius + clip) and `ElevationContainer` (shadow). Surface unifies them into a single component with a cleaner API.
+Surface is the only container for shape, elevation and focus ring. A component never hand-rolls shadow or clip views.
 
 ---
 
@@ -31,13 +31,15 @@ type SurfaceProps = {
 
 | Prop           | Default     | Description                                                                         |
 | -------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `shape`        | —           | Rest shape — token, number, or per-corner object                                    |
+| `shape`        | —           | Rest shape — token or per-corner object                                             |
 | `elevation`    | —           | Rest elevation level (0–5). Static number or `SharedValue` for animated transitions |
 | `interactions` | —           | Grouped shape + elevation targets per interaction state                             |
 | `focus`        | M3 defaults | Focus ring appearance (`{ color, width, offset }`). Pass `false` to disable         |
-| `speed`        | `'fast'`    | Motion speed tier for shape spring animations                                       |
+| `speed`        | `'fast'`    | Motion speed tier for the spring that animates rest-shape changes                   |
 | `shadowColor`  | `'shadow'`  | Theme scheme color key for the shadow                                               |
 | `style`        | —           | Applied to the inner (content) view. Accepts static, unistyles, and animated styles |
+
+Interaction springs (press, hover, focus, drag) come from the parent Pressable's `speed`, not from Surface's.
 
 ---
 
@@ -51,7 +53,7 @@ Animated.View (outer)      ← borderRadius + shadow (no overflow clip)
        └─ children
 ```
 
-**Why?** iOS `CALayer` cannot render shadow AND clip content on the same view — `overflow: 'hidden'` clips the shadow. The outer view casts the shadow with matching `borderRadius` (so shadows follow the rounded shape), while the inner view clips children.
+**Why?** iOS `CALayer` cannot render shadow AND clip content on the same view — `overflow: 'hidden'` clips the shadow. The outer view casts the shadow with matching `borderRadius` (so shadows follow the rounded shape), while the inner view clips children. Surface applies `overflow: 'hidden'` itself, so a consumer `style` must not set it.
 
 Both views share the same animated corner radii via a `useDerivedValue` — the heavy corner computation (token resolution, rest-shape lerping, interaction blending) runs **once per frame**, not twice.
 
@@ -69,26 +71,20 @@ A key from `theme.shape`, applied uniformly to all four corners.
 <Surface shape="none">      // sharp corners (0px)
 ```
 
-### Number
-
-Raw pixel value, applied uniformly.
-
-```tsx
-<Surface shape={16}>        // 16px corners
-```
-
 ### Per-corner object
 
-Asymmetric shapes using logical (RTL-aware) directions.
+Asymmetric shapes using logical (RTL-aware) directions. Each corner is a token or a raw pixel number.
 
 ```tsx
 <Surface shape={{
   topStart: 'xlarge',       // 28px
   topEnd: 'xlarge',         // 28px
   bottomStart: 'small',     // 8px
-  bottomEnd: 'small',       // 8px
+  bottomEnd: 16,            // 16px, raw number
 }}>
 ```
+
+`ShapeSpec` is `ShapeToken | PerCornerShape`, so a bare number is not accepted as `shape`. Use a number only as a corner value. `normalizeShape(shape)` expands a token into the per-corner form.
 
 ### Shape Token Scale
 
@@ -105,6 +101,10 @@ Asymmetric shapes using logical (RTL-aware) directions.
 | `xxlarge`         | 48     | —                                      |
 | `full`            | 9999   | Pill shape (buttons, chips, badges)    |
 
+### Rest shape changes
+
+When the `shape` prop changes at runtime, the corners animate from the old rest shape to the new one with the `speed` tier's spatial spring. With reduced motion enabled they snap.
+
 ---
 
 ## Interactions
@@ -117,6 +117,8 @@ type SurfaceInteractions = {
   elevations?: InteractionElevations; // uses effects progress (clamped springs)
 };
 ```
+
+Each of `InteractionShapes` and `InteractionElevations` has optional `press`, `hover`, `focus` and `drag` keys.
 
 ### Shape Morphing
 
@@ -164,6 +166,8 @@ if (focus active)  corner += (focusTarget - corner) × focusProgress;
 if (press active)  corner += (pressTarget - corner) × pressProgress;
 if (drag active)   corner += (dragTarget  - corner) × dragProgress;
 ```
+
+Without a Pressable ancestor there is no interaction context, so `interactions` has no effect and Surface renders its rest shape and rest elevation.
 
 ---
 
@@ -227,7 +231,7 @@ type FocusRing = {
 <Surface shape="full" focus={false}>
 ```
 
-The ring renders as CSS `outline` (web only). It's suppressed when press or drag is active (higher-priority interactions per M3 spec).
+The ring renders as CSS `outline` (visible on web; native relies on platform focus indicators). It shows when focus progress is above 0.5 and is suppressed when press or drag is active (higher-priority interactions per M3 spec).
 
 ---
 
@@ -238,6 +242,8 @@ The ring renders as CSS `outline` (web only). It's suppressed when press or drag
 | `'fast'`    | `md.sys.motion.spring.fast.spatial`    | Small controls — buttons, switches, FABs  |
 | `'default'` | `md.sys.motion.spring.default.spatial` | Medium components — Extended FABs, cards  |
 | `'slow'`    | `md.sys.motion.spring.slow.spatial`    | Large components — bottom sheets, dialogs |
+
+Surface resolves the spring through `useMotionConfig(speed)`; see [context-and-hooks](./context-and-hooks.md#usemotionconfig).
 
 ---
 
@@ -254,6 +260,8 @@ const bgStyle = useAnimatedStyle(() => ({
 ```
 
 This eliminates the need for an extra inner `Animated.View` when animating container properties like `backgroundColor` or `transform`.
+
+Surface's style array on the inner view is `[internal base, style, animated shape style]`. The animated style that sets the border radii and focus outline comes last, so it wins over a consumer `style` for those properties.
 
 ---
 
@@ -284,23 +292,25 @@ Done manually because Reanimated's web runtime silently drops logical border-rad
 
 ## Consumers
 
-| Component   | Shape                | Elevation | Interactions                                | Speed       |
-| ----------- | -------------------- | --------- | ------------------------------------------- | ----------- |
-| Button      | `'full'` or size-dep | 0 or 1    | shapes: press morph, elevations: hover lift | `'fast'`    |
-| FAB         | Size-dependent       | 3         | elevations: hover 4                         | `'fast'`    |
-| ExtendedFAB | Size-dependent       | 3         | elevations: hover 4                         | `'default'` |
-| IconButton  | `'full'` or size-dep | —         | shapes: press morph                         | `'fast'`    |
-| SplitButton | Per-segment corners  | 0 or 1    | elevations: hover lift                      | `'fast'`    |
-| Card        | `'medium'`           | —         | —                                           | `'fast'`    |
-| Chips       | `'small'`            | —         | shapes: press morph                         | `'fast'`    |
-| ButtonGroup | Per-segment corners  | —         | shapes: `{}`                                | `'fast'`    |
+| Component   | Shape                  | Elevation                          | Interactions                                                           | Surface speed |
+| ----------- | ---------------------- | ---------------------------------- | ---------------------------------------------------------------------- | ------------- |
+| Button      | Size/shape dependent   | 0, or 1 for elevated (0 disabled)  | shapes: press morph; elevations: hover lift (elevated 2, press 1)      | `'fast'`      |
+| FAB         | Size dependent         | 3 (0 disabled)                     | shapes; elevations: hover lift to 4                                    | `'fast'`      |
+| ExtendedFAB | Size dependent         | 3 (0 disabled)                     | shapes; elevations: hover lift to 4                                    | `'default'`   |
+| IconButton  | Size/shape dependent   | —                                  | shapes: press morph (when a pressed shape is set)                      | `'fast'`      |
+| SplitButton | Per-segment corners    | Same rule as Button                | shapes and elevations, one Surface per segment                         | `'fast'`      |
+| Card        | `'medium'`             | —                                  | —                                                                      | `'fast'`      |
+| Chips       | `'small'`              | —                                  | shapes: press morph to `'xsmall'`                                      | `'fast'`      |
+| ButtonGroup | Per-segment corners    | —                                  | shapes: press morph                                                    | `'fast'`      |
+
+The Surface speed column is the `speed` prop passed to Surface (or its default). The enclosing Pressable sets its own `speed`.
 
 ---
 
 ## Exports
 
 ```tsx
-// Component
+// Component and helper
 export { Surface, normalizeShape };
 
 // Types
@@ -316,3 +326,5 @@ export type {
   InteractionElevations,
 };
 ```
+
+<!-- docs-sync: 6c967c3fc626 -->

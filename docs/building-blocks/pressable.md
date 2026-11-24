@@ -8,9 +8,11 @@ Source: [`src/components/custom/pressable.tsx`](../../src/components/custom/pres
 
 ## Purpose
 
-Replaces React Native's built-in `Pressable` with a system built on React Native Gesture Handler. Every interactive M3 component wraps its content in this Pressable — it's the outermost layer in the [layer stack](../architecture.md#layer-stack) and the source of all interaction state.
+Replaces React Native's built-in `Pressable` with a system built on React Native Gesture Handler (v3 hook API). Every interactive M3 component wraps its content in this Pressable — it's the outermost layer in the [layer stack](../architecture.md#layer-stack) and the source of all interaction state.
 
-The key difference from RN's Pressable: interaction state is tracked as **spring-animated SharedValues** rather than boolean callbacks. This means child building blocks (StateLayer, ShapeContainer, ElevationContainer) can read interaction progress continuously and animate in response — all on the UI thread, with zero React re-renders.
+The key difference from RN's Pressable: interaction state is tracked as **spring-animated SharedValues** rather than boolean callbacks. This means child building blocks (StateLayer, Surface) can read interaction progress continuously and animate in response — all on the UI thread, with zero React re-renders.
+
+For which gesture-handler and Reanimated primitive fits each motion pattern, and the evidence behind it, see [the stack playbook](../stack-playbook.md#press-feedback-and-interaction-progress).
 
 ---
 
@@ -19,6 +21,7 @@ The key difference from RN's Pressable: interaction state is tracked as **spring
 ```tsx
 type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
   ref?: React.Ref<React.ComponentRef<typeof View>>;
+  children?: React.ReactNode;
   style?: StyleProp<ViewStyle>;
 
   // Gesture callbacks
@@ -37,11 +40,14 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
   accessibilityHint?: string;
   delayLongPress?: number; // Default: 500ms
   draggable?: boolean; // Default: false
-  speed?: 'fast' | 'default' | 'slow'; // Default: 'default'
-  scheme?: 'expressive' | 'standard'; // Default: theme's active scheme
-  gesture?: GestureType; // Additional gesture composed simultaneously
+  speed?: MotionSpeed; // 'fast' | 'default' | 'slow'. Default: 'default'
+  scheme?: MotionScheme; // 'expressive' | 'standard'. Default: theme's active scheme
+  gesture?: SingleGesture | ComposedGesture; // Additional gesture composed simultaneously (v3 hook gestures)
+  interactionRef?: React.RefObject<InteractionProgress | null>; // Exposes the shared values to the parent
 };
 ```
+
+`TapEvent`, `HoverEvent` and `LongPressEvent` are the flat gesture-handler v3 events (`TapGestureEvent`, `HoverGestureEvent`, `LongPressGestureEvent`); they carry no `state` or `oldState`.
 
 ---
 
@@ -72,11 +78,27 @@ M3's motion guidelines distinguish between:
 
 Building blocks self-select which channel to read:
 
-| Building Block     | Channel   | Reason                                               |
-| ------------------ | --------- | ---------------------------------------------------- |
-| StateLayer         | `effects` | Opacity tint — must not overshoot                    |
-| ElevationContainer | `effects` | Shadow level — must not overshoot                    |
-| ShapeContainer     | `spatial` | Border radius morphing — overshoot adds elastic feel |
+| Building Block      | Channel   | Reason                                               |
+| ------------------- | --------- | ---------------------------------------------------- |
+| StateLayer          | `effects` | Opacity tint — must not overshoot                    |
+| Surface (elevation) | `effects` | Shadow level — must not overshoot                    |
+| Surface (shape)     | `spatial` | Border radius morphing — overshoot adds elastic feel |
+
+### Reading Progress from the Parent
+
+By default, progress reaches only the Pressable's children, through `useInteraction()`. A component that renders the Pressable and needs the shared values itself passes `interactionRef`:
+
+```tsx
+const interaction = useRef<InteractionProgress>(null);
+
+<Pressable interactionRef={interaction} onPress={handlePress}>
+  {children}
+</Pressable>;
+
+// In a worklet or effect: interaction.current?.spatial.hover.value
+```
+
+The ref is assigned with `useImperativeHandle`, so it is set during React's commit phase. Read `.current` in an effect or inside a worklet, not during render.
 
 ---
 
@@ -84,41 +106,49 @@ Building blocks self-select which channel to read:
 
 ### Built-in Gestures
 
-| Gesture        | Trigger             | Thread | Progress                                        |
-| -------------- | ------------------- | ------ | ----------------------------------------------- |
-| **Tap**        | Touch down/up       | UI     | `onBegin` → 1, `onFinalize` → 0                 |
-| **Long press** | Hold > delay        | UI     | Takes priority over tap via `Gesture.Exclusive` |
-| **Hover**      | Pointer enter/leave | UI     | `onBegin` → 1, `onFinalize` → 0                 |
-| **Drag**       | Pan (opt-in)        | UI     | `onStart` → 1, `onFinalize` → 0                 |
+| Gesture        | Trigger             | Thread | Progress                                                                    |
+| -------------- | ------------------- | ------ | --------------------------------------------------------------------------- |
+| **Tap**        | Touch down/up       | UI     | `onBegin` → 1, `onFinalize` → 0; `onPress` fires from `onDeactivate`        |
+| **Long press** | Hold > delay        | UI     | Takes priority over tap via `useExclusiveGestures`; fires from `onActivate` |
+| **Hover**      | Pointer enter/leave | UI     | `onBegin` → 1, `onFinalize` → 0                                             |
+| **Drag**       | Pan (opt-in)        | UI     | `onActivate` → 1, `onFinalize` → 0                                          |
 
-All gesture callbacks run as RNGH worklets on the **UI thread**. Spring animations fire directly inside callbacks via `withSpring`. JS callbacks (onPress, onPressIn, etc.) are scheduled back to the RN thread via `scheduleOnRN`.
+All gestures are created with the RNGH v3 hooks (`useTapGesture`, `useLongPressGesture`, `useHoverGesture`, `usePanGesture`) and their callbacks run as worklets on the **UI thread**. Spring animations fire directly inside callbacks via `withSpring`. JS callbacks (onPress, onPressIn, etc.) are scheduled back to the RN thread via `scheduleOnRN`.
+
+The drag gesture only tracks drag state for the state layer and other consumers of `drag` progress. It does not move the view; translation is the consumer's job through the `gesture` prop.
 
 ### Composition Strategy
 
-Gestures are only included when needed to minimize RNGH recognition latency:
+Hooks must run unconditionally, but only the gestures a Pressable actually needs are placed in the composed tree, to minimize RNGH recognition latency:
 
 ```
-If onLongPress:
-  pressGesture = Exclusive(longPress, tap)   ← long press wins over tap
-Else:
-  pressGesture = tap
+longPressOverTap = useExclusiveGestures(longPress, tap)   ← long press wins over tap
+pressGesture = onLongPress ? longPressOverTap : tap
 
 parts = [pressGesture, hover]
 if draggable: parts.push(drag)
 if gesture prop: parts.push(externalGesture)
 
-composed = Simultaneous(...parts)
+composed = useSimultaneousGestures(...parts)
 ```
+
+Gestures that are created but left out of `parts` are never attached to the detector.
 
 ### External Gesture Composition
 
-Consumers can pass additional gestures via the `gesture` prop. These are composed simultaneously with the built-in gestures:
+Consumers can pass additional gestures via the `gesture` prop. These are composed simultaneously with the built-in gestures. The prop accepts gestures built with the v3 hooks; the legacy `Gesture.*` builders are not supported.
 
 ```tsx
-const swipe = Gesture.Pan().onEnd(() => { ... });
+const swipe = usePanGesture({
+  onDeactivate: () => {
+    'worklet';
+    // ...
+  },
+});
+
 <Pressable gesture={swipe} onPress={handlePress}>
   <Content />
-</Pressable>
+</Pressable>;
 ```
 
 ---
@@ -151,7 +181,7 @@ Keyboard activation is split across two events to mirror the touch gesture patte
 | `keydown` | Space/Enter | `preventDefault`, starts press animation (non-repeat only), sets guard |
 | `keyup`   | Space/Enter | Fires `onPress`, releases press animation, clears guard after rAF      |
 
-This mirrors the gesture lifecycle: `keydown` = gesture `onBegin` (press in), `keyup` = gesture `onEnd` + `onFinalize` (press + press out).
+This mirrors the gesture lifecycle: `keydown` = gesture `onBegin` (press in), `keyup` = gesture `onDeactivate` + `onFinalize` (press + press out). `onPressIn`, `onPress` and `onPressOut` are called on the JS thread with an empty object as the event, so a keyboard-activated handler must not read fields from it.
 
 ### Synthetic Click Suppression
 
@@ -159,19 +189,19 @@ Browsers generate synthetic click events for `role="button"` elements after Ente
 
 Two mechanisms prevent this:
 
-1. **`keyboardActive` SharedValue guard** — set to 1 on keydown, cleared after `requestAnimationFrame` on keyup. The tap gesture's `onEnd` checks this guard and skips `onPress` if active.
+1. **`keyboardActive` SharedValue guard** — set to 1 on keydown, cleared after `requestAnimationFrame` on keyup. The tap gesture's `onDeactivate` checks this guard and skips `onPress` if active.
 2. **`handleClick` suppression** — stops propagation of click events where `event.detail === 0` (keyboard-initiated clicks have detail 0; mouse clicks have detail >= 1).
 
 ---
 
 ## Spring Resolution
 
-Spring configs are resolved via the centralized `useMotionConfig` hook and provided as SharedValues for use on both JS and UI threads:
+Spring configs are resolved via the centralized `useMotionConfig` hook (see [context-and-hooks](./context-and-hooks.md#usemotionconfig)) and provided as SharedValues for use on both JS and UI threads:
 
 ```tsx
 const motion = useMotionConfig(speed, scheme);
 
-// In gesture callbacks / useEffect:
+// In gesture callbacks (worklets) and the focus/keyboard handlers:
 ePress.value = withSpring(1, motion.effects.value);
 sPress.value = withSpring(1, motion.spatial.value);
 ```
@@ -179,7 +209,7 @@ sPress.value = withSpring(1, motion.spatial.value);
 `useMotionConfig` handles:
 
 - Mapping the `speed` prop (`'fast'` / `'default'` / `'slow'`) to the correct spring keys
-- Resolving the active motion scheme (expressive/standard) from the theme
+- Resolving the active motion scheme (expressive/standard) from the theme, or the `scheme` override
 - Reduced motion — spatial springs become near-instant snaps, effect springs become fast fades
 - Re-resolving when `speed`, `scheme`, or reduced motion preference changes
 
@@ -192,7 +222,7 @@ This avoids reading nested theme properties inside worklets — Reanimated's JS/
 - Renders as a `View` with `accessible={true}` and `tabIndex={disabled ? -1 : 0}`
 - Hit slop is applied to both the gesture detector and the native View (TalkBack uses View bounds, not gesture hitSlop)
 - Disabled state sets `cursor: 'auto'` (web) and removes from tab order
-- Web focus outline uses `transparent` (not `none`) — in forced-colors mode (Windows High Contrast), the system overrides `transparent` to the system highlight color, preserving a visible focus indicator. The M3 focus ring is rendered separately by ShapeContainer's animated outline.
+- Web focus outline uses `transparent` (not `none`) — in forced-colors mode (Windows High Contrast), the system overrides `transparent` to the system highlight color, preserving a visible focus indicator. The M3 focus ring is rendered separately by Surface's animated outline.
 
 ---
 
@@ -206,24 +236,36 @@ export { Pressable };
 export { useInteraction };
 
 // Types
-export type { PressableProps, InteractionProgress, InteractionSet, TapEvent, HoverEvent, LongPressEvent };
+export type {
+  PressableProps,
+  InteractionProgress,
+  InteractionSet,
+  TapEvent,
+  HoverEvent,
+  LongPressEvent,
+  MotionSpeed,
+};
 ```
 
 ---
 
 ## Usage in Components
 
-Components don't interact with Pressable's internals directly. They compose it as the outermost layer:
+Components don't interact with Pressable's internals directly. They compose it as the outermost layer. This is the shape of `src/components/ui/button.tsx`:
 
 ```tsx
+import { Pressable } from '@/components/custom/pressable';
+import { StateLayer } from '@/components/custom/state-layer';
+import { Surface } from '@/components/custom/surface';
+
 <Pressable onPress={handlePress} speed="fast" disabled={disabled} hitSlop={hitSlop}>
-  <ElevationContainer level={1} elevations={{ hover: 2 }}>
-    <ShapeContainer shape="full" shapes={{ press: 'medium' }}>
-      <StateLayer color="onPrimary" />
-      <MyContent />
-    </ShapeContainer>
-  </ElevationContainer>
-</Pressable>
+  <Surface shape="full" elevation={0} interactions={{ shapes: { press: 'small' }, elevations: { hover: 1 } }}>
+    <StateLayer color="onPrimary" disabled={disabled} />
+    <ButtonProvider value={ctx}>{children}</ButtonProvider>
+  </Surface>
+</Pressable>;
 ```
 
 The building blocks inside read interaction progress automatically via `useInteraction()` — no wiring needed.
+
+<!-- docs-sync: 19ceea1c783d -->

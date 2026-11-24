@@ -8,7 +8,7 @@ Source: [`src/components/custom/state-layer.tsx`](../../src/components/custom/st
 
 ## Purpose
 
-StateLayer is the visual feedback mechanism defined by the M3 spec. It renders an absolute-positioned semi-transparent overlay inside a [ShapeContainer](./shape-container.md), clipped to the component's shape. It reads interaction progress from the nearest [Pressable](./pressable.md) via context — no prop wiring needed.
+StateLayer is the visual feedback mechanism defined by the M3 spec. It renders an absolute-positioned semi-transparent overlay inside a [Surface](./surface.md), clipped to the component's shape. It reads interaction progress from the nearest [Pressable](./pressable.md) via context — no prop wiring needed.
 
 The state layer is separate from the component's content and container color. This separation is a core M3 principle: interaction feedback should be composable and consistent across all components.
 
@@ -81,20 +81,20 @@ The `color` prop specifies which theme color to tint with. The M3 rule: use the 
 When `disabled={true}`, two overlays render:
 
 ```
-ShapeContainer (clips both)
-  ├─ Disabled overlay    ← semi-transparent onSurface fill
-  └─ State layer         ← transparent (no interactions when disabled)
+Surface (clips both)
+  ├─ Disabled overlay    ← semi-transparent onSurface fill (rendered first)
+  └─ State layer         ← no visible tint (a disabled Pressable tracks no interactions)
 ```
 
-The disabled overlay sits **above** the state layer (rendered first in the fragment). It uses:
+The disabled overlay is rendered before the state layer in the fragment. It uses:
 
 - Color: `scheme.onSurface`
 - Opacity: `theme.state.disabledContainer` (0.12) by default
 
-Components can override the opacity via `disabledOpacity`. For example, M3 Button spec requires 0.10 instead of 0.12:
+Components can override the opacity via `disabledOpacity`. For example, the M3 Button spec requires 0.10 instead of 0.12, which `button.tsx` keeps as a named constant:
 
 ```tsx
-<StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={0.1} />
+<StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
 ```
 
 ---
@@ -124,7 +124,7 @@ The component renders as a fragment containing up to two `Animated.View` element
 
 Both views use:
 
-- `...StyleSheet.absoluteFillObject` — fills the parent ShapeContainer
+- `...StyleSheet.absoluteFillObject` — fills the parent Surface
 - `pointerEvents="none"` — passes through all touch events to content below
 
 ---
@@ -148,9 +148,26 @@ Note: `disabledOverlay` uses unistyles' **dynamic function style** pattern — `
 
 ---
 
+## Usage
+
+StateLayer goes inside a Surface, as the first child, so it is clipped to the shape and sits behind the content:
+
+```tsx
+<Pressable onPress={handlePress} speed="fast">
+  <Surface shape="full">
+    <StateLayer color="onPrimary" />
+    <ButtonLabel>Click me</ButtonLabel>
+  </Surface>
+</Pressable>
+```
+
+---
+
 ## Exports
 
 ```tsx
 export type { StateLayerProps };
 export { StateLayer };
 ```
+
+<!-- docs-sync: 23fb9ecc1d88 -->
