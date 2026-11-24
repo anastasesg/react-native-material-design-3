@@ -1,25 +1,72 @@
-import type { TabNavigationState } from '@react-navigation/native';
-import { withLayoutContext } from 'expo-router';
+import { createStandardRouterNavigator, type NavigatorContentProps, TabRouter } from 'expo-router';
+import {
+  appendMissingPlaceholderTabDescriptors,
+  appendMissingPlaceholderTabRoutes,
+} from 'expo-router/build/standard-navigation/appendMissingPlaceholderTabRoutes';
 
 import {
   type TopTabsNavigationEventMap,
-  TopTabsNavigator,
-  type TopTabsNavigatorProps,
   type TopTabsScreenOptions,
-} from '../top-tabs';
+  TopTabsView,
+} from '../../components/custom/top-tabs-view';
+import type { TabVariant } from '../../components/ui/tabs';
 
-const TopTabs = withLayoutContext<
+type TopTabsNavigatorProps = {
+  /** Tab bar variant: 'primary' or 'secondary'. */
+  variant?: TabVariant;
+  /** Whether the tab bar is horizontally scrollable. */
+  scrollable?: boolean;
+};
+
+type TopTabsContentProps = NavigatorContentProps<
   TopTabsScreenOptions,
-  typeof TopTabsNavigator,
-  TabNavigationState<Record<string, object | undefined>>,
-  TopTabsNavigationEventMap
->(TopTabsNavigator);
-
-export type { TopTabsNavigatorProps, TopTabsScreenOptions };
-export { TopTabs };
-export type {
   TopTabsNavigationEventMap,
-  TopTabsNavigationHelpers,
-  TopTabsNavigationProp,
-  TopTabsScreenProps,
-} from '../top-tabs';
+  TopTabsNavigatorProps
+>;
+
+function TopTabsContent({ state, descriptors, actions, emitter, variant, scrollable }: TopTabsContentProps) {
+  const focusedRoute = state.routes[state.index]!;
+  const focusedDescriptor = descriptors[focusedRoute.key]!;
+
+  const items = state.routes.map((route) => {
+    const { options } = descriptors[route.key]!;
+    return { key: route.key, name: route.name, icon: options.tabIcon, label: options.tabLabel ?? route.name };
+  });
+
+  const handleSelect = (name: string) => {
+    const target = state.routes.find((r) => r.name === name)?.key;
+
+    const event = emitter.emit({
+      type: 'tabPress',
+      target,
+      canPreventDefault: true,
+    });
+
+    if (!event.defaultPrevented) {
+      actions.navigate(name);
+    }
+  };
+
+  return (
+    <TopTabsView
+      items={items}
+      value={focusedRoute.name}
+      content={focusedDescriptor.render()}
+      variant={variant}
+      scrollable={scrollable}
+      onSelect={handleSelect}
+    />
+  );
+}
+
+TopTabsContent.displayName = 'TopTabsContent';
+
+const TopTabs = createStandardRouterNavigator(TopTabsContent, TabRouter, {
+  // expo-router's router state only holds visited routes; without placeholders for the rest,
+  // entries would not show up until navigated to. Same options expo-router's own navigators use.
+  processDescriptors: appendMissingPlaceholderTabDescriptors,
+  processState: appendMissingPlaceholderTabRoutes,
+});
+
+export type { TopTabsNavigationEventMap, TopTabsNavigatorProps, TopTabsScreenOptions };
+export { TopTabs };

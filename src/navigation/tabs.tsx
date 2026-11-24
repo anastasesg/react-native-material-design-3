@@ -11,35 +11,13 @@ import {
   type TabRouterOptions,
   useNavigationBuilder,
 } from '@react-navigation/native';
-import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles';
 
-import type { MaterialSymbol } from '../components/ui/icon';
-import {
-  NavigationBar,
-  NavigationBarIcon,
-  NavigationBarItem,
-  type NavigationBarItemLayout,
-  NavigationBarLabel,
-} from '../components/ui/navigation-bar';
+import { type TabsNavigationEventMap, type TabsScreenOptions, TabsView } from '../components/custom/tabs-view';
+import type { NavigationBarItemLayout } from '../components/ui/navigation-bar';
 
 // =============================================================================
 // Types
 // =============================================================================
-
-type TabsNavigationEventMap = {
-  /** Fires when the user taps a tab in the navigation bar. */
-  tabPress: { data: undefined; canPreventDefault: true };
-  /** Fires when the user long-presses a tab in the navigation bar. */
-  tabLongPress: { data: undefined };
-};
-
-type TabsScreenOptions = {
-  /** Material Symbol icon name for the tab. */
-  tabIcon?: MaterialSymbol;
-  /** Label text for the tab. Falls back to screen name if omitted. */
-  tabLabel?: string;
-};
 
 type TabsNavigationHelpers = NavigationHelpers<ParamListBase, TabsNavigationEventMap> & TabActionHelpers<ParamListBase>;
 
@@ -112,38 +90,34 @@ function TabsNavigator({
   const focusedRoute = state.routes[state.index]!;
   const focusedDescriptor = descriptors[focusedRoute.key]!;
 
+  const items = state.routes.map((route) => {
+    const { options } = descriptors[route.key]!;
+    return { key: route.key, name: route.name, icon: options.tabIcon, label: options.tabLabel ?? route.name };
+  });
+
+  const handleSelect = (name: string) => {
+    const target = state.routes.find((r) => r.name === name)?.key;
+
+    const event = navigation.emit({
+      type: 'tabPress',
+      target,
+      canPreventDefault: true,
+    });
+
+    if (!event.defaultPrevented) {
+      navigation.navigate(name);
+    }
+  };
+
   return (
     <NavigationContent>
-      <View style={styles.container}>
-        <View style={styles.content}>{focusedDescriptor.render()}</View>
-        <NavigationBar
-          value={focusedRoute.name}
-          onValueChange={(name: string) => {
-            const target = state.routes.find((r) => r.name === name)?.key;
-
-            const event = navigation.emit({
-              type: 'tabPress',
-              target,
-              canPreventDefault: true,
-            });
-
-            if (!event.defaultPrevented) {
-              navigation.navigate(name);
-            }
-          }}
-          itemLayout={itemLayout}
-        >
-          {state.routes.map((route) => {
-            const { options } = descriptors[route.key]!;
-            return (
-              <NavigationBarItem key={route.key} value={route.name}>
-                {options.tabIcon && <NavigationBarIcon name={options.tabIcon} />}
-                <NavigationBarLabel>{options.tabLabel ?? route.name}</NavigationBarLabel>
-              </NavigationBarItem>
-            );
-          })}
-        </NavigationBar>
-      </View>
+      <TabsView
+        items={items}
+        value={focusedRoute.name}
+        content={focusedDescriptor.render()}
+        itemLayout={itemLayout}
+        onSelect={handleSelect}
+      />
     </NavigationContent>
   );
 }
@@ -155,19 +129,6 @@ function TabsNavigator({
 const _createTabs = createNavigatorFactory(TabsNavigator);
 const { Navigator, Screen, Group } = _createTabs();
 const Tabs = Object.assign(Navigator, { Screen, Group });
-
-// =============================================================================
-// Styles
-// =============================================================================
-
-const styles = StyleSheet.create(() => ({
-  container: {
-    flex: 1,
-  },
-  content: {
-    flex: 1,
-  },
-}));
 
 // =============================================================================
 // Exports

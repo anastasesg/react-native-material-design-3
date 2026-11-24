@@ -1,28 +1,94 @@
-import type { TabNavigationState } from '@react-navigation/native';
-import { withLayoutContext } from 'expo-router';
+import { createStandardRouterNavigator, type NavigatorContentProps, TabRouter } from 'expo-router';
+import {
+  appendMissingPlaceholderTabDescriptors,
+  appendMissingPlaceholderTabRoutes,
+} from 'expo-router/build/standard-navigation/appendMissingPlaceholderTabRoutes';
+import type React from 'react';
 
 import {
+  DrawerAppbar,
+  type DrawerAppbarProps,
+  type DrawerContextValue,
   type DrawerNavigationEventMap,
-  DrawerNavigator,
-  type DrawerNavigatorProps,
   type DrawerScreenOptions,
-} from '../drawer';
+  DrawerView,
+  useDrawer,
+} from '../../components/custom/drawer-view';
+import type { NavigationDrawerVariant } from '../../components/ui/navigation-drawer';
 
-const Drawer = withLayoutContext<
-  DrawerScreenOptions,
-  typeof DrawerNavigator,
-  TabNavigationState<Record<string, object | undefined>>,
-  DrawerNavigationEventMap
->(DrawerNavigator);
+type DrawerNavigatorProps = {
+  /** Drawer variant. Default: 'modal'. */
+  variant?: NavigationDrawerVariant;
+  /** Composable app bar rendered above the content area. Use DrawerAppbar. */
+  appbar?: React.ReactElement<DrawerAppbarProps>;
+};
 
-export type { DrawerNavigatorProps, DrawerScreenOptions };
-export { Drawer };
+type DrawerContentProps = NavigatorContentProps<DrawerScreenOptions, DrawerNavigationEventMap, DrawerNavigatorProps>;
+
+function DrawerContent({ state, descriptors, actions, emitter, variant, appbar }: DrawerContentProps) {
+  const focusedRoute = state.routes[state.index]!;
+  const focusedDescriptor = descriptors[focusedRoute.key]!;
+
+  const items = state.routes.map((route) => {
+    const { options } = descriptors[route.key]!;
+    return {
+      key: route.key,
+      name: route.name,
+      icon: options.drawerIcon,
+      label: options.drawerLabel ?? route.name,
+      section: options.drawerSection,
+    };
+  });
+
+  const handleOpenChange = (open: boolean) => {
+    emitter.emit({
+      type: open ? 'drawerOpen' : 'drawerClose',
+      target: focusedRoute.key,
+    });
+  };
+
+  const handleSelect = (name: string) => {
+    const target = state.routes.find((r) => r.name === name)?.key;
+
+    const event = emitter.emit({
+      type: 'drawerItemPress',
+      target,
+      canPreventDefault: true,
+    });
+
+    if (event.defaultPrevented) return false;
+
+    actions.navigate(name);
+    return true;
+  };
+
+  return (
+    <DrawerView
+      items={items}
+      value={focusedRoute.name}
+      content={focusedDescriptor.render()}
+      variant={variant}
+      appbar={appbar}
+      onSelect={handleSelect}
+      onOpenChange={handleOpenChange}
+    />
+  );
+}
+
+DrawerContent.displayName = 'DrawerContent';
+
+const Drawer = createStandardRouterNavigator(DrawerContent, TabRouter, {
+  // expo-router's router state only holds visited routes; without placeholders for the rest,
+  // entries would not show up until navigated to. Same options expo-router's own navigators use.
+  processDescriptors: appendMissingPlaceholderTabDescriptors,
+  processState: appendMissingPlaceholderTabRoutes,
+});
+
 export type {
   DrawerAppbarProps,
   DrawerContextValue,
   DrawerNavigationEventMap,
-  DrawerNavigationHelpers,
-  DrawerNavigationProp,
-  DrawerScreenProps,
-} from '../drawer';
-export { DrawerAppbar, useDrawer } from '../drawer';
+  DrawerNavigatorProps,
+  DrawerScreenOptions,
+};
+export { Drawer, DrawerAppbar, useDrawer };

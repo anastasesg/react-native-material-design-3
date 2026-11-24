@@ -12,43 +12,21 @@ import {
   useNavigationBuilder,
 } from '@react-navigation/native';
 import React from 'react';
-import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles';
 
-import { AppbarHeader, type AppbarHeaderProps } from '../components/ui/app-bar';
-import { Divider } from '../components/ui/divider';
-import type { MaterialSymbol } from '../components/ui/icon';
 import {
-  NavigationRail as NavigationRailComponent,
-  NavigationRailIcon,
-  NavigationRailItem,
-  NavigationRailLabel,
-  type NavigationRailMode,
-  NavigationRailSectionLabel,
-} from '../components/ui/navigation-rail';
-import { getDisplayName } from '../utilities';
+  RailAppbar,
+  type RailAppbarProps,
+  type RailContextValue,
+  type RailNavigationEventMap,
+  type RailScreenOptions,
+  RailView,
+  useRail,
+} from '../components/custom/rail-view';
+import type { NavigationRailMode } from '../components/ui/navigation-rail';
 
 // =============================================================================
 // Types
 // =============================================================================
-
-type RailNavigationEventMap = {
-  /** Fires when the user taps a rail item. */
-  railItemPress: { data: undefined; canPreventDefault: true };
-  /** Fires when the rail expands. */
-  railOpen: { data: undefined };
-  /** Fires when the rail collapses. */
-  railClose: { data: undefined };
-};
-
-type RailScreenOptions = {
-  /** Material Symbol icon name for the rail item. */
-  railIcon?: MaterialSymbol;
-  /** Label text for the rail item. Falls back to screen name if omitted. */
-  railLabel?: string;
-  /** Section group this screen belongs to. Items with the same section are grouped together. */
-  railSection?: string;
-};
 
 type RailNavigationHelpers = NavigationHelpers<ParamListBase, RailNavigationEventMap> & TabActionHelpers<ParamListBase>;
 
@@ -97,58 +75,6 @@ type RailNavigatorProps = DefaultNavigatorOptions<
   };
 
 // =============================================================================
-// Rail context (for useRail hook)
-// =============================================================================
-
-type RailContextValue = {
-  expand: () => void;
-  collapse: () => void;
-  toggle: () => void;
-  isExpanded: boolean;
-  /** Label of the currently focused screen. */
-  focusedLabel: string;
-};
-
-const RailContext = React.createContext<RailContextValue | null>(null);
-
-function useRail(): RailContextValue {
-  const ctx = React.useContext(RailContext);
-  if (!ctx) {
-    throw new Error('useRail must be used within a Rail navigator');
-  }
-  return ctx;
-}
-
-// =============================================================================
-// RailAppbar (composable app bar slot)
-// =============================================================================
-
-const RAIL_APPBAR = 'RailAppbar';
-
-type RailAppbarProps = AppbarHeaderProps;
-
-function RailAppbar({ children, ...props }: RailAppbarProps) {
-  const { focusedLabel } = useRail();
-
-  const enhancedChildren = React.Children.map(children, (child) => {
-    if (!React.isValidElement(child)) return child;
-    const displayName = getDisplayName(child);
-
-    // Auto-wire title: AppbarTitle without explicit title gets the screen label
-    if (displayName === 'AppbarTitle') {
-      if (!(child.props as any).title) {
-        return React.cloneElement(child, { title: focusedLabel } as any);
-      }
-    }
-
-    return child;
-  });
-
-  return <AppbarHeader {...props}>{enhancedChildren}</AppbarHeader>;
-}
-RailAppbar.displayName = RAIL_APPBAR;
-
-// =============================================================================
 // Navigator
 // =============================================================================
 
@@ -160,8 +86,8 @@ function RailNavigator({
   layout,
   screenListeners,
   screenOptions,
-  mode = 'modal',
-  header: railHeader,
+  mode,
+  header,
   alignItems,
   expandedWidth,
   appbar,
@@ -182,58 +108,32 @@ function RailNavigator({
     screenOptions,
   });
 
-  const [railExpanded, setRailExpanded] = React.useState(false);
+  const focusedRoute = state.routes[state.index]!;
+  const focusedDescriptor = descriptors[focusedRoute.key]!;
+
+  const items = React.useMemo(
+    () =>
+      state.routes.map((route) => {
+        const { options } = descriptors[route.key]!;
+        return {
+          key: route.key,
+          name: route.name,
+          icon: options.railIcon,
+          label: options.railLabel ?? route.name,
+          section: options.railSection,
+        };
+      }),
+    [state.routes, descriptors],
+  );
 
   const handleExpandedChange = React.useCallback((expanded: boolean) => {
-    setRailExpanded(expanded);
     navigation.emit({
       type: expanded ? 'railOpen' : 'railClose',
       target: state.routes[state.index]?.key,
     });
   }, [navigation, state.routes, state.index]);
 
-  const focusedRoute = state.routes[state.index]!;
-  const focusedDescriptor = descriptors[focusedRoute.key]!;
-  const focusedLabel = focusedDescriptor.options.railLabel ?? focusedRoute.name;
-
-  const railCtx = React.useMemo<RailContextValue>(
-    () => ({
-      expand: () => handleExpandedChange(true),
-      collapse: () => handleExpandedChange(false),
-      toggle: () =>
-        setRailExpanded((prev) => {
-          const next = !prev;
-          navigation.emit({
-            type: next ? 'railOpen' : 'railClose',
-            target: state.routes[state.index]?.key,
-          });
-          return next;
-        }),
-      isExpanded: railExpanded,
-      focusedLabel,
-    }),
-
-    [railExpanded, handleExpandedChange, navigation, state.routes, state.index, focusedLabel],
-  );
-
-  // Group routes by railSection
-  type RouteEntry = TabNavigationState<ParamListBase>['routes'][number];
-  const sections = React.useMemo(() => {
-    const groups: { section: string | undefined; routes: RouteEntry[] }[] = [];
-    for (const route of state.routes as RouteEntry[]) {
-      const descriptor = descriptors[route.key]!;
-      const section = descriptor.options.railSection;
-      const last = groups[groups.length - 1];
-      if (last && last.section === section) {
-        last.routes.push(route);
-      } else {
-        groups.push({ section, routes: [route] });
-      }
-    }
-    return groups;
-  }, [state.routes, descriptors]);
-
-  const handleValueChange = React.useCallback((name: string) => {
+  const handleSelect = React.useCallback((name: string) => {
     const target = state.routes.find((r) => r.name === name)?.key;
 
     const event = navigation.emit({
@@ -247,48 +147,21 @@ function RailNavigator({
     }
   }, [state.routes, navigation]);
 
-  const railItems = sections.map((group, groupIndex) => (
-    <React.Fragment key={group.section ?? groupIndex}>
-      {groupIndex > 0 && <Divider />}
-      {group.section && <NavigationRailSectionLabel>{group.section}</NavigationRailSectionLabel>}
-      {group.routes.map((route) => {
-        const { options } = descriptors[route.key]!;
-        return (
-          <NavigationRailItem key={route.key} value={route.name}>
-            {options.railIcon && <NavigationRailIcon name={options.railIcon} />}
-            <NavigationRailLabel>{options.railLabel ?? route.name}</NavigationRailLabel>
-          </NavigationRailItem>
-        );
-      })}
-    </React.Fragment>
-  ));
-
   return (
-    <RailContext.Provider value={railCtx}>
-      <NavigationContent>
-        <View style={styles.row}>
-          {/* NavigationRail handles collapsed/expanded internally */}
-          <NavigationRailComponent
-            mode={mode}
-            open={railExpanded}
-            onOpenChange={handleExpandedChange}
-            value={focusedRoute.name}
-            onValueChange={handleValueChange}
-            header={railHeader}
-            alignItems={alignItems}
-            expandedWidth={expandedWidth}
-          >
-            {railItems}
-          </NavigationRailComponent>
-
-          {/* Content area */}
-          <View style={styles.content}>
-            {appbar}
-            <View style={styles.content}>{focusedDescriptor.render()}</View>
-          </View>
-        </View>
-      </NavigationContent>
-    </RailContext.Provider>
+    <NavigationContent>
+      <RailView
+        items={items}
+        value={focusedRoute.name}
+        content={focusedDescriptor.render()}
+        mode={mode}
+        header={header}
+        alignItems={alignItems}
+        expandedWidth={expandedWidth}
+        appbar={appbar}
+        onSelect={handleSelect}
+        onExpandedChange={handleExpandedChange}
+      />
+    </NavigationContent>
   );
 }
 
@@ -299,20 +172,6 @@ function RailNavigator({
 const _createRail = createNavigatorFactory(RailNavigator);
 const { Navigator, Screen, Group } = _createRail();
 const Rail = Object.assign(Navigator, { Screen, Group });
-
-// =============================================================================
-// Styles
-// =============================================================================
-
-const styles = StyleSheet.create(() => ({
-  row: {
-    flex: 1,
-    flexDirection: 'row',
-  },
-  content: {
-    flex: 1,
-  },
-}));
 
 // =============================================================================
 // Exports
