@@ -17,23 +17,26 @@ bun add react-native-material-design
 Required:
 
 ```bash
-bun add react-native-unistyles@~3.0.18 \
-        react-native-reanimated@^4 \
-        react-native-gesture-handler@^2.20 \
-        react-native-nitro-modules@~0.31.10 \
+bun add react-native-unistyles@^3.8.0 \
+        react-native-reanimated@^4.7 \
+        react-native-worklets \
+        react-native-gesture-handler@^3 \
+        react-native-nitro-modules@^0.37.1 \
         react-native-svg@^13
 ```
+
+The library requires React Native 0.85 or newer. In an Expo project, use `npx expo install` for the packages Expo manages (Reanimated, worklets, Gesture Handler, SVG) so Expo picks the versions that match your SDK.
 
 Optional (for navigation adapter components):
 
 ```bash
 bun add @react-navigation/native@^7   # React Navigation adapters
-bun add expo-router@^4                 # Expo Router adapters
+bun add expo-router@^58                # Expo Router adapters
 ```
 
 ### 3. Configure Babel
 
-Both Reanimated and Unistyles require Babel plugins. Add to your `babel.config.js`:
+Unistyles requires a Babel plugin. Add to your `babel.config.js`:
 
 ```js
 module.exports = function (api) {
@@ -49,11 +52,12 @@ module.exports = function (api) {
           autoProcessPaths: ['react-native-material-design/lib'],
         },
       ],
-      'react-native-reanimated/plugin',
     ],
   };
 };
 ```
+
+Reanimated 4 moved its Babel plugin into `react-native-worklets`. `babel-preset-expo` already includes it. In a bare React Native project, add `'react-native-worklets/plugin'` as the last entry in `plugins`.
 
 The `autoProcessPaths` option tells unistyles to process `StyleSheet.create` calls inside the library's compiled output. The path must be specific enough to avoid matching unistyles' own files — see the [unistyles Babel plugin docs](https://www.unistyl.es/v3/reference/babel-plugin) for full configuration options.
 
@@ -203,7 +207,7 @@ These functions only generate theme objects — they do **not** configure unisty
 
 ## Overrides
 
-Overrides are deep-merged into the generated theme. Use the `overrides` option on `configure()`, `generateThemes()`, or `generateTheme()`.
+Overrides are deep-merged into the generated theme. Use the `overrides` option on `configure()`, `generateThemes()`, or `generateTheme()`. They can change `shape`, `state`, and `motion` (`springs`, `easing`, `duration`); colors come from `sourceColor` and the font from `fontFamily`.
 
 ### Shape
 
@@ -284,8 +288,8 @@ light.scheme.primary = '#006B3F';
 
 ```
 Theme
-├─ scheme        ← 50+ color roles derived from source color
-├─ shape         ← border radius scale (11 tokens)
+├─ scheme        ← 49 color roles derived from source color
+├─ shape         ← border radius scale (10 tokens)
 ├─ elevation     ← shadow configs for levels 0–5
 ├─ motion        ← springs, easing curves, duration tokens
 ├─ state         ← interaction opacity values
@@ -295,7 +299,7 @@ Theme
 
 ### Color Scheme (`theme.scheme`)
 
-All 50+ M3 color roles, generated from the source color via `@material/material-color-utilities`:
+All 49 M3 color roles, generated from the source color via `@material/material-color-utilities`:
 
 **Surface colors:**
 
@@ -394,7 +398,7 @@ type Motion = {
 
 #### Spring Configs
 
-Each `SpringSet` contains 6 springs (3 speeds x 2 channels):
+Each `SpringSet` contains 6 springs (3 speeds x 2 channels). Every spring also carries `mass: 1`, so a partial override such as `{ damping, stiffness }` keeps it:
 
 | Spring           | Expressive (d, s) | Standard (d, s) |
 | ---------------- | ----------------- | --------------- |
@@ -489,9 +493,10 @@ Each style contains:
 type TypographyStyle = {
   fontFamily: string;
   fontSize: number;
-  lineHeight: number;
+  lineHeight: number | undefined;
   letterSpacing: number;
-  fontWeight: string;
+  fontWeight: 'normal' | 'bold' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900';
+  fontStyle?: 'normal' | 'italic' | undefined;
 };
 ```
 
@@ -623,14 +628,16 @@ if (saved) {
 
 ## Entry Points
 
-| Import Path                                      | Contents                                                                                                                                                         |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `react-native-material-design`                   | `configure`, `generateTheme`, `generateThemes`, `updateThemeSettings`, `useThemeSettings`, `getThemeSettings`, `onThemeSettingsChange`, `loadFonts`, theme types |
-| `react-native-material-design/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                          |
-| `react-native-material-design/ui/*`              | UI components (per-component imports)                                                                                                                            |
-| `react-native-material-design/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                  |
-| `react-native-material-design/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                    |
+| Import Path                                      | Contents                                                                                                                                                                                        |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `react-native-material-design`                   | `configure`, `generateTheme`, `generateThemes`, `updateThemeSettings`, `useThemeSettings`, `getThemeSettings`, `onThemeSettingsChange`, `loadFonts`, theme types, and the `createComponentContext` helpers |
+| `react-native-material-design/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                                                         |
+| `react-native-material-design/ui/*`              | UI components (per-component imports)                                                                                                                                                           |
+| `react-native-material-design/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                 |
+| `react-native-material-design/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                   |
 
 ### Why Per-Component Imports?
 
 Components are imported individually (`react-native-material-design/ui/button`) rather than from a barrel export. This ensures tree-shaking works correctly — you only bundle the components you use.
+
+<!-- docs-sync: ad7741747911 -->

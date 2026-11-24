@@ -24,6 +24,8 @@ Components are assembled from sub-components rather than configured through prop
 
 There's no `icon` prop, no `label` prop, no `trailing` slot. You compose what you need, in the order you want. The parent coordinates styles across its children automatically.
 
+Button, Icon Button, Split Button, FAB and Extended FAB follow this pattern today. The other components are being rewritten to it, and some still take content through props.
+
 ### Built against the spec
 
 Every component is implemented against the actual [Material Design 3 specifications](https://m3.material.io/components) — dimensions, color roles, state layers, motion, and accessibility.
@@ -34,14 +36,14 @@ All animations run on the UI thread via `react-native-reanimated`. State layers,
 
 ### Theming from a single color
 
-One source color generates an entire Material Design 3 color scheme — 100+ semantic color roles, light and dark variants, tonal palettes — using Google's own [`@material/material-color-utilities`](https://github.com/nicknisi/material-color-utilities). The theme system is built on `react-native-unistyles` for C++-level style binding performance.
+One source color generates an entire Material Design 3 color scheme — 49 semantic color roles, light and dark variants, tonal palettes — using Google's own [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities). The theme system is built on `react-native-unistyles` for C++-level style binding performance.
 
 ## Features
 
 - **38 M3 components** — actions, navigation, selection, containment, communication, text input
 - **Dynamic color** — generate complete themes from a single hex color
 - **Adaptive themes** — automatic light/dark mode following system settings
-- **4000+ icons** — Material Symbols in Outlined, Rounded, and Sharp styles
+- **3900+ icons** — Material Symbols in Outlined, Rounded, and Sharp styles
 - **Cross-platform** — iOS, Android, and Web
 - **TypeScript** — full type definitions for all components and theme tokens
 - **Tree-shakeable** — import only what you use
@@ -53,13 +55,13 @@ One source color generates an entire Material Design 3 color scheme — 100+ sem
 #### Expo
 
 ```bash
-npx expo install react-native-material-design react-native-unistyles@~3.0.18 react-native-reanimated react-native-gesture-handler react-native-svg react-native-nitro-modules@~0.31.10
+npx expo install react-native-material-design react-native-unistyles@^3.8.0 react-native-reanimated react-native-worklets react-native-gesture-handler react-native-svg react-native-nitro-modules@^0.37.1
 ```
 
 #### React Native (bare)
 
 ```bash
-bun add react-native-material-design react-native-unistyles@~3.0.18 react-native-reanimated react-native-gesture-handler react-native-svg react-native-nitro-modules@~0.31.10
+bun add react-native-material-design react-native-unistyles@^3.8.0 react-native-reanimated react-native-worklets react-native-gesture-handler react-native-svg react-native-nitro-modules@^0.37.1
 cd ios && pod install
 ```
 
@@ -77,13 +79,16 @@ module.exports = function (api) {
       [
         'react-native-unistyles/plugin',
         {
-          autoProcessPaths: ['react-native-material-design'],
+          root: 'app', // your app's source directory
+          autoProcessPaths: ['react-native-material-design/lib'],
         },
       ],
     ],
   };
 };
 ```
+
+The path must be `react-native-material-design/lib`, not the bare package name: `autoProcessPaths` matches by substring of the full file path. In a bare React Native project, also add `'react-native-worklets/plugin'` as the last plugin. See [docs/setup.md](docs/setup.md) for details and the TypeScript setup.
 
 ### Initialize
 
@@ -97,6 +102,7 @@ import 'react-native-material-design/init';
 ### Use a component
 
 ```tsx
+import { View } from 'react-native';
 import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
 import { Text } from 'react-native-material-design/ui/text';
 
@@ -123,31 +129,22 @@ Generate a complete M3 color scheme from a single source color:
 ```tsx
 import { generateTheme } from 'react-native-material-design';
 
-const light = generateTheme(false, '#1976D2'); // light theme from blue
-const dark = generateTheme(true, '#1976D2'); // dark theme from blue
+const light = generateTheme({ dark: false, sourceColor: '#1976D2' }); // light theme from blue
+const dark = generateTheme({ dark: true, sourceColor: '#1976D2' }); // dark theme from blue
 ```
 
-To use a custom source color instead of the default purple, configure Unistyles before any component renders:
+To use a custom source color instead of the default purple, call `configure()` before any component renders, in place of the `init` import:
 
 ```tsx
 // theme-config.ts — import this before components
-import { StyleSheet } from 'react-native-unistyles';
-import { generateTheme } from 'react-native-material-design';
+import { configure } from 'react-native-material-design';
 
-const sourceColor = '#00796B';
-
-StyleSheet.configure({
-  themes: {
-    light: generateTheme(false, sourceColor),
-    dark: generateTheme(true, sourceColor),
-  },
-  settings: {
-    adaptiveThemes: true,
-  },
-});
+configure({ sourceColor: '#00796B' });
 ```
 
-Each theme provides `scheme` (100+ color roles), `shape` (border radii), `typography` (15-step type scale), `elevation` (shadow levels 0-5), `motion` (easing curves and durations), and `state` (interaction opacities).
+`configure()` also takes the motion scheme, font family, breakpoints and theme overrides; see [docs/setup.md](docs/setup.md).
+
+Each theme provides `scheme` (49 color roles), `shape` (border radii), `typography` (17 type styles plus emphasized variants), `elevation` (shadow levels 0-5), `motion` (springs, easing curves and durations), `state` (interaction opacities) and `pallettes` (tonal palettes).
 
 ## Components
 
@@ -179,21 +176,23 @@ Text Field
 
 ### Foundations
 
-Icon, Text
+Icon, Shape, Text
 
 ## Requirements
 
-| Dependency                   | Version  |
-| ---------------------------- | -------- |
-| React Native                 | >= 0.78  |
-| react-native-unistyles       | ~3.0.18  |
-| react-native-reanimated      | >= 4     |
-| react-native-gesture-handler | >= 2.20  |
-| react-native-svg             | >= 13    |
-| react-native-nitro-modules   | ~0.31.10 |
-| TypeScript                   | > 5.0    |
+| Dependency                   | Version   |
+| ---------------------------- | --------- |
+| React Native                 | >= 0.85   |
+| react-native-unistyles       | ^3.8.0    |
+| react-native-reanimated      | >= 4.7    |
+| react-native-gesture-handler | >= 3      |
+| react-native-svg             | >= 13     |
+| react-native-nitro-modules   | >= 0.37.1 |
+| TypeScript                   | > 5.0     |
 
-Optional: `expo-router ^4` and `@react-navigation/native >=7` for navigation integration.
+Optional: `expo-router >=58` and `@react-navigation/native >=7` for navigation integration.
+
+The example app runs on Expo 58 and React Native 0.88.
 
 ## Contributing
 
@@ -214,19 +213,19 @@ To run the example app:
 bun run example:ios    # or example:android, example:web
 ```
 
-The library builds via `react-native-builder-bob`. Run `bun run watch` during development for automatic rebuilds.
+The library builds via `react-native-builder-bob`. Run `bun run watch` during development for automatic rebuilds. Components follow the standard described in [docs/architecture.md](docs/architecture.md); `button.tsx` is the reference implementation.
 
 ### What we need help with
 
 - **Bug reports** — if something doesn't match the M3 spec or doesn't work on a platform, open an issue
-- **New component variants** — many components implement the baseline variant only; expressive and other variants are unimplemented
+- **Component rewrites** — only five components follow the compound standard so far; the rest are listed in `scripts/legacy-components.txt` and need rewriting
 - **Accessibility** — screen reader support, focus management, and keyboard navigation need attention
 - **Testing** — there is no test suite yet
 - **Documentation** — component-level docs, usage guides, and a docs site
 
 ### Before you submit a PR
 
-- Run `bun run typecheck` and `bun run lint`
+- Run `bun run verify` (lint with fixes, typecheck, component and demo conformance checks, build, example typecheck). Any failing step blocks the PR
 - Keep changes focused — one component or concern per PR
 - If you're making a large change, open an issue first to discuss the approach
 
@@ -237,9 +236,8 @@ The component set is largely complete. What's missing is everything around it:
 - [ ] Test suite
 - [ ] Component documentation site
 - [ ] API stabilization (current APIs may change before 1.0)
-- [ ] Expressive component variants
+- [ ] Rewrite the remaining components to the compound standard
 - [ ] Accessibility audit
-- [ ] Storybook or equivalent interactive catalog
 - [ ] CI/CD pipeline
 
 ## License

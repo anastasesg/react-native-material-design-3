@@ -4,6 +4,8 @@ This document describes the internal architecture of the component library — t
 
 Source: [`src/components/custom/`](../src/components/custom/) · [`src/hooks/`](../src/hooks/) · [`src/utilities/`](../src/utilities/) · [`src/theme/`](../src/theme/) · [`src/configure.ts`](../src/configure.ts)
 
+Per-building-block detail lives in [`docs/building-blocks/`](./building-blocks/) (`pressable`, `surface`, `state-layer`, `context-and-hooks`). Which Reanimated, worklets, and gesture-handler primitive to use for each motion pattern is in [`docs/stack-playbook.md`](./stack-playbook.md).
+
 ---
 
 ## Design Principles
@@ -24,6 +26,8 @@ Components use a **composable/compound** pattern. Consumers assemble sub-compone
 ```
 
 This gives consumers full control over ordering, conditional rendering, and per-child props without the component needing to anticipate every layout permutation.
+
+Five components follow this standard today: `button`, `icon-button`, `split-button`, `fab`, and `extended-fab` (consumer docs in [`docs/components/`](./components/)). `button.tsx` is the reference implementation. The remaining components are legacy and still pass some content as props; they are listed in `scripts/legacy-components.txt` and get rewritten to the compound pattern rather than patched. `bun run check:components` enforces the standard on everything not on that list.
 
 ### Context-Driven State
 
@@ -58,30 +62,28 @@ const [value, setValue] = useControllableState({
 });
 ```
 
-When `value` is `undefined`, the hook manages internal state. When `value` is provided, it acts as a pass-through and only calls `onChange`. The returned `setValue` has a stable reference (never changes), which avoids unnecessary re-renders in consumers.
+When `value` is `undefined`, the hook manages internal state. When `value` is provided, it acts as a pass-through and only calls `onChange`. `setValue` accepts a value or an updater function, does nothing when the next value is identical to the current one, and has a stable reference (never changes), which avoids unnecessary re-renders in consumers.
 
 ---
 
 ## Layer Stack
 
-Every interactive M3 component is built from the same four building blocks, composed in a fixed order:
+Every interactive M3 component is built from the same three building blocks, composed in a fixed order:
 
 ```
 Pressable                       ← gesture handling + interaction progress
-  └─ ElevationContainer         ← animated shadow
-      └─ ShapeContainer         ← animated border radius + focus ring
-          ├─ StateLayer          ← interaction feedback overlay + disabled overlay
-          └─ [Content]           ← component-specific children (via context provider)
+  └─ Surface                    ← animated shape + shadow + focus ring
+      ├─ StateLayer              ← interaction feedback overlay + disabled overlay
+      └─ [Content]               ← component-specific children (via context provider)
 ```
 
-Each layer reads from the layer above it via context — no prop wiring between them. This means a component author wires together the layers once, and interaction animations "just work."
+Each layer reads from the layer above it via context — no prop wiring between them. This means a component author wires together the layers once, and interaction animations "just work." A component never animates shape, state layer, elevation, or focus ring itself and never hand-rolls shadow or clip views.
 
 ### Why This Order Matters
 
 - **Pressable** must be outermost — it owns the gesture detector and provides interaction progress to everything inside it.
-- **ElevationContainer** wraps the shape — shadows must extend beyond the clipped shape container, not be clipped by it.
-- **ShapeContainer** clips its children with animated `borderRadius` — the state layer and content are visually bounded by the shape.
-- **StateLayer** is absolute-positioned inside the shape — it fills the clipped area and overlays the content with interaction tint.
+- **Surface** must sit inside a Pressable — it reads interaction progress from it. Internally it renders two views so the shadow is not clipped by the shape (see [Surface](#surface)).
+- **StateLayer** is absolute-positioned inside the Surface — it fills the clipped area and overlays the content with interaction tint.
 
 ---
 
@@ -91,7 +93,7 @@ Each layer reads from the layer above it via context — no prop wiring between 
 
 **Source:** [`src/components/custom/pressable.tsx`](../src/components/custom/pressable.tsx)
 
-Custom Pressable built on React Native Gesture Handler. Replaces RN's Pressable with a gesture-driven system that tracks four interaction states as spring-animated SharedValues.
+Custom Pressable built on the React Native Gesture Handler v3 hook API. Replaces RN's Pressable with a gesture-driven system that tracks four interaction states as spring-animated SharedValues.
 
 #### Interaction Progress
 
@@ -110,17 +112,19 @@ Each value is a `SharedValue<number>` that springs between 0 (inactive) and 1 (a
 | `effects` | Effects (damped)  | Opacity, color, elevation — should settle cleanly  |
 | `spatial` | Spatial (elastic) | Shape morphing, position — can have elastic bounce |
 
+A component that renders the Pressable and needs these values itself (to drive an animation outside the Pressable tree) passes an `interactionRef` and reads the same shared values from it.
+
 #### Gesture Composition
 
-Built-in gestures are composed internally:
+Built-in gestures are created with the v3 hooks (`useTapGesture`, `useLongPressGesture`, `useHoverGesture`, `usePanGesture`) and composed internally:
 
-- **Tap** — `onBegin` → press=1, `onEnd` → fires `onPress`, `onFinalize` → press=0
-- **Long press** — takes priority over tap via `Gesture.Exclusive(longPress, tap)`
+- **Tap** — `onBegin` → press=1, `onDeactivate` → fires `onPress`, `onFinalize` → press=0
+- **Long press** — takes priority over tap via `useExclusiveGestures(longPress, tap)`, and only when `onLongPress` is provided
 - **Hover** — tracks pointer enter/leave (web/desktop)
 - **Drag** — opt-in via `draggable` prop, tracks drag state only (no translation)
-- **External** — consumer can pass additional gestures via the `gesture` prop, composed simultaneously
+- **External** — consumer can pass an additional gesture via the `gesture` prop, composed simultaneously. It must be created with the v3 hooks; the legacy `Gesture.*` builders are not supported
 
-All gesture callbacks run on the **UI thread** via RNGH worklets. Spring animations fire directly in callbacks — zero JS bridge crossings, zero React re-renders for interaction state.
+All gesture callbacks run on the **UI thread** via RNGH worklets. Spring animations fire directly in callbacks — zero JS bridge crossings, zero React re-renders for interaction state. JS callbacks (`onPress`, `onPressIn`, and so on) are scheduled back with `scheduleOnRN`.
 
 #### Focus Handling
 
@@ -128,7 +132,7 @@ RNGH has no focus gesture, so focus/blur use RN's native events on the JS thread
 
 #### Web Keyboard Support
 
-Space and Enter activate the button on `keyup` (matching native button behavior). `keydown` only calls `preventDefault` to stop Space from scrolling and Enter from submitting forms.
+Space and Enter mirror the touch lifecycle: `keydown` starts the press animation (and calls `preventDefault` so Space does not scroll and Enter does not submit forms), and `keyup` fires `onPress` and releases the press animation, matching native button behavior. A guard stops the synthetic click the browser generates afterward from firing `onPress` a second time.
 
 #### Motion Speed
 
@@ -148,14 +152,14 @@ Springs are resolved from `theme.motion.springs[scheme]` where `scheme` is `'exp
 
 **Source:** [`src/components/custom/state-layer.tsx`](../src/components/custom/state-layer.tsx)
 
-Absolute-positioned overlay that provides visual interaction feedback per M3's state layer model. Renders inside a ShapeContainer so it's clipped to the component's shape.
+Absolute-positioned overlay that provides visual interaction feedback per M3's state layer model. Renders inside a Surface so it's clipped to the component's shape.
 
 #### How It Works
 
 1. Reads `InteractionProgress.effects` from the nearest Pressable via `useInteraction()`
 2. Multiplies each interaction's progress (0–1) by its M3 state opacity
 3. Takes the **max** of all active opacities as the layer opacity
-4. Tints with the specified theme color
+4. Tints with the specified theme color (`color`, default `'onSurface'`)
 
 #### M3 State Opacities
 
@@ -168,7 +172,7 @@ Absolute-positioned overlay that provides visual interaction feedback per M3's s
 
 #### Disabled Overlay
 
-When `disabled={true}`, an additional overlay renders **above** the state layer:
+When `disabled={true}`, an additional overlay renders alongside the state layer:
 
 - Color: `scheme.onSurface`
 - Opacity: `theme.state.disabledContainer` (0.12) by default
@@ -180,23 +184,22 @@ When used outside a Pressable (no interaction context), the layer renders transp
 
 ---
 
-### ShapeContainer
+### Surface
 
-**Source:** [`src/components/custom/shape-container.tsx`](../src/components/custom/shape-container.tsx)
+**Source:** [`src/components/custom/surface.tsx`](../src/components/custom/surface.tsx)
 
-Animated `Animated.View` that clips children with theme-aware border radii. Handles shape morphing during interactions and rest-shape transitions.
+The single container for shape, elevation, and the focus ring. It reads interaction progress from the nearest Pressable and animates all three on the UI thread. It renders two `Animated.View`s: an outer view that casts the shadow (rounded, not clipped) and an inner view that clips its children to the rounded shape and carries the consumer `style`. iOS cannot render a shadow and clip content on the same view, hence the split. Both views share one derived corner computation, so the shape math runs once per frame.
 
 #### Shape Specification
 
-Shapes can be specified three ways:
+The `shape` prop is either a token or a per-corner object:
 
-| Form              | Example                        | Description                          |
-| ----------------- | ------------------------------ | ------------------------------------ |
+| Form              | Example                       | Description                          |
+| ----------------- | ----------------------------- | ------------------------------------ |
 | Token (string)    | `'full'`, `'medium'`, `'none'` | Resolved from `theme.shape`          |
-| Number            | `16`                           | Used as raw pixels                   |
-| Per-corner object | `{ topStart: 'xlarge', ... }`  | Asymmetric, using logical directions |
+| Per-corner object | `{ topStart: 'xlarge', ... }` | Asymmetric, using logical directions |
 
-Logical directions (`topStart`/`topEnd`/`bottomStart`/`bottomEnd`) are mapped to physical `Left`/`Right` properties at render time based on RTL state — Reanimated's web runtime drops logical border-radius properties.
+Each corner of a per-corner object is either a token or a raw pixel number. Logical directions (`topStart`/`topEnd`/`bottomStart`/`bottomEnd`) are mapped to physical `Left`/`Right` properties at render time based on RTL state — Reanimated's web runtime drops logical border-radius properties.
 
 #### Shape Token Scale
 
@@ -217,7 +220,7 @@ From `theme.shape`:
 
 #### Interaction Shape Morphing
 
-When `shapes` is provided, the container interpolates from rest shape toward the active interaction's target shape using **spatial** springs (overshoot allowed). Blending is additive in M3 priority order:
+When `interactions.shapes` is provided, the container interpolates from rest shape toward the active interaction's target shape using **spatial** progress (overshoot allowed). Blending is additive in M3 priority order:
 
 ```
 hover → focus → press → drag
@@ -231,23 +234,11 @@ Border radius is capped at `containerHeight / 2` to prevent iOS CoreAnimation ar
 
 #### Rest Shape Transitions
 
-When the `shape` prop changes (e.g., toggle selection inverts shape), the container animates between the previous and new rest shape using the theme's `fastSpatial` spring. This is separate from interaction morphing.
+When the `shape` prop changes (e.g., toggle selection inverts shape), the container animates between the previous and new rest shape using the spatial spring of its `speed` tier (default `'fast'`). This is separate from interaction morphing.
 
-#### Focus Ring
+#### Elevation
 
-ShapeContainer also renders the M3 focus ring: a 3dp outline with 2dp offset in `scheme.primary`, visible only during keyboard focus (suppressed when press or drag is active).
-
----
-
-### ElevationContainer
-
-**Source:** [`src/components/custom/elevation-container.tsx`](../src/components/custom/elevation-container.tsx)
-
-Wraps children in an `Animated.View` with platform shadow styles interpolated from the theme's elevation system.
-
-#### Elevation Levels
-
-M3 defines 6 discrete elevation levels (0–5). The container interpolates shadow properties (offset, opacity, radius) between adjacent levels for smooth animation:
+M3 defines 6 discrete elevation levels (0–5). The `elevation` prop takes a level or a `SharedValue<number>` (for example scroll-linked elevation). The shadow properties (offset, opacity, radius) are interpolated between adjacent levels, so fractional levels animate smoothly; Android `elevation` is rounded to an integer.
 
 ```
 Level 0: flat (no shadow)
@@ -258,19 +249,18 @@ Level 4: search bars
 Level 5: top app bars on scroll
 ```
 
-#### Static vs Animated Level
+When `interactions.elevations` is provided, the container reads **effects** progress from the nearest Pressable and blends from the rest level toward the interaction target, in the same additive priority order as shape morphing.
 
-The `level` prop accepts either a plain number (snaps to level) or a `SharedValue<number>` (animates smoothly). Internally, static numbers are mirrored into a SharedValue so the worklet has a single code path.
+Common patterns, as used by Button and FAB:
 
-#### Interaction Elevation
-
-When `elevations` is provided, the container reads **effects** progress from the nearest Pressable and blends from the rest level toward the interaction target. Same priority model as other building blocks: drag > press > focus > hover.
-
-Common patterns:
-
-- Filled/tonal buttons: rest 0, hover 1 (`{ hover: 1 }`)
-- Elevated buttons: rest 1, hover 2 (`{ hover: 2 }`)
+- Filled/tonal buttons: rest 0, `interactions={{ elevations: { hover: 1 } }}`
+- Elevated buttons: rest 1, hover 2, press 1
+- FABs: rest 3, hover 4
 - Disabled: no elevation interactions
+
+#### Focus Ring
+
+Surface also renders the M3 focus ring as an outline, visible only on web during keyboard focus and suppressed when press or drag is active. Defaults are 3dp width, 2dp offset, and `scheme.secondary`; the `focus` prop customizes it, and `focus={false}` disables it.
 
 ---
 
@@ -278,21 +268,22 @@ Common patterns:
 
 ### Theme Structure
 
-Generated by `generateTheme(dark, sourceColor)` from a single source color:
+Generated by `generateTheme({ dark, sourceColor })` (or both at once with `generateThemes()`) from a single source color:
 
 ```
 Theme
-├─ scheme: Scheme          ← 45+ color roles (primary, onPrimary, surface, etc.)
+├─ scheme: Scheme          ← 49 color roles (primary, onPrimary, surface, etc.)
 ├─ shape: Shape            ← border radius scale (none → full)
 ├─ elevation: Elevation    ← shadow configs per level (0–5)
 ├─ motion: Motion          ← springs, easing curves, durations
 │   ├─ scheme: MotionScheme        ← 'expressive' | 'standard'
+│   ├─ spring: SpringSet           ← the springs of the active scheme
 │   ├─ springs: { expressive, standard }  ← each has 6 springs (fast/default/slow × effects/spatial)
 │   ├─ easing: { ... }            ← cubic bezier curves
 │   └─ duration: { ... }          ← timing tokens (short1–extraLong4)
-├─ state: State            ← interaction opacities (hover, focus, pressed, dragged, disabled)
+├─ state: State            ← interaction opacities (hover, focus, pressed, dragged, disabledContainer, disabledContent)
 ├─ pallettes: Palettes     ← tonal palettes for advanced color derivation
-└─ typography: Typography  ← type scale (display, headline, title, body, label × small/medium/large)
+└─ typography: Typography  ← type scale (display, headline, title, body, label × small/medium/large) plus emphasized variants
 ```
 
 ### Runtime Theme Settings
@@ -396,7 +387,7 @@ This provides a SharedValue that tracks theme changes (including dark/light mode
 
 ### Spring-Based Animation
 
-All interaction animations use physics-based springs via Reanimated's `withSpring`. No duration-based timing for interaction feedback.
+All interaction animations use physics-based springs via Reanimated's `withSpring`. No duration-based timing for interaction feedback. Every spring config carries `mass: 1`, because `withSpring` merges a partial config over a default of mass 4 (see "Spring mass fix" in the [stack playbook](./stack-playbook.md)).
 
 Springs are organized in a 2×3 matrix:
 
@@ -429,13 +420,15 @@ Available for non-spring animations (layout transitions, enter/exit animations):
 
 ## Hooks
 
+Details in [`docs/building-blocks/context-and-hooks.md`](./building-blocks/context-and-hooks.md).
+
 ### useControllableState
 
 Core pattern for controlled/uncontrolled components. See [Controllable State](#controllable-state) above.
 
 ### useInteraction
 
-Reads `InteractionProgress` from the nearest Pressable context. Returns `null` when used outside a Pressable.
+Exported from `src/components/custom/pressable.tsx`. Reads `InteractionProgress` from the nearest Pressable context. Returns `null` when used outside a Pressable.
 
 ```tsx
 const progress = useInteraction();
@@ -447,7 +440,7 @@ if (progress) {
 
 ### useMotionConfig
 
-Centralized spring config resolution for all animations. Returns `{ effects, spatial }` — SharedValues containing the resolved spring configs for use with `withSpring` on either thread. Handles speed-to-spring-key mapping, motion scheme resolution, and reduced motion (spatial springs snap near-instantly, effect springs use faster fades). Reads `reducedMotion` from the theme settings store via `useThemeSettings()`, so changes to reduced motion preference propagate to all animated components automatically.
+Centralized spring config resolution for all animations. Returns `{ effects, spatial, reducedMotion }` — `effects` and `spatial` hold the resolved spring configs for use with `withSpring` on either thread. Handles speed-to-spring-key mapping, motion scheme resolution, and reduced motion (spatial springs snap near-instantly, effect springs use faster fades). The `reducedMotion` setting in the theme settings store (`'device'`, `true`, or `false`) decides whether the OS preference or a forced value applies, so changes propagate to all animated components automatically.
 
 ```tsx
 const motion = useMotionConfig('fast', scheme);
@@ -456,15 +449,23 @@ value.value = withSpring(target, motion.effects.value);
 
 ### usePresence
 
-Mount/unmount lifecycle hook — tracks a boolean `present` state and defers unmount until exit animations complete.
+`usePresence(open, springType, options)` — mount/unmount lifecycle hook. Returns `{ mounted, value }`: `value` is a SharedValue that springs between 0 and 1, and `mounted` stays true until the exit animation completes. `options` takes an optional `scheme` and an `onExitComplete` callback.
 
 ---
 
 ## File Conventions
 
+### Source Layout
+
+- `src/components/ui/` — public M3 components, one file each
+- `src/components/custom/` — internal building blocks (`Pressable`, `Surface`, `StateLayer`) and the `*-view` helpers used by the navigation adapters
+- `src/navigation/`, `src/navigation/expo/` — React Navigation and Expo Router adapters
+- `src/hooks/`, `src/utilities/`, `src/theme/` — shared hooks, utilities (context factories, theme generation, defaults, font loading), and theme types
+- `src/configure.ts`, `src/init.ts`, `src/index.ts` — the `configure()` function, the side-effect `init` entry, and the main entry
+
 ### Component File Structure
 
-Each component file starts with M3 spec links:
+Each file in `src/components/ui/` starts with M3 spec links (except `icon.tsx`):
 
 ```tsx
 /// Material Design ComponentName
@@ -474,12 +475,12 @@ Each component file starts with M3 spec links:
 /// Accessibility: https://m3.material.io/components/{name}/accessibility
 ```
 
-Followed by:
+Followed by, with `// ----` section dividers as in `button.tsx`:
 
-1. Context definition (if compound component)
-2. Helper functions (shape resolution, color mapping, etc.)
-3. Types
-4. Constants
+1. Imports
+2. Types
+3. Context definition (if compound component)
+4. Constants and helper functions (size tables, shape resolution, color mapping, etc.)
 5. Main component
 6. Sub-components
 7. Styles (`StyleSheet.create`)
@@ -488,14 +489,16 @@ Followed by:
 
 ### Path Aliases
 
-`@/*` resolves to `./src/*` throughout the library source.
+`@/*` resolves to `./src/*` throughout the library source. There are no barrel files except the entries listed in `package.json` `exports`.
 
 ### Export Structure
 
-| Entry Point                                      | Contents                                                     |
-| ------------------------------------------------ | ------------------------------------------------------------ |
-| `react-native-material-design`                   | `configure`, theme settings API, generation utilities, types |
-| `react-native-material-design/init`              | Unistyles config + font loading                              |
-| `react-native-material-design/ui/*`              | Individual UI components                                     |
-| `react-native-material-design/navigation/*`      | React Navigation adapters                                    |
-| `react-native-material-design/navigation/expo/*` | Expo Router adapters                                         |
+| Entry Point                                      | Contents                                                                                        |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `react-native-material-design`                   | `configure`, theme settings API, theme generation, theme types, `createComponentContext`, `loadFonts` |
+| `react-native-material-design/init`              | Side-effect only: calls `configure()` with defaults (unistyles config + font loading)           |
+| `react-native-material-design/ui/*`              | Individual UI components                                                                        |
+| `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
+| `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
+
+<!-- docs-sync: 08b2053fda63 -->
