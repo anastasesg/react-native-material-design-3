@@ -1,6 +1,6 @@
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { Modal } from 'react-native';
+import { Modal, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
@@ -14,8 +14,13 @@ import { StyleSheet } from 'react-native-unistyles';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Pressable } from '@/components/custom/pressable';
+import { type ShapeSpec, Surface } from '@/components/custom/surface';
 import { useMotionConfig } from '@/hooks/use-motion-config';
+import type { ElevationLevel } from '@/theme/elevation';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { EdgesAmbient } from '@/utilities/edges';
+import { SeamScopeReset } from '@/utilities/seam-scope';
+import { SelectionAmbient } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Context
@@ -46,6 +51,15 @@ const SUPPORTED_ORIENTATIONS: React.ComponentProps<typeof Modal>['supportedOrien
   'landscape-left',
   'landscape-right',
 ];
+
+/** md.comp.dialog.container.shape and md.comp.date-picker.modal.container.shape: md.sys.shape.corner.extra-large. */
+const CARD_SHAPE = 'xlarge';
+/** md.comp.dialog.container.elevation and md.comp.date-picker.modal.container.elevation: md.sys.elevation.level3. */
+const CARD_ELEVATION = 3;
+/** The distance a card keeps from the window edge (the 56dp margin of the dialog spec's positioning zone). */
+const CARD_INSET = 56;
+/** The card starts at this scale and grows to 1 as it opens. */
+const CARD_START_SCALE = 0.9;
 
 // ---------------------------------------------------------------------------
 // Types
@@ -167,13 +181,150 @@ function Overlay({ open, onDismiss, scrim = true, scrimStyle, scrimLabel = 'Clos
 }
 
 // ---------------------------------------------------------------------------
+// OverlayCard
+// ---------------------------------------------------------------------------
+
+type OverlayCardProps = {
+  /**
+   * Fills the window and fades in, instead of a centered card that scales in. It has no corners and no elevation.
+   * @default false
+   */
+  fullScreen?: boolean;
+
+  /**
+   * Corner shape of the card. Ignored by a full-screen card unless set.
+   * @default 'xlarge' (md.sys.shape.corner.extra-large), or 'none' when `fullScreen`
+   */
+  shape?: ShapeSpec;
+
+  /**
+   * Elevation level of the card.
+   * @default 3 (md.sys.elevation.level3), or 0 when `fullScreen`
+   */
+  elevation?: ElevationLevel;
+
+  /**
+   * The distance the card keeps from the window edge, in dp. The card's `maxHeight` is the window less twice this.
+   * A full-screen card has none.
+   * @default 56
+   */
+  inset?: number;
+
+  /**
+   * ARIA role of the card. A modal that interrupts for a decision is an `alertdialog`.
+   * @default 'dialog'
+   */
+  role?: 'dialog' | 'alertdialog';
+
+  /** Names the card for a screen reader. Use it when no visible element names it. */
+  accessibilityLabel?: string;
+
+  /** The `nativeID` of the element that names the card, which `aria-labelledby` points at. */
+  labelledBy?: string;
+
+  /** Style applied to the animated frame, for width and height limits. The frame is `width: '100%'` by default. */
+  frameStyle?: StyleProp<ViewStyle>;
+
+  /** Style applied to the card's surface, for background, padding and layout. Its corners follow `shape`. */
+  style?: StyleProp<ViewStyle>;
+
+  /** The card's content. */
+  children?: React.ReactNode;
+};
+
+/**
+ * The card a modal surface (a dialog, a date picker) draws inside an {@link Overlay}: a centered, animated frame
+ * around a static `Surface`. It reads `progress` and `fade` from the overlay, so the card scales in on the
+ * spatial spring and fades on the effects spring. A full-screen card only fades.
+ *
+ * The `Surface` has no `Pressable` above it, so it draws its rest shape and elevation and takes no focus ring.
+ * A `Pressable` would put a gesture detector over the card's own buttons and scroll area.
+ *
+ * It resets `Edges`, `Selection` and the seam scope for its content: a card's seam is not its content's, so a
+ * card opened from inside a button group stands alone.
+ *
+ * @example
+ * ```tsx
+ * <Overlay open={open} onDismiss={dismiss}>
+ *   <OverlayCard accessibilityLabel="Select date" frameStyle={{ width: 360 }} style={{ height: 524 }}>
+ *     {children}
+ *   </OverlayCard>
+ * </Overlay>
+ * ```
+ */
+function OverlayCard({
+  fullScreen = false,
+  shape,
+  elevation,
+  inset = CARD_INSET,
+  role = 'dialog',
+  accessibilityLabel,
+  labelledBy,
+  frameStyle,
+  style,
+  children,
+}: OverlayCardProps) {
+  const { progress, fade } = useOverlay();
+
+  // Opacity follows the effects spring (`fade`) and the scale follows the spatial spring (`progress`), so the
+  // card settles with a bounce while its fade never overshoots. Opacity is clamped, the scale is not.
+  const frameAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(fade.value, [0, 1], [0, 1], Extrapolation.CLAMP),
+    transform: [{ scale: fullScreen ? 1 : CARD_START_SCALE + (1 - CARD_START_SCALE) * progress.value }],
+  }));
+
+  return (
+    <View style={overlayStyles.anchor(fullScreen ? 0 : inset)} pointerEvents="box-none">
+      <Animated.View
+        style={[overlayStyles.frame, frameStyle, frameAnimatedStyle]}
+        role={role}
+        aria-modal
+        accessibilityViewIsModal
+        aria-labelledby={labelledBy}
+        accessibilityLabel={accessibilityLabel}
+      >
+        {/* Static container: no Pressable above it, so Surface draws its rest shape and elevation, and takes no focus ring. */}
+        <Surface
+          shape={shape ?? (fullScreen ? 'none' : CARD_SHAPE)}
+          elevation={elevation ?? (fullScreen ? 0 : CARD_ELEVATION)}
+          focus={false}
+          style={[overlayStyles.card(fullScreen, inset), style]}
+        >
+          {/* The card's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
+          <EdgesAmbient reset value={{}}>
+            <SelectionAmbient reset value={{}}>
+              <SeamScopeReset>{children}</SeamScopeReset>
+            </SelectionAmbient>
+          </EdgesAmbient>
+        </Surface>
+      </Animated.View>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Styles
 // ---------------------------------------------------------------------------
 
-const overlayStyles = StyleSheet.create((theme) => ({
+const overlayStyles = StyleSheet.create((theme, rt) => ({
   root: {
     flex: 1,
   },
+  // Centers the card, `inset` from every window edge.
+  anchor: (inset: number) => ({
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: inset,
+  }),
+  // The animated, named card. A host sets size limits here through `frameStyle`, and the Surface inside fills it.
+  frame: {
+    width: '100%',
+  },
+  // Applied to the Surface's inner view. A card is bounded by the window, so a tall body scrolls and its actions
+  // never leave the screen. The Surface's outer view has no height of its own for a percentage to resolve against.
+  card: (fullScreen: boolean, inset: number) =>
+    fullScreen ? { height: rt.screen.height } : { maxHeight: rt.screen.height - 2 * inset },
   scrimTarget: {
     ...StyleSheet.absoluteFillObject,
   },
@@ -184,6 +335,7 @@ const overlayStyles = StyleSheet.create((theme) => ({
 }));
 
 Overlay.displayName = 'Overlay';
+OverlayCard.displayName = 'OverlayCard';
 
-export type { OverlayContextValue, OverlayProps };
-export { Overlay, useOverlay };
+export type { OverlayCardProps, OverlayContextValue, OverlayProps };
+export { Overlay, OverlayCard, useOverlay };

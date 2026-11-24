@@ -7,12 +7,10 @@
 import React from 'react';
 import type { ScrollViewProps, StyleProp, ViewProps, ViewStyle } from 'react-native';
 import { ScrollView, View } from 'react-native';
-import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Overlay, useOverlay } from '@/components/custom/overlay';
+import { Overlay, OverlayCard } from '@/components/custom/overlay';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
-import { Surface } from '@/components/custom/surface';
 import { Divider } from '@/components/ui/divider';
 import { Icon, type IconProps } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
@@ -20,9 +18,6 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { childGuard } from '@/utilities/children';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SeamScopeReset } from '@/utilities/seam-scope';
-import { SelectionAmbient } from '@/utilities/selection';
 import { Slot } from '@/utilities/slot';
 
 // ---------------------------------------------------------------------------
@@ -153,16 +148,8 @@ const [DialogViewProvider, useDialogView] = createComponentContext<DialogViewCon
 // md.comp.dialog.container.*: the basic container.
 const BASIC_MIN_WIDTH = 280;
 const BASIC_MAX_WIDTH = 560;
-/** md.comp.dialog.container.elevation: md.sys.elevation.level3. */
-const BASIC_ELEVATION = 3;
-/** md.comp.dialog.container.shape: md.sys.shape.corner.extra-large. */
-const BASIC_SHAPE = 'xlarge';
 /** Padding on every side of the basic container. */
 const BASIC_PADDING = 24;
-/** The distance a basic dialog keeps from the window edge (the 56dp margin of the spec's positioning zone). */
-const ANCHOR_MARGIN = 56;
-/** The basic container starts at this scale and grows to 1 as it opens. */
-const BASIC_START_SCALE = 0.9;
 
 /** md.comp.dialog.with-icon.icon.size. */
 const ICON_SIZE = 24;
@@ -351,7 +338,6 @@ type DialogBodyProps = Pick<DialogViewProps, 'accessibilityLabel' | 'style' | 'c
 };
 
 function DialogBody({ variant, accessibilityLabel, style, children }: DialogBodyProps) {
-  const { progress, fade } = useOverlay();
   const headlineId = React.useId();
   // A count, not a flag, so the dialog still knows about one icon when another unmounts.
   const [iconCount, setIconCount] = React.useState(0);
@@ -366,13 +352,6 @@ function DialogBody({ variant, accessibilityLabel, style, children }: DialogBody
   );
 
   const isBasic = variant === 'basic';
-
-  // Opacity follows the effects spring (`fade`), and the scale follows the spatial spring (`progress`), so the
-  // basic container settles with a bounce while its fade never overshoots. A full-screen dialog only fades.
-  const frameStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(fade.value, [0, 1], [0, 1], Extrapolation.CLAMP),
-    transform: [{ scale: isBasic ? BASIC_START_SCALE + (1 - BASIC_START_SCALE) * progress.value : 1 }],
-  }));
 
   dialogStyles.useVariants({ variant });
 
@@ -391,34 +370,17 @@ function DialogBody({ variant, accessibilityLabel, style, children }: DialogBody
   }
 
   return (
-    <View style={dialogStyles.anchor} pointerEvents="box-none">
-      <Animated.View
-        style={[dialogStyles.frame, frameStyle]}
-        // Web wants the alert dialog role for a basic dialog (M3 accessibility spec).
-        role={isBasic ? 'alertdialog' : 'dialog'}
-        aria-modal
-        accessibilityViewIsModal
-        aria-labelledby={accessibilityLabel ? undefined : headlineId}
-        accessibilityLabel={accessibilityLabel}
-      >
-        {/* Static container: no Pressable above it, so Surface draws its rest shape and elevation, and takes no focus ring. */}
-        <Surface
-          shape={isBasic ? BASIC_SHAPE : 'none'}
-          elevation={isBasic ? BASIC_ELEVATION : 0}
-          focus={false}
-          style={[dialogStyles.container, style]}
-        >
-          {/* The dialog's seam and selection are not its content's: a dialog opened from inside a group stands alone. */}
-          <EdgesAmbient reset value={{}}>
-            <SelectionAmbient reset value={{}}>
-              <SeamScopeReset>
-                <DialogViewProvider value={ctx}>{children}</DialogViewProvider>
-              </SeamScopeReset>
-            </SelectionAmbient>
-          </EdgesAmbient>
-        </Surface>
-      </Animated.View>
-    </View>
+    <OverlayCard
+      fullScreen={!isBasic}
+      // Web wants the alert dialog role for a basic dialog (M3 accessibility spec).
+      role={isBasic ? 'alertdialog' : 'dialog'}
+      labelledBy={accessibilityLabel ? undefined : headlineId}
+      accessibilityLabel={accessibilityLabel}
+      frameStyle={dialogStyles.frame}
+      style={[dialogStyles.container, style]}
+    >
+      <DialogViewProvider value={ctx}>{children}</DialogViewProvider>
+    </OverlayCard>
   );
 }
 
@@ -568,25 +530,8 @@ function DialogHeader({ style, children, ...props }: DialogHeaderProps) {
 // ---------------------------------------------------------------------------
 
 const dialogStyles = StyleSheet.create((theme, rt) => ({
-  anchor: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'center',
-    alignItems: 'center',
-
-    variants: {
-      variant: {
-        basic: {
-          padding: ANCHOR_MARGIN,
-        },
-        'full-screen': {},
-      },
-    },
-  },
-
-  // The animated, named dialog. Size limits sit here, and the Surface inside fills it.
+  // Size limits of the card's frame, passed through `frameStyle`.
   frame: {
-    width: '100%',
-
     variants: {
       variant: {
         basic: {
@@ -600,20 +545,16 @@ const dialogStyles = StyleSheet.create((theme, rt) => ({
     },
   },
 
-  // Applied to the Surface's inner view. Surface owns the corners, so no radius is set here.
+  // Applied to the card's Surface. The card owns the corners and the window-bound height, so neither is set here.
   container: {
     variants: {
       variant: {
         basic: {
           backgroundColor: theme.scheme.surfaceContainerHigh,
           padding: BASIC_PADDING,
-          // Bounded by the window, so a tall body scrolls and the actions never leave the screen.
-          maxHeight: rt.screen.height - 2 * ANCHOR_MARGIN,
         },
         'full-screen': {
           backgroundColor: theme.scheme.surface,
-          // The Surface's outer view has no height of its own for a percentage to resolve against.
-          height: rt.screen.height,
         },
       },
     },

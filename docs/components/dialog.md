@@ -137,7 +137,7 @@ The spec recommends full-screen dialogs for compact windows only, and a basic di
 
 ## Motion
 
-`DialogView` renders its container inside an `Overlay`, which owns one `progress` value on the fast spatial spring and mounts and unmounts the content around it. The container derives from it:
+`DialogView` renders its container, an `OverlayCard`, inside an `Overlay`, which owns one `progress` value on the fast spatial spring and mounts and unmounts the content around it. The container derives from it:
 
 - The container's opacity follows `fade`, on the effects spring, clamped.
 - A basic container also scales from 0.9 to 1 with `progress`, on the spatial spring and not clamped, so it settles with the spring's bounce.
@@ -153,13 +153,13 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DialogActions` sets `Defaults` for `button` to the text variant. `DialogHeader` does the same and also sets `iconButton` to standard, so the buttons a consumer places in either row look as the spec draws them. The defaults sit on those two rows only, so a button inside `DialogContent` keeps its own look, and a prop on a button still wins.
 
-`DialogView` reads no ambient and resets `Edges`, `Selection` and the seam scope around its container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
+`DialogView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection` and the seam scope around the container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
 
 ---
 
 ## Layers
 
-The container is a `Surface` with no `Pressable` above it. A dialog is not interactive, and a `Pressable` around it would put a gesture detector over its buttons and its scroll area. Without one, `Surface` draws its rest shape and elevation, so there is no interaction morph. It is given `focus={false}`, since there is nothing to focus.
+The container is the `Surface` of an [`OverlayCard`](../building-blocks/overlay.md#overlaycard), with no `Pressable` above it. A dialog is not interactive, and a `Pressable` around it would put a gesture detector over its buttons and its scroll area. Without one, `Surface` draws its rest shape and elevation, so there is no interaction morph. It is given `focus={false}`, since there is nothing to focus.
 
 ---
 
@@ -188,6 +188,6 @@ In `__DEV__` mode, warnings fire for:
 - The full-screen dialog's header does not take the on-scroll container color and elevation, and there is no bottom action bar.
 - The first interactive element does not take focus when the dialog opens, and a keyboard Escape is left to the `Modal`'s `onRequestClose`. Neither has been checked on a device.
 - A scrim press closes a basic dialog, though the spec says a basic dialog needs an operation to close.
-- The full-screen container is as high as the window (`rt.screen.height`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
+- The full-screen container is as high as the window (`rt.screen.height`, set by `OverlayCard`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
 
-<!-- docs-sync: 0904d86fe789 -->
+<!-- docs-sync: 307a73acd4df -->

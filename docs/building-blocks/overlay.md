@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`Dialog` is the first consumer. The other overlays (side sheets, bottom sheet, the pickers, menus, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The other overlays (side sheets, bottom sheet, the pickers, menus, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
 
 ---
 
@@ -65,6 +65,33 @@ Content therefore mounts fresh on every open, so its state resets. A host that m
 
 ---
 
+## OverlayCard
+
+The card a modal surface draws inside an `Overlay`: a centered, animated frame around a static `Surface`. A host puts its content in it and styles only what is its own.
+
+```tsx
+<Overlay open={open} onDismiss={dismiss}>
+  <OverlayCard accessibilityLabel="Select date" frameStyle={{ width: 360 }} style={{ height: 524 }}>
+    {children}
+  </OverlayCard>
+</Overlay>
+```
+
+- `fullScreen` fills the window and only fades, with no corners and no elevation. Default `false`: a centered card that scales in.
+- `shape` and `elevation` default to `xlarge` and level 3 (the dialog and the modal date picker both take `md.sys.shape.corner.extra-large` and `md.sys.elevation.level3`), or `none` and `0` when `fullScreen`.
+- `inset` is the distance from the window edge, 56dp by default, and the card's `maxHeight` is the window less twice that, so a tall body scrolls and the actions never leave the screen. A full-screen card has the window's height and no inset.
+- `role` is `'dialog'`, or `'alertdialog'` for a modal that interrupts for a decision. The card sets `aria-modal` and `accessibilityViewIsModal`. `accessibilityLabel` names it, or `labelledBy` points `aria-labelledby` at the `nativeID` of the element that does.
+- `frameStyle` is applied to the animated frame, which is `width: '100%'`, for width and height limits such as `minWidth`, `maxWidth` or a fixed `width`. `style` is applied to the `Surface` for background, padding and layout. Corners follow `shape`, never a `borderRadius` in `style`.
+- The scale follows `progress` and is not clamped, so the card settles with a bounce. The opacity follows `fade` and is clamped.
+
+The `Surface` has no `Pressable` above it, so it draws its rest shape and elevation and takes no focus ring. A `Pressable` would put a gesture detector over the card's own buttons and scroll area.
+
+The card resets `Edges`, `Selection` and the seam scope for its content, so a card opened from inside a button group stands alone, and a button inside it does not register with the group.
+
+It must be inside an `Overlay`. It reads `useOverlay()` and throws otherwise.
+
+---
+
 ## Modal
 
 The overlay is an RN `Modal`. `.claude/rules/motion.md` asks for an always-mounted absolutely positioned view instead, because a `Modal` creates a native window on every mount. That is not possible without a portal host: an absolutely positioned view renders inside its parent, so it cannot cover the app from a nested screen. The library has no portal host yet.
@@ -77,6 +104,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md).
+[`Dialog`](../components/dialog.md), through both `Overlay` and `OverlayCard`.
 
-<!-- docs-sync: ce6a52f2c658 -->
+<!-- docs-sync: 2d50e3ec8123 -->
