@@ -19,18 +19,20 @@ Rewrites a component listed in `scripts/legacy-components.txt`. The result is a 
 2. Read `.claude/rules/components.md` explicitly, `src/components/ui/button.tsx` (the reference), the spec (not whole: `bash scripts/spec.sh outline <slug>`, then `spec.sh section <slug> '<heading regex>'` for the sections the comparison needs), `.claude/rules/tokens.md`, `.claude/rules/motion.md`, and the `docs/stack-playbook.md` sections for this component's motion patterns. Read `docs/building-blocks/ambients.md` and `docs/building-blocks/scope.md` for the composition primitives. Get exact values from `bash scripts/spec.sh tokens <slug> '<filter>'`; for a style value use `spec.sh tokens <style> '<filter>'`.
 3. Read the legacy source in full.
 4. If `logs/audits/<slug>/report.md` exists, read its Action Items. Do not run the audit just for this; offer `/m3-audit <slug>` if the user wants the full picture.
-5. Build four lists, each with line references:
+5. Build five lists, each with line references:
    - Style deviations: the checker's violations from the script output, located in the file (`cloneElement`, `child.type` scanning, content props, `forwardRef`, `any`, missing spec header, unlisted layers).
    - Spec gaps: variants, measurements, colors or states the spec requires that the code lacks or gets wrong. Expressive values are expected.
    - Playbook gaps: hand-rolled animation where the stack provides the feature, animated layout properties without a reason, duplicate geometry sources, `runOnJS`, springs without `mass`, hand-rolled mount and exit.
    - Composition gaps: restyling props repeated on embedded components (`variant="standard" size="small"` at each call site), an import of another component's `use*` hook, `Children.*` or `cloneElement` used for position, index or count, a hand-written `{ value, onSelect }` group, and hand-rolled corner logic for adjacent items.
+   - Reuse gaps: take every part of the spec's Anatomy and name what it is built from (a component, a building block or a sub-component such as `IconButtonIcon`). Report a part the legacy code hand-rolls although something exists, a bare `Icon`, `Text` or `Button` styled by hand where a host sub-component fits, a shell (overlay, header row, selectable pill) that another component already has, and a part that two or more components need but nothing provides, which is a shared part to build first. See "Build from pieces" in `components.md`.
 
 ## 2. Propose, then stop
 
 Present the proposal and end the turn. The message contains no Edit, Write or Agent call, and no question except whether the direction is right. It covers:
 
 - The new compound API with old and new usage side by side, as short JSX pairs, including every sub-component, its props, and the context it reads.
-- The four lists above, trimmed to what the rewrite changes.
+- The five lists above, trimmed to what the rewrite changes.
+- An anatomy map: each part of the spec's anatomy, what it is built from, and each new shared sub-component or part the rewrite adds. If a missing shared part blocks the rewrite, say so and propose building it first, as its own rewrite or new component, before this one.
 - A composition section, with old and new JSX: which ambients and scopes the component provides, reads and resets (`Defaults`, `Edges`, `Selection`, a scope), which `Defaults` it sets for the components it embeds, and which pair-specific imports or child scanning it drops. Write "none" if there are none.
 - The motion approach per animation, from the playbook.
 - A breaking-change statement: "This is a breaking API change at `1.0.0-alpha.01`."

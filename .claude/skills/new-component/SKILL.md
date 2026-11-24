@@ -28,6 +28,7 @@ Present a plan and end the turn. The plan message contains no Edit, Write or Age
 - The sub-component tree and the exports (`Component`, `ComponentX`, `useComponent`), as a short JSX usage example.
 - The context shape: what state the parent owns and what the sub-components read.
 - Props with defaults, as `button.tsx` documents them; controlled and uncontrolled state through `useControllableState`.
+- An anatomy map: each part of the spec's anatomy, what it is built from (an existing component, building block or sub-component), and each new shared sub-component or part the component adds. If a missing shared part blocks the component, say so and propose building it first. See "Build from pieces" in `components.md`.
 - Which building blocks it uses (`Pressable`, `Surface`, `StateLayer`) and which it does not, with the reason.
 - Composition: which ambients and scopes the component reads, provides and resets (`Defaults`, `Edges`, `Selection`, a scope), and which components it embeds, with the `Defaults` it sets for them. Write "none" if there are none.
 - The motion pattern for each animation, taken from the playbook, and the spring tokens it uses.

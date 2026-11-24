@@ -33,6 +33,15 @@ A component never knows its host, and a host never knows its children. Read `doc
 - Position, index and count of an item come from a scope item, never from `Children.*` or `cloneElement`.
 - A part that opens or toggles something (a drawer, a menu, a dialog) is a trigger: `<XTrigger asChild>` wraps whatever the consumer renders and passes it `onPress` and `aria-expanded` through `Slot`, and without `asChild` it renders a plain `Pressable`. Pass ARIA props, never `accessibilityState` or `accessibilityLabel`. A component that wants to be a trigger child spreads its unknown props onto its root. Read `docs/building-blocks/slot.md`.
 
+## Build from pieces
+
+M3 specs are assembled from a small set of parts, and so is this library. Before writing or rewriting a component, map every part of the spec's anatomy to something that exists, and say which.
+
+- Name the piece for each anatomy item: a component (`Button`, `IconButton`, `Divider`, `Dialog`), a building block (`Pressable`, `Surface`, `StateLayer`) or a sub-component (`IconButtonIcon`). "Text buttons" in a spec is `Button` with the text variant, never a new pressable.
+- A component built on another wraps it in a sub-component that carries the host's sizing and color, as `IconButtonIcon` wraps `Icon`. It does not render the bare part with hand-set styles.
+- A shell that two or more components share (an overlay with scrim and presence, a header row, a selectable pill) is one part, not a private copy per component. If it does not exist yet, stop and propose building it first.
+- Adding a small public sub-component is the normal way to remove a copy. Do not hold back for API-surface reasons.
+
 ## Layers
 
 An interactive component is `Pressable` → `Surface` → `StateLayer` + provider + children. The building blocks animate shape, state layer, elevation and focus ring on the UI thread; a component never animates those itself and never hand-rolls shadow or clip views.

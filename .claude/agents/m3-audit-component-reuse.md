@@ -46,6 +46,15 @@ You audit whether a component assembles the library's shared building blocks or 
 - No state layer opacity logic, shape token resolution or elevation logic reimplemented inline.
 - No helper that duplicates something already in `src/utilities/`.
 
+### Component-level reuse
+
+Read the component's spec Anatomy (`bash scripts/spec.sh section <slug> '^## Anatomy'`) and `.claude/rules/components.md`, section "Build from pieces". For each anatomy part, name what it should be built from and say whether the component does so:
+
+- A part that exists as a component (`Button`, `IconButton`, `Divider`, `Dialog`) is rendered through it, not rebuilt. "Text buttons" is `Button` with the text variant.
+- A part built on another component goes through a sub-component that carries the host's sizing and color, as `IconButtonIcon` wraps `Icon`, not through the bare part with hand-set styles.
+- A shell that another `ui/` component already implements (an overlay with scrim and presence, a header row, a selectable pill) is not copied. Grep `src/components/ui/` for it.
+- Unlike a missing primitive, a shell that two or more components copy is a finding, not informational: name the components and propose the shared part.
+
 ### Acceptable reinvention
 
 Genuinely unique behavior the primitive cannot express is acceptable; say why. If a primitive does not exist for something the component needs, report it as an informational finding (a candidate for extraction), not a violation. Animation inside a gesture callback may call `withSpring` directly.
