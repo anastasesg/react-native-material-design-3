@@ -1,0 +1,64 @@
+---
+paths:
+  - "src/components/**/*.{ts,tsx}"
+---
+
+# Component standard
+
+`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Five components follow the standard today: `button`, `icon-button`, `split-button`, `fab`, `extended-fab`. The rest are legacy and listed in `scripts/legacy-components.txt`.
+
+Building blocks have their own docs: `docs/building-blocks/pressable.md`, `surface.md`, `state-layer.md`, `context-and-hooks.md`. Animation follows `docs/stack-playbook.md` and `.claude/rules/motion.md`. Styling follows `.claude/rules/unistyles.md` and `.claude/rules/tokens.md`.
+
+## The shadcn style
+
+The consumer assembles a component from sub-components. The parent owns state and shares it through context; sub-components read it.
+
+- Content is children, never props. No `label`, `title`, `headline`, `icon`, `leading`, `trailing`, `supportingText`, `badge` or other `ReactNode`, `string` or `MaterialSymbol` props that carry content. Write `<Button><ButtonIcon name="add" /><ButtonLabel>Add</ButtonLabel></Button>`, not `<Button icon="add" label="Add" />`.
+- Parent state reaches sub-components through `createComponentContext` (`createOptionalComponentContext` when the parent is optional), from `src/utilities/create-component-context.ts`. Each component exports its hook (`useButton`).
+- No `cloneElement`, no `forwardRef` (React 19 passes `ref` as a prop), no injected props, no `__internal__` props.
+- No child-type scanning in render. A parent must not walk `children` with `child.type === X` to find slots, count children or move them. Each sub-component renders itself where the consumer put it. Scanning `children` inside an `if (__DEV__)` block to warn about bad composition is allowed (`childGuard`, `warnUnexpectedChild`).
+- A component whose layout needs a slot (a trailing area, an anchor) exposes a sub-component for that slot rather than splitting its children.
+
+`scripts/check-components.sh` enforces these. ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`.
+
+## Layers
+
+An interactive component is `Pressable` → `Surface` → `StateLayer` + provider + children. The building blocks animate shape, state layer, elevation and focus ring on the UI thread; a component never animates those itself and never hand-rolls shadow or clip views.
+
+- `Pressable` handles gestures and exposes interaction progress through context. Set `speed="fast"` for buttons. No manual `onPressIn`/`onPressOut`.
+- `Surface` must sit inside `Pressable`. It takes `shape`, `elevation` and `interactions` (target shapes and elevations per interaction). A consumer `style` passed to it wins over its own animated style.
+- `StateLayer` takes the `color` scheme key, `disabled` and `disabledOpacity`.
+
+## File shape
+
+Order in a component file, with the 75-character `// ----` section dividers `button.tsx` uses: spec header, imports, types, context, constants and helpers, the component, sub-components, styles, `displayName` assignments, exports.
+
+- The first five lines are the M3 spec link block (`/// Material Design Name`, then Overview, Specs, Guidelines, Accessibility). Only files under `src/components/ui/` need it, except `icon.tsx`.
+- Types are union literals named `{Component}Size`, `{Component}Shape`, `{Component}Variant`. A toggle component derives an internal `{Component}Selection` (`'none' | 'selected' | 'unselected'`) from `toggle` and `selected`; it is not a consumer input.
+- Props extend `Omit<PressableProps, 'disabled' | 'style'>` and re-declare `disabled` and `style` with JSDoc. Every public prop carries JSDoc with `@default`.
+- Size-dependent values are module-level `Record<Size, …>` tables, not switch chains. Shape and state-layer color come from pure helper functions, not hooks.
+- Controlled and uncontrolled state use `useControllableState` from `@/hooks`.
+- Export types separately: `export type { … }` then `export { … }`. Set `displayName` on every component and sub-component.
+- `React.memo` is optional. Use it on sub-components with primitive props where it helps; a parent that takes `children` rarely benefits.
+- Comment why, not what: the M3 token path behind a value, a platform quirk, the intent of a compound variant.
+
+## Component body order
+
+DEV-only prop-misuse guards written inline (not in an effect), controllable state, `styles.useVariants(...)`, shape and elevation resolution, hit slop (48dp minimum touch target), press handler, memoized context value, accessibility props, DEV-only composition validation, render.
+
+## Accessibility
+
+- Buttons use `accessibilityRole="button"`. A toggle sets `accessibilityState.checked` on native and `aria-pressed` on web, because RN Web maps `selected` to the wrong ARIA attribute.
+- Icon-only usage needs an `accessibilityLabel`; warn in `__DEV__` when it is missing.
+- Icons beside a visible label are hidden from the accessibility tree (`importantForAccessibility="no"`, `accessibilityElementsHidden`).
+- Smaller sizes reach 48dp with `hitSlop`.
+
+## Specs
+
+The M3 specs live in `docs/spec/components/<name>.md` and `docs/spec/styles/`. Read the component's spec before implementing or changing it, and use the token tables there as ground truth for dp values, color roles and shapes. To find where a term is used, search `docs/spec/` with `rg`. A new spec format with `tokens.json` files is being prepared in another project; until it lands in `docs/spec/`, treat these files as current.
+
+This library is Expressive first. When the spec gives both baseline and Expressive values, Expressive is the expected implementation, and a baseline value that differs is a deviation. Expressive features (shape morphing, spring motion, expressive state layers) go through the shared building blocks, never ad hoc.
+
+## Defaults
+
+`size` is `'small'`, `shape` is `'rounded'`, `variant` is `'filled'`, `disabled` and `toggle` are `false`, unless the spec says otherwise.

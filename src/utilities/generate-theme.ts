@@ -40,7 +40,7 @@ type ThemeOverrides = {
   motion?: DeepPartial<Pick<Motion, 'springs' | 'easing' | 'duration'>>;
 };
 
-type DeepPartial<T> = T extends Record<string, any> ? { [K in keyof T]?: DeepPartial<T[K]> } : T;
+type DeepPartial<T> = T extends Record<string, unknown> ? { [K in keyof T]?: DeepPartial<T[K]> } : T;
 
 // ---------------------------------------------------------------------------
 // Constants

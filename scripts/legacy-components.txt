@@ -1,0 +1,33 @@
+# Files allowed to break the component standard (.claude/rules/components.md) until they are rewritten.
+# Read by scripts/check-components.sh and eslint.config.mjs. Remove an entry when its file is clean; the checker fails on a clean file that is still listed.
+# Barrels: src/hooks, src/theme, src/utilities and src/components/custom index files stay until the barrel removal is done.
+src/components/custom/drawer-view.tsx
+src/components/custom/pressable.tsx
+src/components/custom/rail-view.tsx
+src/components/custom/tabs-view.tsx
+src/components/custom/top-tabs-view.tsx
+src/components/ui/app-bar.tsx
+src/components/ui/badge.tsx
+src/components/ui/bottom-sheet.tsx
+src/components/ui/button-group.tsx
+src/components/ui/chips.tsx
+src/components/ui/date-picker.tsx
+src/components/ui/fab-menu.tsx
+src/components/ui/lists.tsx
+src/components/ui/menus.tsx
+src/components/ui/navigation-bar.tsx
+src/components/ui/navigation-drawer.tsx
+src/components/ui/navigation-rail.tsx
+src/components/ui/progress-indicator.tsx
+src/components/ui/search.tsx
+src/components/ui/slider.tsx
+src/components/ui/tabs.tsx
+src/components/ui/text-field.tsx
+src/components/ui/time-picker.tsx
+src/components/ui/toolbars.tsx
+src/components/ui/tooltips.tsx
+src/components/custom/index.ts
+src/hooks/index.ts
+src/theme/index.ts
+src/utilities/defaults/index.ts
+src/utilities/index.ts
