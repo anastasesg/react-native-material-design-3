@@ -6,7 +6,7 @@
 
 import React, { useMemo } from 'react';
 import { Platform, type StyleProp, type ViewStyle } from 'react-native';
-import type { SharedValue } from 'react-native-reanimated';
+import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
@@ -153,6 +153,24 @@ const BUTTON_DISABLED_CONTAINER_OPACITY = 0.1;
 const BUTTON_HIT_SLOP: Partial<Record<ButtonSize, number>> = {
   xsmall: 8,
   small: 4,
+};
+
+/** Horizontal padding per size tier (M3 spec). The container's variants read it, and so does the content row's minimum width. */
+const BUTTON_PADDING_HORIZONTAL: Record<ButtonSize, number> = {
+  xsmall: 12,
+  small: 16,
+  medium: 24,
+  large: 48,
+  xlarge: 64,
+};
+
+/** Gap between icon and label per size tier (M3 spec). */
+const BUTTON_GAP: Record<ButtonSize, number> = {
+  xsmall: 8,
+  small: 8,
+  medium: 8,
+  large: 12,
+  xlarge: 16,
 };
 
 /** Icon size per button size tier (M3 spec). */
@@ -383,6 +401,7 @@ const Button = React.memo(function ({
   const shape = firstDefined(shapeProp, defaults?.shape, 'rounded');
   const variant = firstDefined(variantProp, defaults?.variant, 'filled');
   const disabled = firstDefined(disabledProp, defaults?.disabled, false);
+  const holdWidth = defaults?.holdWidth;
   const edges = useEdges();
 
   // M3 spec: toggle is not supported on the 'text' variant. `supported` silently disables it so downstream
@@ -535,13 +554,54 @@ const Button = React.memo(function ({
         {/* A button's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
         <EdgesAmbient reset value={{}}>
           <SelectionAmbient reset value={{}}>
-            <ButtonProvider value={ctx}>{children}</ButtonProvider>
+            <ButtonProvider value={ctx}>
+              {holdWidth === undefined ? (
+                children
+              ) : (
+                <ButtonContent size={size} holdWidth={holdWidth}>
+                  {children}
+                </ButtonContent>
+              )}
+            </ButtonProvider>
           </SelectionAmbient>
         </EdgesAmbient>
       </Surface>
     </Pressable>
   );
 });
+
+// ---------------------------------------------------------------------------
+// ButtonContent (internal)
+// ---------------------------------------------------------------------------
+
+type ButtonContentProps = {
+  size: ButtonSize;
+  holdWidth: SharedValue<number>;
+  children?: React.ReactNode;
+};
+
+/**
+ * The icon and label row of a button whose width a group is moving (`Defaults.button.holdWidth`).
+ *
+ * Yoga measures a child against the parent's inner width, which is the width less the padding, so a label
+ * ellipsizes as soon as the button narrows, whatever its `flexShrink`. A `minWidth` raises the row's own
+ * width before its label is measured, so the label gets the room it had and the row overflows into the
+ * padding evenly on both sides. The minimum is the held width less the padding, plus 1dp because layout
+ * values are rounded. It is also slightly generous for an outlined button, which is harmless: the row is
+ * centered, and a group gives every item an explicit width while any is moving, so the extra never widens
+ * the item. At rest `holdWidth` is `0` and the row has no minimum, so the width the group reads back is
+ * the content's own.
+ */
+function ButtonContent({ size, holdWidth, children }: ButtonContentProps) {
+  styles.useVariants({ size });
+  const padding = BUTTON_PADDING_HORIZONTAL[size];
+  // Animated on purpose: the width to hold changes every frame a neighbour is pressed, with no render.
+  const minWidthStyle = useAnimatedStyle(() => {
+    const held = holdWidth.value;
+    return { minWidth: held > 0 ? Math.max(0, held - 2 * padding) + 1 : 0 };
+  });
+  return <Animated.View style={[styles.content, minWidthStyle]}>{children}</Animated.View>;
+}
 
 // ---------------------------------------------------------------------------
 // ButtonIcon
@@ -663,33 +723,33 @@ const styles = StyleSheet.create((theme) => ({
       size: {
         xsmall: {
           minHeight: 32,
-          gap: 8,
+          gap: BUTTON_GAP.xsmall,
           paddingVertical: 6,
-          paddingHorizontal: 12,
+          paddingHorizontal: BUTTON_PADDING_HORIZONTAL.xsmall,
         },
         small: {
           minHeight: 40,
-          gap: 8,
+          gap: BUTTON_GAP.small,
           paddingVertical: 10,
-          paddingHorizontal: 16,
+          paddingHorizontal: BUTTON_PADDING_HORIZONTAL.small,
         },
         medium: {
           minHeight: 56,
-          gap: 8,
+          gap: BUTTON_GAP.medium,
           paddingVertical: 16,
-          paddingHorizontal: 24,
+          paddingHorizontal: BUTTON_PADDING_HORIZONTAL.medium,
         },
         large: {
           minHeight: 96,
-          gap: 12,
+          gap: BUTTON_GAP.large,
           paddingVertical: 32,
-          paddingHorizontal: 48,
+          paddingHorizontal: BUTTON_PADDING_HORIZONTAL.large,
         },
         xlarge: {
           minHeight: 136,
-          gap: 16,
+          gap: BUTTON_GAP.xlarge,
           paddingVertical: 48,
-          paddingHorizontal: 64,
+          paddingHorizontal: BUTTON_PADDING_HORIZONTAL.xlarge,
         },
       },
       variant: {
@@ -754,6 +814,23 @@ const styles = StyleSheet.create((theme) => ({
       { selection: 'selected', disabled: true, styles: { backgroundColor: undefined } },
     ],
   },
+  // The icon and label row inside the container, only while a group holds the button's width. It repeats
+  // the container's row and gap, and its `minWidth` comes from an animated style.
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    variants: {
+      size: {
+        xsmall: { gap: BUTTON_GAP.xsmall },
+        small: { gap: BUTTON_GAP.small },
+        medium: { gap: BUTTON_GAP.medium },
+        large: { gap: BUTTON_GAP.large },
+        xlarge: { gap: BUTTON_GAP.xlarge },
+      },
+    },
+  },
   // Shared color/opacity style applied to both ButtonIcon and ButtonLabel.
   // Named "label" because the M3 spec calls the text+icon content layer the
   // "label" layer. Contains only `color` and `opacity` — no typography props,
@@ -804,6 +881,7 @@ const styles = StyleSheet.create((theme) => ({
 Button.displayName = 'Button';
 ButtonIcon.displayName = 'ButtonIcon';
 ButtonLabel.displayName = 'ButtonLabel';
+ButtonContent.displayName = 'ButtonContent';
 
 export type { ButtonIconProps, ButtonLabelProps, ButtonProps, ButtonSelection, ButtonShape, ButtonSize, ButtonVariant };
 export { Button, ButtonIcon, ButtonLabel, useButton };

@@ -4,11 +4,19 @@
 /// Guidelines: https://m3.material.io/components/button-groups/guidelines
 /// Accessibility: https://m3.material.io/components/button-groups/accessibility
 
-import React, { useCallback, useMemo } from 'react';
-import type { Insets, StyleProp, ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import React, { useCallback, useLayoutEffect, useMemo } from 'react';
+import type { Insets, LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet as NativeStyleSheet, View } from 'react-native';
+import Animated, {
+  type SharedValue,
+  useAnimatedReaction,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+} from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { HoistInteraction, useInteractionProgress } from '@/components/custom/pressable';
 import type { ShapeCorner, ShapeToken } from '@/components/custom/surface';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
@@ -112,6 +120,27 @@ const STANDARD_GAP: Record<ButtonGroupSize, number> = {
 const CONNECTED_GAP = 2;
 
 /**
+ * Standard variant: how much a pressed item widens, as a share of its own width, at full press.
+ * `md.comp.button-group.standard.<size>.pressed.item.width.multiplier`, 15% at every size. The spring is
+ * the fast spatial one the spec names, which the pressed `Button`'s `Pressable` already drives.
+ */
+const PRESSED_WIDTH_MULTIPLIER = 0.15;
+
+/**
+ * Standard variant: the most width a neighbour gives up, which is what its padding can lose before the
+ * content would be narrower than itself. A `Button` has `2 × paddingHorizontal` of it (24, 32, 48, 96 and
+ * 128dp by size) and an `IconButton` `2 ×` the padding of its `narrow` width (8, 8, 24, 32 and 64dp). The
+ * group cannot tell which a child is, so it takes the smaller.
+ */
+const NEIGHBOUR_SLACK: Record<ButtonGroupSize, number> = {
+  xsmall: 8,
+  small: 8,
+  medium: 24,
+  large: 32,
+  xlarge: 64,
+};
+
+/**
  * An `IconButton` reaches its 48dp target at `xsmall` and `small` with a root box around a smaller
  * container, which would keep neighbours 10 to 18dp apart. In a connected group the target comes from
  * `hitSlop` instead, as it does for a `Button`, and only vertically, so it never covers a neighbour.
@@ -119,6 +148,15 @@ const CONNECTED_GAP = 2;
 const CONNECTED_ICON_BUTTON_HIT_SLOP: Partial<Record<ButtonGroupSize, Insets>> = {
   xsmall: { top: 8, bottom: 8 },
   small: { top: 4, bottom: 4 },
+};
+
+/**
+ * Standard variant: the 48dp target of an `IconButton` at `xsmall` and `small`, on every side. The spec's
+ * gap (18 and 12dp) is wide enough that neighbouring targets do not overlap. Larger sizes are 48dp or more.
+ */
+const STANDARD_ICON_BUTTON_HIT_SLOP: Partial<Record<ButtonGroupSize, number>> = {
+  xsmall: 8,
+  small: 4,
 };
 
 /** Connected inner corner at rest: `md.comp.button-group.connected` corner radius, 4 / 8 / 8 / 16 / 20dp. */
@@ -156,6 +194,11 @@ type GroupShared = {
   shape: ButtonGroupShape;
   /** `null` when the group does not manage selection. */
   selection: GroupSelection | null;
+  /**
+   * Standard variant: how many dp each item is widening by right now, by index. An item writes its own
+   * slot and reads its neighbours', so every width comes from the same numbers and neighbours agree.
+   */
+  grow: SharedValue<number[]>;
 };
 
 const [GroupScope, useGroupItem] = createScope<GroupShared>('ButtonGroup');
@@ -260,7 +303,8 @@ function useGroupSelection(props: ButtonGroupSelectionProps): GroupSelection | n
  * ## Variants
  *
  * `connected` joins the buttons 2dp apart. A press only changes the pressed button's corners, which
- * `Surface` animates. `standard` spaces buttons by size.
+ * `Surface` animates. `standard` spaces buttons by size, and a press widens the pressed button while its
+ * neighbours give up the width, from shared values the group owns.
  *
  * ## Selection
  *
@@ -285,11 +329,23 @@ function ButtonGroup({
   ...selectionProps
 }: ButtonGroupProps) {
   const selection = useGroupSelection(selectionProps);
+  const grow = useSharedValue<number[]>([]);
 
   // `undefined` leaves a parent `Defaults` alone; `false` would override its `disabled`.
   const defaults = useMemo(() => {
     const entry = { size, shape, disabled: disabled ? true : undefined };
-    if (variant === 'standard') return { button: entry, iconButton: entry };
+    // Standard: a neighbour of a pressed button gets narrower, and its padding takes the loss, not its
+    // content. A `Button` gets that from the `holdWidth` its item provides, and an icon button has no
+    // label to squeeze. An icon button drops its 48dp root box, so its container is the item and follows the item's width,
+    // and gets the target back from `hitSlop`: the gap between buttons is the spec's, wide enough for it.
+    if (variant === 'standard') {
+      const iconButton = {
+        ...entry,
+        style: groupStyles.standardIconButton,
+        hitSlop: STANDARD_ICON_BUTTON_HIT_SLOP[size],
+      };
+      return { button: entry, iconButton };
+    }
     // Connected: the icon button's root drops its 48dp minimum and stretches its container to the item.
     const iconButton = {
       ...entry,
@@ -298,7 +354,10 @@ function ButtonGroup({
     };
     return { button: entry, iconButton };
   }, [variant, size, shape, disabled]);
-  const shared = useMemo<GroupShared>(() => ({ variant, size, shape, selection }), [variant, size, shape, selection]);
+  const shared = useMemo<GroupShared>(
+    () => ({ variant, size, shape, selection, grow }),
+    [variant, size, shape, selection, grow],
+  );
   const gap = variant === 'connected' ? CONNECTED_GAP : STANDARD_GAP[size];
 
   return (
@@ -335,8 +394,8 @@ function ButtonGroup({
  * that started with all-pill corners would spring to the real ones as the group appears.
  */
 function ButtonGroupItem({ value, style, children }: ButtonGroupItemProps) {
-  const { position, registered, onLayout, shared } = useGroupItem();
-  const { variant, size, shape, selection } = shared;
+  const { position, registered, index, count, onLayout, shared } = useGroupItem();
+  const { variant, size, shape, selection, grow } = shared;
 
   const edges = useMemo<Edges>(
     () => (variant === 'connected' ? connectedEdges(position, size, shape) : {}),
@@ -353,14 +412,167 @@ function ButtonGroupItem({ value, style, children }: ButtonGroupItemProps) {
     [isSelected, select, value],
   );
 
+  const content = (
+    <EdgesAmbient reset value={edges}>
+      <SelectionAmbient reset value={selectionValue}>
+        {registered ? children : null}
+      </SelectionAmbient>
+    </EdgesAmbient>
+  );
+
+  if (variant === 'standard') {
+    return (
+      <StandardItem
+        index={index}
+        count={count}
+        onLayout={onLayout}
+        grow={grow}
+        slack={NEIGHBOUR_SLACK[size]}
+        style={style}
+      >
+        {content}
+      </StandardItem>
+    );
+  }
+
   return (
-    <View onLayout={onLayout} style={[variant === 'connected' && groupStyles.connectedItem, style]}>
-      <EdgesAmbient reset value={edges}>
-        <SelectionAmbient reset value={selectionValue}>
-          {registered ? children : null}
-        </SelectionAmbient>
-      </EdgesAmbient>
+    <View onLayout={onLayout} style={[groupStyles.connectedItem, style]}>
+      {content}
     </View>
+  );
+}
+
+// =============================================================================
+// StandardItem (neighbour geometry)
+// =============================================================================
+
+/**
+ * Whether any of the first `items` slots of `grow` is non-zero. Slots at or beyond `items` belong to items
+ * that are gone, so a stale entry there cannot hold the group in motion.
+ */
+function isGrowing(list: readonly number[], items: number): boolean {
+  'worklet';
+  for (let slot = 0; slot < items && slot < list.length; slot++) {
+    if (list[slot] !== 0) return true;
+  }
+  return false;
+}
+
+type StandardItemProps = {
+  index: SharedValue<number>;
+  count: SharedValue<number>;
+  onLayout: (event: LayoutChangeEvent) => void;
+  grow: SharedValue<number[]>;
+  /** The most width this item gives up when a neighbour is pressed. */
+  slack: number;
+  style?: StyleProp<ViewStyle>;
+  children?: React.ReactNode;
+};
+
+/**
+ * The slot of one item in a standard group. It animates its own width from one list the group owns, so
+ * neighbours always agree, and the `Button` inside knows nothing of it.
+ *
+ * It hoists the interaction progress of the button inside (`HoistInteraction`), so it can read the press
+ * without reaching into the button. It publishes how many dp its own press widens it by
+ * ({@link PRESSED_WIDTH_MULTIPLIER} of its width at full press) into its slot of the group's `grow` list.
+ * Its width is then its natural width, plus its own growth, minus what its neighbours take: a pressed
+ * item in the middle takes half its growth from each side, and a pressed first or last item takes all of
+ * it from its one neighbour, so the row keeps its width. A neighbour never gives up more than `slack`, so
+ * the loss comes out of its padding and the content keeps its width.
+ *
+ * Every press adds to the same list, so a second press blends in with a release still running, with no
+ * owner to hand over and no jump.
+ */
+function StandardItem({ index, count, onLayout, grow, slack, style, children }: StandardItemProps) {
+  const interaction = useInteractionProgress();
+  const press = interaction.spatial.press;
+  // The width this item has at rest, from layout. Zero until measured, so the width stays `auto`.
+  const natural = useSharedValue(0);
+  // A consumer width is the item's own: it neither widens nor gives up width.
+  const fixedWidth = NativeStyleSheet.flatten(style)?.width !== undefined;
+
+  // While any item is widening, widths are the animated ones, so a layout event would read back as natural.
+  const handleLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      if (isGrowing(grow.value, count.value)) return;
+      onLayout(event);
+      if (!fixedWidth) natural.value = event.nativeEvent.layout.width;
+    },
+    [onLayout, grow, count, natural, fixedWidth],
+  );
+
+  // The width a `Button` inside must hold: the natural one while any item is widening, `0` at rest.
+  // A button reads it as a minimum for its content row, and at rest the minimum must be off, or the width
+  // recorded above would grow with it.
+  const holdWidth = useDerivedValue(() => (isGrowing(grow.value, count.value) ? natural.value : 0));
+  const holdDefaults = useMemo(() => ({ button: { holdWidth } }), [holdWidth]);
+
+  // False once the item is unmounting, so a reaction still queued cannot write into the list again.
+  const mounted = useSharedValue(true);
+
+  useAnimatedReaction(
+    () => ({ amount: Math.max(0, press.value) * PRESSED_WIDTH_MULTIPLIER * natural.value, slot: index.value }),
+    (current, previous) => {
+      // An item that has not registered has no slot yet (`-1`), and a removed one must not write.
+      if (!mounted.value || current.slot < 0) return;
+      grow.modify((list) => {
+        'worklet';
+        // The slot moves when items are added, removed or reordered: clear the one this item left, unless
+        // another item has since taken it over and written its own amount there.
+        if (previous && previous.slot !== current.slot && list[previous.slot] === previous.amount) {
+          list[previous.slot] = 0;
+        }
+        while (list.length <= current.slot) list.push(0);
+        list[current.slot] = current.amount;
+        return list;
+      });
+    },
+  );
+
+  // A removed item leaves nothing behind, or a neighbour would stay narrow for a press that is gone.
+  useLayoutEffect(() => {
+    mounted.value = true;
+    return () => {
+      mounted.value = false;
+      // `modify` runs its function on the UI runtime even when called from here, so it must be a worklet.
+      grow.modify((list) => {
+        'worklet';
+        const slot = index.value;
+        if (slot >= 0 && slot < list.length) list[slot] = 0;
+        return list;
+      });
+    };
+  }, [grow, index, mounted]);
+
+  // Animating `width` is deliberate: the neighbours must reflow as this item grows or shrinks, which no
+  // transform does. At rest it is `auto`, so the item hugs its content and a changed label still fits.
+  const animatedStyle = useAnimatedStyle(() => {
+    const items = count.value;
+    const base = natural.value;
+    if (fixedWidth) return {};
+    if (base <= 0 || items < 2) return { width: 'auto' };
+    const list = grow.value;
+    const me = index.value;
+    // What an item at `slot` takes from its neighbour: all of its growth at an end, half in the middle.
+    const share = (slot: number) => {
+      if (slot < 0 || slot >= items) return 0;
+      const amount = list[slot] ?? 0;
+      return slot === 0 || slot === items - 1 ? amount : amount / 2;
+    };
+    // While anything is widening every item has an explicit width, a still one included: its content row
+    // holds a minimum then, and an `auto` width would let that minimum make it wider than it is at rest.
+    if (!isGrowing(list, items)) return { width: 'auto' };
+    const delta = (list[me] ?? 0) - Math.min(share(me - 1) + share(me + 1), slack);
+    return { width: base + delta };
+  });
+
+  return (
+    <Animated.View onLayout={handleLayout} style={[style, animatedStyle]}>
+      <HoistInteraction value={interaction}>
+        <Defaults value={holdDefaults}>{children}</Defaults>
+      </HoistInteraction>
+    </Animated.View>
   );
 }
 
@@ -383,6 +595,12 @@ const groupStyles = StyleSheet.create({
   connectedItem: {
     flex: 1,
   },
+  // Set as an `IconButton` default in a standard group: no minimum box, and the container fills the item.
+  standardIconButton: {
+    minWidth: 0,
+    minHeight: 0,
+    alignItems: 'stretch',
+  },
   // Set as an `IconButton` default in a connected group: no minimum box, and the container fills it.
   connectedIconButton: {
     minWidth: 0,
@@ -397,6 +615,7 @@ const groupStyles = StyleSheet.create({
 
 ButtonGroup.displayName = 'ButtonGroup';
 ButtonGroupItem.displayName = 'ButtonGroupItem';
+StandardItem.displayName = 'ButtonGroupStandardItem';
 
 export type {
   ButtonGroupItemProps,

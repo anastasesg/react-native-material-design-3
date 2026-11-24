@@ -1,4 +1,5 @@
 import type { Insets, StyleProp, ViewStyle } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 
 import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/button';
 import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
@@ -10,7 +11,20 @@ import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
  * with a component.
  */
 type ComponentDefaults = {
-  button: { size?: ButtonSize; variant?: ButtonVariant; shape?: ButtonShape; disabled?: boolean };
+  button: {
+    size?: ButtonSize;
+    variant?: ButtonVariant;
+    shape?: ButtonShape;
+    disabled?: boolean;
+    /**
+     * The button's width at rest while a group is moving its buttons, `0` otherwise. With it set, the
+     * icon and label row cannot be narrower than that width less the padding, so a button narrowed by a
+     * pressed neighbour loses width from its padding and the content never truncates. Yoga measures a
+     * label against the container's inner width, so `flexShrink` cannot do this. A standard
+     * `ButtonGroup` provides it. Unset, a long label in a narrow parent still ellipsizes.
+     */
+    holdWidth?: SharedValue<number>;
+  };
   iconButton: {
     size?: IconButtonSize;
     variant?: IconButtonVariant;

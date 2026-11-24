@@ -75,6 +75,6 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 ## Used by
 
-[`ButtonGroup`](../components/button-group.md) is the first consumer. Each `ButtonGroupItem` reads its `position` to build the `Edges` for its corners, and the group passes its size, shape and selection as `shared`. `index` and `count` have no reader until the standard group's neighbour geometry.
+[`ButtonGroup`](../components/button-group.md) is the first consumer. Each `ButtonGroupItem` reads its `position` to build the `Edges` for its corners, and the group passes its size, shape and selection as `shared`. The standard group reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
 
 <!-- docs-sync: 629ada6125ef -->

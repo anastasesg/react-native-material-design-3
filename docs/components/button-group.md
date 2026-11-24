@@ -34,7 +34,7 @@ The group never reads its children. It sets what the buttons aim at through [amb
 
 | Piece            | What it provides to the buttons                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------------------------- |
-| `ButtonGroup`    | `Defaults` for `button` and `iconButton` (`size`, `shape`, `disabled`, and for icon buttons in a connected group `style` and `hitSlop`), and the scope the items join |
+| `ButtonGroup`    | `Defaults` for `button` and `iconButton` (`size`, `shape`, `disabled`, and for icon buttons `style` and `hitSlop`), and for buttons in a standard group `holdWidth` from the item, and the scope the items join |
 | `ButtonGroupItem`| `Edges`: the corners for its position. `Selection`: its selected state, when the group manages one    |
 
 Each item wraps its button because, without child scanning, something has to register with the scope. An item is a plain `View`, so it takes a `style` for a margin or a fixed width.
@@ -88,7 +88,13 @@ A row with a gap per size, hugging its content. The gap is the M3 padding that k
 | `small`                               | 12dp |
 | `medium` / `large` / `xlarge`         | 8dp  |
 
-The items add no geometry yet. The spec's width change on press, where a pressed button widens and its neighbours move, is not built.
+A press changes widths, as the spec asks. The pressed item widens by 15% of its own width (`md.comp.button-group.standard.<size>.pressed.item.width.multiplier`, the same at every size), and its immediate neighbours give that width up, half each, so the row keeps its width. A pressed first or last item has one neighbour, which gives up all of it. Items further away do not move. The spring is the fast spatial one the spec names, which the pressed button's `Pressable` already drives, so the group adds none of its own. Only a press changes widths: selection changes a button's shape, and the spec gives no width for it.
+
+A neighbour gets narrower through its padding, not its content: the label or icon keeps its width and stays centered. The loss is capped at what the padding can give, so a content never ends up wider than its button.
+
+The width is animated as a layout property on purpose, because neighbours must reflow as the pressed item grows. At rest an item's width is `auto`, so it hugs its content and a changed label still fits.
+
+An `IconButton` in a standard group follows the same rule. The group sets its `Defaults` to drop the 48dp root box (a `style` that clears the minimum width and height and stretches the container to the item) and gives the touch target back as a `hitSlop` on every side (8dp at `xsmall`, 4dp at `small`). The spec's gap (18 and 12dp) is wide enough that neighbouring targets do not overlap. The container is then the item, so it widens when pressed and narrows beside a pressed button like a `Button`, and the visible gap is the spec's gap. A `hitSlop` on the button replaces the default.
 
 ### Connected
 
@@ -143,13 +149,14 @@ A text `Button` cannot be a toggle: in a group with a mode, it warns in `__DEV__
 ButtonGroup                       ← size, shape, disabled as Defaults; selection state
   └─ ButtonGroupScope             ← items register by id, so each knows its position
       └─ View (toolbar)           ← the row, with the gap
-          └─ ButtonGroupItem      ← View with onLayout; EdgesAmbient (reset) + SelectionAmbient (reset)
-              └─ Button / IconButton   ← reads Defaults, Edges and Selection
+          └─ ButtonGroupItem      ← EdgesAmbient (reset) + SelectionAmbient (reset)
+              └─ View (connected) / StandardItem (standard)   ← onLayout; the standard one also animates width
+                  └─ Button / IconButton   ← reads Defaults, Edges and Selection
 ```
 
 ### Scope
 
-`createScope` (see [`scope.md`](../building-blocks/scope.md)) gives each item its `position` (`only`, `first`, `middle`, `last`) in logical order, so RTL needs no code here. The group passes `{ variant, size, shape, selection }` as the scope's `shared`. The item memoizes its `Edges` on `position`, `size` and `shape`, because `Surface` keys its shape effects on object identity.
+`createScope` (see [`scope.md`](../building-blocks/scope.md)) gives each item its `position` (`only`, `first`, `middle`, `last`) in logical order, so RTL needs no code here, and its `index` and `count` as shared values. The group passes `{ variant, size, shape, selection, grow }` as the scope's `shared`; `grow` is the group's shared list for the standard variant. The item memoizes its `Edges` on `position`, `size` and `shape`, because `Surface` keys its shape effects on object identity.
 
 An item renders its button only once it has registered (`registered` from the scope). Until then its position is `only`, and a button that mounted with all-pill corners would spring to its real seam corners as the group appeared. Registration happens in a layout effect, before the first paint, so nothing is visible in between.
 
@@ -163,6 +170,17 @@ An item in a connected group provides, per state:
 
 `Button` and `IconButton` pass these through `applySeam` and `seamInteractions`, so `Surface` animates the morph. See [`ambients.md`](../building-blocks/ambients.md#edges).
 
+### Standard geometry
+
+The group creates one shared value, `grow`: a list with the dp each item is widening by right now, by index. Each `StandardItem` wraps its button in `HoistInteraction` with progress from `useInteractionProgress()`, so the `Button` inside drives progress the item can read without the button knowing it is in a group.
+
+- **Publishing.** A reaction on the item's own press writes `press × 15% × natural width` into the item's slot of `grow`. Press progress is clamped at 0, so a spring's undershoot on release never makes an item narrower than it is at rest. When the item moves to another index, or unmounts, it clears the slot it leaves.
+- **Deriving.** Each item reads `grow` and its own `index` and `count` and returns its width: `natural + its own growth - what its neighbours take`. A neighbour in the middle takes half of the pressed item's growth, a pressed first or last item has one neighbour, which takes all of it. Everything else is `auto`.
+- **No owner.** Every press adds to the same list, so a second press while a release is still running blends in with it. There is no hand-over and no jump.
+- **The padding gives.** A neighbour never gives up more than its padding can lose (`NEIGHBOUR_SLACK`: 8, 8, 24, 32 and 64dp by size, the smaller of a `Button`'s and an `IconButton`'s). Each item provides a `holdWidth` to its `Button` through `Defaults`: its natural width while any item is widening, `0` at rest. The button keeps its icon and label row at that width less the padding (`minWidth`), because a label is measured against the container's inner width and would truncate before any `flexShrink` applied. The row overflows into the padding evenly, so the padding on both sides shrinks, never the content. At rest the minimum is off, so the width an item records is the content's own. An icon button has no label to squeeze, so it needs nothing of the kind. While any item is widening, every item has an explicit width, a still one included, because its content row holds a minimum then and an `auto` width would let that minimum make it wider than at rest. If the cap binds, the row grows slightly instead.
+- **Natural width.** An item records its width from `onLayout` only while every slot of `grow` is 0, because during a press the widths are the animated ones. The scope's `onLayout` is skipped then too. It is zero until the first layout, which keeps the width `auto`.
+- **A fixed width.** An item whose `style` sets a `width` keeps it: it neither widens nor gives up width, and it contributes no growth.
+
 ### Reset
 
 Each item resets `Edges` and `Selection` before providing its own, so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. The buttons reset both for their own children. `Defaults` is not reset: subtree-wide is the point.
@@ -171,7 +189,12 @@ Each item resets `Edges` and `Selection` before providing its own, so a group ne
 
 ## Known Limits
 
-- **The standard group has no press geometry yet.** See Variants above.
+- **Neighbour split.** The spec says neighbours "move and temporarily change width" without saying by how much. Half of the pressed item's growth each, with the row width constant, is this library's reading.
+- **One button per item.** An item hoists its button's interaction progress. A `SplitButton` in an item would drive that progress from both of its halves, so put only a `Button` or an `IconButton` in one.
+- **Changing `variant` remounts the items.** A standard item and a connected item are different views, so switching the variant at runtime remounts the buttons and drops their uncontrolled state. Pick a variant per group.
+- **Fixed neighbours.** The cap on a neighbour's loss is the smaller of a `Button`'s and an `IconButton`'s padding, because the group cannot tell which a child is. A button with more padding gives up less than it could.
+- **`holdWidth` reaches every `Button` below the item.** `Defaults` is not reset, so a `Button` nested inside the item's button, or inline content, also holds the width. Put one button in an item.
+- **Geometry is per item.** Each item derives its own width from the shared `grow` list. `motion.md` prefers one derived geometry for the group, but each item's natural width is its own measurement, so the group cannot compute every width once.
 - **Minimum width.** The spec asks for a 48dp minimum width at `xsmall` and `small`. The items do not enforce it.
 
 ---
@@ -249,4 +272,4 @@ function PillPair({ children }: { children: ReactNode }) {
 }
 ```
 
-<!-- docs-sync: 5b317c1ea019 -->
+<!-- docs-sync: 128ffa79f19c -->

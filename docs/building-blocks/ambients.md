@@ -69,7 +69,7 @@ Subtree defaults keyed by component, then by field. The first button is large. T
 
 `Defaults` is consumer-facing as well as library-facing: a consumer sets defaults for a subtree, and a host sets the defaults for the components it embeds. Components never reset it, because subtree-wide is the point. A `Defaults` set by a dialog also reaches a button inside a card inside that dialog.
 
-`button` and `iconButton` are registered, each with `size`, `variant`, `shape` and `disabled`. `iconButton` also takes `style` and `hitSlop`, which a group uses to drop the icon button's 48dp root box and give the touch target back as a `hitSlop`. A `Defaults` style does not follow the prop-wins rule: the component applies it before its own `style`, so a consumer's margin adds to it instead of replacing it. `hitSlop` is a value, so a prop replaces it. A component's key is added when its first consumer is migrated. The registry imports component types with `import type`, so it creates no runtime cycle.
+`button` and `iconButton` are registered, each with `size`, `variant`, `shape` and `disabled`. `button` also takes `holdWidth`, an entry with no prop on the component: a shared value with the width the content row must hold, `0` at rest, which a standard button group provides so that a narrowed button loses width from its padding and not its label. `iconButton` also takes `style` and `hitSlop`, which a group uses to drop the icon button's 48dp root box and give the touch target back as a `hitSlop`. A `Defaults` style does not follow the prop-wins rule: the component applies it before its own `style`, so a consumer's margin adds to it instead of replacing it. `hitSlop` is a value, so a prop replaces it. A component's key is added when its first consumer is migrated. The registry imports component types with `import type`, so it creates no runtime cycle.
 
 ---
 
@@ -158,4 +158,4 @@ A component that reads `Selection` also resets it for its children, the same as 
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 08b9997f33c8 -->
+<!-- docs-sync: e51a3d9bec8a -->

@@ -269,7 +269,7 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 
 ### Defaults
 
-`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default:
+`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
 
 ```tsx
 import { Defaults } from '@/utilities/defaults';
@@ -484,4 +484,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: 1a721687ea76 -->
+<!-- docs-sync: 185fac4affc3 -->
