@@ -18,7 +18,10 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
+import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { useDefaults } from '@/utilities/defaults';
+import { applySeam, EdgesAmbient, seamInteractions, useEdges } from '@/utilities/edges';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between Button, ButtonIcon, ButtonLabel
@@ -193,7 +196,8 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
    * Button size tier. Controls padding, gap, corner radii, and typography scale.
    *
    * `'small'` is the default for both M3 and M3 Expressive. `'xsmall'`, `'medium'`,
-   * `'large'`, and `'xlarge'` are **M3 Expressive** configurations.
+   * `'large'`, and `'xlarge'` are **M3 Expressive** configurations. When omitted, a
+   * `Defaults` ambient above the button supplies it before the built-in default applies.
    * @default 'small'
    */
   size?: ButtonSize;
@@ -202,12 +206,15 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
    * Button shape style.
    * - `'rounded'` — pill shape (borderRadius: full)
    * - `'square'` — size-dependent corner radius (**M3 Expressive**)
+   *
+   * When omitted, a `Defaults` ambient above the button supplies it first.
    * @default 'rounded'
    */
   shape?: ButtonShape;
 
   /**
    * Visual variant — determines container color, elevation, and border.
+   * When omitted, a `Defaults` ambient above the button supplies it first.
    * @default 'filled'
    */
   variant?: ButtonVariant;
@@ -243,12 +250,14 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
   /**
    * Override the rest (unpressed) shape.
    * Accepts a shape token ('full', 'medium', etc.) or a per-corner object
-   * (each corner a token or a raw number). When omitted, computed from size/shape/selection.
+   * (each corner a token or a raw number). When omitted, computed from size/shape/selection,
+   * then adjusted by an `Edges` ambient when the button sits beside a sibling.
+   * An explicit value is used as given and ignores `Edges`.
    */
   restShape?: ShapeSpec;
 
   /**
-   * Per-interaction target shapes. Overrides the default press shape morph.
+   * Per-interaction target shapes. Overrides the default press shape morph and any `Edges` seam.
    * Pass `{}` to disable all interaction shape morphing.
    *
    * @example
@@ -313,6 +322,12 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * by default. Override with `restShape` and `interactionShapes` for custom
  * layouts (e.g. ButtonGroup suppressing corner animation).
  *
+ * ## Ambients
+ *
+ * `size`, `shape` and `variant` resolve as prop, then `Defaults`, then the built-in default.
+ * When an `Edges` ambient marks a seam, the corners on that side take the inner corner per
+ * state. A button standing alone is unchanged. Its own `Edges` never reach its children.
+ *
  * @example
  * ```tsx
  * // Basic filled button
@@ -335,9 +350,9 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  */
 const Button = React.memo(function ({
   ref,
-  size = 'small',
-  shape = 'rounded',
-  variant = 'filled',
+  size: sizeProp,
+  shape: shapeProp,
+  variant: variantProp,
   toggle = false,
   selected: selectedProp,
   defaultSelected,
@@ -354,6 +369,13 @@ const Button = React.memo(function ({
   accessibilityLabel,
   ...props
 }: ButtonProps) {
+  // A prop wins over a `Defaults` ambient, which wins over the built-in default.
+  const defaults = useDefaults().button;
+  const size = firstDefined(sizeProp, defaults?.size, 'small');
+  const shape = firstDefined(shapeProp, defaults?.shape, 'rounded');
+  const variant = firstDefined(variantProp, defaults?.variant, 'filled');
+  const edges = useEdges();
+
   if (__DEV__ && toggle && variant === 'text') {
     console.warn('Button: toggle is not supported on the "text" variant per M3 spec. Toggle will be ignored.');
   }
@@ -379,13 +401,20 @@ const Button = React.memo(function ({
 
   styles.useVariants({ size, variant, selection, disabled });
 
-  const restShape: ShapeSpec = useMemo(
+  // The shape before any seam. Hover and focus seam targets morph from it.
+  const baseShape: ShapeSpec = useMemo(
     () => restShapeProp ?? getRestShapeToken(size, shape, selection),
     [restShapeProp, size, shape, selection],
   );
+  // Memoized: Surface keys its effects on the identity of `shape` and each `interactions.shapes.*`.
+  // Without a seam, applySeam and seamInteractions return exactly what a standalone button passed before.
+  const restShape: ShapeSpec = useMemo(
+    () => (restShapeProp === undefined ? applySeam(baseShape, edges, 'rest') : baseShape),
+    [restShapeProp, baseShape, edges],
+  );
   const shapes: SurfaceInteractions['shapes'] = useMemo(
-    () => interactionShapes ?? { press: getPressedShapeToken(size) },
-    [interactionShapes, size],
+    () => interactionShapes ?? seamInteractions(baseShape, getPressedShapeToken(size), edges),
+    [interactionShapes, baseShape, size, edges],
   );
 
   const stateLayerColor = getButtonStateLayerColor(variant, selection);
@@ -485,7 +514,10 @@ const Button = React.memo(function ({
         style={[styles.container, containerStyle]}
       >
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
-        <ButtonProvider value={ctx}>{children}</ButtonProvider>
+        {/* A button's seam is not its content's: reset so a nested Button or IconButton stands alone. */}
+        <EdgesAmbient reset value={{}}>
+          <ButtonProvider value={ctx}>{children}</ButtonProvider>
+        </EdgesAmbient>
       </Surface>
     </Pressable>
   );

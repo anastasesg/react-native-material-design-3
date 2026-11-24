@@ -67,6 +67,8 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 | `accessibilityHint` | `string`                                                    | —           | Additional context for screen readers                                  |
 | `onPress`           | `(e: TapEvent) => void`                                     | —           | Press callback                                                         |
 
+`variant`, `size` and `shape` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by an `Edges` ambient when the button sits beside a sibling.
+
 `ButtonProps` extends `Omit<PressableProps, 'disabled' | 'style'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `Button` sets `speed="fast"` before spreading, so a consumer `speed` overrides it. The `elevation` default is level 1 for `elevated` and 0 otherwise, and a disabled `elevated` button defaults to 0.
 
 ### ButtonIconProps
@@ -187,9 +189,10 @@ The Button renders this component tree:
 Pressable                       ← gesture handling, interaction progress context
   └─ Surface                    ← animated corner radii (shape morphing), elevation shadow, focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
-      └─ ButtonProvider          ← Button context (size, shape, variant, selection, disabled)
-          ├─ ButtonIcon          ← auto-sized icon
-          └─ ButtonLabel         ← auto-typed text label
+      └─ EdgesAmbient (reset)    ← clears the seam so it never reaches the content
+          └─ ButtonProvider      ← Button context (size, shape, variant, selection, disabled)
+              ├─ ButtonIcon      ← auto-sized icon
+              └─ ButtonLabel     ← auto-typed text label
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
@@ -254,6 +257,37 @@ The pressed shape is computed by the module-level helper `getPressedShapeToken(s
 // Disable all shape morphing
 <Button interactionShapes={{}}>...</Button>
 ```
+
+An explicit `restShape` or `interactionShapes` is used as given and ignores any `Edges` ambient above the button.
+
+---
+
+## Ambients
+
+`Button` reads two [ambients](../building-blocks/ambients.md). With neither above it, a button behaves exactly as described elsewhere in this document.
+
+### Defaults
+
+`size`, `shape` and `variant` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default:
+
+```tsx
+import { Defaults } from '@/utilities/defaults';
+
+<Defaults value={{ button: { size: 'large', variant: 'tonal' } }}>
+  <Button>…</Button> {/* large, tonal */}
+  <Button size="small">…</Button> {/* small, tonal: the prop wins */}
+</Defaults>;
+```
+
+The DEV warnings and the context passed to `ButtonIcon` and `ButtonLabel` use the resolved values.
+
+### Edges
+
+When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state. The rest shape is the token from `getRestShapeToken` through `applySeam(…, 'rest')`, and the interaction shapes come from `seamInteractions`, whose `hover` and `focus` targets morph from the shape before the seam. A container that wraps a button in `EdgesAmbient` therefore controls how its corners meet the neighbour without `Button` knowing the container.
+
+### Reset for children
+
+`Button` wraps its children in `<EdgesAmbient reset value={{}}>`, so a seam applies to the button's own container and never to a button or icon button nested inside it. It does not reset `Defaults`.
 
 ---
 
@@ -445,4 +479,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: 80fc19d84c5a -->
+<!-- docs-sync: 397361fec682 -->
