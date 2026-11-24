@@ -29,8 +29,18 @@ type ScopeProps<S> = {
 };
 
 type ScopeItem<S> = {
-  /** `only`, `first`, `middle` or `last`. A plain string, because corner shapes are computed in render and must be memoized. */
+  /**
+   * `only`, `first`, `middle` or `last`. A plain string, because corner shapes are computed in render and must be memoized.
+   * It is `only` until the item has registered, so render nothing that depends on it while `registered` is `false`.
+   */
   position: ScopePosition;
+  /**
+   * `false` on the item's first render, before its layout effect has registered it, and `true` from the
+   * re-render that follows, which runs before the first paint. An item that builds shapes from `position`
+   * renders its content only once this is `true`, so a shape never starts from the wrong position and
+   * springs to the right one.
+   */
+  registered: boolean;
   /** This item's index among its siblings, for worklets. It follows reordering, so a worklet never captures a stale number. */
   index: SharedValue<number>;
   /** How many items the scope has, for worklets. */
@@ -160,7 +170,16 @@ function createScope<S extends object>(name: string) {
       [reportLayout, id],
     );
 
-    return { position: getPosition(slot, count), index, count: countValue, onLayout, shared };
+    // An unregistered item is not in `order`, so its slot says nothing about where it sits: report `only`.
+    const registered = slot >= 0;
+    return {
+      position: registered ? getPosition(slot, count) : 'only',
+      registered,
+      index,
+      count: countValue,
+      onLayout,
+      shared,
+    };
   }
 
   return [Scope, useScopeItem] as const;

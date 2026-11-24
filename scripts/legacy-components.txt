@@ -8,7 +8,6 @@ src/components/custom/top-tabs-view.tsx
 src/components/ui/app-bar.tsx
 src/components/ui/badge.tsx
 src/components/ui/bottom-sheet.tsx
-src/components/ui/button-group.tsx
 src/components/ui/chips.tsx
 src/components/ui/date-picker.tsx
 src/components/ui/fab-menu.tsx

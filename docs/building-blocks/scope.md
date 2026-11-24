@@ -53,7 +53,8 @@ function GroupItem({ children }: { children: ReactNode }) {
 
 `useScopeItem` returns:
 
-- `position`: `'only'`, `'first'`, `'middle'` or `'last'`, in logical order. A plain string, because corner shapes are computed in render and must be memoized.
+- `position`: `'only'`, `'first'`, `'middle'` or `'last'`, in logical order. A plain string, because corner shapes are computed in render and must be memoized. It is `'only'` until the item has registered.
+- `registered`: `false` on the item's first render and `true` from the re-render its layout effect causes, which runs before the first paint. An item that builds shapes from `position` renders its content only once this is `true`, so a shape never starts from the wrong position and springs to the right one.
 - `index` and `count`: shared values, for worklets. They follow reordering, so a worklet never captures a number that goes stale. `split-button.tsx` hit this and works around it with a shared value of its own.
 - `onLayout`: wire it to the `onLayout` of the view that holds the item.
 - `shared`: what the provider was given.
@@ -74,6 +75,6 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 ## Used by
 
-Not used by a library component yet. A connected button group is the first consumer.
+[`ButtonGroup`](../components/button-group.md) is the first consumer. Each `ButtonGroupItem` reads its `position` to build the `Edges` for its corners, and the group passes its size, shape and selection as `shared`. `index` and `count` have no reader until the standard group's neighbour geometry.
 
-<!-- docs-sync: bc97603be789 -->
+<!-- docs-sync: 629ada6125ef -->

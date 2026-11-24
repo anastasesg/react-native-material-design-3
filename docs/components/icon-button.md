@@ -50,14 +50,16 @@ Sub-components **must** be used inside an `IconButton`. Using them outside throw
 | `shape`            | `'rounded' \| 'square'`                                  | `'rounded'` | Shape style — pill or size-dependent corner radius                   |
 | `width`            | `'narrow' \| 'regular' \| 'wide'`                        | `'regular'` | Container width — controls horizontal padding (M3 Expressive)        |
 | `disabled`         | `boolean`                                                | `false`     | Disables press events, dims content                                  |
-| `toggle`           | `boolean`                                                | `false`     | Enables toggle mode (alternates selected/unselected on press)        |
-| `selected`         | `boolean`                                                | —           | Controlled selected state (only when `toggle={true}`)                |
+| `toggle`           | `boolean`                                                | `false`     | Enables toggle mode (alternates selected/unselected on press). A `Selection` ambient turns it on |
+| `selected`         | `boolean`                                                | —           | Controlled selected state (only when the button is a toggle)         |
 | `defaultSelected`  | `boolean`                                                | `false`     | Initial selected state for uncontrolled toggle                       |
 | `onSelectedChange` | `(selected: boolean) => void`                            | —           | Called when toggle state changes                                     |
 | `tooltip`          | `string`                                                 | —           | Tooltip text on hover/long-press. Falls back as `accessibilityLabel` |
 | `style`            | `StyleProp<ViewStyle>`                                   | —           | Style applied to the root Pressable (margin, positioning)            |
 | `containerStyle`   | `StyleProp<ViewStyle>`                                   | —           | Style for the inner Surface (the visible container)                  |
 | `onPress`          | `(e: TapEvent) => void`                                  | —           | Press callback                                                       |
+
+`variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#ambients) ambient.
 
 `IconButtonProps` extends `Omit<PressableProps, 'disabled'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `IconButton` sets `speed="fast"` before spreading, so a consumer `speed` overrides it.
 
@@ -138,7 +140,7 @@ When `toggle` is active and selection is `'selected'`, the shape **inverts**: ro
 
 ## Toggle Mode
 
-Toggle mode turns the icon button into a binary selection control. Enable with `toggle={true}`.
+Toggle mode turns the icon button into a binary selection control. Enable with `toggle={true}`, or let a `Selection` ambient above the button do it.
 
 ### Controlled vs Uncontrolled
 
@@ -186,8 +188,10 @@ The IconButton renders this component tree:
 Pressable                       ← gesture handling, interaction progress context
   └─ Surface                    ← animated corner radii (shape morphing) + focus ring
       ├─ StateLayer             ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
-      └─ IconButtonProvider     ← IconButton context (size, shape, variant, selection, disabled)
-          └─ IconButtonIcon     ← auto-sized icon
+      └─ EdgesAmbient (reset)   ← clears the seam so it never reaches the content
+          └─ SelectionAmbient (reset) ← clears the selection for the same reason
+              └─ IconButtonProvider ← IconButton context (size, shape, variant, selection, disabled)
+                  └─ IconButtonIcon ← auto-sized icon
 ```
 
 Unlike `Button`, `IconButton` passes no `elevation` to `Surface` and no `interactions.elevations` — the M3 spec does not define elevation tiers for icon buttons. `Surface` is the only container for shape and focus ring, and it must sit inside the `Pressable` because it reads interaction progress from it.
@@ -239,9 +243,37 @@ The pressed shape is computed by the module-level helper `getIconButtonPressedSh
 | `medium`           | `medium`            | 12dp     |
 | `xsmall` / `small` | `small`             | 8dp      |
 
-### ButtonGroup Suppression
+---
 
-When used inside a `ButtonGroup` (`react-native-material-design/ui/button-group`, a legacy component not yet rewritten to the compound pattern), `IconButton` reads `useButtonGroupItem()`. If `suppressCornerAnimation` is true, it omits `interactions` from `Surface`, so there is no pressed shape morph and adjacent button corners don't fight. The group's `connected` variant sets this flag.
+## Ambients
+
+`IconButton` reads three [ambients](../building-blocks/ambients.md). With none above it, an icon button behaves exactly as described elsewhere in this document.
+
+### Defaults
+
+`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `iconButton` entry, then the built-in default:
+
+```tsx
+import { Defaults } from '@/utilities/defaults';
+
+<Defaults value={{ iconButton: { variant: 'tonal', size: 'large' } }}>
+  <IconButton tooltip="Add" accessibilityLabel="Add">…</IconButton> {/* large, tonal */}
+</Defaults>;
+```
+
+The entry also takes `style` and `hitSlop`. A `hitSlop` prop replaces the default. A `style` default is applied to the root before the button's own `style`, so a consumer's margin adds to it instead of replacing it. A connected [`ButtonGroup`](./button-group.md) sets both: the root's 48dp `minWidth` and `minHeight` would keep the containers of neighbouring icon buttons apart, so the group clears them, stretches the container to fill its item, and returns the touch target as a vertical `hitSlop`.
+
+### Edges
+
+When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getIconButtonRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the pressed shape and the `hover` and `focus` targets come from `seamInteractions`. This replaces the old group-only flag that dropped the press morph inside a group: a group now sets the corners it wants, and the press morph stays.
+
+### Selection
+
+When a `Selection` ambient sets `selected`, the icon button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, and both `onSelectedChange` handlers run on a press, the button's own first. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `Button`.
+
+### Reset for children
+
+`IconButton` wraps its children in `<EdgesAmbient reset value={{}}>` and `<SelectionAmbient reset value={{}}>`, so a seam or a selection never reaches a button nested inside it. It does not reset `Defaults`.
 
 ---
 
@@ -320,7 +352,7 @@ In `__DEV__` mode, warnings fire for the following. They are written inline in t
 
 - Missing `accessibilityLabel` and `tooltip` (icon-only buttons need a label)
 - Missing `tooltip` (required by M3 spec)
-- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}`
+- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
 - Toggle `IconButtonIcon` without `selectedName` (no visual selection feedback)
 
 ---
@@ -390,6 +422,8 @@ export type { IconButtonSelection };
 | Touch target         | `hitSlop` on smaller sizes              | `minWidth`/`minHeight` on root               |
 | `restShape` override | Supported                               | Not supported                                |
 | `interactionShapes`  | Supported (pass `{}` to disable)        | Not supported                                |
+| Ambients             | `Defaults`, `Edges`, `Selection`        | `Defaults`, `Edges`, `Selection`             |
+| Inside a group       | `interactionShapes` and `restShape` can opt out of the group's corners | No opt-out: the group's corners and press morph always apply |
 | `React.memo`         | Wrapped                                 | Not wrapped                                  |
 
 ---
@@ -455,20 +489,28 @@ All examples assume `import { IconButton, IconButtonIcon } from 'react-native-ma
 
 ### Inside ButtonGroup
 
-```tsx
-import { ButtonGroup } from 'react-native-material-design/ui/button-group';
+Each icon button sits in a `ButtonGroupItem`. See [`button-group.md`](./button-group.md). A connected group sets `Defaults` for its icon buttons so their containers sit flush (see [Defaults](#defaults)).
 
-<ButtonGroup>
-  <IconButton variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
-    <IconButtonIcon name="format_bold" />
-  </IconButton>
-  <IconButton variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
-    <IconButtonIcon name="format_italic" />
-  </IconButton>
-  <IconButton variant="outlined" tooltip="Underline" accessibilityLabel="Underline">
-    <IconButtonIcon name="format_underlined" />
-  </IconButton>
+```tsx
+import { ButtonGroup, ButtonGroupItem } from 'react-native-material-design/ui/button-group';
+
+<ButtonGroup size="small">
+  <ButtonGroupItem value="bold">
+    <IconButton variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
+      <IconButtonIcon name="format_bold" />
+    </IconButton>
+  </ButtonGroupItem>
+  <ButtonGroupItem value="italic">
+    <IconButton variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
+      <IconButtonIcon name="format_italic" />
+    </IconButton>
+  </ButtonGroupItem>
+  <ButtonGroupItem value="underline">
+    <IconButton variant="outlined" tooltip="Underline" accessibilityLabel="Underline">
+      <IconButtonIcon name="format_underlined" />
+    </IconButton>
+  </ButtonGroupItem>
 </ButtonGroup>
 ```
 
-<!-- docs-sync: c1c66ab7b2bb -->
+<!-- docs-sync: 34c2ba79d94a -->

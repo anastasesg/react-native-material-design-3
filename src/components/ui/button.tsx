@@ -14,14 +14,14 @@ import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
 import { Text, type TextProps, type TextSize, type TextVariant } from '@/components/ui/text';
-import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { useDefaults } from '@/utilities/defaults';
-import { applySeam, EdgesAmbient, seamInteractions, useEdges } from '@/utilities/edges';
+import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
+import { SelectionAmbient, useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between Button, ButtonIcon, ButtonLabel
@@ -183,7 +183,11 @@ const BUTTON_TEXT_SIZE: Record<ButtonSize, TextSize> = {
 };
 
 type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
-  /** Disables the button — prevents press events, dims content, removes elevation. */
+  /**
+   * Disables the button — prevents press events, dims content, removes elevation.
+   * When omitted, a `Defaults` ambient above the button supplies it first.
+   * @default false
+   */
   disabled?: boolean;
 
   /** Additional context for screen readers (e.g. "Saves your changes and closes the dialog"). */
@@ -222,15 +226,17 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
   /**
    * Enables toggle mode (**M3 Expressive**). When true, the button alternates
    * between 'selected' and 'unselected' states on each press.
-   * Not supported on the `'text'` variant.
+   * Not supported on the `'text'` variant. When omitted, a `Selection` ambient above the
+   * button turns it on, as a button group's item does.
    * @default false
    */
   toggle?: boolean;
 
   /**
-   * Controlled selected state. Ignored unless `toggle={true}`.
+   * Controlled selected state. Ignored unless the button is a toggle.
    * When provided, the consumer owns the toggle state and must update it
    * via `onSelectedChange`. Omit to use uncontrolled mode with `defaultSelected`.
+   * A `Selection` ambient above the button supplies it when omitted.
    */
   selected?: boolean;
 
@@ -243,7 +249,7 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
 
   /**
    * Called when the toggle state changes (on each press in toggle mode).
-   * Ignored unless `toggle={true}`.
+   * Ignored unless the button is a toggle. A `Selection` ambient's handler runs after this one.
    */
   onSelectedChange?: (selected: boolean) => void;
 
@@ -324,9 +330,11 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  *
  * ## Ambients
  *
- * `size`, `shape` and `variant` resolve as prop, then `Defaults`, then the built-in default.
- * When an `Edges` ambient marks a seam, the corners on that side take the inner corner per
- * state. A button standing alone is unchanged. Its own `Edges` never reach its children.
+ * `size`, `shape`, `variant` and `disabled` resolve as prop, then `Defaults`, then the built-in
+ * default. A `Selection` ambient makes the button a toggle and supplies `selected`, so a button in a
+ * group needs no `toggle` prop. When an `Edges` ambient marks a seam, the corners on that side take the
+ * inner corner per state, and the other sides take the outer corner. A button standing alone is
+ * unchanged. Its own `Edges` and `Selection` never reach its children.
  *
  * @example
  * ```tsx
@@ -353,7 +361,7 @@ const Button = React.memo(function ({
   size: sizeProp,
   shape: shapeProp,
   variant: variantProp,
-  toggle = false,
+  toggle: toggleProp,
   selected: selectedProp,
   defaultSelected,
   onSelectedChange,
@@ -364,7 +372,7 @@ const Button = React.memo(function ({
   containerStyle,
   children,
   onPress,
-  disabled = false,
+  disabled: disabledProp,
   hitSlop: hitSlopProp,
   accessibilityLabel,
   ...props
@@ -374,29 +382,37 @@ const Button = React.memo(function ({
   const size = firstDefined(sizeProp, defaults?.size, 'small');
   const shape = firstDefined(shapeProp, defaults?.shape, 'rounded');
   const variant = firstDefined(variantProp, defaults?.variant, 'filled');
+  const disabled = firstDefined(disabledProp, defaults?.disabled, false);
   const edges = useEdges();
 
-  if (__DEV__ && toggle && variant === 'text') {
+  // M3 spec: toggle is not supported on the 'text' variant. `supported` silently disables it so downstream
+  // logic (selection state, shape inversion) doesn't activate. A `Selection` ambient can ask for a toggle too.
+  const {
+    requested,
+    toggle: effectiveToggle,
+    selected,
+    setSelected,
+  } = useToggleState({
+    toggle: toggleProp,
+    selected: selectedProp,
+    defaultSelected,
+    onSelectedChange,
+    supported: variant !== 'text',
+  });
+
+  if (__DEV__ && requested && variant === 'text') {
     console.warn('Button: toggle is not supported on the "text" variant per M3 spec. Toggle will be ignored.');
   }
-  if (__DEV__ && !toggle && selectedProp !== undefined) {
-    console.warn('Button: "selected" prop has no effect without toggle={true}.');
+  if (__DEV__ && !requested && selectedProp !== undefined) {
+    console.warn('Button: "selected" prop has no effect without toggle={true} or a Selection ambient.');
   }
-  if (__DEV__ && !toggle && defaultSelected !== undefined) {
-    console.warn('Button: "defaultSelected" prop has no effect without toggle={true}.');
+  if (__DEV__ && !requested && defaultSelected !== undefined) {
+    console.warn('Button: "defaultSelected" prop has no effect without toggle={true} or a Selection ambient.');
   }
-  if (__DEV__ && !toggle && onSelectedChange !== undefined) {
-    console.warn('Button: "onSelectedChange" prop has no effect without toggle={true}.');
+  if (__DEV__ && !requested && onSelectedChange !== undefined) {
+    console.warn('Button: "onSelectedChange" prop has no effect without toggle={true} or a Selection ambient.');
   }
-  // M3 spec: toggle is not supported on the 'text' variant. Silently disable
-  // it so downstream logic (selection state, shape inversion) doesn't activate.
-  const effectiveToggle = toggle && variant !== 'text';
 
-  const [selected, setSelected] = useControllableState({
-    value: effectiveToggle ? selectedProp : undefined,
-    defaultValue: effectiveToggle ? (defaultSelected ?? false) : false,
-    onChange: effectiveToggle ? onSelectedChange : undefined,
-  });
   const selection: ButtonSelection = effectiveToggle ? (selected ? 'selected' : 'unselected') : 'none';
 
   styles.useVariants({ size, variant, selection, disabled });
@@ -406,15 +422,17 @@ const Button = React.memo(function ({
     () => restShapeProp ?? getRestShapeToken(size, shape, selection),
     [restShapeProp, size, shape, selection],
   );
+  // A selected toggle has its own corners in a group: `selected` is a state of its own in `Edges`.
+  const restState: SeamState = selection === 'selected' ? 'selected' : 'rest';
   // Memoized: Surface keys its effects on the identity of `shape` and each `interactions.shapes.*`.
   // Without a seam, applySeam and seamInteractions return exactly what a standalone button passed before.
   const restShape: ShapeSpec = useMemo(
-    () => (restShapeProp === undefined ? applySeam(baseShape, edges, 'rest') : baseShape),
-    [restShapeProp, baseShape, edges],
+    () => (restShapeProp === undefined ? applySeam(baseShape, edges, restState) : baseShape),
+    [restShapeProp, baseShape, edges, restState],
   );
   const shapes: SurfaceInteractions['shapes'] = useMemo(
-    () => interactionShapes ?? seamInteractions(baseShape, getPressedShapeToken(size), edges),
-    [interactionShapes, baseShape, size, edges],
+    () => interactionShapes ?? seamInteractions(baseShape, getPressedShapeToken(size), edges, restState),
+    [interactionShapes, baseShape, size, edges, restState],
   );
 
   const stateLayerColor = getButtonStateLayerColor(variant, selection);
@@ -514,9 +532,11 @@ const Button = React.memo(function ({
         style={[styles.container, containerStyle]}
       >
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
-        {/* A button's seam is not its content's: reset so a nested Button or IconButton stands alone. */}
+        {/* A button's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
         <EdgesAmbient reset value={{}}>
-          <ButtonProvider value={ctx}>{children}</ButtonProvider>
+          <SelectionAmbient reset value={{}}>
+            <ButtonProvider value={ctx}>{children}</ButtonProvider>
+          </SelectionAmbient>
         </EdgesAmbient>
       </Surface>
     </Pressable>

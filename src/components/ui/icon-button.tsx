@@ -10,13 +10,15 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
-import { type ShapeToken, Surface } from '@/components/custom/surface';
-import { useButtonGroupItem } from '@/components/ui/button-group';
+import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltips';
-import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
+import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { useDefaults } from '@/utilities/defaults';
+import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
+import { SelectionAmbient, useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between IconButton and IconButtonIcon
@@ -154,13 +156,18 @@ type IconButtonSelection = 'none' | 'selected' | 'unselected';
 type IconButtonWidth = 'narrow' | 'regular' | 'wide';
 
 type IconButtonProps = Omit<PressableProps, 'disabled'> & {
-  /** Disables the icon button — prevents press events, dims content. */
+  /**
+   * Disables the icon button — prevents press events, dims content.
+   * When omitted, a `Defaults` ambient above the button supplies it first.
+   * @default false
+   */
   disabled?: boolean;
 
   /**
    * Icon button size tier. Controls container dimensions and icon size.
    *
-   * `'small'` is the M3 baseline default. Other sizes are **M3 Expressive**.
+   * `'small'` is the M3 baseline default. Other sizes are **M3 Expressive**. When omitted, a
+   * `Defaults` ambient above the button supplies it before the built-in default applies.
    * @default 'small'
    */
   size?: IconButtonSize;
@@ -169,6 +176,8 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
    * Icon button shape style.
    * - `'rounded'` — fully rounded (borderRadius: full)
    * - `'square'` — size-dependent corner radius (**M3 Expressive**)
+   *
+   * When omitted, a `Defaults` ambient above the button supplies it first.
    * @default 'rounded'
    */
   shape?: IconButtonShape;
@@ -176,11 +185,13 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
   /**
    * Style applied to the outer Pressable wrapper (margin, positioning, touch area).
    * For container-level overrides (background, border, padding), use `containerStyle` instead.
+   * It applies after a `Defaults` style, so it adds to a group's override instead of replacing it.
    */
   style?: StyleProp<ViewStyle>;
 
   /**
    * Visual variant — determines container color and border treatment.
+   * When omitted, a `Defaults` ambient above the button supplies it first.
    * @default 'filled'
    */
   variant?: IconButtonVariant;
@@ -194,15 +205,17 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
 
   /**
    * Enables toggle mode. When true, the button alternates between
-   * 'selected' and 'unselected' states on each press.
+   * 'selected' and 'unselected' states on each press. When omitted, a `Selection` ambient above
+   * the button turns it on, as a button group's item does.
    * @default false
    */
   toggle?: boolean;
 
   /**
-   * Controlled selected state. Ignored unless `toggle={true}`.
+   * Controlled selected state. Ignored unless the button is a toggle.
    * When provided, the consumer owns the toggle state and must update it
    * via `onSelectedChange`. Omit to use uncontrolled mode with `defaultSelected`.
+   * A `Selection` ambient above the button supplies it when omitted.
    */
   selected?: boolean;
 
@@ -213,7 +226,10 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
    */
   defaultSelected?: boolean;
 
-  /** Called when the toggle state changes. Ignored unless `toggle={true}`. */
+  /**
+   * Called when the toggle state changes. Ignored unless the button is a toggle.
+   * A `Selection` ambient's handler runs after this one.
+   */
   onSelectedChange?: (selected: boolean) => void;
 
   /**
@@ -268,10 +284,13 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * for `accessibilityLabel` when not explicitly provided, and as
  * `accessibilityHint` when both label and tooltip are present.
  *
- * ## ButtonGroup integration
+ * ## Ambients
  *
- * When used inside a `ButtonGroup`, reads `useButtonGroupItem()` to detect
- * whether corner animation should be suppressed (e.g. for shared-edge groups).
+ * `size`, `shape`, `variant` and `disabled` resolve as prop, then `Defaults`, then the built-in
+ * default. A `Selection` ambient makes the button a toggle and supplies `selected`, so a button in a
+ * group needs no `toggle` prop. When an `Edges` ambient marks a seam, the corners on that side take the
+ * inner corner per state, and the other sides take the outer corner. A button standing alone is
+ * unchanged. Its own `Edges` and `Selection` never reach its children.
  *
  * @example
  * ```tsx
@@ -299,11 +318,11 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  */
 function IconButton({
   ref,
-  size = 'small',
-  variant = 'filled',
-  shape = 'rounded',
+  size: sizeProp,
+  variant: variantProp,
+  shape: shapeProp,
   width = 'regular',
-  toggle = false,
+  toggle: toggleProp,
   selected: selectedProp,
   defaultSelected,
   onSelectedChange,
@@ -312,10 +331,29 @@ function IconButton({
   containerStyle,
   children,
   onPress,
-  disabled = false,
+  disabled: disabledProp,
+  hitSlop: hitSlopProp,
   accessibilityLabel,
   ...props
 }: IconButtonProps) {
+  // A prop wins over a `Defaults` ambient, which wins over the built-in default.
+  const defaults = useDefaults().iconButton;
+  const size = firstDefined(sizeProp, defaults?.size, 'small');
+  const variant = firstDefined(variantProp, defaults?.variant, 'filled');
+  const shape = firstDefined(shapeProp, defaults?.shape, 'rounded');
+  const disabled = firstDefined(disabledProp, defaults?.disabled, false);
+  const edges = useEdges();
+
+  // -- Toggle state ----------------------------------------------------------
+  // A `Selection` ambient can ask for a toggle too, so this runs before the DEV-only warnings.
+  const { requested, toggle, selected, setSelected } = useToggleState({
+    toggle: toggleProp,
+    selected: selectedProp,
+    defaultSelected,
+    onSelectedChange,
+  });
+  const selection: IconButtonSelection = toggle ? (selected ? 'selected' : 'unselected') : 'none';
+
   // -- DEV-only warnings -----------------------------------------------------
   // Inline (not useEffect), consistent with Button's prop-misuse guards.
   if (__DEV__ && !(accessibilityLabel ?? tooltip)) {
@@ -328,29 +366,32 @@ function IconButton({
   }
   if (
     __DEV__ &&
-    !toggle &&
+    !requested &&
     (selectedProp !== undefined || onSelectedChange !== undefined || defaultSelected !== undefined)
   ) {
-    console.warn('IconButton: selected/defaultSelected/onSelectedChange are ignored without toggle={true}.');
+    console.warn(
+      'IconButton: selected/defaultSelected/onSelectedChange are ignored without toggle={true} or a Selection ambient.',
+    );
   }
-
-  // -- Toggle state ----------------------------------------------------------
-  const [selected, setSelected] = useControllableState({
-    value: toggle ? selectedProp : undefined,
-    defaultValue: defaultSelected ?? false,
-    onChange: toggle ? onSelectedChange : undefined,
-  });
-  const selection: IconButtonSelection = toggle ? (selected ? 'selected' : 'unselected') : 'none';
 
   // -- Variant activation ----------------------------------------------------
   styles.useVariants({ size, variant, width, selection, disabled });
 
   // -- Shape resolution ------------------------------------------------------
-  // ButtonGroup integration: suppress corner animation when inside a group
-  const groupItem = useButtonGroupItem();
-  const suppressCorner = groupItem?.suppressCornerAnimation ?? false;
-  const restShape = getIconButtonRestShapeToken(size, shape, selection);
-  const pressedShape = suppressCorner ? undefined : getIconButtonPressedShapeToken(size);
+  // The shape before any seam. Hover and focus seam targets morph from it.
+  const baseShape: ShapeSpec = getIconButtonRestShapeToken(size, shape, selection);
+  // A selected toggle has its own corners in a group: `selected` is a state of its own in `Edges`.
+  const restState: SeamState = selection === 'selected' ? 'selected' : 'rest';
+  // Memoized: Surface keys its effects on the identity of `shape` and each `interactions.shapes.*`.
+  // Without a seam, applySeam and seamInteractions return exactly what a standalone button passed before.
+  const restShape: ShapeSpec = React.useMemo(
+    () => applySeam(baseShape, edges, restState),
+    [baseShape, edges, restState],
+  );
+  const shapes: SurfaceInteractions['shapes'] = React.useMemo(
+    () => seamInteractions(baseShape, getIconButtonPressedShapeToken(size), edges, restState),
+    [baseShape, size, edges, restState],
+  );
 
   // -- State layer color -----------------------------------------------------
   const stateLayerColor = getIconButtonStateLayerColor(variant, selection);
@@ -389,9 +430,11 @@ function IconButton({
   const button = (
     <Pressable
       ref={ref}
-      style={[styles.root, style]}
+      // A `Defaults` style comes before the prop, so a consumer's margin adds to a group's override.
+      style={[styles.root, defaults?.style, style]}
       onPress={handlePress}
       disabled={disabled}
+      hitSlop={hitSlopProp ?? defaults?.hitSlop}
       speed="fast"
       accessibilityRole="button"
       accessibilityState={a11yState}
@@ -403,13 +446,14 @@ function IconButton({
       {...(toggle && { 'aria-pressed': selected })}
       {...props}
     >
-      <Surface
-        shape={restShape}
-        interactions={pressedShape ? { shapes: { press: pressedShape } } : undefined}
-        style={[styles.content, containerStyle]}
-      >
+      <Surface shape={restShape} interactions={{ shapes }} style={[styles.content, containerStyle]}>
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={DISABLED_STATE_LAYER_OPACITY} />
-        <IconButtonProvider value={ctx}>{children}</IconButtonProvider>
+        {/* A button's seam and selection are not its content's: reset so a nested button stands alone. */}
+        <EdgesAmbient reset value={{}}>
+          <SelectionAmbient reset value={{}}>
+            <IconButtonProvider value={ctx}>{children}</IconButtonProvider>
+          </SelectionAmbient>
+        </EdgesAmbient>
       </Surface>
     </Pressable>
   );

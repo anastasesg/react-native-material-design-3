@@ -11,5 +11,6 @@ docs/components/icon-button.md	src/components/ui/icon-button.tsx
 docs/components/split-button.md	src/components/ui/split-button.tsx
 docs/components/fab.md	src/components/ui/fab.tsx
 docs/components/extended-fab.md	src/components/ui/extended-fab.tsx
-docs/building-blocks/ambients.md	src/utilities/create-ambient.ts src/utilities/defaults.ts src/utilities/edges.ts
+docs/building-blocks/ambients.md	src/utilities/create-ambient.ts src/utilities/defaults.ts src/utilities/edges.ts src/utilities/selection.ts
 docs/building-blocks/scope.md	src/utilities/create-scope.tsx
+docs/components/button-group.md	src/components/ui/button-group.tsx

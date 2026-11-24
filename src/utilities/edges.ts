@@ -6,11 +6,14 @@ import {
 } from '@/components/custom/surface';
 import { createAmbient } from '@/utilities/create-ambient';
 
-/** The interaction states an inner corner can differ in. `rest` is the shape at no interaction. */
-type SeamState = 'rest' | 'press' | 'hover' | 'focus';
+/**
+ * The states a corner can differ in. `rest` is the shape at no interaction and no selection, `selected`
+ * is the rest shape of a toggle in its selected state, and the other three are interaction targets.
+ */
+type SeamState = 'rest' | 'selected' | 'press' | 'hover' | 'focus';
 
 /**
- * Which sides of a component touch a sibling, and the corner on those sides per state.
+ * Which sides of a component touch a sibling, and the corners the group wants per state.
  *
  * Sides are logical (`start`, `end`), so RTL works without any component knowing the direction. A
  * component never reads who provided this: a split button half, a connected button group item and a
@@ -21,6 +24,11 @@ type Edges = {
   seam?: { start?: boolean; end?: boolean };
   /** The corner on a seam side per state. A state left out keeps the component's own corner. */
   inner?: Partial<Record<SeamState, ShapeCorner>>;
+  /**
+   * The corner on a side that does not touch a sibling, per state. A state left out keeps the component's
+   * own corner. It applies even when there is no seam, so a group of one can still set its outside.
+   */
+  outer?: Partial<Record<SeamState, ShapeCorner>>;
 };
 
 /**
@@ -30,41 +38,52 @@ type Edges = {
 const [EdgesAmbient, useEdges] = createAmbient<Edges>('Edges');
 
 /**
- * Replaces the corners on the seam sides with the inner corner for `state`.
+ * Replaces the corners the group sets for `state`: seam sides take `inner`, the other sides take `outer`.
  *
- * Pure. Returns `shape` itself, not a copy, when there is no seam or no inner corner for the state, so
- * a standalone component keeps the same object identity. The caller memoizes the result, because
- * `Surface` keys its shape effects on object identity.
+ * Pure. Returns `shape` itself, not a copy, when the group sets no corner for the state, so a standalone
+ * component keeps the same object identity. The caller memoizes the result, because `Surface` keys its
+ * shape effects on object identity.
  */
 function applySeam(shape: ShapeSpec, edges: Edges, state: SeamState): ShapeSpec {
   const inner = edges.inner?.[state];
-  const seam = edges.seam;
-  if (!seam || inner === undefined || (!seam.start && !seam.end)) return shape;
+  const outer = edges.outer?.[state];
+  const start = edges.seam?.start ? inner : outer;
+  const end = edges.seam?.end ? inner : outer;
+  if (start === undefined && end === undefined) return shape;
   const corners = normalizeShape(shape);
   return {
-    topStart: seam.start ? inner : corners.topStart,
-    bottomStart: seam.start ? inner : corners.bottomStart,
-    topEnd: seam.end ? inner : corners.topEnd,
-    bottomEnd: seam.end ? inner : corners.bottomEnd,
+    topStart: start ?? corners.topStart,
+    bottomStart: start ?? corners.bottomStart,
+    topEnd: end ?? corners.topEnd,
+    bottomEnd: end ?? corners.bottomEnd,
   };
 }
 
 /**
  * Builds the `Surface` interaction shapes for a component beside a seam.
  *
- * `press` is the component's own press shape with the seam applied. `hover` and `focus` exist only when
- * `edges.inner` names them, and morph from `rest`, the component's shape before the seam. With no seam
- * the result is `{ press }`, exactly what a standalone component passes. Memoize it.
+ * `press` is the component's own press shape with the group's corners applied. `hover` and `focus` exist
+ * only when `edges.inner` or `edges.outer` names them. They start from the rest shape the component shows
+ * (`rest` with the group's corners for `state` applied), so a corner the group set at rest and left out of
+ * `hover` stays where it is instead of morphing back to the component's own. `state` is `'selected'` for a
+ * selected toggle and `'rest'` otherwise. With no corners set the result is `{ press }`, exactly what a
+ * standalone component passes. Memoize it.
  */
 function seamInteractions(
   rest: ShapeSpec,
   press: ShapeSpec | undefined,
   edges: Edges,
+  state: SeamState = 'rest',
 ): NonNullable<SurfaceInteractions['shapes']> {
   const shapes: NonNullable<SurfaceInteractions['shapes']> = {};
   if (press !== undefined) shapes.press = applySeam(press, edges, 'press');
-  if (edges.inner?.hover !== undefined) shapes.hover = applySeam(rest, edges, 'hover');
-  if (edges.inner?.focus !== undefined) shapes.focus = applySeam(rest, edges, 'focus');
+  const resting = applySeam(rest, edges, state);
+  if (edges.inner?.hover !== undefined || edges.outer?.hover !== undefined) {
+    shapes.hover = applySeam(resting, edges, 'hover');
+  }
+  if (edges.inner?.focus !== undefined || edges.outer?.focus !== undefined) {
+    shapes.focus = applySeam(resting, edges, 'focus');
+  }
   return shapes;
 }
 

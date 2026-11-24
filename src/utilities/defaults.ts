@@ -1,13 +1,29 @@
+import type { Insets, StyleProp, ViewStyle } from 'react-native';
+
 import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/button';
+import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
 import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
 
 /**
  * What a subtree can default, keyed by component. A component adds its key when its first consumer is
- * migrated; `iconButton` and `fab` are not registered yet. Type-only imports, so this file never
- * creates a runtime cycle with a component.
+ * migrated; `fab` is not registered yet. Type-only imports, so this file never creates a runtime cycle
+ * with a component.
  */
 type ComponentDefaults = {
-  button: { size?: ButtonSize; variant?: ButtonVariant; shape?: ButtonShape };
+  button: { size?: ButtonSize; variant?: ButtonVariant; shape?: ButtonShape; disabled?: boolean };
+  iconButton: {
+    size?: IconButtonSize;
+    variant?: IconButtonVariant;
+    shape?: IconButtonShape;
+    disabled?: boolean;
+    /**
+     * Style for the root, applied before the button's own `style`, so a prop adds to it instead of replacing it.
+     * A group uses it to drop the root's 48dp minimum, which would otherwise keep neighbouring containers apart.
+     */
+    style?: StyleProp<ViewStyle>;
+    /** Touch target outside the layout box. A `hitSlop` prop on the button replaces it. */
+    hitSlop?: Insets | number;
+  };
 };
 
 /**

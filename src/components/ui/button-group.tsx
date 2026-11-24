@@ -4,22 +4,17 @@
 /// Guidelines: https://m3.material.io/components/button-groups/guidelines
 /// Accessibility: https://m3.material.io/components/button-groups/accessibility
 
-import React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import React, { useCallback, useMemo } from 'react';
+import type { Insets, StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { type PerCornerShape, type ShapeCorner, type ShapeToken, Surface } from '@/components/custom/surface';
-import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
-
-// =============================================================================
-// Cross-component context: consumed by Button / IconButton to suppress corners
-// =============================================================================
-
-type ButtonGroupItemCtx = { suppressCornerAnimation: boolean };
-
-const [ButtonGroupItemProvider, useButtonGroupItem] =
-  createOptionalComponentContext<ButtonGroupItemCtx>('ButtonGroupItem');
+import type { ShapeCorner, ShapeToken } from '@/components/custom/surface';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { createScope, type ScopePosition } from '@/utilities/create-scope';
+import { Defaults } from '@/utilities/defaults';
+import { type Edges, EdgesAmbient } from '@/utilities/edges';
+import { SelectionAmbient } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -28,27 +23,74 @@ const [ButtonGroupItemProvider, useButtonGroupItem] =
 type ButtonGroupSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 type ButtonGroupVariant = 'standard' | 'connected';
 type ButtonGroupShape = 'rounded' | 'square';
-
 type ButtonGroupSelectionMode = 'single' | 'multi';
 
-type ButtonGroupProps = {
-  /** @default 'standard' */
+/**
+ * Group-managed selection. Absent, each button owns its own `toggle` state, or none. With a mode, the
+ * group owns the selection and every item is a toggle, so a button inside it needs no `toggle` prop.
+ */
+type ButtonGroupSelectionProps =
+
+    | {
+        selectionMode?: undefined;
+        required?: undefined;
+        value?: undefined;
+        defaultValue?: undefined;
+        onValueChange?: undefined;
+      }
+    | {
+        /** One item selected at a time. */
+        selectionMode: 'single';
+        /** Keep one item selected: pressing the selected item does nothing. @default false */
+        required?: boolean;
+        /** Controlled selected item, `null` for none. */
+        value?: string | null;
+        /** Initial selected item for uncontrolled usage. */
+        defaultValue?: string | null;
+        /** Called with the selected item, `null` when it was deselected. */
+        onValueChange?: (value: string | null) => void;
+      }
+    | {
+        /** Any number of items selected. */
+        selectionMode: 'multi';
+        /** Keep at least one item selected: pressing the last selected item does nothing. @default false */
+        required?: boolean;
+        /** Controlled selected items. */
+        value?: string[];
+        /** Initial selected items for uncontrolled usage. */
+        defaultValue?: string[];
+        /** Called with every selected item, in selection order. */
+        onValueChange?: (value: string[]) => void;
+      };
+
+type ButtonGroupProps = ButtonGroupSelectionProps & {
+  /**
+   * `'standard'` spaces its buttons by size. `'connected'` joins them 2dp apart and shapes the corners
+   * that touch.
+   * @default 'standard'
+   */
   variant?: ButtonGroupVariant;
-  /** @default 'medium' */
+  /**
+   * Size of every `Button` and `IconButton` inside, through `Defaults`. A prop on a button wins.
+   * @default 'medium'
+   */
   size?: ButtonGroupSize;
-  /** Shape for connected variant outer corners. Standard variant delegates shape to children. @default 'rounded' */
+  /**
+   * Shape of every button inside, through `Defaults`. In a connected group it is also the outer corner.
+   * @default 'rounded'
+   */
   shape?: ButtonGroupShape;
+  /** Disables every button inside, through `Defaults`. @default false */
   disabled?: boolean;
+  style?: StyleProp<ViewStyle>;
+  /** `ButtonGroupItem`s, each holding one `Button` or `IconButton`. */
+  children?: React.ReactNode;
+};
 
-  /** Enable group-managed selection. Connected variant only. */
-  selectionMode?: ButtonGroupSelectionMode;
-  /** Controlled selected index (single) or indices (multi). */
-  selectedIndex?: number | number[];
-  /** Default selected index/indices for uncontrolled usage. */
-  defaultSelectedIndex?: number | number[];
-  /** Called when selection changes. Receives index for single, indices array for multi. */
-  onSelectedIndexChange?: (value: number | number[]) => void;
-
+type ButtonGroupItemProps = {
+  /** Identifies the item in the group's selection. Unique within the group. */
+  value: string;
+  /** Style for the view that holds the button, for margins or a fixed width. */
   style?: StyleProp<ViewStyle>;
   children?: React.ReactNode;
 };
@@ -57,16 +99,7 @@ type ButtonGroupProps = {
 // M3 spec token tables
 // =============================================================================
 
-/** Container height per size (enforced by group for connected variant) */
-const HEIGHT: Record<ButtonGroupSize, number> = {
-  xsmall: 32,
-  small: 40,
-  medium: 56,
-  large: 96,
-  xlarge: 136,
-};
-
-/** Standard variant: gap between buttons */
+/** Standard variant: gap between buttons. */
 const STANDARD_GAP: Record<ButtonGroupSize, number> = {
   xsmall: 18,
   small: 12,
@@ -75,262 +108,258 @@ const STANDARD_GAP: Record<ButtonGroupSize, number> = {
   xlarge: 8,
 };
 
-/** Connected inner corner token at rest */
-function getConnectedInnerRestToken(size: ButtonGroupSize): ShapeToken {
-  if (size === 'large') return 'large';
-  if (size === 'xlarge') return 'largeIncreased';
-  return 'small';
-}
-
-/** Connected inner corner token when pressed */
-function getConnectedInnerPressedToken(size: ButtonGroupSize): ShapeToken {
-  if (size === 'large') return 'medium';
-  if (size === 'xlarge') return 'large';
-  return 'xsmall';
-}
-
-/** Outer corner value (rounded = height/2 pill, square = same as inner rest) */
-function getConnectedOuterCorner(size: ButtonGroupSize, shape: ButtonGroupShape): ShapeCorner {
-  return shape === 'rounded' ? HEIGHT[size] / 2 : getConnectedInnerRestToken(size);
-}
-
-/** Connected variant gap is always 2dp */
+/** Connected variant gap is always 2dp. */
 const CONNECTED_GAP = 2;
 
+/**
+ * An `IconButton` reaches its 48dp target at `xsmall` and `small` with a root box around a smaller
+ * container, which would keep neighbours 10 to 18dp apart. In a connected group the target comes from
+ * `hitSlop` instead, as it does for a `Button`, and only vertically, so it never covers a neighbour.
+ */
+const CONNECTED_ICON_BUTTON_HIT_SLOP: Partial<Record<ButtonGroupSize, Insets>> = {
+  xsmall: { top: 8, bottom: 8 },
+  small: { top: 4, bottom: 4 },
+};
+
+/** Connected inner corner at rest: `md.comp.button-group.connected` corner radius, 4 / 8 / 8 / 16 / 20dp. */
+const CONNECTED_INNER_REST: Record<ButtonGroupSize, ShapeToken> = {
+  xsmall: 'xsmall',
+  small: 'small',
+  medium: 'small',
+  large: 'large',
+  xlarge: 'largeIncreased',
+};
+
+/** Connected inner corner while pressed. */
+const CONNECTED_INNER_PRESS: Record<ButtonGroupSize, ShapeToken> = {
+  xsmall: 'xsmall',
+  small: 'xsmall',
+  medium: 'xsmall',
+  large: 'medium',
+  xlarge: 'large',
+};
+
 // =============================================================================
-// Internal context for cross-item animation coordination
+// Group state
 // =============================================================================
 
-type ButtonGroupContextValue = {
+/** What an item reads about the group's selection. */
+type GroupSelection = {
+  selected: readonly string[];
+  select: (value: string, selected: boolean) => void;
+};
+
+/** What the scope hands every item. */
+type GroupShared = {
   variant: ButtonGroupVariant;
   size: ButtonGroupSize;
   shape: ButtonGroupShape;
-  disabled: boolean;
-  count: number;
-  /** Group-managed selection. null = no group selection (children manage their own). */
-  selection: {
-    mode: ButtonGroupSelectionMode;
-    indices: number[];
-    toggle: (index: number) => void;
-  } | null;
+  /** `null` when the group does not manage selection. */
+  selection: GroupSelection | null;
 };
-const [ButtonGroupProvider, useButtonGroupContext] = createComponentContext<ButtonGroupContextValue>('ButtonGroup');
+
+const [GroupScope, useGroupItem] = createScope<GroupShared>('ButtonGroup');
 
 // =============================================================================
-// Position helper
+// Helpers
 // =============================================================================
 
-type ItemPosition = 'only' | 'first' | 'middle' | 'last';
+function toList(value: string | readonly string[] | null): readonly string[] {
+  if (value === null) return [];
+  return typeof value === 'string' ? [value] : value;
+}
 
-function getPosition(index: number, count: number): ItemPosition {
-  if (count === 1) return 'only';
-  if (index === 0) return 'first';
-  if (index === count - 1) return 'last';
-  return 'middle';
+/**
+ * The selection after item `value` became `selected`. Returns `prev` itself when nothing changes, so a
+ * controlled group sees no change to report.
+ */
+function nextSelection(
+  prev: readonly string[],
+  value: string,
+  selected: boolean,
+  mode: ButtonGroupSelectionMode,
+  required: boolean,
+): readonly string[] {
+  const isSelected = prev.includes(value);
+  if (mode === 'multi') {
+    if (selected) return isSelected ? prev : [...prev, value];
+    if (!isSelected) return prev;
+    const rest = prev.filter((other) => other !== value);
+    return required && rest.length === 0 ? prev : rest;
+  }
+  if (selected) return prev.length === 1 && isSelected ? prev : [value];
+  return required || !isSelected ? prev : prev.filter((other) => other !== value);
+}
+
+/**
+ * Corners of one item in a connected group. Pure, so the caller can memoize it.
+ *
+ * Inner corners are the group's own per size: small at rest, smaller while pressed, and a pill while
+ * selected. The outer corners are a pill in a rounded group and the inner rest corner in a square one,
+ * in every state, so only the seams morph on press. An item alone has no seam and takes the outer corner
+ * everywhere.
+ */
+function connectedEdges(position: ScopePosition, size: ButtonGroupSize, shape: ButtonGroupShape): Edges {
+  const innerRest = CONNECTED_INNER_REST[size];
+  const outer: ShapeCorner = shape === 'rounded' ? 'full' : innerRest;
+  return {
+    seam: {
+      start: position === 'middle' || position === 'last',
+      end: position === 'first' || position === 'middle',
+    },
+    inner: { rest: innerRest, selected: 'full', press: CONNECTED_INNER_PRESS[size] },
+    outer: { rest: outer, selected: outer, press: outer },
+  };
+}
+
+/** Selection state of the group, or `null` when it manages none. */
+function useGroupSelection(props: ButtonGroupSelectionProps): GroupSelection | null {
+  const mode = props.selectionMode;
+  const required = props.required ?? false;
+  const { value, defaultValue } = props;
+
+  const controlled = useMemo(() => (value === undefined ? undefined : toList(value)), [value]);
+  const [selected, setSelected] = useControllableState<readonly string[]>({
+    value: controlled,
+    defaultValue: defaultValue === undefined ? [] : toList(defaultValue),
+    onChange: (next) => {
+      if (props.selectionMode === 'single') props.onValueChange?.(next[0] ?? null);
+      else if (props.selectionMode === 'multi') props.onValueChange?.([...next]);
+    },
+  });
+
+  const select = useCallback(
+    (item: string, isSelected: boolean) => {
+      if (mode === undefined) return;
+      setSelected((prev) => nextSelection(prev, item, isSelected, mode, required));
+    },
+    [mode, required, setSelected],
+  );
+
+  return useMemo(() => (mode === undefined ? null : { selected, select }), [mode, selected, select]);
 }
 
 // =============================================================================
 // ButtonGroup (root container)
 // =============================================================================
 
+/**
+ * M3 Button Group — buttons that sit together and share corners, spacing and, optionally, selection.
+ *
+ * The group never reads its children. It sets what the buttons aim at through ambients, and each item
+ * says where it sits through a scope, so a `Button` or `IconButton` inside knows nothing of the group.
+ *
+ * ```
+ * ButtonGroup                       ← size, shape, disabled as `Defaults`; selection state
+ *   └─ ButtonGroupScope             ← items register, so each knows its position
+ *       └─ View (toolbar)
+ *           └─ ButtonGroupItem      ← `Edges` for its corners, `Selection` for its state
+ *               └─ Button          ← unchanged: reads both ambients
+ * ```
+ *
+ * ## Variants
+ *
+ * `connected` joins the buttons 2dp apart. A press only changes the pressed button's corners, which
+ * `Surface` animates. `standard` spaces buttons by size.
+ *
+ * ## Selection
+ *
+ * Set `selectionMode` and the group owns which items are selected, by `value`. Every item becomes a
+ * toggle without a `toggle` prop. Use `required` for a pattern where one item must stay selected.
+ *
+ * @example
+ * ```tsx
+ * <ButtonGroup variant="connected" selectionMode="single" value={view} onValueChange={setView}>
+ *   <ButtonGroupItem value="day"><Button variant="outlined"><ButtonLabel>Day</ButtonLabel></Button></ButtonGroupItem>
+ *   <ButtonGroupItem value="week"><Button variant="outlined"><ButtonLabel>Week</ButtonLabel></Button></ButtonGroupItem>
+ * </ButtonGroup>
+ * ```
+ */
 function ButtonGroup({
   variant = 'standard',
   size = 'medium',
   shape = 'rounded',
   disabled = false,
-  selectionMode,
-  selectedIndex: selectedIndexProp,
-  defaultSelectedIndex,
-  onSelectedIndexChange,
   style,
   children,
+  ...selectionProps
 }: ButtonGroupProps) {
-  const validChildren = React.Children.toArray(children).filter(React.isValidElement);
-  const count = validChildren.length;
+  const selection = useGroupSelection(selectionProps);
 
-  // --- Group-managed selection ---
-  const normalizeIndices = (v: number | number[] | undefined): number[] => {
-    if (v === undefined) return [];
-    return Array.isArray(v) ? v : [v];
-  };
-
-  const [internalIndices, setInternalIndices] = React.useState<number[]>(() =>
-    normalizeIndices(selectedIndexProp ?? defaultSelectedIndex));
-
-  const isControlled = selectedIndexProp !== undefined;
-  const activeIndices = isControlled ? normalizeIndices(selectedIndexProp) : internalIndices;
-
-  const toggle = React.useCallback((index: number) => {
-    let next: number[];
-    if (selectionMode === 'multi') {
-      next = activeIndices.includes(index) ? activeIndices.filter((i) => i !== index) : [...activeIndices, index];
-    } else {
-      // single: select the new one (or deselect if same)
-      next = activeIndices.includes(index) ? [] : [index];
-    }
-    if (!isControlled) setInternalIndices(next);
-    if (onSelectedIndexChange) {
-      onSelectedIndexChange(selectionMode === 'multi' ? next : (next[0] ?? -1));
-    }
-  }, [selectionMode, activeIndices, isControlled, onSelectedIndexChange]);
-
-  const selection = selectionMode ? { mode: selectionMode, indices: activeIndices, toggle } : null;
-
-  const ctx = React.useMemo<ButtonGroupContextValue>(
-    () => ({ variant, size, shape, disabled, count, selection }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [variant, size, shape, disabled, count, selection?.mode, activeIndices, toggle],
-  );
-
+  // `undefined` leaves a parent `Defaults` alone; `false` would override its `disabled`.
+  const defaults = useMemo(() => {
+    const entry = { size, shape, disabled: disabled ? true : undefined };
+    if (variant === 'standard') return { button: entry, iconButton: entry };
+    // Connected: the icon button's root drops its 48dp minimum and stretches its container to the item.
+    const iconButton = {
+      ...entry,
+      style: groupStyles.connectedIconButton,
+      hitSlop: CONNECTED_ICON_BUTTON_HIT_SLOP[size],
+    };
+    return { button: entry, iconButton };
+  }, [variant, size, shape, disabled]);
+  const shared = useMemo<GroupShared>(() => ({ variant, size, shape, selection }), [variant, size, shape, selection]);
   const gap = variant === 'connected' ? CONNECTED_GAP : STANDARD_GAP[size];
 
   return (
-    <ButtonGroupProvider value={ctx}>
-      <View
-        style={[groupStyles.root, { gap }, variant === 'standard' && groupStyles.standardRoot, style]}
-        accessibilityRole="toolbar"
-      >
-        {validChildren.map((child, index) => {
-          const position = getPosition(index, count);
-          if (variant === 'connected') {
-            return (
-              <ConnectedItem key={index} index={index} position={position} child={child as React.ReactElement<any>} />
-            );
-          }
-          return <StandardItem key={index} index={index} child={child as React.ReactElement<any>} />;
-        })}
-      </View>
-    </ButtonGroupProvider>
+    <GroupScope shared={shared}>
+      <Defaults value={defaults}>
+        <View
+          style={[
+            groupStyles.root,
+            variant === 'connected' ? groupStyles.connectedRoot : groupStyles.standardRoot,
+            { gap },
+            style,
+          ]}
+          accessibilityRole="toolbar"
+        >
+          {children}
+        </View>
+      </Defaults>
+    </GroupScope>
   );
 }
 
 // =============================================================================
-// ConnectedItem — clipping wrapper with animated asymmetric corner radii
+// ButtonGroupItem
 // =============================================================================
 
-function ConnectedItem({
-  index,
-  position,
-  child,
-}: {
-  index: number;
-  position: ItemPosition;
-  child: React.ReactElement<any>;
-}) {
-  const ctx = useButtonGroupContext();
-  const { size, shape, disabled: groupDisabled, selection } = ctx;
+/**
+ * One slot of a {@link ButtonGroup}. Wrap a single `Button` or `IconButton` in it.
+ *
+ * It registers with the group, so it knows whether it is first, middle, last or alone, and provides the
+ * corners that follow (`Edges`) and, when the group manages selection, the item's state (`Selection`).
+ * Both are reset first, so a group nested in a button never inherits its parent's.
+ *
+ * The button mounts only once the item has registered. Until then the position is `only`, and a button
+ * that started with all-pill corners would spring to the real ones as the group appears.
+ */
+function ButtonGroupItem({ value, style, children }: ButtonGroupItemProps) {
+  const { position, registered, onLayout, shared } = useGroupItem();
+  const { variant, size, shape, selection } = shared;
 
-  // If group manages selection, derive from context; otherwise read from child props
-  const isSelected = selection ? selection.indices.includes(index) : !!child.props.selected;
-  const isDisabled = groupDisabled || !!child.props.disabled;
-
-  const suppressCtx = React.useMemo<ButtonGroupItemCtx>(() => ({ suppressCornerAnimation: true }), []);
-
-  // Detect outlined variant for border treatment on the wrapper
-  const childVariant: string = child.props.variant ?? 'filled';
-  const isOutlined = childVariant === 'outlined';
-  const borderWidth = isOutlined ? (size === 'xlarge' ? 3 : size === 'large' ? 2 : 1) : 0;
-
-  // --- Shape computation ---
-  const outerCorner = getConnectedOuterCorner(size, shape);
-
-  // Rest shape: selected = pill corners, unselected = inner rest token
-  const restInnerCorner: ShapeCorner = isSelected ? HEIGHT[size] / 2 : getConnectedInnerRestToken(size);
-  const pressedInnerCorner: ShapeCorner = getConnectedInnerPressedToken(size);
-
-  // Build per-corner shapes respecting position (outer corners on edges)
-  function buildShape(inner: ShapeCorner): PerCornerShape {
-    let tl: ShapeCorner = inner;
-    let tr: ShapeCorner = inner;
-    let bl: ShapeCorner = inner;
-    let br: ShapeCorner = inner;
-    if (position === 'first' || position === 'only') {
-      tl = outerCorner;
-      bl = outerCorner;
-    }
-    if (position === 'last' || position === 'only') {
-      tr = outerCorner;
-      br = outerCorner;
-    }
-    return { topStart: tl, topEnd: tr, bottomStart: bl, bottomEnd: br };
-  }
-
-  const restShape = buildShape(restInnerCorner);
-  const pressShape = buildShape(pressedInnerCorner);
-
-  // --- Press handlers (forward to child) ---
-  const handlePressIn = React.useCallback(() => {
-    if (isDisabled) return;
-    child.props.onPressIn?.();
-  }, [isDisabled, child.props]);
-
-  const handlePressOut = React.useCallback(() => {
-    if (isDisabled) return;
-    child.props.onPressOut?.();
-  }, [isDisabled, child.props]);
-
-  // When group manages selection, intercept onPress to toggle via context
-  const handlePress = React.useCallback(() => {
-    if (isDisabled) return;
-    if (selection) {
-      selection.toggle(index);
-    }
-    child.props.onPress?.();
-  }, [isDisabled, selection, index, child.props]);
-
-  // Build the props to clone onto the child
-  const cloneProps: Record<string, any> = {
-    size: child.props.size ?? size,
-    disabled: isDisabled,
-    onPressIn: handlePressIn,
-    onPressOut: handlePressOut,
-    style: [child.props.style, groupStyles.connectedChildRoot],
-    containerStyle: [child.props.containerStyle, groupStyles.connectedChildContainer],
-  };
-
-  // When group manages selection, pass selected and intercept press
-  if (selection) {
-    cloneProps.toggle = true;
-    cloneProps.selected = isSelected;
-    cloneProps.onPress = handlePress;
-    // Prevent child from running its own toggle logic by not passing onSelectedChange
-    cloneProps.onSelectedChange = undefined;
-  }
-
-  return (
-    <Surface
-      shape={restShape}
-      interactions={{ shapes: { press: pressShape } }}
-      style={[
-        groupStyles.connectedClip,
-        { height: HEIGHT[size] },
-        isOutlined && [groupStyles.connectedOutlinedBorder, { borderWidth }],
-      ]}
-    >
-      <ButtonGroupItemProvider value={suppressCtx}>
-        {React.cloneElement(child, cloneProps as any)}
-      </ButtonGroupItemProvider>
-    </Surface>
+  const edges = useMemo<Edges>(
+    () => (variant === 'connected' ? connectedEdges(position, size, shape) : {}),
+    [variant, position, size, shape],
   );
-}
 
-// =============================================================================
-// StandardItem — width-animated wrapper for standard variant
-// =============================================================================
-
-function StandardItem({ child }: { index: number; child: React.ReactElement<any> }) {
-  const ctx = useButtonGroupContext();
-  const { size, shape, disabled: groupDisabled } = ctx ?? {};
-
-  const isDisabled = groupDisabled || !!child.props.disabled;
+  const isSelected = selection?.selected.includes(value);
+  const select = selection?.select;
+  const selectionValue = useMemo(
+    () =>
+      isSelected === undefined || select === undefined
+        ? {}
+        : { selected: isSelected, onSelectedChange: (next: boolean) => select(value, next) },
+    [isSelected, select, value],
+  );
 
   return (
-    <View>
-      {React.cloneElement(child, {
-        size: child.props.size ?? size,
-        shape: child.props.shape ?? shape,
-        disabled: isDisabled,
-      } as any)}
+    <View onLayout={onLayout} style={[variant === 'connected' && groupStyles.connectedItem, style]}>
+      <EdgesAmbient reset value={edges}>
+        <SelectionAmbient reset value={selectionValue}>
+          {registered ? children : null}
+        </SelectionAmbient>
+      </EdgesAmbient>
     </View>
   );
 }
@@ -339,49 +368,42 @@ function StandardItem({ child }: { index: number; child: React.ReactElement<any>
 // Styles
 // =============================================================================
 
-const groupStyles = StyleSheet.create((theme) => ({
+const groupStyles = StyleSheet.create({
   root: {
     flexDirection: 'row',
+  },
+  // No alignSelf, like Button: the parent decides placement, so a centered parent centers the group.
+  standardRoot: {
     alignItems: 'center',
   },
-  standardRoot: {
-    alignSelf: 'flex-start',
+  // A connected group spans its container, and every item grows to share the width.
+  connectedRoot: {
+    alignItems: 'stretch',
   },
-
-  // -- Connected item wrapper --
-  connectedClip: {
+  connectedItem: {
     flex: 1,
-    overflow: 'hidden',
   },
-  connectedOutlinedBorder: {
-    borderColor: theme.scheme.outlineVariant,
+  // Set as an `IconButton` default in a connected group: no minimum box, and the container fills it.
+  connectedIconButton: {
+    minWidth: 0,
+    minHeight: 0,
+    alignItems: 'stretch',
   },
-  /** Applied to child root (Pressable) to fill the connected wrapper */
-  connectedChildRoot: {
-    flex: 1,
-    width: '100%' as any,
-    height: '100%',
-    borderRadius: 0,
-  },
-  /** Applied to child container (Animated.View) to fill and neutralize its own shape/border */
-  connectedChildContainer: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 0,
-    borderWidth: 0,
-  },
-
-  // -- Standard item wrapper --
-  standardItemWrapper: {
-    overflow: 'hidden',
-  },
-}));
+});
 
 // =============================================================================
 // Exports
 // =============================================================================
 
 ButtonGroup.displayName = 'ButtonGroup';
+ButtonGroupItem.displayName = 'ButtonGroupItem';
 
-export type { ButtonGroupProps, ButtonGroupSelectionMode, ButtonGroupShape, ButtonGroupSize, ButtonGroupVariant };
-export { ButtonGroup, useButtonGroupItem };
+export type {
+  ButtonGroupItemProps,
+  ButtonGroupProps,
+  ButtonGroupSelectionMode,
+  ButtonGroupShape,
+  ButtonGroupSize,
+  ButtonGroupVariant,
+};
+export { ButtonGroup, ButtonGroupItem };

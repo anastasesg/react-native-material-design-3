@@ -2,7 +2,7 @@
 
 > Context that configures the components below it, so a container never needs to know its children and a child never needs to know its host.
 
-Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts)
+Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts)
 
 ---
 
@@ -69,22 +69,25 @@ Subtree defaults keyed by component, then by field. The first button is large. T
 
 `Defaults` is consumer-facing as well as library-facing: a consumer sets defaults for a subtree, and a host sets the defaults for the components it embeds. Components never reset it, because subtree-wide is the point. A `Defaults` set by a dialog also reaches a button inside a card inside that dialog.
 
-Only `button` is registered, with `size`, `variant` and `shape`. A component's key is added when its first consumer is migrated. The registry imports component types with `import type`, so it creates no runtime cycle.
+`button` and `iconButton` are registered, each with `size`, `variant`, `shape` and `disabled`. `iconButton` also takes `style` and `hitSlop`, which a group uses to drop the icon button's 48dp root box and give the touch target back as a `hitSlop`. A `Defaults` style does not follow the prop-wins rule: the component applies it before its own `style`, so a consumer's margin adds to it instead of replacing it. `hitSlop` is a value, so a prop replaces it. A component's key is added when its first consumer is migrated. The registry imports component types with `import type`, so it creates no runtime cycle.
 
 ---
 
 ## Edges
 
-Describes which sides of a component touch a sibling and what the corner is there.
+Describes which sides of a component touch a sibling and what the corners are, per state.
 
 ```ts
+type SeamState = 'rest' | 'selected' | 'press' | 'hover' | 'focus';
+
 type Edges = {
   seam?: { start?: boolean; end?: boolean };
-  inner?: Partial<Record<'rest' | 'press' | 'hover' | 'focus', ShapeCorner>>;
+  inner?: Partial<Record<SeamState, ShapeCorner>>;
+  outer?: Partial<Record<SeamState, ShapeCorner>>;
 };
 ```
 
-Sides are logical, so RTL works with no component knowing the direction. `inner` is the corner on a seam side per state, each a shape token or a number. A state left out keeps the component's own corner.
+Sides are logical, so RTL works with no component knowing the direction. `inner` is the corner on a seam side per state, and `outer` is the corner on the sides that touch nothing, each a shape token or a number. A state left out keeps the component's own corner. `rest` is the shape with no interaction and no selection. `selected` is the rest shape of a toggle in its selected state, which a toggle does not fall back to `rest` for, because its own selected shape differs (a selected rounded button inverts to square). `outer` applies even when there is no seam, so a group of one can still set its outside.
 
 ```tsx
 // A container the library never shipped, built from the public pieces.
@@ -96,9 +99,9 @@ function PillPair({ children }: { children: ReactNode }) {
 
 ### Pure helpers
 
-`applySeam(shape, edges, state)` replaces the corners on the seam sides with the inner corner for `state`. With no seam, or no inner corner for that state, it returns `shape` itself, so a standalone component keeps its object identity.
+`applySeam(shape, edges, state)` replaces the corners the group sets for `state`: the seam sides take `inner`, and the other sides take `outer`. When the group sets no corner for that state it returns `shape` itself, so a standalone component keeps its object identity.
 
-`seamInteractions(rest, press, edges)` builds the `Surface` interaction shapes: `press` is the component's press shape with the seam applied, and `hover` and `focus` exist only when `edges.inner` names them, morphing from `rest`. With no seam the result is `{ press }`, which is what a standalone component passes.
+`seamInteractions(rest, press, edges, state?)` builds the `Surface` interaction shapes: `press` is the component's press shape with the group's corners applied, and `hover` and `focus` exist only when `edges.inner` or `edges.outer` names them. They start from the rest shape the component shows, which is `rest` with the group's corners for `state` applied (`'selected'` for a selected toggle, `'rest'` by default), so a corner the group set at rest and left out of `hover` stays put instead of morphing back to the component's own. With no corners set the result is `{ press }`, which is what a standalone component passes.
 
 Memoize the result of both. `Surface` keys its shape effects on the identity of `shape` and of each `interactions.shapes` entry, so a fresh object on every render restarts them.
 
@@ -112,14 +115,47 @@ A component that reads `Edges` also resets it for its children:
 </EdgesAmbient>
 ```
 
-A button's seam is not its label's, and a button nested inside another component must stand alone. `Button` does this.
+A button's seam is not its label's, and a button nested inside another component must stand alone. `Button` and `IconButton` do this.
 
 ---
 
-## How Button uses them
+## Selection
 
-`Button` resolves `size`, `shape` and `variant` as prop, then `Defaults`, then its built-in default. Its rest shape is the size, shape and selection token passed through `applySeam(…, 'rest')`, and its interaction shapes come from `seamInteractions`. A button with no `Edges` above it behaves exactly as it did before. An explicit `restShape` or `interactionShapes` is used as given and ignores `Edges`.
+```tsx
+import { SelectionAmbient } from '@/utilities/selection';
 
-See [Button](../components/button.md#ambients).
+<SelectionAmbient value={{ selected, onSelectedChange: setSelected }}>
+  <Button>…</Button>
+</SelectionAmbient>;
+```
 
-<!-- docs-sync: 7fd2f79011bc -->
+What a group tells the toggle below it. Setting `selected` to `true` or `false` makes the component below a toggle in that state, so a button inside a group needs no `toggle` prop of its own, and the provider owns the state. `onSelectedChange` is called with the next state when the component is pressed.
+
+```ts
+type Selection = {
+  selected?: boolean;
+  onSelectedChange?: (selected: boolean) => void;
+};
+```
+
+A component reads it with `useToggleState`, which resolves `toggle` and `selected` as prop, then ambient, then default. It wraps `useControllableState`, so a toggle with no `Selection` above it behaves exactly as before. An explicit `toggle={false}` keeps a button from toggling inside a group. Both handlers run on a change, the component's own first, so a consumer can listen to one button inside a group. A component that cannot toggle, such as a text button, passes `supported: false`, and the hook reports the request so the component can warn.
+
+A component that reads `Selection` also resets it for its children, the same as `Edges`:
+
+```tsx
+<SelectionAmbient reset value={{}}>
+  {children}
+</SelectionAmbient>
+```
+
+`Selection` is the item half of a selection group. A group owns the value and the mode, and each of its items provides this ambient to the component it wraps. [`ButtonGroup`](../components/button-group.md) is the first group built this way.
+
+---
+
+## How Button and IconButton use them
+
+`Button` and `IconButton` resolve `size`, `shape`, `variant` and `disabled` as prop, then `Defaults`, then their built-in default. Their toggle state comes from `useToggleState`. Their rest shape is the size, shape and selection token passed through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and their interaction shapes come from `seamInteractions`. A button with no `Edges` and no `Selection` above it behaves exactly as it did before. An explicit `restShape` or `interactionShapes` on a `Button` is used as given and ignores `Edges`.
+
+See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
+
+<!-- docs-sync: 08b9997f33c8 -->

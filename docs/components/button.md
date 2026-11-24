@@ -55,8 +55,8 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 | `size`              | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'`    | `'small'`   | Size tier — controls padding, gap, typography, corner radii            |
 | `shape`             | `'rounded' \| 'square'`                                     | `'rounded'` | Shape style — pill or size-dependent corner radius                     |
 | `disabled`          | `boolean`                                                   | `false`     | Disables press events, dims content, removes elevation                 |
-| `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Ignored on `'text'` variant (dev warning) |
-| `selected`          | `boolean`                                                   | —           | Controlled selected state (only when `toggle={true}`)                  |
+| `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Ignored on `'text'` variant (dev warning). A `Selection` ambient turns it on |
+| `selected`          | `boolean`                                                   | —           | Controlled selected state (only when the button is a toggle)           |
 | `defaultSelected`   | `boolean`                                                   | `false`     | Initial selected state for uncontrolled toggle                         |
 | `onSelectedChange`  | `(selected: boolean) => void`                               | —           | Called when toggle state changes                                       |
 | `restShape`         | `ShapeSpec`                                                 | auto        | Override the rest (unpressed) shape: a shape token or a per-corner object |
@@ -67,7 +67,7 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 | `accessibilityHint` | `string`                                                    | —           | Additional context for screen readers                                  |
 | `onPress`           | `(e: TapEvent) => void`                                     | —           | Press callback                                                         |
 
-`variant`, `size` and `shape` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by an `Edges` ambient when the button sits beside a sibling.
+`variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#selection) ambient. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by an `Edges` ambient when the button sits beside a sibling.
 
 `ButtonProps` extends `Omit<PressableProps, 'disabled' | 'style'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `Button` sets `speed="fast"` before spreading, so a consumer `speed` overrides it. The `elevation` default is level 1 for `elevated` and 0 otherwise, and a disabled `elevated` button defaults to 0.
 
@@ -140,7 +140,7 @@ When `toggle` is active and selection is `'selected'`, the shape **inverts**: ro
 
 ## Toggle Mode
 
-Toggle mode turns the button into a binary selection control. Enable with `toggle={true}`. It is not supported on the `text` variant: a `__DEV__` warning fires and toggle is ignored, so selection stays `'none'`.
+Toggle mode turns the button into a binary selection control. Enable with `toggle={true}`, or let a [`Selection`](#selection) ambient above the button do it. It is not supported on the `text` variant: a `__DEV__` warning fires and toggle is ignored, so selection stays `'none'`.
 
 ### Controlled vs Uncontrolled
 
@@ -190,9 +190,10 @@ Pressable                       ← gesture handling, interaction progress conte
   └─ Surface                    ← animated corner radii (shape morphing), elevation shadow, focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
       └─ EdgesAmbient (reset)    ← clears the seam so it never reaches the content
-          └─ ButtonProvider      ← Button context (size, shape, variant, selection, disabled)
-              ├─ ButtonIcon      ← auto-sized icon
-              └─ ButtonLabel     ← auto-typed text label
+          └─ SelectionAmbient (reset) ← clears the selection for the same reason
+              └─ ButtonProvider  ← Button context (size, shape, variant, selection, disabled)
+                  ├─ ButtonIcon  ← auto-sized icon
+                  └─ ButtonLabel ← auto-typed text label
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
@@ -264,11 +265,11 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 
 ## Ambients
 
-`Button` reads two [ambients](../building-blocks/ambients.md). With neither above it, a button behaves exactly as described elsewhere in this document.
+`Button` reads three [ambients](../building-blocks/ambients.md). With none above it, a button behaves exactly as described elsewhere in this document.
 
 ### Defaults
 
-`size`, `shape` and `variant` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default:
+`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default:
 
 ```tsx
 import { Defaults } from '@/utilities/defaults';
@@ -283,11 +284,15 @@ The DEV warnings and the context passed to `ButtonIcon` and `ButtonLabel` use th
 
 ### Edges
 
-When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state. The rest shape is the token from `getRestShapeToken` through `applySeam(…, 'rest')`, and the interaction shapes come from `seamInteractions`, whose `hover` and `focus` targets morph from the shape before the seam. A container that wraps a button in `EdgesAmbient` therefore controls how its corners meet the neighbour without `Button` knowing the container.
+When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the interaction shapes come from `seamInteractions`, whose `hover` and `focus` targets morph from the shape before the seam. A container that wraps a button in `EdgesAmbient` therefore controls how its corners meet the neighbour without `Button` knowing the container.
+
+### Selection
+
+When a `Selection` ambient sets `selected`, the button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, then the default, and both `onSelectedChange` handlers run on a press, the button's own first. The text variant still cannot toggle: the dev warning fires and the request is ignored. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `IconButton`.
 
 ### Reset for children
 
-`Button` wraps its children in `<EdgesAmbient reset value={{}}>`, so a seam applies to the button's own container and never to a button or icon button nested inside it. It does not reset `Defaults`.
+`Button` wraps its children in `<EdgesAmbient reset value={{}}>` and `<SelectionAmbient reset value={{}}>`, so a seam or a selection applies to the button's own container and never to a button or icon button nested inside it. It does not reset `Defaults`.
 
 ---
 
@@ -357,7 +362,7 @@ In `__DEV__` mode, warnings fire for:
 - More than one `ButtonIcon` in the same button
 - `ButtonIcon` placed after `ButtonLabel` (should be leading)
 - Using `toggle` with `text` variant (not supported per M3 spec)
-- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}`
+- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
 
 ---
 
@@ -479,4 +484,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: 397361fec682 -->
+<!-- docs-sync: 1a721687ea76 -->
