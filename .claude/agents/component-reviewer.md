@@ -24,7 +24,7 @@ You review one component file (or one diff of it) for how it is built, not wheth
 ## Task
 
 1. Run `bash scripts/check-components.sh --list` and note the lines for the source file. Its output is in `logs/tooling/conformance.tsv`.
-2. Read `.claude/rules/components.md`, `.claude/rules/motion.md`, `.claude/rules/unistyles.md` and `src/components/ui/button.tsx`.
+2. Read `.claude/rules/components.md`, `.claude/rules/motion.md`, `.claude/rules/unistyles.md`, `src/components/ui/button.tsx`, `docs/building-blocks/ambients.md` and `docs/building-blocks/scope.md`.
 3. Read the sections of `docs/stack-playbook.md` that match the animation patterns in the file (press feedback, shape morph, group choreography, presence and exit, selection indicator, expand and collapse, stagger, gesture-driven motion), and "Shared building blocks".
 4. Read the source file in full, and the building blocks and hooks it imports.
 5. Check for each of these and report only what you find:
@@ -35,6 +35,7 @@ You review one component file (or one diff of it) for how it is built, not wheth
    - Springs written by hand or without `mass`, `runOnJS` instead of `scheduleOnRN`, `Gesture.*` builders mixed with hook gestures, gesture callbacks in `useCallback` without `'worklet'`.
    - Unistyles and Reanimated setting the same property on the same view, or a unistyle spread into `useAnimatedStyle`.
    - Unused stack features the component would benefit from, when the playbook names one for its pattern.
+   - Composition (the "Composition" section of the component standard): a runtime `use*` hook imported from another `ui/` component, or a context that exists for one host and child pair; restyle props such as `variant` or `size` repeated at two or more call sites of an embedded component where one `Defaults` provider fits; a component that provides `Edges` or `Selection` to its content without resetting them for its own children; `applySeam`, `seamInteractions` or `Edges` output passed to `Surface` without `useMemo`; `Defaults` set from a leaf component instead of a host; `Children.*` or `cloneElement` used for position, index or count where a scope item fits; an ambient value resolved without `firstDefined`, so an explicit prop might not win.
 6. For each finding, cite the line, say what the code does, what the standard or playbook says, and the fix. Do not report style preferences the standard does not state. If nothing is wrong in a category, say so in one line.
 
 ## Output

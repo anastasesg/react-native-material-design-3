@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks every file under src/ against the component standard in .claude/rules/components.md.
-# Violations per file: cloneElement, forwardRef, any (all of src); child-type, content-prop, no-spec-header (src/components only); barrel.
+# Violations per file: cloneElement, forwardRef, any (all of src); child-type, content-prop (src/components only); no-spec-header, cross-hook (src/components/ui only); barrel.
 # Files listed in scripts/legacy-components.txt may violate; every other file must be clean.
 # A legacy file that is clean (or gone) is reported as stale so the list only shrinks.
 # Writes logs/tooling/conformance.tsv and prints one summary line.
@@ -38,6 +38,20 @@ count_child_type() {
   ' "$1"
 }
 
+# Import statements (multi-line included) that pull a runtime `use*` hook from another file under src/components/ui/.
+# `import type { ... }` and `type useX` specifiers are not runtime imports. Pair-specific hooks multiply as hosts times children; share through an ambient or a scope instead.
+count_cross_hook() {
+  perl -0777 -ne '
+    my $n = 0;
+    while (/^import\s+(?!type\b)\{([^}]*)\}\s+from\s+\x27(?:[@]\/components\/ui\/|\.\/)[^\x27]*\x27/mg) {
+      my $specs = $1;
+      $specs =~ s/\btype\s+\w+(?:\s+as\s+\w+)?//g;
+      $n++ if $specs =~ /\buse[A-Z]\w*/;
+    }
+    print $n;
+  ' "$1"
+}
+
 # Files exempt from the spec-header rule: not an M3 component page.
 no_header_ok='src/components/ui/icon.tsx'
 
@@ -55,6 +69,7 @@ violations_for() {
   [ "$((content + nodes))" -gt 0 ] && v+=(content-prop)
   case "$f" in
     "$root/src/components/ui/"*)
+      [ "$(count_cross_hook "$f")" -gt 0 ] && v+=(cross-hook)
       [ "${f#"$root"/}" = "$no_header_ok" ] || head -5 "$f" | rg -q '^/// Material Design ' || v+=(no-spec-header)
       ;;
   esac

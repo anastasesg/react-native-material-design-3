@@ -19,7 +19,18 @@ The consumer assembles a component from sub-components. The parent owns state an
 - No child-type scanning in render. A parent must not walk `children` with `child.type === X` to find slots, count children or move them. Each sub-component renders itself where the consumer put it. Scanning `children` inside an `if (__DEV__)` block to warn about bad composition is allowed (`childGuard`, `warnUnexpectedChild`).
 - A component whose layout needs a slot (a trailing area, an anchor) exposes a sub-component for that slot rather than splitting its children.
 
-`scripts/check-components.sh` enforces these. ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`.
+`scripts/check-components.sh` enforces these, and also flags a file under `src/components/ui/` that imports a runtime `use*` hook from another `ui/` file (`cross-hook`). ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`.
+
+## Composition
+
+A component never knows its host, and a host never knows its children. Read `docs/building-blocks/ambients.md` and `scope.md` before writing a component that embeds other components, sits next to siblings, or hosts them.
+
+- No import of another `ui/` component's `use*` hook, and no context that exists for one host and child pair. Share through an ambient (`Defaults`, `Edges`, `Selection`) or a scope.
+- A host that restyles the components it embeds sets one `Defaults` provider around the subtree instead of repeating `variant` or `size` at each call site. A call site's explicit prop still wins.
+- Resolve a value with `firstDefined(prop, ambient, default)`: a prop beats an ambient, and an ambient beats the component default.
+- Corners of adjacent items go through `Edges` into `Surface`'s `shape` and `interactions`, never hand-rolled. Memoize the `applySeam` and `seamInteractions` output, because `Surface` keys its effects on object identity.
+- A component resets `Edges` and `Selection` for its own children, so its seam never leaks into its content.
+- Position, index and count of an item come from a scope item, never from `Children.*` or `cloneElement`.
 
 ## Layers
 
