@@ -20,6 +20,7 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { getDisplayName } from '@/utilities/children';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 
 // =============================================================================
 // Types
@@ -85,6 +86,16 @@ const ICON_SIZE = 24;
 const FULL_SCREEN_MAX_WIDTH = 560;
 const FULL_SCREEN_HEADER_HEIGHT = 56;
 const SCRIM_OPACITY = 0.32;
+
+// Actions are text buttons. Set on the action row and the full-screen header, where the library places its own
+// buttons, not on the root, so a consumer's buttons in the content keep their own look. A prop on a button
+// still wins. Module-level constants, so nothing is allocated per render.
+const ACTIONS_DEFAULTS: Partial<ComponentDefaults> = { button: { variant: 'text' } };
+// The full-screen header also holds the close button, which M3 draws as a standard icon button.
+const FULL_SCREEN_HEADER_DEFAULTS: Partial<ComponentDefaults> = {
+  button: { variant: 'text' },
+  iconButton: { variant: 'standard' },
+};
 
 // =============================================================================
 // Sub-component display names (used for slot identification)
@@ -230,13 +241,15 @@ function Dialog({
         <Animated.View style={[dialogStyles.anchor, animatedFullScreenStyle]}>
           <DialogProvider value={ctx}>
             <View style={[dialogStyles.container, style]}>
-              <View style={dialogStyles.header}>
-                <IconButton onPress={handleDismiss} accessibilityLabel="Close">
-                  <IconButtonIcon name="close" />
-                </IconButton>
-                {headlineSlot}
-                {headerActionSlot}
-              </View>
+              <Defaults value={FULL_SCREEN_HEADER_DEFAULTS}>
+                <View style={dialogStyles.header}>
+                  <IconButton onPress={handleDismiss} accessibilityLabel="Close">
+                    <IconButtonIcon name="close" />
+                  </IconButton>
+                  {headlineSlot}
+                  {headerActionSlot}
+                </View>
+              </Defaults>
               {dividerSlot}
               {contentSlot}
             </View>
@@ -345,7 +358,11 @@ DialogDivider.displayName = DIALOG_DIVIDER;
 // =============================================================================
 
 function DialogActions({ children }: DialogActionsProps) {
-  return <View style={dialogStyles.actions}>{children}</View>;
+  return (
+    <Defaults value={ACTIONS_DEFAULTS}>
+      <View style={dialogStyles.actions}>{children}</View>
+    </Defaults>
+  );
 }
 DialogActions.displayName = DIALOG_ACTIONS;
 
@@ -355,7 +372,7 @@ DialogActions.displayName = DIALOG_ACTIONS;
 
 function DialogAction({ onPress, disabled = false, children }: DialogActionProps) {
   return (
-    <Button variant="text" onPress={onPress} disabled={disabled}>
+    <Button onPress={onPress} disabled={disabled}>
       <ButtonLabel>{children}</ButtonLabel>
     </Button>
   );

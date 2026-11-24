@@ -25,6 +25,7 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { getDisplayName } from '@/utilities/children';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 
 // =============================================================================
 // Types
@@ -103,6 +104,10 @@ const ACTIONS_HEIGHT = 72;
 const ACTIONS_TOP_PADDING = 16;
 const ACTIONS_BOTTOM_PADDING = 24;
 const SCRIM_OPACITY = 0.32;
+
+// The header's back and close buttons are standard icon buttons. A prop on a button still wins. A module-level
+// constant, so nothing is allocated per render.
+const HEADER_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { size: 'small', variant: 'standard' } };
 
 // Sub-component display names (used for slot identification)
 const SIDE_SHEET_HEADER = 'SideSheetHeader';
@@ -282,11 +287,13 @@ function SideSheetHeader({ children }: SideSheetHeaderProps) {
   const startPadding = hasBack ? MODAL_START_PADDING_WITH_ICON : HORIZONTAL_PADDING;
 
   return (
-    <View style={[sheetStyles.header, { paddingStart: startPadding }]}>
-      {backSlot}
-      {headlineSlot ?? <View style={sheetStyles.headlineSpacer} />}
-      {closeSlot}
-    </View>
+    <Defaults value={HEADER_DEFAULTS}>
+      <View style={[sheetStyles.header, { paddingStart: startPadding }]}>
+        {backSlot}
+        {headlineSlot ?? <View style={sheetStyles.headlineSpacer} />}
+        {closeSlot}
+      </View>
+    </Defaults>
   );
 }
 
@@ -308,7 +315,7 @@ function SideSheetHeadline({ children }: SideSheetHeadlineProps) {
 
 function SideSheetBack({ onPress }: SideSheetBackProps) {
   return (
-    <IconButton size="small" variant="standard" onPress={onPress} accessibilityLabel="Go back">
+    <IconButton onPress={onPress} accessibilityLabel="Go back">
       <IconButtonIcon name="arrow_back" />
     </IconButton>
   );
@@ -330,7 +337,7 @@ function SideSheetClose({ onPress }: SideSheetCloseProps) {
   }, [onPress, dismiss]);
 
   return (
-    <IconButton size="small" variant="standard" onPress={handlePress} accessibilityLabel="Close side sheet">
+    <IconButton onPress={handlePress} accessibilityLabel="Close side sheet">
       <IconButtonIcon name="close" />
     </IconButton>
   );
