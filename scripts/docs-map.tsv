@@ -20,3 +20,4 @@ docs/components/app-bar.md	src/components/ui/app-bar.tsx
 docs/building-blocks/slot.md	src/utilities/slot.tsx
 docs/components/dialog.md	src/components/ui/dialog.tsx
 docs/building-blocks/overlay.md	src/components/custom/overlay.tsx
+docs/components/date-picker.md	src/components/ui/date-picker.tsx

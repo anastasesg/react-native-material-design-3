@@ -5,109 +5,257 @@
 /// Accessibility: https://m3.material.io/components/date-pickers/accessibility
 
 import React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
-import { Modal, ScrollView, View } from 'react-native';
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import type { Insets, ScrollViewInstance, StyleProp, ViewProps, ViewStyle } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Pressable } from '@/components/custom/pressable';
+import { Overlay, OverlayCard } from '@/components/custom/overlay';
+import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
-import { Button, ButtonLabel } from '@/components/ui/button';
+import { Surface } from '@/components/custom/surface';
 import { Divider } from '@/components/ui/divider';
 import { Icon } from '@/components/ui/icon';
 import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
-import { Text } from '@/components/ui/text';
+import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
-import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
+import { createComponentContext } from '@/utilities/create-component-context';
+import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { Slot } from '@/utilities/slot';
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // Types
-// =============================================================================
+// ---------------------------------------------------------------------------
+
+/** The panel the body shows: the month's days, or the years to jump to. */
+type DatePickerPanel = 'calendar' | 'year';
 
 type DatePickerProps = {
-  /** Controls modal visibility (controlled). */
+  /**
+   * Controlled open state. When provided, the consumer owns it and updates it through `onOpenChange`.
+   * Omit it to leave the picker uncontrolled, opened by a `DatePickerTrigger`.
+   */
   open?: boolean;
-  /** Initial open state (uncontrolled). Default: false. */
+
+  /**
+   * Initial open state of an uncontrolled picker.
+   * @default false
+   */
   defaultOpen?: boolean;
-  /** Called when the open state changes. */
+
+  /** Called with the next open state: a trigger, a close or confirm part, the scrim and the hardware back button all use it. */
   onOpenChange?: (open: boolean) => void;
-  /** Called when the picker is dismissed (Cancel or backdrop press). */
-  onDismiss?: () => void;
-  /** Called when the user confirms with OK. Receives the selected date. */
-  onConfirm?: (date: Date) => void;
-  /** Controlled date value. */
+
+  /**
+   * Controlled date. When provided, the consumer owns it and updates it through `onValueChange`, which runs
+   * when the person confirms. Omit it to leave the picker uncontrolled.
+   */
   value?: Date;
-  /** Default date value for uncontrolled mode. */
+
+  /** Initial date of an uncontrolled picker. The calendar opens on today when there is none. */
   defaultValue?: Date;
-  /** Minimum selectable date. */
+
+  /** Called with the chosen date when the person confirms, and only when it changed. Cancel and the scrim never call it. */
+  onValueChange?: (date: Date) => void;
+
+  /** The earliest date that can be chosen. A day before it is shown disabled, and the year grid starts at its year. */
   minimumDate?: Date;
-  /** Maximum selectable date. */
+
+  /** The latest date that can be chosen. A day after it is shown disabled, and the year grid ends at its year. */
   maximumDate?: Date;
-  /** Custom header supporting text (default "Select date"). */
-  headline?: string;
-  /** Style applied to the container. */
+
+  /** A `DatePickerTrigger` (anywhere under the picker) and a `DatePickerView`. */
+  children?: React.ReactNode;
+};
+
+type DatePickerTriggerProps = PressableProps & {
+  /**
+   * Renders the one child as the trigger, with the press and `aria-expanded` merged into it, instead of a
+   * `Pressable` around the children. The child must spread its unknown props onto its root, as `Button`
+   * and `IconButton` do.
+   * @default false
+   */
+  asChild?: boolean;
+};
+
+type DatePickerCloseProps = PressableProps & {
+  /**
+   * Renders the one child as the cancel button, with the press merged into it, instead of a `Pressable`
+   * around the children. The child must spread its unknown props onto its root, as `Button` and
+   * `IconButton` do.
+   * @default false
+   */
+  asChild?: boolean;
+};
+
+type DatePickerConfirmProps = PressableProps & {
+  /**
+   * Renders the one child as the confirm button, with the press merged into it, instead of a `Pressable`
+   * around the children. The child must spread its unknown props onto its root, as `Button` and
+   * `IconButton` do.
+   * @default false
+   */
+  asChild?: boolean;
+};
+
+type DatePickerViewProps = {
+  /**
+   * Names the picker for a screen reader.
+   * @default 'Date picker'
+   */
+  accessibilityLabel?: string;
+
+  /** Style applied to the container for background, padding and layout. Its size and corners are the spec's. */
+  style?: StyleProp<ViewStyle>;
+
+  /**
+   * Accessibility label of the scrim, which is a button that closes the picker.
+   * @default 'Close date picker'
+   */
+  scrimLabel?: string;
+
+  /** The picker's parts, rendered in the order written. */
+  children?: React.ReactNode;
+};
+
+type DatePickerHeaderProps = ViewProps;
+
+type DatePickerSupportingTextProps = Omit<TextProps, 'variant' | 'size'>;
+
+type DatePickerHeadlineProps = Omit<TextProps, 'variant' | 'size'>;
+
+type DatePickerDividerProps = {
+  /** Style applied to the divider. */
   style?: StyleProp<ViewStyle>;
 };
 
-type DatePickerView = 'calendar' | 'year';
+type DatePickerBodyProps = ViewProps;
 
-// =============================================================================
-// Constants (from M3 specs — Modal date picker)
-// =============================================================================
+type DatePickerNavProps = ViewProps & {
+  /**
+   * Accessibility label of the previous month button.
+   * @default 'Previous month'
+   */
+  previousLabel?: string;
 
-// Container: 360dp x 524dp, extra-large corners (28dp), surfaceContainerHigh, level3
+  /**
+   * Accessibility label of the next month button.
+   * @default 'Next month'
+   */
+  nextLabel?: string;
+};
+
+type DatePickerWeekdaysProps = ViewProps;
+
+type DatePickerGridProps = ViewProps;
+
+type DatePickerActionsProps = ViewProps;
+
+// ---------------------------------------------------------------------------
+// Context
+// ---------------------------------------------------------------------------
+
+/** What `DatePicker` shares with its trigger, its close and confirm parts, and its view. */
+type DatePickerContextValue = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  /** The confirmed date, or `undefined` until one is. */
+  value: Date | undefined;
+  setValue: (date: Date) => void;
+  minimumDate: Date | undefined;
+  maximumDate: Date | undefined;
+};
+
+const [DatePickerProvider, useDatePicker] = createComponentContext<DatePickerContextValue>('DatePicker');
+
+/** What the open view shares with its parts. It mounts on every open, so it starts from the confirmed date each time. */
+type DatePickerViewContextValue = {
+  today: Date;
+  /** The date chosen so far, which OK confirms. */
+  draft: Date;
+  /** The month shown. */
+  viewYear: number;
+  viewMonth: number;
+  panel: DatePickerPanel;
+  selectDate: (date: Date) => void;
+  goToPreviousMonth: () => void;
+  goToNextMonth: () => void;
+  togglePanel: () => void;
+  selectYear: (year: number) => void;
+};
+
+const [DatePickerViewProvider, useDatePickerView] =
+  createComponentContext<DatePickerViewContextValue>('DatePickerView');
+
+// ---------------------------------------------------------------------------
+// Constants (md.comp.date-picker.modal.*)
+// ---------------------------------------------------------------------------
+
+/** md.comp.date-picker.modal.container.width and .height. */
 const CONTAINER_WIDTH = 360;
 const CONTAINER_HEIGHT = 524;
+/** The picker keeps this far from the window edge, so a window narrower than the container still fits it. */
+const CONTAINER_INSET = 24;
 
-// Header: 360dp x 120dp
+/** md.comp.date-picker.modal.header.container.height. */
 const HEADER_HEIGHT = 120;
 const HEADER_PADDING_HORIZONTAL = 24;
 const HEADER_PADDING_TOP = 16;
 const HEADER_PADDING_BOTTOM = 12;
+const SUPPORTING_TEXT_GAP = 24;
 
-// Date cell: 40dp x 40dp, full corners (circle)
+/** md.comp.date-picker.modal.date.container.width and .height. */
 const DATE_CELL_SIZE = 40;
-// Row height: 42dp (fits 6 rows within 524dp container)
+/** Height of a row of dates. Six rows of it fit the container under the header and the weekdays. */
 const DATE_ROW_HEIGHT = 42;
-
-// Year cell: 72dp x 36dp, full corners
+/** md.comp.date-picker.modal.year-selection.year.container.width and .height. */
 const YEAR_CELL_WIDTH = 72;
 const YEAR_CELL_HEIGHT = 36;
-
-// Today outline width
+/** md.comp.date-picker.modal.date.today.container.outline.width. */
 const TODAY_OUTLINE_WIDTH = 1;
 
-// Calendar body padding
 const BODY_PADDING_HORIZONTAL = 12;
 const BODY_PADDING_TOP = 16;
-
-// Navigation row height
 const NAV_ROW_HEIGHT = 40;
-
-// Weekday labels row
 const WEEKDAY_ROW_HEIGHT = 32;
 
-// Grid: 7 columns, cell width = (CONTAINER_WIDTH - 2 * BODY_PADDING_HORIZONTAL) / 7
-const GRID_WIDTH = CONTAINER_WIDTH - 2 * BODY_PADDING_HORIZONTAL;
-const CELL_WIDTH = GRID_WIDTH / 7;
-
-// Year grid: 3 columns
-const YEAR_COLUMNS = 3;
+/** Seven columns of equal width, so the grid fits a window narrower than the container. */
+const DAY_COLUMN_WIDTH = '14.2857%';
+const YEAR_COLUMN_WIDTH = '33.3333%';
 const YEAR_GRID_PADDING = 12;
-const YEAR_CELL_GAP_VERTICAL = 8;
+const YEAR_ROW_GAP = 8;
 
-// Scrim
-const SCRIM_OPACITY = 0.32;
+/**
+ * The menu button has no modal tokens. These are the docked picker's: md.comp.date-picker.docked.menu-button
+ * has a 40dp container, `label-large` text and an 18dp icon, all `onSurfaceVariant`.
+ */
+const MENU_BUTTON_HEIGHT = 40;
+const MENU_BUTTON_ICON_SIZE = 18;
 
-// Year range
+// Layout kept from the legacy picker. The spec draws its measurements as diagrams, so there are no tokens for them.
+const MENU_BUTTON_GAP = 4;
+const MENU_BUTTON_PADDING_LEFT = 12;
+const MENU_BUTTON_PADDING_RIGHT = 8;
+const ACTIONS_PADDING_HORIZONTAL = 12;
+const ACTIONS_PADDING_VERTICAL = 8;
+const ACTIONS_GAP = 8;
+
+/** The year grid scrolls to this far above the shown year's row, so the years around it are visible. */
+const YEAR_SCROLL_LEAD = 100;
+
+/** The year grid reaches this far back and ahead of the current year when there is no minimum or maximum. */
 const YEAR_RANGE_PAST = 100;
 const YEAR_RANGE_FUTURE = 50;
 
-// Weekday labels (Sunday-first)
-const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+/** Touch target of 48dp around the 40dp date cell and the 36dp year cell. */
+const CELL_HIT_SLOP: Record<CellSize, Insets> = {
+  date: { top: 4, bottom: 4, left: 4, right: 4 },
+  year: { top: 6, bottom: 6 },
+};
 
-// Month names
+const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const SHORT_WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_NAMES = [
   'January',
   'February',
@@ -122,566 +270,706 @@ const MONTH_NAMES = [
   'November',
   'December',
 ];
-
 const SHORT_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+/** Cells are 7 columns by 6 rows, so the grid keeps one height whatever the month. */
+const GRID_CELLS = 42;
 
-// =============================================================================
+// The action row holds text buttons. Set on the row, not on the root, so a consumer's buttons elsewhere keep
+// their own look. A prop on a button still wins. Module-level constants, so nothing is allocated per render.
+const ACTIONS_DEFAULTS: Partial<ComponentDefaults> = { button: { variant: 'text' } };
+// Icon buttons are standard ones: the previous and next month buttons, and an edit button the consumer places
+// in the header, as the spec draws it.
+const ICON_BUTTON_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { variant: 'standard' } };
+
+// ---------------------------------------------------------------------------
 // Helpers
-// =============================================================================
+// ---------------------------------------------------------------------------
 
-/** Get array of day numbers for a month with leading null padding for alignment. */
-function getMonthStructure(year: number, month: number): (number | null)[] {
-  const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+/** The days of a month as numbers, with a `null` for each empty cell before the first of the month. */
+function getMonthCells(year: number, month: number): (number | null)[] {
+  const firstWeekday = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const padding: null[] = Array(firstDay).fill(null);
-  const days: number[] = Array.from({ length: daysInMonth }, (_, i) => i + 1);
-  return [...padding, ...days];
+  const cells: (number | null)[] = [];
+  for (let i = 0; i < firstWeekday; i++) cells.push(null);
+  for (let day = 1; day <= daysInMonth; day++) cells.push(day);
+  while (cells.length < GRID_CELLS) cells.push(null);
+  return cells;
 }
 
-/** Check if two dates are the same day. */
 function isSameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-/** Check if a date is within the min/max bounds. */
+/** Whether a date is inside the bounds, compared by day so the time of day never decides. */
 function isDateInRange(date: Date, min?: Date, max?: Date): boolean {
-  if (min) {
-    const minDay = new Date(min.getFullYear(), min.getMonth(), min.getDate());
-    if (date < minDay) return false;
-  }
-  if (max) {
-    const maxDay = new Date(max.getFullYear(), max.getMonth(), max.getDate());
-    if (date > maxDay) return false;
-  }
+  if (min && date < new Date(min.getFullYear(), min.getMonth(), min.getDate())) return false;
+  if (max && date > new Date(max.getFullYear(), max.getMonth(), max.getDate())) return false;
   return true;
 }
 
-/** Format a date as "Wed, Aug 17" for the header headline. */
+/** The date, or the nearest bound when it is outside them, so a picker never opens on a disabled day. */
+function clampToRange(date: Date, min?: Date, max?: Date): Date {
+  if (min) {
+    const minDay = new Date(min.getFullYear(), min.getMonth(), min.getDate());
+    if (date < minDay) return minDay;
+  }
+  if (max) {
+    const maxDay = new Date(max.getFullYear(), max.getMonth(), max.getDate());
+    if (date > maxDay) return maxDay;
+  }
+  return date;
+}
+
+/** "Wed, Aug 17": the headline of the header. */
 function formatHeadlineDate(date: Date): string {
-  const dayName = DAY_NAMES[date.getDay()];
-  const monthName = SHORT_MONTH_NAMES[date.getMonth()];
-  return `${dayName}, ${monthName} ${date.getDate()}`;
+  return `${SHORT_WEEKDAY_NAMES[date.getDay()]}, ${SHORT_MONTH_NAMES[date.getMonth()]} ${date.getDate()}`;
 }
 
-// =============================================================================
-// DateCell (individual date with state layer)
-// =============================================================================
-
-type DateCellProps = {
-  day: number;
-  isSelected: boolean;
-  isToday: boolean;
-  isDisabled: boolean;
-  onPress: () => void;
-};
-
-const DateCell = React.memo(function ({ day, isSelected, isToday, isDisabled, onPress }: DateCellProps) {
-  // State layer color per M3 spec:
-  // Selected: onPrimary, Today (unselected): primary, Unselected: onSurfaceVariant
-  const stateLayerColor: keyof Scheme = isSelected ? 'onPrimary' : isToday ? 'primary' : 'onSurfaceVariant';
-
-  return (
-    <View style={pickerStyles.dateCellWrapper}>
-      <Pressable
-        onPress={onPress}
-        disabled={isDisabled}
-        accessibilityRole="button"
-        accessibilityLabel={`${day}`}
-        accessibilityState={{ selected: isSelected, disabled: isDisabled }}
-      >
-        <View
-          style={[
-            pickerStyles.dateCell,
-            isSelected && pickerStyles.dateCellSelected,
-            isToday && !isSelected && pickerStyles.dateCellToday,
-          ]}
-        >
-          <StateLayer color={stateLayerColor} style={pickerStyles.dateCellStateLayer} />
-          <Text
-            style={[
-              pickerStyles.dateCellText,
-              isSelected && pickerStyles.dateCellTextSelected,
-              isToday && !isSelected && pickerStyles.dateCellTextToday,
-              isDisabled && pickerStyles.dateCellTextDisabled,
-            ]}
-          >
-            {day}
-          </Text>
-        </View>
-      </Pressable>
-    </View>
-  );
-});
-DateCell.displayName = 'DateCell';
-
-// =============================================================================
-// YearCell (individual year with state layer)
-// =============================================================================
-
-type YearCellProps = {
-  year: number;
-  isSelected: boolean;
-  isCurrent: boolean;
-  onPress: () => void;
-};
-
-const YearCell = React.memo(function ({ year, isSelected, isCurrent, onPress }: YearCellProps) {
-  // State layer color per M3 spec:
-  // Selected: onPrimary, Unselected: onSurfaceVariant
-  const stateLayerColor: keyof Scheme = isSelected ? 'onPrimary' : 'onSurfaceVariant';
-
-  return (
-    <Pressable
-      style={pickerStyles.yearCellWrapper}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${year}`}
-      accessibilityState={{ selected: isSelected }}
-    >
-      <View
-        style={[
-          pickerStyles.yearCell,
-          isSelected && pickerStyles.yearCellSelected,
-          isCurrent && !isSelected && pickerStyles.yearCellCurrent,
-        ]}
-      >
-        <StateLayer color={stateLayerColor} style={pickerStyles.yearCellStateLayer} />
-        <Text
-          style={[
-            pickerStyles.yearCellText,
-            isSelected && pickerStyles.yearCellTextSelected,
-            isCurrent && !isSelected && pickerStyles.yearCellTextCurrent,
-          ]}
-        >
-          {year}
-        </Text>
-      </View>
-    </Pressable>
-  );
-});
-YearCell.displayName = 'YearCell';
-
-// =============================================================================
-// MonthYearButton (pressable menu button with state layer)
-// =============================================================================
-
-type MonthYearButtonProps = {
-  label: string;
-  onPress: () => void;
-};
-
-function MonthYearButton({ label, onPress }: MonthYearButtonProps) {
-  return (
-    <Pressable onPress={onPress}>
-      <View style={pickerStyles.monthYearButton}>
-        <StateLayer color="onSurfaceVariant" />
-        <Text style={pickerStyles.monthYearText}>{label}</Text>
-        <Icon name="arrow_drop_down" size={24} style={pickerStyles.monthYearIcon} />
-      </View>
-    </Pressable>
-  );
+/** "Wednesday, August 17, 2022": what a screen reader says for a date, with the year and the month, not the day alone. */
+function formatFullDate(date: Date): string {
+  return `${WEEKDAY_NAMES[date.getDay()]}, ${MONTH_NAMES[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
 }
 
-// =============================================================================
-// CalendarGrid
-// =============================================================================
-
-type CalendarGridProps = {
-  viewYear: number;
-  viewMonth: number;
-  selectedDate: Date;
-  today: Date;
-  minimumDate?: Date;
-  maximumDate?: Date;
-  onSelectDate: (day: number) => void;
-  onPrevMonth: () => void;
-  onNextMonth: () => void;
-  onOpenYearPicker: () => void;
-};
-
-const CalendarGrid = React.memo(function ({
-  viewYear,
-  viewMonth,
-  selectedDate,
-  today,
-  minimumDate,
-  maximumDate,
-  onSelectDate,
-  onPrevMonth,
-  onNextMonth,
-  onOpenYearPicker,
-}: CalendarGridProps) {
-  const grid = React.useMemo(() => getMonthStructure(viewYear, viewMonth), [viewYear, viewMonth]);
-
-  // Pad to 42 cells (6 rows x 7 columns) for consistent height
-  const paddedGrid = React.useMemo(() => {
-    const cells = [...grid];
-    while (cells.length < 42) {
-      cells.push(null);
-    }
-    return cells;
-  }, [grid]);
-
-  return (
-    <View style={pickerStyles.calendarBody}>
-      {/* Navigation row: month/year button + prev/next */}
-      <View style={pickerStyles.navRow}>
-        <MonthYearButton label={`${MONTH_NAMES[viewMonth]} ${viewYear}`} onPress={onOpenYearPicker} />
-        <View style={pickerStyles.navButtons}>
-          <IconButton onPress={onPrevMonth} accessibilityLabel="Previous month">
-            <IconButtonIcon name="chevron_left" />
-          </IconButton>
-          <IconButton onPress={onNextMonth} accessibilityLabel="Next month">
-            <IconButtonIcon name="chevron_right" />
-          </IconButton>
-        </View>
-      </View>
-
-      {/* Weekday labels */}
-      <View style={pickerStyles.weekdayRow}>
-        {WEEKDAY_LABELS.map((label, i) => (
-          <View key={i} style={pickerStyles.weekdayCell}>
-            <Text style={pickerStyles.weekdayText}>{label}</Text>
-          </View>
-        ))}
-      </View>
-
-      {/* Date grid */}
-      <View style={pickerStyles.dateGrid}>
-        {paddedGrid.map((day, i) => {
-          if (day === null) {
-            return <View key={`empty-${i}`} style={pickerStyles.dateCellWrapper} />;
-          }
-
-          const cellDate = new Date(viewYear, viewMonth, day);
-          const isSelected = isSameDay(cellDate, selectedDate);
-          const isToday = isSameDay(cellDate, today);
-          const isDisabled = !isDateInRange(cellDate, minimumDate, maximumDate);
-
-          return (
-            <DateCell
-              key={`day-${day}`}
-              day={day}
-              isSelected={isSelected}
-              isToday={isToday}
-              isDisabled={isDisabled}
-              onPress={() => onSelectDate(day)}
-            />
-          );
-        })}
-      </View>
-    </View>
-  );
-});
-CalendarGrid.displayName = 'CalendarGrid';
-
-// =============================================================================
-// YearPicker
-// =============================================================================
-
-type YearPickerProps = {
-  selectedYear: number;
-  currentYear: number;
-  minimumDate?: Date;
-  maximumDate?: Date;
-  onSelectYear: (year: number) => void;
-};
-
-const YearPicker = React.memo(function ({
-  selectedYear,
-  currentYear,
-  minimumDate,
-  maximumDate,
-  onSelectYear,
-}: YearPickerProps) {
-  const scrollRef = React.useRef<any>(null);
-
-  const minYear = minimumDate ? minimumDate.getFullYear() : currentYear - YEAR_RANGE_PAST;
-  const maxYear = maximumDate ? maximumDate.getFullYear() : currentYear + YEAR_RANGE_FUTURE;
-  const years = React.useMemo(() => {
-    const arr: number[] = [];
-    for (let y = minYear; y <= maxYear; y++) {
-      arr.push(y);
-    }
-    return arr;
-  }, [minYear, maxYear]);
-
-  // Auto-scroll to selected year on mount
-  React.useEffect(() => {
-    const selectedIndex = years.indexOf(selectedYear);
-    if (selectedIndex >= 0) {
-      const rowIndex = Math.floor(selectedIndex / YEAR_COLUMNS);
-      const scrollY = rowIndex * (YEAR_CELL_HEIGHT + YEAR_CELL_GAP_VERTICAL) - 100;
-      requestAnimationFrame(() => {
-        (scrollRef.current as any)?.scrollTo?.({ y: Math.max(0, scrollY), animated: false });
-      });
-    }
-  }, [years, selectedYear]);
-
-  return (
-    <ScrollView
-      ref={scrollRef}
-      style={pickerStyles.yearPickerScroll}
-      contentContainerStyle={pickerStyles.yearPickerContent}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={pickerStyles.yearGrid}>
-        {years.map((year) => (
-          <YearCell
-            key={year}
-            year={year}
-            isSelected={year === selectedYear}
-            isCurrent={year === currentYear}
-            onPress={() => onSelectYear(year)}
-          />
-        ))}
-      </View>
-    </ScrollView>
-  );
-});
-YearPicker.displayName = 'YearPicker';
-
-// =============================================================================
+// ---------------------------------------------------------------------------
 // DatePicker
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/**
+ * **M3 Date picker** (modal, single date). Owns the open state and the confirmed date, and shares them with
+ * its parts. It renders no UI itself.
+ *
+ * Put a `DatePickerTrigger` (optional) and a `DatePickerView` inside it, side by side. The trigger stays in
+ * the page, and the view is the overlay that opens. Without a trigger, control it with `open` and
+ * `onOpenChange`. The view starts from the confirmed date on every open, and `onValueChange` runs when the
+ * person confirms.
+ *
+ * @example
+ * ```tsx
+ * <DatePicker value={date} onValueChange={setDate}>
+ *   <DatePickerTrigger asChild>
+ *     <Button><ButtonLabel>Pick a date</ButtonLabel></Button>
+ *   </DatePickerTrigger>
+ *   <DatePickerView>
+ *     <DatePickerHeader>
+ *       <DatePickerSupportingText>Select date</DatePickerSupportingText>
+ *       <DatePickerHeadline />
+ *     </DatePickerHeader>
+ *     <DatePickerDivider />
+ *     <DatePickerBody>
+ *       <DatePickerNav />
+ *       <DatePickerWeekdays />
+ *       <DatePickerGrid />
+ *     </DatePickerBody>
+ *     <DatePickerActions>
+ *       <DatePickerClose asChild><Button><ButtonLabel>Cancel</ButtonLabel></Button></DatePickerClose>
+ *       <DatePickerConfirm asChild><Button><ButtonLabel>OK</ButtonLabel></Button></DatePickerConfirm>
+ *     </DatePickerActions>
+ *   </DatePickerView>
+ * </DatePicker>
+ * ```
+ */
 function DatePicker({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  onDismiss,
-  onConfirm,
-  value: controlledValue,
+  value: valueProp,
   defaultValue,
+  onValueChange,
   minimumDate,
   maximumDate,
-  headline,
-  style,
+  children,
 }: DatePickerProps) {
-  // --- Open state (controlled/uncontrolled) ---
+  if (__DEV__ && minimumDate && maximumDate && minimumDate > maximumDate) {
+    console.warn('DatePicker: "minimumDate" is after "maximumDate", so no date can be chosen.');
+  }
+  if (__DEV__ && valueProp && !isDateInRange(valueProp, minimumDate, maximumDate)) {
+    console.warn('DatePicker: "value" is outside "minimumDate" and "maximumDate".');
+  }
+
   const [open, setOpen] = useControllableState({
     value: openProp,
     defaultValue: defaultOpen,
     onChange: onOpenChange,
   });
 
-  // ---- Mount/unmount for exit animation ----
-  const [mounted, setMounted] = React.useState(false);
+  const [value, setValue] = useControllableState<Date | undefined>({
+    value: valueProp,
+    defaultValue,
+    onChange: (next) => {
+      if (next) onValueChange?.(next);
+    },
+  });
 
-  const scrimOpacity = useSharedValue(0);
-  const containerScale = useSharedValue(0.9);
-  const containerOpacity = useSharedValue(0);
+  const ctx = React.useMemo<DatePickerContextValue>(
+    () => ({ open, setOpen, value, setValue, minimumDate, maximumDate }),
+    [open, setOpen, value, setValue, minimumDate, maximumDate],
+  );
 
-  const onCloseAnimationEnd = React.useCallback((finished?: boolean) => {
-    'worklet';
-    if (finished) {
-      runOnJS(setMounted)(false);
-    }
-  }, []);
+  return <DatePickerProvider value={ctx}>{children}</DatePickerProvider>;
+}
 
-  const motion = useMotionConfig('fast');
+// ---------------------------------------------------------------------------
+// DatePickerTrigger
+// ---------------------------------------------------------------------------
 
-  React.useEffect(() => {
-    if (open) {
-      setMounted(true);
-      scrimOpacity.value = withSpring(SCRIM_OPACITY, motion.effects.value);
-      containerScale.value = withSpring(1, motion.spatial.value);
-      containerOpacity.value = withSpring(1, motion.effects.value);
-    } else if (mounted) {
-      scrimOpacity.value = withSpring(0, motion.effects.value);
-      containerScale.value = withSpring(0.9, motion.effects.value);
-      containerOpacity.value = withSpring(0, motion.effects.value, onCloseAnimationEnd);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+/**
+ * Opens the picker. With `asChild`, wrap the button that should do it; the child keeps its own
+ * `accessibilityLabel`, and an `onPress` on it runs before the picker opens.
+ *
+ * @example
+ * ```tsx
+ * <DatePickerTrigger asChild>
+ *   <Button><ButtonLabel>Pick a date</ButtonLabel></Button>
+ * </DatePickerTrigger>
+ * ```
+ */
+function DatePickerTrigger({ asChild = false, onPress, children, ...props }: DatePickerTriggerProps) {
+  const { open, setOpen } = useDatePicker();
 
-  const animatedScrimStyle = useAnimatedStyle(() => ({
-    opacity: scrimOpacity.value,
-  }));
+  const handlePress = (e: TapEvent) => {
+    onPress?.(e);
+    setOpen(true);
+  };
 
-  const animatedContainerStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: containerScale.value }],
-    opacity: containerOpacity.value,
-  }));
-
-  // ---- Internal state ----
-  const today = React.useMemo(() => new Date(), []);
-  const initialDate = controlledValue ?? defaultValue ?? today;
-  const [selectedDate, setSelectedDate] = React.useState(initialDate);
-  const [viewYear, setViewYear] = React.useState(initialDate.getFullYear());
-  const [viewMonth, setViewMonth] = React.useState(initialDate.getMonth());
-  const [view, setView] = React.useState<DatePickerView>('calendar');
-
-  // Sync controlled value
-  React.useEffect(() => {
-    if (controlledValue !== undefined) {
-      setSelectedDate(controlledValue);
-    }
-  }, [controlledValue]);
-
-  // Reset state when picker opens
-  React.useEffect(() => {
-    if (open) {
-      const date = controlledValue ?? defaultValue ?? today;
-      setSelectedDate(date);
-      setViewYear(date.getFullYear());
-      setViewMonth(date.getMonth());
-      setView('calendar');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  const handlePrevMonth = React.useCallback(() => {
-    setViewMonth((prev) => {
-      if (prev === 0) {
-        setViewYear((y) => y - 1);
-        return 11;
-      }
-      return prev - 1;
-    });
-  }, []);
-
-  const handleNextMonth = React.useCallback(() => {
-    setViewMonth((prev) => {
-      if (prev === 11) {
-        setViewYear((y) => y + 1);
-        return 0;
-      }
-      return prev + 1;
-    });
-  }, []);
-
-  const handleSelectDate = React.useCallback((day: number) => {
-    setSelectedDate(new Date(viewYear, viewMonth, day));
-  }, [viewYear, viewMonth]);
-
-  const handleSelectYear = React.useCallback((year: number) => {
-    setViewYear(year);
-    setView('calendar');
-  }, []);
-
-  const handleOpenYearPicker = React.useCallback(() => {
-    setView((prev) => (prev === 'year' ? 'calendar' : 'year'));
-  }, []);
-
-  const handleConfirm = React.useCallback(() => {
-    setOpen(false);
-    onConfirm?.(selectedDate);
-  }, [setOpen, onConfirm, selectedDate]);
-
-  const handleDismiss = React.useCallback(() => {
-    setOpen(false);
-    onDismiss?.();
-  }, [setOpen, onDismiss]);
-
-  // Headline text: "Select date" or custom
-  const supportingText = headline ?? 'Select date';
-  const headlineDate = formatHeadlineDate(selectedDate);
-
-  if (!mounted) return null;
+  if (asChild) {
+    return (
+      <Slot aria-expanded={open} onPress={handlePress} {...props}>
+        {children}
+      </Slot>
+    );
+  }
 
   return (
-    <Modal transparent visible onRequestClose={handleDismiss} statusBarTranslucent>
-      <Pressable
-        style={StyleSheet.absoluteFillObject}
-        onPress={handleDismiss}
-        accessibilityRole="button"
-        accessibilityLabel="Close date picker"
-      >
-        <Animated.View style={[pickerStyles.scrim, animatedScrimStyle]} />
-      </Pressable>
-
-      <View style={pickerStyles.anchor} pointerEvents="box-none">
-        <Animated.View
-          style={[pickerStyles.container, animatedContainerStyle, style]}
-          accessibilityRole="alert"
-          accessibilityLabel="Date picker"
-        >
-          {/* Header */}
-          <View style={pickerStyles.header}>
-            <Text style={pickerStyles.supportingText}>{supportingText}</Text>
-            <View style={pickerStyles.headlineRow}>
-              <Text style={pickerStyles.headlineText}>{headlineDate}</Text>
-              <IconButton disabled accessibilityLabel="Input mode not available">
-                <IconButtonIcon name="edit" />
-              </IconButton>
-            </View>
-          </View>
-
-          {/* Divider below header */}
-          <Divider />
-
-          {/* Body: calendar or year picker */}
-          {view === 'calendar' ? (
-            <CalendarGrid
-              viewYear={viewYear}
-              viewMonth={viewMonth}
-              selectedDate={selectedDate}
-              today={today}
-              minimumDate={minimumDate}
-              maximumDate={maximumDate}
-              onSelectDate={handleSelectDate}
-              onPrevMonth={handlePrevMonth}
-              onNextMonth={handleNextMonth}
-              onOpenYearPicker={handleOpenYearPicker}
-            />
-          ) : (
-            <YearPicker
-              selectedYear={viewYear}
-              currentYear={today.getFullYear()}
-              minimumDate={minimumDate}
-              maximumDate={maximumDate}
-              onSelectYear={handleSelectYear}
-            />
-          )}
-
-          {/* Bottom bar: actions */}
-          <View style={pickerStyles.bottomBar}>
-            <Button variant="text" onPress={handleDismiss}>
-              <ButtonLabel>Cancel</ButtonLabel>
-            </Button>
-            <Button variant="text" onPress={handleConfirm}>
-              <ButtonLabel>OK</ButtonLabel>
-            </Button>
-          </View>
-        </Animated.View>
-      </View>
-    </Modal>
+    <Pressable accessibilityRole="button" aria-expanded={open} onPress={handlePress} {...props}>
+      {children}
+    </Pressable>
   );
 }
 
-// =============================================================================
+// ---------------------------------------------------------------------------
+// DatePickerClose
+// ---------------------------------------------------------------------------
+
+/**
+ * Closes the picker without confirming, so the date the person chose is dropped. Wrap the cancel button
+ * with `asChild`; an `onPress` on the child runs before the picker closes.
+ *
+ * @example
+ * ```tsx
+ * <DatePickerClose asChild>
+ *   <Button><ButtonLabel>Cancel</ButtonLabel></Button>
+ * </DatePickerClose>
+ * ```
+ */
+function DatePickerClose({ asChild = false, onPress, children, ...props }: DatePickerCloseProps) {
+  const { setOpen } = useDatePicker();
+
+  const handlePress = (e: TapEvent) => {
+    onPress?.(e);
+    setOpen(false);
+  };
+
+  if (asChild) {
+    return (
+      <Slot onPress={handlePress} {...props}>
+        {children}
+      </Slot>
+    );
+  }
+
+  return (
+    <Pressable accessibilityRole="button" onPress={handlePress} {...props}>
+      {children}
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerConfirm
+// ---------------------------------------------------------------------------
+
+/**
+ * Confirms the date the person chose, calls `onValueChange` with it when it changed, and closes the picker.
+ * Wrap the OK button with `asChild`; an `onPress` on the child runs first.
+ *
+ * @example
+ * ```tsx
+ * <DatePickerConfirm asChild>
+ *   <Button><ButtonLabel>OK</ButtonLabel></Button>
+ * </DatePickerConfirm>
+ * ```
+ */
+function DatePickerConfirm({ asChild = false, onPress, children, ...props }: DatePickerConfirmProps) {
+  const { setOpen, value, setValue } = useDatePicker();
+  const { draft } = useDatePickerView();
+
+  const handlePress = (e: TapEvent) => {
+    onPress?.(e);
+    // A `Date` is compared by identity, so compare by day: choosing the confirmed day again changes nothing.
+    if (!value || !isSameDay(value, draft)) setValue(draft);
+    setOpen(false);
+  };
+
+  if (asChild) {
+    return (
+      <Slot onPress={handlePress} {...props}>
+        {children}
+      </Slot>
+    );
+  }
+
+  return (
+    <Pressable accessibilityRole="button" onPress={handlePress} {...props}>
+      {children}
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerView
+// ---------------------------------------------------------------------------
+
+/**
+ * The overlay that opens: the scrim and the 360×524dp container. It renders nothing while the picker is
+ * closed, and stays until the close animation ends. A scrim press and the hardware back button close it
+ * without confirming.
+ *
+ * The parts render where they are written, so write them in the order they should appear.
+ */
+function DatePickerView({
+  accessibilityLabel = 'Date picker',
+  style,
+  scrimLabel = 'Close date picker',
+  children,
+}: DatePickerViewProps) {
+  const { open, setOpen } = useDatePicker();
+  const dismiss = React.useCallback(() => setOpen(false), [setOpen]);
+
+  return (
+    <Overlay open={open} onDismiss={dismiss} scrimLabel={scrimLabel}>
+      <OverlayCard
+        role="dialog"
+        inset={CONTAINER_INSET}
+        accessibilityLabel={accessibilityLabel}
+        frameStyle={pickerStyles.frame}
+        style={[pickerStyles.container, style]}
+      >
+        <DatePickerSession>{children}</DatePickerSession>
+      </OverlayCard>
+    </Overlay>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerSession (internal): the date chosen so far, which mounts with the open view
+// ---------------------------------------------------------------------------
+
+function DatePickerSession({ children }: { children?: React.ReactNode }) {
+  const { value, minimumDate, maximumDate } = useDatePicker();
+
+  // Read once per open: the overlay mounts this on every open, so it always starts from the confirmed date.
+  // With none, it starts from today, or the nearest bound when today is outside them.
+  const today = React.useMemo(() => new Date(), []);
+  const [draft, setDraft] = React.useState(() => value ?? clampToRange(today, minimumDate, maximumDate));
+  // The month shown as one number (year * 12 + month), so a step across a year is a plain increment.
+  const [cursor, setCursor] = React.useState(() => draft.getFullYear() * 12 + draft.getMonth());
+  const [panel, setPanel] = React.useState<DatePickerPanel>('calendar');
+
+  const selectDate = React.useCallback((date: Date) => setDraft(date), []);
+  const goToPreviousMonth = React.useCallback(() => setCursor((prev) => prev - 1), []);
+  const goToNextMonth = React.useCallback(() => setCursor((prev) => prev + 1), []);
+  const togglePanel = React.useCallback(() => setPanel((prev) => (prev === 'year' ? 'calendar' : 'year')), []);
+  const selectYear = React.useCallback((year: number) => {
+    setCursor((prev) => year * 12 + (prev % 12));
+    setPanel('calendar');
+  }, []);
+
+  const viewYear = Math.floor(cursor / 12);
+  const viewMonth = cursor % 12;
+
+  const ctx = React.useMemo<DatePickerViewContextValue>(
+    () => ({
+      today,
+      draft,
+      viewYear,
+      viewMonth,
+      panel,
+      selectDate,
+      goToPreviousMonth,
+      goToNextMonth,
+      togglePanel,
+      selectYear,
+    }),
+    [today, draft, viewYear, viewMonth, panel, selectDate, goToPreviousMonth, goToNextMonth, togglePanel, selectYear],
+  );
+
+  return <DatePickerViewProvider value={ctx}>{children}</DatePickerViewProvider>;
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerHeader
+// ---------------------------------------------------------------------------
+
+/**
+ * The 120dp header: the supporting text above the headline. An icon button placed in it is a standard one
+ * unless a prop says otherwise.
+ */
+function DatePickerHeader({ style, children, ...props }: DatePickerHeaderProps) {
+  return (
+    <Defaults value={ICON_BUTTON_DEFAULTS}>
+      <View style={[pickerStyles.header, style]} {...props}>
+        {children}
+      </View>
+    </Defaults>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerSupportingText
+// ---------------------------------------------------------------------------
+
+/** The small text above the headline ("Select date"): `label-large` in `onSurfaceVariant`. */
+function DatePickerSupportingText({ style, ...props }: DatePickerSupportingTextProps) {
+  return <Text variant="label" size="large" style={[pickerStyles.supportingText, style]} {...props} />;
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerHeadline
+// ---------------------------------------------------------------------------
+
+/**
+ * The headline of the header: `headline-large` in `onSurfaceVariant`. It shows the date chosen so far
+ * ("Wed, Aug 17") unless it has children.
+ */
+function DatePickerHeadline({ style, children, ...props }: DatePickerHeadlineProps) {
+  const { draft } = useDatePickerView();
+  return (
+    <Text variant="headline" size="large" style={[pickerStyles.headline, style]} {...props}>
+      {children ?? formatHeadlineDate(draft)}
+    </Text>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerDivider
+// ---------------------------------------------------------------------------
+
+/** A 1dp divider in `outlineVariant`, between the header and the body. */
+function DatePickerDivider({ style }: DatePickerDividerProps) {
+  return <Divider style={style} />;
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerBody
+// ---------------------------------------------------------------------------
+
+/** The padded area under the header that holds the navigation, the weekdays and the grid. */
+function DatePickerBody({ style, children, ...props }: DatePickerBodyProps) {
+  return (
+    <View style={[pickerStyles.body, style]} {...props}>
+      {children}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerNav
+// ---------------------------------------------------------------------------
+
+/**
+ * The navigation row: the month and year button, which switches the grid to the years, and the previous
+ * and next month buttons. The year view shows only the menu button.
+ */
+function DatePickerNav({
+  previousLabel = 'Previous month',
+  nextLabel = 'Next month',
+  style,
+  ...props
+}: DatePickerNavProps) {
+  const { viewYear, viewMonth, panel, goToPreviousMonth, goToNextMonth, togglePanel } = useDatePickerView();
+
+  return (
+    <View style={[pickerStyles.nav, style]} {...props}>
+      <MenuButton expanded={panel === 'year'} onPress={togglePanel}>
+        {`${MONTH_NAMES[viewMonth]} ${viewYear}`}
+      </MenuButton>
+      {panel === 'calendar' && (
+        <Defaults value={ICON_BUTTON_DEFAULTS}>
+          <View style={pickerStyles.navButtons}>
+            <IconButton onPress={goToPreviousMonth} accessibilityLabel={previousLabel}>
+              <IconButtonIcon name="chevron_left" />
+            </IconButton>
+            <IconButton onPress={goToNextMonth} accessibilityLabel={nextLabel}>
+              <IconButtonIcon name="chevron_right" />
+            </IconButton>
+          </View>
+        </Defaults>
+      )}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// MenuButton (internal)
+// ---------------------------------------------------------------------------
+
+type MenuButtonProps = {
+  /** The month and year, which also names the button for a screen reader. */
+  children: string;
+  /** Whether the menu it opens (the year grid) is showing. */
+  expanded: boolean;
+  onPress: () => void;
+};
+
+/**
+ * The month and year button. It is not a `Button`: the spec draws it in `onSurfaceVariant` with a trailing
+ * 18dp arrow, where a text `Button` is `primary` with the icon before its label.
+ */
+function MenuButton({ children, expanded, onPress }: MenuButtonProps) {
+  return (
+    <Pressable onPress={onPress} hitSlop={4} accessibilityRole="button" aria-expanded={expanded}>
+      <Surface shape="full" style={pickerStyles.menuButton}>
+        <StateLayer color="onSurfaceVariant" />
+        <Text variant="label" size="large" style={pickerStyles.menuButtonLabel}>
+          {children}
+        </Text>
+        <Icon
+          name={expanded ? 'arrow_drop_up' : 'arrow_drop_down'}
+          size={MENU_BUTTON_ICON_SIZE}
+          style={pickerStyles.menuButtonIcon}
+          importantForAccessibility="no"
+          accessibilityElementsHidden
+        />
+      </Surface>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerWeekdays
+// ---------------------------------------------------------------------------
+
+/** The row of weekday letters above the dates. It renders nothing in the year view. */
+function DatePickerWeekdays({ style, ...props }: DatePickerWeekdaysProps) {
+  const { panel } = useDatePickerView();
+  if (panel !== 'calendar') return null;
+
+  return (
+    <View style={[pickerStyles.weekdays, style]} {...props}>
+      {WEEKDAY_LABELS.map((label, index) => (
+        // Letters repeat (S, T), so the index is the key. The list never changes.
+        <View key={index} style={pickerStyles.weekday} role="columnheader" accessibilityLabel={WEEKDAY_NAMES[index]}>
+          <Text variant="body" size="large" style={pickerStyles.weekdayLabel}>
+            {label}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DatePickerGrid
+// ---------------------------------------------------------------------------
+
+/**
+ * The 6×7 grid of dates, or the scrolling grid of years when the month button has switched to the year view.
+ * A day outside the minimum and maximum is disabled.
+ */
+function DatePickerGrid({ style, ...props }: DatePickerGridProps) {
+  const { panel } = useDatePickerView();
+  return panel === 'year' ? <YearGrid style={style} {...props} /> : <DateGrid style={style} {...props} />;
+}
+
+function DateGrid({ style, ...props }: ViewProps) {
+  const { viewYear, viewMonth, draft, today, selectDate } = useDatePickerView();
+  const { minimumDate, maximumDate } = useDatePicker();
+  const cells = React.useMemo(() => getMonthCells(viewYear, viewMonth), [viewYear, viewMonth]);
+
+  const handleSelect = React.useCallback((day: number) => selectDate(new Date(viewYear, viewMonth, day)), [
+    selectDate,
+    viewYear,
+    viewMonth,
+  ]);
+
+  return (
+    <View style={[pickerStyles.dateGrid, style]} role="grid" {...props}>
+      {cells.map((day, index) => {
+        if (day === null) return <View key={`empty-${index}`} style={pickerStyles.dateSlot} />;
+
+        const date = new Date(viewYear, viewMonth, day);
+        const isToday = isSameDay(date, today);
+        return (
+          <View key={`day-${day}`} style={pickerStyles.dateSlot}>
+            <SelectableCell
+              size="date"
+              value={day}
+              selected={isSameDay(date, draft)}
+              current={isToday}
+              disabled={!isDateInRange(date, minimumDate, maximumDate)}
+              accessibilityLabel={isToday ? `Today, ${formatFullDate(date)}` : formatFullDate(date)}
+              onSelect={handleSelect}
+            >
+              {day}
+            </SelectableCell>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function YearGrid({ style, ...props }: ViewProps) {
+  const { viewYear, today, selectYear } = useDatePickerView();
+  const { minimumDate, maximumDate } = useDatePicker();
+  const scrollRef = React.useRef<ScrollViewInstance>(null);
+
+  const currentYear = today.getFullYear();
+  const minYear = minimumDate ? minimumDate.getFullYear() : currentYear - YEAR_RANGE_PAST;
+  const maxYear = maximumDate ? maximumDate.getFullYear() : currentYear + YEAR_RANGE_FUTURE;
+  const years = React.useMemo(
+    () => Array.from({ length: Math.max(0, maxYear - minYear + 1) }, (_, i) => minYear + i),
+    [minYear, maxYear],
+  );
+
+  // Open scrolled to the shown year, a little below the top so its neighbours are visible.
+  React.useEffect(() => {
+    const index = years.indexOf(viewYear);
+    if (index < 0) return;
+    const row = Math.floor(index / 3);
+    const y = Math.max(0, row * (YEAR_CELL_HEIGHT + YEAR_ROW_GAP) - YEAR_SCROLL_LEAD);
+    const frame = requestAnimationFrame(() => scrollRef.current?.scrollTo({ y, animated: false }));
+    return () => cancelAnimationFrame(frame);
+  }, [years, viewYear]);
+
+  return (
+    <ScrollView
+      ref={scrollRef}
+      style={pickerStyles.yearScroll}
+      contentContainerStyle={pickerStyles.yearContent}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={[pickerStyles.yearGrid, style]} role="grid" {...props}>
+        {years.map((year) => (
+          <View key={year} style={pickerStyles.yearSlot}>
+            <SelectableCell
+              size="year"
+              value={year}
+              selected={year === viewYear}
+              current={year === currentYear}
+              accessibilityLabel={`${year}`}
+              onSelect={selectYear}
+            >
+              {year}
+            </SelectableCell>
+          </View>
+        ))}
+      </View>
+    </ScrollView>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// SelectableCell (internal): one date, or one year
+// ---------------------------------------------------------------------------
+
+type CellSize = 'date' | 'year';
+
+type SelectableCellProps = {
+  /** A date is a 40dp circle, a year a 72×36dp pill. */
+  size: CellSize;
+  /** What `onSelect` is called with: the day of the month, or the year. */
+  value: number;
+  selected: boolean;
+  /** Today, or the current year: drawn outlined in `primary` while it is not selected. */
+  current: boolean;
+  disabled?: boolean;
+  accessibilityLabel: string;
+  onSelect: (value: number) => void;
+  children: React.ReactNode;
+};
+
+/**
+ * A date or a year in its grid: a `Pressable` around a `full`-shaped `Surface` with a state layer and a label.
+ * Selected is `primary` with `onPrimary` text, and the current one is outlined in `primary`. A `value` and one
+ * stable `onSelect` keep the 42 cells from re-rendering when the picker re-renders.
+ */
+const SelectableCell = React.memo(function ({
+  size,
+  value,
+  selected,
+  current,
+  disabled = false,
+  accessibilityLabel,
+  onSelect,
+  children,
+}: SelectableCellProps) {
+  const outlined = current && !selected;
+  cellStyles.useVariants({ size, selected, current: outlined, disabled });
+
+  // State layer color per spec: selected `onPrimary`, today `primary`, the rest `onSurfaceVariant`.
+  const stateLayerColor: keyof Scheme = selected ? 'onPrimary' : outlined ? 'primary' : 'onSurfaceVariant';
+
+  const handlePress = React.useCallback(() => onSelect(value), [onSelect, value]);
+
+  return (
+    <Pressable
+      style={cellStyles.root}
+      onPress={handlePress}
+      disabled={disabled}
+      hitSlop={CELL_HIT_SLOP[size]}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ selected, disabled }}
+    >
+      <Surface shape="full" style={cellStyles.container}>
+        <StateLayer color={stateLayerColor} />
+        <Text variant="body" size="large" style={cellStyles.label}>
+          {children}
+        </Text>
+      </Surface>
+    </Pressable>
+  );
+});
+
+// ---------------------------------------------------------------------------
+// DatePickerActions
+// ---------------------------------------------------------------------------
+
+/**
+ * The action row. Buttons in it are text buttons unless a prop says otherwise.
+ *
+ * Wrap the cancel button in a `DatePickerClose` and the OK button in a `DatePickerConfirm`.
+ */
+function DatePickerActions({ style, children, ...props }: DatePickerActionsProps) {
+  return (
+    <Defaults value={ACTIONS_DEFAULTS}>
+      <View style={[pickerStyles.actions, style]} {...props}>
+        {children}
+      </View>
+    </Defaults>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Styles
-// =============================================================================
+// ---------------------------------------------------------------------------
 
 const pickerStyles = StyleSheet.create((theme) => ({
-  // ---- Modal scaffolding ----
-  scrim: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: theme.scheme.scrim,
-  },
-
-  anchor: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
-
-  // ---- Container (surfaceContainerHigh, 28dp corners, level3 elevation) ----
-  // M3 spec: 360dp x 524dp, md.sys.shape.corner.extra-large, md.sys.elevation.level3
-  container: {
+  // Width limit of the card's frame, through `frameStyle`: the spec's width, or the window less the inset.
+  frame: {
     width: CONTAINER_WIDTH,
+    maxWidth: '100%',
+  },
+
+  // Applied to the card's Surface. The card owns the corners, the elevation and the window-bound height limit.
+  // md.comp.date-picker.modal.container.color.
+  container: {
     height: CONTAINER_HEIGHT,
     backgroundColor: theme.scheme.surfaceContainerHigh,
-    borderRadius: theme.shape.xlarge,
-    ...theme.elevation[3],
-    overflow: 'hidden',
   },
 
-  // ---- Header (120dp height) ----
   header: {
     height: HEADER_HEIGHT,
     paddingHorizontal: HEADER_PADDING_HORIZONTAL,
@@ -690,237 +978,231 @@ const pickerStyles = StyleSheet.create((theme) => ({
     justifyContent: 'flex-end',
   },
 
-  // M3 spec: Supporting text — 14pt/20pt, 500 weight, 0.1pt tracking → labelLarge
-  // Color: #49454F → onSurfaceVariant
+  // md.comp.date-picker.modal.header.supporting-text.color.
   supportingText: {
-    ...theme.typography.label.large,
     color: theme.scheme.onSurfaceVariant,
-    marginBottom: 24,
+    marginBottom: SUPPORTING_TEXT_GAP,
   },
 
-  // Headline row: date text + mode toggle icon
-  headlineRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-
-  // M3 spec: Headline — 32pt/40pt, 400 weight, 0 tracking → headlineLarge
-  // Color: #49454F → onSurfaceVariant
-  headlineText: {
-    ...theme.typography.headline.large,
+  // md.comp.date-picker.modal.header.headline.color.
+  headline: {
     color: theme.scheme.onSurfaceVariant,
   },
 
-  // ---- Calendar body ----
-  calendarBody: {
+  body: {
     flex: 1,
     paddingHorizontal: BODY_PADDING_HORIZONTAL,
     paddingTop: BODY_PADDING_TOP,
   },
 
-  // Navigation row: month/year label + prev/next buttons
-  navRow: {
+  nav: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     height: NAV_ROW_HEIGHT,
   },
 
-  monthYearButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 8,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    overflow: 'hidden',
-  },
-
-  // M3 spec: Month/year uses bodyLarge (16pt/24pt, 400wt, 0.5pt tracking)
-  // Color: onSurfaceVariant
-  monthYearText: {
-    ...theme.typography.body.large,
-    color: theme.scheme.onSurfaceVariant,
-    marginLeft: 12,
-  },
-
-  monthYearIcon: {
-    color: theme.scheme.onSurfaceVariant,
-  },
-
   navButtons: {
     flexDirection: 'row',
   },
 
-  // Weekday labels row
-  weekdayRow: {
+  menuButton: {
+    height: MENU_BUTTON_HEIGHT,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: MENU_BUTTON_GAP,
+    paddingLeft: MENU_BUTTON_PADDING_LEFT,
+    paddingRight: MENU_BUTTON_PADDING_RIGHT,
+  },
+
+  menuButtonLabel: {
+    color: theme.scheme.onSurfaceVariant,
+  },
+
+  menuButtonIcon: {
+    color: theme.scheme.onSurfaceVariant,
+  },
+
+  weekdays: {
     flexDirection: 'row',
     height: WEEKDAY_ROW_HEIGHT,
     alignItems: 'center',
   },
 
-  weekdayCell: {
-    width: CELL_WIDTH,
+  weekday: {
+    width: DAY_COLUMN_WIDTH,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
-  // M3 spec: Weekdays — 16pt/24pt, 400 weight, 0.5pt tracking → bodyLarge
-  // Color: #1D1B20 → onSurface
-  weekdayText: {
-    ...theme.typography.body.large,
+  // md.comp.date-picker.modal.weekdays.label-text.color.
+  weekdayLabel: {
     color: theme.scheme.onSurface,
     textAlign: 'center',
   },
 
-  // Date grid: 7 columns, flexWrap
   dateGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
 
-  // Date cell wrapper: CELL_WIDTH wide, DATE_ROW_HEIGHT tall
-  dateCellWrapper: {
-    width: CELL_WIDTH,
+  dateSlot: {
+    width: DAY_COLUMN_WIDTH,
     height: DATE_ROW_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
-  // Date cell: 40dp x 40dp, full corners (circle)
-  // M3 spec: md.sys.shape.corner.full
-  dateCell: {
-    width: DATE_CELL_SIZE,
-    height: DATE_CELL_SIZE,
-    borderRadius: theme.shape.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-
-  // Selected date: primary background
-  // M3 spec: #6750A4 → primary
-  dateCellSelected: {
-    backgroundColor: theme.scheme.primary,
-  },
-
-  // Today (unselected): primary outline, 1dp width
-  // M3 spec: #6750A4, 1dp
-  dateCellToday: {
-    borderWidth: TODAY_OUTLINE_WIDTH,
-    borderColor: theme.scheme.primary,
-  },
-
-  // State layer for date cells: 40dp x 40dp, full corners
-  dateCellStateLayer: {
-    borderRadius: theme.shape.full,
-  },
-
-  // M3 spec: Date label text — 16pt/24pt, 400wt, 0.5pt tracking → bodyLarge
-  // Unselected: #1D1B20 → onSurface
-  dateCellText: {
-    ...theme.typography.body.large,
-    color: theme.scheme.onSurface,
-    textAlign: 'center',
-  },
-
-  // Selected: #FFFFFF → onPrimary
-  dateCellTextSelected: {
-    color: theme.scheme.onPrimary,
-  },
-
-  // Today: #6750A4 → primary
-  dateCellTextToday: {
-    color: theme.scheme.primary,
-  },
-
-  // Disabled date text
-  dateCellTextDisabled: {
-    opacity: theme.state.disabledContent,
-  },
-
-  // ---- Year picker ----
-  yearPickerScroll: {
+  yearScroll: {
     flex: 1,
   },
 
-  yearPickerContent: {
+  yearContent: {
     padding: YEAR_GRID_PADDING,
   },
 
   yearGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    rowGap: YEAR_CELL_GAP_VERTICAL,
+    rowGap: YEAR_ROW_GAP,
   },
 
-  yearCellWrapper: {
-    width: '33.33%',
+  yearSlot: {
+    width: YEAR_COLUMN_WIDTH,
     alignItems: 'center',
   },
 
-  // Year cell: 72dp x 36dp, full corners
-  // M3 spec: md.sys.shape.corner.full
-  yearCell: {
-    width: YEAR_CELL_WIDTH,
-    height: YEAR_CELL_HEIGHT,
-    borderRadius: theme.shape.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-
-  // Selected year: primary background
-  // M3 spec: #6750A4 → primary
-  yearCellSelected: {
-    backgroundColor: theme.scheme.primary,
-  },
-
-  // Current year (unselected): primary outline
-  yearCellCurrent: {
-    borderWidth: TODAY_OUTLINE_WIDTH,
-    borderColor: theme.scheme.primary,
-  },
-
-  // Year state layer: 72dp x 36dp, full corners
-  yearCellStateLayer: {
-    borderRadius: theme.shape.full,
-  },
-
-  // M3 spec: Year label text — 16pt/24pt, 400wt, 0.5pt tracking → bodyLarge
-  // Unselected: #49454F → onSurfaceVariant
-  yearCellText: {
-    ...theme.typography.body.large,
-    color: theme.scheme.onSurfaceVariant,
-    textAlign: 'center',
-  },
-
-  // Selected year text: #FFFFFF → onPrimary
-  yearCellTextSelected: {
-    color: theme.scheme.onPrimary,
-  },
-
-  // Current year text (unselected): primary
-  yearCellTextCurrent: {
-    color: theme.scheme.primary,
-  },
-
-  // ---- Bottom bar: actions ----
-  bottomBar: {
+  actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    gap: 8,
+    paddingHorizontal: ACTIONS_PADDING_HORIZONTAL,
+    paddingVertical: ACTIONS_PADDING_VERTICAL,
+    gap: ACTIONS_GAP,
   },
 }));
 
-// =============================================================================
+// A date or a year. Variants run in the order they are written, so a later one wins: selected over current
+// over the size's own color.
+const cellStyles = StyleSheet.create((theme) => ({
+  root: {
+    variants: {
+      size: {
+        date: { width: DATE_CELL_SIZE, height: DATE_CELL_SIZE },
+        year: { width: YEAR_CELL_WIDTH, height: YEAR_CELL_HEIGHT },
+      },
+    },
+  },
+
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    variants: {
+      size: {
+        date: { width: DATE_CELL_SIZE, height: DATE_CELL_SIZE },
+        year: { width: YEAR_CELL_WIDTH, height: YEAR_CELL_HEIGHT },
+      },
+      // md.comp.date-picker.modal.date.today.container.outline.color and .width.
+      current: {
+        true: { borderWidth: TODAY_OUTLINE_WIDTH, borderColor: theme.scheme.primary },
+        false: {},
+      },
+      // md.comp.date-picker.modal.date.selected.container.color.
+      selected: {
+        true: { backgroundColor: theme.scheme.primary },
+        false: {},
+      },
+      disabled: {
+        true: {},
+        false: {},
+      },
+    },
+  },
+
+  label: {
+    textAlign: 'center',
+
+    variants: {
+      // md.comp.date-picker.modal.date.unselected.label-text.color, and the year's unselected color.
+      size: {
+        date: { color: theme.scheme.onSurface },
+        year: { color: theme.scheme.onSurfaceVariant },
+      },
+      // md.comp.date-picker.modal.date.today.label-text.color.
+      current: {
+        true: { color: theme.scheme.primary },
+        false: {},
+      },
+      // md.comp.date-picker.modal.date.selected.label-text.color.
+      selected: {
+        true: { color: theme.scheme.onPrimary },
+        false: {},
+      },
+      disabled: {
+        true: { opacity: theme.state.disabledContent },
+        false: {},
+      },
+    },
+  },
+}));
+
+// ---------------------------------------------------------------------------
 // Exports
-// =============================================================================
+// ---------------------------------------------------------------------------
 
 DatePicker.displayName = 'DatePicker';
+DatePickerTrigger.displayName = 'DatePickerTrigger';
+DatePickerClose.displayName = 'DatePickerClose';
+DatePickerConfirm.displayName = 'DatePickerConfirm';
+DatePickerView.displayName = 'DatePickerView';
+DatePickerSession.displayName = 'DatePickerSession';
+DatePickerHeader.displayName = 'DatePickerHeader';
+DatePickerSupportingText.displayName = 'DatePickerSupportingText';
+DatePickerHeadline.displayName = 'DatePickerHeadline';
+DatePickerDivider.displayName = 'DatePickerDivider';
+DatePickerBody.displayName = 'DatePickerBody';
+DatePickerNav.displayName = 'DatePickerNav';
+MenuButton.displayName = 'MenuButton';
+DatePickerWeekdays.displayName = 'DatePickerWeekdays';
+DatePickerGrid.displayName = 'DatePickerGrid';
+DateGrid.displayName = 'DateGrid';
+YearGrid.displayName = 'YearGrid';
+SelectableCell.displayName = 'SelectableCell';
+DatePickerActions.displayName = 'DatePickerActions';
 
-export type { DatePickerProps };
-export { DatePicker };
+export type {
+  DatePickerActionsProps,
+  DatePickerBodyProps,
+  DatePickerCloseProps,
+  DatePickerConfirmProps,
+  DatePickerDividerProps,
+  DatePickerGridProps,
+  DatePickerHeaderProps,
+  DatePickerHeadlineProps,
+  DatePickerNavProps,
+  DatePickerPanel,
+  DatePickerProps,
+  DatePickerSupportingTextProps,
+  DatePickerTriggerProps,
+  DatePickerViewProps,
+  DatePickerWeekdaysProps,
+};
+export {
+  DatePicker,
+  DatePickerActions,
+  DatePickerBody,
+  DatePickerClose,
+  DatePickerConfirm,
+  DatePickerDivider,
+  DatePickerGrid,
+  DatePickerHeader,
+  DatePickerHeadline,
+  DatePickerNav,
+  DatePickerSupportingText,
+  DatePickerTrigger,
+  DatePickerView,
+  DatePickerWeekdays,
+  useDatePicker,
+  useDatePickerView,
+};

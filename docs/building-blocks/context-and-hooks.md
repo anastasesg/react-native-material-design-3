@@ -159,6 +159,6 @@ value.value = withSpring(target, motion.spatial.value); // position, shape, scal
 - Reduced motion — spatial springs snap near-instantly, effect springs use faster fades. The device setting or the library's `reducedMotion` theme setting decides.
 - Re-resolving when speed, scheme, or reduced motion preference changes
 
-**Used by:** Pressable (interaction springs), Surface (rest shape transitions), Overlay (and so Dialog), DatePicker, TimePicker, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton.
+**Used by:** Pressable (interaction springs), Surface (rest shape transitions), Overlay (and so Dialog and DatePicker), TimePicker, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton.
 
 <!-- docs-sync: 24ef84704a1c -->

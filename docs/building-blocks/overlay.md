@@ -104,6 +104,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md), through both `Overlay` and `OverlayCard`.
+[`Dialog`](../components/dialog.md) and [`DatePicker`](../components/date-picker.md), each through both `Overlay` and `OverlayCard`.
 
 <!-- docs-sync: 2d50e3ec8123 -->
