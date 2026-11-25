@@ -8,11 +8,11 @@ import React from 'react';
 import { Platform, type StyleProp, StyleSheet as NativeStyleSheet, type ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { LabelTooltip } from '@/components/custom/label-tooltip';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltips';
 import type { Scheme } from '@/theme/scheme';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
@@ -234,9 +234,9 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
   onSelectedChange?: (selected: boolean) => void;
 
   /**
-   * Plain tooltip text shown on long press (native) or hover (web/desktop).
-   * M3 spec requires icon buttons to display a tooltip describing their action.
-   * Also used as fallback for `accessibilityLabel` when not explicitly provided.
+   * Shortcut for a plain tooltip: its text, shown on a long press, or on hover and keyboard focus on web.
+   * M3 asks every icon button for a tooltip describing its action. To use your own `Tooltip` instead, leave
+   * this out and wrap the button in one. Also used as fallback for `accessibilityLabel`.
    */
   tooltip?: string;
 
@@ -286,10 +286,12 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  *
  * ## Tooltip
  *
- * When `tooltip` is provided, the button is automatically wrapped in a
- * `<Tooltip variant="plain">`. The tooltip text is also used as fallback
- * for `accessibilityLabel` when not explicitly provided, and as
- * `accessibilityHint` when both label and tooltip are present.
+ * When `tooltip` is provided, the button is wrapped in a plain `Tooltip`, which adds
+ * no view of its own. The tooltip text is also used as fallback for
+ * `accessibilityLabel` when not explicitly provided, and as `accessibilityHint`
+ * when both label and tooltip are present. For a rich or customized tooltip, leave
+ * the prop out and wrap the button in a `Tooltip` with `TooltipTrigger asChild`.
+ * Use one or the other.
  *
  * ## Ambients
  *
@@ -394,11 +396,6 @@ function IconButtonBody({
   if (__DEV__ && !(accessibilityLabel ?? tooltip)) {
     console.warn('IconButton: icon-only buttons require an accessibilityLabel (or tooltip) prop for screen readers.');
   }
-  if (__DEV__ && !tooltip) {
-    console.warn(
-      'IconButton: M3 spec requires a tooltip describing the action. Provide a `tooltip` prop for hover/long-press affordance.',
-    );
-  }
   if (
     __DEV__ &&
     !requested &&
@@ -495,17 +492,7 @@ function IconButtonBody({
     </Pressable>
   );
 
-  // Wrap in Tooltip when tooltip text is provided
-  if (tooltip) {
-    return (
-      <Tooltip variant="plain">
-        <TooltipTrigger>{button}</TooltipTrigger>
-        <TooltipContent>{tooltip}</TooltipContent>
-      </Tooltip>
-    );
-  }
-
-  return button;
+  return <LabelTooltip tooltip={tooltip}>{button}</LabelTooltip>;
 }
 
 // ---------------------------------------------------------------------------

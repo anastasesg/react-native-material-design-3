@@ -100,7 +100,12 @@ The heights are minimums: a wrapped title or a subtitle makes the bar taller. Th
 
 ## Ambients
 
-`AppbarLeading` and `AppbarActions` set `Defaults.iconButton` to the standard variant for the icon buttons they hold, so a bare `IconButton` in a slot is drawn as M3 draws it. The providers sit on the slots, not on the root, so a button the consumer places in the content area of a flexible bar keeps its own look. A `variant` on an icon button still wins.
+`AppbarLeading` and `AppbarActions` set two [`Defaults`](../building-blocks/ambients.md) for what they hold:
+
+- `iconButton.variant` is `'standard'`, so a bare `IconButton` in a slot is drawn as M3 draws it.
+- `tooltip.placement` is `'bottom'`, so a [`Tooltip`](./tooltips.md) in a slot opens under its trigger, as M3 places one in an app bar.
+
+The providers sit on the slots, not on the root, so a button the consumer places in the content area of a flexible bar keeps its own look. A `variant` on an icon button, or a `placement` on a `TooltipView`, still wins.
 
 `Appbar` reads nothing and resets nothing: it is not a seam host.
 
@@ -143,9 +148,9 @@ The heights are minimums: a wrapped title or a subtitle makes the bar taller. Th
 ## Known limits
 
 - The bar does not watch a scroll view. `elevation="on-scroll"` is set by the consumer, and the hide-on-scroll and compress-to-small behaviors are not implemented.
-- The on-scroll container has no level-2 shadow: the container is not interactive, so it does not sit in `Surface`, which needs a `Pressable`.
+- The on-scroll container has no level-2 shadow: it is a plain view, not a `Surface`.
 - Leading icons are drawn in `on-surface-variant`. The spec wants `on-surface` for the leading icon, which needs a content color ambient.
 - The flexible variants have no taller minimum for a subtitle (136dp and 152dp in the spec). The title block's own height decides.
 - `Search` keeps an animated horizontal margin, and a `style` on it replaces that margin. Pass `style={{ marginHorizontal: 0 }}` to the `Search` in `AppbarSearch` and let the row padding set the spacing.
 
-<!-- docs-sync: e635ec958aaf -->
+<!-- docs-sync: c466b08b615d -->

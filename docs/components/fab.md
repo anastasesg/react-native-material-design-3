@@ -55,7 +55,7 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 | `restShape`                  | `ShapeSpec`                             | auto (from `size`)   | Override the rest (unpressed) shape token or per-corner object                  |
 | `interactionShapes`          | `SurfaceInteractions['shapes']`         | auto (press morph)   | Override per-interaction target shapes. Pass `{}` to disable all shape morphing |
 | `elevation`                  | `ElevationLevel \| SharedValue<number>` | `3`                  | Elevation level (0–5). `SharedValue` enables smooth animated transitions        |
-| `tooltip`                    | `string`                                | —                    | Tooltip text. Also used as fallback `accessibilityLabel`                        |
+| `tooltip`                    | `string`                                | —                    | Shortcut for a plain tooltip. Also used as fallback `accessibilityLabel`        |
 | `accessibilityLabel`         | `string`                                | —                    | Screen reader label. At least one of `accessibilityLabel` or `tooltip` required |
 | `style`                      | `StyleProp<ViewStyle>`                  | —                    | Style applied to the root Pressable wrapper                                     |
 | `containerStyle`             | `StyleProp<ViewStyle>`                  | —                    | Style for the inner Surface (the visible FAB)                                   |
@@ -259,7 +259,9 @@ A `console.warn` fires **in all builds** if neither is provided (not just `__DEV
 
 ### Tooltip
 
-When the `tooltip` prop is set, the FAB is wrapped in a `<Tooltip variant="plain">` that shows the text on hover (web) or long press (native), per M3 guidelines: "When hovering over a FAB on web products, FABs should display a tooltip."
+M3 asks for a tooltip on a FAB hovered on web. The `tooltip` prop is a string shortcut for a plain [`Tooltip`](./tooltips.md): the FAB is wrapped in one through the internal `LabelTooltip`, which adds no view, and the text shows on a long press, or on hover and keyboard focus on web. A toggle FAB shows `selectedTooltip`, when there is one, while selected.
+
+Leaving the prop out never warns. For a rich or customized tooltip, leave it out, wrap the FAB in a `Tooltip` with `TooltipTrigger asChild` and give the FAB an `accessibilityLabel`. Use one or the other.
 
 ### Touch Targets
 
@@ -427,4 +429,4 @@ const elevation = useSharedValue(3);
 </FAB>;
 ```
 
-<!-- docs-sync: d501a50a09e9 -->
+<!-- docs-sync: e891d305453e -->

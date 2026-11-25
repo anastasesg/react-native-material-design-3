@@ -75,7 +75,7 @@ export default function AppBarsScreen() {
       renderPreview={(v) => {
         const leading = v.leadingIcon && (
           <AppbarLeading>
-            <IconButton accessibilityLabel="Back">
+            <IconButton accessibilityLabel="Back" tooltip="Back">
               <IconButtonIcon name="arrow_back" />
             </IconButton>
           </AppbarLeading>

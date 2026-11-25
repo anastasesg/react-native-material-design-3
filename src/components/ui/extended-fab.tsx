@@ -9,12 +9,12 @@ import { type StyleProp, type View, type ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { LabelTooltip } from '@/components/custom/label-tooltip';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltips';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
@@ -219,7 +219,7 @@ type ExtendedFABProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> 
    */
   onSelectedChange?: (selected: boolean) => void;
   /**
-   * Plain tooltip text shown on long press (native) or hover (web/desktop).
+   * Shortcut for a plain tooltip: its text, shown on a long press, or on hover and keyboard focus on web.
    */
   tooltip?: string;
   /**
@@ -480,16 +480,7 @@ const ExtendedFAB = React.memo(function ({
     </Pressable>
   );
 
-  if (resolvedTooltip) {
-    return (
-      <Tooltip variant="plain">
-        <TooltipTrigger>{button}</TooltipTrigger>
-        <TooltipContent>{resolvedTooltip}</TooltipContent>
-      </Tooltip>
-    );
-  }
-
-  return button;
+  return <LabelTooltip tooltip={resolvedTooltip}>{button}</LabelTooltip>;
 });
 
 // =============================================================================

@@ -41,7 +41,7 @@ With no element child, or a fragment, it warns in `__DEV__` and renders its chil
 
 ## What a trigger passes
 
-A trigger passes the child `onPress` and `aria-expanded`, and nothing else.
+Most triggers pass the child `onPress` and `aria-expanded`, and nothing else. `TooltipTrigger` is the exception: a [tooltip](../components/tooltips.md) also needs the long press, hover and focus handlers, sets `aria-describedby` on web while it is open, and sets `aria-expanded` only when it is persistent. A trigger leaves an ARIA prop out rather than passing `undefined`, so it never replaces the one another trigger between it and the element sets.
 
 - Give the child ARIA props, never `accessibilityState`. `Button` and `IconButton` spread their unknown props after their own `accessibilityState`, so a merged one would replace their `disabled` and `checked`. `aria-expanded` is a separate prop and leaves it alone.
 - Never give the child an `accessibilityLabel`. A text button is named by its text, and a label from the trigger would replace it for a screen reader. The consumer labels an icon button, and `IconButton` warns in `__DEV__` when it has no label.
@@ -74,7 +74,7 @@ function MenuTrigger({ asChild = false, onPress, children, ...props }: MenuTrigg
 
 Without `asChild` the trigger renders a plain pressable around its children. With it, the child is the trigger. Wrap one pressable: a card with two buttons would trigger from both.
 
-Inside the library the triggers share this shape as `PressTrigger` (`src/components/custom/trigger.tsx`): the host passes `action`, which runs after the part's own `onPress`, and its ARIA props. It is internal, so it is not a package export. `DialogTrigger`, `DialogClose`, the trigger, close and confirm parts of `DatePicker` and `TimePicker`, `FABMenuTrigger` and `DrawerTrigger` are built on it.
+Inside the library the triggers share this shape as `PressTrigger` (`src/components/custom/trigger.tsx`): the host passes `action`, which runs after the part's own `onPress`, and its ARIA props. It is internal, so it is not a package export. `DialogTrigger`, `DialogClose`, the trigger, close and confirm parts of `DatePicker` and `TimePicker`, `FABMenuTrigger`, `TooltipTrigger` and `DrawerTrigger` are built on it.
 
 `DrawerTrigger`, in `navigation/drawer` and `navigation/expo/drawer`, is one of them:
 

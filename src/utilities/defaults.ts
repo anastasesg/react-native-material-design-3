@@ -5,6 +5,7 @@ import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/but
 import type { ChipElevation, ChipType } from '@/components/ui/chips';
 import type { FABColorStyle, FABSize } from '@/components/ui/fab';
 import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
+import type { TooltipPlacement } from '@/components/ui/tooltips';
 import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
 
 /**
@@ -50,6 +51,10 @@ type ComponentDefaults = {
     type?: ChipType;
     elevation?: ChipElevation;
     disabled?: boolean;
+  };
+  tooltip: {
+    /** The side of its trigger a `TooltipView` prefers. An app bar sets `'bottom'` for the tooltips of its slots. */
+    placement?: TooltipPlacement;
   };
   /** Read by `FAB` only: `ExtendedFAB` is a different component. */
   fab: {

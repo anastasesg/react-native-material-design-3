@@ -29,6 +29,7 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
   onPressIn?: (e: TapEvent) => void;
   onPressOut?: (e: TapEvent) => void;
   onLongPress?: (e: LongPressEvent) => void;
+  onLongPressOut?: (e: LongPressEvent) => void; // Needs onLongPress
   onHoverIn?: (e: HoverEvent) => void;
   onHoverOut?: (e: HoverEvent) => void;
   onFocus?: (e: NativeSyntheticEvent<TargetedEvent>) => void;
@@ -134,11 +135,13 @@ A Pressable always allocates its own eight shared values, because hooks cannot a
 | Gesture        | Trigger             | Thread | Progress                                                                    |
 | -------------- | ------------------- | ------ | --------------------------------------------------------------------------- |
 | **Tap**        | Touch down/up       | UI     | `onBegin` → 1, `onFinalize` → 0; `onPress` fires from `onDeactivate`        |
-| **Long press** | Hold > delay        | UI     | Takes priority over tap via `useExclusiveGestures`; fires from `onActivate` |
+| **Long press** | Hold > delay        | UI     | Takes priority over tap via `useExclusiveGestures`; `onLongPress` fires from `onActivate`, `onLongPressOut` from `onDeactivate` |
 | **Hover**      | Pointer enter/leave | UI     | `onBegin` → 1, `onFinalize` → 0                                             |
 | **Drag**       | Pan (opt-in)        | UI     | `onActivate` → 1, `onFinalize` → 0                                          |
 
 All gestures are created with the RNGH v3 hooks (`useTapGesture`, `useLongPressGesture`, `useHoverGesture`, `usePanGesture`) and their callbacks run as worklets on the **UI thread**. Spring animations fire directly inside callbacks via `withSpring`. JS callbacks (onPress, onPressIn, etc.) are scheduled back to the RN thread via `scheduleOnRN`.
+
+`onLongPressOut` runs once a recognized long press ends, whether the finger lifts or the gesture is cancelled, and never without `onLongPress`. Use it for work that waits for the release: `onPressOut` belongs to the tap, which gives way to the long press. [`Tooltip`](../components/tooltips.md) starts its dismiss timer from it. It has not been run on a device.
 
 The drag gesture only tracks drag state for the state layer and other consumers of `drag` progress. It does not move the view; translation is the consumer's job through the `gesture` prop.
 
@@ -293,4 +296,4 @@ import { Surface } from '@/components/custom/surface';
 
 The building blocks inside read interaction progress automatically via `useInteraction()` — no wiring needed.
 
-<!-- docs-sync: 50492c2012b9 -->
+<!-- docs-sync: ccf77a3b0bfd -->

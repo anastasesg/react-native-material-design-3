@@ -5,7 +5,7 @@ paths:
 
 # Component standard
 
-`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Sixteen components follow the standard today: `button`, `icon-button`, `split-button`, `button-group`, `fab`, `extended-fab`, `fab-menu`, `search`, `text-field`, `app-bar`, `dialog`, `date-picker`, `time-picker`, `toolbars`, `chips`, `menus`. The rest are legacy and listed in `scripts/legacy-components.txt`.
+`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Seventeen components follow the standard today: `button`, `icon-button`, `split-button`, `button-group`, `fab`, `extended-fab`, `fab-menu`, `search`, `text-field`, `app-bar`, `dialog`, `date-picker`, `time-picker`, `toolbars`, `chips`, `menus`, `tooltips`. The rest are legacy and listed in `scripts/legacy-components.txt`.
 
 Building blocks have their own docs: `docs/building-blocks/pressable.md`, `surface.md`, `state-layer.md`, `context-and-hooks.md`. Animation follows `docs/stack-playbook.md` and `.claude/rules/motion.md`. Styling follows `.claude/rules/unistyles.md` and `.claude/rules/tokens.md`.
 
@@ -14,6 +14,7 @@ Building blocks have their own docs: `docs/building-blocks/pressable.md`, `surfa
 The consumer assembles a component from sub-components. The parent owns state and shares it through context; sub-components read it.
 
 - Content is children, never props. No `label`, `title`, `headline`, `icon`, `leading`, `trailing`, `supportingText`, `badge` or other `ReactNode`, `string` or `MaterialSymbol` props that carry content. Write `<Button><ButtonIcon name="add" /><ButtonLabel>Add</ButtonLabel></Button>`, not `<Button icon="add" label="Add" />`.
+- One exception: `tooltip` (and `selectedTooltip` on the two FABs) on `IconButton`, `FAB` and `ExtendedFAB`. It is a string shortcut for a plain tooltip that keeps the tree shallow, and it goes through the internal `LabelTooltip` (`src/components/custom/label-tooltip.tsx`). Leaving it out never warns, so a consumer can wrap the component in a `Tooltip` of their own, which is also how a rich or customized tooltip is made. Do not add the prop to another component without asking.
 - Parent state reaches sub-components through `createComponentContext` (`createOptionalComponentContext` when the parent is optional), from `src/utilities/create-component-context.ts`. Each component exports its hook (`useButton`).
 - No `cloneElement`, no `forwardRef` (React 19 passes `ref` as a prop), no injected props, no `__internal__` props. The one exception is `Slot` (`src/utilities/slot.tsx`), which a trigger uses for `asChild`; see Composition.
 - No child-type scanning in render. A parent must not walk `children` with `child.type === X` to find slots, count children or move them. Each sub-component renders itself where the consumer put it. Scanning `children` inside an `if (__DEV__)` block to warn about bad composition is allowed (`childGuard`, `warnUnexpectedChild`).

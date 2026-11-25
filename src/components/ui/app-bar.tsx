@@ -43,11 +43,15 @@ const [AppbarProvider, useAppbar] = createComponentContext<AppbarContextValue>('
 // ---------------------------------------------------------------------------
 
 /**
- * The icon buttons an app bar places are standard: M3 draws them as bare icons on the container.
- * `AppbarLeading` and `AppbarActions` set it, not the root, so a consumer's own button in the content
- * area of a flexible bar keeps its look. A prop on the button still wins.
+ * What an app bar's slots set for what they hold. The icon buttons an app bar places are standard: M3 draws
+ * them as bare icons on the container. A plain tooltip in an app bar goes below its trigger (M3 tooltip
+ * placement). `AppbarLeading` and `AppbarActions` set it, not the root, so a consumer's own button in the
+ * content area of a flexible bar keeps its look. A prop still wins.
  */
-const ICON_BUTTON_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { variant: 'standard' } };
+const SLOT_DEFAULTS: Partial<ComponentDefaults> = {
+  iconButton: { variant: 'standard' },
+  tooltip: { placement: 'bottom' },
+};
 
 /** md.comp.app-bar.small.title.font, medium-flexible.title.font and large-flexible.title.font. */
 const TITLE_TYPOGRAPHY: Record<AppbarVariant, { variant: TextVariant; size: TextSize }> = {
@@ -150,10 +154,13 @@ function AppbarRow({ style, ...props }: AppbarRowProps) {
 
 type AppbarLeadingProps = ViewProps;
 
-/** The start slot, for the navigation icon button. Sets `Defaults.iconButton` to standard for what it holds. */
+/**
+ * The start slot, for the navigation icon button. For what it holds, icon buttons default to standard and
+ * tooltips to the bottom side.
+ */
 function AppbarLeading({ style, ...props }: AppbarLeadingProps) {
   return (
-    <Defaults value={ICON_BUTTON_DEFAULTS}>
+    <Defaults value={SLOT_DEFAULTS}>
       <View style={[styles.slot, style]} {...props} />
     </Defaults>
   );
@@ -161,10 +168,10 @@ function AppbarLeading({ style, ...props }: AppbarLeadingProps) {
 
 type AppbarActionsProps = ViewProps;
 
-/** The end slot, for action icon buttons. Sets `Defaults.iconButton` to standard for what it holds. */
+/** The end slot, for action icon buttons. It sets the same defaults as `AppbarLeading`. */
 function AppbarActions({ style, ...props }: AppbarActionsProps) {
   return (
-    <Defaults value={ICON_BUTTON_DEFAULTS}>
+    <Defaults value={SLOT_DEFAULTS}>
       <View style={[styles.slot, styles.actions, style]} {...props} />
     </Defaults>
   );

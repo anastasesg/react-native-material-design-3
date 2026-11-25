@@ -55,7 +55,7 @@ Sub-components **must** be used inside an `IconButton`. Using them outside throw
 | `defaultSelected`  | `boolean`                                                | `false`     | Initial selected state for uncontrolled toggle                       |
 | `onSelectedChange` | `(selected: boolean) => void`                            | —           | Called when toggle state changes                                     |
 | `value`            | `string`                                                 | —           | Identifies the button in the selection of the `ButtonGroup` it sits in. Does nothing outside a group (dev warning) |
-| `tooltip`          | `string`                                                 | —           | Tooltip text on hover/long-press. Falls back as `accessibilityLabel` |
+| `tooltip`          | `string`                                                 | —           | Shortcut for a [plain tooltip](#tooltip). Falls back as `accessibilityLabel` |
 | `style`            | `StyleProp<ViewStyle>`                                   | —           | Style applied to the root Pressable (margin, positioning)            |
 | `containerStyle`   | `StyleProp<ViewStyle>`                                   | —           | Style for the inner Surface (the visible container)                  |
 | `onPress`          | `(e: TapEvent) => void`                                  | —           | Press callback                                                       |
@@ -314,14 +314,35 @@ Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant`
 
 ## Tooltip
 
-M3 spec requires icon buttons to display a tooltip describing their action. When the `tooltip` prop is provided:
+M3 asks every icon button for a tooltip that describes its action. There are two ways to add one. Use one of them, not both.
 
-1. The entire button is wrapped in `<Tooltip variant="plain">`
-2. The tooltip text is shown on hover (web) or long press (native)
+### The `tooltip` prop
+
+A string for a plain [`Tooltip`](./tooltips.md), which keeps the tree shallow:
+
+1. The button is wrapped in a plain tooltip through the internal `LabelTooltip`. The wrapper adds no view, so the button lays out as it does without one, inside a `ButtonGroup` too
+2. The text is shown on a long press, or on hover and keyboard focus on web
 3. If `accessibilityLabel` is not provided, `tooltip` is used as the fallback label
 4. If both `accessibilityLabel` and `tooltip` are provided, the tooltip becomes `accessibilityHint`
 
-A `__DEV__` warning fires when `tooltip` is omitted.
+Leaving the prop out never warns.
+
+### Your own tooltip
+
+For a rich or customized tooltip, leave the prop out and wrap the button. The tooltip then does not name the button for a screen reader, so give it an `accessibilityLabel`.
+
+```tsx
+<Tooltip>
+  <TooltipTrigger asChild>
+    <IconButton accessibilityLabel="Settings">
+      <IconButtonIcon name="settings" />
+    </IconButton>
+  </TooltipTrigger>
+  <TooltipView offset={8}>
+    <TooltipSupportingText>Settings</TooltipSupportingText>
+  </TooltipView>
+</Tooltip>
+```
 
 ---
 
@@ -356,7 +377,6 @@ All of this lives in `Pressable` and `Surface`; `IconButton` adds nothing of its
 In `__DEV__` mode, warnings fire for the following. They are written inline in the component body, so they repeat on every render until the prop is fixed:
 
 - Missing `accessibilityLabel` and `tooltip` (icon-only buttons need a label)
-- Missing `tooltip` (required by M3 spec)
 - Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
 - Toggle `IconButtonIcon` without `selectedName` (no visual selection feedback)
 
@@ -512,4 +532,4 @@ import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 9074de885a0a -->
+<!-- docs-sync: 2e7b887926b1 -->

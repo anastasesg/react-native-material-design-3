@@ -9,11 +9,11 @@ import { type StyleProp, type ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { LabelTooltip } from '@/components/custom/label-tooltip';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltips';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
@@ -251,7 +251,7 @@ type FABProps = FABBaseProps &
         /** Describes the FAB action for screen readers (e.g. "Compose a new message"). */
         accessibilityLabel: string;
         /**
-         * Plain tooltip text shown on long press (native) or hover (web/desktop).
+         * Shortcut for a plain tooltip: its text, shown on a long press, or on hover and keyboard focus on web.
          * Also used as fallback `accessibilityLabel` when none is explicitly provided.
          */
         tooltip?: string;
@@ -260,7 +260,7 @@ type FABProps = FABBaseProps &
         /** Describes the FAB action for screen readers (e.g. "Compose a new message"). */
         accessibilityLabel?: string;
         /**
-         * Plain tooltip text shown on long press (native) or hover (web/desktop).
+         * Shortcut for a plain tooltip: its text, shown on a long press, or on hover and keyboard focus on web.
          * Also used as fallback `accessibilityLabel` when none is explicitly provided.
          *
          * **Required** when `accessibilityLabel` is not provided — ensures screen readers
@@ -490,17 +490,7 @@ const FAB = React.memo(function ({
     </Pressable>
   );
 
-  // Wrap in Tooltip when tooltip text is provided
-  if (resolvedTooltip) {
-    return (
-      <Tooltip variant="plain">
-        <TooltipTrigger>{button}</TooltipTrigger>
-        <TooltipContent>{resolvedTooltip}</TooltipContent>
-      </Tooltip>
-    );
-  }
-
-  return button;
+  return <LabelTooltip tooltip={resolvedTooltip}>{button}</LabelTooltip>;
 });
 
 // =============================================================================

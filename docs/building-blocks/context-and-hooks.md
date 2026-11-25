@@ -167,7 +167,7 @@ const setRef = useTriggerRef(ref, setTrigger);
 - Every open measures afresh. A close keeps the last value for the exit animation. A change of window size measures again, and a move of an ancestor alone does not.
 - `useTriggerRef` hands the node to `setTrigger` and still serves the consumer's `ref`, a callback (with or without a cleanup) or an object.
 
-Used by [`Menu`](../components/menus.md).
+Used by [`Menu`](../components/menus.md) and [`Tooltip`](../components/tooltips.md).
 
 ### useMotionConfig
 

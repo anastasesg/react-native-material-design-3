@@ -56,7 +56,7 @@ Sub-components **must** be used inside an `ExtendedFAB`. Using them outside thro
 | `restShape`                  | `ShapeSpec`                             | auto (from `size`)   | Override the rest (unpressed) shape token or per-corner object                  |
 | `interactionShapes`          | `SurfaceInteractions['shapes']`         | auto (press morph)   | Override per-interaction target shapes. Pass `{}` to disable all shape morphing |
 | `elevation`                  | `ElevationLevel \| SharedValue<number>` | `3`                  | Elevation level (0–5). `SharedValue` enables smooth animated transitions        |
-| `tooltip`                    | `string`                                | —                    | Tooltip text shown on long press (native) / hover (web)                         |
+| `tooltip`                    | `string`                                | —                    | Shortcut for a plain tooltip                                                    |
 | `selectedTooltip`            | `string`                                | —                    | Tooltip text for toggle selected state. Ignored unless `toggle={true}`          |
 | `accessibilityLabel`         | `string`                                | —                    | Screen reader label override                                                    |
 | `selectedAccessibilityLabel` | `string`                                | —                    | A11y label for toggle selected state. Falls back to `selectedTooltip`           |
@@ -278,7 +278,9 @@ In toggle mode, `selectedAccessibilityLabel` overrides the label when selected. 
 
 ### Tooltip
 
-When the `tooltip` prop is set, the Extended FAB is wrapped in a `<Tooltip variant="plain">` that shows the text on hover (web) or long press (native), per M3 guidelines.
+The `tooltip` prop is a string shortcut for a plain [`Tooltip`](./tooltips.md): the Extended FAB is wrapped in one through the internal `LabelTooltip`, which adds no view, and the text shows on a long press, or on hover and keyboard focus on web. A toggle shows `selectedTooltip`, when there is one, while selected. M3 says an extended FAB does not need a tooltip, because its label is visible.
+
+For a rich or customized tooltip, leave the prop out and wrap the Extended FAB in a `Tooltip` with `TooltipTrigger asChild`. Use one or the other.
 
 ### Touch Targets
 
@@ -482,4 +484,4 @@ All inferred values are documented in source comments with explicit notes about 
 </ExtendedFAB>
 ```
 
-<!-- docs-sync: c630d06078b3 -->
+<!-- docs-sync: 662afdac7c0b -->

@@ -14,7 +14,7 @@ A tooltip hangs from an element without taking over the screen. It must not be c
 
 It draws nothing, places nothing and has no dismiss timer. The host positions its content, animates it and decides when it closes.
 
-No component uses it yet, and neither platform has been run.
+[`Tooltip`](../components/tooltips.md) is its one consumer. Neither platform has been run.
 
 ---
 

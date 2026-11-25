@@ -121,6 +121,12 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
   onPressOut?: (e: TapEvent) => void;
   /** Called when a long press gesture is recognized. */
   onLongPress?: (e: LongPressEvent) => void;
+  /**
+   * Called when a recognized long press ends: the finger lifts, or the gesture is cancelled. `onPressOut` is
+   * no substitute, because the tap gives way to the long press as soon as that one activates.
+   * It never runs without `onLongPress`.
+   */
+  onLongPressOut?: (e: LongPressEvent) => void;
 
   /** Called when a pointer enters the view bounds (web/desktop). */
   onHoverIn?: (e: HoverEvent) => void;
@@ -248,6 +254,7 @@ function Pressable({
   onPressIn,
   onPressOut,
   onLongPress,
+  onLongPressOut,
   onHoverIn,
   onHoverOut,
   onFocus,
@@ -321,6 +328,11 @@ function Pressable({
     onActivate: (e) => {
       'worklet';
       if (onLongPress) scheduleOnRN(onLongPress, e);
+    },
+    // Runs only after an activation, whether the finger lifted or the gesture was cancelled.
+    onDeactivate: (e) => {
+      'worklet';
+      if (onLongPressOut) scheduleOnRN(onLongPressOut, e);
     },
   });
 

@@ -14,4 +14,3 @@ src/components/ui/navigation-rail.tsx
 src/components/ui/progress-indicator.tsx
 src/components/ui/slider.tsx
 src/components/ui/tabs.tsx
-src/components/ui/tooltips.tsx

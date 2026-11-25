@@ -26,4 +26,5 @@ docs/components/time-picker.md	src/components/ui/time-picker.tsx
 docs/components/toolbars.md	src/components/ui/toolbars.tsx
 docs/components/chips.md	src/components/ui/chips.tsx
 docs/components/menus.md	src/components/ui/menus.tsx
+docs/components/tooltips.md	src/components/ui/tooltips.tsx
 docs/building-blocks/floating-layer.md	src/components/custom/floating-layer.tsx src/components/custom/floating-layer.web.tsx

@@ -119,7 +119,7 @@ A component that renders the Pressable and needs these values itself (to drive a
 Built-in gestures are created with the v3 hooks (`useTapGesture`, `useLongPressGesture`, `useHoverGesture`, `usePanGesture`) and composed internally:
 
 - **Tap** — `onBegin` → press=1, `onDeactivate` → fires `onPress`, `onFinalize` → press=0
-- **Long press** — takes priority over tap via `useExclusiveGestures(longPress, tap)`, and only when `onLongPress` is provided
+- **Long press** — takes priority over tap via `useExclusiveGestures(longPress, tap)`, and only when `onLongPress` is provided. `onLongPressOut` runs when a recognized one ends
 - **Hover** — tracks pointer enter/leave (web/desktop)
 - **Drag** — opt-in via `draggable` prop, tracks drag state only (no translation)
 - **External** — consumer can pass an additional gesture via the `gesture` prop, composed simultaneously. It must be created with the v3 hooks; the legacy `Gesture.*` builders are not supported
@@ -466,7 +466,7 @@ Measures the trigger that floating content, such as a menu, is placed against. `
 ### Source Layout
 
 - `src/components/ui/` — public M3 components, one file each
-- `src/components/custom/` — internal building blocks (`Pressable`, `Surface`, `StateLayer`, `Overlay`, `FloatingLayer`, `PressTrigger`) and the `*-view` helpers used by the navigation adapters
+- `src/components/custom/` — internal building blocks (`Pressable`, `Surface`, `StateLayer`, `Overlay`, `FloatingLayer`, `PressTrigger`, `LabelTooltip`) and the `*-view` helpers used by the navigation adapters
 - `src/navigation/`, `src/navigation/expo/` — React Navigation and Expo Router adapters
 - `src/hooks/`, `src/utilities/`, `src/theme/` — shared hooks, utilities (context factories, theme generation, defaults, font loading), and theme types
 - `src/configure.ts`, `src/init.ts`, `src/index.ts` — the `configure()` function, the side-effect `init` entry, and the main entry
@@ -510,4 +510,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 | `react-native-material-design/utilities/*`       | Composition primitives: `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (six explicit entries) |
 
-<!-- docs-sync: dc7737158a49 -->
+<!-- docs-sync: a509720d1911 -->
