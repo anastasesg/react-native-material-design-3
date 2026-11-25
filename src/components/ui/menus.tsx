@@ -4,13 +4,12 @@
 /// Guidelines: https://m3.material.io/components/menus/guidelines
 /// Accessibility: https://m3.material.io/components/menus/accessibility
 
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   type LayoutChangeEvent,
   Platform,
   ScrollView,
   type StyleProp,
-  useWindowDimensions,
   View,
   type ViewProps,
   type ViewStyle,
@@ -26,6 +25,7 @@ import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
 import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
+import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
@@ -195,9 +195,6 @@ type MenuColorSet = 'baseline' | MenuColorStyle;
 /** A color set and whether the item is selected. */
 type MenuTone = MenuColorSet | `${MenuColorSet}Selected`;
 
-/** The trigger's position and size in the window. */
-type MenuRect = { x: number; y: number; width: number; height: number };
-
 type MenuSize = { width: number; height: number };
 
 /** Narrower than `ViewStyle`: spreading that into a unistyle breaks the stylesheet's type inference. */
@@ -214,9 +211,9 @@ type MenuContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
   /** The trigger hands the menu the node it is placed against. */
-  setTrigger: (node: React.ComponentRef<typeof View> | null) => void;
+  setTrigger: (node: AnchorNode | null) => void;
   /** `undefined` while the trigger is being measured, `null` when there is nothing to measure. */
-  anchor: MenuRect | null | undefined;
+  anchor: AnchorRect | null | undefined;
   /** `null` without a `selectionMode`. */
   selection: SelectionGroup | null;
   /** A multi-select menu stays open on an item press. */
@@ -349,10 +346,6 @@ function getTone(colorSet: MenuColorSet, selected: boolean): MenuTone {
   return selected ? `${colorSet}Selected` : colorSet;
 }
 
-function sameRect(a: MenuRect | null | undefined, b: MenuRect): boolean {
-  return !!a && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
-}
-
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), Math.max(min, max));
 }
@@ -364,7 +357,10 @@ type WindowFrame = {
 };
 
 /** The room above and below the trigger, and the highest and lowest the menu may reach. */
-function verticalRoom(anchor: MenuRect | null | undefined, { screen, insets }: Pick<WindowFrame, 'screen' | 'insets'>) {
+function verticalRoom(
+  anchor: AnchorRect | null | undefined,
+  { screen, insets }: Pick<WindowFrame, 'screen' | 'insets'>,
+) {
   const minTop = insets.top + WINDOW_MARGIN;
   const maxBottom = screen.height - insets.bottom - WINDOW_MARGIN;
   const above = anchor ? anchor.y - minTop : 0;
@@ -373,7 +369,7 @@ function verticalRoom(anchor: MenuRect | null | undefined, { screen, insets }: P
 }
 
 /** Whether the menu goes above the trigger: it does not fit below, and there is more room above. */
-function opensAbove(anchor: MenuRect | null, height: number, frame: Pick<WindowFrame, 'screen' | 'insets'>): boolean {
+function opensAbove(anchor: AnchorRect | null, height: number, frame: Pick<WindowFrame, 'screen' | 'insets'>): boolean {
   if (anchor === null) return false;
   const { above, below } = verticalRoom(anchor, frame);
   return height > below && above > below;
@@ -383,7 +379,7 @@ function opensAbove(anchor: MenuRect | null, height: number, frame: Pick<WindowF
  * The room on the side the menu is on, so a long menu scrolls beside the trigger instead of covering it. Before
  * a side is chosen (`isAbove` is `null`) it is the larger of the two.
  */
-function menuMaxHeight(anchor: MenuRect | null | undefined, isAbove: boolean | null, frame: WindowFrame): number {
+function menuMaxHeight(anchor: AnchorRect | null | undefined, isAbove: boolean | null, frame: WindowFrame): number {
   const { above, below } = verticalRoom(anchor, frame);
   if (isAbove === null) return Math.max(above, below, MIN_HEIGHT);
   return Math.max(isAbove ? above : below, MIN_HEIGHT);
@@ -398,7 +394,7 @@ function menuMaxHeight(anchor: MenuRect | null | undefined, isAbove: boolean | n
  * Until the menu has a side it sits at the window's origin, hidden, where nothing squeezes its width.
  */
 function placeMenu(
-  anchor: MenuRect | null | undefined,
+  anchor: AnchorRect | null | undefined,
   size: MenuSize | null,
   isAbove: boolean | null,
   limited: boolean,
@@ -494,48 +490,10 @@ function Menu(props: MenuProps) {
   const multiple = props.selectionMode === 'multi';
   const colorSet: MenuColorSet = variant === 'baseline' ? 'baseline' : colorStyle;
 
-  const triggerRef = useRef<React.ComponentRef<typeof View> | null>(null);
-  const setTrigger = useCallback((node: React.ComponentRef<typeof View> | null) => {
-    triggerRef.current = node;
-  }, []);
-  const [anchor, setAnchor] = useState<MenuRect | null | undefined>(undefined);
-  // A new open measures afresh, so the menu never shows where the trigger was last time. A close keeps the
-  // anchor, which the exit still draws at.
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) setAnchor(undefined);
-  }
-  // A rotation or a resized window moves the trigger, so an open menu measures it again.
-  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
-
-  // A layout effect, so on native the menu is placed before its first visible frame.
-  useLayoutEffect(() => {
-    if (!open) return undefined;
-
-    const measure = () => {
-      const node = triggerRef.current;
-      if (node === null) {
-        if (__DEV__) {
-          console.warn('Menu: there is no MenuTrigger to place the menu against, so it opens in the window corner.');
-        }
-        setAnchor(null);
-        return;
-      }
-      node.measureInWindow((x, y, width, height) => {
-        const next = { x, y, width, height };
-        setAnchor((prev) => (sameRect(prev, next) ? prev : next));
-      });
-    };
-
-    if (triggerRef.current !== null) {
-      measure();
-      return undefined;
-    }
-    // A trigger in a button group mounts one commit late, so a menu that starts open waits a frame for it.
-    const frame = requestAnimationFrame(measure);
-    return () => cancelAnimationFrame(frame);
-  }, [open, windowWidth, windowHeight]);
+  const { anchor, setTrigger } = useAnchorRect(
+    open,
+    'Menu: there is no MenuTrigger to place the menu against, so it opens in the window corner.',
+  );
 
   const ctx = useMemo<MenuContextValue>(
     () => ({ variant, colorSet, open, setOpen, setTrigger, anchor, selection, multiple }),
@@ -556,23 +514,7 @@ function Menu(props: MenuProps) {
 function MenuTrigger({ ref, children, ...props }: MenuTriggerProps) {
   const { open, setOpen, setTrigger } = useMenu();
 
-  const setRef = useCallback(
-    (node: React.ComponentRef<typeof View> | null) => {
-      setTrigger(node);
-      if (typeof ref !== 'function') {
-        if (ref) ref.current = node;
-        return undefined;
-      }
-      // A callback ref may return a cleanup, which React then runs instead of passing `null`.
-      const cleanup = ref(node);
-      if (typeof cleanup !== 'function') return undefined;
-      return () => {
-        setTrigger(null);
-        cleanup();
-      };
-    },
-    [ref, setTrigger],
-  );
+  const setRef = useTriggerRef(ref, setTrigger);
 
   return (
     <PressTrigger aria-expanded={open} {...props} ref={setRef} action={() => setOpen(!open)}>
@@ -601,7 +543,7 @@ function MenuPopup({ layout, scrollable, style, children }: MenuPopupProps) {
 
   // The side is chosen once per measure of the trigger, so a menu whose content changes (a filtered list) never
   // jumps from one side to the other.
-  const [side, setSide] = useState<{ anchor: MenuRect | null; above: boolean } | null>(null);
+  const [side, setSide] = useState<{ anchor: AnchorRect | null; above: boolean } | null>(null);
   if (anchor !== undefined && size !== null && side?.anchor !== anchor) {
     const frame = { screen: UnistylesRuntime.screen, insets: UnistylesRuntime.insets };
     setSide({ anchor, above: opensAbove(anchor, size.height, frame) });
@@ -960,12 +902,12 @@ const styles = StyleSheet.create((theme, rt) => ({
   scrim: {
     backgroundColor: 'transparent',
   },
-  frame: (anchor: MenuRect | null | undefined, size: MenuSize | null, isAbove: boolean | null, limited: boolean) => ({
+  frame: (anchor: AnchorRect | null | undefined, size: MenuSize | null, isAbove: boolean | null, limited: boolean) => ({
     position: 'absolute' as const,
     ...placeMenu(anchor, size, isAbove, limited, { screen: rt.screen, insets: rt.insets, rtl: rt.rtl }),
   }),
   // On the Surface's inner view: its outer view has no height for a limit to resolve against.
-  bounds: (anchor: MenuRect | null | undefined, isAbove: boolean | null) => ({
+  bounds: (anchor: AnchorRect | null | undefined, isAbove: boolean | null) => ({
     maxHeight: menuMaxHeight(anchor, isAbove, { screen: rt.screen, insets: rt.insets, rtl: rt.rtl }),
   }),
   container: {

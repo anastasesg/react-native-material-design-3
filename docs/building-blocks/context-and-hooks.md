@@ -99,7 +99,7 @@ const progress = useInteraction();
 // progress.spatial.hover.value — spatial spring (0–1)
 ```
 
-Used by StateLayer and Surface internally, and by Checkbox, RadioButton, Switch and NavigationRail for their own interaction-driven animation. A component that renders the Pressable itself and needs the same values reads them through Pressable's `interactionRef` prop instead.
+Used by StateLayer and Surface internally, and by Checkbox, RadioButton, Switch, TextField and NavigationRail for their own interaction-driven animation. A component that renders the Pressable itself and needs the same values reads them through Pressable's `interactionRef` prop instead.
 
 ### usePresence
 
@@ -128,7 +128,46 @@ if (!mounted) return null;
 
 The first render does not animate: `value` starts at `1` when `open` is true and `0` otherwise. The exit completion flips `mounted` through `scheduleOnRN`.
 
-**Status:** no component calls `usePresence` yet, because it ignores reduced motion. `Search` and [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) keep their presence on `useMotionConfig`, and Snackbar and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
+**Status:** no component calls `usePresence` yet, because it ignores reduced motion. [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) uses [`useOverlayPresence`](#useoverlaypresence), `Search` keeps its presence on `useMotionConfig`, and Snackbar and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
+
+### useOverlayPresence
+
+Source: [`src/hooks/use-overlay-presence.ts`](../../src/hooks/use-overlay-presence.ts)
+
+The presence of something that floats above the app: when to mount it, and the two values that animate it in and out.
+
+```tsx
+import { useOverlayPresence } from '@/hooks/use-overlay-presence';
+
+const { mounted, progress, fade } = useOverlayPresence(open);
+// progress: fast spatial spring, 0→1, can overshoot. Scale and position.
+// fade: fast effects spring, 0→1, no overshoot. Opacity.
+
+if (!mounted) return null;
+```
+
+`mounted` turns `true` on open and `false` when `fade` finishes on close. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md) and the web [`FloatingLayer`](./floating-layer.md).
+
+### useAnchorRect
+
+Source: [`src/hooks/use-anchor-rect.ts`](../../src/hooks/use-anchor-rect.ts)
+
+Measures the trigger that floating content is placed against, while that content is open. It only measures: each host places its content by its own rules.
+
+```tsx
+import { useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
+
+const { anchor, triggerRef, setTrigger } = useAnchorRect(open, 'Menu: there is no MenuTrigger …');
+
+// In the trigger part, with the consumer's own `ref`:
+const setRef = useTriggerRef(ref, setTrigger);
+```
+
+- `anchor` is the trigger's `x`, `y`, `width` and `height` in the window. It is `undefined` while measuring and `null` when there is no trigger, which also logs the second argument in `__DEV__`. Pass a constant string.
+- Every open measures afresh. A close keeps the last value for the exit animation. A change of window size measures again, and a move of an ancestor alone does not.
+- `useTriggerRef` hands the node to `setTrigger` and still serves the consumer's `ref`, a callback (with or without a cleanup) or an object.
+
+Used by [`Menu`](../components/menus.md).
 
 ### useMotionConfig
 
@@ -159,6 +198,6 @@ value.value = withSpring(target, motion.spatial.value); // position, shape, scal
 - Reduced motion — spatial springs snap near-instantly, effect springs use faster fades. The device setting or the library's `reducedMotion` theme setting decides.
 - Re-resolving when speed, scheme, or reduced motion preference changes
 
-**Used by:** Pressable (interaction springs), Surface (rest shape transitions), Overlay (and so Dialog, DatePicker and TimePicker), TimePicker's dial, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton.
+**Used by:** Pressable (interaction springs), Surface (rest shape transitions), `useOverlayPresence` (and so Overlay, Dialog, DatePicker and TimePicker), TimePicker's dial, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton, FABMenu.
 
-<!-- docs-sync: 24ef84704a1c -->
+<!-- docs-sync: 5dcf51ba9bdd -->

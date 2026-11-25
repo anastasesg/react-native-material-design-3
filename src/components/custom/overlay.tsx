@@ -2,20 +2,12 @@ import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Modal, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  type SharedValue,
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
+import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
-import { scheduleOnRN } from 'react-native-worklets';
 
 import { Pressable } from '@/components/custom/pressable';
 import { type ShapeSpec, Surface } from '@/components/custom/surface';
-import { useMotionConfig } from '@/hooks/use-motion-config';
+import { type OverlayPresence, useOverlayPresence } from '@/hooks/use-overlay-presence';
 import type { ElevationLevel } from '@/theme/elevation';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { EdgesAmbient } from '@/utilities/edges';
@@ -27,12 +19,7 @@ import { SelectionAmbient } from '@/utilities/selection';
 // ---------------------------------------------------------------------------
 
 /** What an overlay shares with the content it hosts. */
-type OverlayContextValue = {
-  /** 0 while closed, 1 while open. It moves on the fast spatial spring, so it can overshoot 1 briefly. Drive scale and position from it. */
-  progress: SharedValue<number>;
-  /** 0 while closed, 1 while open. It moves on the fast effects spring, which never overshoots. Drive opacity from it. */
-  fade: SharedValue<number>;
-};
+type OverlayContextValue = Pick<OverlayPresence, 'progress' | 'fade'>;
 
 const [OverlayProvider, useOverlay] = createComponentContext<OverlayContextValue>('Overlay');
 
@@ -100,11 +87,8 @@ type OverlayProps = {
  * presence motion. It owns when the content mounts, so a host animates its own views from `useOverlay()`
  * and never tracks `mounted` itself.
  *
- * The overlay renders nothing while closed. On open it mounts, `progress` springs to 1 on the spatial spring
- * and `fade` on the effects spring. On close both spring to 0, and the content unmounts when `fade`
- * finishes, because opacity is what the eye follows out. The springs come from `useMotionConfig`, so reduced
- * motion applies: `progress` snaps and `fade` stays a quick fade. An overlay that is open on its first render
- * still animates in.
+ * The overlay renders nothing while closed. `useOverlayPresence` owns when it mounts and the two values that
+ * animate it: it unmounts only after the exit, and reduced motion applies.
  *
  * The content sits in a `GestureHandlerRootView`, because the `Pressable` of the scrim and of every button in
  * the content runs on gesture handler, and a `Modal`'s content is outside the app's root view on Android.
@@ -121,28 +105,7 @@ type OverlayProps = {
  * ```
  */
 function Overlay({ open, onDismiss, scrim = true, scrimStyle, scrimLabel = 'Close', children }: OverlayProps) {
-  const motion = useMotionConfig('fast');
-  const progress = useSharedValue(0);
-  const fade = useSharedValue(0);
-  const [mounted, setMounted] = React.useState(open);
-  const isFirstRun = React.useRef(true);
-
-  React.useEffect(() => {
-    const first = isFirstRun.current;
-    isFirstRun.current = false;
-    if (open) {
-      setMounted(true);
-      progress.value = withSpring(1, motion.spatial.value);
-      fade.value = withSpring(1, motion.effects.value);
-    } else if (!first) {
-      // Not on the first run: an overlay that starts closed has nothing to animate out.
-      progress.value = withSpring(0, motion.spatial.value);
-      fade.value = withSpring(0, motion.effects.value, (finished) => {
-        'worklet';
-        if (finished) scheduleOnRN(setMounted, false);
-      });
-    }
-  }, [open, progress, fade, motion.spatial, motion.effects]);
+  const { mounted, progress, fade } = useOverlayPresence(open);
 
   const scrimAnimatedStyle = useAnimatedStyle(() => ({
     opacity: interpolate(fade.value, [0, 1], [0, SCRIM_OPACITY], Extrapolation.CLAMP),
@@ -338,4 +301,4 @@ Overlay.displayName = 'Overlay';
 OverlayCard.displayName = 'OverlayCard';
 
 export type { OverlayCardProps, OverlayContextValue, OverlayProps };
-export { Overlay, OverlayCard, useOverlay };
+export { Overlay, OverlayCard, OverlayProvider, useOverlay };

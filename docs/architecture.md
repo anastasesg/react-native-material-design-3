@@ -27,7 +27,7 @@ Components use a **composable/compound** pattern. Consumers assemble sub-compone
 
 This gives consumers full control over ordering, conditional rendering, and per-child props without the component needing to anticipate every layout permutation.
 
-Five components follow this standard today: `button`, `icon-button`, `split-button`, `fab`, and `extended-fab` (consumer docs in [`docs/components/`](./components/)). `button.tsx` is the reference implementation. The remaining components are legacy and still pass some content as props; they are listed in `scripts/legacy-components.txt` and get rewritten to the compound pattern rather than patched. `bun run check:components` enforces the standard on everything not on that list.
+`button.tsx` is the reference implementation, and rewritten components have consumer docs in [`docs/components/`](./components/). The legacy components still pass some content as props; they are listed in `scripts/legacy-components.txt` and get rewritten to the compound pattern rather than patched. `bun run check:components` enforces the standard on everything not on that list.
 
 ### Context-Driven State
 
@@ -82,7 +82,7 @@ Each layer reads from the layer above it via context — no prop wiring between 
 ### Why This Order Matters
 
 - **Pressable** must be outermost — it owns the gesture detector and provides interaction progress to everything inside it.
-- **Surface** must sit inside a Pressable — it reads interaction progress from it. Internally it renders two views so the shadow is not clipped by the shape (see [Surface](#surface)).
+- **Surface** sits inside a Pressable when the component is interactive — it reads interaction progress from it. A static container uses it with no Pressable above, and it then draws its rest shape and elevation. Internally it renders two views so the shadow is not clipped by the shape (see [Surface](#surface)).
 - **StateLayer** is absolute-positioned inside the Surface — it fills the clipped area and overlays the content with interaction tint.
 
 ---
@@ -451,6 +451,14 @@ value.value = withSpring(target, motion.effects.value);
 
 `usePresence(open, springType, options)` — mount/unmount lifecycle hook. Returns `{ mounted, value }`: `value` is a SharedValue that springs between 0 and 1, and `mounted` stays true until the exit animation completes. `options` takes an optional `scheme` and an `onExitComplete` callback.
 
+### useOverlayPresence
+
+The presence behind `Overlay` and the web floating layer. Returns `{ mounted, progress, fade }`: `progress` moves on the fast spatial spring and `fade` on the fast effects spring, both through `useMotionConfig`, so reduced motion applies.
+
+### useAnchorRect
+
+Measures the trigger that floating content, such as a menu, is placed against. `useTriggerRef`, from the same file, hands the trigger's node to it while still serving the consumer's `ref`.
+
 ---
 
 ## File Conventions
@@ -458,7 +466,7 @@ value.value = withSpring(target, motion.effects.value);
 ### Source Layout
 
 - `src/components/ui/` — public M3 components, one file each
-- `src/components/custom/` — internal building blocks (`Pressable`, `Surface`, `StateLayer`) and the `*-view` helpers used by the navigation adapters
+- `src/components/custom/` — internal building blocks (`Pressable`, `Surface`, `StateLayer`, `Overlay`, `FloatingLayer`, `PressTrigger`) and the `*-view` helpers used by the navigation adapters
 - `src/navigation/`, `src/navigation/expo/` — React Navigation and Expo Router adapters
 - `src/hooks/`, `src/utilities/`, `src/theme/` — shared hooks, utilities (context factories, theme generation, defaults, font loading), and theme types
 - `src/configure.ts`, `src/init.ts`, `src/index.ts` — the `configure()` function, the side-effect `init` entry, and the main entry
@@ -502,4 +510,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 | `react-native-material-design/utilities/*`       | Composition primitives: `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (six explicit entries) |
 
-<!-- docs-sync: 18c63e6ca00a -->
+<!-- docs-sync: dc7737158a49 -->

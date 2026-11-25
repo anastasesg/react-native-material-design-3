@@ -7,6 +7,7 @@ const libraryRoot = path.resolve(projectRoot, '..');
 // Peer dependencies that must resolve to a single copy (from example/node_modules)
 const peerDeps = [
   'react',
+  'react-dom',
   'react-native',
   'react-native-gesture-handler',
   'react-native-unistyles',

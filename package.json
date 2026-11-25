@@ -129,6 +129,7 @@
     "@types/bun": "^1.4.5",
     "@types/flubber": "^0.4.0",
     "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "babel-plugin-module-resolver": "^5.0.3",
     "del-cli": "^6.0.0",
@@ -148,6 +149,7 @@
     "nodemon": "^3.1.14",
     "prettier": "^3.10.1",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-builder-bob": "^0.40.18",
     "react-native-gesture-handler": "~3.3.0",
@@ -160,6 +162,7 @@
   "peerDependencies": {
     "@react-navigation/native": ">=7",
     "react": "*",
+    "react-dom": "*",
     "react-native": ">=0.85",
     "react-native-gesture-handler": ">=3",
     "react-native-nitro-modules": ">=0.37.1",
@@ -171,6 +174,9 @@
     "expo-router": ">=58"
   },
   "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    },
     "@react-navigation/native": {
       "optional": true
     },

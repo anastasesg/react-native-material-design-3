@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu and the menu use `Overlay` without the card. The other overlays (side sheets, bottom sheet, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. The other overlays (side sheets, bottom sheet, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
 
 ---
 
@@ -51,13 +51,13 @@ const frameStyle = useAnimatedStyle(() => ({
 
 Clamp what must not leave its range (opacity), and leave unclamped what should settle with a bounce (scale). The scrim's own opacity follows `fade` from `0` to `0.32`, clamped.
 
-The hook throws outside an `Overlay`, like `createComponentContext`.
+The hook throws outside an `Overlay`, like `createComponentContext`. The web [`FloatingLayer`](./floating-layer.md) provides the same context through `OverlayProvider`, so floating content reads `useOverlay()` on every platform.
 
 ---
 
 ## Mounting
 
-The overlay renders nothing while closed. On open it mounts, `progress` springs to `1` and `fade` springs to `1`. On close both spring to `0`, and the content unmounts when `fade` finishes, through `scheduleOnRN`, because opacity is what the eye follows out (and under reduced motion `progress` snaps at once while `fade` still plays). An overlay that is open on its first render still animates in, and one that starts closed does not run an exit.
+The overlay renders nothing while closed. [`useOverlayPresence`](./context-and-hooks.md#useoverlaypresence) does this part, and the web floating layer shares it. On open it mounts, `progress` springs to `1` and `fade` springs to `1`. On close both spring to `0`, and the content unmounts when `fade` finishes, through `scheduleOnRN`, because opacity is what the eye follows out (and under reduced motion `progress` snaps at once while `fade` still plays). An overlay that is open on its first render still animates in, and one that starts closed does not run an exit.
 
 Content therefore mounts fresh on every open, so its state resets. A host that must keep state across opens keeps it above the `Overlay`.
 
@@ -104,6 +104,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md) and [`Menu`](../components/menus.md) through `Overlay` alone. A menu makes the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
+[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
 
-<!-- docs-sync: 2d50e3ec8123 -->
+<!-- docs-sync: 23a6b14891e7 -->
