@@ -85,4 +85,6 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`FABMenuItems`](../components/fab-menu.md) creates a vertical scope of its own, with the stagger delay as `shared`. Each `FABMenuItem` registers in it and reads `index` and `count` in a worklet to decide how long to wait before it enters.
 
+[`MenuView`](../components/menus.md) creates two vertical scopes, one for items and one for groups, and each `MenuGroup` creates an item scope of its own. Neither shares anything: a `MenuItem` and a `MenuGroup` read only their `position`, and turn it into the `Edges` for their corners.
+
 <!-- docs-sync: 4460c97f15a7 -->

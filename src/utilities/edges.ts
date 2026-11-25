@@ -20,6 +20,11 @@ type SeamState = 'rest' | 'selected' | 'press' | 'hover' | 'focus';
  * consumer's own container all provide the same thing.
  */
 type Edges = {
+  /**
+   * The direction the siblings are laid out in. On `'vertical'`, `seam.start` is the top side and `seam.end`
+   * the bottom side. Left out, it is `'horizontal'`, and the sides are the logical start and end.
+   */
+  axis?: 'horizontal' | 'vertical';
   /** The sides that touch a sibling. Absent or both `false` means the component stands alone. */
   seam?: { start?: boolean; end?: boolean };
   /** The corner on a seam side per state. A state left out keeps the component's own corner. */
@@ -51,6 +56,14 @@ function applySeam(shape: ShapeSpec, edges: Edges, state: SeamState): ShapeSpec 
   const end = edges.seam?.end ? inner : outer;
   if (start === undefined && end === undefined) return shape;
   const corners = normalizeShape(shape);
+  if (edges.axis === 'vertical') {
+    return {
+      topStart: start ?? corners.topStart,
+      topEnd: start ?? corners.topEnd,
+      bottomStart: end ?? corners.bottomStart,
+      bottomEnd: end ?? corners.bottomEnd,
+    };
+  }
   return {
     topStart: start ?? corners.topStart,
     bottomStart: start ?? corners.bottomStart,

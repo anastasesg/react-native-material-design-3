@@ -1,7 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Icon, Icons, MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { Menu, MenuItem, MenuItemLabel, MenuItemLeadingIcon } from 'react-native-material-design/ui/menus';
+import {
+  Menu,
+  MenuItem,
+  MenuItemLabel,
+  MenuItemLeadingIcon,
+  MenuTrigger,
+  MenuView,
+} from 'react-native-material-design/ui/menus';
 import { Text } from 'react-native-material-design/ui/text';
 import {
   TextField,
@@ -46,48 +53,45 @@ export function IconPicker({ value, onChange, clearable = false, placeholder = '
   };
 
   return (
-    <Menu
-      open={open}
-      onOpenChange={setOpen}
-      anchor={
-        <Pressable style={styles.anchor} onPress={() => setOpen(true)}>
-          {value !== '' && <Icon name={value} size={24} style={styles.anchorIcon} />}
-          <Text variant="body" size="medium" style={styles.anchorName} numberOfLines={1}>
-            {value || 'none'}
-          </Text>
-          <Icon name="arrow_drop_down" size={20} style={styles.anchorChevron} />
-        </Pressable>
-      }
-      style={styles.menu}
-    >
-      <View style={styles.searchContainer}>
-        <TextField variant="outlined">
-          <TextFieldContainer>
-            <TextFieldInput value={query} onChangeText={setQuery} autoCapitalize="none" />
-            <TextFieldLabel>{placeholder}</TextFieldLabel>
-          </TextFieldContainer>
-        </TextField>
-      </View>
-      <ScrollView style={styles.list} keyboardShouldPersistTaps="handled">
-        {clearable && !query && (
-          <MenuItem selected={value === ''} onPress={() => handleSelect('')}>
-            <MenuItemLabel>None</MenuItemLabel>
-          </MenuItem>
-        )}
-        {filtered.map((name) => (
-          <MenuItem key={name} selected={name === value} onPress={() => handleSelect(name)}>
-            <MenuItemLeadingIcon name={name} />
-            <MenuItemLabel>{name.replace(/_/g, ' ')}</MenuItemLabel>
-          </MenuItem>
-        ))}
-        {filtered.length === 0 && (
-          <View style={styles.empty}>
-            <Text variant="body" size="medium" style={styles.emptyText}>
-              No icons match "{query}"
-            </Text>
-          </View>
-        )}
-      </ScrollView>
+    <Menu open={open} onOpenChange={setOpen}>
+      <MenuTrigger style={styles.anchor}>
+        {value !== '' && <Icon name={value} size={24} style={styles.anchorIcon} />}
+        <Text variant="body" size="medium" style={styles.anchorName} numberOfLines={1}>
+          {value || 'none'}
+        </Text>
+        <Icon name="arrow_drop_down" size={20} style={styles.anchorChevron} />
+      </MenuTrigger>
+      {/* The search field stays put while the list below it scrolls, so the menu itself does not. */}
+      <MenuView style={styles.menu} scrollable={false}>
+        <View style={styles.searchContainer}>
+          <TextField variant="outlined">
+            <TextFieldContainer>
+              <TextFieldInput value={query} onChangeText={setQuery} autoCapitalize="none" />
+              <TextFieldLabel>{placeholder}</TextFieldLabel>
+            </TextFieldContainer>
+          </TextField>
+        </View>
+        <ScrollView style={styles.list} keyboardShouldPersistTaps="handled">
+          {clearable && !query && (
+            <MenuItem selected={value === ''} onPress={() => handleSelect('')}>
+              <MenuItemLabel>None</MenuItemLabel>
+            </MenuItem>
+          )}
+          {filtered.map((name) => (
+            <MenuItem key={name} selected={name === value} onPress={() => handleSelect(name)}>
+              <MenuItemLeadingIcon name={name} />
+              <MenuItemLabel>{name.replace(/_/g, ' ')}</MenuItemLabel>
+            </MenuItem>
+          ))}
+          {filtered.length === 0 && (
+            <View style={styles.empty}>
+              <Text variant="body" size="medium" style={styles.emptyText}>
+                No icons match "{query}"
+              </Text>
+            </View>
+          )}
+        </ScrollView>
+      </MenuView>
     </Menu>
   );
 }

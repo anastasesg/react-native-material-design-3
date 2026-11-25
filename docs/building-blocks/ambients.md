@@ -83,13 +83,14 @@ Describes which sides of a component touch a sibling and what the corners are, p
 type SeamState = 'rest' | 'selected' | 'press' | 'hover' | 'focus';
 
 type Edges = {
+  axis?: 'horizontal' | 'vertical';
   seam?: { start?: boolean; end?: boolean };
   inner?: Partial<Record<SeamState, ShapeCorner>>;
   outer?: Partial<Record<SeamState, ShapeCorner>>;
 };
 ```
 
-Sides are logical, so RTL works with no component knowing the direction. `inner` is the corner on a seam side per state, and `outer` is the corner on the sides that touch nothing, each a shape token or a number. A state left out keeps the component's own corner. `rest` is the shape with no interaction and no selection. `selected` is the rest shape of a toggle in its selected state, which a toggle does not fall back to `rest` for, because its own selected shape differs (a selected rounded button inverts to square). `outer` applies even when there is no seam, so a group of one can still set its outside.
+Sides are logical, so RTL works with no component knowing the direction. `axis` is the direction the siblings are laid out in, `'horizontal'` when left out. On `'vertical'`, `start` is the top side and `end` is the bottom side, so `applySeam` writes both top corners or both bottom corners, as the items of a [menu](../components/menus.md) need. `inner` is the corner on a seam side per state, and `outer` is the corner on the sides that touch nothing, each a shape token or a number. A state left out keeps the component's own corner. `rest` is the shape with no interaction and no selection. `selected` is the rest shape of a toggle in its selected state, which a toggle does not fall back to `rest` for, because its own selected shape differs (a selected rounded button inverts to square). `outer` applies even when there is no seam, so a group of one can still set its outside.
 
 ```tsx
 // A container the library never shipped, built from the public pieces.
@@ -192,4 +193,4 @@ Here `useChoiceGroup` reads a context of the consumer's own, which holds what `u
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 1e2ce8291599 -->
+<!-- docs-sync: 1d50ac1027bb -->

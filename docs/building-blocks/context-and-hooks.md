@@ -128,7 +128,7 @@ if (!mounted) return null;
 
 The first render does not animate: `value` starts at `1` when `open` is true and `0` otherwise. The exit completion flips `mounted` through `scheduleOnRN`.
 
-**Status:** no component calls `usePresence` yet, because it ignores reduced motion. `Search` and [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) keep their presence on `useMotionConfig`, and Snackbar, Menus and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
+**Status:** no component calls `usePresence` yet, because it ignores reduced motion. `Search` and [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) keep their presence on `useMotionConfig`, and Snackbar and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
 
 ### useMotionConfig
 

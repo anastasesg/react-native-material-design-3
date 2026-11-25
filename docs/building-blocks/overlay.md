@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu uses `Overlay` without the card. The other overlays (side sheets, bottom sheet, menus, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu and the menu use `Overlay` without the card. The other overlays (side sheets, bottom sheet, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
 
 ---
 
@@ -104,6 +104,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md) through `Overlay` alone.
+[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md) and [`Menu`](../components/menus.md) through `Overlay` alone. A menu makes the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
 
 <!-- docs-sync: 2d50e3ec8123 -->
