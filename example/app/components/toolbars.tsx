@@ -1,15 +1,16 @@
 import React from 'react';
+import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
 import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
-import { Toolbar } from 'react-native-material-design/ui/toolbars';
+import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design/ui/toolbars';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
 const schema = {
-  type: {
+  variant: {
     type: 'select',
-    label: 'Type',
+    label: 'Variant',
     options: ['docked', 'floating'],
     default: 'docked',
   },
@@ -21,13 +22,20 @@ const schema = {
   },
   layout: {
     type: 'select',
-    label: 'Layout',
+    label: 'Layout (floating only)',
     options: ['horizontal', 'vertical'],
     default: 'horizontal',
   },
+  elevated: { type: 'switch', label: 'Elevated (floating only)', default: true },
+  fab: { type: 'switch', label: 'With FAB (floating only)', default: false },
 } as const satisfies ConfigSchema;
 
-const TOOLBAR_ICONS = ['format_bold', 'format_italic', 'format_underlined', 'link'] as const;
+const TOOLBAR_ICONS = [
+  { name: 'format_bold', label: 'Bold' },
+  { name: 'format_italic', label: 'Italic' },
+  { name: 'format_underlined', label: 'Underline' },
+  { name: 'link', label: 'Link' },
+] as const;
 
 export default function ToolbarsScreen() {
   const config = useConfig(schema);
@@ -37,15 +45,30 @@ export default function ToolbarsScreen() {
       schema={schema}
       config={config}
       renderPreview={(v) => {
-        const icons = TOOLBAR_ICONS.map((name) => (
-          <IconButton key={name} variant="standard" accessibilityLabel={name}>
-            <IconButtonIcon name={name} />
-          </IconButton>
-        ));
+        const floating = v.variant === 'floating';
 
         return (
-          <Toolbar variant={v.type} colorStyle={v.colorStyle} layout={v.layout}>
-            {icons}
+          <Toolbar
+            variant={v.variant}
+            colorStyle={v.colorStyle}
+            // A docked toolbar is always horizontal, so the vertical option only goes to a floating one.
+            layout={floating ? v.layout : 'horizontal'}
+            elevated={v.elevated}
+          >
+            <ToolbarContainer>
+              {TOOLBAR_ICONS.map(({ name, label }) => (
+                <IconButton key={name} accessibilityLabel={label}>
+                  <IconButtonIcon name={name} />
+                </IconButton>
+              ))}
+            </ToolbarContainer>
+            {floating && v.fab && (
+              <ToolbarFab>
+                <FAB accessibilityLabel="Add">
+                  <FABIcon name="add" />
+                </FAB>
+              </ToolbarFab>
+            )}
           </Toolbar>
         );
       }}
