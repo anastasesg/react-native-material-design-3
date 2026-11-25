@@ -2,7 +2,8 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import type { PressableProps } from '@/components/custom/pressable';
+import { PressTrigger } from '@/components/custom/trigger';
 import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
 import { Divider } from '@/components/ui/divider';
 import type { MaterialSymbol } from '@/components/ui/icon';
@@ -14,7 +15,6 @@ import {
   NavigationDrawerSectionLabel,
   type NavigationDrawerVariant,
 } from '@/components/ui/navigation-drawer';
-import { Slot } from '@/utilities/slot';
 
 // =============================================================================
 // Shared Drawer view
@@ -102,26 +102,13 @@ type DrawerTriggerProps = PressableProps & {
  * </DrawerTrigger>
  * ```
  */
-function DrawerTrigger({ asChild = false, onPress, children, ...props }: DrawerTriggerProps) {
+function DrawerTrigger({ children, ...props }: DrawerTriggerProps) {
   const { toggle, isOpen } = useDrawer();
 
-  const handlePress = (e: TapEvent) => {
-    onPress?.(e);
-    toggle();
-  };
-
-  if (asChild) {
-    return (
-      <Slot aria-expanded={isOpen} onPress={handlePress} {...props}>
-        {children}
-      </Slot>
-    );
-  }
-
   return (
-    <Pressable accessibilityRole="button" aria-expanded={isOpen} onPress={handlePress} {...props}>
+    <PressTrigger aria-expanded={isOpen} action={toggle} {...props}>
       {children}
-    </Pressable>
+    </PressTrigger>
   );
 }
 DrawerTrigger.displayName = 'DrawerTrigger';

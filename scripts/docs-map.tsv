@@ -17,7 +17,7 @@ docs/components/button-group.md	src/components/ui/button-group.tsx
 docs/components/search.md	src/components/ui/search.tsx
 docs/components/text-field.md	src/components/ui/text-field.tsx
 docs/components/app-bar.md	src/components/ui/app-bar.tsx
-docs/building-blocks/slot.md	src/utilities/slot.tsx
+docs/building-blocks/slot.md	src/utilities/slot.tsx src/components/custom/trigger.tsx
 docs/components/dialog.md	src/components/ui/dialog.tsx
 docs/building-blocks/overlay.md	src/components/custom/overlay.tsx
 docs/components/date-picker.md	src/components/ui/date-picker.tsx

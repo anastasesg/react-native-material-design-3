@@ -178,4 +178,4 @@ The month and year button is not a `Button`. The spec draws it in `onSurfaceVari
 - The first interactive element does not take focus when the picker opens, and a keyboard Escape is left to the `Modal`'s `onRequestClose`. Neither has been checked on a device.
 - The grid uses seven equal columns of the window width, so a narrow window shrinks the date rows' spacing and not the 40dp dates. This has not been checked on a device.
 
-<!-- docs-sync: 4d17134b07b2 -->
+<!-- docs-sync: 21b41a39cc42 -->

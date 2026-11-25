@@ -190,4 +190,4 @@ In `__DEV__` mode, warnings fire for:
 - A scrim press closes a basic dialog, though the spec says a basic dialog needs an operation to close.
 - The full-screen container is as high as the window (`rt.screen.height`, set by `OverlayCard`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
 
-<!-- docs-sync: 307a73acd4df -->
+<!-- docs-sync: f885d81dcb85 -->

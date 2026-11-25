@@ -10,9 +10,10 @@ import { ScrollView, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Overlay, OverlayCard } from '@/components/custom/overlay';
-import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import { Pressable, type PressableProps } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { Surface } from '@/components/custom/surface';
+import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
 import { Icon } from '@/components/ui/icon';
 import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
@@ -21,7 +22,6 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { Slot } from '@/utilities/slot';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -424,26 +424,13 @@ function DatePicker({
  * </DatePickerTrigger>
  * ```
  */
-function DatePickerTrigger({ asChild = false, onPress, children, ...props }: DatePickerTriggerProps) {
+function DatePickerTrigger({ children, ...props }: DatePickerTriggerProps) {
   const { open, setOpen } = useDatePicker();
 
-  const handlePress = (e: TapEvent) => {
-    onPress?.(e);
-    setOpen(true);
-  };
-
-  if (asChild) {
-    return (
-      <Slot aria-expanded={open} onPress={handlePress} {...props}>
-        {children}
-      </Slot>
-    );
-  }
-
   return (
-    <Pressable accessibilityRole="button" aria-expanded={open} onPress={handlePress} {...props}>
+    <PressTrigger aria-expanded={open} action={() => setOpen(true)} {...props}>
       {children}
-    </Pressable>
+    </PressTrigger>
   );
 }
 
@@ -462,26 +449,13 @@ function DatePickerTrigger({ asChild = false, onPress, children, ...props }: Dat
  * </DatePickerClose>
  * ```
  */
-function DatePickerClose({ asChild = false, onPress, children, ...props }: DatePickerCloseProps) {
+function DatePickerClose({ children, ...props }: DatePickerCloseProps) {
   const { setOpen } = useDatePicker();
 
-  const handlePress = (e: TapEvent) => {
-    onPress?.(e);
-    setOpen(false);
-  };
-
-  if (asChild) {
-    return (
-      <Slot onPress={handlePress} {...props}>
-        {children}
-      </Slot>
-    );
-  }
-
   return (
-    <Pressable accessibilityRole="button" onPress={handlePress} {...props}>
+    <PressTrigger action={() => setOpen(false)} {...props}>
       {children}
-    </Pressable>
+    </PressTrigger>
   );
 }
 
@@ -500,29 +474,20 @@ function DatePickerClose({ asChild = false, onPress, children, ...props }: DateP
  * </DatePickerConfirm>
  * ```
  */
-function DatePickerConfirm({ asChild = false, onPress, children, ...props }: DatePickerConfirmProps) {
+function DatePickerConfirm({ children, ...props }: DatePickerConfirmProps) {
   const { setOpen, value, setValue } = useDatePicker();
   const { draft } = useDatePickerView();
 
-  const handlePress = (e: TapEvent) => {
-    onPress?.(e);
+  const confirm = () => {
     // A `Date` is compared by identity, so compare by day: choosing the confirmed day again changes nothing.
     if (!value || !isSameDay(value, draft)) setValue(draft);
     setOpen(false);
   };
 
-  if (asChild) {
-    return (
-      <Slot onPress={handlePress} {...props}>
-        {children}
-      </Slot>
-    );
-  }
-
   return (
-    <Pressable accessibilityRole="button" onPress={handlePress} {...props}>
+    <PressTrigger action={confirm} {...props}>
       {children}
-    </Pressable>
+    </PressTrigger>
   );
 }
 

@@ -10,7 +10,8 @@ import { ScrollView, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Overlay, OverlayCard } from '@/components/custom/overlay';
-import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import type { PressableProps } from '@/components/custom/pressable';
+import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
 import { Icon, type IconProps } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
@@ -18,7 +19,6 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { childGuard } from '@/utilities/children';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { Slot } from '@/utilities/slot';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -238,26 +238,13 @@ function Dialog({ open: openProp, defaultOpen = false, onOpenChange, children }:
  * </DialogTrigger>
  * ```
  */
-function DialogTrigger({ asChild = false, onPress, children, ...props }: DialogTriggerProps) {
+function DialogTrigger({ children, ...props }: DialogTriggerProps) {
   const { open, setOpen } = useDialog();
 
-  const handlePress = (e: TapEvent) => {
-    onPress?.(e);
-    setOpen(true);
-  };
-
-  if (asChild) {
-    return (
-      <Slot aria-expanded={open} onPress={handlePress} {...props}>
-        {children}
-      </Slot>
-    );
-  }
-
   return (
-    <Pressable accessibilityRole="button" aria-expanded={open} onPress={handlePress} {...props}>
+    <PressTrigger aria-expanded={open} action={() => setOpen(true)} {...props}>
       {children}
-    </Pressable>
+    </PressTrigger>
   );
 }
 
@@ -276,26 +263,13 @@ function DialogTrigger({ asChild = false, onPress, children, ...props }: DialogT
  * </DialogClose>
  * ```
  */
-function DialogClose({ asChild = false, onPress, children, ...props }: DialogCloseProps) {
+function DialogClose({ children, ...props }: DialogCloseProps) {
   const { setOpen } = useDialog();
 
-  const handlePress = (e: TapEvent) => {
-    onPress?.(e);
-    setOpen(false);
-  };
-
-  if (asChild) {
-    return (
-      <Slot onPress={handlePress} {...props}>
-        {children}
-      </Slot>
-    );
-  }
-
   return (
-    <Pressable accessibilityRole="button" onPress={handlePress} {...props}>
+    <PressTrigger action={() => setOpen(false)} {...props}>
       {children}
-    </Pressable>
+    </PressTrigger>
   );
 }
 
