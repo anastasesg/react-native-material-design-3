@@ -25,6 +25,7 @@ import {
   SideSheetContent,
   SideSheetHeader,
   SideSheetHeadline,
+  SideSheetView,
 } from 'react-native-material-design/ui/side-sheets';
 import { Text } from 'react-native-material-design/ui/text';
 import {
@@ -206,14 +207,20 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
 
   if (useSheet) {
     return (
-      <SideSheet variant="modal" open={open} onOpenChange={onOpenChange}>
-        <SideSheetHeader>
-          <SideSheetHeadline>Settings</SideSheetHeadline>
-          <SideSheetClose />
-        </SideSheetHeader>
-        <SideSheetContent>
-          <SettingsContent />
-        </SideSheetContent>
+      <SideSheet open={open} onOpenChange={onOpenChange}>
+        <SideSheetView accessibilityLabel="Settings">
+          <SideSheetHeader>
+            <SideSheetHeadline>Settings</SideSheetHeadline>
+            <SideSheetClose asChild>
+              <IconButton accessibilityLabel="Close settings">
+                <IconButtonIcon name="close" />
+              </IconButton>
+            </SideSheetClose>
+          </SideSheetHeader>
+          <SideSheetContent>
+            <SettingsContent />
+          </SideSheetContent>
+        </SideSheetView>
       </SideSheet>
     );
   }

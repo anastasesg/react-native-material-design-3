@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. The other overlays (side sheets, bottom sheet, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu, the modal side sheet and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. The other overlays (bottom sheet, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
 
 ---
 
@@ -104,6 +104,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
+[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md), the modal [`SideSheetView`](../components/side-sheets.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
 
 <!-- docs-sync: 23a6b14891e7 -->

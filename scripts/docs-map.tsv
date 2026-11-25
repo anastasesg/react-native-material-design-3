@@ -28,3 +28,4 @@ docs/components/chips.md	src/components/ui/chips.tsx
 docs/components/menus.md	src/components/ui/menus.tsx
 docs/components/tooltips.md	src/components/ui/tooltips.tsx
 docs/building-blocks/floating-layer.md	src/components/custom/floating-layer.tsx src/components/custom/floating-layer.web.tsx
+docs/components/side-sheets.md	src/components/ui/side-sheets.tsx

@@ -5,348 +5,511 @@
 /// Accessibility: https://m3.material.io/components/side-sheets/accessibility
 
 import React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
-import { Modal, ScrollView, View } from 'react-native';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
-import { StyleSheet } from 'react-native-unistyles';
-import { scheduleOnRN } from 'react-native-worklets';
+import type { LayoutChangeEvent, ScrollViewProps, StyleProp, ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet as NativeStyleSheet, View } from 'react-native';
+import Animated, { clamp, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
-import { Pressable } from '@/components/custom/pressable';
+import { Overlay, useOverlay } from '@/components/custom/overlay';
+import type { PressableProps } from '@/components/custom/pressable';
+import { type ShapeSpec, Surface } from '@/components/custom/surface';
+import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
-import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
+import { IconButton, IconButtonIcon, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
-import { getDisplayName } from '@/utilities/children';
+import { useOverlayPresence } from '@/hooks/use-overlay-presence';
+import type { ElevationLevel } from '@/theme/elevation';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { EdgesAmbient } from '@/utilities/edges';
+import { SeamScopeReset } from '@/utilities/seam-scope';
+import { SelectionAmbient } from '@/utilities/selection';
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // Types
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** A standard sheet sits beside the page's content. A modal sheet floats above it on a scrim. */
 type SideSheetVariant = 'standard' | 'modal';
 
 type SideSheetProps = {
-  /** Which variant: standard (coplanar, no scrim) or modal (overlay with scrim). */
-  variant?: SideSheetVariant;
-  /** Whether the sheet is open. */
+  /**
+   * Controlled open state. When provided, the consumer owns it and updates it through `onOpenChange`.
+   * Omit it to leave the sheet uncontrolled, opened by a `SideSheetTrigger` and closed by a `SideSheetClose`.
+   */
   open?: boolean;
-  /** Default open state for uncontrolled mode. */
+
+  /**
+   * Initial open state of an uncontrolled sheet.
+   * @default false
+   */
   defaultOpen?: boolean;
-  /** Called when the open state changes (close button, scrim tap, back button). */
+
+  /** Called with the next open state: a trigger, a close part, the scrim and the hardware back button all use it. */
   onOpenChange?: (open: boolean) => void;
-  /** Accessibility label for the sheet container. */
+
+  /** A `SideSheetTrigger` (anywhere under the sheet) and a `SideSheetView`. */
+  children?: React.ReactNode;
+};
+
+type SideSheetTriggerProps = PressableProps & {
+  /**
+   * Renders the one child as the trigger, with the press and `aria-expanded` merged into it, instead of a
+   * `Pressable` around the children. The child must spread its unknown props onto its root, as `Button`
+   * and `IconButton` do.
+   * @default false
+   */
+  asChild?: boolean;
+};
+
+type SideSheetCloseProps = PressableProps & {
+  /**
+   * Renders the one child as the close button, with the press merged into it, instead of a `Pressable`
+   * around the children. The child must spread its unknown props onto its root, as `Button` and
+   * `IconButton` do.
+   * @default false
+   */
+  asChild?: boolean;
+};
+
+type SideSheetViewProps = {
+  /**
+   * A modal sheet floats on a scrim at the end edge of the window. A standard sheet renders where the view is
+   * written and takes width from the row it sits in.
+   * @default 'modal'
+   */
+  variant?: SideSheetVariant;
+
+  /**
+   * Names the sheet for a screen reader.
+   * @default 'Side sheet'
+   */
   accessibilityLabel?: string;
-  /** Style applied to the sheet container. */
+
+  /** Style applied to the container for size, background, padding and layout. Its corners follow the variant. */
   style?: StyleProp<ViewStyle>;
-  /** Style applied to the scrim overlay (modal variant only). */
+
+  /** Style applied to the scrim after its own. Modal variant only. */
   scrimStyle?: StyleProp<ViewStyle>;
+
+  /**
+   * Accessibility label of the scrim, which is a button that closes the sheet. Modal variant only.
+   * @default 'Close side sheet'
+   */
+  scrimLabel?: string;
+
+  /** The sheet's parts, rendered in the order written. */
   children?: React.ReactNode;
 };
 
 type SideSheetHeaderProps = {
+  /** The header row: a `SideSheetBack`, a `SideSheetHeadline` and a `SideSheetClose`, in the order written. */
   children?: React.ReactNode;
 };
 
 type SideSheetHeadlineProps = {
+  /** The sheet's title. */
   children: React.ReactNode;
 };
 
-type SideSheetBackProps = {
-  /** Called when the back button is pressed. */
-  onPress?: () => void;
+type SideSheetBackProps = IconButtonProps & {
+  /**
+   * Names the button for a screen reader.
+   * @default 'Go back'
+   */
+  accessibilityLabel?: string;
+
+  /**
+   * The button's content.
+   * @default <IconButtonIcon name="arrow_back" />
+   */
+  children?: React.ReactNode;
 };
 
-type SideSheetCloseProps = {
-  /** Override the default dismiss behavior. */
-  onPress?: () => void;
-};
-
-type SideSheetContentProps = {
+type SideSheetContentProps = Pick<ScrollViewProps, 'children'> & {
   /** Style applied to the scrollable content area. */
   style?: StyleProp<ViewStyle>;
-  children?: React.ReactNode;
 };
 
 type SideSheetActionsProps = {
-  /** Whether to show a divider above the actions area. */
+  /**
+   * Whether to show a divider above the actions area.
+   * @default false
+   */
   showDivider?: boolean;
+
+  /** The action buttons. */
   children?: React.ReactNode;
 };
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // Context
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** What `SideSheet` shares with the trigger, the close parts and the view. */
 type SideSheetContextValue = {
-  variant: SideSheetVariant;
-  dismiss: () => void;
+  open: boolean;
+  setOpen: (open: boolean) => void;
 };
 
 const [SideSheetProvider, useSideSheet] = createComponentContext<SideSheetContextValue>('SideSheet');
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // Constants
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** md.comp.sheet.side.docked.container.width. */
 const CONTAINER_WIDTH = 256;
+/** The widest a side sheet gets (M3 measurements). */
+const CONTAINER_MAX_WIDTH = 400;
+/** The width of the vertical `Divider` before a standard sheet. */
+const DIVIDER_WIDTH = 1;
 const HORIZONTAL_PADDING = 24;
-const MODAL_START_PADDING_WITH_ICON = 16;
+/** The header's start padding when it starts with the back button. */
+const START_PADDING_WITH_ICON = 16;
 const TOP_ELEMENT_GAP = 12;
 const ACTIONS_HEIGHT = 72;
 const ACTIONS_TOP_PADDING = 16;
 const ACTIONS_BOTTOM_PADDING = 24;
-const SCRIM_OPACITY = 0.32;
+const ACTIONS_GAP = 8;
+
+/** md.comp.sheet.side.docked.container.shape (none) and md.comp.sheet.side.docked.modal.container.shape (large.start). */
+const CONTAINER_SHAPE: Record<SideSheetVariant, ShapeSpec> = {
+  standard: 'none',
+  modal: { topStart: 'large', bottomStart: 'large', topEnd: 'none', bottomEnd: 'none' },
+};
+
+/** md.comp.sheet.side.docked.standard.container.elevation and .modal.container.elevation. */
+const CONTAINER_ELEVATION: Record<SideSheetVariant, ElevationLevel> = { standard: 0, modal: 1 };
 
 // The header's back and close buttons are standard icon buttons. A prop on a button still wins. A module-level
 // constant, so nothing is allocated per render.
 const HEADER_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { size: 'small', variant: 'standard' } };
 
-// Sub-component display names (used for slot identification)
-const SIDE_SHEET_HEADER = 'SideSheetHeader';
-const SIDE_SHEET_HEADLINE = 'SideSheetHeadline';
-const SIDE_SHEET_BACK = 'SideSheetBack';
-const SIDE_SHEET_CLOSE = 'SideSheetClose';
-const SIDE_SHEET_CONTENT = 'SideSheetContent';
-const SIDE_SHEET_ACTIONS = 'SideSheetActions';
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
 
-// =============================================================================
+/**
+ * The width a sheet should have before it is measured, so it does not jump when the measurement arrives:
+ * a numeric `style` width, else the spec's.
+ */
+function expectedWidth(style: StyleProp<ViewStyle>): number {
+  const width = NativeStyleSheet.flatten(style)?.width;
+  return typeof width === 'number' ? Math.min(width, CONTAINER_MAX_WIDTH) : CONTAINER_WIDTH;
+}
+
+/**
+ * How far in a sheet is (0 to 1) and how opaque, from the presence values.
+ *
+ * The position is the lower of the two: the spatial spring on the way in, and on the way out the effects spring,
+ * which is what unmounts the sheet, so the sheet is never removed half way. It is clamped, because an overshoot
+ * would open a gap at the window edge. Under reduced motion the sheet does not move and only fades.
+ */
+function sheetMotion(progress: number, fade: number, reducedMotion: boolean) {
+  'worklet';
+  if (reducedMotion) return { position: 1, opacity: clamp(fade, 0, 1) };
+  return { position: clamp(Math.min(progress, fade), 0, 1), opacity: 1 };
+}
+
+// ---------------------------------------------------------------------------
 // SideSheet
-// =============================================================================
+// ---------------------------------------------------------------------------
 
-function SideSheet({
-  variant = 'modal',
-  open: openProp,
-  defaultOpen = false,
-  onOpenChange,
-  accessibilityLabel = 'Side sheet',
-  style,
-  scrimStyle,
-  children,
-}: SideSheetProps) {
-  sheetStyles.useVariants({ variant });
-
-  const [isOpen, setOpen] = useControllableState({
+/**
+ * **M3 Side sheet.** Owns the open state and shares it with its parts. It renders no UI itself.
+ *
+ * Put a `SideSheetTrigger` (optional) and a `SideSheetView` under it. The trigger stays in the page, and the
+ * view is the sheet that opens. Without a trigger, control it with `open` and `onOpenChange`.
+ *
+ * @example
+ * ```tsx
+ * <SideSheet>
+ *   <SideSheetTrigger asChild>
+ *     <Button><ButtonLabel>Filters</ButtonLabel></Button>
+ *   </SideSheetTrigger>
+ *   <SideSheetView>
+ *     <SideSheetHeader>
+ *       <SideSheetHeadline>Filters</SideSheetHeadline>
+ *       <SideSheetClose asChild>
+ *         <IconButton accessibilityLabel="Close side sheet"><IconButtonIcon name="close" /></IconButton>
+ *       </SideSheetClose>
+ *     </SideSheetHeader>
+ *     <SideSheetContent>…</SideSheetContent>
+ *   </SideSheetView>
+ * </SideSheet>
+ * ```
+ */
+function SideSheet({ open: openProp, defaultOpen = false, onOpenChange, children }: SideSheetProps) {
+  const [open, setOpen] = useControllableState({
     value: openProp,
     defaultValue: defaultOpen,
     onChange: onOpenChange,
   });
 
-  const dismiss = React.useCallback(() => {
-    setOpen(false);
-  }, [setOpen]);
+  const ctx = React.useMemo<SideSheetContextValue>(() => ({ open, setOpen }), [open, setOpen]);
 
-  const handleScrimPress = React.useCallback(() => {
-    if (variant === 'modal') {
-      dismiss();
-    }
-  }, [variant, dismiss]);
+  return <SideSheetProvider value={ctx}>{children}</SideSheetProvider>;
+}
 
-  // `visible` keeps the Modal mounted during exit animations.
-  const [visible, setVisible] = React.useState(false);
+// ---------------------------------------------------------------------------
+// SideSheetTrigger
+// ---------------------------------------------------------------------------
 
-  // Animation — progress-driven width expansion (nav rail pattern)
-  const progress = useSharedValue(0);
+/**
+ * Opens the sheet. With `asChild`, wrap the button that should do it; the child keeps its own
+ * `accessibilityLabel`, and an `onPress` on it runs before the sheet opens.
+ *
+ * @example
+ * ```tsx
+ * <SideSheetTrigger asChild>
+ *   <Button><ButtonLabel>Filters</ButtonLabel></Button>
+ * </SideSheetTrigger>
+ * ```
+ */
+function SideSheetTrigger({ children, ...props }: SideSheetTriggerProps) {
+  const { open, setOpen } = useSideSheet();
 
-  const onCloseAnimationEnd = React.useCallback((finished?: boolean) => {
-    'worklet';
-    if (finished) {
-      scheduleOnRN(setVisible, false);
-    }
-  }, []);
+  return (
+    <PressTrigger aria-expanded={open} action={() => setOpen(true)} {...props}>
+      {children}
+    </PressTrigger>
+  );
+}
 
-  const motion = useMotionConfig('fast');
+// ---------------------------------------------------------------------------
+// SideSheetClose
+// ---------------------------------------------------------------------------
 
-  React.useEffect(() => {
-    if (isOpen) {
-      setVisible(true);
-      progress.value = withSpring(1, motion.spatial.value);
-    } else {
-      progress.value = withSpring(0, motion.effects.value, onCloseAnimationEnd);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen]);
+/**
+ * Closes the sheet. Place it around the header's close button or an action. With `asChild`, the child keeps
+ * its own look and label, and an `onPress` on it runs before the sheet closes.
+ *
+ * @example
+ * ```tsx
+ * <SideSheetClose asChild>
+ *   <IconButton accessibilityLabel="Close side sheet"><IconButtonIcon name="close" /></IconButton>
+ * </SideSheetClose>
+ * ```
+ */
+function SideSheetClose({ children, ...props }: SideSheetCloseProps) {
+  const { setOpen } = useSideSheet();
 
-  const animatedSheetStyle = useAnimatedStyle(() => ({
-    width: interpolate(progress.value, [0, 1], [0, CONTAINER_WIDTH], {
-      extrapolateLeft: Extrapolation.CLAMP,
-      extrapolateRight: Extrapolation.EXTEND,
-    }),
-  }));
+  return (
+    <PressTrigger action={() => setOpen(false)} {...props}>
+      {children}
+    </PressTrigger>
+  );
+}
 
-  const animatedScrimStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0, 1], [0, SCRIM_OPACITY], Extrapolation.CLAMP),
-  }));
+// ---------------------------------------------------------------------------
+// SideSheetView
+// ---------------------------------------------------------------------------
 
-  // Sort children into slots
-  let headerSlot: React.ReactNode = null;
-  let contentSlot: React.ReactNode = null;
-  let actionsSlot: React.ReactNode = null;
+/**
+ * The sheet that opens. It renders nothing while the sheet is closed, and stays until the close animation ends.
+ *
+ * A modal sheet floats above the app, so where the view is written does not matter. A standard sheet renders
+ * where the view is written: make it the last child of a row, beside the content it narrows.
+ *
+ * The parts render where they are written, so write them in the order they should appear.
+ */
+function SideSheetView({
+  variant = 'modal',
+  accessibilityLabel = 'Side sheet',
+  style,
+  scrimStyle,
+  scrimLabel,
+  children,
+}: SideSheetViewProps) {
+  if (__DEV__ && variant === 'standard' && (scrimStyle !== undefined || scrimLabel !== undefined)) {
+    console.warn('SideSheetView: a standard sheet has no scrim, so "scrimStyle" and "scrimLabel" have no effect.');
+  }
 
-  React.Children.forEach(children, (child) => {
-    if (!React.isValidElement(child)) return;
-    const name = getDisplayName(child);
+  const { open, setOpen } = useSideSheet();
+  const dismiss = React.useCallback(() => setOpen(false), [setOpen]);
+  const initialWidth = expectedWidth(style);
 
-    switch (name) {
-      case SIDE_SHEET_HEADER:
-        headerSlot = child;
-        break;
-      case SIDE_SHEET_CONTENT:
-        contentSlot = child;
-        break;
-      case SIDE_SHEET_ACTIONS:
-        actionsSlot = child;
-        break;
-    }
-  });
-
-  const ctx = React.useMemo<SideSheetContextValue>(() => ({ variant, dismiss }), [variant, dismiss]);
-
-  if (!visible) return null;
-
-  const sheetContent = (
-    <Animated.View
-      style={[sheetStyles.container, animatedSheetStyle, style]}
-      role="dialog"
-      accessibilityViewIsModal={variant === 'modal'}
-      accessibilityLabel={accessibilityLabel}
-    >
-      <SideSheetProvider value={ctx}>
-        {headerSlot}
-        {contentSlot}
-        {actionsSlot}
-      </SideSheetProvider>
-    </Animated.View>
+  const body = (
+    <SideSheetBody variant={variant} accessibilityLabel={accessibilityLabel} style={style}>
+      {children}
+    </SideSheetBody>
   );
 
-  if (variant === 'modal') {
+  if (variant === 'standard') {
     return (
-      <Modal transparent visible onRequestClose={dismiss} statusBarTranslucent>
-        {/* Scrim */}
-        <Pressable
-          style={StyleSheet.absoluteFillObject}
-          onPress={handleScrimPress}
-          accessibilityRole="button"
-          accessibilityLabel="Close side sheet"
-        >
-          <Animated.View style={[sheetStyles.scrim, animatedScrimStyle, scrimStyle]} />
-        </Pressable>
-
-        {/* Sheet anchored to end edge */}
-        <View style={sheetStyles.modalAnchor} pointerEvents="box-none">
-          {sheetContent}
-        </View>
-      </Modal>
+      <StandardSideSheet open={open} initialWidth={initialWidth}>
+        {body}
+      </StandardSideSheet>
     );
   }
 
-  // Standard variant: rendered inline, with a leading divider
   return (
-    <View style={sheetStyles.standardWrapper}>
-      <Divider orientation="vertical" />
-      {sheetContent}
+    <Overlay open={open} onDismiss={dismiss} scrimStyle={scrimStyle} scrimLabel={scrimLabel ?? 'Close side sheet'}>
+      <ModalSideSheet initialWidth={initialWidth}>{body}</ModalSideSheet>
+    </Overlay>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// ModalSideSheet (internal): slides in from the end edge inside the overlay
+// ---------------------------------------------------------------------------
+
+type SheetFrameProps = {
+  /** The width to move by until the sheet is measured. */
+  initialWidth: number;
+  children: React.ReactNode;
+};
+
+function ModalSideSheet({ initialWidth, children }: SheetFrameProps) {
+  const { progress, fade } = useOverlay();
+  const { reducedMotion } = useMotionConfig('fast');
+  const width = useSharedValue(initialWidth);
+  // A transform does not mirror in RTL, where the end edge is on the left.
+  const direction = UnistylesRuntime.rtl ? -1 : 1;
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    width.value = e.nativeEvent.layout.width;
+  };
+
+  const animatedStyle = useAnimatedStyle(() => {
+    const { position, opacity } = sheetMotion(progress.value, fade.value, reducedMotion);
+    return { opacity, transform: [{ translateX: (1 - position) * width.value * direction }] };
+  });
+
+  return (
+    <View style={sheetStyles.modalAnchor} pointerEvents="box-none">
+      <Animated.View onLayout={handleLayout} style={[sheetStyles.row, animatedStyle]}>
+        {children}
+      </Animated.View>
     </View>
   );
 }
 
-// =============================================================================
-// SideSheetHeader
-// =============================================================================
+// ---------------------------------------------------------------------------
+// StandardSideSheet (internal): grows from the end of its row
+// ---------------------------------------------------------------------------
 
-function SideSheetHeader({ children }: SideSheetHeaderProps) {
-  // Two-level slot sorting: extract back, headline, close from children
-  let backSlot: React.ReactNode = null;
-  let headlineSlot: React.ReactNode = null;
-  let closeSlot: React.ReactNode = null;
+function StandardSideSheet({ open, initialWidth, children }: SheetFrameProps & { open: boolean }) {
+  const { mounted, progress, fade } = useOverlayPresence(open);
+  const { reducedMotion } = useMotionConfig('fast');
+  const width = useSharedValue(initialWidth + DIVIDER_WIDTH);
 
-  React.Children.forEach(children, (child) => {
-    if (!React.isValidElement(child)) return;
-    const name = getDisplayName(child);
+  const handleLayout = (e: LayoutChangeEvent) => {
+    width.value = e.nativeEvent.layout.width;
+  };
 
-    switch (name) {
-      case SIDE_SHEET_BACK:
-        backSlot = child;
-        break;
-      case SIDE_SHEET_HEADLINE:
-        headlineSlot = child;
-        break;
-      case SIDE_SHEET_CLOSE:
-        closeSlot = child;
-        break;
-    }
+  // `width` is a layout property on purpose: the content beside a standard sheet has to reflow around it.
+  const animatedStyle = useAnimatedStyle(() => {
+    const { position, opacity } = sheetMotion(progress.value, fade.value, reducedMotion);
+    return { opacity, width: width.value * position };
   });
 
-  const hasBack = backSlot !== null;
-  const startPadding = hasBack ? MODAL_START_PADDING_WITH_ICON : HORIZONTAL_PADDING;
+  if (!mounted) return null;
 
   return (
-    <Defaults value={HEADER_DEFAULTS}>
-      <View style={[sheetStyles.header, { paddingStart: startPadding }]}>
-        {backSlot}
-        {headlineSlot ?? <View style={sheetStyles.headlineSpacer} />}
-        {closeSlot}
+    <Animated.View style={[sheetStyles.clip, animatedStyle]}>
+      {/* Keeps the sheet's own width while the view around it grows, and reports it. */}
+      <View style={sheetStyles.row} onLayout={handleLayout}>
+        <Divider orientation="vertical" />
+        {children}
       </View>
+    </Animated.View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// SideSheetBody (internal): the named container, shared by both variants
+// ---------------------------------------------------------------------------
+
+type SideSheetBodyProps = Pick<SideSheetViewProps, 'style' | 'children'> & {
+  variant: SideSheetVariant;
+  accessibilityLabel: string;
+};
+
+function SideSheetBody({ variant, accessibilityLabel, style, children }: SideSheetBodyProps) {
+  const isModal = variant === 'modal';
+  sheetStyles.useVariants({ variant });
+
+  return (
+    // A row, so the Surface's outer view stretches to the sheet's height.
+    <View
+      style={sheetStyles.row}
+      role="dialog"
+      aria-modal={isModal}
+      accessibilityViewIsModal={isModal}
+      accessibilityLabel={accessibilityLabel}
+    >
+      {/* Static container: no Pressable above it, so Surface draws its rest shape and elevation, and takes no focus ring. */}
+      <Surface
+        shape={CONTAINER_SHAPE[variant]}
+        elevation={CONTAINER_ELEVATION[variant]}
+        focus={false}
+        style={[sheetStyles.container, style]}
+      >
+        {/* The sheet's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
+        <EdgesAmbient reset value={{}}>
+          <SelectionAmbient reset value={{}}>
+            <SeamScopeReset>{children}</SeamScopeReset>
+          </SelectionAmbient>
+        </EdgesAmbient>
+      </Surface>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// SideSheetHeader
+// ---------------------------------------------------------------------------
+
+/**
+ * The header row of a sheet. Icon buttons in it are small and standard unless a prop says otherwise.
+ * Its parts sit in the order written.
+ */
+function SideSheetHeader({ children }: SideSheetHeaderProps) {
+  return (
+    <Defaults value={HEADER_DEFAULTS}>
+      <View style={sheetStyles.header}>{children}</View>
     </Defaults>
   );
 }
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // SideSheetHeadline
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** The sheet's title, in title large. It takes the free width of the header. */
 function SideSheetHeadline({ children }: SideSheetHeadlineProps) {
   return (
-    <Text variant="title" size="large" style={sheetStyles.headline} numberOfLines={1}>
+    <Text variant="title" size="large" style={sheetStyles.headline} numberOfLines={1} accessibilityRole="header">
       {children}
     </Text>
   );
 }
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // SideSheetBack
-// =============================================================================
+// ---------------------------------------------------------------------------
 
-function SideSheetBack({ onPress }: SideSheetBackProps) {
+/**
+ * The back icon button at the start of the header. It only calls `onPress`: wrap it in a `SideSheetClose`
+ * with `asChild` when going back should close the sheet.
+ */
+function SideSheetBack({ style, accessibilityLabel = 'Go back', children, ...props }: SideSheetBackProps) {
   return (
-    <IconButton onPress={onPress} accessibilityLabel="Go back">
-      <IconButtonIcon name="arrow_back" />
+    <IconButton style={[sheetStyles.back, style]} accessibilityLabel={accessibilityLabel} {...props}>
+      {children ?? <IconButtonIcon name="arrow_back" />}
     </IconButton>
   );
 }
 
-// =============================================================================
-// SideSheetClose
-// =============================================================================
-
-function SideSheetClose({ onPress }: SideSheetCloseProps) {
-  const { dismiss } = useSideSheet();
-
-  const handlePress = React.useCallback(() => {
-    if (onPress) {
-      onPress();
-    } else {
-      dismiss();
-    }
-  }, [onPress, dismiss]);
-
-  return (
-    <IconButton onPress={handlePress} accessibilityLabel="Close side sheet">
-      <IconButtonIcon name="close" />
-    </IconButton>
-  );
-}
-
-// =============================================================================
+// ---------------------------------------------------------------------------
 // SideSheetContent
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** The scrolling body of a sheet. */
 function SideSheetContent({ style, children }: SideSheetContentProps) {
   return (
     <ScrollView
@@ -360,54 +523,58 @@ function SideSheetContent({ style, children }: SideSheetContentProps) {
   );
 }
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // SideSheetActions
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** The action row at the bottom of a sheet. Wrap a button in a `SideSheetClose` when it should close the sheet. */
 function SideSheetActions({ showDivider = false, children }: SideSheetActionsProps) {
   return (
     <>
       {showDivider && <Divider />}
-      <View style={sheetStyles.actionsContainer}>{children}</View>
+      <View style={sheetStyles.actions}>{children}</View>
     </>
   );
 }
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // Styles
-// =============================================================================
+// ---------------------------------------------------------------------------
 
 const sheetStyles = StyleSheet.create((theme, rt) => ({
-  scrim: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: theme.scheme.scrim,
-  },
-
+  // Fills the overlay and puts the sheet at the end edge. It clips the sheet while it is off screen.
   modalAnchor: {
     ...StyleSheet.absoluteFillObject,
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    overflow: 'hidden',
   },
 
-  standardWrapper: {
+  row: {
+    flexDirection: 'row',
+  },
+
+  // A standard sheet's outer view: as tall as its row, and it clips the sheet while it grows.
+  clip: {
     flexDirection: 'row',
     height: '100%',
+    overflow: 'hidden',
   },
 
+  // Applied to the Surface's inner view, which fills the height. Surface owns the corners.
   container: {
-    height: '100%',
-    overflow: 'hidden',
+    flex: 1,
+    width: CONTAINER_WIDTH,
+    maxWidth: CONTAINER_MAX_WIDTH,
     variants: {
       variant: {
+        // md.comp.sheet.side.docked.standard.container.color.
         standard: {
           backgroundColor: theme.scheme.surface,
-          ...theme.elevation[0],
         },
+        // md.comp.sheet.side.docked.modal.container.color.
         modal: {
           backgroundColor: theme.scheme.surfaceContainerLow,
-          borderTopStartRadius: theme.shape.large,
-          borderBottomStartRadius: theme.shape.large,
-          ...theme.elevation[1],
         },
       },
     },
@@ -416,19 +583,24 @@ const sheetStyles = StyleSheet.create((theme, rt) => ({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
+    // The headline takes the free width. Without one, the buttons gather at the end, apart from a back button.
+    justifyContent: 'flex-end',
     gap: TOP_ELEMENT_GAP,
-    paddingEnd: HORIZONTAL_PADDING,
+    paddingHorizontal: HORIZONTAL_PADDING,
     paddingTop: Math.max(rt.insets.top, HORIZONTAL_PADDING),
     paddingBottom: TOP_ELEMENT_GAP,
   },
 
-  headline: {
-    flex: 1,
-    color: theme.scheme.onSurfaceVariant,
+  back: {
+    // Brings the header's start padding down to the one the spec gives a header that starts with an icon.
+    marginStart: START_PADDING_WITH_ICON - HORIZONTAL_PADDING,
+    marginEnd: 'auto',
   },
 
-  headlineSpacer: {
+  headline: {
     flex: 1,
+    // md.comp.sheet.side.docked.headline.color.
+    color: theme.scheme.onSurfaceVariant,
   },
 
   scrollContent: {
@@ -440,28 +612,33 @@ const sheetStyles = StyleSheet.create((theme, rt) => ({
     paddingBottom: rt.insets.bottom + HORIZONTAL_PADDING,
   },
 
-  actionsContainer: {
+  actions: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: ACTIONS_HEIGHT,
     paddingTop: ACTIONS_TOP_PADDING,
     paddingBottom: Math.min(rt.insets.bottom, ACTIONS_BOTTOM_PADDING),
     paddingHorizontal: HORIZONTAL_PADDING,
-    gap: 8,
+    gap: ACTIONS_GAP,
   },
 }));
 
-// =============================================================================
+// ---------------------------------------------------------------------------
 // Exports
-// =============================================================================
+// ---------------------------------------------------------------------------
 
 SideSheet.displayName = 'SideSheet';
-SideSheetHeader.displayName = SIDE_SHEET_HEADER;
-SideSheetHeadline.displayName = SIDE_SHEET_HEADLINE;
-SideSheetBack.displayName = SIDE_SHEET_BACK;
-SideSheetClose.displayName = SIDE_SHEET_CLOSE;
-SideSheetContent.displayName = SIDE_SHEET_CONTENT;
-SideSheetActions.displayName = SIDE_SHEET_ACTIONS;
+SideSheetTrigger.displayName = 'SideSheetTrigger';
+SideSheetClose.displayName = 'SideSheetClose';
+SideSheetView.displayName = 'SideSheetView';
+ModalSideSheet.displayName = 'ModalSideSheet';
+StandardSideSheet.displayName = 'StandardSideSheet';
+SideSheetBody.displayName = 'SideSheetBody';
+SideSheetHeader.displayName = 'SideSheetHeader';
+SideSheetHeadline.displayName = 'SideSheetHeadline';
+SideSheetBack.displayName = 'SideSheetBack';
+SideSheetContent.displayName = 'SideSheetContent';
+SideSheetActions.displayName = 'SideSheetActions';
 
 export type {
   SideSheetActionsProps,
@@ -471,7 +648,9 @@ export type {
   SideSheetHeaderProps,
   SideSheetHeadlineProps,
   SideSheetProps,
+  SideSheetTriggerProps,
   SideSheetVariant,
+  SideSheetViewProps,
 };
 export {
   SideSheet,
@@ -481,4 +660,7 @@ export {
   SideSheetContent,
   SideSheetHeader,
   SideSheetHeadline,
+  SideSheetTrigger,
+  SideSheetView,
+  useSideSheet,
 };

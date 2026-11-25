@@ -146,7 +146,7 @@ const { mounted, progress, fade } = useOverlayPresence(open);
 if (!mounted) return null;
 ```
 
-`mounted` turns `true` on open and `false` when `fade` finishes on close. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md) and the web [`FloatingLayer`](./floating-layer.md).
+`mounted` turns `true` on open and `false` when `fade` finishes on close. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md) and the standard [side sheet](../components/side-sheets.md).
 
 ### useAnchorRect
 
@@ -198,6 +198,6 @@ value.value = withSpring(target, motion.spatial.value); // position, shape, scal
 - Reduced motion — spatial springs snap near-instantly, effect springs use faster fades. The device setting or the library's `reducedMotion` theme setting decides.
 - Re-resolving when speed, scheme, or reduced motion preference changes
 
-**Used by:** Pressable (interaction springs), Surface (rest shape transitions), `useOverlayPresence` (and so Overlay, Dialog, DatePicker and TimePicker), TimePicker's dial, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton, FABMenu.
+**Used by:** Pressable (interaction springs), Surface (rest shape transitions), `useOverlayPresence` (and so Overlay, Dialog, DatePicker, TimePicker and SideSheets), TimePicker's dial, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton, FABMenu.
 
 <!-- docs-sync: 5dcf51ba9bdd -->
