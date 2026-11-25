@@ -5,7 +5,7 @@ paths:
 
 # Component standard
 
-`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Twelve components follow the standard today: `button`, `icon-button`, `split-button`, `button-group`, `fab`, `extended-fab`, `search`, `text-field`, `app-bar`, `dialog`, `date-picker`, `time-picker`. The rest are legacy and listed in `scripts/legacy-components.txt`.
+`src/components/ui/button.tsx` is the reference implementation. Read it before writing or rewriting a component, then read the matching spec in `docs/spec/components/<name>.md`. When this file and `button.tsx` disagree, say so and ask; do not pick one silently. Thirteen components follow the standard today: `button`, `icon-button`, `split-button`, `button-group`, `fab`, `extended-fab`, `fab-menu`, `search`, `text-field`, `app-bar`, `dialog`, `date-picker`, `time-picker`. The rest are legacy and listed in `scripts/legacy-components.txt`.
 
 Building blocks have their own docs: `docs/building-blocks/pressable.md`, `surface.md`, `state-layer.md`, `context-and-hooks.md`. Animation follows `docs/stack-playbook.md` and `.claude/rules/motion.md`. Styling follows `.claude/rules/unistyles.md` and `.claude/rules/tokens.md`.
 

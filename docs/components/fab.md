@@ -61,6 +61,18 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 | `containerStyle`             | `StyleProp<ViewStyle>`                  | —                    | Style for the inner Surface (the visible FAB)                                   |
 | `onPress`                    | `(e: TapEvent) => void`                 | —                    | Press callback                                                                  |
 
+`size`, `colorStyle` and `disabled` resolve as prop, then the [`Defaults`](../building-blocks/ambients.md) ambient (`fab`), then the default above. A [`FABMenu`](./fab-menu.md) sets them for its trigger and close button:
+
+```tsx
+<Defaults value={{ fab: { size: 'large', colorStyle: 'tertiary' } }}>
+  <FAB accessibilityLabel="Compose">
+    <FABIcon name="edit" />
+  </FAB>
+</Defaults>
+```
+
+`ExtendedFAB` does not read them.
+
 Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`) except `disabled`, `style`, `children`, and `accessibilityLabel` (which are declared explicitly).
 
 ### FABIconProps
@@ -415,4 +427,4 @@ const elevation = useSharedValue(3);
 </FAB>;
 ```
 
-<!-- docs-sync: b90ceda21cbe -->
+<!-- docs-sync: d501a50a09e9 -->

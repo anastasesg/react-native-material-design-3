@@ -18,7 +18,9 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard, warnUnexpectedChild } from '@/utilities/children';
+import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { useDefaults } from '@/utilities/defaults';
 
 // =============================================================================
 // Types & Constants
@@ -158,12 +160,19 @@ type FABBaseProps = Omit<PressableProps, 'disabled' | 'style' | 'children' | 'ac
    *
    * **M3 guidance**: "If the action represented in the FAB is unavailable,
    * the FAB shouldn't appear." Prefer conditional rendering over `disabled`.
+   * When omitted, a `Defaults` ambient above the FAB supplies it first.
    * @default false
    */
   disabled?: boolean;
-  /** @default 'medium' */
+  /**
+   * FAB size. When omitted, a `Defaults` ambient above the FAB supplies it first.
+   * @default 'medium'
+   */
   size?: FABSize;
-  /** @default 'primaryContainer' */
+  /**
+   * Container, icon and state layer colors. When omitted, a `Defaults` ambient above the FAB supplies it first.
+   * @default 'primaryContainer'
+   */
   colorStyle?: FABColorStyle;
   /**
    * Override the rest (unpressed) shape.
@@ -333,8 +342,8 @@ type FABIconProps = IconProps & {
  */
 const FAB = React.memo(function ({
   ref,
-  size = 'medium',
-  colorStyle = 'primaryContainer',
+  size: sizeProp,
+  colorStyle: colorStyleProp,
   restShape: restShapeProp,
   interactionShapes,
   elevation: elevationProp,
@@ -348,11 +357,16 @@ const FAB = React.memo(function ({
   style,
   containerStyle,
   children,
-  disabled = false,
+  disabled: disabledProp,
   accessibilityLabel,
   onPress,
   ...props
 }: FABProps) {
+  const defaults = useDefaults().fab;
+  const size = firstDefined(sizeProp, defaults?.size, 'medium');
+  const colorStyle = firstDefined(colorStyleProp, defaults?.colorStyle, 'primaryContainer');
+  const disabled = firstDefined(disabledProp, defaults?.disabled, false);
+
   // Label enforcement — runs in all builds. The type union prevents most cases,
   // but casts or runtime refactors can bypass it. A missing label makes the FAB
   // invisible to screen readers, so we warn unconditionally.

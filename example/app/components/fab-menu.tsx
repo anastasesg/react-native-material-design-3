@@ -1,6 +1,16 @@
 import React from 'react';
 import { Alert, ScrollView, View } from 'react-native';
-import { FABMenu, FABMenuItem } from 'react-native-material-design/ui/fab-menu';
+import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
+import {
+  FABMenu,
+  FABMenuClose,
+  FABMenuItem,
+  FABMenuItemIcon,
+  FABMenuItemLabel,
+  FABMenuItems,
+  FABMenuTrigger,
+  FABMenuView,
+} from 'react-native-material-design/ui/fab-menu';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -26,9 +36,9 @@ const schema = {
   },
   size: {
     type: 'slider',
-    label: 'Size',
-    stops: ['small', 'medium', 'large'],
-    default: 'small',
+    label: 'FAB size',
+    stops: ['regular', 'medium', 'large'],
+    default: 'medium',
   },
   itemCount: {
     type: 'number',
@@ -36,6 +46,16 @@ const schema = {
     min: 2,
     max: 6,
     default: 3,
+  },
+  icons: {
+    type: 'switch',
+    label: 'Item icons',
+    default: true,
+  },
+  open: {
+    type: 'switch',
+    label: 'Open',
+    default: false,
   },
 } as const satisfies ConfigSchema;
 
@@ -49,28 +69,29 @@ export default function FABMenuScreen() {
     <View style={styles.root}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Text variant="body" size="medium" style={styles.hint}>
-          Tap the FAB in the bottom-right corner to open the menu
+          Tap the FAB in the bottom corner to open the menu
         </Text>
 
         <ConfigPanel schema={schema} config={config} />
       </ScrollView>
 
-      <FABMenu
-        key={`${v.color}-${v.size}-${v.itemCount}`}
-        icon="add"
-        color={v.color}
-        size={v.size}
-        style={styles.fab}
-        accessibilityLabel="Open menu"
-      >
-        {items.map((item) => (
-          <FABMenuItem
-            key={item.name}
-            name={item.name}
-            label={item.label}
-            onPress={() => Alert.alert(`${item.label} pressed`)}
-          />
-        ))}
+      <FABMenu color={v.color} open={v.open} onOpenChange={(next) => config.set('open', next)} style={styles.fab}>
+        <FABMenuTrigger asChild>
+          <FAB size={v.size} accessibilityLabel="Open menu">
+            <FABIcon name="add" />
+          </FAB>
+        </FABMenuTrigger>
+        <FABMenuView>
+          <FABMenuItems>
+            {items.map((item) => (
+              <FABMenuItem key={item.name} onPress={() => Alert.alert(`${item.label} pressed`)}>
+                {v.icons && <FABMenuItemIcon name={item.name} />}
+                <FABMenuItemLabel>{item.label}</FABMenuItemLabel>
+              </FABMenuItem>
+            ))}
+          </FABMenuItems>
+          <FABMenuClose />
+        </FABMenuView>
       </FABMenu>
     </View>
   );
@@ -85,7 +106,7 @@ const styles = StyleSheet.create((theme, rt) => ({
     flex: 1,
   },
   content: {
-    paddingBottom: rt.insets.bottom + 100,
+    paddingBottom: rt.insets.bottom + 128,
   },
   hint: {
     paddingHorizontal: 20,
@@ -93,9 +114,10 @@ const styles = StyleSheet.create((theme, rt) => ({
     paddingBottom: 16,
     color: theme.scheme.onSurfaceVariant,
   },
+  // The menu is positioned here, not on the FAB: the close button is anchored to this view.
   fab: {
     position: 'absolute',
     bottom: rt.insets.bottom + 16,
-    right: rt.insets.right + 16,
+    end: rt.insets.right + 16,
   },
 }));

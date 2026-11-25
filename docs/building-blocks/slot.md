@@ -74,7 +74,7 @@ function MenuTrigger({ asChild = false, onPress, children, ...props }: MenuTrigg
 
 Without `asChild` the trigger renders a plain pressable around its children. With it, the child is the trigger. Wrap one pressable: a card with two buttons would trigger from both.
 
-Inside the library the triggers share this shape as `PressTrigger` (`src/components/custom/trigger.tsx`): the host passes `action`, which runs after the part's own `onPress`, and its ARIA props. It is internal, so it is not a package export. `DialogTrigger`, `DialogClose`, the trigger, close and confirm parts of `DatePicker` and `TimePicker`, and `DrawerTrigger` are built on it.
+Inside the library the triggers share this shape as `PressTrigger` (`src/components/custom/trigger.tsx`): the host passes `action`, which runs after the part's own `onPress`, and its ARIA props. It is internal, so it is not a package export. `DialogTrigger`, `DialogClose`, the trigger, close and confirm parts of `DatePicker` and `TimePicker`, `FABMenuTrigger` and `DrawerTrigger` are built on it.
 
 `DrawerTrigger`, in `navigation/drawer` and `navigation/expo/drawer`, is one of them:
 

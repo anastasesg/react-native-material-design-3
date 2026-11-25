@@ -2,13 +2,13 @@ import type { Insets, StyleProp, ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 
 import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/button';
+import type { FABColorStyle, FABSize } from '@/components/ui/fab';
 import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
 import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
 
 /**
  * What a subtree can default, keyed by component. A component adds its key when its first consumer is
- * migrated; `fab` is not registered yet. Type-only imports, so this file never creates a runtime cycle
- * with a component.
+ * migrated. Type-only imports, so this file never creates a runtime cycle with a component.
  */
 type ComponentDefaults = {
   button: {
@@ -44,6 +44,12 @@ type ComponentDefaults = {
     style?: StyleProp<ViewStyle>;
     /** Touch target outside the layout box. A `hitSlop` prop on the button replaces it. */
     hitSlop?: Insets | number;
+  };
+  /** Read by `FAB` only: `ExtendedFAB` is a different component. */
+  fab: {
+    size?: FABSize;
+    colorStyle?: FABColorStyle;
+    disabled?: boolean;
   };
 };
 
