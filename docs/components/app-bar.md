@@ -148,4 +148,4 @@ The heights are minimums: a wrapped title or a subtitle makes the bar taller. Th
 - The flexible variants have no taller minimum for a subtitle (136dp and 152dp in the spec). The title block's own height decides.
 - `Search` keeps an animated horizontal margin, and a `style` on it replaces that margin. Pass `style={{ marginHorizontal: 0 }}` to the `Search` in `AppbarSearch` and let the row padding set the spacing.
 
-<!-- docs-sync: f0ca337a433a -->
+<!-- docs-sync: e635ec958aaf -->

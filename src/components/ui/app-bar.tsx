@@ -238,117 +238,119 @@ function AppbarSearch({ style, ...props }: AppbarSearchProps) {
 // Styles
 // ---------------------------------------------------------------------------
 
-const styles = StyleSheet.create((theme, rt) => {
-  // md.comp.app-bar.container.color and on-scroll.container.color, for the bar and for the inset above it
-  const containerColor = {
-    flat: { backgroundColor: theme.scheme.surface },
-    'on-scroll': { backgroundColor: theme.scheme.surfaceContainer },
-  };
+// The container colors are written out in both `root` and `header`. The unistyles Babel plugin marks a style as
+// theme dependent only when the style itself reads `theme`, so a shared object would not follow a theme change.
+const styles = StyleSheet.create((theme, rt) => ({
+  root: {
+    width: '100%',
 
-  return {
-    root: {
-      width: '100%',
-
-      variants: {
-        variant: {
-          search: {},
-          small: {},
-          // md.comp.app-bar.medium-flexible.container.height and large-flexible.container.height. A minimum,
-          // because a wrapped title or a subtitle makes the bar taller.
-          'medium-flexible': { minHeight: 112 },
-          'large-flexible': { minHeight: 120 },
-        },
-        elevation: containerColor,
+    variants: {
+      variant: {
+        search: {},
+        small: {},
+        // md.comp.app-bar.medium-flexible.container.height and large-flexible.container.height. A minimum,
+        // because a wrapped title or a subtitle makes the bar taller.
+        'medium-flexible': { minHeight: 112 },
+        'large-flexible': { minHeight: 120 },
+      },
+      // md.comp.app-bar.container.color and on-scroll.container.color
+      elevation: {
+        flat: { backgroundColor: theme.scheme.surface },
+        'on-scroll': { backgroundColor: theme.scheme.surfaceContainer },
       },
     },
-    header: {
-      paddingTop: rt.insets.top,
+  },
+  header: {
+    paddingTop: rt.insets.top,
 
-      variants: {
-        elevation: containerColor,
+    variants: {
+      // The inset above the bar takes the container color.
+      elevation: {
+        flat: { backgroundColor: theme.scheme.surface },
+        'on-scroll': { backgroundColor: theme.scheme.surfaceContainer },
       },
     },
-    row: {
-      // md.comp.app-bar.small.container.height, shared by the top row of every variant
-      height: 64,
-      flexDirection: 'row',
-      alignItems: 'center',
+  },
+  row: {
+    // md.comp.app-bar.small.container.height, shared by the top row of every variant
+    height: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
 
-      variants: {
-        variant: {
-          // md.comp.app-bar.search.leading-space and trailing-space (space100)
-          search: { paddingHorizontal: 8 },
-          // md.comp.app-bar.leading-space and trailing-space (space50)
-          small: { paddingHorizontal: 4 },
-          'medium-flexible': { paddingHorizontal: 4 },
-          'large-flexible': { paddingHorizontal: 4 },
-        },
+    variants: {
+      variant: {
+        // md.comp.app-bar.search.leading-space and trailing-space (space100)
+        search: { paddingHorizontal: 8 },
+        // md.comp.app-bar.leading-space and trailing-space (space50)
+        small: { paddingHorizontal: 4 },
+        'medium-flexible': { paddingHorizontal: 4 },
+        'large-flexible': { paddingHorizontal: 4 },
       },
     },
-    slot: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    actions: {
-      // Pushes the slot to the end when the content is centered and so takes no space in the row.
-      marginStart: 'auto',
-    },
-    search: {
-      flex: 1,
-    },
-    content: {
-      flex: 1,
-      justifyContent: 'center',
+  },
+  slot: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  actions: {
+    // Pushes the slot to the end when the content is centered and so takes no space in the row.
+    marginStart: 'auto',
+  },
+  search: {
+    flex: 1,
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
 
-      variants: {
-        variant: {
-          search: {},
-          small: {},
-          'medium-flexible': {
-            flex: undefined,
-            paddingHorizontal: 16,
-            paddingBottom: 20,
-          },
-          'large-flexible': {
-            flex: undefined,
-            paddingHorizontal: 16,
-            paddingBottom: 20,
-          },
+    variants: {
+      variant: {
+        search: {},
+        small: {},
+        'medium-flexible': {
+          flex: undefined,
+          paddingHorizontal: 16,
+          paddingBottom: 20,
         },
-        textAlignment: {
-          leading: {},
-          centered: { alignItems: 'center' },
+        'large-flexible': {
+          flex: undefined,
+          paddingHorizontal: 16,
+          paddingBottom: 20,
         },
       },
-      compoundVariants: [
-        {
-          // A centered small bar centers the title on the bar, not in the space the icon slots leave.
-          variant: 'small',
-          textAlignment: 'centered',
-          styles: {
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            top: 0,
-            bottom: 0,
-            flex: undefined,
-            alignItems: 'center',
-            justifyContent: 'center',
-            pointerEvents: 'none',
-          },
+      textAlignment: {
+        leading: {},
+        centered: { alignItems: 'center' },
+      },
+    },
+    compoundVariants: [
+      {
+        // A centered small bar centers the title on the bar, not in the space the icon slots leave.
+        variant: 'small',
+        textAlignment: 'centered',
+        styles: {
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 0,
+          bottom: 0,
+          flex: undefined,
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none',
         },
-      ],
-    },
-    // md.comp.app-bar.title.color
-    title: {
-      color: theme.scheme.onSurface,
-    },
-    // md.comp.app-bar.subtitle.color
-    subtitle: {
-      color: theme.scheme.onSurfaceVariant,
-    },
-  };
-});
+      },
+    ],
+  },
+  // md.comp.app-bar.title.color
+  title: {
+    color: theme.scheme.onSurface,
+  },
+  // md.comp.app-bar.subtitle.color
+  subtitle: {
+    color: theme.scheme.onSurfaceVariant,
+  },
+}));
 
 // ---------------------------------------------------------------------------
 // Display names

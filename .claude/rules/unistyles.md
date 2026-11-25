@@ -11,6 +11,7 @@ Source of truth is the official docs, mirrored at `.claude/skills/unistyles/refe
 ## Pitfalls
 
 - Merge styles with array syntax, `style={[styles.a, styles.b]}`. Never spread a unistyle (`{...styles.a}`); it detaches the C++ state, merges in unpredictable order and warns in `__DEV__`. Shipping that warning is a bug.
+- Read `theme` and `rt` inside the style that uses them. The Babel plugin marks each style's dependencies from the style's own code and does not follow a local variable, so a style that takes a color from a shared object (`const colors = { … theme.scheme.surface }`) never updates on a theme change, and nothing warns. Repeat the lines instead, as `app-bar.tsx` does. A local variable holding an `rt` value is missed the same way. A helper called inside the style with `theme` as its argument is tracked.
 - Never put a unistyle inside `useAnimatedStyle` (`...styles.container`). Keep unistyles and Reanimated on separate style objects and combine them in the array: `style={[styles.container, animatedStyle]}`. Both libraries writing the same property on one view fight at the ShadowTree.
 - Call `styles.useVariants({...})` before reading `styles.*` in the component body. Boolean variants are keyed `true` / `false`, with `default` as the fallback key.
 - Pass animated or consumer overrides last in the style array; the last entry wins.
