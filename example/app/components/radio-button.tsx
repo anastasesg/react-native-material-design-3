@@ -11,6 +11,7 @@ import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
 const schema = {
+  standalone: { type: 'switch', label: 'Standalone (no group)', default: false },
   disabled: { type: 'switch', label: 'Disabled', default: false },
   optionCount: { type: 'number', label: 'Option count', min: 2, max: 5, default: 3 },
 } as const satisfies ConfigSchema;
@@ -31,11 +32,19 @@ export default function RadioButtonScreen() {
     <DemoPage
       schema={schema}
       config={config}
-      renderPreview={(v) => (
-        <RadioButtonGroup defaultValue="option-1" disabled={v.disabled}>
-          {renderOptions(v.optionCount)}
-        </RadioButtonGroup>
-      )}
+      renderPreview={(v) =>
+        v.standalone ? (
+          // Outside a group each button owns its state: a press selects it and nothing deselects it.
+          <RadioButton disabled={v.disabled}>
+            <RadioButtonToggle />
+            <RadioButtonLabel>Standalone</RadioButtonLabel>
+          </RadioButton>
+        ) : (
+          <RadioButtonGroup defaultValue="option-1" disabled={v.disabled}>
+            {renderOptions(v.optionCount)}
+          </RadioButtonGroup>
+        )
+      }
     />
   );
 }

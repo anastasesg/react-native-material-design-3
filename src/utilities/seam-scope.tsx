@@ -14,17 +14,11 @@ import { HoistInteraction, useInteractionProgress } from '@/components/custom/pr
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 import { type Edges, EdgesAmbient, useEdges } from '@/utilities/edges';
-import { SelectionAmbient } from '@/utilities/selection';
+import { SelectionAmbient, type SelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
 // Types
 // =============================================================================
-
-/** What a group tells its items about the selection it manages. */
-type SeamSelection = {
-  selected: readonly string[];
-  select: (value: string, selected: boolean) => void;
-};
 
 /**
  * How a slot lays out its item.
@@ -53,7 +47,7 @@ type SeamShared = {
    */
   defaults?: Readonly<Partial<Record<ScopePosition, Partial<ComponentDefaults>>>>;
   /** `null` when the container manages no selection. */
-  selection: SeamSelection | null;
+  selection: SelectionGroup | null;
 };
 
 // =============================================================================
@@ -121,15 +115,7 @@ function SeamSlot({ name, value, fixedWidth = false, children }: SeamSlotProps) 
     console.warn(`${name}: "value" has no effect in a group that does not manage selection (set \`selectionMode\`).`);
   }
 
-  const isSelected = selection !== null && value !== undefined ? selection.selected.includes(value) : undefined;
-  const select = selection?.select;
-  const selectionValue = useMemo(
-    () =>
-      isSelected === undefined || select === undefined || value === undefined
-        ? {}
-        : { selected: isSelected, onSelectedChange: (next: boolean) => select(value, next) },
-    [isSelected, select, value],
-  );
+  const selectionValue = useSelectionItem(selection, value);
 
   let content: React.ReactNode = registered ? children : null;
   if (selection !== null) {
@@ -319,5 +305,5 @@ const slotStyles = StyleSheet.create({
 SeamSlot.displayName = 'SeamSlot';
 StandardSlot.displayName = 'StandardSlot';
 
-export type { SeamLayout, SeamSelection, SeamShared, SeamSlotProps };
+export type { SeamLayout, SeamShared, SeamSlotProps };
 export { NO_EDGES, PRESSED_WIDTH_MULTIPLIER, SeamScope, SeamScopeReset, SeamSlot, useInSeamScope };

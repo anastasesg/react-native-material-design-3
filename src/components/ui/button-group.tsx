@@ -4,18 +4,18 @@
 /// Guidelines: https://m3.material.io/components/button-groups/guidelines
 /// Accessibility: https://m3.material.io/components/button-groups/accessibility
 
-import React, { useCallback, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import type { Insets, StyleProp, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
 import type { ShapeCorner, ShapeToken } from '@/components/custom/surface';
-import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ScopePosition } from '@/utilities/create-scope';
 import { Defaults } from '@/utilities/defaults';
 import type { Edges } from '@/utilities/edges';
-import { SeamScope, type SeamSelection, type SeamShared } from '@/utilities/seam-scope';
+import { SeamScope, type SeamShared } from '@/utilities/seam-scope';
+import { type SelectionGroupInput, type SelectionMode, useSelectionGroup } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -24,47 +24,14 @@ import { SeamScope, type SeamSelection, type SeamShared } from '@/utilities/seam
 type ButtonGroupSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 type ButtonGroupVariant = 'standard' | 'connected';
 type ButtonGroupShape = 'rounded' | 'square';
-type ButtonGroupSelectionMode = 'single' | 'multi';
+type ButtonGroupSelectionMode = SelectionMode;
 
 /**
- * Group-managed selection. Absent, each button owns its own `toggle` state, or none. With a mode, the
- * group owns the selection and every item is a toggle, so a button inside it needs no `toggle` prop.
+ * Group-managed selection comes from {@link SelectionGroupInput}. Without a `selectionMode` each button
+ * owns its own `toggle` state, or none. With one, the group owns the selection and every item is a toggle,
+ * so a button inside it needs no `toggle` prop.
  */
-type ButtonGroupSelectionProps =
-
-    | {
-        selectionMode?: undefined;
-        required?: undefined;
-        value?: undefined;
-        defaultValue?: undefined;
-        onValueChange?: undefined;
-      }
-    | {
-        /** One item selected at a time. */
-        selectionMode: 'single';
-        /** Keep one item selected: pressing the selected item does nothing. @default false */
-        required?: boolean;
-        /** Controlled selected item, `null` for none. */
-        value?: string | null;
-        /** Initial selected item for uncontrolled usage. */
-        defaultValue?: string | null;
-        /** Called with the selected item, `null` when it was deselected. */
-        onValueChange?: (value: string | null) => void;
-      }
-    | {
-        /** Any number of items selected. */
-        selectionMode: 'multi';
-        /** Keep at least one item selected: pressing the last selected item does nothing. @default false */
-        required?: boolean;
-        /** Controlled selected items. */
-        value?: string[];
-        /** Initial selected items for uncontrolled usage. */
-        defaultValue?: string[];
-        /** Called with every selected item, in selection order. */
-        onValueChange?: (value: string[]) => void;
-      };
-
-type ButtonGroupProps = ButtonGroupSelectionProps & {
+type ButtonGroupProps = SelectionGroupInput & {
   /**
    * `'standard'` spaces its buttons by size. `'connected'` joins them 2dp apart and shapes the corners
    * that touch.
@@ -159,33 +126,6 @@ const CONNECTED_INNER_PRESS: Record<ButtonGroupSize, ShapeToken> = {
 // Helpers
 // =============================================================================
 
-function toList(value: string | readonly string[] | null): readonly string[] {
-  if (value === null) return [];
-  return typeof value === 'string' ? [value] : value;
-}
-
-/**
- * The selection after item `value` became `selected`. Returns `prev` itself when nothing changes, so a
- * controlled group sees no change to report.
- */
-function nextSelection(
-  prev: readonly string[],
-  value: string,
-  selected: boolean,
-  mode: ButtonGroupSelectionMode,
-  required: boolean,
-): readonly string[] {
-  const isSelected = prev.includes(value);
-  if (mode === 'multi') {
-    if (selected) return isSelected ? prev : [...prev, value];
-    if (!isSelected) return prev;
-    const rest = prev.filter((other) => other !== value);
-    return required && rest.length === 0 ? prev : rest;
-  }
-  if (selected) return prev.length === 1 && isSelected ? prev : [value];
-  return required || !isSelected ? prev : prev.filter((other) => other !== value);
-}
-
 /**
  * Corners of one item in a connected group. Pure, so the caller can memoize it.
  *
@@ -215,33 +155,6 @@ function connectedEdgesByPosition(size: ButtonGroupSize, shape: ButtonGroupShape
     middle: connectedEdges('middle', size, shape),
     last: connectedEdges('last', size, shape),
   };
-}
-
-/** Selection state of the group, or `null` when it manages none. */
-function useGroupSelection(props: ButtonGroupSelectionProps): SeamSelection | null {
-  const mode = props.selectionMode;
-  const required = props.required ?? false;
-  const { value, defaultValue } = props;
-
-  const controlled = useMemo(() => (value === undefined ? undefined : toList(value)), [value]);
-  const [selected, setSelected] = useControllableState<readonly string[]>({
-    value: controlled,
-    defaultValue: defaultValue === undefined ? [] : toList(defaultValue),
-    onChange: (next) => {
-      if (props.selectionMode === 'single') props.onValueChange?.(next[0] ?? null);
-      else if (props.selectionMode === 'multi') props.onValueChange?.([...next]);
-    },
-  });
-
-  const select = useCallback(
-    (item: string, isSelected: boolean) => {
-      if (mode === undefined) return;
-      setSelected((prev) => nextSelection(prev, item, isSelected, mode, required));
-    },
-    [mode, required, setSelected],
-  );
-
-  return useMemo(() => (mode === undefined ? null : { selected, select }), [mode, selected, select]);
 }
 
 // =============================================================================
@@ -291,7 +204,7 @@ function ButtonGroup({
   children,
   ...selectionProps
 }: ButtonGroupProps) {
-  const selection = useGroupSelection(selectionProps);
+  const selection = useSelectionGroup(selectionProps);
   const grow = useSharedValue<number[]>([]);
 
   // `undefined` leaves a parent `Defaults` alone; `false` would override its `disabled`.

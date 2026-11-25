@@ -83,4 +83,4 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`ButtonGroup`](../components/button-group.md) and [`SplitButton`](../components/split-button.md) provide it. The group passes the corners per position. The split button gives its first position the leading half's corners and paddings and its last position the trailing half's, and its trailing corner follows `open`. The standard group's slot reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
 
-<!-- docs-sync: df095ecbd133 -->
+<!-- docs-sync: 4460c97f15a7 -->

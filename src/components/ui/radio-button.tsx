@@ -21,8 +21,14 @@ import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, useInteraction } from '@/components/custom/pressable';
 import { Text, type TextProps } from '@/components/ui/text';
-import { useControllableState } from '@/hooks/use-controllable-state';
-import { createComponentContext } from '@/utilities/create-component-context';
+import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
+import {
+  SelectionAmbient,
+  type SelectionGroup,
+  useSelectionGroup,
+  useSelectionItem,
+  useToggleState,
+} from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -43,13 +49,13 @@ type RadioButtonGroupProps = {
 };
 
 type RadioButtonProps = {
-  /** Value identifier for this radio button (used with RadioButtonGroup). */
+  /** Identifies this radio button in its RadioButtonGroup. Without it the button takes no part in the group. */
   value?: string;
-  /** Whether the radio button is selected (controlled, standalone use). */
+  /** Whether the radio button is selected (controlled). Wins over the group's selection. */
   selected?: boolean;
-  /** Initial selected state (uncontrolled, standalone use). Defaults to false. */
+  /** Initial selected state for uncontrolled usage outside a group. @default false */
   defaultSelected?: boolean;
-  /** Called when the user taps the radio button (standalone use). */
+  /** Called with `true` when a press on an unselected radio button selects it, inside a group or outside one. */
   onSelectedChange?: (selected: boolean) => void;
   /** Disables the radio button. */
   disabled?: boolean;
@@ -73,11 +79,12 @@ type RadioButtonLabelProps = Omit<TextProps, 'variant' | 'size'>;
 // =============================================================================
 
 type RadioGroupContextValue = {
-  value: string | undefined;
-  onSelect: (value: string) => void;
+  selection: SelectionGroup | null;
   disabled: boolean;
 };
-const [RadioGroupProvider, useRadioGroupContext] = createComponentContext<RadioGroupContextValue>('RadioButtonGroup');
+// Optional: a RadioButton also works on its own.
+const [RadioGroupProvider, useRadioGroupContext] =
+  createOptionalComponentContext<RadioGroupContextValue>('RadioButtonGroup');
 
 // =============================================================================
 // Constants (M3 Specs)
@@ -101,22 +108,27 @@ function RadioButtonGroup({
   style,
   children,
 }: RadioButtonGroupProps) {
-  const [value, setValue] = useControllableState({
+  // `required`: a radio group never goes back to nothing selected, so the change is never `null`.
+  const selection = useSelectionGroup({
+    selectionMode: 'single',
+    required: true,
     value: valueProp,
-    defaultValue: defaultValue ?? '',
-    onChange: onValueChange,
+    defaultValue,
+    onValueChange: (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   });
 
-  const contextValue = React.useMemo<RadioGroupContextValue>(
-    () => ({ value, onSelect: setValue, disabled }),
-    [value, setValue, disabled],
-  );
+  const contextValue = React.useMemo<RadioGroupContextValue>(() => ({ selection, disabled }), [selection, disabled]);
 
   return (
     <RadioGroupProvider value={contextValue}>
-      <View accessibilityRole="radiogroup" style={style}>
-        {children}
-      </View>
+      {/* A `Selection` above the group is not about its radio buttons. */}
+      <SelectionAmbient reset value={{}}>
+        <View accessibilityRole="radiogroup" style={style}>
+          {children}
+        </View>
+      </SelectionAmbient>
     </RadioGroupProvider>
   );
 }
@@ -140,7 +152,7 @@ const [RadioButtonProvider, useRadioButton] = createComponentContext<RadioButton
 function RadioButton({
   value: itemValue,
   selected: selectedProp,
-  defaultSelected = false,
+  defaultSelected,
   onSelectedChange,
   disabled: disabledProp = false,
   accessibilityLabel,
@@ -149,16 +161,27 @@ function RadioButton({
 }: RadioButtonProps) {
   const group = useRadioGroupContext();
 
-  // When inside a group, derive selected/disabled from context
-  const isInGroup = group !== null && itemValue !== undefined;
-  const disabled = isInGroup ? group.disabled || disabledProp : disabledProp;
+  // A radio button with no `value` takes no part in its group, neither in selection nor in `disabled`.
+  const inGroup = group !== null && itemValue !== undefined;
+  const disabled = inGroup ? group.disabled || disabledProp : disabledProp;
+  const item = useSelectionItem(group?.selection ?? null, itemValue);
 
-  const [standaloneSelected, setStandaloneSelected] = useControllableState({
-    value: isInGroup ? undefined : selectedProp,
-    defaultValue: defaultSelected,
-    onChange: isInGroup ? undefined : onSelectedChange,
+  if (__DEV__ && inGroup && selectedProp !== undefined) {
+    console.warn(
+      'RadioButton: "selected" overrides the RadioButtonGroup, so more than one radio button can show as selected. Control the group with its "value" instead.',
+    );
+  }
+
+  // Selected resolves as prop, then this group, then a `Selection` ambient, then the uncontrolled state.
+  const { selected, setSelected } = useToggleState({
+    toggle: true,
+    selected: selectedProp ?? item.selected,
+    defaultSelected,
+    onSelectedChange: (next) => {
+      onSelectedChange?.(next);
+      item.onSelectedChange?.(next);
+    },
   });
-  const selected = isInGroup ? group.value === itemValue : standaloneSelected;
 
   const selectProgress = useSharedValue(selected ? 1 : 0);
 
@@ -174,14 +197,8 @@ function RadioButton({
   const handlePress = React.useCallback(() => {
     if (disabled) return;
     // Radio buttons can only be selected, not deselected by tapping
-    if (!selected) {
-      if (isInGroup) {
-        group.onSelect(itemValue!);
-      } else {
-        setStandaloneSelected(true);
-      }
-    }
-  }, [disabled, selected, isInGroup, group, itemValue, setStandaloneSelected]);
+    if (!selected) setSelected(true);
+  }, [disabled, selected, setSelected]);
 
   const ctx = React.useMemo<RadioButtonContextValue>(
     () => ({
@@ -204,7 +221,10 @@ function RadioButton({
       }}
       accessibilityLabel={accessibilityLabel}
     >
-      <RadioButtonProvider value={ctx}>{children}</RadioButtonProvider>
+      {/* This button's selection is not its content's. */}
+      <SelectionAmbient reset value={{}}>
+        <RadioButtonProvider value={ctx}>{children}</RadioButtonProvider>
+      </SelectionAmbient>
     </Pressable>
   );
 }

@@ -150,7 +150,39 @@ A component that reads `Selection` also resets it for its children, the same as 
 </SelectionAmbient>
 ```
 
-`Selection` is the item half of a selection group. A group owns the value and the mode, and each of its items provides this ambient to the component it wraps. [`ButtonGroup`](../components/button-group.md) is the first group built this way.
+### Selection groups
+
+A selection group is two hooks around this ambient. `useSelectionGroup` holds which items are selected, by their `value`, and `useSelectionItem` turns that into the `Selection` of one item.
+
+```ts
+type SelectionGroup = {
+  selected: readonly string[];
+  select: (value: string, selected: boolean) => void;
+};
+
+function useSelectionGroup(input: SelectionGroupInput): SelectionGroup | null;
+function useSelectionItem(group: SelectionGroup | null, value: string | undefined): Selection;
+```
+
+`useSelectionGroup` takes `selectionMode` (`'single'` or `'multi'`), `required`, `value`, `defaultValue` and `onValueChange`. In single mode the value is a string or `null`, and in multi mode it is an array. With `required`, pressing the last selected item does nothing. Without a `selectionMode` the hook returns `null`. The result keeps its identity until the selection, the mode or `required` changes. In controlled multi mode a new `value` array counts as a new selection, so pass a stable one.
+
+The group shares the result with its items through its own context or scope. There is no global selection-group context, so an item never joins a group it was not written for. `useSelectionItem` returns an empty `Selection` without a group or without a `value`.
+
+```tsx
+// A container the library never shipped: bare buttons below it become its items.
+function Choice({ value, children }: { value: string; children: ReactNode }) {
+  const selection = useSelectionItem(useChoiceGroup(), value);
+  return (
+    <SelectionAmbient reset value={selection}>
+      {children}
+    </SelectionAmbient>
+  );
+}
+```
+
+Here `useChoiceGroup` reads a context of the consumer's own, which holds what `useSelectionGroup` returned.
+
+[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`.
 
 ---
 
@@ -160,4 +192,4 @@ A component that reads `Selection` also resets it for its children, the same as 
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: c9143367a3db -->
+<!-- docs-sync: 2b96fed4ba19 -->

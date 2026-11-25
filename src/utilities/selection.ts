@@ -1,3 +1,5 @@
+import { useCallback, useMemo } from 'react';
+
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { createAmbient, firstDefined } from '@/utilities/create-ambient';
 
@@ -17,6 +19,135 @@ type Selection = {
  * (`<SelectionAmbient reset value={{}}>`), because a button's selection is not its label's.
  */
 const [SelectionAmbient, useSelection] = createAmbient<Selection>('Selection');
+
+type SelectionMode = 'single' | 'multi';
+
+/** What {@link useSelectionGroup} takes. Without a `selectionMode` the group manages no selection. */
+type SelectionGroupInput =
+
+    | {
+        selectionMode?: undefined;
+        required?: undefined;
+        value?: undefined;
+        defaultValue?: undefined;
+        onValueChange?: undefined;
+      }
+    | {
+        /** One item selected at a time. */
+        selectionMode: 'single';
+        /** Keep one item selected: pressing the selected item does nothing. @default false */
+        required?: boolean;
+        /** Controlled selected item, `null` for none. */
+        value?: string | null;
+        /** Initial selected item for uncontrolled usage. */
+        defaultValue?: string | null;
+        /** Called with the selected item, `null` when it was deselected. */
+        onValueChange?: (value: string | null) => void;
+      }
+    | {
+        /** Any number of items selected. */
+        selectionMode: 'multi';
+        /** Keep at least one item selected: pressing the last selected item does nothing. @default false */
+        required?: boolean;
+        /** Controlled selected items. */
+        value?: string[];
+        /** Initial selected items for uncontrolled usage. */
+        defaultValue?: string[];
+        /** Called with every selected item, in selection order. */
+        onValueChange?: (value: string[]) => void;
+      };
+
+/** The selection a group manages. A group shares it with its items through its own context or scope. */
+type SelectionGroup = {
+  /** The selected items' values, in selection order. */
+  selected: readonly string[];
+  /** Asks for item `value` to be selected or deselected, within the group's mode and `required`. */
+  select: (value: string, selected: boolean) => void;
+};
+
+function toList(value: string | readonly string[] | null): readonly string[] {
+  if (value === null) return [];
+  return typeof value === 'string' ? [value] : value;
+}
+
+/**
+ * The selection after item `value` became `selected`. Returns `prev` itself when nothing changes, so a
+ * controlled group sees no change to report.
+ */
+function nextSelection(
+  prev: readonly string[],
+  value: string,
+  selected: boolean,
+  mode: SelectionMode,
+  required: boolean,
+): readonly string[] {
+  const isSelected = prev.includes(value);
+  if (mode === 'multi') {
+    if (selected) return isSelected ? prev : [...prev, value];
+    if (!isSelected) return prev;
+    const rest = prev.filter((other) => other !== value);
+    return required && rest.length === 0 ? prev : rest;
+  }
+  if (selected) return prev.length === 1 && isSelected ? prev : [value];
+  return required || !isSelected ? prev : prev.filter((other) => other !== value);
+}
+
+/**
+ * The group half of a selection group: which items are selected, by their `value`, controlled or
+ * uncontrolled. Returns `null` without a `selectionMode`. The result keeps its identity until the
+ * selection, the mode or `required` changes, so it can go into a memoized context value. In controlled
+ * multi mode a new `value` array counts as a new selection, so pass a stable one.
+ *
+ * Each item reads its own state from it with {@link useSelectionItem}.
+ *
+ * @example
+ * ```tsx
+ * const selection = useSelectionGroup({ selectionMode: 'single', required: true, defaultValue: 'day' });
+ * ```
+ */
+function useSelectionGroup(input: SelectionGroupInput): SelectionGroup | null {
+  const mode = input.selectionMode;
+  const required = input.required ?? false;
+  const { value, defaultValue } = input;
+
+  const controlled = useMemo(() => (value === undefined ? undefined : toList(value)), [value]);
+  const [selected, setSelected] = useControllableState<readonly string[]>({
+    value: controlled,
+    defaultValue: defaultValue === undefined ? [] : toList(defaultValue),
+    onChange: (next) => {
+      if (input.selectionMode === 'single') input.onValueChange?.(next[0] ?? null);
+      else if (input.selectionMode === 'multi') input.onValueChange?.([...next]);
+    },
+  });
+
+  const select = useCallback(
+    (item: string, isSelected: boolean) => {
+      if (mode === undefined) return;
+      setSelected((prev) => nextSelection(prev, item, isSelected, mode, required));
+    },
+    [mode, required, setSelected],
+  );
+
+  return useMemo(() => (mode === undefined ? null : { selected, select }), [mode, selected, select]);
+}
+
+/**
+ * The item half of a selection group: what `group` says about item `value`, in the shape of a
+ * {@link Selection}, so it feeds {@link SelectionAmbient} or a component's own toggle state. It is empty
+ * without a group or without a `value`.
+ */
+function useSelectionItem(group: SelectionGroup | null, value: string | undefined): Selection {
+  const selected = group === null || value === undefined ? undefined : group.selected.includes(value);
+  const select = group?.select;
+
+  return useMemo(
+    () =>
+      selected === undefined || select === undefined || value === undefined
+        ? {}
+        : { selected, onSelectedChange: (next: boolean) => select(value, next) },
+    [selected, select, value],
+  );
+}
 
 type ToggleStateInput = {
   /** The component's own `toggle` prop. It wins over the ambient, in both directions. */
@@ -75,5 +206,5 @@ function useToggleState({
   return { requested, toggle, selected: toggle && selected, setSelected };
 }
 
-export type { Selection, ToggleState, ToggleStateInput };
-export { SelectionAmbient, useSelection, useToggleState };
+export type { Selection, SelectionGroup, SelectionGroupInput, SelectionMode, ToggleState, ToggleStateInput };
+export { SelectionAmbient, useSelection, useSelectionGroup, useSelectionItem, useToggleState };
