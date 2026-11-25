@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The other overlays (side sheets, bottom sheet, the pickers, menus, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The other overlays (side sheets, bottom sheet, menus, the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
 
 ---
 
@@ -104,6 +104,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md) and [`DatePicker`](../components/date-picker.md), each through both `Overlay` and `OverlayCard`.
+[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`.
 
 <!-- docs-sync: 2d50e3ec8123 -->

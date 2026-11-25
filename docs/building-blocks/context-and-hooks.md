@@ -128,7 +128,7 @@ if (!mounted) return null;
 
 The first render does not animate: `value` starts at `1` when `open` is true and `0` otherwise. The exit completion flips `mounted` through `scheduleOnRN`.
 
-**Status:** no component calls `usePresence` yet, because it ignores reduced motion. `Search` and [`Overlay`](./overlay.md) (which hosts `Dialog`) keep their presence on `useMotionConfig`, and Snackbar, Menus, TimePicker and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
+**Status:** no component calls `usePresence` yet, because it ignores reduced motion. `Search` and [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) keep their presence on `useMotionConfig`, and Snackbar, Menus and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
 
 ### useMotionConfig
 
@@ -159,6 +159,6 @@ value.value = withSpring(target, motion.spatial.value); // position, shape, scal
 - Reduced motion — spatial springs snap near-instantly, effect springs use faster fades. The device setting or the library's `reducedMotion` theme setting decides.
 - Re-resolving when speed, scheme, or reduced motion preference changes
 
-**Used by:** Pressable (interaction springs), Surface (rest shape transitions), Overlay (and so Dialog and DatePicker), TimePicker, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton.
+**Used by:** Pressable (interaction springs), Surface (rest shape transitions), Overlay (and so Dialog, DatePicker and TimePicker), TimePicker's dial, Snackbar, Search, Slider, Switch, TextField, NavigationDrawer, NavigationRail, SideSheets, SplitButton.
 
 <!-- docs-sync: 24ef84704a1c -->

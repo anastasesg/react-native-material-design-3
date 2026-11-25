@@ -5,1247 +5,1514 @@
 /// Accessibility: https://m3.material.io/components/time-pickers/accessibility
 
 import React from 'react';
-import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
-import { Modal, TextInput, View } from 'react-native';
+import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
+import { Platform, TextInput as NativeTextInput, useWindowDimensions, View } from 'react-native';
 import type { PanGestureConfig, TapGestureConfig } from 'react-native-gesture-handler';
 import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import Animated, {
-  runOnJS,
+  interpolateColor,
+  type SharedValue,
   useAnimatedStyle,
-  useDerivedValue,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 
-import { Pressable } from '@/components/custom/pressable';
+import { Overlay, OverlayCard } from '@/components/custom/overlay';
+import { Pressable, type PressableProps } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
-import { Button, ButtonLabel } from '@/components/ui/button';
-import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
-import { Text } from '@/components/ui/text';
+import { Surface } from '@/components/custom/surface';
+import { PressTrigger, type PressTriggerProps } from '@/components/custom/trigger';
+import { IconButton, IconButtonIcon, type IconButtonProps } from '@/components/ui/icon-button';
+import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
-import type { Scheme } from '@/theme/scheme';
+import { createComponentContext } from '@/utilities/create-component-context';
+import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 
-// =============================================================================
+// Themed TextInput: the cursor and selection colors follow theme changes without a re-render.
+const UniTextInput = withUnistyles(NativeTextInput);
+
+// ---------------------------------------------------------------------------
 // Types
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/** A time of day: `hours` from 0 to 23, `minutes` from 0 to 59. */
 type TimeValue = {
   hours: number;
   minutes: number;
 };
 
+/** How the time is chosen: on the clock dial, or typed into the two fields. */
 type TimePickerMode = 'dial' | 'input';
-type SelectionMode = 'hours' | 'minutes';
-type Period = 'AM' | 'PM';
+
+/** Vertical stacks the dial under the fields. Horizontal puts them side by side. */
+type TimePickerOrientation = 'vertical' | 'horizontal';
+
+/** One of the two time fields. */
+type TimePickerField = 'hour' | 'minute';
+
+/** Half of the day on a 12-hour clock. */
+type TimePickerPeriodValue = 'am' | 'pm';
 
 type TimePickerProps = {
-  /** Controls modal visibility (controlled). */
+  /**
+   * Controlled open state. When provided, the consumer owns it and updates it through `onOpenChange`.
+   * Omit it to leave the picker uncontrolled, opened by a `TimePickerTrigger`.
+   */
   open?: boolean;
-  /** Initial open state (uncontrolled). Default: false. */
+
+  /**
+   * Initial open state of an uncontrolled picker.
+   * @default false
+   */
   defaultOpen?: boolean;
-  /** Called when the open state changes. */
+
+  /** Called with the next open state: a trigger, a close or confirm part, the scrim and the hardware back button all use it. */
   onOpenChange?: (open: boolean) => void;
-  /** Called when the picker is dismissed (Cancel or backdrop press). */
-  onDismiss?: () => void;
-  /** Called when the user confirms with OK. Receives the selected time. */
-  onConfirm?: (time: TimeValue) => void;
-  /** Controlled time value (hours 0-23, minutes 0-59). */
+
+  /**
+   * Controlled time. When provided, the consumer owns it and updates it through `onValueChange`, which runs
+   * when the person confirms. Omit it to leave the picker uncontrolled.
+   */
   value?: TimeValue;
-  /** Default time value for uncontrolled mode. */
+
+  /** Initial time of an uncontrolled picker. The picker opens on the current time when there is none. */
   defaultValue?: TimeValue;
-  /** Whether to use 24-hour mode. Default false. */
+
+  /** Called with the chosen time when the person confirms, and only when it changed. Cancel and the scrim never call it. */
+  onValueChange?: (time: TimeValue) => void;
+
+  /**
+   * Shows a 24-hour clock: no AM and PM buttons, and an inner ring of hours on the dial.
+   * @default false
+   */
   is24Hour?: boolean;
-  /** Initial display mode. Default 'dial'. */
-  initialMode?: TimePickerMode;
-  /** Custom headline text. */
-  headline?: string;
-  /** Style applied to the container. */
+
+  /** A `TimePickerTrigger` (anywhere under the picker) and a `TimePickerView`. */
+  children?: React.ReactNode;
+};
+
+/** With `asChild` the child is the button, and the press and `aria-expanded` are merged into it. */
+type TimePickerTriggerProps = Omit<PressTriggerProps, 'action'>;
+
+/** With `asChild` the child is the cancel button, and the press is merged into it. */
+type TimePickerCloseProps = Omit<PressTriggerProps, 'action'>;
+
+/** With `asChild` the child is the OK button, and the press is merged into it. */
+type TimePickerConfirmProps = Omit<PressTriggerProps, 'action'>;
+
+type TimePickerViewProps = {
+  /**
+   * The mode the picker opens in. `TimePickerModeToggle` switches it.
+   * @default 'dial'
+   */
+  defaultMode?: TimePickerMode;
+
+  /**
+   * Layout of the dial picker. `'auto'` is horizontal when the window is wider than tall and wide enough
+   * for it, and vertical otherwise. The input mode is always vertical.
+   * @default 'auto'
+   */
+  orientation?: TimePickerOrientation | 'auto';
+
+  /**
+   * Names the picker for a screen reader.
+   * @default 'Time picker'
+   */
+  accessibilityLabel?: string;
+
+  /** Style applied to the container for background, padding and layout. Its corners are the spec's. */
+  style?: StyleProp<ViewStyle>;
+
+  /**
+   * Accessibility label of the scrim, which is a button that closes the picker.
+   * @default 'Close time picker'
+   */
+  scrimLabel?: string;
+
+  /** The picker's parts, rendered in the order written. */
+  children?: React.ReactNode;
+};
+
+type TimePickerBodyProps = ViewProps;
+
+type TimePickerSelectorsProps = ViewProps;
+
+type TimePickerFieldsProps = ViewProps;
+
+type TimePickerHourProps = {
+  /**
+   * Names the field for a screen reader.
+   * @default 'Hour'
+   */
+  accessibilityLabel?: string;
+
+  /** Style applied to the field's surface. Its corners are the spec's. */
   style?: StyleProp<ViewStyle>;
 };
 
-// =============================================================================
-// Constants (from M3 specs)
-// =============================================================================
+type TimePickerMinuteProps = {
+  /**
+   * Names the field for a screen reader.
+   * @default 'Minute'
+   */
+  accessibilityLabel?: string;
 
-// Container
-const CONTAINER_PADDING = 24;
-const CONTAINER_CORNER_RADIUS = 28; // theme.shape.xlarge
+  /** Style applied to the field's surface. Its corners are the spec's. */
+  style?: StyleProp<ViewStyle>;
+};
 
-// Time selector
-const TIME_SELECTOR_WIDTH = 96;
-const TIME_SELECTOR_WIDTH_24H = 114;
-const TIME_SELECTOR_HEIGHT = 80;
-const TIME_SELECTOR_CORNER_RADIUS = 8; // theme.shape.small
+type TimePickerSeparatorProps = Omit<TextProps, 'variant' | 'size'>;
 
-// Period selector (vertical layout)
-const PERIOD_SELECTOR_WIDTH = 52;
-const PERIOD_SELECTOR_HEIGHT = 80;
-const PERIOD_SELECTOR_CORNER_RADIUS = 8; // theme.shape.small
-const PERIOD_SELECTOR_OUTLINE_WIDTH = 1;
+type TimePickerPeriodProps = ViewProps & {
+  /**
+   * Names the group for a screen reader.
+   * @default 'AM or PM'
+   */
+  accessibilityLabel?: string;
+};
 
-// Clock dial
-const CLOCK_DIAL_SIZE = 256;
-const CLOCK_DIAL_HANDLE_SIZE = 48;
-const CLOCK_DIAL_CENTER_SIZE = 8;
-const CLOCK_DIAL_TRACK_WIDTH = 2;
+type TimePickerPeriodItemProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> & {
+  /** The half of the day this button chooses. */
+  value: TimePickerPeriodValue;
 
-// Input variant
-const INPUT_FIELD_WIDTH = 96;
-const INPUT_FIELD_HEIGHT = 72;
-const INPUT_FIELD_CORNER_RADIUS = 8; // theme.shape.small
-const INPUT_PERIOD_HEIGHT = 72;
-const INPUT_FOCUS_OUTLINE_WIDTH = 2;
+  /** Style applied to the button's surface. Its corners follow the selection. */
+  style?: StyleProp<ViewStyle>;
 
-// Clock dial geometry
-const DIAL_RADIUS = CLOCK_DIAL_SIZE / 2;
-const OUTER_NUMBER_RADIUS = DIAL_RADIUS - CLOCK_DIAL_HANDLE_SIZE / 2;
-const INNER_NUMBER_RADIUS = OUTER_NUMBER_RADIUS * 0.66;
+  /** The button's text, such as "AM". */
+  children: React.ReactNode;
+};
 
-// Scrim
-const SCRIM_OPACITY = 0.32;
+type TimePickerDialProps = Omit<ViewProps, 'children'> & {
+  /**
+   * The word a screen reader says before an hour on the dial ("Hour 7 of 12").
+   * @default 'Hour'
+   */
+  hourLabel?: string;
 
-// Separator gap between hour and minute selectors
-const SEPARATOR_GAP = 12;
+  /**
+   * The word a screen reader says before a minute on the dial ("Minute 25 of 60").
+   * @default 'Minute'
+   */
+  minuteLabel?: string;
+};
 
-// Gap between time selectors and period selector
-const PERIOD_GAP = 12;
+type TimePickerErrorProps = Omit<TextProps, 'variant' | 'size'>;
 
-// Bottom actions area top margin
-const ACTIONS_TOP_MARGIN = 20;
+type TimePickerActionsProps = ViewProps;
 
-// Space between headline and selectors
-const HEADLINE_BOTTOM_MARGIN = 20;
+type TimePickerModeToggleProps = Omit<IconButtonProps, 'children'> & {
+  /**
+   * Accessibility label of the button while the dial shows.
+   * @default 'Switch to text input'
+   */
+  inputLabel?: string;
 
-// Space between selectors and dial
-const DIAL_TOP_MARGIN = 24;
+  /**
+   * Accessibility label of the button while the fields take text.
+   * @default 'Switch to clock dial'
+   */
+  dialLabel?: string;
+};
 
-// =============================================================================
+// ---------------------------------------------------------------------------
+// Context
+// ---------------------------------------------------------------------------
+
+/** What `TimePicker` shares with its trigger, its close and confirm parts, and its view. */
+type TimePickerContextValue = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  /** The confirmed time, or `undefined` until one is. */
+  value: TimeValue | undefined;
+  setValue: (time: TimeValue) => void;
+  is24Hour: boolean;
+};
+
+const [TimePickerProvider, useTimePicker] = createComponentContext<TimePickerContextValue>('TimePicker');
+
+/** What the open view shares with its parts. It mounts on every open, so it starts from the confirmed time each time. */
+type TimePickerViewContextValue = {
+  /** The time chosen so far, which OK confirms. */
+  draft: TimeValue;
+  mode: TimePickerMode;
+  /** The layout in use. Always `'vertical'` in the input mode. */
+  orientation: TimePickerOrientation;
+  /** The field the dial sets, or the one last focused. */
+  activeField: TimePickerField;
+  setActiveField: (field: TimePickerField) => void;
+  /** Sets a field to the number the clock shows: an hour from 1 to 12 (0 to 23 on a 24-hour clock), or a minute. */
+  pickValue: (field: TimePickerField, shown: number) => void;
+  /** What has been typed into a field and not yet formatted. */
+  typed: Partial<Record<TimePickerField, string>>;
+  typeText: (field: TimePickerField, text: string) => void;
+  /** Formats a field again when it loses focus, unless what it holds is invalid. */
+  endTyping: (field: TimePickerField) => void;
+  /** Which typed values are not a time. */
+  invalid: Record<TimePickerField, boolean>;
+  selectPeriod: (period: TimePickerPeriodValue) => void;
+  toggleMode: () => void;
+};
+
+const [TimePickerViewProvider, useTimePickerView] =
+  createComponentContext<TimePickerViewContextValue>('TimePickerView');
+
+// ---------------------------------------------------------------------------
+// Constants (md.comp.time-pickers.*)
+// ---------------------------------------------------------------------------
+
+/** md.comp.time-pickers.scroll-field.container.width and .height. */
+const FIELD_WIDTH = 100;
+const FIELD_HEIGHT = 120;
+/** md.comp.time-pickers.dial.vertical.scroll-field.container.width: the 24-hour vertical dial's wider fields. */
+const FIELD_WIDTH_24H = 132;
+/** md.comp.scroll-field.active.container.outline.width. */
+const FIELD_OUTLINE_WIDTH = 2;
+/** md.comp.time-pickers.separator.width. */
+const SEPARATOR_WIDTH = 16;
+
+/** md.comp.time-pickers.period-selector.gap. */
+const PERIOD_GAP = 8;
+/** md.comp.time-pickers.modal.period-selector.width. */
+const PERIOD_WIDTH = 56;
+/** The two stacked buttons and their gap are as tall as a field. */
+const PERIOD_HEIGHT = (FIELD_HEIGHT - PERIOD_GAP) / 2;
+/**
+ * md.comp.time-pickers.dial.horizontal.period-selector.width and .gap. The row they make is as wide as the
+ * two fields and their separator, so the horizontal selectors share one width.
+ */
+const PERIOD_WIDTH_HORIZONTAL = 100;
+const PERIOD_GAP_HORIZONTAL = 16;
+
+/** md.comp.time-pickers.dial.face.container.size. */
+const DIAL_SIZE = 256;
+/** md.comp.time-pickers.dial.selector.handle.container.size, .center.container.size and .track.width. */
+const HANDLE_SIZE = 48;
+const CENTER_SIZE = 8;
+const TRACK_WIDTH = 2;
+const DIAL_CENTER = DIAL_SIZE / 2;
+/** The outer ring keeps the handle inside the face. */
+const OUTER_RADIUS = DIAL_CENTER - HANDLE_SIZE / 2;
+/** The 24-hour clock's inner ring. It has no token: this is the proportion of the baseline dial. */
+const INNER_RADIUS = 68;
+/** A label is drawn as selected when the handle's center is this close, and unselected past the second distance. */
+const LABEL_COVERED_DISTANCE = 16;
+const LABEL_CLEAR_DISTANCE = 24;
+
+/** md.comp.time-pickers.padding.* and .dial.horizontal.padding.*. */
+const PADDING = 12;
+const PADDING_HORIZONTAL_LAYOUT = 24;
+/** md.comp.time-pickers.dial.gap.vertical, .dial.horizontal.gap.vertical and .dial.horizontal.gap.horizontal. */
+const GAP = 12;
+const GAP_HORIZONTAL_LAYOUT = 24;
+const DIAL_COLUMN_GAP = 52;
+/** md.comp.time-pickers.gap.fields-periods and .dial.horizontal.gap.fields-periods. */
+const FIELDS_PERIOD_GAP = 8;
+const FIELDS_PERIOD_GAP_HORIZONTAL = 16;
+/** md.comp.time-pickers.gap.actions. */
+const ACTIONS_GAP = 8;
+
+/** The picker keeps this far from the window edge. */
+const CONTAINER_INSET = 24;
+
+// The content widths, from the widths above: two fields with their separator, and what sits beside them.
+const FIELDS_WIDTH = 2 * FIELD_WIDTH + SEPARATOR_WIDTH;
+const VERTICAL_WIDTH = 2 * PADDING + FIELDS_WIDTH + FIELDS_PERIOD_GAP + PERIOD_WIDTH;
+const COMPACT_WIDTH = 2 * PADDING + FIELDS_WIDTH;
+const HORIZONTAL_WIDTH = 2 * PADDING_HORIZONTAL_LAYOUT + FIELDS_WIDTH + DIAL_COLUMN_GAP + DIAL_SIZE;
+/** The narrowest window `orientation="auto"` lays out horizontally. */
+const HORIZONTAL_MIN_WINDOW_WIDTH = HORIZONTAL_WIDTH + 2 * CONTAINER_INSET;
+
+/** The 12 positions of a ring, clockwise from the top. */
+const DIAL_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+
+const ACTIVATE_ACTIONS = [{ name: 'activate' }];
+
+// The action row holds text buttons and the standard icon button that switches the mode. Set on the row, not
+// on the root, so a consumer's buttons elsewhere keep their own look. A prop on a button still wins.
+const ACTIONS_DEFAULTS: Partial<ComponentDefaults> = {
+  button: { variant: 'text' },
+  iconButton: { variant: 'standard' },
+};
+
+// ---------------------------------------------------------------------------
 // Helpers
-// =============================================================================
+// ---------------------------------------------------------------------------
 
 function padTwo(n: number): string {
   return n.toString().padStart(2, '0');
 }
 
-function hoursTo12(hours: number): { display: number; period: Period } {
-  const period: Period = hours >= 12 ? 'PM' : 'AM';
-  let display = hours % 12;
-  if (display === 0) display = 12;
-  return { display, period };
-}
-
-function to24Hours(display12: number, period: Period): number {
-  if (period === 'AM') {
-    return display12 === 12 ? 0 : display12;
-  }
-  return display12 === 12 ? 12 : display12 + 12;
-}
-
-/** Get angle in degrees (0-360, 0 = 12 o'clock, clockwise) from position relative to center. */
-function positionToAngle(dx: number, dy: number): number {
-  'worklet';
-  const angle = (Math.atan2(dx, -dy) * 180) / Math.PI;
-  return ((angle % 360) + 360) % 360;
-}
-
-/** Distance from center. */
-function positionToDistance(dx: number, dy: number): number {
-  'worklet';
-  return Math.sqrt(dx * dx + dy * dy);
-}
-
-/** Snap angle to nearest hour (30 degree increments). Returns 1-12 for 12h, or 0-11 index for further processing. */
-function angleToHourIndex(angle: number): number {
-  'worklet';
-  return Math.round(angle / 30) % 12;
-}
-
-/** Snap angle to nearest minute (6 degree increments). Returns 0-59. */
-function angleToMinute(angle: number): number {
-  'worklet';
-  return Math.round(angle / 6) % 60;
-}
-
-/** Get the angle for a given value on the dial. */
-function valueToAngle(value: number, isMinutes: boolean): number {
-  if (isMinutes) {
-    return (value * 6) % 360;
-  }
-  return ((value % 12) * 30) % 360;
-}
-
-/** Get x,y position on a circle for an angle (0=top) and radius. */
-function angleToPosition(angleDeg: number, radius: number): { x: number; y: number } {
-  'worklet';
-  const angleRad = ((angleDeg - 90) * Math.PI) / 180;
-  return {
-    x: radius * Math.cos(angleRad),
-    y: radius * Math.sin(angleRad),
-  };
-}
-
-// =============================================================================
-// TimeSelectorButton (pressable time display with state layer)
-// =============================================================================
-
-type TimeSelectorButtonProps = {
-  label: string;
-  selected: boolean;
-  width: number;
-  onPress: () => void;
-  accessibilityLabel: string;
-};
-
-function TimeSelectorButton({ label, selected, width, onPress, accessibilityLabel }: TimeSelectorButtonProps) {
-  const stateLayerColor: keyof Scheme = selected ? 'onPrimaryContainer' : 'onSurface';
-
+function isValidTime({ hours, minutes }: TimeValue): boolean {
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected }}
-    >
-      <View
-        style={[
-          pickerStyles.timeSelector,
-          { width },
-          selected ? pickerStyles.timeSelectorSelected : pickerStyles.timeSelectorUnselected,
-        ]}
-      >
-        <StateLayer color={stateLayerColor} />
-        <Text
-          style={[
-            pickerStyles.timeSelectorText,
-            selected ? pickerStyles.timeSelectorTextSelected : pickerStyles.timeSelectorTextUnselected,
-          ]}
-        >
-          {label}
-        </Text>
-      </View>
-    </Pressable>
+    Number.isInteger(hours) && Number.isInteger(minutes) && hours >= 0 && hours < 24 && minutes >= 0 && minutes < 60
   );
 }
 
-// =============================================================================
-// PeriodButton (single AM or PM button with state layer)
-// =============================================================================
-
-type PeriodButtonProps = {
-  label: 'AM' | 'PM';
-  selected: boolean;
-  onPress: () => void;
-  style?: any;
-};
-
-function PeriodButton({ label, selected, onPress, style }: PeriodButtonProps) {
-  const stateLayerColor: keyof Scheme = selected ? 'onTertiaryContainer' : 'onSurfaceVariant';
-
-  return (
-    <Pressable
-      onPress={onPress}
-      style={[pickerStyles.periodButton, style, selected && pickerStyles.periodButtonSelected]}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ selected }}
-    >
-      <StateLayer color={stateLayerColor} />
-      <Text
-        style={[
-          pickerStyles.periodText,
-          selected ? pickerStyles.periodTextSelected : pickerStyles.periodTextUnselected,
-        ]}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
+function getCurrentTime(): TimeValue {
+  const now = new Date();
+  return { hours: now.getHours(), minutes: now.getMinutes() };
 }
 
-// =============================================================================
+/** The number a clock shows for a field: 1 to 12 or 0 to 23 for the hour, 0 to 59 for the minute. */
+function getShownValue(field: TimePickerField, time: TimeValue, is24Hour: boolean): number {
+  if (field === 'minute') return time.minutes;
+  if (is24Hour) return time.hours;
+  return time.hours % 12 || 12;
+}
+
+/** A field's text, always two digits. */
+function formatField(field: TimePickerField, time: TimeValue, is24Hour: boolean): string {
+  return padTwo(getShownValue(field, time, is24Hour));
+}
+
+/** The number typed into a field, or `null` when it is not one the field can hold. */
+function parseField(field: TimePickerField, text: string, is24Hour: boolean): number | null {
+  if (!/^\d{1,2}$/.test(text)) return null;
+  const n = Number(text);
+  if (field === 'minute') return n <= 59 ? n : null;
+  if (is24Hour) return n <= 23 ? n : null;
+  return n >= 1 && n <= 12 ? n : null;
+}
+
+/** The angle of a shown value, in degrees clockwise from 12 o'clock. */
+function getDialAngle(field: TimePickerField, shown: number): number {
+  return field === 'minute' ? shown * 6 : (shown % 12) * 30;
+}
+
+/** Hours 12 to 23 sit on the inner ring of a 24-hour clock. Everything else is on the outer one. */
+function getDialRadius(field: TimePickerField, shown: number, is24Hour: boolean): number {
+  return field === 'hour' && is24Hour && shown >= 12 ? INNER_RADIUS : OUTER_RADIUS;
+}
+
+/** The angle equal to `to` that is nearest `from`, so the hand never turns the long way round. */
+function getNearestAngle(from: number, to: number): number {
+  'worklet';
+  return from + ((((to - from) % 360) + 540) % 360) - 180;
+}
+
+/** The value under a touch on the dial, with the angle and ring the hand takes for it. */
+function readDial(x: number, y: number, field: TimePickerField, is24Hour: boolean) {
+  'worklet';
+  const dx = x - DIAL_CENTER;
+  const dy = y - DIAL_CENTER;
+  const angle = ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360;
+
+  if (field === 'minute') {
+    const minute = Math.round(angle / 6) % 60;
+    return { value: minute, angle: minute * 6, radius: OUTER_RADIUS };
+  }
+
+  const step = Math.round(angle / 30) % 12;
+  if (!is24Hour) return { value: step === 0 ? 12 : step, angle: step * 30, radius: OUTER_RADIUS };
+
+  const inner = Math.sqrt(dx * dx + dy * dy) < (OUTER_RADIUS + INNER_RADIUS) / 2;
+  return { value: inner ? step + 12 : step, angle: step * 30, radius: inner ? INNER_RADIUS : OUTER_RADIUS };
+}
+
+/** Cursor and selection colors of the text inputs. */
+const mapInputColors = (theme: { scheme: { primary: string; primaryContainer: string } }) => ({
+  cursorColor: theme.scheme.primary,
+  selectionColor: theme.scheme.primaryContainer,
+});
+
+// ---------------------------------------------------------------------------
 // TimePicker
-// =============================================================================
+// ---------------------------------------------------------------------------
 
+/**
+ * **M3 Time picker** (modal, dial and input). Owns the open state and the confirmed time, and shares them with
+ * its parts. It renders no UI itself.
+ *
+ * Put a `TimePickerTrigger` (optional) and a `TimePickerView` inside it, side by side. The trigger stays in
+ * the page, and the view is the overlay that opens. Without a trigger, control it with `open` and
+ * `onOpenChange`. The view starts from the confirmed time on every open, and `onValueChange` runs when the
+ * person confirms.
+ *
+ * @example
+ * ```tsx
+ * <TimePicker value={time} onValueChange={setTime}>
+ *   <TimePickerTrigger asChild>
+ *     <Button><ButtonLabel>Pick a time</ButtonLabel></Button>
+ *   </TimePickerTrigger>
+ *   <TimePickerView>
+ *     <TimePickerBody>
+ *       <TimePickerSelectors>
+ *         <TimePickerFields>
+ *           <TimePickerHour />
+ *           <TimePickerSeparator />
+ *           <TimePickerMinute />
+ *         </TimePickerFields>
+ *         <TimePickerPeriod>
+ *           <TimePickerPeriodItem value="am">AM</TimePickerPeriodItem>
+ *           <TimePickerPeriodItem value="pm">PM</TimePickerPeriodItem>
+ *         </TimePickerPeriod>
+ *       </TimePickerSelectors>
+ *       <TimePickerDial />
+ *     </TimePickerBody>
+ *     <TimePickerError>Enter a valid time</TimePickerError>
+ *     <TimePickerActions>
+ *       <TimePickerModeToggle />
+ *       <TimePickerClose asChild><Button><ButtonLabel>Cancel</ButtonLabel></Button></TimePickerClose>
+ *       <TimePickerConfirm asChild><Button><ButtonLabel>OK</ButtonLabel></Button></TimePickerConfirm>
+ *     </TimePickerActions>
+ *   </TimePickerView>
+ * </TimePicker>
+ * ```
+ */
 function TimePicker({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  onDismiss,
-  onConfirm,
-  value: controlledValue,
-  defaultValue = { hours: 0, minutes: 0 },
+  value: valueProp,
+  defaultValue,
+  onValueChange,
   is24Hour = false,
-  initialMode = 'dial',
-  headline,
-  style,
+  children,
 }: TimePickerProps) {
-  // --- Open state (controlled/uncontrolled) ---
+  if (__DEV__ && valueProp && !isValidTime(valueProp)) {
+    console.warn('TimePicker: "value" needs whole "hours" from 0 to 23 and "minutes" from 0 to 59.');
+  }
+  if (__DEV__ && defaultValue && !isValidTime(defaultValue)) {
+    console.warn('TimePicker: "defaultValue" needs whole "hours" from 0 to 23 and "minutes" from 0 to 59.');
+  }
+
   const [open, setOpen] = useControllableState({
     value: openProp,
     defaultValue: defaultOpen,
     onChange: onOpenChange,
   });
 
-  // ---- Mount/unmount for exit animation ----
-  const [mounted, setMounted] = React.useState(false);
+  const [value, setValue] = useControllableState<TimeValue | undefined>({
+    value: valueProp,
+    defaultValue,
+    onChange: (next) => {
+      if (next) onValueChange?.(next);
+    },
+  });
 
-  const scrimOpacity = useSharedValue(0);
-  const containerScale = useSharedValue(0.9);
-  const containerOpacity = useSharedValue(0);
+  const ctx = React.useMemo<TimePickerContextValue>(
+    () => ({ open, setOpen, value, setValue, is24Hour }),
+    [open, setOpen, value, setValue, is24Hour],
+  );
 
-  const onCloseAnimationEnd = React.useCallback((finished?: boolean) => {
-    'worklet';
-    if (finished) {
-      runOnJS(setMounted)(false);
-    }
-  }, []);
+  return <TimePickerProvider value={ctx}>{children}</TimePickerProvider>;
+}
 
-  const motion = useMotionConfig('fast');
+// ---------------------------------------------------------------------------
+// TimePickerTrigger
+// ---------------------------------------------------------------------------
 
-  React.useEffect(() => {
-    if (open) {
-      setMounted(true);
-      scrimOpacity.value = withSpring(SCRIM_OPACITY, motion.effects.value);
-      containerScale.value = withSpring(1, motion.spatial.value);
-      containerOpacity.value = withSpring(1, motion.effects.value);
-    } else if (mounted) {
-      scrimOpacity.value = withSpring(0, motion.effects.value);
-      containerScale.value = withSpring(0.9, motion.effects.value);
-      containerOpacity.value = withSpring(0, motion.effects.value, onCloseAnimationEnd);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+/**
+ * Opens the picker. With `asChild`, wrap the button that should do it; the child keeps its own
+ * `accessibilityLabel`, and an `onPress` on it runs before the picker opens.
+ */
+function TimePickerTrigger({ children, ...props }: TimePickerTriggerProps) {
+  const { open, setOpen } = useTimePicker();
 
-  const animatedScrimStyle = useAnimatedStyle(() => ({
-    opacity: scrimOpacity.value,
-  }));
+  return (
+    <PressTrigger aria-expanded={open} action={() => setOpen(true)} {...props}>
+      {children}
+    </PressTrigger>
+  );
+}
 
-  const animatedContainerStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: containerScale.value }],
-    opacity: containerOpacity.value,
-  }));
+// ---------------------------------------------------------------------------
+// TimePickerClose
+// ---------------------------------------------------------------------------
 
-  // ---- Internal state ----
-  const initialValue = controlledValue ?? defaultValue;
-  const [hours, setHours] = React.useState(initialValue.hours);
-  const [minutes, setMinutes] = React.useState(initialValue.minutes);
-  const [mode, setMode] = React.useState<TimePickerMode>(initialMode);
-  const [selection, setSelection] = React.useState<SelectionMode>('hours');
+/** Closes the picker without confirming, so the time the person chose is dropped. Wrap the cancel button. */
+function TimePickerClose({ children, ...props }: TimePickerCloseProps) {
+  const { setOpen } = useTimePicker();
 
-  // Sync controlled value
-  React.useEffect(() => {
-    if (controlledValue !== undefined) {
-      setHours(controlledValue.hours);
-      setMinutes(controlledValue.minutes);
-    }
-  }, [controlledValue]);
+  return (
+    <PressTrigger action={() => setOpen(false)} {...props}>
+      {children}
+    </PressTrigger>
+  );
+}
 
-  // Reset state when picker opens
-  React.useEffect(() => {
-    if (open) {
-      const val = controlledValue ?? defaultValue;
-      setHours(val.hours);
-      setMinutes(val.minutes);
-      setMode(initialMode);
-      setSelection('hours');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+// ---------------------------------------------------------------------------
+// TimePickerConfirm
+// ---------------------------------------------------------------------------
 
-  // Derived period
-  const period: Period = hours >= 12 ? 'PM' : 'AM';
-  const { display: display12 } = hoursTo12(hours);
+/**
+ * Confirms the time the person chose, calls `onValueChange` with it when it changed, and closes the picker.
+ * While a typed value is invalid it does neither, and the picker stays open. Wrap the OK button.
+ */
+function TimePickerConfirm({ children, ...props }: TimePickerConfirmProps) {
+  const { setOpen, value, setValue } = useTimePicker();
+  const { draft, invalid } = useTimePickerView();
 
-  const handlePeriodChange = React.useCallback((newPeriod: Period) => {
-    if (newPeriod === period) return;
-    setHours((prev) => {
-      if (newPeriod === 'AM') return prev >= 12 ? prev - 12 : prev;
-      return prev < 12 ? prev + 12 : prev;
+  const confirm = () => {
+    if (invalid.hour || invalid.minute) return;
+    // A time is compared by identity, so compare its numbers: choosing the confirmed time again changes nothing.
+    if (!value || value.hours !== draft.hours || value.minutes !== draft.minutes) setValue(draft);
+    setOpen(false);
+  };
+
+  return (
+    <PressTrigger action={confirm} {...props}>
+      {children}
+    </PressTrigger>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// TimePickerView
+// ---------------------------------------------------------------------------
+
+/**
+ * The overlay that opens: the scrim and the container. It renders nothing while the picker is closed, and
+ * stays until the close animation ends. A scrim press and the hardware back button close it without
+ * confirming.
+ *
+ * The parts render where they are written, so write them in the order they should appear.
+ */
+function TimePickerView({
+  defaultMode = 'dial',
+  orientation = 'auto',
+  accessibilityLabel = 'Time picker',
+  style,
+  scrimLabel = 'Close time picker',
+  children,
+}: TimePickerViewProps) {
+  const { open, setOpen } = useTimePicker();
+  const dismiss = React.useCallback(() => setOpen(false), [setOpen]);
+
+  return (
+    <Overlay open={open} onDismiss={dismiss} scrimLabel={scrimLabel}>
+      <OverlayCard
+        role="dialog"
+        inset={CONTAINER_INSET}
+        accessibilityLabel={accessibilityLabel}
+        frameStyle={pickerStyles.frame}
+        style={[pickerStyles.container, style]}
+      >
+        <TimePickerSession defaultMode={defaultMode} orientation={orientation}>
+          {children}
+        </TimePickerSession>
+      </OverlayCard>
+    </Overlay>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// TimePickerSession (internal): the time chosen so far, which mounts with the open view
+// ---------------------------------------------------------------------------
+
+type TimePickerSessionProps = {
+  defaultMode: TimePickerMode;
+  orientation: TimePickerOrientation | 'auto';
+  children?: React.ReactNode;
+};
+
+function TimePickerSession({ defaultMode, orientation: orientationProp, children }: TimePickerSessionProps) {
+  const { value, is24Hour } = useTimePicker();
+  const window = useWindowDimensions();
+
+  // Read once per open: the overlay mounts this on every open, so it always starts from the confirmed time.
+  const [draft, setDraft] = React.useState(() => value ?? getCurrentTime());
+  const [mode, setMode] = React.useState(defaultMode);
+  const [activeField, setActiveField] = React.useState<TimePickerField>('hour');
+  const [typed, setTyped] = React.useState<Partial<Record<TimePickerField, string>>>({});
+
+  const fits = window.width > window.height && window.width >= HORIZONTAL_MIN_WINDOW_WIDTH;
+  const preferred = orientationProp === 'auto' ? (fits ? 'horizontal' : 'vertical') : orientationProp;
+  const orientation: TimePickerOrientation = mode === 'input' ? 'vertical' : preferred;
+
+  const pickValue = React.useCallback((field: TimePickerField, shown: number) => {
+    setDraft((prev) => {
+      if (field === 'minute') return { ...prev, minutes: shown };
+      // A 12-hour clock keeps the half of the day: 12 is the first hour of it.
+      const hours = is24Hour ? shown : (shown % 12) + (prev.hours >= 12 ? 12 : 0);
+      return { ...prev, hours };
     });
-  }, [period]);
+  }, [is24Hour]);
 
-  const handleHourSelect = React.useCallback((hour: number, autoAdvance: boolean) => {
-    if (is24Hour) {
-      setHours(hour);
-    } else {
-      // Convert 12h display value to 24h using current period
-      setHours(to24Hours(hour, period));
-    }
-    if (autoAdvance) {
-      setSelection('minutes');
-    }
-  }, [is24Hour, period]);
+  // The draft follows every keystroke that makes a time, so OK never confirms an older value than the one shown.
+  const typeText = React.useCallback((field: TimePickerField, text: string) => {
+    setTyped((prev) => ({ ...prev, [field]: text }));
+    const shown = parseField(field, text, is24Hour);
+    if (shown !== null) pickValue(field, shown);
+  }, [is24Hour, pickValue]);
 
-  const handleMinuteSelect = React.useCallback((minute: number) => {
-    setMinutes(minute);
+  const endTyping = React.useCallback((field: TimePickerField) => {
+    setTyped((prev) => {
+      const text = prev[field];
+      if (text === undefined || parseField(field, text, is24Hour) === null) return prev;
+      return { ...prev, [field]: undefined };
+    });
+  }, [is24Hour]);
+
+  const selectPeriod = React.useCallback((period: TimePickerPeriodValue) => {
+    setDraft((prev) => ({ ...prev, hours: (prev.hours % 12) + (period === 'pm' ? 12 : 0) }));
   }, []);
 
-  const handleConfirm = React.useCallback(() => {
-    setOpen(false);
-    onConfirm?.({ hours, minutes });
-  }, [setOpen, onConfirm, hours, minutes]);
-
-  const handleDismiss = React.useCallback(() => {
-    setOpen(false);
-    onDismiss?.();
-  }, [setOpen, onDismiss]);
-
+  // The dial shows the draft, so text that is not a time is dropped with the fields that held it.
   const toggleMode = React.useCallback(() => {
+    setTyped({});
     setMode((prev) => (prev === 'dial' ? 'input' : 'dial'));
   }, []);
 
-  // Input mode handlers
-  const handleInputHoursChange = React.useCallback((text: string) => {
-    const num = parseInt(text, 10);
-    if (isNaN(num)) return;
-    if (is24Hour) {
-      if (num >= 0 && num <= 23) setHours(num);
-    } else {
-      if (num >= 1 && num <= 12) {
-        setHours(to24Hours(num, period));
-      }
-    }
-  }, [is24Hour, period]);
+  const invalidHour = typed.hour !== undefined && parseField('hour', typed.hour, is24Hour) === null;
+  const invalidMinute = typed.minute !== undefined && parseField('minute', typed.minute, is24Hour) === null;
 
-  const handleInputMinutesChange = React.useCallback((text: string) => {
-    const num = parseInt(text, 10);
-    if (isNaN(num)) return;
-    if (num >= 0 && num <= 59) setMinutes(num);
-  }, []);
+  const ctx = React.useMemo<TimePickerViewContextValue>(
+    () => ({
+      draft,
+      mode,
+      orientation,
+      activeField,
+      setActiveField,
+      pickValue,
+      typed,
+      typeText,
+      endTyping,
+      invalid: { hour: invalidHour, minute: invalidMinute },
+      selectPeriod,
+      toggleMode,
+    }),
+    [
+      draft,
+      mode,
+      orientation,
+      activeField,
+      pickValue,
+      typed,
+      typeText,
+      endTyping,
+      invalidHour,
+      invalidMinute,
+      selectPeriod,
+      toggleMode,
+    ],
+  );
 
-  // Headline text
-  const headlineText = headline ?? (mode === 'dial' ? 'Select time' : 'Enter time');
-
-  if (!mounted) return null;
-
-  const timeSelectorWidth = is24Hour ? TIME_SELECTOR_WIDTH_24H : TIME_SELECTOR_WIDTH;
-  const displayHours = is24Hour ? hours : display12;
+  // A 24-hour input has no period buttons, so it is narrower.
+  pickerStyles.useVariants({
+    layout: orientation === 'horizontal' ? 'horizontal' : is24Hour && mode === 'input' ? 'compact' : 'vertical',
+  });
 
   return (
-    <Modal transparent visible onRequestClose={handleDismiss} statusBarTranslucent>
-      <Pressable
-        style={StyleSheet.absoluteFillObject}
-        onPress={handleDismiss}
-        accessibilityRole="button"
-        accessibilityLabel="Close time picker"
-      >
-        <Animated.View style={[pickerStyles.scrim, animatedScrimStyle]} />
-      </Pressable>
-
-      <View style={pickerStyles.anchor} pointerEvents="box-none">
-        <Animated.View
-          style={[pickerStyles.container, animatedContainerStyle, style]}
-          accessibilityRole="alert"
-          accessibilityLabel="Time picker"
-        >
-          {/* Headline */}
-          <Text variant="label" size="medium" style={pickerStyles.headline}>
-            {headlineText}
-          </Text>
-
-          <View style={pickerStyles.headlineGap} />
-
-          {/* Mode-specific content */}
-          {mode === 'dial' ? (
-            <>
-              {/* Time selector row (dial mode only) */}
-              <View style={pickerStyles.timeSelectorRow}>
-                <TimeSelectorButton
-                  label={padTwo(displayHours)}
-                  selected={selection === 'hours'}
-                  width={timeSelectorWidth}
-                  onPress={() => setSelection('hours')}
-                  accessibilityLabel={`Hours: ${displayHours}`}
-                />
-
-                {/* Separator */}
-                <Text style={pickerStyles.separator}>:</Text>
-
-                <TimeSelectorButton
-                  label={padTwo(minutes)}
-                  selected={selection === 'minutes'}
-                  width={timeSelectorWidth}
-                  onPress={() => setSelection('minutes')}
-                  accessibilityLabel={`Minutes: ${minutes}`}
-                />
-
-                {/* Period selector (12h only) */}
-                {!is24Hour && (
-                  <View style={pickerStyles.periodSelectorGap}>
-                    <PeriodSelector period={period} onPeriodChange={handlePeriodChange} />
-                  </View>
-                )}
-              </View>
-
-              <View style={pickerStyles.dialTopGap}>
-                <ClockDial
-                  value={selection === 'hours' ? hours : minutes}
-                  selectionMode={selection}
-                  is24Hour={is24Hour}
-                  onHourSelect={handleHourSelect}
-                  onMinuteSelect={handleMinuteSelect}
-                />
-              </View>
-            </>
-          ) : (
-            <View style={pickerStyles.inputContent}>
-              <InputFields
-                hours={hours}
-                minutes={minutes}
-                is24Hour={is24Hour}
-                period={period}
-                selection={selection}
-                onSelectionChange={setSelection}
-                onHoursChange={handleInputHoursChange}
-                onMinutesChange={handleInputMinutesChange}
-                onPeriodChange={handlePeriodChange}
-              />
-            </View>
-          )}
-
-          {/* Bottom bar: mode toggle + actions */}
-          <View style={pickerStyles.bottomBar}>
-            <IconButton
-              onPress={toggleMode}
-              accessibilityLabel={mode === 'dial' ? 'Switch to keyboard input' : 'Switch to clock dial'}
-            >
-              <IconButtonIcon name={mode === 'dial' ? 'keyboard' : 'schedule'} />
-            </IconButton>
-            <View style={pickerStyles.actions}>
-              <Button variant="text" onPress={handleDismiss}>
-                <ButtonLabel>Cancel</ButtonLabel>
-              </Button>
-              <Button variant="text" onPress={handleConfirm}>
-                <ButtonLabel>OK</ButtonLabel>
-              </Button>
-            </View>
-          </View>
-        </Animated.View>
-      </View>
-    </Modal>
+    <TimePickerViewProvider value={ctx}>
+      <View style={pickerStyles.content}>{children}</View>
+    </TimePickerViewProvider>
   );
 }
 
-// =============================================================================
-// PeriodSelector
-// =============================================================================
+// ---------------------------------------------------------------------------
+// TimePickerBody, TimePickerSelectors and TimePickerFields: layout
+// ---------------------------------------------------------------------------
 
-type PeriodSelectorProps = {
-  period: Period;
-  onPeriodChange: (period: Period) => void;
+/** Holds the selectors and the dial: stacked when vertical, side by side when horizontal. */
+function TimePickerBody({ style, ...props }: TimePickerBodyProps) {
+  const { orientation } = useTimePickerView();
+  pickerStyles.useVariants({ orientation });
+  return <View style={[pickerStyles.body, style]} {...props} />;
+}
+
+/** Holds the fields and the period buttons: side by side when vertical, stacked when horizontal. */
+function TimePickerSelectors({ style, ...props }: TimePickerSelectorsProps) {
+  const { orientation } = useTimePickerView();
+  pickerStyles.useVariants({ orientation });
+  return <View style={[pickerStyles.selectors, style]} {...props} />;
+}
+
+/** The row of the hour field, the separator and the minute field. */
+function TimePickerFields({ style, ...props }: TimePickerFieldsProps) {
+  return <View style={[pickerStyles.fields, style]} {...props} />;
+}
+
+// ---------------------------------------------------------------------------
+// TimePickerHour and TimePickerMinute
+// ---------------------------------------------------------------------------
+
+/** The hour field. On the dial it chooses what the dial sets. In the input mode it takes text. */
+function TimePickerHour({ accessibilityLabel = 'Hour', style }: TimePickerHourProps) {
+  return <TimeField field="hour" accessibilityLabel={accessibilityLabel} style={style} />;
+}
+
+/** The minute field. On the dial it chooses what the dial sets. In the input mode it takes text. */
+function TimePickerMinute({ accessibilityLabel = 'Minute', style }: TimePickerMinuteProps) {
+  return <TimeField field="minute" accessibilityLabel={accessibilityLabel} style={style} />;
+}
+
+type TimeFieldProps = {
+  field: TimePickerField;
+  accessibilityLabel: string;
+  style: StyleProp<ViewStyle>;
 };
 
-function PeriodSelector({ period, onPeriodChange }: PeriodSelectorProps) {
+/**
+ * One time field, drawn as the spec's scroll field container. A toggle on the dial: a `Pressable` around a
+ * `Surface`. In the input mode a static `Surface` around a text input, which draws no press feedback.
+ */
+function TimeField({ field, accessibilityLabel, style }: TimeFieldProps) {
+  const { is24Hour } = useTimePicker();
+  const { draft, mode, orientation, activeField, setActiveField, typed, typeText, endTyping, invalid } =
+    useTimePickerView();
+
+  const active = activeField === field;
+  const text = formatField(field, draft, is24Hour);
+  fieldStyles.useVariants({
+    active,
+    error: invalid[field],
+    wide: is24Hour && mode === 'dial' && orientation === 'vertical',
+  });
+
+  if (mode === 'input') {
+    return (
+      <Surface shape="large" focus={false} style={[fieldStyles.container, style]}>
+        <UniTextInput
+          style={fieldStyles.input}
+          uniProps={mapInputColors}
+          value={typed[field] ?? text}
+          onChangeText={(next) => typeText(field, next)}
+          onFocus={() => setActiveField(field)}
+          onBlur={() => endTyping(field)}
+          keyboardType="number-pad"
+          maxLength={2}
+          selectTextOnFocus
+          accessibilityLabel={accessibilityLabel}
+        />
+      </Surface>
+    );
+  }
+
   return (
-    <View style={pickerStyles.periodContainer}>
-      <PeriodButton
-        label="AM"
-        selected={period === 'AM'}
-        onPress={() => onPeriodChange('AM')}
-        style={pickerStyles.periodButtonTop}
-      />
-      <View style={pickerStyles.periodDivider} />
-      <PeriodButton
-        label="PM"
-        selected={period === 'PM'}
-        onPress={() => onPeriodChange('PM')}
-        style={pickerStyles.periodButtonBottom}
-      />
-    </View>
+    <Pressable
+      speed="fast"
+      onPress={() => setActiveField(field)}
+      accessibilityRole="button"
+      // The label replaces the text for a screen reader, so it carries the value too.
+      accessibilityLabel={`${accessibilityLabel} ${text}`}
+      accessibilityState={{ selected: active }}
+      // Web: a toggle reports `aria-pressed`; RN Web maps `selected` to the wrong attribute.
+      {...(Platform.OS === 'web' && { 'aria-pressed': active })}
+    >
+      <Surface shape="large" style={[fieldStyles.container, style]}>
+        <StateLayer color="onSurface" />
+        <Text variant="display" size="large" style={fieldStyles.value}>
+          {text}
+        </Text>
+      </Surface>
+    </Pressable>
   );
 }
 
-// =============================================================================
-// ClockDial
-// =============================================================================
+// ---------------------------------------------------------------------------
+// TimePickerSeparator
+// ---------------------------------------------------------------------------
 
-type ClockDialProps = {
-  value: number;
-  selectionMode: SelectionMode;
-  is24Hour: boolean;
-  onHourSelect: (hour: number, autoAdvance: boolean) => void;
-  onMinuteSelect: (minute: number) => void;
-};
+/** The colon between the two fields. Children replace it. */
+function TimePickerSeparator({ style, children, ...props }: TimePickerSeparatorProps) {
+  return (
+    <Text
+      variant="display"
+      size="large"
+      style={[pickerStyles.separator, style]}
+      importantForAccessibility="no"
+      accessibilityElementsHidden
+      {...props}
+    >
+      {children ?? ':'}
+    </Text>
+  );
+}
 
-function ClockDial({ value, selectionMode, is24Hour, onHourSelect, onMinuteSelect }: ClockDialProps) {
-  const animatedTheme = useAnimatedTheme();
+// ---------------------------------------------------------------------------
+// TimePickerPeriod and TimePickerPeriodItem
+// ---------------------------------------------------------------------------
 
-  // Current angle/distance for selector rendering
-  const currentAngle = useSharedValue(0);
-  const isInnerRing = useSharedValue(false);
+/** The AM and PM radio group. It renders nothing on a 24-hour clock. */
+function TimePickerPeriod({ style, accessibilityLabel = 'AM or PM', ...props }: TimePickerPeriodProps) {
+  const { is24Hour } = useTimePicker();
+  const { orientation } = useTimePickerView();
+  pickerStyles.useVariants({ orientation });
+  if (is24Hour) return null;
 
-  // Sync initial angle from value
+  return (
+    <View style={[pickerStyles.period, style]} role="radiogroup" accessibilityLabel={accessibilityLabel} {...props} />
+  );
+}
+
+/**
+ * One half of the day: a toggle button that is a pill, and squares its corners when selected. It is not a
+ * `Button`, whose label and state layer colors cannot match this spec.
+ */
+function TimePickerPeriodItem({ value, style, children, onPress, ...props }: TimePickerPeriodItemProps) {
+  const { draft, orientation, selectPeriod } = useTimePickerView();
+  const selected = (draft.hours >= 12 ? 'pm' : 'am') === value;
+  periodStyles.useVariants({ orientation, selected });
+
+  return (
+    <Pressable
+      speed="fast"
+      onPress={(e) => {
+        onPress?.(e);
+        selectPeriod(value);
+      }}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      {...(Platform.OS === 'web' && { 'aria-checked': selected })}
+      {...props}
+    >
+      {/* md.comp.time-pickers.modal.period-selector.selected.shape and .unselected.shape */}
+      <Surface shape={selected ? 'large' : 'full'} style={[periodStyles.container, style]}>
+        <StateLayer color={selected ? 'onPrimaryContainer' : 'onSurface'} />
+        <Text variant="title" size="medium" style={[periodStyles.label, selected && periodStyles.labelSelected]}>
+          {children}
+        </Text>
+      </Surface>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// TimePickerDial
+// ---------------------------------------------------------------------------
+
+/**
+ * The clock dial, which sets the active field. Choosing an hour moves on to the minutes. It renders nothing
+ * in the input mode.
+ */
+function TimePickerDial(props: TimePickerDialProps) {
+  const { mode } = useTimePickerView();
+  return mode === 'dial' ? <ClockDial {...props} /> : null;
+}
+
+/**
+ * The face, the hand and the labels. The hand is one angle and one radius on the UI thread: it springs to a
+ * tapped value or a newly chosen field, and follows a drag directly. Only transforms and label colors animate.
+ */
+function ClockDial({ hourLabel = 'Hour', minuteLabel = 'Minute', style, ...props }: TimePickerDialProps) {
+  const { is24Hour } = useTimePicker();
+  const { draft, activeField, setActiveField, pickValue } = useTimePickerView();
+  const motion = useMotionConfig('fast');
+
+  const shown = getShownValue(activeField, draft, is24Hour);
+  const targetAngle = getDialAngle(activeField, shown);
+  const targetRadius = getDialRadius(activeField, shown, is24Hour);
+
+  const angle = useSharedValue(targetAngle);
+  const radius = useSharedValue(targetRadius);
+  const dragging = useSharedValue(false);
+  const reported = useSharedValue(-1);
+
+  // The check and the springs run in one worklet, so a drag cannot start between them, and JS never blocks
+  // on a read of the UI thread's values.
   React.useEffect(() => {
-    const angle = valueToAngle(value, selectionMode === 'minutes');
-    currentAngle.value = angle;
-    if (selectionMode === 'hours' && is24Hour) {
-      // Hours 0-11 on outer ring, 12-23 on inner ring (per M3 spec)
-      isInnerRing.value = value >= 12;
-    }
-  }, [value, selectionMode, is24Hour, currentAngle, isInnerRing]);
+    scheduleOnUI(
+      (toAngle: number, toRadius: number) => {
+        'worklet';
+        // A drag places the hand itself, and a spring toward an older value would fight it.
+        if (dragging.value) return;
+        angle.value = withSpring(getNearestAngle(angle.value, toAngle), motion.spatial.value);
+        radius.value = withSpring(toRadius, motion.spatial.value);
+      },
+      targetAngle,
+      targetRadius,
+    );
+  }, [targetAngle, targetRadius, angle, radius, dragging, motion.spatial]);
 
-  // Selector line length depends on inner/outer ring
-  const selectorRadius = useDerivedValue(() => {
-    if (selectionMode === 'hours' && is24Hour && isInnerRing.value) {
-      return INNER_NUMBER_RADIUS;
-    }
-    return OUTER_NUMBER_RADIUS;
-  });
-
-  // Selector track (line from center to handle)
-  const selectorTrackStyle = useAnimatedStyle(() => {
-    const len = selectorRadius.value - CLOCK_DIAL_HANDLE_SIZE / 2;
-    return {
-      position: 'absolute' as const,
-      left: DIAL_RADIUS - CLOCK_DIAL_TRACK_WIDTH / 2,
-      top: DIAL_RADIUS - len,
-      width: CLOCK_DIAL_TRACK_WIDTH,
-      height: Math.max(0, len),
-      backgroundColor: animatedTheme.value.scheme.primary,
-      transformOrigin: [CLOCK_DIAL_TRACK_WIDTH / 2, len, 0],
-      transform: [{ rotate: `${currentAngle.value}deg` }],
-    };
-  });
-
-  // Selector handle (circle at the end)
-  const selectorHandleStyle = useAnimatedStyle(() => {
-    const pos = angleToPosition(currentAngle.value, selectorRadius.value);
-    return {
-      position: 'absolute' as const,
-      left: DIAL_RADIUS + pos.x - CLOCK_DIAL_HANDLE_SIZE / 2,
-      top: DIAL_RADIUS + pos.y - CLOCK_DIAL_HANDLE_SIZE / 2,
-      width: CLOCK_DIAL_HANDLE_SIZE,
-      height: CLOCK_DIAL_HANDLE_SIZE,
-      borderRadius: CLOCK_DIAL_HANDLE_SIZE / 2,
-      backgroundColor: animatedTheme.value.scheme.primary,
-    };
-  });
-
-  // Touch gesture
-  // Hooks read the config by identity, so the configs are memoized on the same
-  // dependencies the gesture objects used to be.
-  const processTouch = React.useMemo(
-    () => (x: number, y: number, autoAdvance: boolean) => {
-      'worklet';
-      const dx = x - DIAL_RADIUS;
-      const dy = y - DIAL_RADIUS;
-      const angle = positionToAngle(dx, dy);
-      const distance = positionToDistance(dx, dy);
-
-      currentAngle.value = angle;
-
-      if (selectionMode === 'minutes') {
-        const minute = angleToMinute(angle);
-        runOnJS(onMinuteSelect)(minute);
-      } else {
-        const hourIdx = angleToHourIndex(angle);
-        if (is24Hour) {
-          const innerThreshold = (OUTER_NUMBER_RADIUS + INNER_NUMBER_RADIUS) / 2;
-          const inner = distance < innerThreshold;
-          isInnerRing.value = inner;
-          const hour24 = inner ? (hourIdx + 12) % 24 : hourIdx;
-          runOnJS(onHourSelect)(hour24, autoAdvance);
-        } else {
-          const hour12 = hourIdx === 0 ? 12 : hourIdx;
-          runOnJS(onHourSelect)(hour12, autoAdvance);
-        }
-      }
-    },
-    [selectionMode, is24Hour, currentAngle, isInnerRing, onHourSelect, onMinuteSelect],
-  );
+  const report = React.useCallback((value: number) => pickValue(activeField, value), [activeField, pickValue]);
+  const commit = React.useCallback((value: number) => {
+    pickValue(activeField, value);
+    if (activeField === 'hour') setActiveField('minute');
+  }, [activeField, pickValue, setActiveField]);
 
   const tapConfig = React.useMemo<TapGestureConfig>(
     () => ({
       onDeactivate: (e) => {
         'worklet';
-        processTouch(e.x, e.y, true);
+        if (!e.canceled) scheduleOnRN(commit, readDial(e.x, e.y, activeField, is24Hour).value);
       },
     }),
-    [processTouch],
+    [activeField, is24Hour, commit],
   );
 
   const panConfig = React.useMemo<PanGestureConfig>(
     () => ({
       minDistance: 0,
+      onActivate: () => {
+        'worklet';
+        dragging.value = true;
+        reported.value = -1;
+      },
       onUpdate: (e) => {
         'worklet';
-        processTouch(e.x, e.y, false);
+        const next = readDial(e.x, e.y, activeField, is24Hour);
+        angle.value = getNearestAngle(angle.value, next.angle);
+        radius.value = next.radius;
+        // JS hears about a value once, not on every frame.
+        if (next.value !== reported.value) {
+          reported.value = next.value;
+          scheduleOnRN(report, next.value);
+        }
       },
       onDeactivate: (e) => {
         'worklet';
-        processTouch(e.x, e.y, true);
+        dragging.value = false;
+        if (e.canceled) return;
+        // Placed here too, so the release does not depend on the value having changed.
+        const last = readDial(e.x, e.y, activeField, is24Hour);
+        angle.value = getNearestAngle(angle.value, last.angle);
+        radius.value = last.radius;
+        scheduleOnRN(commit, last.value);
+      },
+      onFinalize: () => {
+        'worklet';
+        dragging.value = false;
       },
     }),
-    [processTouch],
+    [activeField, is24Hour, report, commit, angle, radius, dragging, reported],
   );
 
   const tap = useTapGesture(tapConfig);
   const pan = usePanGesture(panConfig);
   const gesture = useCompetingGestures(tap, pan);
 
-  // Generate number labels
-  type DialNumber = { label: string; x: number; y: number; value: number; isInner: boolean };
-  const numbers = React.useMemo((): DialNumber[] => {
-    if (selectionMode === 'minutes') {
-      return Array.from({ length: 12 }, (_, i) => {
-        const minute = i * 5;
-        const angle = i * 30;
-        const pos = angleToPosition(angle, OUTER_NUMBER_RADIUS);
-        return { label: padTwo(minute), x: pos.x, y: pos.y, value: minute, isInner: false };
-      });
+  const handStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${angle.value}deg` }] }));
+  // The track is as long as the outer ring and scales down to the inner one, from the center.
+  const trackStyle = useAnimatedStyle(() => ({ transform: [{ scaleY: radius.value / OUTER_RADIUS }] }));
+  const handleStyle = useAnimatedStyle(() => ({ transform: [{ translateY: OUTER_RADIUS - radius.value }] }));
+
+  const numbers = React.useMemo(() => {
+    if (activeField === 'minute') {
+      return DIAL_STEPS.map((step) => ({ value: step * 5, text: padTwo(step * 5) }));
     }
-
-    if (is24Hour) {
-      // Outer ring: 0-11, Inner ring: 12-23 (per M3 spec)
-      const outerNumbers: DialNumber[] = Array.from({ length: 12 }, (_, i) => {
-        const hourVal = i;
-        const angle = i * 30;
-        const pos = angleToPosition(angle, OUTER_NUMBER_RADIUS);
-        return { label: padTwo(hourVal), x: pos.x, y: pos.y, value: hourVal, isInner: false };
-      });
-
-      const innerNumbers: DialNumber[] = Array.from({ length: 12 }, (_, i) => {
-        const hourVal = i + 12;
-        const angle = i * 30;
-        const pos = angleToPosition(angle, INNER_NUMBER_RADIUS);
-        return { label: padTwo(hourVal), x: pos.x, y: pos.y, value: hourVal, isInner: true };
-      });
-
-      return [...outerNumbers, ...innerNumbers];
+    if (!is24Hour) {
+      return DIAL_STEPS.map((step) => ({ value: step || 12, text: String(step || 12) }));
     }
+    return [...DIAL_STEPS, ...DIAL_STEPS.map((step) => step + 12)].map((hour) => ({ value: hour, text: padTwo(hour) }));
+  }, [activeField, is24Hour]);
 
-    // 12h hours: 12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
-    return Array.from({ length: 12 }, (_, i) => {
-      const hour = i === 0 ? 12 : i;
-      const angle = i * 30;
-      const pos = angleToPosition(angle, OUTER_NUMBER_RADIUS);
-      return { label: String(hour), x: pos.x, y: pos.y, value: hour, isInner: false };
-    });
-  }, [selectionMode, is24Hour]);
-
-  // Determine which number is currently selected
-  const selectedValue = value;
+  const getLabel = (value: number) => {
+    if (activeField === 'minute') return `${minuteLabel} ${value} of 60`;
+    return is24Hour ? `${hourLabel} ${value}` : `${hourLabel} ${value} of 12`;
+  };
 
   return (
-    <GestureDetector gesture={gesture}>
-      <View
-        style={pickerStyles.clockDialContainer}
-        accessibilityRole="adjustable"
-        accessibilityLabel={selectionMode === 'hours' ? 'Hour dial' : 'Minute dial'}
-      >
-        {/* Selector: center dot + track + handle (rendered first so numbers paint on top) */}
-        <View style={pickerStyles.clockDialCenter} pointerEvents="none" />
-        <Animated.View style={selectorTrackStyle} pointerEvents="none" />
-        <Animated.View style={selectorHandleStyle} pointerEvents="none" />
-
-        {/* Number labels */}
-        {numbers.map((num) => {
-          const isSelected =
-            selectionMode === 'hours'
-              ? is24Hour
-                ? num.value === selectedValue
-                : num.value === (selectedValue % 12 === 0 ? 12 : selectedValue % 12)
-              : num.value === selectedValue;
-
-          return (
-            <View
-              key={`${num.label}-${num.x}-${num.y}`}
-              style={[
-                pickerStyles.clockDialNumber,
-                {
-                  left: DIAL_RADIUS + num.x - CLOCK_DIAL_HANDLE_SIZE / 2,
-                  top: DIAL_RADIUS + num.y - CLOCK_DIAL_HANDLE_SIZE / 2,
-                },
-              ]}
-              pointerEvents="none"
-            >
-              <Text style={[pickerStyles.clockDialNumberText, isSelected && pickerStyles.clockDialNumberTextSelected]}>
-                {num.label}
-              </Text>
-            </View>
-          );
-        })}
-      </View>
-    </GestureDetector>
-  );
-}
-
-// =============================================================================
-// InputFields
-// =============================================================================
-
-type InputFieldsProps = {
-  hours: number;
-  minutes: number;
-  is24Hour: boolean;
-  period: Period;
-  selection: SelectionMode;
-  onSelectionChange: (sel: SelectionMode) => void;
-  onHoursChange: (text: string) => void;
-  onMinutesChange: (text: string) => void;
-  onPeriodChange: (period: Period) => void;
-};
-
-function InputFields({
-  hours,
-  minutes,
-  is24Hour,
-  period,
-  selection,
-  onSelectionChange,
-  onHoursChange,
-  onMinutesChange,
-  onPeriodChange,
-}: InputFieldsProps) {
-  const hoursRef = React.useRef<any>(null);
-  const minutesRef = React.useRef<any>(null);
-
-  const displayHours = is24Hour ? hours : hoursTo12(hours).display;
-
-  // Local text state so the user can freely type without immediate reformatting.
-  // Values commit to the parent on blur.
-  const [hoursText, setHoursText] = React.useState(padTwo(displayHours));
-  const [minutesText, setMinutesText] = React.useState(padTwo(minutes));
-  const [editingHours, setEditingHours] = React.useState(false);
-  const [editingMinutes, setEditingMinutes] = React.useState(false);
-
-  // Sync from parent when not actively editing (e.g., period toggle, dial mode switch)
-  React.useEffect(() => {
-    if (!editingHours) setHoursText(padTwo(displayHours));
-  }, [displayHours, editingHours]);
-
-  React.useEffect(() => {
-    if (!editingMinutes) setMinutesText(padTwo(minutes));
-  }, [minutes, editingMinutes]);
-
-  const handleHoursFocus = React.useCallback(() => {
-    setEditingHours(true);
-    onSelectionChange('hours');
-  }, [onSelectionChange]);
-
-  const handleHoursBlur = React.useCallback(() => {
-    setEditingHours(false);
-    onHoursChange(hoursText);
-  }, [hoursText, onHoursChange]);
-
-  const handleMinutesFocus = React.useCallback(() => {
-    setEditingMinutes(true);
-    onSelectionChange('minutes');
-  }, [onSelectionChange]);
-
-  const handleMinutesBlur = React.useCallback(() => {
-    setEditingMinutes(false);
-    onMinutesChange(minutesText);
-  }, [minutesText, onMinutesChange]);
-
-  return (
-    <View>
-      <View style={pickerStyles.inputRow}>
-        {/* Hour input */}
-        <View>
-          <Pressable
-            onPress={() => {
-              onSelectionChange('hours');
-              hoursRef.current?.focus();
-            }}
-          >
-            <View style={[pickerStyles.inputField, selection === 'hours' && pickerStyles.inputFieldFocused]}>
-              <TextInput
-                ref={hoursRef}
-                style={[
-                  pickerStyles.inputFieldText as TextStyle,
-                  selection === 'hours' && (pickerStyles.inputFieldTextFocused as TextStyle),
-                ]}
-                value={hoursText}
-                onChangeText={setHoursText}
-                keyboardType="number-pad"
-                maxLength={2}
-                selectTextOnFocus
-                onFocus={handleHoursFocus}
-                onBlur={handleHoursBlur}
-                accessibilityLabel="Hours"
-              />
-            </View>
-          </Pressable>
-          <Text style={pickerStyles.inputSupportingText}>Hour</Text>
+    // The consumer's style and props go on a wrapper: the touch maths needs the detector's view to be the face.
+    <View style={[dialStyles.wrapper, style]} {...props}>
+      <GestureDetector gesture={gesture}>
+        <View style={dialStyles.root}>
+          {/* Static container: it takes no press feedback and no focus ring. */}
+          <Surface shape="full" focus={false} style={dialStyles.face}>
+            <Animated.View style={[dialStyles.hand, handStyle]} pointerEvents="none">
+              <Animated.View style={[dialStyles.track, trackStyle]} />
+              <Animated.View style={[dialStyles.handle, handleStyle]} />
+            </Animated.View>
+            <View style={dialStyles.center} pointerEvents="none" />
+            {numbers.map(({ value, text }) => (
+              <DialNumber
+                key={`${activeField}-${value}`}
+                value={value}
+                position={getDialAngle(activeField, value)}
+                ring={getDialRadius(activeField, value, is24Hour)}
+                selected={value === shown}
+                accessibilityLabel={getLabel(value)}
+                angle={angle}
+                radius={radius}
+                onSelect={commit}
+              >
+                {text}
+              </DialNumber>
+            ))}
+          </Surface>
         </View>
-
-        {/* Separator */}
-        <View style={pickerStyles.inputSeparatorWrap}>
-          <Text style={pickerStyles.inputSeparator}>:</Text>
-        </View>
-
-        {/* Minute input */}
-        <View>
-          <Pressable
-            onPress={() => {
-              onSelectionChange('minutes');
-              minutesRef.current?.focus();
-            }}
-          >
-            <View style={[pickerStyles.inputField, selection === 'minutes' && pickerStyles.inputFieldFocused]}>
-              <TextInput
-                ref={minutesRef}
-                style={[
-                  pickerStyles.inputFieldText as TextStyle,
-                  selection === 'minutes' && (pickerStyles.inputFieldTextFocused as TextStyle),
-                ]}
-                value={minutesText}
-                onChangeText={setMinutesText}
-                keyboardType="number-pad"
-                maxLength={2}
-                selectTextOnFocus
-                onFocus={handleMinutesFocus}
-                onBlur={handleMinutesBlur}
-                accessibilityLabel="Minutes"
-              />
-            </View>
-          </Pressable>
-          <Text style={pickerStyles.inputSupportingText}>Minute</Text>
-        </View>
-
-        {/* Period selector (12h only) */}
-        {!is24Hour && (
-          <View style={pickerStyles.inputPeriodGap}>
-            <InputPeriodSelector period={period} onPeriodChange={onPeriodChange} />
-          </View>
-        )}
-      </View>
+      </GestureDetector>
     </View>
   );
 }
 
-// =============================================================================
-// InputPeriodSelector (for input variant — same height as input fields)
-// =============================================================================
+// ---------------------------------------------------------------------------
+// DialNumber (internal): one label on the dial
+// ---------------------------------------------------------------------------
 
-type InputPeriodSelectorProps = {
-  period: Period;
-  onPeriodChange: (period: Period) => void;
+type DialNumberProps = {
+  value: number;
+  /** The number as the dial writes it. */
+  children: string;
+  /** Where the label sits, in degrees clockwise from 12 o'clock. */
+  position: number;
+  /** The radius of the ring the label sits on. */
+  ring: number;
+  selected: boolean;
+  accessibilityLabel: string;
+  /** The hand's angle and radius, which decide the label's color. */
+  angle: SharedValue<number>;
+  radius: SharedValue<number>;
+  onSelect: (value: number) => void;
 };
 
-function InputPeriodSelector({ period, onPeriodChange }: InputPeriodSelectorProps) {
+/**
+ * A 48dp target with its number. The color follows the distance from the handle, so a label turns
+ * `onPrimary` as the hand reaches it and not when the value changes.
+ */
+const DialNumber = React.memo(function ({
+  value,
+  children,
+  position,
+  ring,
+  selected,
+  accessibilityLabel,
+  angle,
+  radius,
+  onSelect,
+}: DialNumberProps) {
+  const theme = useAnimatedTheme();
+  const radians = (position * Math.PI) / 180;
+  const x = ring * Math.sin(radians);
+  const y = -ring * Math.cos(radians);
+
+  const colorStyle = useAnimatedStyle(() => {
+    const hand = (angle.value * Math.PI) / 180;
+    const dx = radius.value * Math.sin(hand) - x;
+    const dy = -radius.value * Math.cos(hand) - y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    return {
+      color: interpolateColor(
+        Math.min(Math.max(distance, LABEL_COVERED_DISTANCE), LABEL_CLEAR_DISTANCE),
+        [LABEL_COVERED_DISTANCE, LABEL_CLEAR_DISTANCE],
+        // md.comp.time-pickers.dial.hour.selected.label-text.color and .unselected
+        [theme.value.scheme.onPrimary, theme.value.scheme.onSurface],
+      ),
+    };
+  });
+
+  const activate = () => onSelect(value);
+
   return (
-    <View style={pickerStyles.inputPeriodContainer}>
-      <PeriodButton
-        label="AM"
-        selected={period === 'AM'}
-        onPress={() => onPeriodChange('AM')}
-        style={pickerStyles.inputPeriodButtonTop}
-      />
-      <View style={pickerStyles.periodDivider} />
-      <PeriodButton
-        label="PM"
-        selected={period === 'PM'}
-        onPress={() => onPeriodChange('PM')}
-        style={pickerStyles.inputPeriodButtonBottom}
-      />
+    <View
+      style={dialStyles.number(x, y)}
+      accessible
+      role="button"
+      aria-selected={selected}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityActions={ACTIVATE_ACTIONS}
+      onAccessibilityAction={activate}
+      onAccessibilityTap={activate}
+    >
+      <Animated.Text style={[dialStyles.numberText, colorStyle]}>{children}</Animated.Text>
     </View>
+  );
+});
+
+// ---------------------------------------------------------------------------
+// TimePickerError
+// ---------------------------------------------------------------------------
+
+/** The message under the fields. It renders its children only while a typed value is invalid. */
+function TimePickerError({ style, ...props }: TimePickerErrorProps) {
+  const { invalid } = useTimePickerView();
+  if (!invalid.hour && !invalid.minute) return null;
+
+  return (
+    <Text
+      variant="body"
+      size="small"
+      style={[pickerStyles.error, style]}
+      role="alert"
+      accessibilityLiveRegion="polite"
+      {...props}
+    />
   );
 }
 
-// =============================================================================
+// ---------------------------------------------------------------------------
+// TimePickerActions and TimePickerModeToggle
+// ---------------------------------------------------------------------------
+
+/**
+ * The action row. Buttons in it are text buttons and icon buttons are standard ones, unless a prop says
+ * otherwise.
+ *
+ * Put the `TimePickerModeToggle` first, then the cancel button in a `TimePickerClose` and the OK button in a
+ * `TimePickerConfirm`.
+ */
+function TimePickerActions({ style, children, ...props }: TimePickerActionsProps) {
+  return (
+    <Defaults value={ACTIONS_DEFAULTS}>
+      <View style={[pickerStyles.actions, style]} {...props}>
+        {children}
+      </View>
+    </Defaults>
+  );
+}
+
+/** Switches between the dial and the text fields. It takes the start of the action row. */
+function TimePickerModeToggle({
+  inputLabel = 'Switch to text input',
+  dialLabel = 'Switch to clock dial',
+  style,
+  onPress,
+  ...props
+}: TimePickerModeToggleProps) {
+  const { mode, toggleMode } = useTimePickerView();
+
+  return (
+    <IconButton
+      onPress={(e) => {
+        onPress?.(e);
+        toggleMode();
+      }}
+      accessibilityLabel={mode === 'dial' ? inputLabel : dialLabel}
+      style={[pickerStyles.modeToggle, style]}
+      {...props}
+    >
+      <IconButtonIcon name={mode === 'dial' ? 'keyboard' : 'schedule'} />
+    </IconButton>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Styles
-// =============================================================================
+// ---------------------------------------------------------------------------
 
-const pickerStyles = StyleSheet.create((theme) => ({
-  // ---- Modal scaffolding ----
-  scrim: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: theme.scheme.scrim,
+const pickerStyles = StyleSheet.create((theme, rt) => ({
+  // The card shrinks to the content's width instead of filling the window.
+  frame: {
+    width: 'auto',
+    maxWidth: '100%',
   },
 
-  anchor: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
-
-  // ---- Container (surfaceContainerHigh, 28dp corners, 24dp padding) ----
+  // md.comp.time-pickers.modal.container.color. The card owns the corners and the elevation.
   container: {
-    backgroundColor: theme.scheme.surfaceContainerHigh,
-    borderRadius: CONTAINER_CORNER_RADIUS,
-    padding: CONTAINER_PADDING,
+    backgroundColor: theme.scheme.surfaceContainer,
   },
 
-  // ---- Headline (labelMedium, onSurfaceVariant) ----
-  // M3 spec: 12pt size, 16pt line-height, 500 weight, 0.5pt tracking
-  // Maps to theme.typography.label.medium
-  headline: {
-    color: theme.scheme.onSurfaceVariant,
-    ...theme.typography.label.medium,
+  content: {
+    maxWidth: '100%',
+
+    variants: {
+      layout: {
+        vertical: { width: VERTICAL_WIDTH, padding: PADDING, gap: GAP },
+        compact: { width: COMPACT_WIDTH, padding: PADDING, gap: GAP },
+        horizontal: { width: HORIZONTAL_WIDTH, padding: PADDING_HORIZONTAL_LAYOUT, gap: GAP_HORIZONTAL_LAYOUT },
+      },
+    },
   },
 
-  headlineGap: {
-    height: HEADLINE_BOTTOM_MARGIN,
-  },
-
-  // ---- Time selector row ----
-  timeSelectorRow: {
-    flexDirection: 'row',
+  body: {
     alignItems: 'center',
+
+    variants: {
+      orientation: {
+        vertical: { flexDirection: 'column', gap: GAP },
+        horizontal: { flexDirection: 'row', gap: DIAL_COLUMN_GAP },
+      },
+    },
   },
 
-  // ---- Time selector container (96dp x 80dp, 8dp corners) ----
-  timeSelector: {
-    height: TIME_SELECTOR_HEIGHT,
-    borderRadius: TIME_SELECTOR_CORNER_RADIUS,
+  selectors: {
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden',
+
+    variants: {
+      orientation: {
+        vertical: { flexDirection: 'row', gap: FIELDS_PERIOD_GAP },
+        horizontal: { flexDirection: 'column', gap: FIELDS_PERIOD_GAP_HORIZONTAL },
+      },
+    },
   },
 
-  timeSelectorSelected: {
-    backgroundColor: theme.scheme.primaryContainer,
+  // A time reads hours then minutes in every writing direction. A right-to-left root mirrors a row, so it is
+  // reversed there to stay left to right.
+  fields: {
+    flexDirection: rt.rtl ? 'row-reverse' : 'row',
+    alignItems: 'center',
   },
 
-  timeSelectorUnselected: {
-    backgroundColor: theme.scheme.surfaceContainerHighest,
-  },
-
-  // ---- Time selector label text (displayLarge 57pt) ----
-  // M3 spec: 57pt size, 64pt line-height, weight 400, tracking -0.25pt
-  // Maps to theme.typography.display.large
-  timeSelectorText: {
-    ...theme.typography.display.large,
-  },
-
-  timeSelectorTextSelected: {
-    color: theme.scheme.onPrimaryContainer,
-  },
-
-  timeSelectorTextUnselected: {
-    color: theme.scheme.onSurface,
-  },
-
-  // ---- Separator (displayLarge 57pt, onSurface) ----
-  // M3 spec: same typography as time selector text
+  // md.comp.time-pickers.separator.color and .label-text.type.
   separator: {
-    ...theme.typography.display.large,
-    color: theme.scheme.onSurface,
-    marginHorizontal: SEPARATOR_GAP / 2,
-  },
-
-  // ---- Period selector gap ----
-  periodSelectorGap: {
-    marginLeft: PERIOD_GAP,
-  },
-
-  // ---- Period selector container (52dp x 80dp, outline) ----
-  periodContainer: {
-    width: PERIOD_SELECTOR_WIDTH,
-    height: PERIOD_SELECTOR_HEIGHT,
-    borderRadius: PERIOD_SELECTOR_CORNER_RADIUS,
-    borderWidth: PERIOD_SELECTOR_OUTLINE_WIDTH,
-    borderColor: theme.scheme.outline,
-    overflow: 'hidden',
-  },
-
-  periodButton: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  periodButtonTop: {
-    borderTopLeftRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-    borderTopRightRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-  },
-
-  periodButtonBottom: {
-    borderBottomLeftRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-    borderBottomRightRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-  },
-
-  periodButtonSelected: {
-    backgroundColor: theme.scheme.tertiaryContainer,
-  },
-
-  periodDivider: {
-    height: PERIOD_SELECTOR_OUTLINE_WIDTH,
-    backgroundColor: theme.scheme.outline,
-  },
-
-  // ---- Period selector label text (titleMedium 16pt) ----
-  // M3 spec: 16pt size, 24pt line-height, 500 weight, 0.15pt tracking
-  // Maps to theme.typography.title.medium
-  periodText: {
-    ...theme.typography.title.medium,
-  },
-
-  periodTextSelected: {
-    color: theme.scheme.onTertiaryContainer,
-  },
-
-  periodTextUnselected: {
-    color: theme.scheme.onSurfaceVariant,
-  },
-
-  // ---- Clock dial ----
-  dialTopGap: {
-    marginTop: DIAL_TOP_MARGIN,
-    alignItems: 'center',
-  },
-
-  // Clock dial container (256dp circle, surfaceContainerHighest)
-  clockDialContainer: {
-    width: CLOCK_DIAL_SIZE,
-    height: CLOCK_DIAL_SIZE,
-    borderRadius: CLOCK_DIAL_SIZE / 2,
-    backgroundColor: theme.scheme.surfaceContainerHighest,
-  },
-
-  // Clock dial number label (48dp hit area, centered text)
-  clockDialNumber: {
-    position: 'absolute',
-    width: CLOCK_DIAL_HANDLE_SIZE,
-    height: CLOCK_DIAL_HANDLE_SIZE,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  // Clock dial label text (bodyLarge 16pt, onSurface)
-  // M3 spec: 16pt size, 24pt line-height, 400 weight, 0.5pt tracking
-  // Maps to theme.typography.body.large
-  clockDialNumberText: {
-    ...theme.typography.body.large,
-    color: theme.scheme.onSurface,
+    ...theme.typography.emphasized.display.large,
+    width: SEPARATOR_WIDTH,
     textAlign: 'center',
+    color: theme.scheme.onSurface,
   },
 
-  clockDialNumberTextSelected: {
-    color: theme.scheme.onPrimary,
+  period: {
+    variants: {
+      orientation: {
+        vertical: { flexDirection: 'column', gap: PERIOD_GAP },
+        horizontal: { flexDirection: 'row', gap: PERIOD_GAP_HORIZONTAL },
+      },
+    },
   },
 
-  // Clock dial selector center (8dp circle, primary)
-  clockDialCenter: {
-    position: 'absolute',
-    left: DIAL_RADIUS - CLOCK_DIAL_CENTER_SIZE / 2,
-    top: DIAL_RADIUS - CLOCK_DIAL_CENTER_SIZE / 2,
-    width: CLOCK_DIAL_CENTER_SIZE,
-    height: CLOCK_DIAL_CENTER_SIZE,
-    borderRadius: CLOCK_DIAL_CENTER_SIZE / 2,
-    backgroundColor: theme.scheme.primary,
-  },
-
-  // ---- Bottom bar ----
-  bottomBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: ACTIONS_TOP_MARGIN,
+  error: {
+    color: theme.scheme.error,
   },
 
   actions: {
     flexDirection: 'row',
-    gap: 8,
-  },
-
-  // ---- Input variant ----
-  inputContent: {
-    marginTop: DIAL_TOP_MARGIN,
-  },
-
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-
-  // Input field container (96dp x 72dp, surfaceContainerHighest, 8dp corners)
-  inputField: {
-    width: INPUT_FIELD_WIDTH,
-    height: INPUT_FIELD_HEIGHT,
-    borderRadius: INPUT_FIELD_CORNER_RADIUS,
-    backgroundColor: theme.scheme.surfaceContainerHighest,
+    justifyContent: 'flex-end',
     alignItems: 'center',
-    justifyContent: 'center',
+    alignSelf: 'stretch',
+    gap: ACTIONS_GAP,
   },
 
-  inputFieldFocused: {
-    backgroundColor: theme.scheme.primaryContainer,
-    borderWidth: INPUT_FOCUS_OUTLINE_WIDTH,
-    borderColor: theme.scheme.primary,
-  },
-
-  // Input field label text (displayMedium 45pt)
-  // M3 spec: 45pt size, 52pt line-height, 400 weight, tracking 0
-  // Maps to theme.typography.display.medium
-  inputFieldText: {
-    ...theme.typography.display.medium,
-    color: theme.scheme.onSurface,
-    textAlign: 'center',
-    width: '100%',
-    padding: 0,
-  },
-
-  inputFieldTextFocused: {
-    color: theme.scheme.onPrimaryContainer,
-  },
-
-  // Input separator (displayLarge 57pt, onSurface)
-  inputSeparator: {
-    ...theme.typography.display.large,
-    color: theme.scheme.onSurface,
-    marginHorizontal: SEPARATOR_GAP / 2,
-  },
-
-  // Wrapper to vertically center separator against input field height
-  inputSeparatorWrap: {
-    height: INPUT_FIELD_HEIGHT,
-    justifyContent: 'center',
-  },
-
-  // Supporting text below input fields (bodySmall 12pt, onSurfaceVariant)
-  // M3 spec: 12pt size, 16pt line-height, 400 weight, 0.4pt tracking
-  // Maps to theme.typography.body.small
-  inputSupportingText: {
-    ...theme.typography.body.small,
-    color: theme.scheme.onSurfaceVariant,
-    marginTop: 4,
-    textAlign: 'center',
-  },
-
-  // Input period gap
-  inputPeriodGap: {
-    marginLeft: PERIOD_GAP,
-  },
-
-  // Input period selector (same as dial but 72dp height)
-  inputPeriodContainer: {
-    width: PERIOD_SELECTOR_WIDTH,
-    height: INPUT_PERIOD_HEIGHT,
-    borderRadius: PERIOD_SELECTOR_CORNER_RADIUS,
-    borderWidth: PERIOD_SELECTOR_OUTLINE_WIDTH,
-    borderColor: theme.scheme.outline,
-    overflow: 'hidden',
-  },
-
-  inputPeriodButton: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  inputPeriodButtonTop: {
-    borderTopLeftRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-    borderTopRightRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-  },
-
-  inputPeriodButtonBottom: {
-    borderBottomLeftRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
-    borderBottomRightRadius: PERIOD_SELECTOR_CORNER_RADIUS - PERIOD_SELECTOR_OUTLINE_WIDTH,
+  // Takes the start of the row, away from the buttons at the end.
+  modeToggle: {
+    marginEnd: 'auto',
   },
 }));
 
-// =============================================================================
+// A time field. Variants run in the order they are written, so error wins over active.
+const fieldStyles = StyleSheet.create((theme) => ({
+  // md.comp.scroll-field.container.color. The outline is always there, so activating a field moves nothing.
+  container: {
+    height: FIELD_HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.scheme.surfaceContainerLowest,
+    borderWidth: FIELD_OUTLINE_WIDTH,
+    borderColor: 'transparent',
+
+    variants: {
+      wide: {
+        true: { width: FIELD_WIDTH_24H },
+        false: { width: FIELD_WIDTH },
+      },
+      // md.comp.scroll-field.active.container.outline.color.
+      active: {
+        true: { borderColor: theme.scheme.primary },
+        false: {},
+      },
+      error: {
+        true: { borderColor: theme.scheme.error },
+        false: {},
+      },
+    },
+  },
+
+  // md.comp.scroll-field.item.selected.color, and .active.item.selected.color.
+  value: {
+    ...theme.typography.emphasized.display.large,
+    textAlign: 'center',
+
+    variants: {
+      active: {
+        true: { color: theme.scheme.primary },
+        false: { color: theme.scheme.onSurface },
+      },
+      error: {
+        true: { color: theme.scheme.error },
+        false: {},
+      },
+    },
+  },
+
+  // The same text as `value`, without a line height, which moves a text input's text off center on iOS.
+  input: {
+    width: '100%',
+    height: '100%',
+    padding: 0,
+    textAlign: 'center',
+    fontFamily: theme.typography.emphasized.display.large.fontFamily,
+    fontSize: theme.typography.emphasized.display.large.fontSize,
+    fontWeight: theme.typography.emphasized.display.large.fontWeight,
+    letterSpacing: theme.typography.emphasized.display.large.letterSpacing,
+
+    variants: {
+      active: {
+        true: { color: theme.scheme.primary },
+        false: { color: theme.scheme.onSurface },
+      },
+      error: {
+        true: { color: theme.scheme.error },
+        false: {},
+      },
+    },
+  },
+}));
+
+const periodStyles = StyleSheet.create((theme) => ({
+  // md.comp.time-pickers.period-selector.selected.container.color and .unselected.
+  container: {
+    height: PERIOD_HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    variants: {
+      orientation: {
+        vertical: { width: PERIOD_WIDTH },
+        horizontal: { width: PERIOD_WIDTH_HORIZONTAL },
+      },
+      selected: {
+        true: { backgroundColor: theme.scheme.primaryContainer },
+        false: { backgroundColor: theme.scheme.surfaceContainerLowest },
+      },
+    },
+  },
+
+  // md.comp.time-pickers.period-selector.selected.label-text.color and .unselected.
+  label: {
+    textAlign: 'center',
+
+    variants: {
+      selected: {
+        true: { color: theme.scheme.onPrimaryContainer },
+        false: { color: theme.scheme.onSurfaceVariant },
+      },
+    },
+  },
+
+  // md.comp.time-pickers.period-selector.selected.label-text.type: the emphasized title medium.
+  labelSelected: {
+    ...theme.typography.emphasized.title.medium,
+  },
+}));
+
+const dialStyles = StyleSheet.create((theme) => ({
+  wrapper: {
+    alignItems: 'center',
+  },
+
+  root: {
+    width: DIAL_SIZE,
+    height: DIAL_SIZE,
+  },
+
+  // md.comp.time-pickers.dial.face.container.color.
+  face: {
+    width: DIAL_SIZE,
+    height: DIAL_SIZE,
+    backgroundColor: theme.scheme.surfaceContainerLowest,
+  },
+
+  // Covers the face and turns around its center, carrying the track and the handle.
+  hand: {
+    ...StyleSheet.absoluteFillObject,
+  },
+
+  // md.comp.time-pickers.dial.selector.track.color.
+  track: {
+    position: 'absolute',
+    left: DIAL_CENTER - TRACK_WIDTH / 2,
+    top: DIAL_CENTER - OUTER_RADIUS,
+    width: TRACK_WIDTH,
+    height: OUTER_RADIUS,
+    transformOrigin: 'bottom',
+    backgroundColor: theme.scheme.primary,
+  },
+
+  // md.comp.time-pickers.dial.selector.handle.container.color.
+  handle: {
+    position: 'absolute',
+    left: DIAL_CENTER - HANDLE_SIZE / 2,
+    top: DIAL_CENTER - OUTER_RADIUS - HANDLE_SIZE / 2,
+    width: HANDLE_SIZE,
+    height: HANDLE_SIZE,
+    borderRadius: HANDLE_SIZE / 2,
+    backgroundColor: theme.scheme.primary,
+  },
+
+  // md.comp.time-pickers.dial.selector.center.container.color.
+  center: {
+    position: 'absolute',
+    left: DIAL_CENTER - CENTER_SIZE / 2,
+    top: DIAL_CENTER - CENTER_SIZE / 2,
+    width: CENTER_SIZE,
+    height: CENTER_SIZE,
+    borderRadius: CENTER_SIZE / 2,
+    backgroundColor: theme.scheme.primary,
+  },
+
+  // Centered, then moved by a transform. React Native swaps `left` for `start` in a right-to-left root, which
+  // would mirror the labels away from the hand. A centered box is the same either way, and a transform is not
+  // mirrored.
+  number: (x: number, y: number) => ({
+    position: 'absolute',
+    left: DIAL_CENTER - HANDLE_SIZE / 2,
+    top: DIAL_CENTER - HANDLE_SIZE / 2,
+    transform: [{ translateX: x }, { translateY: y }],
+    width: HANDLE_SIZE,
+    height: HANDLE_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+  }),
+
+  // md.comp.time-pickers.dial.hour.label-text.type. The color is animated, so it is not set here.
+  numberText: {
+    ...theme.typography.body.large,
+    textAlign: 'center',
+  },
+}));
+
+// ---------------------------------------------------------------------------
 // Exports
-// =============================================================================
+// ---------------------------------------------------------------------------
 
 TimePicker.displayName = 'TimePicker';
+TimePickerTrigger.displayName = 'TimePickerTrigger';
+TimePickerClose.displayName = 'TimePickerClose';
+TimePickerConfirm.displayName = 'TimePickerConfirm';
+TimePickerView.displayName = 'TimePickerView';
+TimePickerSession.displayName = 'TimePickerSession';
+TimePickerBody.displayName = 'TimePickerBody';
+TimePickerSelectors.displayName = 'TimePickerSelectors';
+TimePickerFields.displayName = 'TimePickerFields';
+TimePickerHour.displayName = 'TimePickerHour';
+TimePickerMinute.displayName = 'TimePickerMinute';
+TimeField.displayName = 'TimeField';
+TimePickerSeparator.displayName = 'TimePickerSeparator';
+TimePickerPeriod.displayName = 'TimePickerPeriod';
+TimePickerPeriodItem.displayName = 'TimePickerPeriodItem';
+TimePickerDial.displayName = 'TimePickerDial';
+ClockDial.displayName = 'ClockDial';
+DialNumber.displayName = 'DialNumber';
+TimePickerError.displayName = 'TimePickerError';
+TimePickerActions.displayName = 'TimePickerActions';
+TimePickerModeToggle.displayName = 'TimePickerModeToggle';
 
-export type { Period, SelectionMode, TimePickerMode, TimePickerProps, TimeValue };
-export { TimePicker };
+export type {
+  TimePickerActionsProps,
+  TimePickerBodyProps,
+  TimePickerCloseProps,
+  TimePickerConfirmProps,
+  TimePickerDialProps,
+  TimePickerErrorProps,
+  TimePickerField,
+  TimePickerFieldsProps,
+  TimePickerHourProps,
+  TimePickerMinuteProps,
+  TimePickerMode,
+  TimePickerModeToggleProps,
+  TimePickerOrientation,
+  TimePickerPeriodItemProps,
+  TimePickerPeriodProps,
+  TimePickerPeriodValue,
+  TimePickerProps,
+  TimePickerSelectorsProps,
+  TimePickerSeparatorProps,
+  TimePickerTriggerProps,
+  TimePickerViewProps,
+  TimeValue,
+};
+export {
+  TimePicker,
+  TimePickerActions,
+  TimePickerBody,
+  TimePickerClose,
+  TimePickerConfirm,
+  TimePickerDial,
+  TimePickerError,
+  TimePickerFields,
+  TimePickerHour,
+  TimePickerMinute,
+  TimePickerModeToggle,
+  TimePickerPeriod,
+  TimePickerPeriodItem,
+  TimePickerSelectors,
+  TimePickerSeparator,
+  TimePickerTrigger,
+  TimePickerView,
+  useTimePicker,
+  useTimePickerView,
+};
