@@ -50,6 +50,8 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
 
 `TapEvent`, `HoverEvent` and `LongPressEvent` are the flat gesture-handler v3 events (`TapGestureEvent`, `HoverGestureEvent`, `LongPressGestureEvent`); they carry no `state` or `oldState`.
 
+On native, `onLayout` on a `Pressable` reports `x` and `y` as 0, because the gesture detector's own layout node takes the view's position. The size is correct. To read where a pressable sits among its siblings, put `onLayout` on a `View` around it, as [`Tabs`](../../src/components/ui/tabs.tsx) does.
+
 ---
 
 ## Interaction Progress

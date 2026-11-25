@@ -276,19 +276,27 @@ function Tab({ value: tabValue, accessibilityLabel, style, children }: TabProps)
   const stateLayerColor = variant === 'primary' && active ? 'primary' : 'onSurface';
 
   return (
-    <Pressable
-      style={[styles.tab, { height: isPrimaryWithIcon ? CONTAINER_HEIGHT_ICON_LABEL : CONTAINER_HEIGHT_LABEL }, style]}
-      onPress={handlePress}
-      onLayout={handleLayout}
-      accessibilityRole="tab"
-      accessibilityState={{ selected: active }}
-      accessibilityLabel={accessibilityLabel}
-    >
-      <View style={[styles.tabContent, variant === 'primary' ? styles.tabContentPrimary : styles.tabContentSecondary]}>
-        <TabItemProvider value={tabItemCtx}>{children}</TabItemProvider>
-      </View>
-      <StateLayer color={stateLayerColor} style={styles.stateLayer} />
-    </Pressable>
+    // This view is measured, not the `Pressable`: on native its gesture detector reports the pressable at x = 0.
+    <View style={styles.tabSlot} onLayout={handleLayout}>
+      <Pressable
+        style={[
+          styles.tab,
+          { height: isPrimaryWithIcon ? CONTAINER_HEIGHT_ICON_LABEL : CONTAINER_HEIGHT_LABEL },
+          style,
+        ]}
+        onPress={handlePress}
+        accessibilityRole="tab"
+        accessibilityState={{ selected: active }}
+        accessibilityLabel={accessibilityLabel}
+      >
+        <View
+          style={[styles.tabContent, variant === 'primary' ? styles.tabContentPrimary : styles.tabContentSecondary]}
+        >
+          <TabItemProvider value={tabItemCtx}>{children}</TabItemProvider>
+        </View>
+        <StateLayer color={stateLayerColor} style={styles.stateLayer} />
+      </Pressable>
+    </View>
   );
 }
 
@@ -358,6 +366,18 @@ const styles = StyleSheet.create((theme) => ({
   },
 
   // --- Tab ---
+  // The tab's share of the row: equal shares when fixed, its content's width when scrollable.
+  tabSlot: {
+    variants: {
+      scrollable: {
+        true: {},
+        false: {
+          flex: 1,
+        },
+      },
+    },
+  },
+
   tab: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -368,9 +388,7 @@ const styles = StyleSheet.create((theme) => ({
         true: {
           paddingHorizontal: 24,
         },
-        false: {
-          flex: 1,
-        },
+        false: {},
       },
       variant: {
         primary: {},
