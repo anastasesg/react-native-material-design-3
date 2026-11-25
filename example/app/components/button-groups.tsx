@@ -135,8 +135,6 @@ export default function ButtonGroupsScreen() {
 
   return (
     <DemoPage
-      title="Button groups"
-      description="Organize buttons and add interactions between them"
       schema={schema}
       config={config}
       renderPreview={(v) => (

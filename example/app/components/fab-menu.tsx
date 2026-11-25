@@ -48,15 +48,6 @@ export default function FABMenuScreen() {
   return (
     <View style={styles.root}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <Text variant="headline" size="small">
-            FAB Menu
-          </Text>
-          <Text variant="body" size="large" style={styles.description}>
-            Opens from a FAB to display multiple related actions
-          </Text>
-        </View>
-
         <Text variant="body" size="medium" style={styles.hint}>
           Tap the FAB in the bottom-right corner to open the menu
         </Text>
@@ -96,15 +87,9 @@ const styles = StyleSheet.create((theme, rt) => ({
   content: {
     paddingBottom: rt.insets.bottom + 100,
   },
-  header: {
-    padding: 20,
-    gap: 4,
-  },
-  description: {
-    color: theme.scheme.onSurfaceVariant,
-  },
   hint: {
     paddingHorizontal: 20,
+    paddingTop: 20,
     paddingBottom: 16,
     color: theme.scheme.onSurfaceVariant,
   },

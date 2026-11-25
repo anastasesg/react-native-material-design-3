@@ -28,7 +28,7 @@ Present a plan and end the turn. The plan message contains no Edit, Write or Age
 - The schema as a table of field key, type, options or stops, and default, with the component prop each field drives. Props left out are listed with the reason.
 - The preview as a short JSX example, the way a consumer would write it.
 - Any guard needed to narrow a schema value to a prop type, and any new field type `types.ts` would need (propose it as a separate change).
-- Registration: the `SCREENS` entry (name, label, icon, section) and the `SECTIONS` entry, and the `scripts/component-map.tsv` row if one is missing.
+- Registration: the `SCREENS` entry (name, label, icon, section, description) and the `SECTIONS` entry, and the `scripts/component-map.tsv` row if one is missing.
 - For an existing screen, what changes and what stays.
 
 Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate the full plan and wait again.

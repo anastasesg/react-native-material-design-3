@@ -25,8 +25,6 @@ export default function ProgressIndicatorsScreen() {
 
   return (
     <DemoPage
-      title="Progress indicators"
-      description="Show the status of a process in real time"
       schema={schema}
       config={config}
       renderPreview={(v) =>

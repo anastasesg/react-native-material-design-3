@@ -44,8 +44,6 @@ export default function SliderScreen() {
 
   return (
     <DemoPage
-      title="Sliders"
-      description="Let users make selections from a range of values"
       schema={schema}
       config={config}
       renderPreview={() => (

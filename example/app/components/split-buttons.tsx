@@ -39,8 +39,6 @@ export default function SplitButtonsScreen() {
 
   return (
     <DemoPage
-      title="Split buttons"
-      description="Open a menu for more options related to an action"
       schema={schema}
       config={config}
       renderPreview={(v) => {

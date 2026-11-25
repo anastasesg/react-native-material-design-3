@@ -33,8 +33,6 @@ export default function SnackbarScreen() {
   return (
     <View style={styles.screen}>
       <DemoPage
-        title="Snackbar"
-        description="Show short updates about app processes at the bottom of the screen"
         schema={schema}
         config={config}
         renderPreview={() => (

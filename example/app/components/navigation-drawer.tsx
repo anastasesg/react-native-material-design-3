@@ -164,12 +164,6 @@ export default function NavigationDrawerScreen() {
   return (
     <ScrollView style={styles.scrollContainer} contentContainerStyle={styles.content}>
       <View style={styles.hero}>
-        <Text variant="headline" size="small">
-          Navigation Drawer
-        </Text>
-        <Text variant="body" size="large" style={styles.heroBody}>
-          Navigation drawers let people switch between UI views on larger devices
-        </Text>
         <View style={styles.heroBullets}>
           <Text variant="body" size="medium" style={styles.heroBullet}>
             Two variants: standard and modal
@@ -227,12 +221,8 @@ const styles = StyleSheet.create((theme, rt) => ({
     padding: 20,
     gap: 8,
   },
-  heroBody: {
-    color: theme.scheme.onSurfaceVariant,
-  },
   heroBullets: {
     gap: 2,
-    paddingTop: 4,
   },
   heroBullet: {
     color: theme.scheme.onSurfaceVariant,

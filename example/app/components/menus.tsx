@@ -64,8 +64,6 @@ export default function MenusScreen() {
 
   return (
     <DemoPage
-      title="Menus"
-      description="Display a list of choices on a temporary surface"
       schema={schema}
       config={config}
       renderPreview={() => (

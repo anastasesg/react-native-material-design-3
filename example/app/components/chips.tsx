@@ -30,8 +30,6 @@ export default function ChipsScreen() {
 
   return (
     <DemoPage
-      title="Chips"
-      description="Enter info, make selections, filter, or trigger actions"
       schema={schema}
       config={config}
       renderPreview={(v) => (

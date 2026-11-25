@@ -63,8 +63,6 @@ export default function TimePickerScreen() {
   return (
     <View style={styles.screen}>
       <DemoPage
-        title="Time Pickers"
-        description="Allow people to enter a specific time value"
         schema={schema}
         config={config}
         renderPreview={(v) => (

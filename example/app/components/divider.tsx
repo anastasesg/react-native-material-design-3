@@ -28,8 +28,6 @@ export default function DividerScreen() {
 
   return (
     <DemoPage
-      title="Divider"
-      description="Thin lines that group content in lists or containers"
       schema={schema}
       config={config}
       renderPreview={(v) =>

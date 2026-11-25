@@ -34,8 +34,6 @@ export default function ToolbarsScreen() {
 
   return (
     <DemoPage
-      title="Toolbars"
-      description="Display frequently used actions for the current page"
       schema={schema}
       config={config}
       renderPreview={(v) => {

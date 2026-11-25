@@ -45,8 +45,6 @@ export default function TextFieldScreen() {
 
   return (
     <DemoPage
-      title="Text Fields"
-      description="Text fields let users enter text into a UI"
       schema={schema}
       config={config}
       renderPreview={(v) => (

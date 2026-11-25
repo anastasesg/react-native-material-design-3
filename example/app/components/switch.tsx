@@ -21,8 +21,6 @@ export default function SwitchScreen() {
 
   return (
     <DemoPage
-      title="Switch"
-      description="Toggle the selection of an item on or off"
       schema={schema}
       config={config}
       renderPreview={(v) => (

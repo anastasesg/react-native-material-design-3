@@ -7,7 +7,6 @@ import {
   NavigationRailItem,
   NavigationRailLabel,
 } from 'react-native-material-design/ui/navigation-rail';
-import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
@@ -53,15 +52,6 @@ export default function NavigationRailScreen() {
       </NavigationRail>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
-          <Text variant="headline" size="small">
-            Navigation Rail
-          </Text>
-          <Text variant="body" size="large" style={styles.description}>
-            Navigation rails let people switch between UI views on mid-sized devices
-          </Text>
-        </View>
-
         <ConfigPanel schema={schema} config={config} />
       </ScrollView>
     </View>
@@ -79,12 +69,5 @@ const styles = StyleSheet.create((theme) => ({
   },
   scrollContent: {
     paddingBottom: 24,
-  },
-  header: {
-    padding: 20,
-    gap: 4,
-  },
-  description: {
-    color: theme.scheme.onSurfaceVariant,
   },
 }));

@@ -40,8 +40,6 @@ export default function SearchScreen() {
 
   return (
     <DemoPage
-      title="Search"
-      description="Search allows users to enter a keyword or phrase to find relevant content"
       schema={schema}
       config={config}
       renderPreview={(v) => (

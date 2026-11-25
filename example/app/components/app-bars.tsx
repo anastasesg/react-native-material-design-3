@@ -70,8 +70,6 @@ export default function AppBarsScreen() {
 
   return (
     <DemoPage
-      title="App Bars"
-      description="Display labels and navigation controls at the top of the page"
       schema={schema}
       config={config}
       renderPreview={(v) => {

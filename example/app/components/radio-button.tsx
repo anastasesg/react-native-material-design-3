@@ -29,8 +29,6 @@ export default function RadioButtonScreen() {
 
   return (
     <DemoPage
-      title="Radio button"
-      description="Select one option from a set of options"
       schema={schema}
       config={config}
       renderPreview={(v) => (

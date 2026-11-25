@@ -22,8 +22,6 @@ export default function CheckboxScreen() {
 
   return (
     <DemoPage
-      title="Checkbox"
-      description="Select one or more items from a list, or turn an item on or off"
       schema={schema}
       config={config}
       renderPreview={(v) => (

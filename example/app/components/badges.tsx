@@ -24,8 +24,6 @@ export default function BadgesScreen() {
 
   return (
     <DemoPage
-      title="Badges"
-      description="Show notifications, counts, or status info"
       schema={schema}
       config={config}
       renderPreview={(v) => (

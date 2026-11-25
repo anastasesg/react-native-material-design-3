@@ -41,8 +41,6 @@ export default function DialogScreen() {
   return (
     <View style={styles.screen}>
       <DemoPage
-        title="Dialogs"
-        description="Provide important prompts in a user flow"
         schema={schema}
         config={config}
         renderPreview={(v) => (

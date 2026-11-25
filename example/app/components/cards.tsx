@@ -24,8 +24,6 @@ export default function CardsScreen() {
 
   return (
     <DemoPage
-      title="Cards"
-      description="Display content and actions about a single subject"
       schema={schema}
       config={config}
       renderPreview={(v) => (

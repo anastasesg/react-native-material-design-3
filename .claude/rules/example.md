@@ -12,7 +12,8 @@ paths:
 One file per component in `example/app/components/<route>.tsx`, mapped to its spec slug in `scripts/component-map.tsv`.
 
 - Declare `const schema = { ... } as const satisfies ConfigSchema`. One field per public prop, variant and size of the component, with the component's own default as `default`. Field types are in `example/components/demo/types.ts`: `select`, `switch`, `text`, `slider` (ordered stops such as sizes), `number`, `color`, `symbol` (a Material Symbol picker; `optional: true` allows `''`) and `action`.
-- `const config = useConfig(schema)`, then `<DemoPage title description schema config renderPreview={(v) => ...} />`. `v` is typed from the schema, so a preview never casts.
+- `const config = useConfig(schema)`, then `<DemoPage schema config renderPreview={(v) => ...} />`. `v` is typed from the schema, so a preview never casts.
+- A screen renders no heading of its own. The app bar shows the `label` and `description` from its `SCREENS` entry.
 - Screens that float an element over the page (menus, sheets, FAB menu) render `ConfigPanel` directly instead of `DemoPage`.
 - The preview is written the way a consumer would write it: compound sub-components, content as children. Icon-only controls carry an `accessibilityLabel`.
 - Controlled props (`open`, `selected`) get a `switch` field so the person can drive them; uncontrolled ones stay uncontrolled.
@@ -22,7 +23,7 @@ One file per component in `example/app/components/<route>.tsx`, mapped to its sp
 
 A new screen is wired in two places, and `bun run check:demos` fails if either is missing:
 
-1. `SCREENS` in `example/app/components/_layout.tsx`: `{ name: '<route>', label, icon, section }`. `name` is the file's basename. `section` is one of the existing section strings.
+1. `SCREENS` in `example/app/components/_layout.tsx`: `{ name: '<route>', label, icon, section, description }`. `name` is the file's basename. `section` is one of the existing section strings.
 2. `SECTIONS` in `example/app/components/index.tsx`: an item with `route: '/components/<route>'`. An item without `route` is a not-yet-implemented card, shown greyed out.
 
 `scripts/legacy-demos.txt` lists screens that predate the pattern and may skip `DemoPage`/`ConfigPanel` (today: `navigation-drawer`). Remove an entry when its screen is converted; the checker reports a stale entry. Do not add to the list.

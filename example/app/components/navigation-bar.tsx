@@ -7,7 +7,6 @@ import {
   NavigationBarItem,
   NavigationBarLabel,
 } from 'react-native-material-design/ui/navigation-bar';
-import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
@@ -49,15 +48,6 @@ export default function NavigationBarScreen() {
   return (
     <View style={styles.container}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
-          <Text variant="headline" size="small">
-            Navigation Bar
-          </Text>
-          <Text variant="body" size="large" style={styles.description}>
-            Navigation bars let people switch between UI views on smaller devices
-          </Text>
-        </View>
-
         <ConfigPanel schema={schema} config={config} />
       </ScrollView>
 
@@ -83,12 +73,5 @@ const styles = StyleSheet.create((theme) => ({
   },
   scrollContent: {
     paddingBottom: 24,
-  },
-  header: {
-    padding: 20,
-    gap: 4,
-  },
-  description: {
-    color: theme.scheme.onSurfaceVariant,
   },
 }));

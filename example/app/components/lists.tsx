@@ -80,8 +80,6 @@ export default function ListsScreen() {
 
   return (
     <DemoPage
-      title="Lists"
-      description="Continuous, vertical indexes of text and images"
       schema={schema}
       config={config}
       renderPreview={(v) => (

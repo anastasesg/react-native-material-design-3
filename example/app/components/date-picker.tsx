@@ -75,8 +75,6 @@ export default function DatePickerScreen() {
   return (
     <View style={styles.screen}>
       <DemoPage
-        title="Date Pickers"
-        description="Allow people to select a date from a calendar"
         schema={schema}
         config={config}
         renderPreview={(v) => (

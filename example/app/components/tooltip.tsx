@@ -43,8 +43,6 @@ export default function TooltipsScreen() {
 
   return (
     <DemoPage
-      title="Tooltips"
-      description="Display brief labels or messages"
       schema={schema}
       config={config}
       renderPreview={() => (

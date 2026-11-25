@@ -75,8 +75,6 @@ export default function ButtonsScreen() {
 
   return (
     <DemoPage
-      title="Buttons"
-      description="Prompt most actions in a UI"
       schema={schema}
       config={config}
       renderPreview={(v) => {

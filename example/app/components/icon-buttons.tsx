@@ -48,8 +48,6 @@ export default function IconButtonsScreen() {
 
   return (
     <DemoPage
-      title="Icon buttons"
-      description="Help people take minor actions with one tap"
       schema={schema}
       config={config}
       renderPreview={(v) => (

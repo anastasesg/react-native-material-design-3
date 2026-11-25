@@ -15,8 +15,6 @@ export default function LoadingIndicatorScreen() {
 
   return (
     <DemoPage
-      title="Loading indicator"
-      description="Show progress for a short wait time"
       schema={schema}
       config={config}
       renderPreview={(v) => <LoadingIndicator contained={v.contained} size={v.size} />}

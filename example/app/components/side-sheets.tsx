@@ -78,8 +78,6 @@ export default function SideSheetsScreen() {
     <View style={styles.screen}>
       <View style={styles.mainContent}>
         <DemoPage
-          title="Side Sheets"
-          description="Show secondary content anchored to the side of the screen"
           schema={schema}
           config={config}
           renderPreview={() => (

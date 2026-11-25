@@ -42,8 +42,6 @@ export default function BottomSheetsScreen() {
   return (
     <View style={styles.screen}>
       <DemoPage
-        title="Bottom Sheets"
-        description="Show secondary content anchored to the bottom of the screen"
         schema={schema}
         config={config}
         renderPreview={() => (

@@ -67,8 +67,6 @@ export default function CarouselScreen() {
   return (
     <>
       <DemoPage
-        title="Carousel"
-        description="Show a collection of items that can be scrolled on and off screen"
         schema={schema}
         config={config}
         renderPreview={() =>

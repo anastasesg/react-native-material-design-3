@@ -1,7 +1,6 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { ExtendedFAB, ExtendedFABIcon, ExtendedFABLabel } from 'react-native-material-design/ui/extended-fab';
-import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
@@ -56,15 +55,6 @@ export default function ExtendedFABsScreen() {
   return (
     <View style={styles.root}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <Text variant="headline" size="small">
-            Extended FABs
-          </Text>
-          <Text variant="body" size="large" style={styles.description}>
-            Help people take primary actions
-          </Text>
-        </View>
-
         <ConfigPanel schema={schema} config={config} />
       </ScrollView>
 
@@ -97,13 +87,6 @@ const styles = StyleSheet.create((theme, rt) => ({
   },
   content: {
     paddingBottom: rt.insets.bottom + 120,
-  },
-  header: {
-    padding: 20,
-    gap: 4,
-  },
-  description: {
-    color: theme.scheme.onSurfaceVariant,
   },
   fab: {
     position: 'absolute',

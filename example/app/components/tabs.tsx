@@ -1,8 +1,7 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
 import { Tab, TabIcon, TabLabel, Tabs } from 'react-native-material-design/ui/tabs';
-import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
@@ -45,15 +44,6 @@ export default function TabsScreen() {
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <View style={styles.header}>
-        <Text variant="headline" size="small">
-          Tabs
-        </Text>
-        <Text variant="body" size="large" style={styles.description}>
-          Organize content across different screens and views
-        </Text>
-      </View>
-
       <Tabs
         key={`${v.variant}-${v.scrollable}-${v.tabCount}-${v.icons}`}
         variant={v.variant}
@@ -81,12 +71,5 @@ const styles = StyleSheet.create((theme, rt) => ({
   },
   content: {
     paddingBottom: rt.insets.bottom + 24,
-  },
-  header: {
-    padding: 20,
-    gap: 4,
-  },
-  description: {
-    color: theme.scheme.onSurfaceVariant,
   },
 }));
