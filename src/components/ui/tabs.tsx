@@ -14,8 +14,8 @@ import { Pressable } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { Icon, type IconProps } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
-import { useControllableState } from '@/hooks/use-controllable-state';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -64,8 +64,7 @@ type TabLabelProps = Omit<TextProps, 'variant' | 'size'>;
 type TabLayout = { x: number; width: number };
 
 type TabsContextValue = {
-  value: string | undefined;
-  onSelect: (value: string) => void;
+  selection: SelectionGroup | null;
   variant: TabVariant;
   scrollable: boolean;
   registerLayout: (value: string, layout: TabLayout) => void;
@@ -125,18 +124,24 @@ function Tabs({
   dividerStyle,
   children,
 }: TabsProps) {
-  const [value, setValue] = useControllableState({
+  // `required`: pressing the active tab keeps it active, so the change is never `null`.
+  const selection = useSelectionGroup({
+    selectionMode: 'single',
+    required: true,
     value: valueProp,
-    defaultValue: defaultValue ?? '',
-    onChange: onValueChange,
+    defaultValue,
+    onValueChange: (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   });
+  const activeValue = selection?.selected[0];
 
   // Track tab layouts for indicator animation
   const tabLayoutsRef = React.useRef<Map<string, TabLayout>>(new Map());
-  const valueRef = React.useRef(value);
+  const valueRef = React.useRef(activeValue);
   React.useEffect(() => {
-    valueRef.current = value;
-  }, [value]);
+    valueRef.current = activeValue;
+  }, [activeValue]);
   const indicatorX = useSharedValue(0);
   const indicatorWidth = useSharedValue(0);
   const indicatorReady = useSharedValue(0);
@@ -161,20 +166,20 @@ function Tabs({
 
   // Animate indicator when value changes (skip first mount — registerLayout handles it)
   React.useEffect(() => {
-    if (!value) return;
+    if (activeValue === undefined) return;
     if (indicatorReady.value === 0) return;
-    const layout = tabLayoutsRef.current.get(value);
+    const layout = tabLayoutsRef.current.get(activeValue);
     if (!layout) return;
 
     const { fastSpatial } = UnistylesRuntime.getTheme().motion.spring;
     const inset = variant === 'primary' ? PRIMARY_INDICATOR_INSET : 0;
     indicatorX.value = withSpring(layout.x + inset, fastSpatial);
     indicatorWidth.value = withSpring(layout.width - inset * 2, fastSpatial);
-  }, [value, variant, indicatorX, indicatorWidth, indicatorReady]);
+  }, [activeValue, variant, indicatorX, indicatorWidth, indicatorReady]);
 
   const contextValue = React.useMemo<TabsContextValue>(
-    () => ({ value, onSelect: setValue, variant, scrollable, registerLayout }),
-    [value, setValue, variant, scrollable, registerLayout],
+    () => ({ selection, variant, scrollable, registerLayout }),
+    [selection, variant, scrollable, registerLayout],
   );
 
   const indicatorHeight = variant === 'primary' ? PRIMARY_INDICATOR_HEIGHT : SECONDARY_INDICATOR_HEIGHT;
@@ -239,7 +244,8 @@ function Tab({ value: tabValue, accessibilityLabel, style, children }: TabProps)
   const ctx = useTabsContext();
   const variant = ctx?.variant ?? 'primary';
   const scrollable = ctx?.scrollable ?? false;
-  const active = ctx ? ctx.value === tabValue : false;
+  const item = useSelectionItem(ctx.selection, tabValue);
+  const active = item.selected ?? false;
 
   // Detect if children include an icon (for primary height determination)
   let hasIcon = false;
@@ -252,10 +258,10 @@ function Tab({ value: tabValue, accessibilityLabel, style, children }: TabProps)
   // useVariants after useContext
   styles.useVariants({ variant, scrollable });
 
-  const onSelect = ctx?.onSelect;
+  const onSelectedChange = item.onSelectedChange;
   const handlePress = React.useCallback(() => {
-    onSelect?.(tabValue);
-  }, [onSelect, tabValue]);
+    onSelectedChange?.(true);
+  }, [onSelectedChange]);
 
   // Register this tab's layout for indicator positioning
   const registerLayout = ctx?.registerLayout;

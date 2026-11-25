@@ -182,7 +182,7 @@ function Choice({ value, children }: { value: string; children: ReactNode }) {
 
 Here `useChoiceGroup` reads a context of the consumer's own, which holds what `useSelectionGroup` returned.
 
-[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar` and `NavigationRail` also put the group in their context, in `required` single mode. Their items read it directly, ignore the `Selection` ambient and only ever ask to be selected.
+[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, ignore the `Selection` ambient and only ever ask to be selected.
 
 ---
 

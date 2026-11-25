@@ -26,6 +26,7 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -87,8 +88,7 @@ type NavigationDrawerSectionLabelProps = Omit<TextProps, 'variant' | 'size'> & {
 // =============================================================================
 
 type NavigationDrawerContextValue = {
-  value: string | undefined;
-  onSelect: (value: string) => void;
+  selection: SelectionGroup | null;
 };
 const [NavigationDrawerProvider, useNavigationDrawerContext] =
   createComponentContext<NavigationDrawerContextValue>('NavigationDrawer');
@@ -142,7 +142,7 @@ function NavigationDrawer({
   onOpenChange,
   headline,
   value: valueProp,
-  defaultValue = '',
+  defaultValue,
   onValueChange,
   style,
   scrimStyle,
@@ -164,17 +164,19 @@ function NavigationDrawer({
     setOpen(false);
   }, [setOpen]);
 
-  // --- Value state ---
-  const [value, handleSelect] = useControllableState({
+  // --- Active item ---
+  // `required`: pressing the active item keeps it active, so the change is never `null`.
+  const selection = useSelectionGroup({
+    selectionMode: 'single',
+    required: true,
     value: valueProp,
-    defaultValue: defaultValue,
-    onChange: onValueChange,
+    defaultValue,
+    onValueChange: (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   });
 
-  const contextValue = React.useMemo<NavigationDrawerContextValue>(
-    () => ({ value, onSelect: handleSelect }),
-    [value, handleSelect],
-  );
+  const contextValue = React.useMemo<NavigationDrawerContextValue>(() => ({ selection }), [selection]);
 
   // --- Animation — progress-driven width expansion (same pattern as SideSheet) ---
   const progress = useSharedValue(0);
@@ -287,7 +289,8 @@ function NavigationDrawerItem({
   children,
 }: NavigationDrawerItemProps) {
   const ctx = useNavigationDrawerContext();
-  const active = ctx ? ctx.value === itemValue : false;
+  const item = useSelectionItem(ctx.selection, itemValue);
+  const active = item.selected ?? false;
 
   styles.useVariants({ active });
 
@@ -302,10 +305,10 @@ function NavigationDrawerItem({
     });
   }, [active, selectProgress]);
 
-  const onSelect = ctx?.onSelect;
+  const onSelectedChange = item.onSelectedChange;
   const handlePress = React.useCallback(() => {
-    onSelect?.(itemValue);
-  }, [onSelect, itemValue]);
+    onSelectedChange?.(true);
+  }, [onSelectedChange]);
 
   // Active indicator animation — scale from center
   const indicatorAnimatedStyle = useAnimatedStyle(() => ({
