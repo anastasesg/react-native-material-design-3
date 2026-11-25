@@ -20,8 +20,8 @@ import { Pressable } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { Icon, type IconProps } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
-import { useControllableState } from '@/hooks/use-controllable-state';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -64,8 +64,7 @@ type NavigationBarLabelProps = Omit<TextProps, 'variant' | 'size'>;
 // =============================================================================
 
 type NavigationBarContextValue = {
-  value: string | undefined;
-  onSelect: (value: string) => void;
+  selection: SelectionGroup | null;
   itemLayout: NavigationBarItemLayout;
 };
 const [NavigationBarProvider, useNavigationBarContext] =
@@ -113,15 +112,20 @@ function NavigationBar({
   style,
   children,
 }: NavigationBarProps) {
-  const [value, setValue] = useControllableState({
+  // `required`: pressing the active item keeps it active, so the change is never `null`.
+  const selection = useSelectionGroup({
+    selectionMode: 'single',
+    required: true,
     value: valueProp,
-    defaultValue: defaultValue ?? '',
-    onChange: onValueChange,
+    defaultValue,
+    onValueChange: (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   });
 
   const contextValue = React.useMemo<NavigationBarContextValue>(
-    () => ({ value, onSelect: setValue, itemLayout }),
-    [value, setValue, itemLayout],
+    () => ({ selection, itemLayout }),
+    [selection, itemLayout],
   );
 
   // useVariants after state/callback setup: controlled/uncontrolled logic and
@@ -152,7 +156,8 @@ function NavigationBarItem({
 }: NavigationBarItemProps) {
   const ctx = useNavigationBarContext();
   const itemLayout = ctx?.itemLayout ?? 'vertical';
-  const active = ctx ? ctx.value === itemValue : false;
+  const item = useSelectionItem(ctx.selection, itemValue);
+  const active = item.selected ?? false;
 
   // useVariants after useContext: itemLayout is derived from context.
   // Same pattern as RadioButton — context must be read first.
@@ -166,10 +171,10 @@ function NavigationBarItem({
     selectProgress.value = withSpring(active ? 1 : 0, active ? fastSpatial : fastEffects);
   }, [active, selectProgress]);
 
-  const onSelect = ctx?.onSelect;
+  const onSelectedChange = item.onSelectedChange;
   const handlePress = React.useCallback(() => {
-    onSelect?.(itemValue);
-  }, [onSelect, itemValue]);
+    onSelectedChange?.(true);
+  }, [onSelectedChange]);
 
   // Active indicator animation — scale from center
   const indicatorAnimatedStyle = useAnimatedStyle(() => ({

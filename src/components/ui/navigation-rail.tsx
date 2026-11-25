@@ -27,6 +27,7 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -90,8 +91,7 @@ type NavigationRailSectionLabelProps = Omit<TextProps, 'variant' | 'size'> & {
 // =============================================================================
 
 type NavigationRailContextValue = {
-  value: string | undefined;
-  onSelect: (value: string) => void;
+  selection: SelectionGroup | null;
   expandProgress: SharedValue<number>;
   expandedWidth: number;
 };
@@ -243,11 +243,16 @@ function NavigationRail({
     setOpen((prev) => !prev);
   }, [setOpen]);
 
-  // --- Controlled/uncontrolled value state ---
-  const [value, handleSelect] = useControllableState({
+  // --- Active item ---
+  // `required`: pressing the active item keeps it active, so the change is never `null`.
+  const selection = useSelectionGroup({
+    selectionMode: 'single',
+    required: true,
     value: valueProp,
-    defaultValue: defaultValue ?? '',
-    onChange: onValueChange,
+    defaultValue,
+    onValueChange: (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   });
 
   // --- Expand progress: 0 = collapsed, 1 = expanded ---
@@ -255,8 +260,8 @@ function NavigationRail({
 
   // Context for items
   const ctx = React.useMemo<NavigationRailContextValue>(
-    () => ({ value, onSelect: handleSelect, expandProgress, expandedWidth: clampedExpandedWidth }),
-    [value, handleSelect, expandProgress, clampedExpandedWidth],
+    () => ({ selection, expandProgress, expandedWidth: clampedExpandedWidth }),
+    [selection, expandProgress, clampedExpandedWidth],
   );
 
   // --- Width animation (driven by expandProgress) ---
@@ -285,12 +290,11 @@ function NavigationRail({
 
   const modalCtx = React.useMemo<NavigationRailContextValue>(
     () => ({
-      value,
-      onSelect: handleSelect,
+      selection,
       expandProgress: modalExpandProgress,
       expandedWidth: clampedExpandedWidth,
     }),
-    [value, handleSelect, modalExpandProgress, clampedExpandedWidth],
+    [selection, modalExpandProgress, clampedExpandedWidth],
   );
 
   const modalWidthStyle = useAnimatedStyle(() => ({
@@ -440,7 +444,8 @@ function NavigationRailItem({ value: itemValue, accessibilityLabel, style, child
   const ctx = useNavigationRailContext();
   const expandProgress = ctx?.expandProgress ?? ZERO_PROGRESS;
   const ew = ctx?.expandedWidth ?? EXPANDED_WIDTH_DEFAULT;
-  const active = ctx ? ctx.value === itemValue : false;
+  const item = useSelectionItem(ctx.selection, itemValue);
+  const active = item.selected ?? false;
 
   const selectProgress = useSharedValue(active ? 1 : 0);
 
@@ -452,10 +457,10 @@ function NavigationRailItem({ value: itemValue, accessibilityLabel, style, child
     });
   }, [active, selectProgress]);
 
-  const onSelect = ctx?.onSelect;
+  const onSelectedChange = item.onSelectedChange;
   const handlePress = React.useCallback(() => {
-    onSelect?.(itemValue);
-  }, [onSelect, itemValue]);
+    onSelectedChange?.(true);
+  }, [onSelectedChange]);
 
   // --- Shared derived values: indicator dimensions (computed once, shared by indicator + state layer) ---
   const indW = useDerivedValue(() =>
