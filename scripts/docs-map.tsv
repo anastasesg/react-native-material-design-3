@@ -24,3 +24,4 @@ docs/building-blocks/overlay.md	src/components/custom/overlay.tsx
 docs/components/date-picker.md	src/components/ui/date-picker.tsx
 docs/components/time-picker.md	src/components/ui/time-picker.tsx
 docs/components/toolbars.md	src/components/ui/toolbars.tsx
+docs/components/chips.md	src/components/ui/chips.tsx

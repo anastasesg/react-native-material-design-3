@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
-import { Chip, ChipLabel } from 'react-native-material-design/ui/chips';
+import { Chip, ChipGroup, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
 import { isIcon } from 'react-native-material-design/ui/icon';
 import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
 import { Slider } from 'react-native-material-design/ui/slider';
@@ -45,12 +45,23 @@ function SelectControl({
   onChange: (v: string) => void;
 }) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-      {field.options.map((option) => (
-        <Chip key={option} type="filter" selected={value === option} onSelectedChange={() => onChange(option)}>
-          <ChipLabel>{capitalize(option)}</ChipLabel>
-        </Chip>
-      ))}
+    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <ChipGroup
+        type="filter"
+        selectionMode="single"
+        required
+        value={value}
+        onValueChange={(next) => {
+          if (next !== null) onChange(next);
+        }}
+      >
+        {field.options.map((option) => (
+          <Chip key={option} value={option}>
+            <ChipIcon selectedName="check" />
+            <ChipLabel>{capitalize(option)}</ChipLabel>
+          </Chip>
+        ))}
+      </ChipGroup>
     </ScrollView>
   );
 }
@@ -305,11 +316,6 @@ const styles = StyleSheet.create((theme) => ({
   },
   fieldLabel: {
     color: theme.scheme.onSurfaceVariant,
-  },
-
-  // Select (chip row)
-  chipRow: {
-    gap: 8,
   },
 
   // Slider — the Slider component's handle (44dp) overflows its layout container

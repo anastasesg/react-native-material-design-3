@@ -300,7 +300,7 @@ Done manually because Reanimated's web runtime silently drops logical border-rad
 | IconButton  | Size/shape dependent   | —                                  | shapes: press morph (when a pressed shape is set)                      | `'fast'`      |
 | SplitButton | Per-segment corners    | Same rule as Button                | shapes and elevations, one Surface per segment                         | `'fast'`      |
 | Card        | `'medium'`             | —                                  | —                                                                      | `'fast'`      |
-| Chips       | `'small'`              | —                                  | shapes: press morph to `'xsmall'`                                      | `'fast'`      |
+| Chips       | `'small'`              | 1 elevated, 0 flat or disabled     | elevations (elevated only): hover 2, press 1, drag 4; no shape morph   | `'fast'`      |
 | ButtonGroup | Per-segment corners    | —                                  | shapes: press morph                                                    | `'fast'`      |
 
 The Surface speed column is the `speed` prop passed to Surface (or its default). The enclosing Pressable sets its own `speed`.

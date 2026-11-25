@@ -8,7 +8,7 @@ import {
   useThemeSettings,
 } from 'react-native-material-design';
 import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
-import { Chip, ChipLabel } from 'react-native-material-design/ui/chips';
+import { Chip, ChipGroup, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
 import {
   Dialog,
   DialogClose,
@@ -53,6 +53,19 @@ const SOURCE_COLORS = [
   { label: 'Indigo', hex: '#283593' },
 ] as const;
 
+const THEME_MODES: readonly ThemeMode[] = ['auto', 'light', 'dark'];
+const MOTION_SCHEMES: readonly MotionScheme[] = ['expressive', 'standard'];
+// A chip group keys its chips by string, and `ReducedMotionMode` is a string or a boolean.
+const REDUCED_MOTION_OPTIONS: readonly { key: string; mode: ReducedMotionMode; label: string }[] = [
+  { key: 'device', mode: 'device', label: 'Device' },
+  { key: 'on', mode: true, label: 'On' },
+  { key: 'off', mode: false, label: 'Off' },
+];
+
+function capitalize(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 // ---------------------------------------------------------------------------
 // Settings content (shared between Dialog and SideSheet)
 // ---------------------------------------------------------------------------
@@ -76,18 +89,23 @@ function SettingsContent() {
       <Text variant="label" size="large" style={styles.sectionLabel}>
         Theme
       </Text>
-      <View style={styles.chipRow}>
-        {(['auto', 'light', 'dark'] as const).map((mode: ThemeMode) => (
-          <Chip
-            key={mode}
-            type="filter"
-            selected={settings.themeMode === mode}
-            onPress={() => updateThemeSettings({ themeMode: mode })}
-          >
-            <ChipLabel>{mode.charAt(0).toUpperCase() + mode.slice(1)}</ChipLabel>
+      <ChipGroup
+        type="filter"
+        selectionMode="single"
+        required
+        value={settings.themeMode}
+        onValueChange={(next) => {
+          const themeMode = THEME_MODES.find((mode) => mode === next);
+          if (themeMode !== undefined) updateThemeSettings({ themeMode });
+        }}
+      >
+        {THEME_MODES.map((mode) => (
+          <Chip key={mode} value={mode}>
+            <ChipIcon selectedName="check" />
+            <ChipLabel>{capitalize(mode)}</ChipLabel>
           </Chip>
         ))}
-      </View>
+      </ChipGroup>
 
       <Divider />
 
@@ -128,18 +146,23 @@ function SettingsContent() {
       <Text variant="label" size="large" style={styles.sectionLabel}>
         Motion scheme
       </Text>
-      <View style={styles.chipRow}>
-        {(['expressive', 'standard'] as const).map((scheme: MotionScheme) => (
-          <Chip
-            key={scheme}
-            type="filter"
-            selected={settings.motionScheme === scheme}
-            onPress={() => updateThemeSettings({ motionScheme: scheme })}
-          >
-            <ChipLabel>{scheme.charAt(0).toUpperCase() + scheme.slice(1)}</ChipLabel>
+      <ChipGroup
+        type="filter"
+        selectionMode="single"
+        required
+        value={settings.motionScheme}
+        onValueChange={(next) => {
+          const motionScheme = MOTION_SCHEMES.find((scheme) => scheme === next);
+          if (motionScheme !== undefined) updateThemeSettings({ motionScheme });
+        }}
+      >
+        {MOTION_SCHEMES.map((scheme) => (
+          <Chip key={scheme} value={scheme}>
+            <ChipIcon selectedName="check" />
+            <ChipLabel>{capitalize(scheme)}</ChipLabel>
           </Chip>
         ))}
-      </View>
+      </ChipGroup>
 
       <Divider />
 
@@ -147,22 +170,23 @@ function SettingsContent() {
       <Text variant="label" size="large" style={styles.sectionLabel}>
         Reduced motion
       </Text>
-      <View style={styles.chipRow}>
-        {[
-          { value: 'device' as ReducedMotionMode, label: 'Device' },
-          { value: true as ReducedMotionMode, label: 'On' },
-          { value: false as ReducedMotionMode, label: 'Off' },
-        ].map((opt) => (
-          <Chip
-            key={String(opt.value)}
-            type="filter"
-            selected={settings.reducedMotion === opt.value}
-            onPress={() => updateThemeSettings({ reducedMotion: opt.value })}
-          >
+      <ChipGroup
+        type="filter"
+        selectionMode="single"
+        required
+        value={REDUCED_MOTION_OPTIONS.find((opt) => opt.mode === settings.reducedMotion)?.key}
+        onValueChange={(next) => {
+          const option = REDUCED_MOTION_OPTIONS.find((opt) => opt.key === next);
+          if (option !== undefined) updateThemeSettings({ reducedMotion: option.mode });
+        }}
+      >
+        {REDUCED_MOTION_OPTIONS.map((opt) => (
+          <Chip key={opt.key} value={opt.key}>
+            <ChipIcon selectedName="check" />
             <ChipLabel>{opt.label}</ChipLabel>
           </Chip>
         ))}
-      </View>
+      </ChipGroup>
     </ScrollView>
   );
 }
@@ -229,11 +253,6 @@ const styles = StyleSheet.create((theme) => ({
   },
   sectionLabel: {
     color: theme.scheme.onSurfaceVariant,
-  },
-  chipRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
   },
   swatchRow: {
     flexDirection: 'row',

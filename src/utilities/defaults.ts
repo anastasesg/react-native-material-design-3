@@ -2,6 +2,7 @@ import type { Insets, StyleProp, ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 
 import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/button';
+import type { ChipElevation, ChipType } from '@/components/ui/chips';
 import type { FABColorStyle, FABSize } from '@/components/ui/fab';
 import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
 import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
@@ -44,6 +45,11 @@ type ComponentDefaults = {
     style?: StyleProp<ViewStyle>;
     /** Touch target outside the layout box. A `hitSlop` prop on the button replaces it. */
     hitSlop?: Insets | number;
+  };
+  chip: {
+    type?: ChipType;
+    elevation?: ChipElevation;
+    disabled?: boolean;
   };
   /** Read by `FAB` only: `ExtendedFAB` is a different component. */
   fab: {
