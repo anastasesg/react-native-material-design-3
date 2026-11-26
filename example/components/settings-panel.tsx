@@ -7,7 +7,7 @@ import {
   updateThemeSettings,
   useThemeSettings,
 } from 'react-native-material-design';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Chip, ChipGroup, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
 import {
   Dialog,
@@ -18,7 +18,8 @@ import {
   DialogView,
 } from 'react-native-material-design/ui/dialog';
 import { Divider } from 'react-native-material-design/ui/divider';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   SideSheet,
   SideSheetClose,
@@ -213,7 +214,7 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
             <SideSheetHeadline>Settings</SideSheetHeadline>
             <SideSheetClose asChild>
               <IconButton accessibilityLabel="Close settings">
-                <IconButtonIcon name="close" />
+                <Icon name="close" />
               </IconButton>
             </SideSheetClose>
           </SideSheetHeader>
@@ -231,13 +232,13 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
         <DialogHeader>
           <DialogClose asChild>
             <IconButton accessibilityLabel="Close settings">
-              <IconButtonIcon name="close" />
+              <Icon name="close" />
             </IconButton>
           </DialogClose>
           <DialogHeadline>Settings</DialogHeadline>
           <DialogClose asChild>
             <Button>
-              <ButtonLabel>Done</ButtonLabel>
+              <Text>Done</Text>
             </Button>
           </DialogClose>
         </DialogHeader>

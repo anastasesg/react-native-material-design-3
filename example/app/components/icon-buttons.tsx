@@ -1,5 +1,6 @@
 import React from 'react';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -62,7 +63,7 @@ export default function IconButtonsScreen() {
           accessibilityLabel={v.iconName}
           tooltip={v.tooltip || undefined}
         >
-          <IconButtonIcon name={v.iconName} selectedName={v.selectedIconName || undefined} />
+          <Icon name={v.iconName} selectedName={v.selectedIconName || undefined} />
         </IconButton>
       )}
     />

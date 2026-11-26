@@ -28,16 +28,11 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
+import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
-import { applySeam, type Edges, EdgesAmbient } from '@/utilities/edges';
-import { SeamScopeReset } from '@/utilities/seam-scope';
-import {
-  SelectionAmbient,
-  type SelectionGroup,
-  type SelectionGroupInput,
-  useSelectionGroup,
-} from '@/utilities/selection';
+import { applySeam, type Edges } from '@/utilities/edges';
+import { type SelectionGroup, type SelectionGroupInput, useSelectionGroup } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -458,7 +453,7 @@ function placeMenu(
  * <Menu>
  *   <MenuTrigger asChild>
  *     <IconButton accessibilityLabel="More options">
- *       <IconButtonIcon name="more_vert" />
+ *       <Icon name="more_vert" />
  *     </IconButton>
  *   </MenuTrigger>
  *   <MenuView>
@@ -565,20 +560,16 @@ function MenuPopup({ layout, scrollable, style, children }: MenuPopupProps) {
   const viewCtx = useMemo<MenuViewContextValue>(() => ({ layout }), [layout]);
 
   const content = (
-    // The menu's content stands alone: it takes no seam, selection or slot from a group around the menu.
-    <EdgesAmbient reset value={{}}>
-      <SelectionAmbient reset value={{}}>
-        <SeamScopeReset>
-          <MenuViewProvider value={viewCtx}>
-            <MenuGroupScope axis="vertical" shared={SCOPE_SHARED}>
-              <MenuItemScope axis="vertical" shared={SCOPE_SHARED}>
-                {children}
-              </MenuItemScope>
-            </MenuGroupScope>
-          </MenuViewProvider>
-        </SeamScopeReset>
-      </SelectionAmbient>
-    </EdgesAmbient>
+    // The menu's content stands alone: it takes nothing from a group or a button around the menu.
+    <ContentReset>
+      <MenuViewProvider value={viewCtx}>
+        <MenuGroupScope axis="vertical" shared={SCOPE_SHARED}>
+          <MenuItemScope axis="vertical" shared={SCOPE_SHARED}>
+            {children}
+          </MenuItemScope>
+        </MenuGroupScope>
+      </MenuViewProvider>
+    </ContentReset>
   );
 
   return (

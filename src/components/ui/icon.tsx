@@ -1,6 +1,11 @@
 import { Text as RNText, type TextProps, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import type { Scheme } from '@/theme/scheme';
+import { useContent } from '@/utilities/content';
+import { firstDefined } from '@/utilities/create-ambient';
+import { useSelection } from '@/utilities/selection';
+
 const Icons = [
   '10k',
   '10mp',
@@ -3951,20 +3956,49 @@ const isIcon = (icon: string): icon is MaterialSymbol => Icons.includes(icon as 
 type IconVariant = 'outlined' | 'rounded' | 'sharp';
 
 type IconProps = {
+  /** The Material Symbol to draw. */
   name: MaterialSymbol;
+  /**
+   * Drawn in place of `name` while the `Selection` ambient says selected, as inside a selected toggle
+   * `Button`, `IconButton`, `FAB` or `ExtendedFAB`.
+   */
+  selectedName?: MaterialSymbol;
+  /**
+   * Size in dp. When omitted, a `Content` ambient above the icon supplies it first.
+   * @default 24
+   */
   size?: number;
+  /**
+   * A color value. When omitted, the color role of a `Content` ambient above the icon applies first.
+   * A `color` in `style` wins over both.
+   * @default theme.scheme.onBackground
+   */
   color?: string;
+  /** @default 'outlined' */
   variant?: IconVariant;
 } & TextProps;
 
+/**
+ * A Material Symbol. Inside a host such as `Button` it takes the host's size and color from the `Content`
+ * ambient, and its glyph is hidden from screen readers unless `aria-hidden={false}` is passed.
+ */
 function Icon(props: IconProps) {
-  const { name, size = 24, color, variant = 'outlined', style, ...textProps } = props;
+  const { name, selectedName, size: sizeProp, color, variant = 'outlined', style, ...textProps } = props;
+  const { icon, dimmed } = useContent();
+  const { selected } = useSelection();
+  const size = firstDefined(sizeProp, icon?.size, 24);
+  const glyph = selected && selectedName ? selectedName : name;
   styles.useVariants({ variant });
 
   return (
     <View style={styles.root(size)}>
-      <RNText {...textProps} style={[styles.text(size, color), style]}>
-        {isIcon(name) ? GlyphMap[name] : name}
+      <RNText
+        {...textProps}
+        // A host's label or its `accessibilityLabel` names the action, so the glyph name is not read as well.
+        aria-hidden={textProps['aria-hidden'] ?? (icon ? true : undefined)}
+        style={[styles.text(size, color, icon?.color, dimmed), style]}
+      >
+        {isIcon(glyph) ? GlyphMap[glyph] : glyph}
       </RNText>
     </View>
   );
@@ -3977,8 +4011,9 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   }),
-  text: (size: number, color: string | undefined) => ({
-    color: color || theme.scheme.onBackground,
+  text: (size: number, color: string | undefined, role: keyof Scheme | undefined, dimmed: boolean | undefined) => ({
+    color: color || theme.scheme[role ?? 'onBackground'],
+    ...(dimmed && { opacity: theme.state.disabledContent }),
     fontSize: size,
     lineHeight: size * 1.1,
     width: size,
@@ -3999,6 +4034,9 @@ const styles = StyleSheet.create((theme) => ({
     },
   }),
 }));
+
+// The dev checks of the hosts find a bare icon by this name.
+Icon.displayName = 'Icon';
 
 export type { IconProps, IconVariant, MaterialSymbol };
 export { GlyphMap, Icon, Icons, isIcon };

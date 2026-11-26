@@ -1,7 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Text } from 'react-native-material-design/ui/text';
 import {
   Tooltip,
   TooltipActions,
@@ -52,11 +54,11 @@ export default function TooltipsScreen() {
               <TooltipTrigger asChild>
                 {v.trigger === 'icon button' ? (
                   <IconButton variant="outlined" accessibilityLabel="Info" disabled={v.disabled}>
-                    <IconButtonIcon name="info" />
+                    <Icon name="info" />
                   </IconButton>
                 ) : (
                   <Button variant="outlined" disabled={v.disabled}>
-                    <ButtonLabel>Details</ButtonLabel>
+                    <Text>Details</Text>
                   </Button>
                 )}
               </TooltipTrigger>
@@ -70,11 +72,11 @@ export default function TooltipsScreen() {
                   <TooltipActions>
                     {v.actions === 'two' ? (
                       <Button onPress={() => config.set('open', false)}>
-                        <ButtonLabel>Dismiss</ButtonLabel>
+                        <Text>Dismiss</Text>
                       </Button>
                     ) : null}
                     <Button onPress={noop}>
-                      <ButtonLabel>Learn more</ButtonLabel>
+                      <Text>Learn more</Text>
                     </Button>
                   </TooltipActions>
                 ) : null}
@@ -83,7 +85,7 @@ export default function TooltipsScreen() {
 
             {/* A second tooltip, to see that opening one closes the other. It uses the `tooltip` shortcut. */}
             <IconButton variant="outlined" accessibilityLabel="Favorite" tooltip="Add to favorites">
-              <IconButtonIcon name="favorite" />
+              <Icon name="favorite" />
             </IconButton>
           </View>
         );

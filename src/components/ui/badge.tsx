@@ -10,6 +10,7 @@ import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Text } from '@/components/ui/text';
+import { ContentAmbient } from '@/utilities/content';
 
 // =============================================================================
 // Types
@@ -82,16 +83,19 @@ function Badge({ size = 'small', count, label, visible = true, children, style, 
     <View style={[styles.wrapper, style]}>
       {children}
       {/* <View style={[styles.badge, badgeStyle]} accessibilityLabel={accessibilityLabel} accessibilityRole="text"> */}
-      <Text
-        variant="label"
-        size="small"
-        style={[styles.badge, badgeStyle]}
-        numberOfLines={1}
-        accessibilityLabel={accessibilityLabel}
-        accessibilityRole="text"
-      >
-        {displayLabel}
-      </Text>
+      {/* The label keeps its own look inside a host such as `IconButton`. The wrapped content still takes the host's. */}
+      <ContentAmbient reset value={{}}>
+        <Text
+          variant="label"
+          size="small"
+          style={[styles.badge, badgeStyle]}
+          numberOfLines={1}
+          accessibilityLabel={accessibilityLabel}
+          accessibilityRole="text"
+        >
+          {displayLabel}
+        </Text>
+      </ContentAmbient>
       {/* </View> */}
     </View>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import {
   Dialog,
   DialogActions,
@@ -14,7 +14,9 @@ import {
   DialogTrigger,
   DialogView,
 } from 'react-native-material-design/ui/dialog';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
@@ -47,7 +49,7 @@ export default function DialogScreen() {
           <Dialog open={v.open} onOpenChange={(next) => config.set('open', next)}>
             <DialogTrigger asChild>
               <Button>
-                <ButtonLabel>Show dialog</ButtonLabel>
+                <Text>Show dialog</Text>
               </Button>
             </DialogTrigger>
 
@@ -56,13 +58,13 @@ export default function DialogScreen() {
                 <DialogHeader>
                   <DialogClose asChild>
                     <IconButton accessibilityLabel="Close dialog">
-                      <IconButtonIcon name="close" />
+                      <Icon name="close" />
                     </IconButton>
                   </DialogClose>
                   <DialogHeadline>{v.headline}</DialogHeadline>
                   <DialogClose asChild>
                     <Button>
-                      <ButtonLabel>Save</ButtonLabel>
+                      <Text>Save</Text>
                     </Button>
                   </DialogClose>
                 </DialogHeader>
@@ -82,12 +84,12 @@ export default function DialogScreen() {
                 <DialogActions>
                   <DialogClose asChild>
                     <Button>
-                      <ButtonLabel>Cancel</ButtonLabel>
+                      <Text>Cancel</Text>
                     </Button>
                   </DialogClose>
                   <DialogClose asChild>
                     <Button>
-                      <ButtonLabel>Confirm</ButtonLabel>
+                      <Text>Confirm</Text>
                     </Button>
                   </DialogClose>
                 </DialogActions>

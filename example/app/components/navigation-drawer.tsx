@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Divider } from 'react-native-material-design/ui/divider';
 import {
   NavigationDrawer,
@@ -117,7 +117,7 @@ function ModalDrawerDemo() {
   return (
     <View>
       <Button variant="filled" onPress={() => setOpen(true)}>
-        <ButtonLabel>Open Modal Drawer</ButtonLabel>
+        <Text>Open Modal Drawer</Text>
       </Button>
       <NavigationDrawer
         variant="modal"

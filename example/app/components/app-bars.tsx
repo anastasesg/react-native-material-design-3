@@ -10,7 +10,8 @@ import {
   AppbarTitle,
 } from 'react-native-material-design/ui/app-bar';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   Search,
   SearchBack,
@@ -76,7 +77,7 @@ export default function AppBarsScreen() {
         const leading = v.leadingIcon && (
           <AppbarLeading>
             <IconButton accessibilityLabel="Back" tooltip="Back">
-              <IconButtonIcon name="arrow_back" />
+              <Icon name="arrow_back" />
             </IconButton>
           </AppbarLeading>
         );
@@ -85,7 +86,7 @@ export default function AppBarsScreen() {
           <AppbarActions>
             {TRAILING_ACTIONS.slice(0, v.trailingCount).map(({ icon, label }) => (
               <IconButton key={icon} accessibilityLabel={label}>
-                <IconButtonIcon name={icon} />
+                <Icon name={icon} />
               </IconButton>
             ))}
           </AppbarActions>
@@ -111,7 +112,7 @@ export default function AppBarsScreen() {
                         <SearchLeadingIcon name="search" />
                         <SearchInput placeholder="Search" />
                         <IconButton accessibilityLabel="Voice search">
-                          <IconButtonIcon name="mic" />
+                          <Icon name="mic" />
                         </IconButton>
                       </SearchBar>
                       <SearchView>
@@ -119,7 +120,7 @@ export default function AppBarsScreen() {
                           <SearchBack />
                           <SearchInput placeholder="Search" />
                           <IconButton accessibilityLabel="Voice search">
-                            <IconButtonIcon name="mic" />
+                            <Icon name="mic" />
                           </IconButton>
                         </SearchHeader>
                         <SearchContent>

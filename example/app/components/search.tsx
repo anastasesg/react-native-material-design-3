@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   Search,
   SearchBack,
@@ -55,7 +56,7 @@ export default function SearchScreen() {
               <SearchInput placeholder="Search" value={query} />
               {v.trailingAction && (
                 <IconButton accessibilityLabel="Voice search">
-                  <IconButtonIcon name="mic" />
+                  <Icon name="mic" />
                 </IconButton>
               )}
             </SearchBar>
@@ -65,7 +66,7 @@ export default function SearchScreen() {
                 <SearchInput placeholder="Search" value={query} onChangeText={setQuery} autoFocus={v.autoFocus} />
                 {v.trailingAction && (
                   <IconButton accessibilityLabel="Voice search">
-                    <IconButtonIcon name="mic" />
+                    <Icon name="mic" />
                   </IconButton>
                 )}
               </SearchHeader>

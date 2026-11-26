@@ -12,36 +12,37 @@ M3 Spec: [Overview](https://m3.material.io/components/buttons/overview) · [Spec
 
 ## Composition Pattern
 
-Button uses a **compound component** pattern. Instead of passing content via props, consumers assemble sub-components as children:
+Button uses a **compound component** pattern. Instead of passing content via props, consumers place a bare `Icon` and `Text` inside it as children:
 
 ```tsx
-import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 
 <Button variant="filled" size="medium" onPress={handleSave}>
-  <ButtonIcon name="save" />
-  <ButtonLabel>Save</ButtonLabel>
+  <Icon name="save" />
+  <Text>Save</Text>
 </Button>;
 ```
 
-State flows from `Button` to sub-components via React Context (`createComponentContext`, see [context-and-hooks](../building-blocks/context-and-hooks.md)). Sub-components call `useButton()` to read parent state — no prop injection or `cloneElement`. `Button`, `ButtonIcon` and `ButtonLabel` are each wrapped in `React.memo`.
+`Button` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` and `Text` take their size, color and typography from it, with no prop injection or `cloneElement`. It has no sub-components, context or hook of its own. `Button` and its inner `ButtonBody` are wrapped in `React.memo`.
 
-### Sub-components
+### What the content takes
 
-| Component     | Purpose                                          |
-| ------------- | ------------------------------------------------ |
-| `Button`      | Root — manages state, renders Pressable + layers |
-| `ButtonIcon`  | Icon — auto-sizes based on parent `size`         |
-| `ButtonLabel` | Text label — auto-selects typography variant     |
+| Part   | From the button                                                                                              |
+| ------ | ------------------------------------------------------------------------------------------------------------ |
+| `Icon` | The size for the button's `size`, the content color, the disabled opacity. It is hidden from screen readers  |
+| `Text` | The `variant` and `size` for the button's `size`, the content color, the disabled opacity, a one-line limit  |
 
-Sub-components **must** be used inside a `Button`. Using them outside throws:
+A prop on the `Icon` or `Text` wins over the button, and a `style` applies last. A `variant` or `size` on the `Text` therefore leaves the M3 type scale for that button size.
 
-```
-<Button> sub-component used outside of <Button>.
-```
+### Selection in the content
+
+The button resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
 
 ### Ordering
 
-`ButtonIcon` must appear **before** `ButtonLabel` in JSX order (icon-leading per M3 spec). The container uses `flexDirection: 'row'`, so this produces icon-left in LTR and icon-right in RTL automatically. A dev warning fires if the icon comes after the label.
+The `Icon` must appear **before** the `Text` in JSX order (icon-leading per M3 spec). The container uses `flexDirection: 'row'`, so this produces icon-left in LTR and icon-right in RTL automatically. A dev warning fires if the icon comes after the label.
 
 ---
 
@@ -71,19 +72,6 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 `variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#selection) ambient. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by an `Edges` ambient when the button sits beside a sibling.
 
 `ButtonProps` extends `Omit<PressableProps, 'disabled' | 'style'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `Button` sets `speed="fast"` before spreading, so a consumer `speed` overrides it. The `elevation` default is level 1 for `elevated` and 0 otherwise, and a disabled `elevated` button defaults to 0.
-
-### ButtonIconProps
-
-Extends `IconProps` from the `Icon` component.
-
-| Prop           | Type             | Description                                             |
-| -------------- | ---------------- | ------------------------------------------------------- |
-| `name`         | `MaterialSymbol` | Icon name (from Material Symbols)                       |
-| `selectedName` | `MaterialSymbol` | Alternate icon name used when parent toggle is selected |
-
-### ButtonLabelProps
-
-Extends `TextProps` with an optional `numberOfLines` prop (default: `1`). Typography `variant` and `size` default to values derived from the parent Button's `size`. A `variant` or `size` passed to `ButtonLabel` overrides them, which leaves the M3 type scale for that button size.
 
 ---
 
@@ -150,14 +138,14 @@ Powered by `useControllableState`, toggle supports both patterns:
 ```tsx
 // Uncontrolled — manages its own state
 <Button toggle defaultSelected={false}>
-  <ButtonIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ButtonLabel>Save</ButtonLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Save</Text>
 </Button>
 
 // Controlled — parent manages state
 <Button toggle selected={isSaved} onSelectedChange={setIsSaved}>
-  <ButtonIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ButtonLabel>Save</ButtonLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Save</Text>
 </Button>
 ```
 
@@ -191,11 +179,11 @@ Pressable                       ← gesture handling, interaction progress conte
   └─ Surface                    ← animated corner radii (shape morphing), elevation shadow, focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
       └─ EdgesAmbient (reset)    ← clears the seam so it never reaches the content
-          └─ SelectionAmbient (reset) ← clears the selection for the same reason
+          └─ SelectionAmbient (reset) ← the button's own selection state, for the content
               └─ SeamScopeReset  ← a nested button never registers as a sibling
-                  └─ ButtonProvider  ← Button context (size, shape, variant, selection, disabled)
-                      ├─ ButtonIcon  ← auto-sized icon
-                      └─ ButtonLabel ← auto-typed text label
+                  └─ ContentAmbient (reset) ← icon size, text style, content color, dimmed
+                      ├─ Icon    ← Material Symbol icon
+                      └─ Text    ← label
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
@@ -267,7 +255,7 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 
 ## Ambients
 
-`Button` reads three [ambients](../building-blocks/ambients.md). With none above it, a button behaves exactly as described elsewhere in this document.
+`Button` reads three [ambients](../building-blocks/ambients.md): `Defaults`, `Edges` and `Selection`. With none above it, a button behaves exactly as described elsewhere in this document.
 
 ### Defaults
 
@@ -282,7 +270,7 @@ import { Defaults } from 'react-native-material-design/utilities/defaults';
 </Defaults>;
 ```
 
-The DEV warnings and the context passed to `ButtonIcon` and `ButtonLabel` use the resolved values.
+The DEV warnings and the `Content` the button publishes use the resolved values.
 
 ### Edges
 
@@ -302,7 +290,7 @@ The button's content is wrapped in a scope reset, so a `Button` or `IconButton` 
 
 ### Reset for children
 
-`Button` wraps its children in `<EdgesAmbient reset value={{}}>` and `<SelectionAmbient reset value={{}}>`, so a seam or a selection applies to the button's own container and never to a button or icon button nested inside it. It does not reset `Defaults`.
+`Button` wraps its children in `<EdgesAmbient reset value={{}}>`, so a seam applies to the button's own container and never to a button or icon button nested inside it. `Selection` and `Content` are reset to the button's own values, so nothing from above the button reaches its content. A toggle nested inside a toggle button would take the outer state with no change handler and could not change it. Pressables are not nested, so this is not guarded. `Button` does not reset `Defaults`.
 
 ---
 
@@ -328,7 +316,7 @@ When `disabled={true}`:
 
 - Variant-applied `backgroundColor` and `borderColor` are cleared, except that a disabled unselected `filled` or `elevated` toggle keeps its `surfaceContainer` or `surfaceContainerLow` background, and a disabled `outlined` button keeps an `outlineVariant` border
 - `StateLayer` renders a disabled container overlay at 10% opacity (`BUTTON_DISABLED_CONTAINER_OPACITY = 0.1`), which differs from the system default of 12%
-- Label and icon colors change to `onSurface` at `theme.state.disabledContent` opacity. A disabled unselected `filled` toggle keeps `onSurfaceVariant` at that opacity
+- Label and icon colors change to `onSurface` at `theme.state.disabledContent` opacity, in every variant and selection
 - The default elevation drops to 0 and the hover and press elevation changes are removed. An explicit `elevation` prop is kept
 - Press events are suppressed
 
@@ -344,7 +332,7 @@ Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant`
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.checked` — set on **native** platforms (iOS/Android) when toggle is active. VoiceOver announces "checked/not checked" and TalkBack announces toggle state reliably for `checked`. Not used on web.
 - `aria-pressed` — set on **web** for toggle buttons. This is the correct ARIA semantic for toggles (`aria-selected` would be wrong for a button role). React Native Web maps `accessibilityState.selected` to `aria-selected`, so we bypass that and set `aria-pressed` explicitly.
-- `ButtonIcon` is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon name as a separate element alongside the label text.
+- An `Icon` inside the button is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon name as a separate element alongside the label text. Pass `aria-hidden={false}` to expose it.
 
 ### Touch Targets
 
@@ -369,10 +357,12 @@ All of this lives in `Pressable` and `Surface`; `Button` adds nothing of its own
 In `__DEV__` mode, warnings fire for:
 
 - Icon-only buttons without `accessibilityLabel`
-- More than one `ButtonIcon` in the same button
-- `ButtonIcon` placed after `ButtonLabel` (should be leading)
+- More than one `Icon` in the same button
+- An `Icon` placed after the `Text` (should be leading)
 - Using `toggle` with `text` variant (not supported per M3 spec)
 - Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
+
+The child checks look at the direct children only, and find them by the `displayName` `Icon` or `Text`.
 
 ---
 
@@ -380,48 +370,39 @@ In `__DEV__` mode, warnings fire for:
 
 ### Unistyles Variants
 
-The stylesheet uses unistyles variants for conditional styling. `Button` and `ButtonIcon` call `useVariants` with the full set of axes, and `ButtonLabel` calls it without `size` (it only reads `label`, which has no size axis; typography comes from the size lookup tables):
+The stylesheet uses unistyles variants for conditional styling. `Button` calls `useVariants` once, with all four axes:
 
 ```tsx
-// Button, ButtonIcon
 styles.useVariants({ size, variant, selection, disabled });
-
-// ButtonLabel
-styles.useVariants({ variant, selection, disabled });
 ```
 
-This activates the matching variant styles from the `container` and `label` style definitions. Compound variants handle cross-variant combinations (e.g., outlined border width scaling with size, toggle selection colors).
+This activates the matching variant styles of the `container` style. Compound variants handle cross-variant combinations (e.g., outlined border width scaling with size, toggle selection colors).
 
-### Shared `label` Style
+### Content color
 
-The `styles.label` object is shared between `ButtonIcon` and `ButtonLabel`. It contains only `color` and `opacity` variants (no typography properties), so it applies correctly to both `Icon` (which accepts `TextStyle` color) and `Text`. The M3 spec calls the text+icon content the "label layer", hence the name.
+The content has no stylesheet in `Button`. The button passes a theme color role through `Content`: the state layer color of the variant and selection, or `onSurface` when disabled. `Icon` and `Text` resolve the role in their own stylesheets, so a theme change reaches them. Typography and icon size come from the size lookup tables.
 
 ### Style Override Points
 
-| Prop                                    | Target                                      |
-| --------------------------------------- | ------------------------------------------- |
-| `style`                                 | Root `Pressable` wrapper                    |
-| `containerStyle`                        | Inner `Surface` (the visible button)        |
-| `style` on `ButtonIcon` / `ButtonLabel` | Individual sub-component                    |
+| Prop                        | Target                               |
+| --------------------------- | ------------------------------------ |
+| `style`                     | Root `Pressable` wrapper             |
+| `containerStyle`            | Inner `Surface` (the visible button) |
+| `style` on `Icon` or `Text` | That icon or label, applied last     |
 
 ---
 
 ## Exports
 
 ```tsx
-// Components
-export { Button, ButtonIcon, ButtonLabel };
-
-// Context hook — allows custom sub-components to read parent Button state.
-// Returns { size, shape, variant, selection, disabled } and throws outside a Button.
-export { useButton };
+// Component
+export { Button };
 
 // Types
-export type { ButtonProps, ButtonIconProps, ButtonLabelProps, ButtonSize, ButtonShape, ButtonVariant };
+export type { ButtonProps, ButtonSize, ButtonShape, ButtonVariant };
 
 // ButtonSelection is also exported — it's the derived tri-state ('none' | 'selected' | 'unselected')
-// computed internally from toggle + selected. Consumers don't set it directly; it's available
-// for extension components reading useButton() that need to branch on selection state.
+// computed internally from toggle + selected. Consumers don't set it directly.
 export type { ButtonSelection };
 ```
 
@@ -429,22 +410,22 @@ export type { ButtonSelection };
 
 ## Usage Examples
 
-All examples assume `import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';`.
+All examples assume `Button` from `react-native-material-design/ui/button`, `Icon` from `react-native-material-design/ui/icon` and `Text` from `react-native-material-design/ui/text`.
 
 ### Basic Variants
 
 ```tsx
 <Button variant="filled" onPress={handleSave}>
-  <ButtonIcon name="save" />
-  <ButtonLabel>Save</ButtonLabel>
+  <Icon name="save" />
+  <Text>Save</Text>
 </Button>
 
 <Button variant="outlined">
-  <ButtonLabel>Cancel</ButtonLabel>
+  <Text>Cancel</Text>
 </Button>
 
 <Button variant="text">
-  <ButtonLabel>Learn more</ButtonLabel>
+  <Text>Learn more</Text>
 </Button>
 ```
 
@@ -452,7 +433,7 @@ All examples assume `import { Button, ButtonIcon, ButtonLabel } from 'react-nati
 
 ```tsx
 <Button variant="tonal" accessibilityLabel="Add to favorites">
-  <ButtonIcon name="favorite" />
+  <Icon name="favorite" />
 </Button>
 ```
 
@@ -460,8 +441,8 @@ All examples assume `import { Button, ButtonIcon, ButtonLabel } from 'react-nati
 
 ```tsx
 <Button toggle defaultSelected={false} variant="outlined">
-  <ButtonIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ButtonLabel>Save</ButtonLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Save</Text>
 </Button>
 ```
 
@@ -469,8 +450,8 @@ All examples assume `import { Button, ButtonIcon, ButtonLabel } from 'react-nati
 
 ```tsx
 <Button size="xlarge" shape="square" variant="tonal">
-  <ButtonIcon name="play_arrow" />
-  <ButtonLabel>Play</ButtonLabel>
+  <Icon name="play_arrow" />
+  <Text>Play</Text>
 </Button>
 ```
 
@@ -478,7 +459,7 @@ All examples assume `import { Button, ButtonIcon, ButtonLabel } from 'react-nati
 
 ```tsx
 <Button restShape="medium" interactionShapes={{}}>
-  <ButtonLabel>Flat corners</ButtonLabel>
+  <Text>Flat corners</Text>
 </Button>
 ```
 
@@ -490,8 +471,8 @@ import { useSharedValue } from 'react-native-reanimated';
 const elevation = useSharedValue(1);
 
 <Button variant="elevated" elevation={elevation}>
-  <ButtonLabel>Hoverable</ButtonLabel>
+  <Text>Hoverable</Text>
 </Button>;
 ```
 
-<!-- docs-sync: 036c99ed7e09 -->
+<!-- docs-sync: aa75c0a654fb -->

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
+import { FAB } from 'react-native-material-design/ui/fab';
+import { Icon } from 'react-native-material-design/ui/icon';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
@@ -67,7 +68,7 @@ export default function FABsScreen() {
         tooltip={v.tooltip || undefined}
         accessibilityLabel={v.tooltip || v.iconName}
       >
-        <FABIcon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
+        <Icon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
       </FAB>
     </View>
   );

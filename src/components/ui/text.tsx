@@ -6,20 +6,50 @@
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import type { Scheme } from '@/theme/scheme';
+import { useContent } from '@/utilities/content';
+import { firstDefined } from '@/utilities/create-ambient';
+
 type TextVariant = 'label' | 'body' | 'title' | 'headline' | 'display';
 type TextSize = 'small' | 'medium' | 'large';
 
 type TextProps = RNTextProps & {
+  /**
+   * Type scale role. When omitted, a `Content` ambient above the text supplies it first.
+   * @default 'body'
+   */
   variant?: TextVariant;
+  /**
+   * Type scale size. When omitted, a `Content` ambient above the text supplies it first.
+   * @default 'medium'
+   */
   size?: TextSize;
 };
 
-function Text({ style, variant = 'body', size = 'medium', ...props }: TextProps) {
+/**
+ * Text in the M3 type scale. Inside a host such as `Button` it takes the host's color, typography, line limit
+ * and layout from the `Content` ambient. A prop wins over the ambient, and a `style` applies last.
+ */
+function Text({ style, variant: variantProp, size: sizeProp, numberOfLines, ...props }: TextProps) {
+  const { text, dimmed } = useContent();
+  const variant = firstDefined(variantProp, text?.variant, 'body');
+  const size = firstDefined(sizeProp, text?.size, 'medium');
   styles.useVariants({ variant, size });
-  return <RNText style={[styles.label, style]} {...props} />;
+  return (
+    <RNText
+      numberOfLines={numberOfLines ?? text?.numberOfLines}
+      style={[styles.label, styles.content(text?.color, dimmed), text?.style, style]}
+      {...props}
+    />
+  );
 }
 
 const styles = StyleSheet.create((theme) => ({
+  // What a `Content` ambient changes. Empty outside a host.
+  content: (role: keyof Scheme | undefined, dimmed: boolean | undefined) => ({
+    ...(role && { color: theme.scheme[role] }),
+    ...(dimmed && { opacity: theme.state.disabledContent }),
+  }),
   label: {
     color: theme.scheme.onSurface,
 

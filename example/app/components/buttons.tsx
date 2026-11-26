@@ -1,6 +1,8 @@
 import React from 'react';
 import type { ElevationLevel } from 'react-native-material-design';
-import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -95,10 +97,8 @@ export default function ButtonsScreen() {
             interactionShapes={interactionShapes}
             accessibilityLabel={iconOnly ? v.iconName : undefined}
           >
-            {showIcon && (
-              <ButtonIcon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
-            )}
-            {!iconOnly && <ButtonLabel>{v.label}</ButtonLabel>}
+            {showIcon && <Icon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />}
+            {!iconOnly && <Text>{v.label}</Text>}
           </Button>
         );
       }}

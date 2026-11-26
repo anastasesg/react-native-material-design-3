@@ -190,8 +190,8 @@ function connectedEdgesByPosition(size: ButtonGroupSize, shape: ButtonGroupShape
  * @example
  * ```tsx
  * <ButtonGroup variant="connected" selectionMode="single" value={view} onValueChange={setView}>
- *   <Button value="day" variant="outlined"><ButtonLabel>Day</ButtonLabel></Button>
- *   <Button value="week" variant="outlined"><ButtonLabel>Week</ButtonLabel></Button>
+ *   <Button value="day" variant="outlined"><Text>Day</Text></Button>
+ *   <Button value="week" variant="outlined"><Text>Week</Text></Button>
  * </ButtonGroup>
  * ```
  */

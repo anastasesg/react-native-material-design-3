@@ -30,6 +30,11 @@
       "types": "./lib/typescript/src/navigation/expo/*.d.ts",
       "default": "./lib/module/navigation/expo/*.js"
     },
+    "./utilities/content": {
+      "source": "./src/utilities/content.ts",
+      "types": "./lib/typescript/src/utilities/content.d.ts",
+      "default": "./lib/module/utilities/content.js"
+    },
     "./utilities/create-ambient": {
       "source": "./src/utilities/create-ambient.ts",
       "types": "./lib/typescript/src/utilities/create-ambient.d.ts",

@@ -1,7 +1,8 @@
 import { View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Divider } from 'react-native-material-design/ui/divider';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   SideSheet,
   SideSheetActions,
@@ -49,7 +50,7 @@ export default function SideSheetsScreen() {
           renderPreview={() => (
             <SideSheetTrigger asChild>
               <Button>
-                <ButtonLabel>Show side sheet</ButtonLabel>
+                <Text>Show side sheet</Text>
               </Button>
             </SideSheetTrigger>
           )}
@@ -65,7 +66,7 @@ export default function SideSheetsScreen() {
             {v.closeButton ? (
               <SideSheetClose asChild>
                 <IconButton accessibilityLabel="Close side sheet">
-                  <IconButtonIcon name="close" />
+                  <Icon name="close" />
                 </IconButton>
               </SideSheetClose>
             ) : null}
@@ -85,12 +86,12 @@ export default function SideSheetsScreen() {
             <SideSheetActions showDivider={v.actionDivider}>
               <SideSheetClose asChild>
                 <Button variant="text" size="small">
-                  <ButtonLabel>Cancel</ButtonLabel>
+                  <Text>Cancel</Text>
                 </Button>
               </SideSheetClose>
               <SideSheetClose asChild>
                 <Button variant="filled" size="small">
-                  <ButtonLabel>Save</ButtonLabel>
+                  <Text>Save</Text>
                 </Button>
               </SideSheetClose>
             </SideSheetActions>

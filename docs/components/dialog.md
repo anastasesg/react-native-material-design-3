@@ -15,7 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/dialogs/overview) · [Spec
 `Dialog` is state only. A `DialogTrigger` and a `DialogView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens. The dialog's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import {
   Dialog,
   DialogActions,
@@ -27,11 +27,12 @@ import {
   DialogTrigger,
   DialogView,
 } from 'react-native-material-design/ui/dialog';
+import { Text } from 'react-native-material-design/ui/text';
 
 <Dialog>
   <DialogTrigger asChild>
     <Button>
-      <ButtonLabel>Show</ButtonLabel>
+      <Text>Show</Text>
     </Button>
   </DialogTrigger>
   <DialogView>
@@ -43,11 +44,11 @@ import {
     <DialogActions>
       <DialogClose asChild>
         <Button>
-          <ButtonLabel>Cancel</ButtonLabel>
+          <Text>Cancel</Text>
         </Button>
       </DialogClose>
       <Button onPress={discard}>
-        <ButtonLabel>Discard</ButtonLabel>
+        <Text>Discard</Text>
       </Button>
     </DialogActions>
   </DialogView>
@@ -64,12 +65,12 @@ A full-screen dialog has a header slot:
     <DialogHeader>
       <DialogClose asChild>
         <IconButton accessibilityLabel="Close">
-          <IconButtonIcon name="close" />
+          <Icon name="close" />
         </IconButton>
       </DialogClose>
       <DialogHeadline>New event</DialogHeadline>
       <Button onPress={save}>
-        <ButtonLabel>Save</ButtonLabel>
+        <Text>Save</Text>
       </Button>
     </DialogHeader>
     <DialogContent>{/* form fields */}</DialogContent>
@@ -153,7 +154,7 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DialogActions` sets `Defaults` for `button` to the text variant. `DialogHeader` does the same and also sets `iconButton` to standard, so the buttons a consumer places in either row look as the spec draws them. The defaults sit on those two rows only, so a button inside `DialogContent` keeps its own look, and a prop on a button still wins.
 
-`DialogView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection` and the seam scope around the container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
+`DialogView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope around the container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
 
 ---
 
@@ -190,4 +191,4 @@ In `__DEV__` mode, warnings fire for:
 - A scrim press closes a basic dialog, though the spec says a basic dialog needs an operation to close.
 - The full-screen container is as high as the window (`rt.screen.height`, set by `OverlayCard`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
 
-<!-- docs-sync: d038561815d0 -->
+<!-- docs-sync: ef1b241dd2ea -->

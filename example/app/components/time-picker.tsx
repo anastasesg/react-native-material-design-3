@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Text } from 'react-native-material-design/ui/text';
 import {
   TimePicker,
@@ -76,7 +76,7 @@ export default function TimePickerScreen() {
             >
               <TimePickerTrigger asChild>
                 <Button>
-                  <ButtonLabel>Pick a time</ButtonLabel>
+                  <Text>Pick a time</Text>
                 </Button>
               </TimePickerTrigger>
               <TimePickerView
@@ -104,12 +104,12 @@ export default function TimePickerScreen() {
                   <TimePickerModeToggle inputLabel={v.inputLabel} dialLabel={v.dialLabel} />
                   <TimePickerClose asChild>
                     <Button>
-                      <ButtonLabel>Cancel</ButtonLabel>
+                      <Text>Cancel</Text>
                     </Button>
                   </TimePickerClose>
                   <TimePickerConfirm asChild>
                     <Button>
-                      <ButtonLabel>OK</ButtonLabel>
+                      <Text>OK</Text>
                     </Button>
                   </TimePickerConfirm>
                 </TimePickerActions>

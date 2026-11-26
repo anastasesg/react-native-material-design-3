@@ -13,13 +13,14 @@ import { LabelTooltip } from '@/components/custom/label-tooltip';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
-import { Text, type TextProps } from '@/components/ui/text';
+import type { IconProps } from '@/components/ui/icon';
+import type { TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard, warnUnexpectedChild } from '@/utilities/children';
-import { createComponentContext } from '@/utilities/create-component-context';
+import { ContentAmbient } from '@/utilities/content';
+import { SelectionAmbient } from '@/utilities/selection';
 
 // =============================================================================
 // Types & Constants
@@ -84,7 +85,7 @@ const EFAB_LABEL_SIZE: Record<ExtendedFABSize, 'medium' | 'large'> = {
 };
 
 /**
- * State layer color per color style.
+ * State layer color per color style. An enabled Extended FAB's icon and label take the same color.
  * M3 spec: "make sure the state layer color is the same as the icon color."
  * Each maps to the corresponding `on*` scheme role.
  *
@@ -137,24 +138,10 @@ function getEFABPressedShapeToken(size: ExtendedFABSize): ShapeToken {
 // Props
 // =============================================================================
 
-/** Internal context shared from `ExtendedFAB` to sub-components via React Context. */
-type ExtendedFABCtx = {
-  size: ExtendedFABSize;
-  colorStyle: ExtendedFABColorStyle;
-  disabled: boolean;
-  selected: boolean;
-};
-
-/**
- * Context provider and consumer hook for ExtendedFAB sub-components.
- * `useExtendedFAB()` throws if called outside an `<ExtendedFAB>` tree.
- */
-const [ExtendedFABProvider, useExtendedFAB] = createComponentContext<ExtendedFABCtx>('ExtendedFAB');
-
 /**
  * ExtendedFAB props.
  *
- * Unlike icon-only `FAB`, Extended FABs always have visible text via `ExtendedFABLabel`,
+ * Unlike icon-only `FAB`, Extended FABs always have visible text, a `Text` child,
  * so `accessibilityLabel` is not strictly required — the label text provides the accessible name
  * via RN's child text aggregation. `accessibilityLabel` can be provided to override the default
  * accessible name (e.g., when the visible label is abbreviated: if the button says "Create",
@@ -239,27 +226,6 @@ type ExtendedFABProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> 
   containerStyle?: StyleProp<ViewStyle>;
 };
 
-/**
- * Props for `ExtendedFABIcon`. Extends `IconProps` with toggle-aware icon swapping.
- *
- * Size and color are derived from the parent `ExtendedFAB` context — do not set them manually.
- */
-type ExtendedFABIconProps = IconProps & {
-  /**
-   * Alternate icon name shown when the parent toggle FAB is in the 'selected' state.
-   * When omitted, the same `name` icon is used regardless of toggle state.
-   */
-  selectedName?: MaterialSymbol;
-};
-
-/**
- * Props for `ExtendedFABLabel`. Extends `TextProps`.
- *
- * Typography variant (`title`) and size are derived from the parent `ExtendedFAB` context —
- * consumer-supplied `variant` and `size` are ignored.
- */
-type ExtendedFABLabelProps = TextProps;
-
 // =============================================================================
 // ExtendedFAB
 // =============================================================================
@@ -267,9 +233,12 @@ type ExtendedFABLabelProps = TextProps;
 /**
  * M3 Extended Floating Action Button — labeled primary screen action.
  *
- * Composable: assemble sub-components (`ExtendedFABIcon`, `ExtendedFABLabel`) as children
- * rather than passing content via props. State (size, colorStyle, disabled, selected)
- * flows to sub-components via context — no prop injection or `cloneElement`.
+ * Composable: place a bare `Icon` and `Text` inside as children rather than passing
+ * content via props. They take their size, color and typography from the `Content`
+ * ambient the FAB publishes — no prop injection or `cloneElement`.
+ *
+ * Place the `Icon` **before** the `Text`. The container uses `flexDirection: 'row'`, so
+ * this order puts the icon on the left in LTR and on the right in RTL, as M3 asks.
  *
  * ## Layer stack
  *
@@ -277,9 +246,9 @@ type ExtendedFABLabelProps = TextProps;
  * Pressable                         ← RNGH gesture tracking, interaction progress context
  *   └─ Surface                ← animated borderRadius + elevation shadow + focus ring
  *           ├─ StateLayer           ← press/hover/focus tint overlay + disabled container overlay
- *           └─ ExtendedFABProvider  ← React Context (size, colorStyle, disabled, selected)
- *               ├─ ExtendedFABIcon  ← auto-sized Material Symbol icon
- *               └─ ExtendedFABLabel ← auto-typed Text label
+ *           └─ ContentAmbient       ← icon size, text style, content color, dimmed
+ *               ├─ Icon             ← Material Symbol icon
+ *               └─ Text             ← label
  * ```
  *
  * All interaction animations (shape morph, state layer opacity, elevation lift)
@@ -293,6 +262,9 @@ type ExtendedFABLabelProps = TextProps;
  * via {@link useControllableState}. In toggle mode, `selectedTooltip` and
  * `selectedAccessibilityLabel` provide state-aware descriptions.
  *
+ * The FAB resets the `Selection` ambient to its own state for its children, `{ selected }`
+ * on a toggle and empty otherwise, which is how `<Icon selectedName="…">` swaps its glyph.
+ *
  * ## Shape override
  *
  * The rest shape and interaction shapes are computed from `size` by default.
@@ -303,25 +275,25 @@ type ExtendedFABLabelProps = TextProps;
  * ```tsx
  * // Basic Extended FAB
  * <ExtendedFAB onPress={handleCreate}>
- *   <ExtendedFABIcon name="add" />
- *   <ExtendedFABLabel>Create</ExtendedFABLabel>
+ *   <Icon name="add" />
+ *   <Text>Create</Text>
  * </ExtendedFAB>
  *
  * // Label-only (icon is optional for Extended FAB)
  * <ExtendedFAB onPress={handleNew} size="small">
- *   <ExtendedFABLabel>New item</ExtendedFABLabel>
+ *   <Text>New item</Text>
  * </ExtendedFAB>
  *
  * // Toggle mode (uncontrolled)
  * <ExtendedFAB toggle defaultSelected={false}>
- *   <ExtendedFABIcon name="favorite_border" selectedName="favorite" />
- *   <ExtendedFABLabel>Like</ExtendedFABLabel>
+ *   <Icon name="bookmark_add" selectedName="bookmark_added" />
+ *   <Text>Bookmark</Text>
  * </ExtendedFAB>
  *
  * // Custom shape override (no press morph)
  * <ExtendedFAB restShape="medium" interactionShapes={{}}>
- *   <ExtendedFABIcon name="edit" />
- *   <ExtendedFABLabel>Edit</ExtendedFABLabel>
+ *   <Icon name="edit" />
+ *   <Text>Edit</Text>
  * </ExtendedFAB>
  * ```
  */
@@ -373,18 +345,18 @@ const ExtendedFAB = React.memo(function ({
     }
   }, [disabled, toggle, selectedProp, defaultSelected, onSelectedChange, colorStyle]);
 
-  // DEV-only: validate child composition — ExtendedFAB accepts ExtendedFABIcon + ExtendedFABLabel.
+  // DEV-only: validate child composition — ExtendedFAB accepts Icon + Text.
   if (__DEV__) {
     const childArray = React.Children.toArray(children);
-    const isEFABIcon = childGuard<ExtendedFABIconProps>('ExtendedFABIcon');
-    const isEFABLabel = childGuard<ExtendedFABLabelProps>('ExtendedFABLabel');
+    const isIcon = childGuard<IconProps>('Icon');
+    const isLabel = childGuard<TextProps>('Text');
     let hasIcon = false;
     let hasLabel = false;
     for (const child of childArray) {
       if (React.isValidElement(child)) {
-        if (isEFABIcon(child)) hasIcon = true;
-        else if (isEFABLabel(child)) hasLabel = true;
-        else warnUnexpectedChild('ExtendedFAB', child, ['ExtendedFABIcon', 'ExtendedFABLabel']);
+        if (isIcon(child)) hasIcon = true;
+        else if (isLabel(child)) hasLabel = true;
+        else warnUnexpectedChild('ExtendedFAB', child, ['Icon', 'Text']);
       }
     }
     if (hasIcon && !hasLabel) {
@@ -426,10 +398,13 @@ const ExtendedFAB = React.memo(function ({
     [toggle, setSelected, onPress],
   );
 
-  const ctx = useMemo<ExtendedFABCtx>(
-    () => ({ size, colorStyle, disabled, selected }),
-    [size, colorStyle, disabled, selected],
-  );
+  // What a bare `Icon` and `Text` inside the FAB look like. Disabled content is dimmed `onSurface`.
+  const contentColor: keyof Scheme = disabled ? 'onSurface' : EFAB_STATE_LAYER_COLOR[colorStyle];
+  const content = {
+    icon: { color: contentColor, size: EFAB_ICON_SIZE[size] },
+    text: { color: contentColor, variant: 'title' as const, size: EFAB_LABEL_SIZE[size] },
+    dimmed: disabled,
+  };
 
   // Accessibility: 'button' role + toggle state.
   // Web: aria-pressed is set via the spread below.
@@ -475,81 +450,16 @@ const ExtendedFAB = React.memo(function ({
           disabled={disabled}
           disabledOpacity={EFAB_DISABLED_CONTAINER_OPACITY}
         />
-        <ExtendedFABProvider value={ctx}>{children}</ExtendedFABProvider>
+        <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
+          <ContentAmbient reset value={content}>
+            {children}
+          </ContentAmbient>
+        </SelectionAmbient>
       </Surface>
     </Pressable>
   );
 
   return <LabelTooltip tooltip={resolvedTooltip}>{button}</LabelTooltip>;
-});
-
-// =============================================================================
-// ExtendedFABIcon
-// =============================================================================
-
-/**
- * Icon sub-component for {@link ExtendedFAB}. Must be used inside an `<ExtendedFAB>` tree.
- *
- * Automatically sizes the icon based on the parent's `size` and applies
- * colorStyle-appropriate coloring via unistyles variants.
- *
- * In toggle mode, swaps to `selectedName` when the FAB is in the selected state.
- *
- * Place `ExtendedFABIcon` **before** `ExtendedFABLabel` in the JSX tree. The container
- * uses `flexDirection: 'row'`, so this ordering produces icon-left in LTR and
- * icon-right in RTL — matching M3 guidelines automatically.
- *
- * @example
- * ```tsx
- * <ExtendedFAB onPress={handleCompose}>
- *   <ExtendedFABIcon name="edit" />
- *   <ExtendedFABLabel>Compose</ExtendedFABLabel>
- * </ExtendedFAB>
- *
- * // Toggle-aware icon swap
- * <ExtendedFAB toggle>
- *   <ExtendedFABIcon name="favorite_border" selectedName="favorite" />
- *   <ExtendedFABLabel>Like</ExtendedFABLabel>
- * </ExtendedFAB>
- * ```
- */
-const ExtendedFABIcon = React.memo(function ({ selectedName, name, style, ...props }: ExtendedFABIconProps) {
-  const { size, colorStyle, disabled, selected } = useExtendedFAB();
-  styles.useVariants({ size, colorStyle, disabled });
-  const iconSize = EFAB_ICON_SIZE[size];
-  // Swap icon name when toggle is selected and a selectedName is provided
-  const effectiveName = selectedName && selected ? selectedName : name;
-  return <Icon name={effectiveName} size={iconSize} aria-hidden style={[styles.icon, style]} {...props} />;
-});
-
-// =============================================================================
-// ExtendedFABLabel
-// =============================================================================
-
-/**
- * Text label sub-component for {@link ExtendedFAB}. Must be used inside an `<ExtendedFAB>` tree.
- *
- * Automatically selects typography variant (`title`) and size based on the parent's
- * `size` tier, and applies colorStyle-appropriate coloring.
- *
- * **Note:** The `variant` and `size` props inherited from `TextProps` are
- * overridden internally by the size-derived lookup table (`EFAB_LABEL_SIZE`).
- * Consumer-supplied values for these two props are silently ignored — this ensures
- * Extended FABs always match the M3 spec typography.
- *
- * @example
- * ```tsx
- * <ExtendedFAB onPress={handleNew}>
- *   <ExtendedFABIcon name="add" />
- *   <ExtendedFABLabel>New item</ExtendedFABLabel>
- * </ExtendedFAB>
- * ```
- */
-const ExtendedFABLabel = React.memo(function ({ style, ...props }: ExtendedFABLabelProps) {
-  const { size, colorStyle, disabled } = useExtendedFAB();
-  styles.useVariants({ size, colorStyle, disabled });
-  // Spread props first, then pin variant/size so consumer overrides are ignored.
-  return <Text {...props} style={[styles.label, style]} variant="title" size={EFAB_LABEL_SIZE[size]} />;
 });
 
 // =============================================================================
@@ -602,63 +512,6 @@ const styles = StyleSheet.create((theme) => ({
       },
     },
   },
-  // Icon color per colorStyle. Icon sizing is controlled imperatively via
-  // EFAB_ICON_SIZE[size] passed to <Icon>, not through variants.
-  icon: {
-    variants: {
-      size: {
-        // Icon sizing is controlled imperatively via EFAB_ICON_SIZE[size] passed to <Icon>.
-        small: {},
-        medium: {},
-        large: {},
-      },
-      colorStyle: {
-        primaryContainer: { color: theme.scheme.onPrimaryContainer },
-        secondaryContainer: { color: theme.scheme.onSecondaryContainer },
-        tertiaryContainer: { color: theme.scheme.onTertiaryContainer },
-        primary: { color: theme.scheme.onPrimary },
-        secondary: { color: theme.scheme.onSecondary },
-        tertiary: { color: theme.scheme.onTertiary },
-        surface: { color: theme.scheme.primary },
-      },
-      disabled: {
-        true: {
-          color: theme.scheme.onSurface,
-          opacity: theme.state.disabledContent,
-        },
-        false: {},
-      },
-    },
-  },
-  // Label color per colorStyle. Typography is controlled imperatively via
-  // variant="title" size={EFAB_LABEL_SIZE[size]} passed to <Text>, not through variants.
-  // Icon and label share the same color/opacity rules per M3 spec (content layer).
-  label: {
-    variants: {
-      size: {
-        // Label typography is controlled via variant="title" size={EFAB_LABEL_SIZE[size]}.
-        small: {},
-        medium: {},
-        large: {},
-      },
-      colorStyle: {
-        primaryContainer: { color: theme.scheme.onPrimaryContainer },
-        secondaryContainer: { color: theme.scheme.onSecondaryContainer },
-        tertiaryContainer: { color: theme.scheme.onTertiaryContainer },
-        primary: { color: theme.scheme.onPrimary },
-        secondary: { color: theme.scheme.onSecondary },
-        tertiary: { color: theme.scheme.onTertiary },
-        surface: { color: theme.scheme.primary },
-      },
-      disabled: {
-        true: {
-          color: theme.scheme.onSurface,
-          opacity: theme.state.disabledContent,
-        },
-        false: {},
-      },
-    },
-  },
 }));
 
 // =============================================================================
@@ -666,16 +519,12 @@ const styles = StyleSheet.create((theme) => ({
 // =============================================================================
 
 ExtendedFAB.displayName = 'ExtendedFAB';
-ExtendedFABIcon.displayName = 'ExtendedFABIcon';
-ExtendedFABLabel.displayName = 'ExtendedFABLabel';
 
 export type {
   ExtendedFABColorStyle,
-  ExtendedFABIconProps,
-  ExtendedFABLabelProps,
   ExtendedFABProps,
   ShapeSpec as ExtendedFABShapeSpec,
   ExtendedFABSize,
   SurfaceInteractions as ExtendedFABSurfaceInteractions,
 };
-export { ExtendedFAB, ExtendedFABIcon, ExtendedFABLabel, useExtendedFAB };
+export { ExtendedFAB };

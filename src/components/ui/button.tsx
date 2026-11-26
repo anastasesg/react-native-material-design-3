@@ -12,32 +12,17 @@ import { StyleSheet } from 'react-native-unistyles';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
-import { Text, type TextProps, type TextSize, type TextVariant } from '@/components/ui/text';
+import type { IconProps } from '@/components/ui/icon';
+import type { TextProps, TextSize, TextVariant } from '@/components/ui/text';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
+import { ContentAmbient } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
-import { createComponentContext } from '@/utilities/create-component-context';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
 import { SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { SelectionAmbient, useToggleState } from '@/utilities/selection';
-
-// ---------------------------------------------------------------------------
-// Internal context — shared between Button, ButtonIcon, ButtonLabel
-// ---------------------------------------------------------------------------
-
-/** State passed from Button to its sub-components via context. */
-type ButtonCtx = {
-  size: ButtonSize;
-  shape: ButtonShape;
-  variant: ButtonVariant;
-  selection: ButtonSelection;
-  disabled: boolean;
-};
-
-const [ButtonProvider, useButton] = createComponentContext<ButtonCtx>('Button');
 
 // ---------------------------------------------------------------------------
 // Shape resolution helpers
@@ -77,7 +62,8 @@ function getPressedShapeToken(size: ButtonSize): ShapeToken {
 }
 
 /**
- * Returns the M3 state layer color for a given variant + selection combination.
+ * Returns the M3 state layer color for a given variant + selection combination. An enabled button's icon
+ * and label take the same color.
  *
  * Color mapping (from M3 spec):
  *   Variant   | none / unselected        | selected
@@ -321,9 +307,12 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
 /**
  * M3 Button — the primary action component.
  *
- * Composable: assemble sub-components (`ButtonIcon`, `ButtonLabel`) as children
- * rather than passing content via props. State (size, variant, disabled, etc.)
- * flows to sub-components via context — no prop injection or `cloneElement`.
+ * Composable: place a bare `Icon` and `Text` inside as children rather than passing
+ * content via props. They take their size, color and typography from the `Content`
+ * ambient the button publishes — no prop injection or `cloneElement`.
+ *
+ * Place the `Icon` **before** the `Text`. The container uses `flexDirection: 'row'`, so
+ * this order puts the icon on the left in LTR and on the right in RTL, as M3 asks.
  *
  * ## Layer stack
  *
@@ -331,9 +320,9 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * Pressable                    ← RNGH gesture tracking, interaction progress context
  *   └─ Surface           ← animated borderRadius + elevation shadow + focus ring
  *           ├─ StateLayer      ← press/hover/focus tint overlay + disabled container overlay
- *           └─ ButtonProvider   ← React Context (size, variant, selection, disabled)
- *               ├─ ButtonIcon  ← auto-sized Material Symbol icon
- *               └─ ButtonLabel ← auto-typed Text label
+ *           └─ ContentAmbient  ← icon size, text style, content color, dimmed
+ *               ├─ Icon        ← Material Symbol icon
+ *               └─ Text        ← label
  * ```
  *
  * All interaction animations (shape morph, state layer opacity, elevation lift)
@@ -359,7 +348,13 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * default. A `Selection` ambient makes the button a toggle and supplies `selected`, so a button in a
  * group needs no `toggle` prop. When an `Edges` ambient marks a seam, the corners on that side take the
  * inner corner per state, and the other sides take the outer corner. A button standing alone is
- * unchanged. Its own `Edges` and `Selection` never reach its children.
+ * unchanged. Its own `Edges` never reaches its children.
+ *
+ * Its children get the button's own two ambients. `Content` carries their appearance. `Selection` is reset
+ * to the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
+ * `<Icon selectedName="…">` swaps its glyph and how a custom child reads the state, through `useSelection()`.
+ * A toggle nested inside a toggle button would take that state and could not change it. Pressables are not
+ * nested, so this is not guarded.
  *
  * ## Group slot
  *
@@ -373,19 +368,19 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * ```tsx
  * // Basic filled button
  * <Button onPress={handleSave} variant="filled" size="medium">
- *   <ButtonIcon name="save" />
- *   <ButtonLabel>Save</ButtonLabel>
+ *   <Icon name="save" />
+ *   <Text>Save</Text>
  * </Button>
  *
- * // Toggle button (uncontrolled)
+ * // Toggle button (uncontrolled), with a different icon when selected
  * <Button toggle defaultSelected={false} variant="outlined">
- *   <ButtonIcon name="favorite" />
- *   <ButtonLabel>Like</ButtonLabel>
+ *   <Icon name="bookmark_add" selectedName="bookmark_added" />
+ *   <Text>Save</Text>
  * </Button>
  *
  * // Custom shape override (no press morph)
  * <Button restShape="medium" interactionShapes={{}}>
- *   <ButtonLabel>Flat corners</ButtonLabel>
+ *   <Text>Flat corners</Text>
  * </Button>
  * ```
  */
@@ -518,10 +513,14 @@ const ButtonBody = React.memo(function ({
     onPress?.(e);
   }, [disabled, effectiveToggle, setSelected, onPress]);
 
-  const ctx = useMemo<ButtonCtx>(
-    () => ({ size, shape, variant, selection, disabled }),
-    [size, shape, variant, selection, disabled],
-  );
+  // What a bare `Icon` and `Text` inside the button look like. Disabled content is dimmed `onSurface`.
+  const contentColor: keyof Scheme = disabled ? 'onSurface' : stateLayerColor;
+  const content = {
+    icon: { color: contentColor, size: BUTTON_ICON_SIZE[size] },
+    // M3 spec: the label stays on one line.
+    text: { color: contentColor, variant: BUTTON_TEXT_VARIANT[size], size: BUTTON_TEXT_SIZE[size], numberOfLines: 1 },
+    dimmed: disabled,
+  };
 
   // Always use 'button' — 'togglebutton' has no native equivalent on iOS/Android
   // and silently falls back to 'button'. Toggle state is communicated via accessibilityState.
@@ -543,8 +542,8 @@ const ButtonBody = React.memo(function ({
   // avoids warning floods from effects re-firing on every children identity change.
   if (__DEV__) {
     const childArray = React.Children.toArray(children);
-    const isIcon = childGuard<ButtonIconProps>('ButtonIcon');
-    const isLabel = childGuard<ButtonLabelProps>('ButtonLabel');
+    const isIcon = childGuard<IconProps>('Icon');
+    const isLabel = childGuard<TextProps>('Text');
     const hasLabel = childArray.some((child) => React.isValidElement(child) && isLabel(child));
     if (!accessibilityLabel && !hasLabel) {
       console.warn('Button: icon-only buttons require an accessibilityLabel prop for screen readers.');
@@ -557,7 +556,7 @@ const ButtonBody = React.memo(function ({
       const iconIndex = childArray.findIndex((child) => React.isValidElement(child) && isIcon(child));
       const labelIndex = childArray.findIndex((child) => React.isValidElement(child) && isLabel(child));
       if (iconIndex > labelIndex) {
-        console.warn('Button: ButtonIcon should be placed before ButtonLabel in JSX order (icon-leading per M3 spec).');
+        console.warn('Button: the Icon should be placed before the Text in JSX order (icon-leading per M3 spec).');
       }
     }
   }
@@ -587,12 +586,13 @@ const ButtonBody = React.memo(function ({
         style={[styles.container, defaultContainerStyle, containerStyle]}
       >
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
-        {/* A button's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
+        {/* A button's seam is not its content's: reset so a nested Button or IconButton stands alone. */}
         <EdgesAmbient reset value={{}}>
-          <SelectionAmbient reset value={{}}>
+          {/* The content reads this button's own selection, never the one a group gave the button. */}
+          <SelectionAmbient reset value={{ selected: effectiveToggle ? selected : undefined }}>
             {/* Reset the scope too, so a button nested in this one never registers as a sibling of it. */}
             <SeamScopeReset>
-              <ButtonProvider value={ctx}>
+              <ContentAmbient reset value={content}>
                 {holdWidth === undefined ? (
                   children
                 ) : (
@@ -600,7 +600,7 @@ const ButtonBody = React.memo(function ({
                     {children}
                   </ButtonContent>
                 )}
-              </ButtonProvider>
+              </ContentAmbient>
             </SeamScopeReset>
           </SelectionAmbient>
         </EdgesAmbient>
@@ -641,106 +641,6 @@ function ButtonContent({ size, holdWidth, children }: ButtonContentProps) {
   });
   return <Animated.View style={[styles.content, minWidthStyle]}>{children}</Animated.View>;
 }
-
-// ---------------------------------------------------------------------------
-// ButtonIcon
-// ---------------------------------------------------------------------------
-
-type ButtonIconProps = IconProps & {
-  /** Icon name to use when the parent toggle Button is in the 'selected' state. */
-  selectedName?: MaterialSymbol;
-};
-
-/**
- * Icon sub-component for {@link Button}. Must be used inside a Button.
- *
- * Automatically sizes the icon based on the parent Button's size and applies
- * variant-appropriate coloring via unistyles variants.
- *
- * Place `ButtonIcon` **before** `ButtonLabel` in the JSX tree. The container
- * uses `flexDirection: 'row'`, so this ordering produces icon-left in LTR and
- * icon-right in RTL — matching M3 guidelines automatically.
- *
- * @example
- * ```tsx
- * <Button>
- *   <ButtonIcon name="add" />
- *   <ButtonLabel>Add item</ButtonLabel>
- * </Button>
- * ```
- */
-const ButtonIcon = React.memo(function ({ selectedName, name, style, ...props }: ButtonIconProps) {
-  const { size, variant, selection, disabled } = useButton();
-
-  // Swap icon name when toggle is selected and a selectedName is provided
-  const effectiveName = selectedName && selection === 'selected' ? selectedName : name;
-
-  styles.useVariants({ size, variant, selection, disabled });
-
-  return (
-    <Icon
-      name={effectiveName}
-      size={BUTTON_ICON_SIZE[size]}
-      // Hide icon from the accessibility tree so screen readers don't announce
-      // the icon name as a separate element alongside the button label text.
-      aria-hidden
-      // `styles.label` is shared between ButtonIcon and ButtonLabel — it contains
-      // only color and opacity variants (no typography), so it works for both.
-      style={[styles.label, style]}
-      {...props}
-    />
-  );
-});
-
-// ---------------------------------------------------------------------------
-// ButtonLabel
-// ---------------------------------------------------------------------------
-
-type ButtonLabelProps = TextProps & {
-  /**
-   * Maximum number of lines before truncation.
-   * M3 spec: label text should remain on a single line.
-   * @default 1
-   */
-  numberOfLines?: number;
-};
-
-/**
- * Text label sub-component for {@link Button}. Must be used inside a Button.
- *
- * Automatically selects typography variant and size based on the parent
- * Button's size, and applies variant-appropriate coloring.
- *
- * **Note:** The `variant` and `size` props inherited from `TextProps` are
- * overridden internally by the size-derived lookup tables (`BUTTON_TEXT_VARIANT`
- * and `BUTTON_TEXT_SIZE`). Consumer-supplied values for these two props are
- * silently ignored — this ensures buttons always match the M3 spec typography.
- *
- * @example
- * ```tsx
- * <Button variant="tonal">
- *   <ButtonLabel>Click me</ButtonLabel>
- * </Button>
- * ```
- */
-const ButtonLabel = React.memo(function ({ numberOfLines = 1, style, ...props }: ButtonLabelProps) {
-  const { size, variant, selection, disabled } = useButton();
-
-  styles.useVariants({ variant, selection, disabled });
-
-  return (
-    <Text
-      numberOfLines={numberOfLines}
-      // `styles.label` is shared with ButtonIcon — contains color/opacity variants only.
-      style={[styles.label, style]}
-      // Typography variant and size are derived from the parent Button's size tier.
-      // These are applied before ...props, so consumer overrides are intentionally ignored.
-      variant={BUTTON_TEXT_VARIANT[size]}
-      size={BUTTON_TEXT_SIZE[size]}
-      {...props}
-    />
-  );
-});
 
 // ---------------------------------------------------------------------------
 // Styles
@@ -869,58 +769,11 @@ const styles = StyleSheet.create((theme) => ({
       },
     },
   },
-  // Shared color/opacity style applied to both ButtonIcon and ButtonLabel.
-  // Named "label" because the M3 spec calls the text+icon content layer the
-  // "label" layer. Contains only `color` and `opacity` — no typography props,
-  // which is why it works safely for both Icon (TextStyle color) and Text.
-  label: {
-    variants: {
-      variant: {
-        filled: {
-          color: theme.scheme.onPrimary,
-        },
-        elevated: {
-          color: theme.scheme.primary,
-        },
-        tonal: {
-          color: theme.scheme.onSecondaryContainer,
-        },
-        outlined: {
-          color: theme.scheme.onSurfaceVariant,
-        },
-        text: {
-          color: theme.scheme.primary,
-        },
-      },
-      // Structural placeholders — actual selection colors are in compoundVariants.
-      selection: {
-        none: {},
-        selected: {},
-        unselected: {},
-      },
-      disabled: {
-        true: {
-          color: theme.scheme.onSurface,
-          opacity: theme.state.disabledContent,
-        },
-        false: {},
-      },
-    },
-    compoundVariants: [
-      { variant: 'filled', selection: 'unselected', styles: { color: theme.scheme.onSurfaceVariant } },
-      { variant: 'elevated', selection: 'selected', styles: { color: theme.scheme.onPrimary } },
-      { variant: 'tonal', selection: 'selected', styles: { color: theme.scheme.onSecondary } },
-      { variant: 'outlined', selection: 'selected', styles: { color: theme.scheme.inverseOnSurface } },
-      { selection: 'selected', disabled: true, styles: { color: theme.scheme.onSurface } },
-    ],
-  },
 }));
 
 Button.displayName = 'Button';
 ButtonBody.displayName = 'ButtonBody';
-ButtonIcon.displayName = 'ButtonIcon';
-ButtonLabel.displayName = 'ButtonLabel';
 ButtonContent.displayName = 'ButtonContent';
 
-export type { ButtonIconProps, ButtonLabelProps, ButtonProps, ButtonSelection, ButtonShape, ButtonSize, ButtonVariant };
-export { Button, ButtonIcon, ButtonLabel, useButton };
+export type { ButtonProps, ButtonSelection, ButtonShape, ButtonSize, ButtonVariant };
+export { Button };

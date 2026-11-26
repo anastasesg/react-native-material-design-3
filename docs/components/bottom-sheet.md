@@ -22,12 +22,13 @@ import {
   BottomSheetTrigger,
   BottomSheetView,
 } from 'react-native-material-design/ui/bottom-sheet';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Text } from 'react-native-material-design/ui/text';
 
 <BottomSheet>
   <BottomSheetTrigger asChild>
     <Button>
-      <ButtonLabel>Share</ButtonLabel>
+      <Text>Share</Text>
     </Button>
   </BottomSheetTrigger>
   <BottomSheetView>
@@ -167,7 +168,7 @@ The modal overlay is an RN `Modal`, like the library's other overlays, because t
 
 ## Ambients
 
-`BottomSheetView` resets `Edges`, `Selection` and the seam scope for its parts, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam. It reads no ambient and sets no `Defaults`.
+`BottomSheetView` resets `Edges`, `Selection`, `Content` and the seam scope for its parts, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam, and one written inside a button does not take its icon and text styles. It reads no ambient and sets no `Defaults`.
 
 ---
 
@@ -217,4 +218,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 9c002165cb41 -->
+<!-- docs-sync: c13e504a4c65 -->

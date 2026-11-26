@@ -15,33 +15,26 @@ M3 Spec: [Overview](https://m3.material.io/components/fab-menu/overview) · [Spe
 `FABMenu` holds the state and the trigger's place in the page. A `FABMenuTrigger` and a `FABMenuView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens, with the items and the close button.
 
 ```tsx
-import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
-import {
-  FABMenu,
-  FABMenuClose,
-  FABMenuItem,
-  FABMenuItemIcon,
-  FABMenuItemLabel,
-  FABMenuItems,
-  FABMenuTrigger,
-  FABMenuView,
-} from 'react-native-material-design/ui/fab-menu';
+import { FAB } from 'react-native-material-design/ui/fab';
+import { FABMenu, FABMenuClose, FABMenuItem, FABMenuItems, FABMenuTrigger, FABMenuView } from 'react-native-material-design/ui/fab-menu';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 
 <FABMenu style={styles.corner}>
   <FABMenuTrigger asChild>
     <FAB accessibilityLabel="Open share menu">
-      <FABIcon name="add" />
+      <Icon name="add" />
     </FAB>
   </FABMenuTrigger>
   <FABMenuView>
     <FABMenuItems>
       <FABMenuItem onPress={reply}>
-        <FABMenuItemIcon name="reply" />
-        <FABMenuItemLabel>Reply</FABMenuItemLabel>
+        <Icon name="reply" />
+        <Text>Reply</Text>
       </FABMenuItem>
       <FABMenuItem onPress={forward}>
-        <FABMenuItemIcon name="forward" />
-        <FABMenuItemLabel>Forward</FABMenuItemLabel>
+        <Icon name="forward" />
+        <Text>Forward</Text>
       </FABMenuItem>
     </FABMenuItems>
     <FABMenuClose />
@@ -60,8 +53,6 @@ Nothing scans `children`. Each part renders where it is written. M3 asks for two
 | `FABMenuView`      | The open menu: overlay, scrim, placement and fade                            |
 | `FABMenuItems`     | The scrolling list of items, which staggers their entry                      |
 | `FABMenuItem`      | One action: `Pressable`, `Surface`, `StateLayer`                             |
-| `FABMenuItemIcon`  | The item's 24dp icon in the set's content color                              |
-| `FABMenuItemLabel` | The item's `title-medium` label                                              |
 | `FABMenuClose`     | The 56dp round close button, a `FAB`                                         |
 
 Every part but `FABMenuItems` must be inside a `FABMenu` and throws otherwise. `FABMenuClose` must also be inside a `FABMenuView`, and `FABMenuItem` inside `FABMenuItems`.
@@ -92,13 +83,13 @@ Each takes `style` and `children`. On the view, `style` applies to the column th
 
 `PressableProps` without `disabled`, plus `containerStyle` for the item's `Surface`. `onPress` runs, then the menu closes. `style` applies to the root `Pressable`.
 
-### FABMenuItemIconProps and FABMenuItemLabelProps
+### Item content
 
-`FABMenuItemIcon` takes `IconProps`. `FABMenuItemLabel` takes `TextProps` without `variant` and `size`.
+An item holds a bare `Icon` and `Text`. `FABMenuItem` publishes the [`Content`](../building-blocks/ambients.md#content) ambient: the `Icon` is 24dp, the `Text` is `title-medium` and wraps, and both take the set's content color. The `Icon` is hidden from screen readers. A prop on either one wins, including `variant` and `size` on the `Text`, and a `style` applies last.
 
 ### FABMenuCloseProps
 
-`FABProps` without `size` and the toggle props. `colorStyle` defaults to the menu's solid color. `accessibilityLabel` defaults to `'Toggle menu'`, and the children to a 20dp `close` icon; pass `<FABIcon name="…" size={20} />` to change it. `onPress` runs, then the menu closes.
+`FABProps` without `size` and the toggle props. `colorStyle` defaults to the menu's solid color. `accessibilityLabel` defaults to `'Toggle menu'`, and the children to a 20dp `close` icon; pass `<Icon name="…" size={20} />` to change it. `onPress` runs, then the menu closes.
 
 ---
 
@@ -131,7 +122,7 @@ The trigger and the close button get theirs through [`Defaults`](../building-blo
 ```tsx
 <FABMenuTrigger asChild>
   <FAB colorStyle="primary" size="large" accessibilityLabel="Open menu">
-    <FABIcon name="add" />
+    <Icon name="add" />
   </FAB>
 </FABMenuTrigger>
 ```
@@ -171,14 +162,14 @@ The menu closes on an item press, on the close button, on a scrim press and on t
 
 - The trigger announces `aria-expanded`. Name an icon-only `FAB` with `accessibilityLabel`.
 - The close button is a button named `'Toggle menu'` with `aria-expanded`.
-- Items are buttons named by their label. `FABMenuItemIcon` hides its icon from the accessibility tree. This has not been checked with a screen reader.
+- Items are buttons named by their label. An `Icon` in an item is hidden from the accessibility tree. This has not been checked with a screen reader.
 - The scrim is a button named `'Close menu'`.
 
 ---
 
 ## Ambients
 
-`FABMenuView` resets `Edges`, `Selection` and the seam scope for its content, so a menu opened from inside a button group stands alone. `FABMenuItem` resets the menu's own scope for its content. `Defaults` is not reset.
+`FABMenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `FABMenuItem` resets the menu's own scope for its content and publishes its own `Content`. `Defaults` is not reset.
 
 ---
 
@@ -203,8 +194,6 @@ export {
   FABMenu,
   FABMenuClose,
   FABMenuItem,
-  FABMenuItemIcon,
-  FABMenuItemLabel,
   FABMenuItems,
   FABMenuTrigger,
   FABMenuView,
@@ -212,4 +201,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 004b7eeb5d0a -->
+<!-- docs-sync: a46eb7e8efa9 -->

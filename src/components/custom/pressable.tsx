@@ -241,7 +241,7 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
  * <Pressable onPress={handlePress} speed="fast" scheme="expressive">
  *   <Surface shape="full" shapes={{ press: 'medium' }}>
  *     <StateLayer color="onPrimary" />
- *     <ButtonLabel>Click me</ButtonLabel>
+ *     <Text>Click me</Text>
  *   </Surface>
  * </Pressable>
  * ```

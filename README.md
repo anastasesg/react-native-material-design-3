@@ -17,8 +17,8 @@ Components are assembled from sub-components rather than configured through prop
 
 ```tsx
 <Button variant="filled" size="medium">
-  <ButtonIcon name="send" />
-  <ButtonLabel>Send Message</ButtonLabel>
+  <Icon name="send" />
+  <Text>Send Message</Text>
 </Button>
 ```
 
@@ -103,7 +103,8 @@ import 'react-native-material-design/init';
 
 ```tsx
 import { View } from 'react-native';
-import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 
 export default function App() {
@@ -114,8 +115,8 @@ export default function App() {
       </Text>
 
       <Button variant="filled" size="medium">
-        <ButtonIcon name="stars" />
-        <ButtonLabel>Get Started</ButtonLabel>
+        <Icon name="stars" />
+        <Text>Get Started</Text>
       </Button>
     </View>
   );

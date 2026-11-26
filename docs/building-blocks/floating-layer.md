@@ -46,7 +46,7 @@ const style = useAnimatedStyle(() => ({
 }));
 ```
 
-React context reaches the content on both platforms, so a host's providers and ambients still apply. The layer does not reset `Edges`, `Selection` or the seam scope; a host that must keep them out of its content resets them.
+React context reaches the content on both platforms, so a host's providers and ambients still apply. The layer does not reset `Edges`, `Selection`, `Content` or the seam scope; a host that must keep them out of its content resets them.
 
 ---
 

@@ -12,30 +12,20 @@ M3 Spec: [Overview](https://m3.material.io/components/icon-buttons/overview) · 
 
 ## Composition Pattern
 
-IconButton uses a **compound component** pattern. Instead of passing content via props, consumers assemble sub-components as children:
+IconButton uses a **compound component** pattern. Instead of passing content via props, consumers place a bare `Icon` inside it:
 
 ```tsx
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 <IconButton variant="filled" onPress={handleClose} accessibilityLabel="Close">
-  <IconButtonIcon name="close" />
+  <Icon name="close" />
 </IconButton>;
 ```
 
-State flows from `IconButton` to sub-components via React Context (`createComponentContext`, see [context-and-hooks](../building-blocks/context-and-hooks.md)). Sub-components call `useIconButton()` to read parent state — no prop injection or `cloneElement`.
+`IconButton` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` takes the icon size for the button's `size`, the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the button, and a `style` applies last. The button publishes no `text` entry, so a `Text` inside it keeps its own typography and color. `IconButton` has no sub-components, context or hook of its own.
 
-### Sub-components
-
-| Component        | Purpose                                                                  |
-| ---------------- | ------------------------------------------------------------------------ |
-| `IconButton`     | Root — manages state, renders Pressable + layers                         |
-| `IconButtonIcon` | Icon — auto-sizes based on parent `size`, swaps icon on toggle selection |
-
-Sub-components **must** be used inside an `IconButton`. Using them outside throws:
-
-```
-<IconButton> sub-component used outside of <IconButton>.
-```
+The button resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
 
 ---
 
@@ -63,15 +53,6 @@ Sub-components **must** be used inside an `IconButton`. Using them outside throw
 `variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#ambients) ambient.
 
 `IconButtonProps` extends `Omit<PressableProps, 'disabled'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `IconButton` sets `speed="fast"` before spreading, so a consumer `speed` overrides it.
-
-### IconButtonIconProps
-
-Extends `IconProps` from the `Icon` component.
-
-| Prop           | Type             | Description                                             |
-| -------------- | ---------------- | ------------------------------------------------------- |
-| `name`         | `MaterialSymbol` | Icon name (from Material Symbols)                       |
-| `selectedName` | `MaterialSymbol` | Alternate icon name used when parent toggle is selected |
 
 ---
 
@@ -150,13 +131,13 @@ Powered by `useControllableState`, toggle supports both patterns:
 ```tsx
 // Uncontrolled — manages its own state
 <IconButton toggle defaultSelected={false} variant="tonal" tooltip="Bookmark" accessibilityLabel="Bookmark">
-  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 
 // Controlled — parent manages state
 <IconButton toggle selected={isBookmarked} onSelectedChange={setIsBookmarked}
   variant="outlined" tooltip="Bookmark" accessibilityLabel="Bookmark">
-  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 ```
 
@@ -168,12 +149,12 @@ When toggled, the component changes:
 2. **Icon color** — changes to match the new container
 3. **Shape** — inverts between rounded and square (animated by `Surface`)
 4. **State layer color** — switches to the selected variant
-5. **Icon name** — swaps to `selectedName` (if provided via IconButtonIcon)
+5. **Icon name** — an `Icon` with a `selectedName` swaps to it
 
 | Variant    | Unselected Container | Selected Container | Unselected Icon    | Selected Icon      |
 | ---------- | -------------------- | ------------------ | ------------------ | ------------------ |
 | `filled`   | `surfaceContainer`   | `primary`          | `onSurfaceVariant` | `onPrimary`        |
-| `tonal`    | `secondaryContainer` | `secondary`        | `onSurfaceVariant` | `onSecondary`      |
+| `tonal`    | `secondaryContainer` | `secondary`        | `onSecondaryContainer` | `onSecondary`  |
 | `outlined` | transparent          | `inverseSurface`   | `onSurfaceVariant` | `inverseOnSurface` |
 | `standard` | transparent          | transparent        | `onSurfaceVariant` | `primary`          |
 
@@ -190,10 +171,10 @@ Pressable                       ← gesture handling, interaction progress conte
   └─ Surface                    ← animated corner radii (shape morphing) + focus ring
       ├─ StateLayer             ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
       └─ EdgesAmbient (reset)   ← clears the seam so it never reaches the content
-          └─ SelectionAmbient (reset) ← clears the selection for the same reason
+          └─ SelectionAmbient (reset) ← the button's own selection state, for the content
               └─ SeamScopeReset ← a nested button never registers as a sibling
-                  └─ IconButtonProvider ← IconButton context (size, shape, variant, selection, disabled)
-                      └─ IconButtonIcon ← auto-sized icon
+                  └─ ContentAmbient (reset) ← icon size, icon color, dimmed
+                      └─ Icon     ← Material Symbol icon
 ```
 
 The whole tree sits inside the internal `LabelTooltip`, which shows the `tooltip` string.
@@ -251,7 +232,7 @@ The pressed shape is computed by the module-level helper `getIconButtonPressedSh
 
 ## Ambients
 
-`IconButton` reads three [ambients](../building-blocks/ambients.md). With none above it, an icon button behaves exactly as described elsewhere in this document.
+`IconButton` reads three [ambients](../building-blocks/ambients.md): `Defaults`, `Edges` and `Selection`. With none above it, an icon button behaves exactly as described elsewhere in this document.
 
 ### Defaults
 
@@ -281,7 +262,7 @@ When a `Selection` ambient sets `selected`, the icon button is a toggle in that 
 
 ### Reset for children
 
-`IconButton` wraps its children in `<EdgesAmbient reset value={{}}>` and `<SelectionAmbient reset value={{}}>`, so a seam or a selection never reaches a button nested inside it. It does not reset `Defaults`.
+`IconButton` wraps its children in `<EdgesAmbient reset value={{}}>`, so a seam never reaches a button nested inside it. `Selection` and `Content` are reset to the button's own values, so nothing from above the button reaches its content. A toggle nested inside a toggle button would take the outer state with no change handler and could not change it. Pressables are not nested, so this is not guarded. `IconButton` does not reset `Defaults`.
 
 ---
 
@@ -308,7 +289,7 @@ When `disabled={true}`:
 
 - All variant-applied `backgroundColor` is cleared
 - `StateLayer` renders a disabled container overlay at 10% opacity (`DISABLED_STATE_LAYER_OPACITY = 0.1`), which differs from the system default of 12%
-- Icon color changes to `onSurface` at `theme.state.disabledContent` opacity (0.38). A disabled unselected `filled` or `tonal` toggle keeps `onSurfaceVariant` at that opacity
+- Icon color changes to `onSurface` at `theme.state.disabledContent` opacity (0.38), in every variant and selection
 - Press events are suppressed (both at the `Pressable` level and in `handlePress`)
 
 Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant` at full opacity (per M3 spec).
@@ -338,7 +319,7 @@ For a rich or customized tooltip, leave the prop out and wrap the button. The to
 <Tooltip>
   <TooltipTrigger asChild>
     <IconButton accessibilityLabel="Settings">
-      <IconButtonIcon name="settings" />
+      <Icon name="settings" />
     </IconButton>
   </TooltipTrigger>
   <TooltipView offset={8}>
@@ -357,7 +338,7 @@ For a rich or customized tooltip, leave the prop out and wrap the button. The to
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.checked` — native only, set when toggle is active, reflecting current selection. VoiceOver and TalkBack announce `checked` reliably on `role="button"`, while `selected` is ambiguous.
 - `aria-pressed` — web only, set when toggle is active. RN Web maps `accessibilityState.selected` to `aria-selected`, which is wrong for toggles.
-- `IconButtonIcon` is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon glyph name as a separate element alongside the button label
+- An `Icon` inside the button is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon glyph name as a separate element alongside the button label. Pass `aria-hidden={false}` to expose it
 
 ### Touch Targets
 
@@ -381,7 +362,7 @@ In `__DEV__` mode, warnings fire for the following. They are written inline in t
 
 - Missing `accessibilityLabel` and `tooltip` (icon-only buttons need a label)
 - Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
-- Toggle `IconButtonIcon` without `selectedName` (no visual selection feedback)
+- A toggle with a direct `Icon` child that has no `selectedName` (no visual selection feedback). A wrapped icon is not checked
 
 ---
 
@@ -389,42 +370,35 @@ In `__DEV__` mode, warnings fire for the following. They are written inline in t
 
 ### Unistyles Variants
 
-The stylesheet uses unistyles variants for conditional styling. Both `IconButton` and `IconButtonIcon` call `useVariants`:
+The stylesheet uses unistyles variants for conditional styling. `IconButton` calls `useVariants` once:
 
 ```tsx
-// IconButton
 styles.useVariants({ size, variant, width, selection, disabled });
-
-// IconButtonIcon
-styles.useVariants({ size, variant, selection, disabled });
 ```
 
-This activates the matching variant styles from the `root`, `content`, and `icon` style definitions. Compound variants handle cross-variant combinations (e.g., width×size padding, outlined border width scaling, toggle selection colors).
+This activates the matching variant styles from the `root` and `content` style definitions. Compound variants handle cross-variant combinations (e.g., width×size padding, outlined border width scaling, toggle selection colors).
+
+The icon has no stylesheet here. The button passes a theme color role through `Content`, the state layer color of the variant and selection or `onSurface` when disabled, and `Icon` resolves it in its own stylesheet.
 
 ### Style Override Points
 
-| Prop                        | Target                                      |
-| --------------------------- | ------------------------------------------- |
-| `style`                     | Root `Pressable` wrapper                    |
-| `containerStyle`            | Inner `Surface` (the visible button)        |
-| `style` on `IconButtonIcon` | Individual icon sub-component               |
+| Prop              | Target                               |
+| ----------------- | ------------------------------------ |
+| `style`           | Root `Pressable` wrapper             |
+| `containerStyle`  | Inner `Surface` (the visible button) |
+| `style` on `Icon` | The icon, applied last               |
 
 ---
 
 ## Exports
 
 ```tsx
-// Components
-export { IconButton, IconButtonIcon };
-
-// Context hook — allows custom sub-components to read parent IconButton state.
-// Returns { size, shape, variant, selection, disabled }.
-export { useIconButton };
+// Component
+export { IconButton };
 
 // Types
 export type {
   IconButtonProps,
-  IconButtonIconProps,
   IconButtonSize,
   IconButtonShape,
   IconButtonVariant,
@@ -432,8 +406,7 @@ export type {
 };
 
 // IconButtonSelection is also exported — it's the derived tri-state ('none' | 'selected' | 'unselected')
-// computed internally from toggle + selected. Consumers don't set it directly; it's available
-// for extension components reading useIconButton() that need to branch on selection state.
+// computed internally from toggle + selected. Consumers don't set it directly.
 export type { IconButtonSelection };
 ```
 
@@ -443,7 +416,7 @@ export type { IconButtonSelection };
 
 | Aspect               | Button                                  | IconButton                                   |
 | -------------------- | --------------------------------------- | -------------------------------------------- |
-| Sub-components       | `ButtonIcon` + `ButtonLabel`            | `IconButtonIcon` only                        |
+| Content              | `Icon` and `Text`                       | `Icon` only (no `text` entry in `Content`)   |
 | Elevation            | `Surface` `elevation` with hover lift   | None (no `elevation` passed to `Surface`)    |
 | Variants             | filled, elevated, tonal, outlined, text | filled, outlined, standard, tonal            |
 | Width                | N/A (content-driven)                    | narrow / regular / wide (padding-controlled) |
@@ -458,25 +431,25 @@ export type { IconButtonSelection };
 
 ## Usage Examples
 
-All examples assume `import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';`.
+All examples assume `IconButton` from `react-native-material-design/ui/icon-button` and `Icon` from `react-native-material-design/ui/icon`.
 
 ### Basic Variants
 
 ```tsx
 <IconButton variant="filled" onPress={handleClose} tooltip="Close" accessibilityLabel="Close">
-  <IconButtonIcon name="close" />
+  <Icon name="close" />
 </IconButton>
 
 <IconButton variant="outlined" tooltip="Settings" accessibilityLabel="Settings">
-  <IconButtonIcon name="settings" />
+  <Icon name="settings" />
 </IconButton>
 
 <IconButton variant="standard" tooltip="More options" accessibilityLabel="More">
-  <IconButtonIcon name="more_vert" />
+  <Icon name="more_vert" />
 </IconButton>
 
 <IconButton variant="tonal" tooltip="Share" accessibilityLabel="Share">
-  <IconButtonIcon name="share" />
+  <Icon name="share" />
 </IconButton>
 ```
 
@@ -485,13 +458,13 @@ All examples assume `import { IconButton, IconButtonIcon } from 'react-native-ma
 ```tsx
 // Uncontrolled
 <IconButton toggle defaultSelected={false} variant="filled" tooltip="Bookmark" accessibilityLabel="Bookmark">
-  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 
 // Controlled
 <IconButton toggle selected={isBookmarked} onSelectedChange={setIsBookmarked}
   variant="outlined" tooltip="Bookmark" accessibilityLabel="Bookmark">
-  <IconButtonIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </IconButton>
 ```
 
@@ -499,7 +472,7 @@ All examples assume `import { IconButton, IconButtonIcon } from 'react-native-ma
 
 ```tsx
 <IconButton size="xlarge" shape="square" variant="tonal" tooltip="Play" accessibilityLabel="Play">
-  <IconButtonIcon name="play_arrow" />
+  <Icon name="play_arrow" />
 </IconButton>
 ```
 
@@ -507,11 +480,11 @@ All examples assume `import { IconButton, IconButtonIcon } from 'react-native-ma
 
 ```tsx
 <IconButton width="wide" variant="filled" tooltip="Add" accessibilityLabel="Add">
-  <IconButtonIcon name="add" />
+  <Icon name="add" />
 </IconButton>
 
 <IconButton width="narrow" variant="outlined" tooltip="Edit" accessibilityLabel="Edit">
-  <IconButtonIcon name="edit" />
+  <Icon name="edit" />
 </IconButton>
 ```
 
@@ -521,18 +494,19 @@ Put bare icon buttons in the group and give each a `value` when the group manage
 
 ```tsx
 import { ButtonGroup } from 'react-native-material-design/ui/button-group';
+import { Icon } from 'react-native-material-design/ui/icon';
 
 <ButtonGroup size="small" selectionMode="multi">
   <IconButton value="bold" variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
-    <IconButtonIcon name="format_bold" />
+    <Icon name="format_bold" />
   </IconButton>
   <IconButton value="italic" variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
-    <IconButtonIcon name="format_italic" />
+    <Icon name="format_italic" />
   </IconButton>
   <IconButton value="underline" variant="outlined" tooltip="Underline" accessibilityLabel="Underline">
-    <IconButtonIcon name="format_underlined" />
+    <Icon name="format_underlined" />
   </IconButton>
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 5b938fdc6219 -->
+<!-- docs-sync: 445e8e747d25 -->

@@ -1,6 +1,7 @@
 import React from 'react';
-import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { FAB } from 'react-native-material-design/ui/fab';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design/ui/toolbars';
 
 import { DemoPage } from '../../components/demo/demo-page';
@@ -58,14 +59,14 @@ export default function ToolbarsScreen() {
             <ToolbarContainer>
               {TOOLBAR_ICONS.map(({ name, label }) => (
                 <IconButton key={name} accessibilityLabel={label}>
-                  <IconButtonIcon name={name} />
+                  <Icon name={name} />
                 </IconButton>
               ))}
             </ToolbarContainer>
             {floating && v.fab && (
               <ToolbarFab>
                 <FAB accessibilityLabel="Add">
-                  <FABIcon name="add" />
+                  <Icon name="add" />
                 </FAB>
               </ToolbarFab>
             )}

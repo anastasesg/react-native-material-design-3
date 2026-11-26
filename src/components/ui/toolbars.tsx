@@ -153,10 +153,10 @@ type ToolbarProps = ViewProps & {
  * ```tsx
  * <Toolbar variant="floating" colorStyle="vibrant">
  *   <ToolbarContainer>
- *     <IconButton accessibilityLabel="Bold"><IconButtonIcon name="format_bold" /></IconButton>
+ *     <IconButton accessibilityLabel="Bold"><Icon name="format_bold" /></IconButton>
  *   </ToolbarContainer>
  *   <ToolbarFab>
- *     <FAB accessibilityLabel="Add"><FABIcon name="add" /></FAB>
+ *     <FAB accessibilityLabel="Add"><Icon name="add" /></FAB>
  *   </ToolbarFab>
  * </Toolbar>
  * ```

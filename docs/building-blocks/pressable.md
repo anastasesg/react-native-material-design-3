@@ -289,11 +289,13 @@ import { Surface } from '@/components/custom/surface';
 <Pressable onPress={handlePress} speed="fast" disabled={disabled} hitSlop={hitSlop}>
   <Surface shape="full" elevation={0} interactions={{ shapes: { press: 'small' }, elevations: { hover: 1 } }}>
     <StateLayer color="onPrimary" disabled={disabled} />
-    <ButtonProvider value={ctx}>{children}</ButtonProvider>
+    <ContentAmbient reset value={content}>
+      {children}
+    </ContentAmbient>
   </Surface>
 </Pressable>;
 ```
 
 The building blocks inside read interaction progress automatically via `useInteraction()` — no wiring needed.
 
-<!-- docs-sync: ccf77a3b0bfd -->
+<!-- docs-sync: 7fccb791c657 -->

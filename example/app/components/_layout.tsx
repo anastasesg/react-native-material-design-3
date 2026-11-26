@@ -16,7 +16,8 @@ import {
   AppbarSubtitle,
 } from 'react-native-material-design/ui/app-bar';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 import { SettingsPanel } from '../../components/settings-panel';
 import { EXPANDED_BREAKPOINT } from '../../constants/breakpoints';
@@ -309,16 +310,16 @@ function DrawerLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
             <AppbarLeading>
               <DrawerTrigger asChild>
                 <IconButton accessibilityLabel="Menu">
-                  <IconButtonIcon name="menu" />
+                  <Icon name="menu" />
                 </IconButton>
               </DrawerTrigger>
             </AppbarLeading>
             <AppbarActions>
               <IconButton accessibilityLabel="Search">
-                <IconButtonIcon name="search" />
+                <Icon name="search" />
               </IconButton>
               <IconButton accessibilityLabel="Settings" onPress={onOpenSettings}>
-                <IconButtonIcon name="settings" />
+                <Icon name="settings" />
               </IconButton>
             </AppbarActions>
           </AppbarRow>
@@ -349,10 +350,10 @@ function RailLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
           <AppbarRow>
             <AppbarActions>
               <IconButton accessibilityLabel="Search">
-                <IconButtonIcon name="search" />
+                <Icon name="search" />
               </IconButton>
               <IconButton accessibilityLabel="Settings" onPress={onOpenSettings}>
-                <IconButtonIcon name="settings" />
+                <Icon name="settings" />
               </IconButton>
             </AppbarActions>
           </AppbarRow>

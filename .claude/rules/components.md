@@ -13,9 +13,10 @@ Building blocks have their own docs: `docs/building-blocks/pressable.md`, `surfa
 
 The consumer assembles a component from sub-components. The parent owns state and shares it through context; sub-components read it.
 
-- Content is children, never props. No `label`, `title`, `headline`, `icon`, `leading`, `trailing`, `supportingText`, `badge` or other `ReactNode`, `string` or `MaterialSymbol` props that carry content. Write `<Button><ButtonIcon name="add" /><ButtonLabel>Add</ButtonLabel></Button>`, not `<Button icon="add" label="Add" />`.
+- Content is children, never props. No `label`, `title`, `headline`, `icon`, `leading`, `trailing`, `supportingText`, `badge` or other `ReactNode`, `string` or `MaterialSymbol` props that carry content. Write `<Button><Icon name="add" /><Text>Add</Text></Button>`, not `<Button icon="add" label="Add" />`.
 - One exception: `tooltip` (and `selectedTooltip` on the two FABs) on `IconButton`, `FAB` and `ExtendedFAB`. It is a string shortcut for a plain tooltip that keeps the tree shallow, and it goes through the internal `LabelTooltip` (`src/components/custom/label-tooltip.tsx`). Leaving it out never warns, so a consumer can wrap the component in a `Tooltip` of their own, which is also how a rich or customized tooltip is made. Do not add the prop to another component without asking.
-- Parent state reaches sub-components through `createComponentContext` (`createOptionalComponentContext` when the parent is optional), from `src/utilities/create-component-context.ts`. Each component exports its hook (`useButton`).
+- Parent state reaches sub-components through `createComponentContext` (`createOptionalComponentContext` when the parent is optional), from `src/utilities/create-component-context.ts`. Each such component exports its hook (`useDialog`).
+- A host whose icons and text only need its look publishes the `Content` ambient (`src/utilities/content.ts`) instead, and the consumer places a bare `Icon` and `Text` inside it, as in `Button`. It has no sub-component, context or hook for them. A text part stays where a host has several text styles, and a slot sub-component stays where an icon needs placement, registration or a second color. `chips`, `menus`, `dialog`, `search` and `text-field` still have their own icon parts.
 - No `cloneElement`, no `forwardRef` (React 19 passes `ref` as a prop), no injected props, no `__internal__` props. The one exception is `Slot` (`src/utilities/slot.tsx`), which a trigger uses for `asChild`; see Composition.
 - No child-type scanning in render. A parent must not walk `children` with `child.type === X` to find slots, count children or move them. Each sub-component renders itself where the consumer put it. Scanning `children` inside an `if (__DEV__)` block to warn about bad composition is allowed (`childGuard`, `warnUnexpectedChild`).
 - A component whose layout needs a slot (a trailing area, an anchor) exposes a sub-component for that slot rather than splitting its children.
@@ -30,7 +31,8 @@ A component never knows its host, and a host never knows its children. Read `doc
 - A host that restyles the components it embeds sets one `Defaults` provider around the subtree instead of repeating `variant` or `size` at each call site. A call site's explicit prop still wins.
 - Resolve a value with `firstDefined(prop, ambient, default)`: a prop beats an ambient, and an ambient beats the component default.
 - Corners of adjacent items go through `Edges` into `Surface`'s `shape` and `interactions`, never hand-rolled. Memoize the `applySeam` and `seamInteractions` output, because `Surface` keys its effects on object identity.
-- A component resets `Edges` and `Selection` for its own children, so its seam never leaks into its content.
+- A component resets `Edges` and `Selection` for its own children, so its seam never leaks into its content. A toggle host that publishes `Content` resets `Selection` to its own resolved state (`{ selected }` on a toggle, empty otherwise), which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`.
+- A host publishes `Content` with `reset`. A component whose own icon or text must not take a surrounding host's look (an overlay, a menu or tooltip view, a badge label) publishes an empty one, which `ContentReset` does for a container.
 - Position, index and count of an item come from a scope item, never from `Children.*` or `cloneElement`.
 - A part that opens or toggles something (a drawer, a menu, a dialog) is a trigger: `<XTrigger asChild>` wraps whatever the consumer renders and passes it `onPress` and `aria-expanded` through `Slot`, and without `asChild` it renders a plain `Pressable`. Pass ARIA props, never `accessibilityState` or `accessibilityLabel`. A component that wants to be a trigger child spreads its unknown props onto its root. Read `docs/building-blocks/slot.md`.
 
@@ -38,8 +40,8 @@ A component never knows its host, and a host never knows its children. Read `doc
 
 M3 specs are assembled from a small set of parts, and so is this library. Before writing or rewriting a component, map every part of the spec's anatomy to something that exists, and say which.
 
-- Name the piece for each anatomy item: a component (`Button`, `IconButton`, `Divider`, `Dialog`), a building block (`Pressable`, `Surface`, `StateLayer`) or a sub-component (`IconButtonIcon`). "Text buttons" in a spec is `Button` with the text variant, never a new pressable.
-- A component built on another wraps it in a sub-component that carries the host's sizing and color, as `IconButtonIcon` wraps `Icon`. It does not render the bare part with hand-set styles.
+- Name the piece for each anatomy item: a component (`Button`, `IconButton`, `Divider`, `Dialog`), a building block (`Pressable`, `Surface`, `StateLayer`), a bare `Icon` or `Text` that takes the host's `Content`, or a sub-component (`DialogHeadline`). "Text buttons" in a spec is `Button` with the text variant, never a new pressable.
+- A component built on another carries the host's sizing and color to it: through `Content` for a bare `Icon` or `Text`, as `Button` does, or through a sub-component that wraps the part, as `DialogHeadline` wraps `Text`. It does not style the part by hand.
 - A shell that two or more components share (an overlay with scrim and presence, a header row, a selectable pill) is one part, not a private copy per component. If it does not exist yet, stop and propose building it first.
 - Adding a small public sub-component is the normal way to remove a copy. Do not hold back for API-surface reasons.
 
@@ -73,7 +75,7 @@ DEV-only prop-misuse guards written inline (not in an effect), controllable stat
 
 - Buttons use `accessibilityRole="button"`. A toggle sets `accessibilityState.checked` on native and `aria-pressed` on web, because RN Web maps `selected` to the wrong ARIA attribute.
 - Icon-only usage needs an `accessibilityLabel`; warn in `__DEV__` when it is missing.
-- Icons beside a visible label are hidden from the accessibility tree (`importantForAccessibility="no"`, `accessibilityElementsHidden`).
+- Icons beside a visible label are hidden from the accessibility tree with `aria-hidden`. `Icon` does it by itself inside a `Content` host.
 - Smaller sizes reach 48dp with `hitSlop`.
 
 ## Specs

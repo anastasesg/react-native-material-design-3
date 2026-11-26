@@ -15,7 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/date-pickers/overview) · 
 `DatePicker` is state only. A `DatePickerTrigger` and a `DatePickerView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens. The picker's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import {
   DatePicker,
   DatePickerActions,
@@ -32,11 +32,12 @@ import {
   DatePickerView,
   DatePickerWeekdays,
 } from 'react-native-material-design/ui/date-picker';
+import { Text } from 'react-native-material-design/ui/text';
 
 <DatePicker value={date} onValueChange={setDate}>
   <DatePickerTrigger asChild>
     <Button>
-      <ButtonLabel>Pick a date</ButtonLabel>
+      <Text>Pick a date</Text>
     </Button>
   </DatePickerTrigger>
   <DatePickerView>
@@ -53,12 +54,12 @@ import {
     <DatePickerActions>
       <DatePickerClose asChild>
         <Button>
-          <ButtonLabel>Cancel</ButtonLabel>
+          <Text>Cancel</Text>
         </Button>
       </DatePickerClose>
       <DatePickerConfirm asChild>
         <Button>
-          <ButtonLabel>OK</ButtonLabel>
+          <Text>OK</Text>
         </Button>
       </DatePickerConfirm>
     </DatePickerActions>
@@ -142,7 +143,7 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DatePickerActions` sets `Defaults` for `button` to the text variant, so the buttons a consumer places there look as the spec draws them. `DatePickerHeader` sets `iconButton` to standard, for an icon button placed beside the headline. `DatePickerNav` sets `iconButton` to standard around the two month buttons, which would otherwise be filled. These sit on those rows only, so a button elsewhere in the view keeps its own look, and a prop on a button still wins.
 
-`DatePickerView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection` and the seam scope for the picker's content, so a picker opened from inside a `ButtonGroup` stands alone.
+`DatePickerView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope for the picker's content, so a picker opened from inside a `ButtonGroup` stands alone.
 
 ---
 
@@ -178,4 +179,4 @@ The month and year button is not a `Button`. The spec draws it in `onSurfaceVari
 - The first interactive element does not take focus when the picker opens, and a keyboard Escape is left to the `Modal`'s `onRequestClose`. Neither has been checked on a device.
 - The grid uses seven equal columns of the picker's width, so a narrow window shrinks the date rows' spacing and not the 40dp dates. This has not been checked on a device.
 
-<!-- docs-sync: 4a2b1f885eb2 -->
+<!-- docs-sync: 529d30787b4d -->

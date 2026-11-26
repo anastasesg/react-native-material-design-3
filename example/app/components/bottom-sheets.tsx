@@ -7,9 +7,10 @@ import {
   BottomSheetTrigger,
   BottomSheetView,
 } from 'react-native-material-design/ui/bottom-sheet';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Divider } from 'react-native-material-design/ui/divider';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -68,7 +69,7 @@ export default function BottomSheetsScreen() {
           renderPreview={() => (
             <BottomSheetTrigger asChild>
               <Button>
-                <ButtonLabel>Show bottom sheet</ButtonLabel>
+                <Text>Show bottom sheet</Text>
               </Button>
             </BottomSheetTrigger>
           )}
@@ -86,7 +87,7 @@ export default function BottomSheetsScreen() {
             {showClose ? (
               <BottomSheetClose asChild>
                 <IconButton variant="standard" accessibilityLabel="Close bottom sheet">
-                  <IconButtonIcon name="close" />
+                  <Icon name="close" />
                 </IconButton>
               </BottomSheetClose>
             ) : null}

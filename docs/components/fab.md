@@ -10,30 +10,20 @@ M3 Spec: [Overview](https://m3.material.io/components/floating-action-button/ove
 
 ## Composition Pattern
 
-FAB uses a **compound component** pattern. Instead of passing content via props, consumers assemble sub-components as children:
+FAB uses a **compound component** pattern. Instead of passing content via props, consumers place a bare `Icon` inside it:
 
 ```tsx
-import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
+import { FAB } from 'react-native-material-design/ui/fab';
+import { Icon } from 'react-native-material-design/ui/icon';
 
 <FAB onPress={handleCompose} tooltip="Compose">
-  <FABIcon name="edit" />
+  <Icon name="edit" />
 </FAB>;
 ```
 
-State flows from `FAB` to sub-components via React Context (`createComponentContext` from `@/utilities/create-component-context`). Sub-components call `useFAB()` to read parent state — no prop injection or `cloneElement`.
+`FAB` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` takes the icon size for the FAB's `size`, the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the FAB, and a `style` applies last. The FAB publishes no `text` entry. It has no sub-components, context or hook of its own.
 
-### Sub-components
-
-| Component | Purpose                                                              |
-| --------- | -------------------------------------------------------------------- |
-| `FAB`     | Root — manages state, renders Pressable + Surface + StateLayer       |
-| `FABIcon` | Icon — auto-sizes based on parent `size`, swaps on toggle selection  |
-
-Sub-components **must** be used inside a `FAB`. Using them outside throws:
-
-```
-<FAB> sub-component used outside of <FAB>.
-```
+The FAB resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the FAB is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the FAB's `size`, `colorStyle` or `disabled`.
 
 ---
 
@@ -66,7 +56,7 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 ```tsx
 <Defaults value={{ fab: { size: 'large', colorStyle: 'tertiary' } }}>
   <FAB accessibilityLabel="Compose">
-    <FABIcon name="edit" />
+    <Icon name="edit" />
   </FAB>
 </Defaults>
 ```
@@ -74,17 +64,6 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 `ExtendedFAB` does not read them.
 
 Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`) except `disabled`, `style`, `children`, and `accessibilityLabel` (which are declared explicitly).
-
-### FABIconProps
-
-Extends `IconProps` from the `Icon` component.
-
-| Prop           | Type             | Description                                             |
-| -------------- | ---------------- | ------------------------------------------------------- |
-| `name`         | `MaterialSymbol` | Icon name (from Material Symbols)                       |
-| `selectedName` | `MaterialSymbol` | Alternate icon name used when parent toggle is selected |
-
-Size and color are derived from the parent `FAB` context — do not set them manually.
 
 ---
 
@@ -171,18 +150,18 @@ Powered by `useControllableState` (`@/hooks/use-controllable-state`):
 ```tsx
 // Uncontrolled — manages its own state
 <FAB toggle tooltip="Bookmark">
-  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 
 // Controlled — parent manages state
 <FAB toggle selected={isSaved} onSelectedChange={setIsSaved} tooltip="Bookmark">
-  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 ```
 
 ### Current Toggle Behavior
 
-Toggle currently drives **icon glyph swap only** (`FABIcon.selectedName`). Container color and shape visual differentiation are not yet implemented — pending M3 Expressive publication of toggle FAB visual tokens. When the spec is published, a `selection` variant axis will be added to the stylesheet.
+Toggle currently drives **icon glyph swap only** (the `Icon`'s `selectedName`). Container color and shape visual differentiation are not yet implemented — pending M3 Expressive publication of toggle FAB visual tokens. When the spec is published, a `selection` variant axis will be added to the stylesheet.
 
 ### Toggle Accessibility
 
@@ -201,8 +180,9 @@ Pressable                       ← gesture tracking (speed="fast"), interaction
   └─ Surface                    ← animated borderRadius + elevation shadow (3, hover 4) + focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint)
       │                            + disabled container overlay (onSurface @ 12% opacity)
-      └─ FABProvider             ← FAB context (size, colorStyle, disabled, selected)
-          └─ FABIcon             ← auto-sized Material Symbol icon
+      └─ SelectionAmbient (reset) ← the FAB's own selection state, for the content
+          └─ ContentAmbient (reset) ← icon size, icon color, dimmed
+              └─ Icon            ← Material Symbol icon
 ```
 
 ### Building Block Responsibilities
@@ -292,7 +272,7 @@ The root `Pressable` has `minWidth`/`minHeight` equal to the container size, so 
 
 - Using `disabled={true}` (M3 recommends hiding instead)
 - Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}`
-- Unexpected children (non-`FABIcon` elements) via `childGuard`
+- Unexpected children via `childGuard`: a direct child whose `displayName` is not `Icon`
 
 ---
 
@@ -300,37 +280,33 @@ The root `Pressable` has `minWidth`/`minHeight` equal to the container size, so 
 
 ### Unistyles Variants
 
-The stylesheet uses three variant axes: `size`, `colorStyle`, and `disabled`. Both components call `useVariants` with the full set:
+The stylesheet uses three variant axes: `size`, `colorStyle`, and `disabled`. `FAB` calls `useVariants` once with all three:
 
 ```tsx
-// FAB root and FABIcon
 styles.useVariants({ size, colorStyle, disabled });
 ```
 
+The icon has no stylesheet here. The FAB passes a theme color role through `Content`, the state layer color of the `colorStyle` or `onSurface` when disabled, and `Icon` resolves it in its own stylesheet. The icon size comes from the `FAB_ICON_SIZE` table.
+
 ### Style Override Points
 
-| Prop                 | Target                                   |
-| -------------------- | ---------------------------------------- |
-| `style`              | Root `Pressable` wrapper                 |
-| `containerStyle`     | Inner `Surface` (the visible FAB)        |
-| `style` on `FABIcon` | Icon sub-component                       |
+| Prop              | Target                            |
+| ----------------- | --------------------------------- |
+| `style`           | Root `Pressable` wrapper          |
+| `containerStyle`  | Inner `Surface` (the visible FAB) |
+| `style` on `Icon` | The icon, applied last            |
 
 ---
 
 ## Exports
 
 ```tsx
-// Components
-export { FAB, FABIcon };
-
-// Context hook — allows custom sub-components to read parent FAB state.
-// Returns { size, colorStyle, disabled, selected }.
-export { useFAB };
+// Component
+export { FAB };
 
 // Types
 export type {
   FABProps,
-  FABIconProps,
   FABSize,
   FABColorStyle,
   FABShapeSpec, // Re-export of ShapeSpec
@@ -361,7 +337,7 @@ All inferred values are documented in source comments with explicit notes about 
 
 ```tsx
 <FAB onPress={handleCompose} tooltip="Compose">
-  <FABIcon name="edit" />
+  <Icon name="edit" />
 </FAB>
 ```
 
@@ -370,12 +346,12 @@ All inferred values are documented in source comments with explicit notes about 
 ```tsx
 // Regular (56dp) — compact
 <FAB size="regular" tooltip="Add">
-  <FABIcon name="add" />
+  <Icon name="add" />
 </FAB>
 
 // Large (96dp) — prominent
 <FAB size="large" tooltip="Create">
-  <FABIcon name="add" />
+  <Icon name="add" />
 </FAB>
 ```
 
@@ -383,11 +359,11 @@ All inferred values are documented in source comments with explicit notes about 
 
 ```tsx
 <FAB colorStyle="tertiary" tooltip="Navigate">
-  <FABIcon name="navigation" />
+  <Icon name="navigation" />
 </FAB>
 
 <FAB colorStyle="secondary" tooltip="Search">
-  <FABIcon name="search" />
+  <Icon name="search" />
 </FAB>
 ```
 
@@ -396,12 +372,12 @@ All inferred values are documented in source comments with explicit notes about 
 ```tsx
 // Uncontrolled
 <FAB toggle tooltip="Bookmark">
-  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 
 // Controlled
 <FAB toggle selected={isSaved} onSelectedChange={setIsSaved} tooltip="Bookmark">
-  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 ```
 
@@ -410,12 +386,12 @@ All inferred values are documented in source comments with explicit notes about 
 ```tsx
 // Custom rest shape
 <FAB restShape="full" tooltip="Add">
-  <FABIcon name="add" />
+  <Icon name="add" />
 </FAB>
 
 // Disable shape morphing (e.g., inside a FAB menu)
 <FAB interactionShapes={{}} tooltip="Add">
-  <FABIcon name="add" />
+  <Icon name="add" />
 </FAB>
 ```
 
@@ -425,8 +401,8 @@ All inferred values are documented in source comments with explicit notes about 
 const elevation = useSharedValue(3);
 
 <FAB elevation={elevation} tooltip="Create">
-  <FABIcon name="add" />
+  <Icon name="add" />
 </FAB>;
 ```
 
-<!-- docs-sync: bf58c8b4e894 -->
+<!-- docs-sync: e124d7434896 -->

@@ -97,7 +97,7 @@ type DrawerTriggerProps = PressableProps & {
  * ```tsx
  * <DrawerTrigger asChild>
  *   <IconButton accessibilityLabel="Menu">
- *     <IconButtonIcon name="menu" />
+ *     <Icon name="menu" />
  *   </IconButton>
  * </DrawerTrigger>
  * ```

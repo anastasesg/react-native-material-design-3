@@ -24,14 +24,15 @@ import {
   AppbarSubtitle,
   AppbarTitle,
 } from 'react-native-material-design/ui/app-bar';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 // Small: the title block sits inside the row.
 <Appbar>
   <AppbarRow>
     <AppbarLeading>
       <IconButton accessibilityLabel="Back">
-        <IconButtonIcon name="arrow_back" />
+        <Icon name="arrow_back" />
       </IconButton>
     </AppbarLeading>
     <AppbarContent>
@@ -39,7 +40,7 @@ import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon
     </AppbarContent>
     <AppbarActions>
       <IconButton accessibilityLabel="More">
-        <IconButtonIcon name="more_vert" />
+        <Icon name="more_vert" />
       </IconButton>
     </AppbarActions>
   </AppbarRow>
@@ -124,7 +125,7 @@ The providers sit on the slots, not on the root, so a button the consumer places
     <AppbarLeading>
       <DrawerTrigger asChild>
         <IconButton accessibilityLabel="Menu">
-          <IconButtonIcon name="menu" />
+          <Icon name="menu" />
         </IconButton>
       </DrawerTrigger>
     </AppbarLeading>

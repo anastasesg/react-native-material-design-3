@@ -10,33 +10,30 @@ M3 Spec: [Overview](https://m3.material.io/components/extended-fab/overview) · 
 
 ## Composition Pattern
 
-ExtendedFAB uses a **compound component** pattern. Consumers assemble sub-components as children:
+ExtendedFAB uses a **compound component** pattern. Consumers place a bare `Icon` and `Text` inside it as children:
 
 ```tsx
-import { ExtendedFAB, ExtendedFABIcon, ExtendedFABLabel } from 'react-native-material-design/ui/extended-fab';
+import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 
 // accessibilityLabel is optional — the visible label text provides the accessible name
 <ExtendedFAB onPress={handleCompose}>
-  <ExtendedFABIcon name="edit" />
-  <ExtendedFABLabel>Compose</ExtendedFABLabel>
+  <Icon name="edit" />
+  <Text>Compose</Text>
 </ExtendedFAB>;
 ```
 
-State flows from `ExtendedFAB` to sub-components via React Context (`createComponentContext` from `@/utilities/create-component-context`). Sub-components call `useExtendedFAB()` to read parent state — no prop injection or `cloneElement`.
+`ExtendedFAB` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` and `Text` take their size, color and typography from it, with no prop injection or `cloneElement`. It has no sub-components, context or hook of its own.
 
-### Sub-components
+| Part   | From the Extended FAB                                                                               |
+| ------ | --------------------------------------------------------------------------------------------------- |
+| `Icon` | The icon size for the `size`, the content color, the disabled opacity. It is hidden from screen readers |
+| `Text` | The `title` variant and the label size for the `size`, the content color, the disabled opacity      |
 
-| Component          | Purpose                                                                     |
-| ------------------ | --------------------------------------------------------------------------- |
-| `ExtendedFAB`      | Root — manages state, renders Pressable + Surface + StateLayer              |
-| `ExtendedFABIcon`  | Icon — auto-sizes based on parent `size`, swaps on toggle selection         |
-| `ExtendedFABLabel` | Text label — auto-selects typography variant (`title medium`/`title large`) |
+A prop on the `Icon` or `Text` wins over the Extended FAB, and a `style` applies last. A `variant` or `size` on the `Text` therefore leaves the typography for that size. Place the `Icon` before the `Text`: the container is a row, so this puts the icon on the left in LTR and on the right in RTL.
 
-Sub-components **must** be used inside an `ExtendedFAB`. Using them outside throws:
-
-```
-<ExtendedFAB> sub-component used outside of <ExtendedFAB>.
-```
+The Extended FAB resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while it is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for its `size`, `colorStyle` or `disabled`.
 
 ---
 
@@ -66,22 +63,7 @@ Sub-components **must** be used inside an `ExtendedFAB`. Using them outside thro
 
 Plus all other `PressableProps` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`) except `disabled`, `style`, and `children` (which are declared explicitly).
 
-Unlike icon-only `FAB`, `accessibilityLabel` is not strictly required — the visible `ExtendedFABLabel` text provides the accessible name via RN's child text aggregation. `accessibilityLabel` can be provided to override the default (e.g., when the visible label is abbreviated: if the button says "Create", the label might say "Create a new invite").
-
-### ExtendedFABIconProps
-
-Extends `IconProps` from the `Icon` component.
-
-| Prop           | Type             | Description                                             |
-| -------------- | ---------------- | ------------------------------------------------------- |
-| `name`         | `MaterialSymbol` | Icon name (from Material Symbols)                       |
-| `selectedName` | `MaterialSymbol` | Alternate icon name used when parent toggle is selected |
-
-Size and color are derived from the parent `ExtendedFAB` context — do not set them manually.
-
-### ExtendedFABLabelProps
-
-Extends `TextProps`. Typography `variant` (`title`) and `size` are derived from the parent `ExtendedFAB`'s size — consumer-supplied values for these two fields are ignored.
+Unlike icon-only `FAB`, `accessibilityLabel` is not strictly required — the visible `Text` label provides the accessible name via RN's child text aggregation. `accessibilityLabel` can be provided to override the default (e.g., when the visible label is abbreviated: if the button says "Create", the label might say "Create a new invite").
 
 ---
 
@@ -166,20 +148,20 @@ Powered by `useControllableState` (`@/hooks/use-controllable-state`):
 ```tsx
 // Uncontrolled — manages its own state
 <ExtendedFAB toggle>
-  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Bookmark</Text>
 </ExtendedFAB>
 
 // Controlled — parent manages state
 <ExtendedFAB toggle selected={isSaved} onSelectedChange={setIsSaved}>
-  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Bookmark</Text>
 </ExtendedFAB>
 ```
 
 ### Current Toggle Behavior
 
-Toggle currently drives **icon glyph swap only** (`ExtendedFABIcon.selectedName`). Container color and other visual differentiation are not yet implemented — pending M3 Expressive publication of toggle FAB visual tokens.
+Toggle currently drives **icon glyph swap only** (the `Icon`'s `selectedName`). Container color and other visual differentiation are not yet implemented — pending M3 Expressive publication of toggle FAB visual tokens.
 
 ### Toggle-Aware Labels
 
@@ -193,8 +175,8 @@ In toggle mode, `selectedTooltip` and `selectedAccessibilityLabel` provide state
   accessibilityLabel="Bookmark this page"
   selectedAccessibilityLabel="Remove bookmark from this page"
 >
-  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Bookmark</Text>
 </ExtendedFAB>
 ```
 
@@ -217,9 +199,10 @@ Pressable                         ← gesture tracking (speed="fast"), interacti
   └─ Surface                      ← animated borderRadius + elevation shadow (3, hover 4) + focus ring
       ├─ StateLayer               ← interaction feedback overlay (press/hover/focus tint)
       │                             + disabled container overlay (onSurface @ 12% opacity)
-      └─ ExtendedFABProvider      ← React Context (size, colorStyle, disabled, selected)
-          ├─ ExtendedFABIcon      ← auto-sized Material Symbol icon
-          └─ ExtendedFABLabel     ← auto-typed Text label
+      └─ SelectionAmbient (reset) ← its own selection state, for the content
+          └─ ContentAmbient (reset) ← icon size, text style, content color, dimmed
+              ├─ Icon             ← Material Symbol icon
+              └─ Text             ← label
 ```
 
 ### Building Block Responsibilities
@@ -270,7 +253,7 @@ When `disabled={true}`:
 
 ### Labeling
 
-Extended FABs have visible text via `ExtendedFABLabel`, so a separate `accessibilityLabel` is not strictly required — the label text provides the accessible name automatically via RN's child text aggregation. When `accessibilityLabel` is provided, it overrides the default.
+Extended FABs have visible text, the `Text` child, so a separate `accessibilityLabel` is not strictly required — the label text provides the accessible name automatically via RN's child text aggregation. When `accessibilityLabel` is provided, it overrides the default.
 
 Unlike icon-only `FAB`, `tooltip` is **not** used as a fallback `accessibilityLabel` — the M3 spec states "the extended FAB doesn't need a tooltip because it already has a visible label." The tooltip prop only renders the tooltip overlay; it does not affect the accessible name.
 
@@ -307,8 +290,8 @@ In `__DEV__` mode, warnings fire for:
 - Using `disabled={true}` (M3 recommends hiding instead)
 - Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}`
 - Using `colorStyle="surface"` (M3 Expressive deprecates this — "no longer recommended")
-- Passing unexpected children (not `ExtendedFABIcon` or `ExtendedFABLabel`)
-- Having an `ExtendedFABIcon` without an `ExtendedFABLabel` (M3 spec requires a text label)
+- Passing unexpected direct children: ones whose `displayName` is neither `Icon` nor `Text`
+- Having an `Icon` without a `Text` (M3 spec requires a text label)
 
 ---
 
@@ -316,39 +299,34 @@ In `__DEV__` mode, warnings fire for:
 
 ### Unistyles Variants
 
-The stylesheet uses three variant axes: `size`, `colorStyle`, and `disabled`. All three components call `useVariants` with the full set:
+The stylesheet uses three variant axes: `size`, `colorStyle`, and `disabled`. `ExtendedFAB` calls `useVariants` once with all three:
 
 ```tsx
-// ExtendedFAB root, ExtendedFABIcon, and ExtendedFABLabel
 styles.useVariants({ size, colorStyle, disabled });
 ```
 
+The icon and label have no stylesheet here. The Extended FAB passes a theme color role through `Content`, the state layer color of the `colorStyle` or `onSurface` when disabled, and `Icon` and `Text` resolve it in their own stylesheets. The icon size and label size come from the `EFAB_ICON_SIZE` and `EFAB_LABEL_SIZE` tables.
+
 ### Style Override Points
 
-| Prop                          | Target                                   |
-| ----------------------------- | ---------------------------------------- |
-| `style`                       | Root `Pressable` wrapper                 |
-| `containerStyle`              | Inner `Surface` (the visible FAB)        |
-| `style` on `ExtendedFABIcon`  | Icon sub-component                       |
-| `style` on `ExtendedFABLabel` | Label sub-component                      |
+| Prop              | Target                            |
+| ----------------- | --------------------------------- |
+| `style`           | Root `Pressable` wrapper          |
+| `containerStyle`  | Inner `Surface` (the visible FAB) |
+| `style` on `Icon` | The icon, applied last            |
+| `style` on `Text` | The label, applied last           |
 
 ---
 
 ## Exports
 
 ```tsx
-// Components
-export { ExtendedFAB, ExtendedFABIcon, ExtendedFABLabel };
-
-// Context hook — allows custom sub-components to read parent ExtendedFAB state.
-// Returns { size, colorStyle, disabled, selected }.
-export { useExtendedFAB };
+// Component
+export { ExtendedFAB };
 
 // Types
 export type {
   ExtendedFABProps,
-  ExtendedFABIconProps,
-  ExtendedFABLabelProps,
   ExtendedFABSize,
   ExtendedFABColorStyle,
   ExtendedFABShapeSpec, // Re-export of ShapeSpec
@@ -364,12 +342,12 @@ export type {
 | --------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
 | Size names                  | `small` (deprecated), `regular`, `medium`, `large` | `small`, `medium`, `large`                                             |
 | Layout                      | Square (width = height)                            | Flexible width (with minWidth), fixed height, `flexDirection: 'row'`   |
-| Sub-components              | `FABIcon`                                          | `ExtendedFABIcon`, `ExtendedFABLabel`                                  |
+| Content                     | `Icon`                                             | `Icon` and `Text`                                                      |
 | Accessibility label         | Required (`accessibilityLabel` or `tooltip`)       | Optional (label text provides accessible name)                         |
 | Toggle a11y                 | `selectedAccessibilityLabel`, `selectedTooltip`    | `selectedAccessibilityLabel`, `selectedTooltip`                        |
 | Tooltip → a11y              | `tooltip` falls back as `accessibilityLabel`       | `tooltip` does **not** fall back (visible label suffices)              |
 | Rest-shape transition speed | `'fast'` (`Surface` default)                       | `'default'` (passed to `Surface`; the press morph is `'fast'` on both) |
-| Child guard                 | Validates `FABIcon` only                           | Validates `ExtendedFABIcon` + `ExtendedFABLabel`                       |
+| Child guard                 | Accepts `Icon` only                                | Accepts `Icon` and `Text`                                              |
 
 ---
 
@@ -393,8 +371,8 @@ The other inferred values are documented in source comments with explicit notes 
 
 ```tsx
 <ExtendedFAB onPress={handleCompose}>
-  <ExtendedFABIcon name="edit" />
-  <ExtendedFABLabel>Compose</ExtendedFABLabel>
+  <Icon name="edit" />
+  <Text>Compose</Text>
 </ExtendedFAB>
 ```
 
@@ -403,14 +381,14 @@ The other inferred values are documented in source comments with explicit notes 
 ```tsx
 // Small (56dp) — compact
 <ExtendedFAB size="small">
-  <ExtendedFABIcon name="add" />
-  <ExtendedFABLabel>New</ExtendedFABLabel>
+  <Icon name="add" />
+  <Text>New</Text>
 </ExtendedFAB>
 
 // Large (96dp) — prominent
 <ExtendedFAB size="large">
-  <ExtendedFABIcon name="add" />
-  <ExtendedFABLabel>Create Project</ExtendedFABLabel>
+  <Icon name="add" />
+  <Text>Create Project</Text>
 </ExtendedFAB>
 ```
 
@@ -418,13 +396,13 @@ The other inferred values are documented in source comments with explicit notes 
 
 ```tsx
 <ExtendedFAB colorStyle="tertiary">
-  <ExtendedFABIcon name="navigation" />
-  <ExtendedFABLabel>Navigate</ExtendedFABLabel>
+  <Icon name="navigation" />
+  <Text>Navigate</Text>
 </ExtendedFAB>
 
 <ExtendedFAB colorStyle="secondary">
-  <ExtendedFABIcon name="search" />
-  <ExtendedFABLabel>Search</ExtendedFABLabel>
+  <Icon name="search" />
+  <Text>Search</Text>
 </ExtendedFAB>
 ```
 
@@ -433,14 +411,14 @@ The other inferred values are documented in source comments with explicit notes 
 ```tsx
 // Uncontrolled
 <ExtendedFAB toggle>
-  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Bookmark</Text>
 </ExtendedFAB>
 
 // Controlled
 <ExtendedFAB toggle selected={isSaved} onSelectedChange={setIsSaved}>
-  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Bookmark</Text>
 </ExtendedFAB>
 ```
 
@@ -449,14 +427,14 @@ The other inferred values are documented in source comments with explicit notes 
 ```tsx
 // Custom rest shape
 <ExtendedFAB restShape="full">
-  <ExtendedFABIcon name="add" />
-  <ExtendedFABLabel>Add</ExtendedFABLabel>
+  <Icon name="add" />
+  <Text>Add</Text>
 </ExtendedFAB>
 
 // Disable shape morphing
 <ExtendedFAB interactionShapes={{}}>
-  <ExtendedFABIcon name="add" />
-  <ExtendedFABLabel>Add</ExtendedFABLabel>
+  <Icon name="add" />
+  <Text>Add</Text>
 </ExtendedFAB>
 ```
 
@@ -464,8 +442,8 @@ The other inferred values are documented in source comments with explicit notes 
 
 ```tsx
 <ExtendedFAB tooltip="Create a new document">
-  <ExtendedFABIcon name="add" />
-  <ExtendedFABLabel>New</ExtendedFABLabel>
+  <Icon name="add" />
+  <Text>New</Text>
 </ExtendedFAB>
 ```
 
@@ -479,9 +457,9 @@ The other inferred values are documented in source comments with explicit notes 
   accessibilityLabel="Bookmark this page"
   selectedAccessibilityLabel="Remove bookmark from this page"
 >
-  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
-  <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+  <Text>Bookmark</Text>
 </ExtendedFAB>
 ```
 
-<!-- docs-sync: 28a0639b7fbc -->
+<!-- docs-sync: 8006e405899d -->

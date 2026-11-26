@@ -30,7 +30,7 @@ import { Pressable, type PressableProps, type TapEvent } from '@/components/cust
 import { StateLayer } from '@/components/custom/state-layer';
 import { Surface } from '@/components/custom/surface';
 import { Icon, type MaterialSymbol } from '@/components/ui/icon';
-import { IconButton, IconButtonIcon, type IconButtonProps } from '@/components/ui/icon-button';
+import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
@@ -467,7 +467,7 @@ function SearchBack({ accessibilityLabel = 'Back', onPress, ...props }: SearchBa
 
   return (
     <IconButton accessibilityLabel={accessibilityLabel} onPress={handlePress} {...props}>
-      <IconButtonIcon name="arrow_back" />
+      <Icon name="arrow_back" />
     </IconButton>
   );
 }

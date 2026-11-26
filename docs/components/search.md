@@ -15,6 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/search/overview) · [Specs
 `Search` is a compound component with two halves: `SearchBar`, the collapsed pill that sits in the page, and `SearchView`, the expanded overlay. Each half holds its own `SearchInput`, because the bar shows a placeholder and the view's header holds the text field.
 
 ```tsx
+import { Icon } from 'react-native-material-design/ui/icon';
 import {
   Search,
   SearchBack,
@@ -25,14 +26,14 @@ import {
   SearchLeadingIcon,
   SearchView,
 } from 'react-native-material-design/ui/search';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 <Search open={open} onOpenChange={setOpen} layout="docked">
   <SearchBar>
     <SearchLeadingIcon name="search" />
     <SearchInput placeholder="Search" value={query} />
     <IconButton accessibilityLabel="Voice search">
-      <IconButtonIcon name="mic" />
+      <Icon name="mic" />
     </IconButton>
   </SearchBar>
   <SearchView>
@@ -142,4 +143,4 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 - `usePresence` is not used because it ignores reduced motion; the root keeps its own presence on `useMotionConfig`.
 - The divided style and predictive back are not built.
 
-<!-- docs-sync: d49c6a85b4fc -->
+<!-- docs-sync: d25e878940f6 -->

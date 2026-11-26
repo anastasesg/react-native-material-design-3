@@ -15,7 +15,8 @@ M3 Spec: [Overview](https://m3.material.io/components/menus/overview) · [Specs]
 `Menu` holds the open state and the selection, and draws nothing. A `MenuTrigger` wraps what opens the menu, and a `MenuView` holds the content.
 
 ```tsx
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   Menu,
   MenuItem,
@@ -29,7 +30,7 @@ import {
 <Menu>
   <MenuTrigger asChild>
     <IconButton accessibilityLabel="More options">
-      <IconButtonIcon name="more_vert" />
+      <Icon name="more_vert" />
     </IconButton>
   </MenuTrigger>
   <MenuView>
@@ -132,7 +133,7 @@ The rest of `PressableProps` passes through.
 <Menu selectionMode="single" defaultValue="comfortable">
   <MenuTrigger asChild>
     <Button>
-      <ButtonLabel>Density</ButtonLabel>
+      <Text>Density</Text>
     </Button>
   </MenuTrigger>
   <MenuView>
@@ -247,7 +248,7 @@ None of this has been checked with a screen reader.
 
 ## Ambients
 
-`MenuView` resets `Edges`, `Selection` and the seam scope for its content, so a menu opened from inside a button group stands alone. `Defaults` is not reset. An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
+`MenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
 
 ---
 
@@ -292,4 +293,4 @@ export {
 };
 ```
 
-<!-- docs-sync: d708c393101b -->
+<!-- docs-sync: 7b8af4176b5f -->

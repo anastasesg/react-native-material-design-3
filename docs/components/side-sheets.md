@@ -15,8 +15,9 @@ M3 Spec: [Overview](https://m3.material.io/components/side-sheets/overview) · [
 `SideSheet` is state only. A `SideSheetTrigger` and a `SideSheetView` go under it: the trigger stays in the page, and the view is the sheet that opens. The sheet's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   SideSheet,
   SideSheetActions,
@@ -27,11 +28,12 @@ import {
   SideSheetTrigger,
   SideSheetView,
 } from 'react-native-material-design/ui/side-sheets';
+import { Text } from 'react-native-material-design/ui/text';
 
 <SideSheet>
   <SideSheetTrigger asChild>
     <Button>
-      <ButtonLabel>Filters</ButtonLabel>
+      <Text>Filters</Text>
     </Button>
   </SideSheetTrigger>
   <SideSheetView>
@@ -39,7 +41,7 @@ import {
       <SideSheetHeadline>Filters</SideSheetHeadline>
       <SideSheetClose asChild>
         <IconButton accessibilityLabel="Close side sheet">
-          <IconButtonIcon name="close" />
+          <Icon name="close" />
         </IconButton>
       </SideSheetClose>
     </SideSheetHeader>
@@ -47,7 +49,7 @@ import {
     <SideSheetActions showDivider>
       <SideSheetClose asChild>
         <Button onPress={apply}>
-          <ButtonLabel>Apply</ButtonLabel>
+          <Text>Apply</Text>
         </Button>
       </SideSheetClose>
     </SideSheetActions>
@@ -64,7 +66,7 @@ A standard sheet renders where its view is written and takes width from the row 
   <PageHeader>
     <SideSheetTrigger asChild>
       <IconButton accessibilityLabel="Details">
-        <IconButtonIcon name="info" />
+        <Icon name="info" />
       </IconButton>
     </SideSheetTrigger>
   </PageHeader>
@@ -171,7 +173,7 @@ The modal overlay is an RN `Modal`, like the library's other overlays, because t
 
 `SideSheetHeader` sets `Defaults` for `iconButton` to small and standard, for its back and close buttons and any other icon button put there. A prop on a button still wins. The defaults sit on the header only, so buttons in the content and the actions keep their own look.
 
-`SideSheetView` resets `Edges`, `Selection` and the seam scope around the container, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam. It reads no ambient.
+`SideSheetView` resets `Edges`, `Selection`, `Content` and the seam scope around the container, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam, and one written inside a button does not take its icon and text styles. It reads no ambient.
 
 ---
 
@@ -223,4 +225,4 @@ export {
 };
 ```
 
-<!-- docs-sync: d18e3b2de834 -->
+<!-- docs-sync: fb327608822c -->

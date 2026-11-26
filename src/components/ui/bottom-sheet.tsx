@@ -346,7 +346,7 @@ function useFitHeight({ hasContent, measuredHeight }: MeasureInput) {
  * ```tsx
  * <BottomSheet>
  *   <BottomSheetTrigger asChild>
- *     <Button><ButtonLabel>Share</ButtonLabel></Button>
+ *     <Button><Text>Share</Text></Button>
  *   </BottomSheetTrigger>
  *   <BottomSheetView>
  *     <BottomSheetDragHandle />
@@ -378,7 +378,7 @@ function BottomSheet({ open: openProp, defaultOpen = false, onOpenChange, childr
  * @example
  * ```tsx
  * <BottomSheetTrigger asChild>
- *   <Button><ButtonLabel>Share</ButtonLabel></Button>
+ *   <Button><Text>Share</Text></Button>
  * </BottomSheetTrigger>
  * ```
  */
@@ -403,7 +403,7 @@ function BottomSheetTrigger({ children, ...props }: BottomSheetTriggerProps) {
  * @example
  * ```tsx
  * <BottomSheetClose asChild>
- *   <IconButton accessibilityLabel="Close bottom sheet"><IconButtonIcon name="close" /></IconButton>
+ *   <IconButton accessibilityLabel="Close bottom sheet"><Icon name="close" /></IconButton>
  * </BottomSheetClose>
  * ```
  */

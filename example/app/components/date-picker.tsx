@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import {
   DatePicker,
   DatePickerActions,
@@ -89,7 +89,7 @@ export default function DatePickerScreen() {
             >
               <DatePickerTrigger asChild>
                 <Button>
-                  <ButtonLabel>Pick a date</ButtonLabel>
+                  <Text>Pick a date</Text>
                 </Button>
               </DatePickerTrigger>
               <DatePickerView accessibilityLabel={v.accessibilityLabel} scrimLabel={v.scrimLabel}>
@@ -106,12 +106,12 @@ export default function DatePickerScreen() {
                 <DatePickerActions>
                   <DatePickerClose asChild>
                     <Button>
-                      <ButtonLabel>Cancel</ButtonLabel>
+                      <Text>Cancel</Text>
                     </Button>
                   </DatePickerClose>
                   <DatePickerConfirm asChild>
                     <Button>
-                      <ButtonLabel>OK</ButtonLabel>
+                      <Text>OK</Text>
                     </Button>
                   </DatePickerConfirm>
                 </DatePickerActions>

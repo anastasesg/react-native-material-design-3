@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   Menu,
   MenuDivider,
@@ -164,7 +165,7 @@ export default function MenusScreen() {
           >
             <MenuTrigger asChild>
               <IconButton accessibilityLabel="More options">
-                <IconButtonIcon name="more_vert" />
+                <Icon name="more_vert" />
               </IconButton>
             </MenuTrigger>
             <MenuView layout={grouped ? 'grouped' : 'standard'} scrollable={grouped ? undefined : v.scrollable}>

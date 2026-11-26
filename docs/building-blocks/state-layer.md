@@ -156,7 +156,7 @@ StateLayer goes inside a Surface, as the first child, so it is clipped to the sh
 <Pressable onPress={handlePress} speed="fast">
   <Surface shape="full">
     <StateLayer color="onPrimary" />
-    <ButtonLabel>Click me</ButtonLabel>
+    <Text>Click me</Text>
   </Surface>
 </Pressable>
 ```
@@ -170,4 +170,4 @@ export type { StateLayerProps };
 export { StateLayer };
 ```
 
-<!-- docs-sync: 23fb9ecc1d88 -->
+<!-- docs-sync: 0b2df8b1b172 -->

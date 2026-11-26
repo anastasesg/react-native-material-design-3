@@ -13,15 +13,16 @@ M3 Spec: [Overview](https://m3.material.io/components/button-groups/overview) ·
 A group holds bare [`Button`](./button.md)s and [`IconButton`](./icon-button.md)s. Give each a `value` when the group manages selection:
 
 ```tsx
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { ButtonGroup } from 'react-native-material-design/ui/button-group';
+import { Text } from 'react-native-material-design/ui/text';
 
 <ButtonGroup variant="connected" size="large" selectionMode="single" value={view} onValueChange={setView}>
   <Button value="day" variant="tonal">
-    <ButtonLabel>Day</ButtonLabel>
+    <Text>Day</Text>
   </Button>
   <Button value="week" variant="tonal">
-    <ButtonLabel>Week</ButtonLabel>
+    <Text>Week</Text>
   </Button>
 </ButtonGroup>;
 ```
@@ -170,7 +171,7 @@ The group creates one shared value, `grow`: a list with the dp each item is wide
 
 ### Reset
 
-Each slot resets `Edges` and `Selection` before providing its own, except that an `Edges` already set above the button wins, so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. The buttons reset both for their own children. `Defaults` is not reset: subtree-wide is the point.
+Each slot resets `Edges` and `Selection` before providing its own, except that an `Edges` already set above the button wins, so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. Each button resets `Edges` for its own children, resets `Selection` to its own state and publishes its own [`Content`](../building-blocks/ambients.md#content). `Defaults` is not reset: subtree-wide is the point.
 
 ---
 
@@ -204,10 +205,10 @@ Each slot resets `Edges` and `Selection` before providing its own, except that a
 ```tsx
 <ButtonGroup size="small">
   <Button value="a" variant="filled">
-    <ButtonLabel>Save</ButtonLabel>
+    <Text>Save</Text>
   </Button>
   <Button value="b" variant="outlined">
-    <ButtonLabel>Cancel</ButtonLabel>
+    <Text>Cancel</Text>
   </Button>
 </ButtonGroup>
 ```
@@ -217,10 +218,10 @@ Each slot resets `Edges` and `Selection` before providing its own, except that a
 ```tsx
 <ButtonGroup size="small">
   <IconButton value="bold" variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
-    <IconButtonIcon name="format_bold" />
+    <Icon name="format_bold" />
   </IconButton>
   <IconButton value="italic" variant="outlined" tooltip="Italic" accessibilityLabel="Italic">
-    <IconButtonIcon name="format_italic" />
+    <Icon name="format_italic" />
   </IconButton>
 </ButtonGroup>
 ```
@@ -230,10 +231,10 @@ Each slot resets `Edges` and `Selection` before providing its own, except that a
 ```tsx
 <ButtonGroup variant="connected" selectionMode="multi" value={formats} onValueChange={setFormats}>
   <Button value="bold" variant="outlined">
-    <ButtonLabel>Bold</ButtonLabel>
+    <Text>Bold</Text>
   </Button>
   <Button value="italic" variant="outlined">
-    <ButtonLabel>Italic</ButtonLabel>
+    <Text>Italic</Text>
   </Button>
 </ButtonGroup>
 ```
@@ -249,4 +250,4 @@ function PillPair({ children }: { children: ReactNode }) {
 }
 ```
 
-<!-- docs-sync: 87723b02526c -->
+<!-- docs-sync: 6b1ee3c25080 -->

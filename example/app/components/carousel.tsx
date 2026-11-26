@@ -1,8 +1,10 @@
 import React from 'react';
 import { Modal, View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Carousel, CarouselItem, CarouselItemImage, CarouselItemLabel } from 'react-native-material-design/ui/carousel';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
@@ -72,7 +74,7 @@ export default function CarouselScreen() {
         renderPreview={() =>
           isFullScreen ? (
             <Button variant="tonal" onPress={() => setFullScreenVisible(true)}>
-              <ButtonLabel>Open Full Screen Carousel</ButtonLabel>
+              <Text>Open Full Screen Carousel</Text>
             </Button>
           ) : (
             <View style={styles.stretch}>{carouselContent}</View>
@@ -89,7 +91,7 @@ export default function CarouselScreen() {
               style={styles.closeButton}
               accessibilityLabel="Close"
             >
-              <IconButtonIcon name="close" />
+              <Icon name="close" />
             </IconButton>
           </View>
         </Modal>

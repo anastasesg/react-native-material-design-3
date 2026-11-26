@@ -1,9 +1,9 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import { Chip, ChipGroup, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
-import { isIcon } from 'react-native-material-design/ui/icon';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon, isIcon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Slider } from 'react-native-material-design/ui/slider';
 import { Switch, SwitchLabel, SwitchToggle } from 'react-native-material-design/ui/switch';
 import { Text } from 'react-native-material-design/ui/text';
@@ -149,7 +149,7 @@ function NumberControl({
         onPress={() => onChange(Math.max(field.min, value - step))}
         accessibilityLabel="Decrease"
       >
-        <IconButtonIcon name="remove" />
+        <Icon name="remove" />
       </IconButton>
       <View style={styles.numberFieldWrapper}>
         <TextField variant="outlined">
@@ -173,7 +173,7 @@ function NumberControl({
         onPress={() => onChange(Math.min(field.max, value + step))}
         accessibilityLabel="Increase"
       >
-        <IconButtonIcon name="add" />
+        <Icon name="add" />
       </IconButton>
     </View>
   );
@@ -202,7 +202,7 @@ function ColorControl({ field, value, onChange }: { field: ColorField; value: st
 function ActionControl({ field, onPress }: { field: ActionField; onPress: () => void }) {
   return (
     <Button variant="tonal" onPress={onPress}>
-      <ButtonLabel>{field.label}</ButtonLabel>
+      <Text>{field.label}</Text>
     </Button>
   );
 }

@@ -16,7 +16,7 @@ import { Surface } from '@/components/custom/surface';
 import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
 import { Icon } from '@/components/ui/icon';
-import { IconButton, IconButtonIcon } from '@/components/ui/icon-button';
+import { IconButton } from '@/components/ui/icon-button';
 import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
@@ -348,7 +348,7 @@ function formatFullDate(date: Date): string {
  * ```tsx
  * <DatePicker value={date} onValueChange={setDate}>
  *   <DatePickerTrigger asChild>
- *     <Button><ButtonLabel>Pick a date</ButtonLabel></Button>
+ *     <Button><Text>Pick a date</Text></Button>
  *   </DatePickerTrigger>
  *   <DatePickerView>
  *     <DatePickerHeader>
@@ -362,8 +362,8 @@ function formatFullDate(date: Date): string {
  *       <DatePickerGrid />
  *     </DatePickerBody>
  *     <DatePickerActions>
- *       <DatePickerClose asChild><Button><ButtonLabel>Cancel</ButtonLabel></Button></DatePickerClose>
- *       <DatePickerConfirm asChild><Button><ButtonLabel>OK</ButtonLabel></Button></DatePickerConfirm>
+ *       <DatePickerClose asChild><Button><Text>Cancel</Text></Button></DatePickerClose>
+ *       <DatePickerConfirm asChild><Button><Text>OK</Text></Button></DatePickerConfirm>
  *     </DatePickerActions>
  *   </DatePickerView>
  * </DatePicker>
@@ -420,7 +420,7 @@ function DatePicker({
  * @example
  * ```tsx
  * <DatePickerTrigger asChild>
- *   <Button><ButtonLabel>Pick a date</ButtonLabel></Button>
+ *   <Button><Text>Pick a date</Text></Button>
  * </DatePickerTrigger>
  * ```
  */
@@ -445,7 +445,7 @@ function DatePickerTrigger({ children, ...props }: DatePickerTriggerProps) {
  * @example
  * ```tsx
  * <DatePickerClose asChild>
- *   <Button><ButtonLabel>Cancel</ButtonLabel></Button>
+ *   <Button><Text>Cancel</Text></Button>
  * </DatePickerClose>
  * ```
  */
@@ -470,7 +470,7 @@ function DatePickerClose({ children, ...props }: DatePickerCloseProps) {
  * @example
  * ```tsx
  * <DatePickerConfirm asChild>
- *   <Button><ButtonLabel>OK</ButtonLabel></Button>
+ *   <Button><Text>OK</Text></Button>
  * </DatePickerConfirm>
  * ```
  */
@@ -663,10 +663,10 @@ function DatePickerNav({
         <Defaults value={ICON_BUTTON_DEFAULTS}>
           <View style={pickerStyles.navButtons}>
             <IconButton onPress={goToPreviousMonth} accessibilityLabel={previousLabel}>
-              <IconButtonIcon name="chevron_left" />
+              <Icon name="chevron_left" />
             </IconButton>
             <IconButton onPress={goToNextMonth} accessibilityLabel={nextLabel}>
-              <IconButtonIcon name="chevron_right" />
+              <Icon name="chevron_right" />
             </IconButton>
           </View>
         </Defaults>

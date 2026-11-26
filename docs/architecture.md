@@ -17,37 +17,37 @@ Components use a **composable/compound** pattern. Consumers assemble sub-compone
 ```tsx
 // Correct — composable
 <Button>
-  <ButtonIcon name="save" />
-  <ButtonLabel>Save</ButtonLabel>
+  <Icon name="save" />
+  <Text>Save</Text>
 </Button>
 
 // Wrong — props-based
 <Button icon="save" label="Save" />
 ```
 
-This gives consumers full control over ordering, conditional rendering, and per-child props without the component needing to anticipate every layout permutation.
+This gives consumers full control over ordering, conditional rendering, and per-child props without the component needing to anticipate every layout permutation. In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, the `Icon` and `Text` are the library's plain ones: they take the host's size, color and typography from the [`Content`](./building-blocks/ambients.md#content) ambient.
 
 `button.tsx` is the reference implementation, and rewritten components have consumer docs in [`docs/components/`](./components/). The legacy components still pass some content as props; they are listed in `scripts/legacy-components.txt` and get rewritten to the compound pattern rather than patched. `bun run check:components` enforces the standard on everything not on that list.
 
 ### Context-Driven State
 
-Parent components share state with sub-components via React Context, not `cloneElement` or prop injection. Two factory functions create contexts:
+Parent components share state with sub-components via React Context, not `cloneElement` or prop injection. Where the children only need the parent's look, the parent publishes the `Content` ambient. Two factory functions create the contexts a component shares with its own sub-components:
 
 | Factory                                   | Behavior                                 | Use Case                                 |
 | ----------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| `createComponentContext<T>(name)`         | Hook **throws** if used outside provider | Required parent (Button → ButtonIcon)    |
+| `createComponentContext<T>(name)`         | Hook **throws** if used outside provider | Required parent (Dialog → DialogTrigger) |
 | `createOptionalComponentContext<T>(name)` | Hook returns **null** if no provider     | Optional parent (Pressable → StateLayer) |
 
 Both return a `[Provider, useHook]` tuple:
 
 ```tsx
-const [ButtonProvider, useButton] = createComponentContext<ButtonCtx>('Button');
+const [DialogProvider, useDialog] = createComponentContext<DialogContextValue>('Dialog');
 
-// In Button:
-<ButtonProvider value={ctx}>{children}</ButtonProvider>;
+// In Dialog:
+<DialogProvider value={ctx}>{children}</DialogProvider>;
 
-// In ButtonLabel:
-const { size, variant, disabled } = useButton();
+// In DialogTrigger:
+const { open, setOpen } = useDialog();
 ```
 
 ### Controllable State
@@ -74,7 +74,7 @@ Every interactive M3 component is built from the same three building blocks, com
 Pressable                       ← gesture handling + interaction progress
   └─ Surface                    ← animated shape + shadow + focus ring
       ├─ StateLayer              ← interaction feedback overlay + disabled overlay
-      └─ [Content]               ← component-specific children (via context provider)
+      └─ [Content]               ← component-specific children (given a context provider or the Content ambient)
 ```
 
 Each layer reads from the layer above it via context — no prop wiring between them. This means a component author wires together the layers once, and interaction animations "just work." A component never animates shape, state layer, elevation, or focus ring itself and never hand-rolls shadow or clip views.
@@ -508,6 +508,6 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/ui/*`              | Individual UI components                                                                        |
 | `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
-| `react-native-material-design/utilities/*`       | Composition primitives: `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (six explicit entries) |
+| `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (seven explicit entries) |
 
-<!-- docs-sync: a509720d1911 -->
+<!-- docs-sync: 4bed1fdfc344 -->

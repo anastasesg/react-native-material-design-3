@@ -25,7 +25,8 @@ import { Pressable, type PressableProps } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { Surface } from '@/components/custom/surface';
 import { PressTrigger, type PressTriggerProps } from '@/components/custom/trigger';
-import { IconButton, IconButtonIcon, type IconButtonProps } from '@/components/ui/icon-button';
+import { Icon } from '@/components/ui/icon';
+import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
@@ -436,7 +437,7 @@ const mapInputColors = (theme: { scheme: { primary: string; primaryContainer: st
  * ```tsx
  * <TimePicker value={time} onValueChange={setTime}>
  *   <TimePickerTrigger asChild>
- *     <Button><ButtonLabel>Pick a time</ButtonLabel></Button>
+ *     <Button><Text>Pick a time</Text></Button>
  *   </TimePickerTrigger>
  *   <TimePickerView>
  *     <TimePickerBody>
@@ -456,8 +457,8 @@ const mapInputColors = (theme: { scheme: { primary: string; primaryContainer: st
  *     <TimePickerError>Enter a valid time</TimePickerError>
  *     <TimePickerActions>
  *       <TimePickerModeToggle />
- *       <TimePickerClose asChild><Button><ButtonLabel>Cancel</ButtonLabel></Button></TimePickerClose>
- *       <TimePickerConfirm asChild><Button><ButtonLabel>OK</ButtonLabel></Button></TimePickerConfirm>
+ *       <TimePickerClose asChild><Button><Text>Cancel</Text></Button></TimePickerClose>
+ *       <TimePickerConfirm asChild><Button><Text>OK</Text></Button></TimePickerConfirm>
  *     </TimePickerActions>
  *   </TimePickerView>
  * </TimePicker>
@@ -1165,7 +1166,7 @@ function TimePickerModeToggle({
       style={[pickerStyles.modeToggle, style]}
       {...props}
     >
-      <IconButtonIcon name={mode === 'dial' ? 'keyboard' : 'schedule'} />
+      <Icon name={mode === 'dial' ? 'keyboard' : 'schedule'} />
     </IconButton>
   );
 }

@@ -15,6 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/text-fields/overview) · [
 `TextField` is a compound component. The label, the icons and the prefix and suffix are children, never props:
 
 ```tsx
+import { Icon } from 'react-native-material-design/ui/icon';
 import {
   TextField,
   TextFieldContainer,
@@ -25,7 +26,7 @@ import {
   TextFieldSuffix,
   TextFieldSupportingText,
 } from 'react-native-material-design/ui/text-field';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 <TextField variant="outlined" error={invalid}>
   <TextFieldContainer>
@@ -34,7 +35,7 @@ import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon
     <TextFieldInput value={amount} onChangeText={setAmount} keyboardType="numeric" />
     <TextFieldSuffix>USD</TextFieldSuffix>
     <IconButton accessibilityLabel="Clear" onPress={() => setAmount('')}>
-      <IconButtonIcon name="cancel" />
+      <Icon name="cancel" />
     </IconButton>
     <TextFieldLabel>Amount</TextFieldLabel>
   </TextFieldContainer>

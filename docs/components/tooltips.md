@@ -15,7 +15,8 @@ M3 Spec: [Overview](https://m3.material.io/components/tooltips/overview) · [Spe
 `Tooltip` owns the open state and draws nothing. A `TooltipTrigger` wraps the element the tooltip describes, and a `TooltipView` holds the content.
 
 ```tsx
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   Tooltip,
   TooltipSupportingText,
@@ -26,7 +27,7 @@ import {
 <Tooltip>
   <TooltipTrigger asChild>
     <IconButton accessibilityLabel="Settings">
-      <IconButtonIcon name="settings" />
+      <Icon name="settings" />
     </IconButton>
   </TooltipTrigger>
   <TooltipView>
@@ -41,7 +42,7 @@ import {
 
 ```tsx
 <IconButton tooltip="Settings">
-  <IconButtonIcon name="settings" />
+  <Icon name="settings" />
 </IconButton>
 ```
 
@@ -55,7 +56,7 @@ A rich tooltip adds a subhead and up to two actions:
 <Tooltip variant="rich" persistent>
   <TooltipTrigger asChild>
     <Button>
-      <ButtonLabel>Share</ButtonLabel>
+      <Text>Share</Text>
     </Button>
   </TooltipTrigger>
   <TooltipView>
@@ -63,7 +64,7 @@ A rich tooltip adds a subhead and up to two actions:
     <TooltipSupportingText>Send albums to anyone.</TooltipSupportingText>
     <TooltipActions>
       <Button onPress={learnMore}>
-        <ButtonLabel>Learn more</ButtonLabel>
+        <Text>Learn more</Text>
       </Button>
     </TooltipActions>
   </TooltipView>
@@ -155,7 +156,7 @@ M3 asks for a 4dp gap under a trigger with a visible edge and 8dp under one with
 ## Ambients
 
 - `TooltipView` reads `Defaults.tooltip.placement`.
-- `TooltipView` resets `Edges`, `Selection` and the button group scope for its content, so a tooltip opened from a button in a group does not take the group's corners or selection.
+- `TooltipView` resets `Edges`, `Selection`, `Content` and the button group scope for its content, so a tooltip opened from a button in a group does not take the group's corners or selection, or the button's icon and text styles.
 - `TooltipView` also clears [`HoistInteraction`](../building-blocks/pressable.md#hoisting-progress) for its whole layer. Without that, a standard button group's press progress would reach the layer's own pressables, and a press outside the tooltip would move the button.
 - `TooltipActions` sets `Defaults.button` to the text variant at the small size. A prop on a button still wins.
 
@@ -206,4 +207,4 @@ M3 gives no values for the rich tooltip's widths, the space between its parts, i
 - With the `tooltip` shortcut, a button is remounted when its tooltip text appears or disappears, as on a toggle FAB with `selectedTooltip` and no `tooltip`. Web keyboard focus and the release animation of that press are then lost. Give both states a text, or neither, to avoid it.
 - Nothing here has been run on a device or in a browser: whether a long press survives the `Modal` opening, the Android status bar offset, RTL placement, hover and focus on web and screen reader output are all unchecked.
 
-<!-- docs-sync: 75671465807a -->
+<!-- docs-sync: ceb57c76a2e0 -->

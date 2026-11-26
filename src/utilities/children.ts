@@ -15,9 +15,9 @@ function getDisplayName(element: React.ReactElement): string | undefined {
  * Uses the component's `displayName` for the check.
  *
  * ```ts
- * const isButtonIcon = childGuard<ButtonIconProps>('ButtonIcon');
- * if (isButtonIcon(child)) {
- *   // child is React.ReactElement<ButtonIconProps>
+ * const isIcon = childGuard<IconProps>('Icon');
+ * if (isIcon(child)) {
+ *   // child is React.ReactElement<IconProps>
  * }
  * ```
  */

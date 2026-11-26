@@ -18,12 +18,10 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
+import { ContentReset } from '@/utilities/content-reset';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults, useDefaults } from '@/utilities/defaults';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SeamScopeReset } from '@/utilities/seam-scope';
-import { SelectionAmbient } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -264,7 +262,7 @@ type TooltipProps = {
  * <Tooltip>
  *   <TooltipTrigger asChild>
  *     <IconButton accessibilityLabel="Settings">
- *       <IconButtonIcon name="settings" />
+ *       <Icon name="settings" />
  *     </IconButton>
  *   </TooltipTrigger>
  *   <TooltipView>
@@ -538,12 +536,8 @@ function TooltipPopup({ placement, offset, style, children }: TooltipPopupProps)
         focus={false}
         style={[styles.container, style]}
       >
-        {/* The tooltip's content stands alone: it takes no seam, selection or slot from a group around the trigger. */}
-        <EdgesAmbient reset value={{}}>
-          <SelectionAmbient reset value={{}}>
-            <SeamScopeReset>{children}</SeamScopeReset>
-          </SelectionAmbient>
-        </EdgesAmbient>
+        {/* The tooltip's content stands alone: it takes nothing from a group or a button around the trigger. */}
+        <ContentReset>{children}</ContentReset>
       </Surface>
     </Animated.View>
   );

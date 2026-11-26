@@ -196,7 +196,7 @@ const HEADER_DEFAULTS: Partial<ComponentDefaults> = {
  * ```tsx
  * <Dialog>
  *   <DialogTrigger asChild>
- *     <Button><ButtonLabel>Show</ButtonLabel></Button>
+ *     <Button><Text>Show</Text></Button>
  *   </DialogTrigger>
  *   <DialogView>
  *     <DialogHeadline>Discard draft?</DialogHeadline>
@@ -204,8 +204,8 @@ const HEADER_DEFAULTS: Partial<ComponentDefaults> = {
  *       <DialogDescription>Your changes will be lost.</DialogDescription>
  *     </DialogContent>
  *     <DialogActions>
- *       <DialogClose asChild><Button><ButtonLabel>Cancel</ButtonLabel></Button></DialogClose>
- *       <Button onPress={discard}><ButtonLabel>Discard</ButtonLabel></Button>
+ *       <DialogClose asChild><Button><Text>Cancel</Text></Button></DialogClose>
+ *       <Button onPress={discard}><Text>Discard</Text></Button>
  *     </DialogActions>
  *   </DialogView>
  * </Dialog>
@@ -234,7 +234,7 @@ function Dialog({ open: openProp, defaultOpen = false, onOpenChange, children }:
  * @example
  * ```tsx
  * <DialogTrigger asChild>
- *   <Button><ButtonLabel>Show</ButtonLabel></Button>
+ *   <Button><Text>Show</Text></Button>
  * </DialogTrigger>
  * ```
  */
@@ -259,7 +259,7 @@ function DialogTrigger({ children, ...props }: DialogTriggerProps) {
  * @example
  * ```tsx
  * <DialogClose asChild>
- *   <IconButton accessibilityLabel="Close"><IconButtonIcon name="close" /></IconButton>
+ *   <IconButton accessibilityLabel="Close"><Icon name="close" /></IconButton>
  * </DialogClose>
  * ```
  */

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
 import {
   ButtonGroup,
   type ButtonGroupSelectionMode,
@@ -7,7 +7,9 @@ import {
   type ButtonGroupSize,
   type ButtonGroupVariant,
 } from 'react-native-material-design/ui/button-group';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Text } from 'react-native-material-design/ui/text';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -104,11 +106,11 @@ function GroupPreview({ selectionMode, required, toggle, buttonCount, content, .
         tooltip={LABELS[i % LABELS.length]}
         accessibilityLabel={LABELS[i % LABELS.length]}
       >
-        <IconButtonIcon name={ICONS[i % ICONS.length]} selectedName={ICONS[i % ICONS.length]} />
+        <Icon name={ICONS[i % ICONS.length]} selectedName={ICONS[i % ICONS.length]} />
       </IconButton>
     ) : (
       <Button key={id} value={id} variant={variant} toggle={ownToggle}>
-        <ButtonLabel>{LABELS[i % LABELS.length]}</ButtonLabel>
+        <Text>{LABELS[i % LABELS.length]}</Text>
       </Button>
     );
   });

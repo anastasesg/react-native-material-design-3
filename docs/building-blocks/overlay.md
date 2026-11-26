@@ -86,7 +86,7 @@ The card a modal surface draws inside an `Overlay`: a centered, animated frame a
 
 The `Surface` has no `Pressable` above it, so it draws its rest shape and elevation and takes no focus ring. A `Pressable` would put a gesture detector over the card's own buttons and scroll area.
 
-The card resets `Edges`, `Selection` and the seam scope for its content, so a card opened from inside a button group stands alone, and a button inside it does not register with the group. The reset is `ContentReset` ([`src/utilities/content-reset.tsx`](../../src/utilities/content-reset.tsx)), which the side and bottom sheets use too.
+The card resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a card opened from inside a button group stands alone, a button inside it does not register with the group, and one opened from inside a button does not take its icon and text styles. The reset is `ContentReset` ([`src/utilities/content-reset.tsx`](../../src/utilities/content-reset.tsx)), which the side and bottom sheets use too.
 
 It must be inside an `Overlay`. It reads `useOverlay()` and throws otherwise.
 

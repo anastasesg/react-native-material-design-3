@@ -8,7 +8,7 @@ Source: [`src/utilities/create-component-context.ts`](../../src/utilities/create
 
 ## Context Factories
 
-Two factory functions create the context + hook pairs used by every compound component. Import them from the file that declares them, with the `@/` alias:
+Two factory functions create the context + hook pairs a compound component shares with its own parts. A host whose parts only need its look, as `Button`, publishes the [`Content`](./ambients.md#content) ambient instead and has no context for them. Import the factories from the file that declares them, with the `@/` alias:
 
 ```tsx
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
@@ -19,16 +19,16 @@ import { createComponentContext, createOptionalComponentContext } from '@/utilit
 Creates a context where the hook **throws** if used outside the provider. Use for sub-components that must have a parent.
 
 ```tsx
-const [ButtonProvider, useButton] = createComponentContext<ButtonCtx>('Button');
+const [DialogProvider, useDialog] = createComponentContext<DialogContextValue>('Dialog');
 
-// In Button:
-<ButtonProvider value={ctx}>{children}</ButtonProvider>;
+// In Dialog:
+<DialogProvider value={ctx}>{children}</DialogProvider>;
 
-// In ButtonIcon (throws if used outside Button):
-const { size, variant, disabled } = useButton();
+// In DialogTrigger (throws if used outside Dialog):
+const { open, setOpen } = useDialog();
 ```
 
-Error message: `<Button> sub-component used outside of <Button>.`
+Error message: `<Dialog> sub-component used outside of <Dialog>.`
 
 ### createOptionalComponentContext (optional)
 
@@ -51,10 +51,10 @@ if (!progress) return { backgroundColor: 'transparent', opacity: 0 };
 
 Examples:
 
-- `ButtonIcon` → required (meaningless outside Button) → `createComponentContext`
+- `DialogTrigger` → required (meaningless outside Dialog) → `createComponentContext`
 - `StateLayer` → optional (renders transparent without Pressable) → `createOptionalComponentContext`
 
-Each component exports its hook (`useButton`) next to its provider. The component standard in `.claude/rules/components.md` explains how compound components use these.
+Each such component exports its hook (`useDialog`). The component standard in `.claude/rules/components.md` explains how compound components use these.
 
 ---
 

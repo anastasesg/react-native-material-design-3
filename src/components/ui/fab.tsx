@@ -13,14 +13,15 @@ import { LabelTooltip } from '@/components/custom/label-tooltip';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
+import type { IconProps } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard, warnUnexpectedChild } from '@/utilities/children';
+import { ContentAmbient } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
-import { createComponentContext } from '@/utilities/create-component-context';
 import { useDefaults } from '@/utilities/defaults';
+import { SelectionAmbient } from '@/utilities/selection';
 
 // =============================================================================
 // Types & Constants
@@ -69,7 +70,7 @@ type FABColorStyle =
 const FAB_ICON_SIZE: Record<FABSize, number> = { small: 24, regular: 24, medium: 28, large: 36 };
 
 /**
- * State layer color per color style.
+ * State layer color per color style. An enabled FAB's icon takes the same color.
  * M3 general rule: "make sure the state layer color is the same as the icon color."
  *
  * For container styles (`primaryContainer`, etc.), published tokens confirm this:
@@ -133,27 +134,13 @@ function getFABPressedShapeToken(size: FABSize): ShapeToken {
 // Props
 // =============================================================================
 
-/** Internal context shared from `FAB` to `FABIcon` via React Context. */
-type FABCtx = {
-  size: FABSize;
-  colorStyle: FABColorStyle;
-  disabled: boolean;
-  selected: boolean;
-};
-
-/**
- * Context provider and consumer hook for FAB sub-components.
- * `useFAB()` throws if called outside a `<FAB>` tree.
- */
-const [FABProvider, useFAB] = createComponentContext<FABCtx>('FAB');
-
 /**
  * Base FAB props shared across all label configurations.
  * Consumers must provide at least one of `accessibilityLabel` or `tooltip`
  * so screen readers can describe the icon-only action — enforced at the type level.
  */
 type FABBaseProps = Omit<PressableProps, 'disabled' | 'style' | 'children' | 'accessibilityLabel'> & {
-  /** FAB content — should be a single `FABIcon`. Validated in DEV mode. */
+  /** FAB content — should be a single `Icon`. Validated in DEV mode. */
   children: React.ReactNode;
   /**
    * Disables the FAB — prevents press events, dims content, removes elevation.
@@ -270,19 +257,6 @@ type FABProps = FABBaseProps &
       }
   );
 
-/**
- * Props for `FABIcon`. Extends `IconProps` with toggle-aware icon swapping.
- *
- * Size and color are derived from the parent `FAB` context — do not set them manually.
- */
-type FABIconProps = IconProps & {
-  /**
-   * Alternate icon name shown when the parent toggle FAB is in the 'selected' state.
-   * When omitted, the same `name` icon is used regardless of toggle state.
-   */
-  selectedName?: MaterialSymbol;
-};
-
 // =============================================================================
 // FAB
 // =============================================================================
@@ -290,9 +264,9 @@ type FABIconProps = IconProps & {
 /**
  * M3 Floating Action Button — icon-only primary screen action.
  *
- * Composable: use `FABIcon` as a child. For labeled FABs, use `ExtendedFAB` instead.
- * State (size, colorStyle, disabled, selected) flows to sub-components via context —
- * no prop injection or `cloneElement`.
+ * Composable: place a bare `Icon` inside as the child. It takes its size and color from
+ * the `Content` ambient the FAB publishes — no prop injection or `cloneElement`. For
+ * labeled FABs, use `ExtendedFAB` instead.
  *
  * ## Layer stack
  *
@@ -300,8 +274,8 @@ type FABIconProps = IconProps & {
  * Pressable                    ← RNGH gesture tracking, interaction progress context
  *   └─ Surface           ← animated borderRadius + elevation shadow + focus ring
  *           ├─ StateLayer      ← press/hover/focus tint overlay + disabled container overlay
- *           └─ FABProvider     ← React Context (size, colorStyle, disabled, selected)
- *               └─ FABIcon     ← auto-sized Material Symbol icon
+ *           └─ ContentAmbient  ← icon size, icon color, dimmed
+ *               └─ Icon        ← Material Symbol icon
  * ```
  *
  * All interaction animations (shape morph, state layer opacity, elevation lift)
@@ -316,6 +290,9 @@ type FABIconProps = IconProps & {
  * swapping only — visual differentiation (container color/shape) is pending
  * M3 Expressive toggle FAB spec publication.
  *
+ * The FAB resets the `Selection` ambient to its own state for its children, `{ selected }`
+ * on a toggle and empty otherwise, which is how `<Icon selectedName="…">` swaps its glyph.
+ *
  * ## Shape override
  *
  * The rest shape and interaction shapes are computed from `size` by default.
@@ -326,17 +303,17 @@ type FABIconProps = IconProps & {
  * ```tsx
  * // Basic FAB
  * <FAB accessibilityLabel="Compose" onPress={handleCompose}>
- *   <FABIcon name="edit" />
+ *   <Icon name="edit" />
  * </FAB>
  *
  * // Toggle FAB (uncontrolled)
- * <FAB toggle tooltip="Favorite">
- *   <FABIcon name="favorite_border" selectedName="favorite" />
+ * <FAB toggle tooltip="Bookmark">
+ *   <Icon name="bookmark_add" selectedName="bookmark_added" />
  * </FAB>
  *
  * // Custom shape override (no press morph)
  * <FAB accessibilityLabel="Add" restShape="full" interactionShapes={{}}>
- *   <FABIcon name="add" />
+ *   <Icon name="add" />
  * </FAB>
  * ```
  */
@@ -410,13 +387,13 @@ const FAB = React.memo(function ({
 
   styles.useVariants({ size, colorStyle, disabled });
 
-  // DEV-only: validate child composition — FAB only accepts FABIcon children.
+  // DEV-only: validate child composition — FAB only accepts Icon children.
   if (__DEV__) {
     const childArray = React.Children.toArray(children);
-    const isFABIcon = childGuard<FABIconProps>('FABIcon');
+    const isIcon = childGuard<IconProps>('Icon');
     for (const child of childArray) {
-      if (React.isValidElement(child) && !isFABIcon(child)) {
-        warnUnexpectedChild('FAB', child, ['FABIcon']);
+      if (React.isValidElement(child) && !isIcon(child)) {
+        warnUnexpectedChild('FAB', child, ['Icon']);
       }
     }
   }
@@ -440,7 +417,14 @@ const FAB = React.memo(function ({
     [toggle, setSelected, onPress],
   );
 
-  const ctx = useMemo<FABCtx>(() => ({ size, colorStyle, disabled, selected }), [size, colorStyle, disabled, selected]);
+  // What a bare `Icon` inside the FAB looks like. A disabled icon is dimmed `onSurface`.
+  const content = {
+    icon: {
+      color: disabled ? ('onSurface' as const) : FAB_STATE_LAYER_COLOR[colorStyle],
+      size: FAB_ICON_SIZE[size],
+    },
+    dimmed: disabled,
+  };
 
   // Accessibility: 'button' role + toggle state.
   // Web: aria-pressed is set via the spread below.
@@ -485,46 +469,16 @@ const FAB = React.memo(function ({
           disabled={disabled}
           disabledOpacity={FAB_DISABLED_CONTAINER_OPACITY}
         />
-        <FABProvider value={ctx}>{children}</FABProvider>
+        <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
+          <ContentAmbient reset value={content}>
+            {children}
+          </ContentAmbient>
+        </SelectionAmbient>
       </Surface>
     </Pressable>
   );
 
   return <LabelTooltip tooltip={resolvedTooltip}>{button}</LabelTooltip>;
-});
-
-// =============================================================================
-// FABIcon
-// =============================================================================
-
-/**
- * FAB icon sub-component. Renders a Material Symbol icon sized and colored
- * according to the parent `FAB`'s `size` and `colorStyle`.
- *
- * In toggle mode, swaps to `selectedName` when the FAB is selected.
- * Must be used inside a `<FAB>` tree.
- *
- * The icon is hidden from the accessibility tree (`aria-hidden`) so screen readers announce the FAB's
- * `accessibilityLabel` rather than the icon name as a separate element.
- *
- * @example
- * ```tsx
- * <FAB accessibilityLabel="Create">
- *   <FABIcon name="add" />
- * </FAB>
- *
- * // Toggle: swap icon on selection
- * <FAB toggle tooltip="Edit">
- *   <FABIcon name="edit" selectedName="close" />
- * </FAB>
- * ```
- */
-const FABIcon = React.memo(function ({ selectedName, name, style, ...props }: FABIconProps) {
-  const { size, colorStyle, disabled, selected } = useFAB();
-  styles.useVariants({ size, colorStyle, disabled });
-  const iconSize = FAB_ICON_SIZE[size];
-  const effectiveName = selectedName && selected ? selectedName : name;
-  return <Icon name={effectiveName} size={iconSize} aria-hidden style={[styles.icon, style]} {...props} />;
 });
 
 // =============================================================================
@@ -612,36 +566,6 @@ const styles = StyleSheet.create((theme) => ({
       },
     },
   },
-  // Icon color/opacity style applied to FABIcon. Named "icon" because FAB has no label
-  // sub-component (labeled FABs use ExtendedFAB). Contains only `color` and `opacity`
-  // variants — icon sizing is controlled imperatively via FAB_ICON_SIZE[size].
-  icon: {
-    variants: {
-      size: {
-        // Size variants are structural placeholders — icon sizing is passed imperatively.
-        small: {},
-        regular: {},
-        medium: {},
-        large: {},
-      },
-      colorStyle: {
-        primaryContainer: { color: theme.scheme.onPrimaryContainer },
-        secondaryContainer: { color: theme.scheme.onSecondaryContainer },
-        tertiaryContainer: { color: theme.scheme.onTertiaryContainer },
-        primary: { color: theme.scheme.onPrimary },
-        secondary: { color: theme.scheme.onSecondary },
-        tertiary: { color: theme.scheme.onTertiary },
-        surface: { color: theme.scheme.primary },
-      },
-      disabled: {
-        true: {
-          color: theme.scheme.onSurface,
-          opacity: theme.state.disabledContent,
-        },
-        false: {},
-      },
-    },
-  },
 }));
 
 // =============================================================================
@@ -649,14 +573,12 @@ const styles = StyleSheet.create((theme) => ({
 // =============================================================================
 
 FAB.displayName = 'FAB';
-FABIcon.displayName = 'FABIcon';
 
 export type {
   FABColorStyle,
-  FABIconProps,
   FABProps,
   ShapeSpec as FABShapeSpec,
   FABSize,
   SurfaceInteractions as FABSurfaceInteractions,
 };
-export { FAB, FABIcon, useFAB };
+export { FAB };

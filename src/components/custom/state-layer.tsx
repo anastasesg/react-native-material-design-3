@@ -39,7 +39,7 @@ type StateLayerProps = {
  * <Pressable onPress={handlePress}>
  *   <Surface shape="full">
  *     <StateLayer color="onPrimary" />
- *     <ButtonLabel>Click me</ButtonLabel>
+ *     <Text>Click me</Text>
  *   </Surface>
  * </Pressable>
  * ```

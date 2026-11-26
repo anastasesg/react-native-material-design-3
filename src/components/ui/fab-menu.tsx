@@ -20,18 +20,16 @@ import { Pressable, type PressableProps, type TapEvent } from '@/components/cust
 import { StateLayer } from '@/components/custom/state-layer';
 import { Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import { PressTrigger } from '@/components/custom/trigger';
-import { FAB, type FABColorStyle, FABIcon, type FABProps } from '@/components/ui/fab';
-import { Icon, type IconProps } from '@/components/ui/icon';
-import { Text, type TextProps } from '@/components/ui/text';
+import { FAB, type FABColorStyle, type FABProps } from '@/components/ui/fab';
+import { Icon } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
+import { ContentAmbient } from '@/utilities/content';
+import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { createScope } from '@/utilities/create-scope';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SeamScopeReset } from '@/utilities/seam-scope';
-import { SelectionAmbient } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -109,13 +107,9 @@ type FABMenuItemProps = Omit<PressableProps, 'disabled' | 'style'> & {
   /** Style applied to the item's container, for background, padding and layout. */
   containerStyle?: StyleProp<ViewStyle>;
 
-  /** A `FABMenuItemIcon` and a `FABMenuItemLabel`. */
+  /** An `Icon` and a `Text`. */
   children?: React.ReactNode;
 };
-
-type FABMenuItemIconProps = IconProps;
-
-type FABMenuItemLabelProps = Omit<TextProps, 'variant' | 'size'>;
 
 /**
  * The close button's `FAB` props. `colorStyle` defaults to the menu's solid color, whatever `FAB` says its own
@@ -141,7 +135,7 @@ type FABMenuCloseProps = Omit<
   accessibilityLabel?: string;
 
   /**
-   * The button's content. Pass a `FABIcon` with `size={20}` to change the icon.
+   * The button's content. Pass an `Icon` with `size={20}` to change the icon.
    * @default a 20dp `close` icon
    */
   children?: React.ReactNode;
@@ -213,8 +207,8 @@ const TRIGGER_COLOR: Record<FABMenuColor, FABColorStyle> = {
   tertiary: 'tertiaryContainer',
 };
 
-/** State layer color of an item: md.comp.fab-menu.*.list-item.*.state-layer.color. */
-const ITEM_STATE_COLOR: Record<FABMenuColor, keyof Scheme> = {
+/** Icon, label and state layer color of an item: md.comp.fab-menu.*.list-item.*.state-layer.color. */
+const ITEM_COLOR: Record<FABMenuColor, keyof Scheme> = {
   primary: 'onPrimaryContainer',
   secondary: 'onSecondaryContainer',
   tertiary: 'onTertiaryContainer',
@@ -241,14 +235,14 @@ function sameAnchor(a: FABMenuAnchor | null, b: FABMenuAnchor | null): boolean {
  * <FABMenu style={styles.corner}>
  *   <FABMenuTrigger asChild>
  *     <FAB accessibilityLabel="Open menu">
- *       <FABIcon name="add" />
+ *       <Icon name="add" />
  *     </FAB>
  *   </FABMenuTrigger>
  *   <FABMenuView>
  *     <FABMenuItems>
  *       <FABMenuItem onPress={share}>
- *         <FABMenuItemIcon name="share" />
- *         <FABMenuItemLabel>Share</FABMenuItemLabel>
+ *         <Icon name="share" />
+ *         <Text>Share</Text>
  *       </FABMenuItem>
  *     </FABMenuItems>
  *     <FABMenuClose />
@@ -353,12 +347,8 @@ function FABMenuColumn({ style, children }: FABMenuViewProps) {
         fadeStyle,
       ]}
     >
-      {/* A menu opened from inside a group stands alone: its buttons take no seam, selection or slot from it. */}
-      <EdgesAmbient reset value={{}}>
-        <SelectionAmbient reset value={{}}>
-          <SeamScopeReset>{children}</SeamScopeReset>
-        </SelectionAmbient>
-      </EdgesAmbient>
+      {/* A menu opened from inside a group or a button stands alone: its content takes nothing from either. */}
+      <ContentReset>{children}</ContentReset>
     </Animated.View>
   );
 }
@@ -407,7 +397,12 @@ function FABMenuItems({ style, children }: FABMenuItemsProps) {
 // FABMenuItem
 // ---------------------------------------------------------------------------
 
-/** One action of the menu. A press runs `onPress` and closes the menu. Must be inside `FABMenuItems`. */
+/**
+ * One action of the menu. A press runs `onPress` and closes the menu. Must be inside `FABMenuItems`.
+ *
+ * Its content is a bare `Icon` and `Text`, which take the item's color, the 24dp icon size and `title-medium`
+ * from the `Content` ambient. The text wraps instead of truncating, as M3 asks.
+ */
 function FABMenuItem({ onPress, style, containerStyle, children, ...props }: FABMenuItemProps) {
   const { color, setOpen } = useFABMenu();
   const { index, count, onLayout, shared } = useFABMenuSlot();
@@ -433,6 +428,12 @@ function FABMenuItem({ onPress, style, containerStyle, children, ...props }: FAB
 
   styles.useVariants({ color });
 
+  // What a bare `Icon` and `Text` inside the item look like.
+  const content = {
+    icon: { color: ITEM_COLOR[color], size: ITEM_ICON_SIZE },
+    text: { color: ITEM_COLOR[color], variant: 'title' as const, size: 'medium' as const, style: styles.itemLabel },
+  };
+
   const handlePress = useCallback(
     (e: TapEvent) => {
       onPress?.(e);
@@ -450,37 +451,16 @@ function FABMenuItem({ onPress, style, containerStyle, children, ...props }: FAB
           interactions={ITEM_INTERACTIONS}
           style={[styles.item, containerStyle]}
         >
-          <StateLayer color={ITEM_STATE_COLOR[color]} />
-          <FABMenuScopeReset>{children}</FABMenuScopeReset>
+          <StateLayer color={ITEM_COLOR[color]} />
+          <FABMenuScopeReset>
+            <ContentAmbient reset value={content}>
+              {children}
+            </ContentAmbient>
+          </FABMenuScopeReset>
         </Surface>
       </Pressable>
     </Animated.View>
   );
-}
-
-// ---------------------------------------------------------------------------
-// FABMenuItemIcon
-// ---------------------------------------------------------------------------
-
-/** The icon of an item, 24dp in the content color of the menu's set. */
-function FABMenuItemIcon({ style, ...props }: FABMenuItemIconProps) {
-  const { color } = useFABMenu();
-  styles.useVariants({ color });
-
-  // The label names the item, so the glyph is hidden from screen readers.
-  return <Icon size={ITEM_ICON_SIZE} aria-hidden style={[styles.itemContent, style]} {...props} />;
-}
-
-// ---------------------------------------------------------------------------
-// FABMenuItemLabel
-// ---------------------------------------------------------------------------
-
-/** The label of an item, `title-medium`. It wraps instead of truncating, as M3 asks. */
-function FABMenuItemLabel({ style, ...props }: FABMenuItemLabelProps) {
-  const { color } = useFABMenu();
-  styles.useVariants({ color });
-
-  return <Text variant="title" size="medium" style={[styles.itemContent, styles.itemLabel, style]} {...props} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -523,7 +503,7 @@ function FABMenuClose({ accessibilityLabel = 'Toggle menu', onPress, children, .
           accessibilityLabel={accessibilityLabel}
           onPress={handlePress}
         >
-          {children ?? <FABIcon name="close" size={CLOSE_ICON_SIZE} />}
+          {children ?? <Icon name="close" size={CLOSE_ICON_SIZE} />}
         </FAB>
       </Defaults>
     </Animated.View>
@@ -590,15 +570,6 @@ const styles = StyleSheet.create((theme, rt) => ({
       },
     },
   },
-  itemContent: {
-    variants: {
-      color: {
-        primary: { color: theme.scheme.onPrimaryContainer },
-        secondary: { color: theme.scheme.onSecondaryContainer },
-        tertiary: { color: theme.scheme.onTertiaryContainer },
-      },
-    },
-  },
   itemLabel: {
     flexShrink: 1,
   },
@@ -614,29 +585,15 @@ FABMenuColumn.displayName = 'FABMenuColumn';
 FABMenuView.displayName = 'FABMenuView';
 FABMenuItems.displayName = 'FABMenuItems';
 FABMenuItem.displayName = 'FABMenuItem';
-FABMenuItemIcon.displayName = 'FABMenuItemIcon';
-FABMenuItemLabel.displayName = 'FABMenuItemLabel';
 FABMenuClose.displayName = 'FABMenuClose';
 
 export type {
   FABMenuCloseProps,
   FABMenuColor,
-  FABMenuItemIconProps,
-  FABMenuItemLabelProps,
   FABMenuItemProps,
   FABMenuItemsProps,
   FABMenuProps,
   FABMenuTriggerProps,
   FABMenuViewProps,
 };
-export {
-  FABMenu,
-  FABMenuClose,
-  FABMenuItem,
-  FABMenuItemIcon,
-  FABMenuItemLabel,
-  FABMenuItems,
-  FABMenuTrigger,
-  FABMenuView,
-  useFABMenu,
-};
+export { FABMenu, FABMenuClose, FABMenuItem, FABMenuItems, FABMenuTrigger, FABMenuView, useFABMenu };

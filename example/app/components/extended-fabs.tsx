@@ -1,6 +1,8 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { ExtendedFAB, ExtendedFABIcon, ExtendedFABLabel } from 'react-native-material-design/ui/extended-fab';
+import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '../../components/demo/config-panel';
@@ -68,10 +70,8 @@ export default function ExtendedFABsScreen() {
         interactionShapes={interactionShapes}
         tooltip={v.tooltip || undefined}
       >
-        {v.showIcon && (
-          <ExtendedFABIcon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />
-        )}
-        <ExtendedFABLabel>{v.label}</ExtendedFABLabel>
+        {v.showIcon && <Icon name={v.iconName} selectedName={v.selectedIconName || undefined} variant="outlined" />}
+        <Text>{v.label}</Text>
       </ExtendedFAB>
     </View>
   );

@@ -19,11 +19,12 @@ A trigger is the part of a component that opens or toggles it: the button that o
 ## Slot
 
 ```tsx
+import { Icon } from 'react-native-material-design/ui/icon';
 import { Slot } from 'react-native-material-design/utilities/slot';
 
 <Slot onPress={toggle} aria-expanded={open}>
   <IconButton accessibilityLabel="Menu">
-    <IconButtonIcon name="menu" />
+    <Icon name="menu" />
   </IconButton>
 </Slot>;
 ```
@@ -82,7 +83,7 @@ Inside the library the triggers share this shape as `PressTrigger` (`src/compone
 <AppbarLeading>
   <DrawerTrigger asChild>
     <IconButton accessibilityLabel="Menu">
-      <IconButtonIcon name="menu" />
+      <Icon name="menu" />
     </IconButton>
   </DrawerTrigger>
 </AppbarLeading>

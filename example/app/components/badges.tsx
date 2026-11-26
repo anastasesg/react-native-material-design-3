@@ -1,7 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Badge } from 'react-native-material-design/ui/badge';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '../../components/demo/demo-page';
@@ -30,7 +31,7 @@ export default function BadgesScreen() {
         <View style={styles.container}>
           <Badge size={v.size} count={v.size === 'large' ? v.count : undefined} visible={v.visible}>
             <IconButton variant="standard" accessibilityLabel="Notifications">
-              <IconButtonIcon name="notifications" />
+              <Icon name="notifications" />
             </IconButton>
           </Badge>
         </View>

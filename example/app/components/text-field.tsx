@@ -1,5 +1,6 @@
 import React from 'react';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import {
   TextField,
   TextFieldContainer,
@@ -57,7 +58,7 @@ export default function TextFieldScreen() {
             {v.trailingIcon === 'icon' && <TextFieldTrailingIcon name="error" />}
             {v.trailingIcon === 'button' && (
               <IconButton accessibilityLabel="Clear">
-                <IconButtonIcon name="cancel" />
+                <Icon name="cancel" />
               </IconButton>
             )}
             <TextFieldLabel>{v.label}</TextFieldLabel>

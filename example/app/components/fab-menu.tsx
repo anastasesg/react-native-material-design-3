@@ -1,16 +1,15 @@
 import React from 'react';
 import { Alert, ScrollView, View } from 'react-native';
-import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
+import { FAB } from 'react-native-material-design/ui/fab';
 import {
   FABMenu,
   FABMenuClose,
   FABMenuItem,
-  FABMenuItemIcon,
-  FABMenuItemLabel,
   FABMenuItems,
   FABMenuTrigger,
   FABMenuView,
 } from 'react-native-material-design/ui/fab-menu';
+import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -78,15 +77,15 @@ export default function FABMenuScreen() {
       <FABMenu color={v.color} open={v.open} onOpenChange={(next) => config.set('open', next)} style={styles.fab}>
         <FABMenuTrigger asChild>
           <FAB size={v.size} accessibilityLabel="Open menu">
-            <FABIcon name="add" />
+            <Icon name="add" />
           </FAB>
         </FABMenuTrigger>
         <FABMenuView>
           <FABMenuItems>
             {items.map((item) => (
               <FABMenuItem key={item.name} onPress={() => Alert.alert(`${item.label} pressed`)}>
-                {v.icons && <FABMenuItemIcon name={item.name} />}
-                <FABMenuItemLabel>{item.label}</FABMenuItemLabel>
+                {v.icons && <Icon name={item.name} />}
+                <Text>{item.label}</Text>
               </FABMenuItem>
             ))}
           </FABMenuItems>

@@ -15,7 +15,8 @@ M3 Spec: [Overview](https://m3.material.io/components/time-pickers/overview) · 
 `TimePicker` is state only. A `TimePickerTrigger` and a `TimePickerView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens. The picker's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Text } from 'react-native-material-design/ui/text';
 import {
   TimePicker,
   TimePickerActions,
@@ -39,7 +40,7 @@ import {
 <TimePicker value={time} onValueChange={setTime}>
   <TimePickerTrigger asChild>
     <Button>
-      <ButtonLabel>Pick a time</ButtonLabel>
+      <Text>Pick a time</Text>
     </Button>
   </TimePickerTrigger>
   <TimePickerView>
@@ -62,12 +63,12 @@ import {
       <TimePickerModeToggle />
       <TimePickerClose asChild>
         <Button>
-          <ButtonLabel>Cancel</ButtonLabel>
+          <Text>Cancel</Text>
         </Button>
       </TimePickerClose>
       <TimePickerConfirm asChild>
         <Button>
-          <ButtonLabel>OK</ButtonLabel>
+          <Text>OK</Text>
         </Button>
       </TimePickerConfirm>
     </TimePickerActions>
@@ -164,7 +165,7 @@ A period button springs between its pill and its selected corners through `Surfa
 
 `TimePickerActions` sets `Defaults` for `button` to the text variant and for `iconButton` to standard, so the buttons a consumer places there look as the spec draws them. A prop on a button still wins.
 
-`TimePickerView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection` and the seam scope for the picker's content.
+`TimePickerView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope for the picker's content.
 
 ---
 
@@ -198,4 +199,4 @@ A period button springs between its pill and its selected corners through `Surfa
 - `Modal` hosts the overlay, until the library has a portal host.
 - The spec's surface tint layer is not implemented, here or in `Surface`.
 
-<!-- docs-sync: 27b4280f3c6e -->
+<!-- docs-sync: 11d2f5cf7eef -->

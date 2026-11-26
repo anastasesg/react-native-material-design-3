@@ -15,7 +15,8 @@ import type { PressableProps } from '@/components/custom/pressable';
 import { type ShapeSpec, Surface } from '@/components/custom/surface';
 import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
-import { IconButton, IconButtonIcon, type IconButtonProps } from '@/components/ui/icon-button';
+import { Icon } from '@/components/ui/icon';
+import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
@@ -122,7 +123,7 @@ type SideSheetBackProps = IconButtonProps & {
 
   /**
    * The button's content.
-   * @default <IconButtonIcon name="arrow_back" />
+   * @default <Icon name="arrow_back" />
    */
   children?: React.ReactNode;
 };
@@ -214,13 +215,13 @@ function expectedWidth(style: StyleProp<ViewStyle>): number {
  * ```tsx
  * <SideSheet>
  *   <SideSheetTrigger asChild>
- *     <Button><ButtonLabel>Filters</ButtonLabel></Button>
+ *     <Button><Text>Filters</Text></Button>
  *   </SideSheetTrigger>
  *   <SideSheetView>
  *     <SideSheetHeader>
  *       <SideSheetHeadline>Filters</SideSheetHeadline>
  *       <SideSheetClose asChild>
- *         <IconButton accessibilityLabel="Close side sheet"><IconButtonIcon name="close" /></IconButton>
+ *         <IconButton accessibilityLabel="Close side sheet"><Icon name="close" /></IconButton>
  *       </SideSheetClose>
  *     </SideSheetHeader>
  *     <SideSheetContent>…</SideSheetContent>
@@ -251,7 +252,7 @@ function SideSheet({ open: openProp, defaultOpen = false, onOpenChange, children
  * @example
  * ```tsx
  * <SideSheetTrigger asChild>
- *   <Button><ButtonLabel>Filters</ButtonLabel></Button>
+ *   <Button><Text>Filters</Text></Button>
  * </SideSheetTrigger>
  * ```
  */
@@ -276,7 +277,7 @@ function SideSheetTrigger({ children, ...props }: SideSheetTriggerProps) {
  * @example
  * ```tsx
  * <SideSheetClose asChild>
- *   <IconButton accessibilityLabel="Close side sheet"><IconButtonIcon name="close" /></IconButton>
+ *   <IconButton accessibilityLabel="Close side sheet"><Icon name="close" /></IconButton>
  * </SideSheetClose>
  * ```
  */
@@ -482,7 +483,7 @@ function SideSheetHeadline({ children }: SideSheetHeadlineProps) {
 function SideSheetBack({ style, accessibilityLabel = 'Go back', children, ...props }: SideSheetBackProps) {
   return (
     <IconButton style={[sheetStyles.back, style]} accessibilityLabel={accessibilityLabel} {...props}>
-      {children ?? <IconButtonIcon name="arrow_back" />}
+      {children ?? <Icon name="arrow_back" />}
     </IconButton>
   );
 }

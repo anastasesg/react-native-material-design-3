@@ -3,7 +3,8 @@ import { Href, useRouter } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { Image, ScrollView, View } from 'react-native';
 import { Card } from 'react-native-material-design/ui/card';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -342,7 +343,7 @@ export default function Page() {
             onPress={() => (isPlaying ? player.pause() : player.play())}
             accessibilityLabel={isPlaying ? 'Pause' : 'Play'}
           >
-            <IconButtonIcon name={isPlaying ? 'pause' : 'play_arrow'} />
+            <Icon name={isPlaying ? 'pause' : 'play_arrow'} />
           </IconButton>
         </Card>
       </View>

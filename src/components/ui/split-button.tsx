@@ -11,8 +11,8 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import type { TapEvent } from '@/components/custom/pressable';
 import type { ShapeToken } from '@/components/custom/surface';
-import { Button, ButtonIcon, type ButtonProps } from '@/components/ui/button';
-import type { IconProps } from '@/components/ui/icon';
+import { Button, type ButtonProps } from '@/components/ui/button';
+import { Icon, type IconProps } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { createComponentContext } from '@/utilities/create-component-context';
@@ -225,8 +225,8 @@ const TRAILING_ICON_OFFSET: Record<SplitButtonSize, number> = {
  * ```tsx
  * <SplitButton variant="tonal" open={open} onOpenChange={setOpen}>
  *   <Button onPress={handleSave}>
- *     <ButtonIcon name="save" />
- *     <ButtonLabel>Save</ButtonLabel>
+ *     <Icon name="save" />
+ *     <Text>Save</Text>
  *   </Button>
  *   <SplitButtonTrailing accessibilityLabel="More save options" />
  * </SplitButton>
@@ -242,8 +242,8 @@ const TRAILING_ICON_OFFSET: Record<SplitButtonSize, number> = {
  *   └─ SeamScope                        ← corners and paddings of each half, by position
  *        ├─ View (slot)                 ← registers the button; first position
  *        │    └─ Button                 ← primary action: Pressable → Surface → StateLayer
- *        │         ├─ ButtonIcon
- *        │         └─ ButtonLabel
+ *        │         ├─ Icon
+ *        │         └─ Text
  *        └─ View (slot)                 ← last position
  *             └─ SplitButtonTrailing
  *                  └─ Button            ← menu trigger
@@ -333,7 +333,7 @@ function SplitButton({
 // SplitButtonChevron
 // ---------------------------------------------------------------------------
 
-type SplitButtonChevronProps = Omit<IconProps, 'size' | 'name'>;
+type SplitButtonChevronProps = Omit<IconProps, 'size' | 'name' | 'selectedName'>;
 
 /**
  * The chevron of the trailing half, sized for the split button's size. It points down and rotates 180°
@@ -382,10 +382,10 @@ function SplitButtonChevron(props: SplitButtonChevronProps) {
     ],
   }));
 
-  // ButtonIcon takes color and opacity from the Button around it; the chevron only needs its own size.
+  // The icon takes color and opacity from the Button around it; the chevron only needs its own size.
   return (
     <Animated.View style={animatedIconStyle}>
-      <ButtonIcon name="keyboard_arrow_down" size={TRAILING_ICON_SIZE[size]} {...props} />
+      <Icon name="keyboard_arrow_down" size={TRAILING_ICON_SIZE[size]} {...props} />
     </Animated.View>
   );
 }
@@ -416,8 +416,8 @@ type SplitButtonTrailingProps = Omit<
  * ```tsx
  * <SplitButton variant="tonal" onOpenChange={setMenuOpen}>
  *   <Button onPress={handleSave}>
- *     <ButtonIcon name="save" />
- *     <ButtonLabel>Save</ButtonLabel>
+ *     <Icon name="save" />
+ *     <Text>Save</Text>
  *   </Button>
  *   <SplitButtonTrailing accessibilityLabel="More save options" />
  * </SplitButton>

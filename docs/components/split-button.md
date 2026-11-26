@@ -13,13 +13,15 @@ M3 Spec: [Overview](https://m3.material.io/components/split-button/overview) · 
 The split button is a bare [`Button`](./button.md) for the primary action and a `SplitButtonTrailing` for the menu trigger, inside a `SplitButton`:
 
 ```tsx
-import { Button, ButtonIcon, ButtonLabel } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design/ui/button';
+import { Icon } from 'react-native-material-design/ui/icon';
 import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
+import { Text } from 'react-native-material-design/ui/text';
 
 <SplitButton variant="filled" size="medium" onOpenChange={setMenuOpen}>
   <Button onPress={handleSave}>
-    <ButtonIcon name="save" />
-    <ButtonLabel>Save</ButtonLabel>
+    <Icon name="save" />
+    <Text>Save</Text>
   </Button>
   <SplitButtonTrailing accessibilityLabel="More save options" />
 </SplitButton>;
@@ -43,9 +45,9 @@ State flows through `createComponentContext`. `useSplitButton()` returns `{ size
 | ---------------------- | ----------------------------------------------------------------------------------------- |
 | `SplitButton`          | Root: non-pressable View, owns the open state, provides context, the scope and `Defaults` |
 | `SplitButtonTrailing`  | The menu trigger: a `Button` whose press toggles `open`, with the `expanded` accessibility state and a chevron by default. Use it as the second child |
-| `SplitButtonChevron`   | The trailing half's icon: a `keyboard_arrow_down` `ButtonIcon` sized per `size`, rotating 180° while `open`. `SplitButtonTrailing` renders it unless it has children |
+| `SplitButtonChevron`   | The trailing half's icon: a `keyboard_arrow_down` `Icon` sized per `size`, rotating 180° while `open`. `SplitButtonTrailing` renders it unless it has children |
 
-The leading half's content is a plain `ButtonIcon` and `ButtonLabel` from [`button.md`](./button.md). `ButtonIcon`'s `selectedName` has no effect, because a half is never a toggle.
+The leading half's content is a bare `Icon` and `Text`, as in any [`Button`](./button.md). The split button makes neither half a toggle, so an `Icon`'s `selectedName` has no effect.
 
 ### The trailing half
 
@@ -83,11 +85,11 @@ The leading half takes the full `ButtonProps` the same way: `size`, `variant`, `
 
 ### SplitButtonChevronProps
 
-Extends `IconProps` minus `size` and `name`, which are controlled internally. There is no `name`: the M3 spec says "The trailing button should always have the expand and collapse icon. Avoid modifying the icon."
+Extends `IconProps` minus `size`, `name` and `selectedName`, which are controlled internally. There is no `name`: the M3 spec says "The trailing button should always have the expand and collapse icon. Avoid modifying the icon."
 
 ### Icon and label
 
-The leading half takes `ButtonIcon` and `ButtonLabel` with their own props (`ButtonIconProps`, `ButtonLabelProps`; see [`button.md`](./button.md)). Icon size and label typography follow the split button's `size`.
+The leading half takes a bare `Icon` and `Text` (see [`button.md`](./button.md#what-the-content-takes)). Icon size and label typography follow the split button's `size`.
 
 ---
 
@@ -188,8 +190,8 @@ View (root)                           ← non-pressable layout container, 2dp ga
             └─ Defaults               ← size, variant, shape, disabled
                  ├─ View (slot)       ← registers the button; first position
                  │    └─ Button       ← leading half: Pressable → Surface → StateLayer
-                 │         ├─ ButtonIcon
-                 │         └─ ButtonLabel
+                 │         ├─ Icon
+                 │         └─ Text
                  └─ View (slot)       ← last position
                       └─ SplitButtonTrailing
                            └─ Button       ← trailing half
@@ -363,7 +365,7 @@ Hit slop is vertical-only (`top`/`bottom`) because the halves are side-by-side a
 
 In `__DEV__` mode, warnings fire for:
 
-- The leading half without a `ButtonLabel` and without an `accessibilityLabel` (icon-only buttons need a label); the warning comes from `Button`
+- The leading half without a `Text` and without an `accessibilityLabel` (icon-only buttons need a label); the warning comes from `Button`
 - `SplitButtonTrailing` without an `accessibilityLabel` (should describe the action, e.g., "More save options")
 - A `value` on a half (a split button manages no selection)
 
@@ -382,7 +384,7 @@ The only stylesheet entry is the root row (`flexDirection: 'row'`, 2dp gap). It 
 | `style` on `SplitButton`                          | Root `View` container                         |
 | `style` on a half (`Button` or `SplitButtonTrailing`) | That half's `Pressable` wrapper           |
 | `containerStyle` on a half                        | That half's `Surface`, after the split padding |
-| `style` on `ButtonIcon` / `ButtonLabel`           | Individual sub-component                      |
+| `style` on a half's `Icon` or `Text`              | That icon or label                            |
 | `style` on `SplitButtonChevron`                   | Trailing chevron icon                         |
 
 ---
@@ -416,7 +418,7 @@ export type {
 | -------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
 | Root element         | `Pressable` (single interactive area)       | `View` (non-pressable, two independent halves)                     |
 | Pressable areas      | 1                                           | 2 (leading + trailing)                                             |
-| Sub-components       | `ButtonIcon` + `ButtonLabel`                | A bare `Button` with `ButtonIcon` + `ButtonLabel`, then a `SplitButtonTrailing` with `SplitButtonChevron` |
+| Content              | `Icon` and `Text`                           | A bare `Button` with `Icon` and `Text`, then a `SplitButtonTrailing` with `SplitButtonChevron` |
 | Variants             | filled, elevated, tonal, outlined, text     | filled, elevated, tonal, outlined (no text)                        |
 | Shape                | Uniform corners (all same token)            | Asymmetric corners (outer=full, inner=size-based)                  |
 | Shape morph triggers | Press only                                  | Press, hover, and focus                                            |
@@ -435,15 +437,15 @@ export type {
 ```tsx
 <SplitButton variant="filled" onOpenChange={setMenuOpen}>
   <Button onPress={handleSave}>
-    <ButtonIcon name="save" />
-    <ButtonLabel>Save</ButtonLabel>
+    <Icon name="save" />
+    <Text>Save</Text>
   </Button>
   <SplitButtonTrailing accessibilityLabel="More save options" />
 </SplitButton>
 
 <SplitButton variant="outlined">
   <Button onPress={handleAction}>
-    <ButtonLabel>Options</ButtonLabel>
+    <Text>Options</Text>
   </Button>
   <SplitButtonTrailing accessibilityLabel="More options" />
 </SplitButton>
@@ -456,8 +458,8 @@ const [menuOpen, setMenuOpen] = useState(false);
 
 <SplitButton variant="filled" open={menuOpen} onOpenChange={setMenuOpen}>
   <Button onPress={handleSave}>
-    <ButtonIcon name="save" />
-    <ButtonLabel>Save</ButtonLabel>
+    <Icon name="save" />
+    <Text>Save</Text>
   </Button>
   <SplitButtonTrailing accessibilityLabel="More save options" />
 </SplitButton>;
@@ -468,8 +470,8 @@ const [menuOpen, setMenuOpen] = useState(false);
 ```tsx
 <SplitButton size="xlarge" variant="tonal">
   <Button onPress={handlePlay}>
-    <ButtonIcon name="play_arrow" />
-    <ButtonLabel>Play</ButtonLabel>
+    <Icon name="play_arrow" />
+    <Text>Play</Text>
   </Button>
   <SplitButtonTrailing accessibilityLabel="More play options" />
 </SplitButton>
@@ -490,7 +492,7 @@ const [menuOpen, setMenuOpen] = useState(false);
 ```tsx
 <SplitButton variant="filled" disabled>
   <Button onPress={handleSave}>
-    <ButtonLabel>Save</ButtonLabel>
+    <Text>Save</Text>
   </Button>
   <SplitButtonTrailing accessibilityLabel="More save options" />
 </SplitButton>
@@ -505,10 +507,10 @@ const [menuOpen, setMenuOpen] = useState(false);
     interactionShapes={{}}
     onPress={handleAction}
   >
-    <ButtonLabel>Custom corners</ButtonLabel>
+    <Text>Custom corners</Text>
   </Button>
   <SplitButtonTrailing interactionShapes={{}} accessibilityLabel="More options" />
 </SplitButton>
 ```
 
-<!-- docs-sync: 03058ef5822c -->
+<!-- docs-sync: 220bf88c1f04 -->

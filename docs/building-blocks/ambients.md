@@ -2,7 +2,7 @@
 
 > Context that configures the components below it, so a container never needs to know its children and a child never needs to know its host.
 
-Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts)
+Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts) · [`src/utilities/content.ts`](../../src/utilities/content.ts)
 
 ---
 
@@ -18,7 +18,7 @@ Three rules hold for every ambient:
 - The library never blocks an unusual combination. It only warns in `__DEV__`.
 - An ambient is named for what it configures, never for who provides it. The set stays small.
 
-Use `createComponentContext` for state a component shares with its own parts (`useButton`). Use an ambient for configuration that crosses component boundaries.
+Use `createComponentContext` for state a component shares with its own parts (`useDialog`). Use an ambient for configuration that crosses component boundaries.
 
 ---
 
@@ -143,13 +143,15 @@ type Selection = {
 
 A component reads it with `useToggleState`, which resolves `toggle` and `selected` as prop, then ambient, then default. It wraps `useControllableState`, so a toggle with no `Selection` above it behaves exactly as before. An explicit `toggle={false}` keeps a button from toggling inside a group. Both handlers run on a change, the component's own first, so a consumer can listen to one button inside a group. A component that cannot toggle, such as a text button, passes `supported: false`, and the hook reports the request so the component can warn.
 
-A component that reads `Selection` also resets it for its children, the same as `Edges`:
+A component that reads `Selection` to toggle also resets it for its children, as with `Edges`:
 
 ```tsx
 <SelectionAmbient reset value={{}}>
   {children}
 </SelectionAmbient>
 ```
+
+`Button`, `IconButton`, `FAB` and `ExtendedFAB` reset it to their own resolved state instead, so their content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
 
 ### Selection groups
 
@@ -187,10 +189,82 @@ Here `useChoiceGroup` reads a context of the consumer's own, which holds what `u
 
 ---
 
+## Content
+
+```tsx
+import { ContentAmbient, useContent } from '@/utilities/content';
+```
+
+The appearance a host gives the [`Icon`](#what-icon-and-text-read) and `Text` placed in it, so a button needs no icon or label part of its own. It carries appearance only. Selection travels through `Selection`.
+
+```ts
+type Content = {
+  icon?: { color?: keyof Scheme; size?: number };
+  text?: {
+    color?: keyof Scheme;
+    variant?: TextVariant;
+    size?: TextSize;
+    numberOfLines?: number;
+    style?: StyleProp<TextStyle>;
+  };
+  dimmed?: boolean;
+};
+```
+
+A color is a theme color role passed as data, and `Icon` and `Text` resolve it in their own stylesheets, so a theme change and a `ScopedTheme` reach it. `text.style` is the layout a host needs from its text, as a FAB menu item needs `flexShrink`. `dimmed` draws icons and text at `theme.state.disabledContent` opacity.
+
+### Hosts
+
+A host publishes with `reset`, so the nearest host wins outright and nothing from an outer one shows through. An outer container that must change what an inner host looks like does it through `Defaults`.
+
+- `Button` publishes `icon`, `text` (with a one-line limit) and `dimmed`.
+- `IconButton` and `FAB` publish `icon` and `dimmed`. A `Text` inside them keeps its own look.
+- `ExtendedFAB` publishes `icon`, `text` and `dimmed`.
+- A FAB menu item publishes `icon` and `text`, with the text allowed to wrap.
+
+An enabled host's content color is its state layer color. A disabled one publishes `onSurface` and `dimmed`.
+
+### What Icon and Text read
+
+A prop wins over the ambient, the ambient wins over the component's default, and a `style` applies last.
+
+- `Icon` takes `size` (default 24) and its color role (default `onBackground`; a `color` prop or a `style` color wins). Inside a host it is also `aria-hidden`, because the host's label or `accessibilityLabel` names the action. Pass `aria-hidden={false}` to expose it.
+- `Text` takes `variant` (default `body`), `size` (default `medium`), `numberOfLines`, the color role and the layout style.
+
+A toggle host also resets `Selection` to its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`:
+
+```tsx
+<IconButton toggle accessibilityLabel="Bookmark">
+  <Icon name="bookmark_add" selectedName="bookmark_added" />
+</IconButton>
+```
+
+### A host of your own
+
+```tsx
+function Tag({ children }: { children: ReactNode }) {
+  return (
+    <View style={styles.tag}>
+      <ContentAmbient reset value={{ icon: { color: 'primary', size: 16 }, text: { color: 'primary', variant: 'label', size: 'small' } }}>
+        {children}
+      </ContentAmbient>
+    </View>
+  );
+}
+```
+
+### Resetting
+
+A host replaces `Content` rather than passing it on. A component whose own text or icon must not take a surrounding host's look publishes an empty one, `<ContentAmbient reset value={{}}>`. Overlays, sheets, menus, tooltips and the FAB menu do it through the internal `ContentReset`, which also resets `Edges`, `Selection` and the seam scope. `Badge` does it around its own label only, so the content it wraps still takes the host's color and size.
+
+---
+
 ## How Button and IconButton use them
 
 `Button` and `IconButton` resolve `size`, `shape`, `variant` and `disabled` as prop, then `Defaults`, then their built-in default. Their toggle state comes from `useToggleState`. Their rest shape is the size, shape and selection token passed through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and their interaction shapes come from `seamInteractions`. A button with no `Edges` and no `Selection` above it behaves exactly as it did before. An explicit `restShape` or `interactionShapes` on a `Button` is used as given and ignores `Edges`.
 
+For their content, both publish `Content` and reset `Selection` to their own state, and `FAB` and `ExtendedFAB` do the same. A toggle nested inside a toggle button would take that state with no change handler and could not change it. Pressables are not nested, so this is not guarded.
+
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: c2452afecf7e -->
+<!-- docs-sync: f5fe229fcb1d -->

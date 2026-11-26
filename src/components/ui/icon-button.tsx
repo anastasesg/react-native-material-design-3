@@ -12,29 +12,15 @@ import { LabelTooltip } from '@/components/custom/label-tooltip';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
+import type { IconProps } from '@/components/ui/icon';
 import type { Scheme } from '@/theme/scheme';
+import { childGuard } from '@/utilities/children';
+import { ContentAmbient } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
-import { createComponentContext } from '@/utilities/create-component-context';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
 import { SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { SelectionAmbient, useToggleState } from '@/utilities/selection';
-
-// ---------------------------------------------------------------------------
-// Internal context — shared between IconButton and IconButtonIcon
-// ---------------------------------------------------------------------------
-
-/** @internal State passed from IconButton to its sub-components via context. */
-type IconButtonCtx = {
-  size: IconButtonSize;
-  shape: IconButtonShape;
-  variant: IconButtonVariant;
-  selection: IconButtonSelection;
-  disabled: boolean;
-};
-
-const [IconButtonProvider, useIconButton] = createComponentContext<IconButtonCtx>('IconButton');
 
 // ---------------------------------------------------------------------------
 // Shape resolution helpers
@@ -78,7 +64,8 @@ function getIconButtonPressedShapeToken(size: IconButtonSize): ShapeToken {
 }
 
 /**
- * Returns the M3 state layer color for a given variant + selection combination.
+ * Returns the M3 state layer color for a given variant + selection combination. An enabled button's icon
+ * takes the same color.
  *
  * Color mapping (from M3 spec):
  *
@@ -261,8 +248,8 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
 /**
  * M3 Icon Button — a button that displays a single icon.
  *
- * Composable: use {@link IconButtonIcon} as a child to render the icon.
- * State (size, variant, disabled, selection) flows to sub-components via context.
+ * Composable: place a bare `Icon` inside as the child. It takes its size and color from the `Content`
+ * ambient the button publishes.
  *
  * ## Layer stack
  *
@@ -270,8 +257,8 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * Pressable                    ← RNGH gesture tracking, interaction progress context
  *   └─ Surface          ← animated borderRadius (shape morphing + focus ring)
  *       ├─ StateLayer          ← press/hover/focus tint overlay + disabled container overlay
- *       └─ IconButtonProvider  ← React Context (size, shape, variant, selection, disabled)
- *           └─ IconButtonIcon  ← auto-sized Material Symbol icon
+ *       └─ ContentAmbient      ← icon size, icon color, dimmed
+ *           └─ Icon            ← Material Symbol icon
  * ```
  *
  * All interaction animations (shape morph, state layer opacity) run entirely
@@ -299,7 +286,14 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * default. A `Selection` ambient makes the button a toggle and supplies `selected`, so a button in a
  * group needs no `toggle` prop. When an `Edges` ambient marks a seam, the corners on that side take the
  * inner corner per state, and the other sides take the outer corner. A button standing alone is
- * unchanged. Its own `Edges` and `Selection` never reach its children.
+ * unchanged. Its own `Edges` never reaches its children.
+ *
+ * Its children get the button's own two ambients. `Content` carries their appearance. `Selection` is reset
+ * to the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
+ * `<Icon selectedName="…">` swaps its glyph and how a custom child reads the state, through `useSelection()`.
+ * A toggle nested inside a toggle button would take that state and could not change it. Pressables are not
+ * nested, so this is not guarded. M3 asks a toggle to show an outlined icon when unselected and a filled one
+ * when selected, which is what `selectedName` is for.
  *
  * ## Group slot
  *
@@ -313,23 +307,23 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * ```tsx
  * // Filled icon button (default variant)
  * <IconButton onPress={handlePress} accessibilityLabel="Close">
- *   <IconButtonIcon name="close" />
+ *   <Icon name="close" />
  * </IconButton>
  *
  * // Wide icon button with tooltip
  * <IconButton width="wide" tooltip="Add to favorites" accessibilityLabel="Favorite">
- *   <IconButtonIcon name="favorite" />
+ *   <Icon name="favorite" />
  * </IconButton>
  *
  * // Toggle icon button (uncontrolled)
  * <IconButton toggle defaultSelected={false} variant="tonal" accessibilityLabel="Bookmark">
- *   <IconButtonIcon name="bookmark_border" selectedName="bookmark" />
+ *   <Icon name="bookmark_border" selectedName="bookmark" />
  * </IconButton>
  *
  * // Controlled toggle
  * <IconButton toggle selected={isBookmarked} onSelectedChange={setIsBookmarked}
  *   variant="outlined" accessibilityLabel="Bookmark">
- *   <IconButtonIcon name="bookmark_border" selectedName="bookmark" />
+ *   <Icon name="bookmark_border" selectedName="bookmark" />
  * </IconButton>
  * ```
  */
@@ -437,11 +431,12 @@ function IconButtonBody({
     onPress?.(e);
   }, [disabled, toggle, setSelected, onPress]);
 
-  // -- Context for sub-components --------------------------------------------
-  const ctx = React.useMemo<IconButtonCtx>(
-    () => ({ size, shape, variant, selection, disabled }),
-    [size, shape, variant, selection, disabled],
-  );
+  // -- Content ---------------------------------------------------------------
+  // What a bare `Icon` inside the button looks like. A disabled icon is dimmed `onSurface`.
+  const content = {
+    icon: { color: disabled ? ('onSurface' as const) : stateLayerColor, size: ICON_SIZE[size] },
+    dimmed: disabled,
+  };
 
   // -- Accessibility ---------------------------------------------------------
   // Always use 'button' — 'togglebutton' has no native equivalent on iOS/Android
@@ -457,6 +452,17 @@ function IconButtonBody({
   // Fall back to tooltip text when accessibilityLabel is not provided.
   // When both are present, tooltip becomes the accessibilityHint.
   const resolvedA11yLabel = accessibilityLabel ?? tooltip;
+
+  // -- DEV-only composition validation ---------------------------------------
+  if (__DEV__ && toggle) {
+    const isIcon = childGuard<IconProps>('Icon');
+    const missing = React.Children.toArray(children).some(
+      (child) => React.isValidElement(child) && isIcon(child) && !child.props.selectedName,
+    );
+    if (missing) {
+      console.warn('IconButton: give the Icon of a toggle icon button a selectedName for visual selection feedback.');
+    }
+  }
 
   // -- Render ----------------------------------------------------------------
   const button = (
@@ -480,11 +486,14 @@ function IconButtonBody({
     >
       <Surface shape={restShape} interactions={{ shapes }} style={[styles.content, containerStyle]}>
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={DISABLED_STATE_LAYER_OPACITY} />
-        {/* A button's seam and selection are not its content's: reset so a nested button stands alone. */}
+        {/* A button's seam is not its content's: reset so a nested button stands alone. */}
         <EdgesAmbient reset value={{}}>
-          <SelectionAmbient reset value={{}}>
+          {/* The content reads this button's own selection, never the one a group gave the button. */}
+          <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
             <SeamScopeReset>
-              <IconButtonProvider value={ctx}>{children}</IconButtonProvider>
+              <ContentAmbient reset value={content}>
+                {children}
+              </ContentAmbient>
             </SeamScopeReset>
           </SelectionAmbient>
         </EdgesAmbient>
@@ -493,63 +502,6 @@ function IconButtonBody({
   );
 
   return <LabelTooltip tooltip={tooltip}>{button}</LabelTooltip>;
-}
-
-// ---------------------------------------------------------------------------
-// IconButtonIcon
-// ---------------------------------------------------------------------------
-
-type IconButtonIconProps = IconProps & {
-  /**
-   * Icon name to use when the parent toggle IconButton is in the 'selected' state.
-   * M3 guidelines: toggle buttons should use an outlined icon when unselected
-   * and a filled version when selected.
-   */
-  selectedName?: MaterialSymbol;
-};
-
-/**
- * Icon sub-component for {@link IconButton}. Must be used inside an IconButton.
- *
- * Automatically sizes the icon based on the parent IconButton's size and applies
- * variant-appropriate coloring via unistyles variants.
- *
- * The icon is hidden from the accessibility tree (`aria-hidden`)
- * so screen readers don't announce the icon glyph name as a separate element —
- * the parent `IconButton`'s `accessibilityLabel` provides the semantic description.
- *
- * @example
- * ```tsx
- * <IconButton variant="filled" accessibilityLabel="Add">
- *   <IconButtonIcon name="add" />
- * </IconButton>
- *
- * // Toggle with selected icon swap
- * <IconButton toggle variant="tonal" accessibilityLabel="Like">
- *   <IconButtonIcon name="favorite_border" selectedName="favorite" />
- * </IconButton>
- * ```
- */
-function IconButtonIcon({ selectedName, style, ...props }: IconButtonIconProps) {
-  const { size, variant, selection, disabled } = useIconButton();
-  styles.useVariants({ size, variant, selection, disabled });
-
-  if (__DEV__) {
-    if (selection !== 'none' && !selectedName) {
-      console.warn(
-        'IconButtonIcon: toggle icon buttons should provide a selectedName prop for visual selection feedback.',
-      );
-    }
-  }
-
-  // Swap icon name when toggle is selected and a selectedName is provided
-  if (selectedName && selection === 'selected') {
-    props = { ...props, name: selectedName };
-  }
-
-  const iconSize = ICON_SIZE[size];
-
-  return <Icon size={iconSize} aria-hidden style={[styles.icon, style]} {...props} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -737,71 +689,12 @@ const styles = StyleSheet.create((theme) => ({
       { variant: 'outlined', disabled: true, styles: { borderColor: theme.scheme.outlineVariant } },
     ],
   },
-  // Icon color styles — applied to IconButtonIcon via useVariants.
-  // Base color is onSurfaceVariant (standard/outlined default).
-  icon: {
-    color: theme.scheme.onSurfaceVariant,
-    variants: {
-      // Structural — size variants exist so useVariants({ size, ... }) doesn't error
-      size: {
-        xsmall: {},
-        small: {},
-        medium: {},
-        large: {},
-        xlarge: {},
-      },
-      variant: {
-        filled: {
-          color: theme.scheme.onPrimary,
-        },
-        outlined: {
-          color: theme.scheme.onSurfaceVariant,
-        },
-        standard: {
-          color: theme.scheme.onSurfaceVariant,
-        },
-        tonal: {
-          color: theme.scheme.onSecondaryContainer,
-        },
-      },
-      selection: {
-        none: {},
-        selected: {},
-        unselected: {},
-      },
-      disabled: {
-        true: {
-          color: theme.scheme.onSurface,
-          opacity: theme.state.disabledContent,
-        },
-        false: {},
-      },
-    },
-    compoundVariants: [
-      // Toggle unselected icon colors
-      { variant: 'filled', selection: 'unselected', styles: { color: theme.scheme.onSurfaceVariant } },
-      { variant: 'tonal', selection: 'unselected', styles: { color: theme.scheme.onSurfaceVariant } },
-      // outlined unselected = onSurfaceVariant (same as default)
-      // standard unselected = onSurfaceVariant (same as default)
-
-      // Toggle selected icon colors
-      // filled selected = onPrimary (same as default)
-      { variant: 'tonal', selection: 'selected', styles: { color: theme.scheme.onSecondary } },
-      { variant: 'outlined', selection: 'selected', styles: { color: theme.scheme.inverseOnSurface } },
-      { variant: 'standard', selection: 'selected', styles: { color: theme.scheme.primary } },
-
-      // Disabled + selected override
-      { selection: 'selected', disabled: true, styles: { color: theme.scheme.onSurface } },
-    ],
-  },
 }));
 
 IconButton.displayName = 'IconButton';
 IconButtonBody.displayName = 'IconButtonBody';
-IconButtonIcon.displayName = 'IconButtonIcon';
 
 export type {
-  IconButtonIconProps,
   IconButtonProps,
   IconButtonSelection,
   IconButtonShape,
@@ -809,4 +702,4 @@ export type {
   IconButtonVariant,
   IconButtonWidth,
 };
-export { IconButton, IconButtonIcon, useIconButton };
+export { IconButton };

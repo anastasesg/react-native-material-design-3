@@ -15,18 +15,19 @@ M3 Spec: [Overview](https://m3.material.io/components/toolbars/overview) · [Spe
 `Toolbar` is the layout root. The consumer puts the actions in a `ToolbarContainer` and, for a floating toolbar, a FAB in a `ToolbarFab`. Nothing scans `children`: the slot a child sits in says what it is.
 
 ```tsx
-import { FAB, FABIcon } from 'react-native-material-design/ui/fab';
-import { IconButton, IconButtonIcon } from 'react-native-material-design/ui/icon-button';
+import { FAB } from 'react-native-material-design/ui/fab';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design/ui/toolbars';
 
 // Docked: fills the width, along the bottom of the window.
 <Toolbar>
   <ToolbarContainer>
     <IconButton accessibilityLabel="Bold">
-      <IconButtonIcon name="format_bold" />
+      <Icon name="format_bold" />
     </IconButton>
     <IconButton accessibilityLabel="Italic">
-      <IconButtonIcon name="format_italic" />
+      <Icon name="format_italic" />
     </IconButton>
   </ToolbarContainer>
 </Toolbar>;
@@ -35,12 +36,12 @@ import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-des
 <Toolbar variant="floating" colorStyle="vibrant">
   <ToolbarContainer>
     <IconButton accessibilityLabel="Bold">
-      <IconButtonIcon name="format_bold" />
+      <Icon name="format_bold" />
     </IconButton>
   </ToolbarContainer>
   <ToolbarFab>
     <FAB accessibilityLabel="Add">
-      <FABIcon name="add" />
+      <Icon name="add" />
     </FAB>
   </ToolbarFab>
 </Toolbar>;
@@ -109,4 +110,4 @@ A vertical toolbar is taller than it is wide, and `Surface` caps `full` at half 
 - Square icon buttons in a floating toolbar are against the spec, and nothing warns about them.
 - A `ToolbarFab` in a docked toolbar and `layout="vertical"` on a docked one warn in `__DEV__`.
 
-<!-- docs-sync: f293e03ef415 -->
+<!-- docs-sync: 8297ef0eec04 -->
