@@ -46,8 +46,8 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 ### Presence and exit
 - Use: `usePresence` for anything orchestrated: one progress value drives several views (scrim, container, content) and completion flips the `mounted` flag. Neither React 19's `<Activity>` (no exit mechanism) nor Reanimated `exiting` (one view, no shared progress) replaces that.
 - Use `exiting`/`entering` only for leaf cases: a removed chip, a list row, a snackbar with nothing else tied to it. Custom springs go through a worklet function or `FadeOut.springify()....withCallback()`.
-- Today `usePresence` has no consumers: it ignores reduced motion, so `search` and `overlay.tsx` (which hosts the dialog and the pickers) keep their presence on `useMotionConfig` with `scheduleOnRN`, and snackbar and bottom-sheet hand-roll the `mounted` state. Adopting one presence path, and replacing the remaining `runOnJS(setMounted)` calls with `scheduleOnRN`, is component work for later sessions.
-- Modal: layout animation and RN `Modal` removal is a known crash area (fixed in Reanimated 4.7.2/4.8.0). `src/` still uses `<Modal>` in 5 files, against the guidance in `.claude/rules/motion.md`.
+- Today `usePresence` has no consumers: it ignores reduced motion, so `search` and `overlay.tsx` (which hosts the dialog, the pickers and the modal sheets) keep their presence on `useMotionConfig` with `scheduleOnRN`, and snackbar hand-rolls the `mounted` state. Adopting one presence path, and replacing the remaining `runOnJS(setMounted)` calls with `scheduleOnRN`, is component work for later sessions.
+- Modal: layout animation and RN `Modal` removal is a known crash area (fixed in Reanimated 4.7.2/4.8.0). `src/` still uses `<Modal>` in 3 files, against the guidance in `.claude/rules/motion.md`.
 
 ### Selection indicator
 - Use: shared values for `translateX` and `scaleX`, or `width` if the pill shape must not distort, targets from `onLayout`. A layout transition cannot move a view between parents, and shared element transitions are off in 4.7.1 and meant for screen transitions.
@@ -64,7 +64,7 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 - Shared values in the gesture config (`enabled`, `minDistance`, offsets, `hitSlop`) bind natively with no re-render; an `enabled` shared value does re-render the detector. Spike 5 toggled `enabled` and `minDistance` this way; user report: works. Keep config objects memoized, or they rebind every render.
 - Detector rule: one `GestureDetector` takes hook gestures or legacy `Gesture.*` builders, never both, and relations between the two are unsupported. New code uses hooks only. The library has no `LegacyComposedGesture`.
 - Apply animated styles to an `Animated.View` that is a child of the detector; the detector itself is `display: contents`.
-- Gestures need a `GestureHandlerRootView` ancestor, including inside `Modal` content on Android (docs). `bottom-sheet.tsx` renders a pan gesture inside a `Modal` without one; unverified on a device.
+- Gestures need a `GestureHandlerRootView` ancestor, including inside `Modal` content on Android (docs). `overlay.tsx` supplies one for every host, which covers the bottom sheet's pan gesture; unverified on a device.
 
 ## Not used, and why
 

@@ -9,10 +9,8 @@ import { Pressable } from '@/components/custom/pressable';
 import { type ShapeSpec, Surface } from '@/components/custom/surface';
 import { type OverlayPresence, useOverlayPresence } from '@/hooks/use-overlay-presence';
 import type { ElevationLevel } from '@/theme/elevation';
+import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SeamScopeReset } from '@/utilities/seam-scope';
-import { SelectionAmbient } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Context
@@ -254,11 +252,7 @@ function OverlayCard({
           style={[overlayStyles.card(fullScreen, inset), style]}
         >
           {/* The card's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
-          <EdgesAmbient reset value={{}}>
-            <SelectionAmbient reset value={{}}>
-              <SeamScopeReset>{children}</SeamScopeReset>
-            </SelectionAmbient>
-          </EdgesAmbient>
+          <ContentReset>{children}</ContentReset>
         </Surface>
       </Animated.View>
     </View>

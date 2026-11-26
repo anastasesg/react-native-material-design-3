@@ -90,7 +90,7 @@ Asymmetric shapes using logical (RTL-aware) directions. Each corner is a token o
 
 | Token             | Pixels | Typical Use                            |
 | ----------------- | ------ | -------------------------------------- |
-| `none`            | 0      | Sharp corners (TextField, BottomSheet) |
+| `none`            | 0      | Sharp corners (standard side sheet)    |
 | `xsmall`          | 4      | Subtle rounding                        |
 | `small`           | 8      | Pressed button corners                 |
 | `medium`          | 12     | Cards, small square buttons            |

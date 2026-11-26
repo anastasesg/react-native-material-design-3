@@ -7,7 +7,7 @@
 import React from 'react';
 import type { LayoutChangeEvent, ScrollViewProps, StyleProp, ViewStyle } from 'react-native';
 import { ScrollView, StyleSheet as NativeStyleSheet, View } from 'react-native';
-import Animated, { clamp, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
 import { Overlay, useOverlay } from '@/components/custom/overlay';
@@ -21,11 +21,10 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { useOverlayPresence } from '@/hooks/use-overlay-presence';
 import type { ElevationLevel } from '@/theme/elevation';
+import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SeamScopeReset } from '@/utilities/seam-scope';
-import { SelectionAmbient } from '@/utilities/selection';
+import { sheetMotion } from '@/utilities/sheet-motion';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -199,19 +198,6 @@ const HEADER_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { size: 'small
 function expectedWidth(style: StyleProp<ViewStyle>): number {
   const width = NativeStyleSheet.flatten(style)?.width;
   return typeof width === 'number' ? Math.min(width, CONTAINER_MAX_WIDTH) : CONTAINER_WIDTH;
-}
-
-/**
- * How far in a sheet is (0 to 1) and how opaque, from the presence values.
- *
- * The position is the lower of the two: the spatial spring on the way in, and on the way out the effects spring,
- * which is what unmounts the sheet, so the sheet is never removed half way. It is clamped, because an overshoot
- * would open a gap at the window edge. Under reduced motion the sheet does not move and only fades.
- */
-function sheetMotion(progress: number, fade: number, reducedMotion: boolean) {
-  'worklet';
-  if (reducedMotion) return { position: 1, opacity: clamp(fade, 0, 1) };
-  return { position: clamp(Math.min(progress, fade), 0, 1), opacity: 1 };
 }
 
 // ---------------------------------------------------------------------------
@@ -450,11 +436,7 @@ function SideSheetBody({ variant, accessibilityLabel, style, children }: SideShe
         style={[sheetStyles.container, style]}
       >
         {/* The sheet's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
-        <EdgesAmbient reset value={{}}>
-          <SelectionAmbient reset value={{}}>
-            <SeamScopeReset>{children}</SeamScopeReset>
-          </SelectionAmbient>
-        </EdgesAmbient>
+        <ContentReset>{children}</ContentReset>
       </Surface>
     </View>
   );

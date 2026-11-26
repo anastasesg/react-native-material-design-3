@@ -128,7 +128,7 @@ if (!mounted) return null;
 
 The first render does not animate: `value` starts at `1` when `open` is true and `0` otherwise. The exit completion flips `mounted` through `scheduleOnRN`.
 
-**Status:** no component calls `usePresence` yet, because it ignores reduced motion. [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) uses [`useOverlayPresence`](#useoverlaypresence), `Search` keeps its presence on `useMotionConfig`, and Snackbar and BottomSheet manage their own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
+**Status:** no component calls `usePresence` yet, because it ignores reduced motion. [`Overlay`](./overlay.md) (which hosts `Dialog` and the pickers) uses [`useOverlayPresence`](#useoverlaypresence), `Search` keeps its presence on `useMotionConfig`, and Snackbar manages its own `mounted` state. See [the stack playbook](../stack-playbook.md#presence-and-exit) for when to use it.
 
 ### useOverlayPresence
 
@@ -146,7 +146,7 @@ const { mounted, progress, fade } = useOverlayPresence(open);
 if (!mounted) return null;
 ```
 
-`mounted` turns `true` on open and `false` when `fade` finishes on close. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md) and the standard [side sheet](../components/side-sheets.md).
+`mounted` turns `true` on open and `false` when `fade` finishes on close. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md) and the standard [side sheet](../components/side-sheets.md) and [bottom sheet](../components/bottom-sheet.md).
 
 ### useAnchorRect
 
