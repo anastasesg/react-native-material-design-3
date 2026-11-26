@@ -23,7 +23,7 @@ import { Chip, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips
 </Chip>;
 ```
 
-State flows from `Chip` to its parts through React Context (`useChip()`). No part reads its siblings: the container carries 7dp of horizontal padding and each part its own margin, so a chip with a leading icon, an avatar or a trailing icon takes the spec's padding with no child scanning.
+State flows from `Chip` to its parts through React Context (`useChip()`). No part reads its siblings: the container carries 7dp of horizontal padding, and the label and the avatar carry their own margins, so a chip with a leading icon, an avatar or a trailing icon takes the spec's padding with no child scanning.
 
 ### Sub-components
 
@@ -115,7 +115,7 @@ Pressable                          ← gestures, interaction progress (speed "fa
                   └─ ChipTrailingIcon
 ```
 
-`Surface` is the only container for shape, elevation and focus ring. All interaction animation runs on the UI thread through the building blocks, and a press causes no React re-render.
+`Surface` is the only container for shape, elevation and focus ring. All interaction animation runs on the UI thread through the building blocks, without a React re-render. A press on a filter or input chip re-renders it when its selection changes.
 
 ### Elevation
 
@@ -154,7 +154,7 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 ## Accessibility
 
 - An assist or suggestion chip is `accessibilityRole="button"`. A filter or input chip is a `checkbox`, or a `radio` inside a single-selection `ChipGroup`, with `accessibilityState.checked`.
-- `checked` is set on web as well as native: RN Web maps it to `aria-checked`, the right attribute for the `checkbox` and `radio` roles.
+- `checked` is passed through `accessibilityState` only. React Native Web 0.21.4 reads `aria-checked` or `accessibilityChecked`, not `accessibilityState`, so a `checkbox` or `radio` chip gets no `aria-checked` on web. This follows from the library source and has not been checked in a browser.
 - The label text names the chip. A chip with no `ChipLabel` and no `accessibilityLabel` warns in dev. The dev composition checks also warn for an avatar together with a leading icon, an avatar on a chip that is not an input chip, a trailing icon on an assist or suggestion chip, and a chip in a selecting group with no `value`. They read a chip's direct children only, so parts wrapped in a component of the consumer's own are not seen, and a chip built that way needs an `accessibilityLabel` to silence the first.
 - Icons and the avatar are hidden from the accessibility tree.
 - The 32dp container gets 8dp of vertical `hitSlop` to reach 48dp.
@@ -168,4 +168,4 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 - Input chip editing, reordering between fields and expansion are not provided. `draggable` passes through to `Pressable`.
 - The checkmark appears with no layout animation.
 
-<!-- docs-sync: e2bf170bb960 -->
+<!-- docs-sync: 10be3690f529 -->

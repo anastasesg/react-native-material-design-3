@@ -3955,16 +3955,17 @@ type IconProps = {
   size?: number;
   color?: string;
   variant?: IconVariant;
-  direction?: 'rtl' | 'ltr';
 } & TextProps;
 
 function Icon(props: IconProps) {
-  const { name, size = 24, color = 'black', variant = 'outlined', style } = props;
+  const { name, size = 24, color, variant = 'outlined', style, ...textProps } = props;
   styles.useVariants({ variant });
 
   return (
     <View style={styles.root(size)}>
-      <RNText style={[styles.text(size, color), style]}>{isIcon(name) ? GlyphMap[name] : name}</RNText>
+      <RNText {...textProps} style={[styles.text(size, color), style]}>
+        {isIcon(name) ? GlyphMap[name] : name}
+      </RNText>
     </View>
   );
 }

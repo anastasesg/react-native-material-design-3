@@ -111,8 +111,8 @@ Icon colors per variant (non-toggle):
 
 Sizes smaller than 48dp get minimum touch target padding via the root `minWidth`/`minHeight`:
 
-- `xsmall` (32dp container): root expands to 48×48dp
-- `small` (40dp container): root expands to 48×48dp
+- `xsmall` (32dp container): root expands to at least 48×48dp
+- `small` (40dp container): root expands to at least 48×48dp
 
 ### Width Variants (`width`)
 
@@ -126,7 +126,7 @@ Width controls horizontal padding, making the container narrower or wider than t
 | large  | 16dp   | 32dp    | 48dp |
 | xlarge | 32dp   | 48dp    | 72dp |
 
-With `width="regular"`, all sizes produce a square container (padding + icon size = container height).
+With `width="regular"`, all sizes produce a square container (padding + icon size = container height). An unselected `outlined` button is the exception: its height is fixed and its width is not, so the border adds to the width.
 
 ### Shape Variants (`shape`)
 
@@ -191,9 +191,12 @@ Pressable                       ← gesture handling, interaction progress conte
       ├─ StateLayer             ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
       └─ EdgesAmbient (reset)   ← clears the seam so it never reaches the content
           └─ SelectionAmbient (reset) ← clears the selection for the same reason
-              └─ IconButtonProvider ← IconButton context (size, shape, variant, selection, disabled)
-                  └─ IconButtonIcon ← auto-sized icon
+              └─ SeamScopeReset ← a nested button never registers as a sibling
+                  └─ IconButtonProvider ← IconButton context (size, shape, variant, selection, disabled)
+                      └─ IconButtonIcon ← auto-sized icon
 ```
+
+The whole tree sits inside the internal `LabelTooltip`, which shows the `tooltip` string.
 
 Unlike `Button`, `IconButton` passes no `elevation` to `Surface` and no `interactions.elevations` — the M3 spec does not define elevation tiers for icon buttons. `Surface` is the only container for shape and focus ring, and it must sit inside the `Pressable` because it reads interaction progress from it.
 
@@ -255,7 +258,7 @@ The pressed shape is computed by the module-level helper `getIconButtonPressedSh
 `size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `iconButton` entry, then the built-in default:
 
 ```tsx
-import { Defaults } from '@/utilities/defaults';
+import { Defaults } from 'react-native-material-design/utilities/defaults';
 
 <Defaults value={{ iconButton: { variant: 'tonal', size: 'large' } }}>
   <IconButton tooltip="Add" accessibilityLabel="Add">…</IconButton> {/* large, tonal */}
@@ -274,7 +277,7 @@ When a `Selection` ambient sets `selected`, the icon button is a toggle in that 
 
 ### Group slot
 
-`IconButton` is a thin outer component around `IconButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup`), it wraps `IconButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`, which registers the button, so it knows its position, and provides the `Edges` and `Selection` the body reads, unless an explicit `Edges` is already set above it. Outside a scope the body renders directly. `value` is read by the slot only, with the same dev warnings as `Button`. As with `Button`, the slot mounts the button one commit after the group's first render, so a consumer `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the button out of a standard group's width geometry. The button's content is wrapped in a scope reset, so a button nested inside never registers as a sibling.
+`IconButton` is a thin outer component around `IconButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), it wraps `IconButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`, which registers the button, so it knows its position, and provides the `Edges` and `Selection` the body reads, unless an explicit `Edges` is already set above it. Outside a scope the body renders directly. `value` is read by the slot only, with the same dev warnings as `Button`. As with `Button`, the slot mounts the button one commit after the group's first render, so a consumer `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the button out of a standard group's width geometry. The button's content is wrapped in a scope reset, so a button nested inside never registers as a sibling.
 
 ### Reset for children
 
@@ -305,7 +308,7 @@ When `disabled={true}`:
 
 - All variant-applied `backgroundColor` is cleared
 - `StateLayer` renders a disabled container overlay at 10% opacity (`DISABLED_STATE_LAYER_OPACITY = 0.1`), which differs from the system default of 12%
-- Icon color changes to `onSurface` at `theme.state.disabledContent` opacity (0.38)
+- Icon color changes to `onSurface` at `theme.state.disabledContent` opacity (0.38). A disabled unselected `filled` or `tonal` toggle keeps `onSurfaceVariant` at that opacity
 - Press events are suppressed (both at the `Pressable` level and in `handlePress`)
 
 Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant` at full opacity (per M3 spec).
@@ -325,7 +328,7 @@ A string for a plain [`Tooltip`](./tooltips.md), which keeps the tree shallow:
 3. If `accessibilityLabel` is not provided, `tooltip` is used as the fallback label
 4. If both `accessibilityLabel` and `tooltip` are provided, the tooltip becomes `accessibilityHint`
 
-Leaving the prop out never warns.
+Leaving the prop out does not warn by itself. An icon button with neither `accessibilityLabel` nor `tooltip` does.
 
 ### Your own tooltip
 
@@ -354,14 +357,14 @@ For a rich or customized tooltip, leave the prop out and wrap the button. The to
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.checked` — native only, set when toggle is active, reflecting current selection. VoiceOver and TalkBack announce `checked` reliably on `role="button"`, while `selected` is ambiguous.
 - `aria-pressed` — web only, set when toggle is active. RN Web maps `accessibilityState.selected` to `aria-selected`, which is wrong for toggles.
-- `IconButtonIcon` is hidden from the accessibility tree (`importantForAccessibility="no"`) so screen readers don't announce the icon glyph name as a separate element alongside the button label
+- `IconButtonIcon` is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon glyph name as a separate element alongside the button label
 
 ### Touch Targets
 
 Minimum 48dp touch target ensured via `minWidth`/`minHeight` on the root:
 
-- `xsmall` (32dp container): root expands to 48×48dp
-- `small` (40dp container): root expands to 48×48dp
+- `xsmall` (32dp container): root expands to at least 48×48dp
+- `small` (40dp container): root expands to at least 48×48dp
 - `medium`+ containers already exceed 48dp
 
 ### Keyboard Navigation (Web)
@@ -519,7 +522,7 @@ Put bare icon buttons in the group and give each a `value` when the group manage
 ```tsx
 import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 
-<ButtonGroup size="small">
+<ButtonGroup size="small" selectionMode="multi">
   <IconButton value="bold" variant="outlined" tooltip="Bold" accessibilityLabel="Bold">
     <IconButtonIcon name="format_bold" />
   </IconButton>
@@ -532,4 +535,4 @@ import { ButtonGroup } from 'react-native-material-design/ui/button-group';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 2e7b887926b1 -->
+<!-- docs-sync: 5b938fdc6219 -->

@@ -683,8 +683,7 @@ const ButtonIcon = React.memo(function ({ selectedName, name, style, ...props }:
       size={BUTTON_ICON_SIZE[size]}
       // Hide icon from the accessibility tree so screen readers don't announce
       // the icon name as a separate element alongside the button label text.
-      importantForAccessibility="no"
-      accessibilityElementsHidden
+      aria-hidden
       // `styles.label` is shared between ButtonIcon and ButtonLabel — it contains
       // only color and opacity variants (no typography), so it works for both.
       style={[styles.label, style]}

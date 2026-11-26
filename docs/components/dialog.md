@@ -54,7 +54,7 @@ import {
 </Dialog>;
 ```
 
-Nothing scans `children`. Each part renders where it is written, so an unrecognised child, a fragment or a wrapper component is rendered like any other.
+Rendering never scans `children` (only a `__DEV__` naming check does). Each part renders where it is written, so an unrecognised child, a fragment or a wrapper component is rendered like any other.
 
 A full-screen dialog has a header slot:
 
@@ -103,7 +103,7 @@ There is no `DialogAction`: an action is a `Button` (a text button, because the 
 
 ### DialogTriggerProps and DialogCloseProps
 
-`Pressable` props, plus `asChild` (default `false`). With `asChild` the one child is the button, and the dialog's press and `aria-expanded` are merged into it through `Slot`. The child must spread its unknown props onto its root, as `Button` and `IconButton` do. Without it, a plain `Pressable` with `accessibilityRole="button"` wraps the children. An `onPress` on the child or on the part runs first.
+`Pressable` props, plus `asChild` (default `false`). With `asChild` the one child is the button, and the part's press is merged into it through `Slot`; `DialogTrigger` also merges `aria-expanded`. The child must spread its unknown props onto its root, as `Button` and `IconButton` do. Without it, a plain `Pressable` with `accessibilityRole="button"` wraps the children. An `onPress` on the child or on the part runs first.
 
 ### DialogViewProps
 
@@ -115,7 +115,7 @@ There is no `DialogAction`: an action is a `Button` (a text button, because the 
 
 ### Other parts
 
-`DialogIcon` takes the `Icon` props except `size` and `color`. `DialogHeadline` and `DialogDescription` take `Text` props except `variant` and `size`. `DialogContent` takes `ScrollView` props, and its `style` applies to the scrolled content. `DialogDivider` takes `style`. `DialogActions` and `DialogHeader` take `View` props.
+`DialogIcon` takes the `Icon` props except `size` and `color`. `DialogHeadline` and `DialogDescription` take `Text` props except `variant` and `size`. `DialogContent` takes `ScrollView` props except `contentContainerStyle`, and its `style` applies to the scrolled content. `DialogDivider` takes `style`. `DialogActions` and `DialogHeader` take `View` props.
 
 ---
 
@@ -137,7 +137,7 @@ The spec recommends full-screen dialogs for compact windows only, and a basic di
 
 ## Motion
 
-`DialogView` renders its container, an `OverlayCard`, inside an `Overlay`, which owns one `progress` value on the fast spatial spring and mounts and unmounts the content around it. The container derives from it:
+`DialogView` renders its container, an `OverlayCard`, inside an `Overlay`, which owns two values, `progress` on the fast spatial spring and `fade` on the fast effects spring, and mounts and unmounts the content around them. The container derives from it:
 
 - The container's opacity follows `fade`, on the effects spring, clamped.
 - A basic container also scales from 0.9 to 1 with `progress`, on the spatial spring and not clamped, so it settles with the spring's bounce.
@@ -165,7 +165,7 @@ The container is the `Surface` of an [`OverlayCard`](../building-blocks/overlay.
 
 ## Accessibility
 
-- The container has `role="alertdialog"` for a basic dialog (the spec asks for it on web) and `role="dialog"` for a full-screen one, with `aria-modal` and `accessibilityViewIsModal`.
+- The card's animated frame has `role="alertdialog"` for a basic dialog (the spec asks for it on web) and `role="dialog"` for a full-screen one, with `aria-modal` and `accessibilityViewIsModal`.
 - The headline names the dialog through `aria-labelledby`, which points at the headline's `nativeID`. An `accessibilityLabel` on `DialogView` replaces it. React Native supports `aria-labelledby` on Android and web, and not on iOS as far as I know, so pass an `accessibilityLabel` where VoiceOver must name the dialog. Unverified on a device.
 - `DialogIcon` sits in a view that is hidden from the accessibility tree.
 - The scrim is a button labelled `scrimLabel`, and the hardware back button closes the dialog through `onRequestClose`.
@@ -190,4 +190,4 @@ In `__DEV__` mode, warnings fire for:
 - A scrim press closes a basic dialog, though the spec says a basic dialog needs an operation to close.
 - The full-screen container is as high as the window (`rt.screen.height`, set by `OverlayCard`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
 
-<!-- docs-sync: f885d81dcb85 -->
+<!-- docs-sync: d038561815d0 -->

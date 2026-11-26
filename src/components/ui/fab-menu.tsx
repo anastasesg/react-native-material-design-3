@@ -467,13 +467,8 @@ function FABMenuItemIcon({ style, ...props }: FABMenuItemIconProps) {
   const { color } = useFABMenu();
   styles.useVariants({ color });
 
-  return (
-    // The label names the item, so the glyph is hidden from screen readers. On a view, because `Icon` passes no
-    // accessibility props on.
-    <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Icon size={ITEM_ICON_SIZE} style={[styles.itemContent, style]} {...props} />
-    </View>
-  );
+  // The label names the item, so the glyph is hidden from screen readers.
+  return <Icon size={ITEM_ICON_SIZE} aria-hidden style={[styles.itemContent, style]} {...props} />;
 }
 
 // ---------------------------------------------------------------------------

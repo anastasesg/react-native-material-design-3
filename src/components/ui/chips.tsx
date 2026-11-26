@@ -398,16 +398,7 @@ const ChipIcon = React.memo(function ({ name, selectedName, style, ...props }: C
   const effectiveName = selected && selectedName !== undefined ? selectedName : name;
   if (effectiveName === undefined) return null;
 
-  return (
-    <Icon
-      name={effectiveName}
-      size={CHIP_ICON_SIZE}
-      importantForAccessibility="no"
-      accessibilityElementsHidden
-      style={[styles.leadingIcon, style]}
-      {...props}
-    />
-  );
+  return <Icon name={effectiveName} size={CHIP_ICON_SIZE} aria-hidden style={[styles.leadingIcon, style]} {...props} />;
 });
 
 // ---------------------------------------------------------------------------
@@ -437,7 +428,7 @@ const ChipAvatar = React.memo(function ({ style, ...props }: ChipAvatarProps) {
   styles.useVariants({ disabled });
 
   return (
-    <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={styles.avatarContainer}>
+    <View aria-hidden style={styles.avatarContainer}>
       <Image style={[styles.avatar, style]} {...props} />
     </View>
   );
@@ -493,15 +484,7 @@ type ChipTrailingIconProps = IconProps;
 const ChipTrailingIcon = React.memo(function ({ style, ...props }: ChipTrailingIconProps) {
   const { selected, disabled } = useChip();
   styles.useVariants({ selected, disabled });
-  return (
-    <Icon
-      size={CHIP_ICON_SIZE}
-      importantForAccessibility="no"
-      accessibilityElementsHidden
-      style={[styles.trailingIcon, style]}
-      {...props}
-    />
-  );
+  return <Icon size={CHIP_ICON_SIZE} aria-hidden style={[styles.trailingIcon, style]} {...props} />;
 });
 
 // ---------------------------------------------------------------------------

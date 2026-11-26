@@ -504,8 +504,7 @@ const FAB = React.memo(function ({
  * In toggle mode, swaps to `selectedName` when the FAB is selected.
  * Must be used inside a `<FAB>` tree.
  *
- * The icon is hidden from the accessibility tree (`importantForAccessibility`
- * defaults to excluding glyphs) so screen readers announce the FAB's
+ * The icon is hidden from the accessibility tree (`aria-hidden`) so screen readers announce the FAB's
  * `accessibilityLabel` rather than the icon name as a separate element.
  *
  * @example
@@ -525,7 +524,7 @@ const FABIcon = React.memo(function ({ selectedName, name, style, ...props }: FA
   styles.useVariants({ size, colorStyle, disabled });
   const iconSize = FAB_ICON_SIZE[size];
   const effectiveName = selectedName && selected ? selectedName : name;
-  return <Icon name={effectiveName} size={iconSize} style={[styles.icon, style]} {...props} />;
+  return <Icon name={effectiveName} size={iconSize} aria-hidden style={[styles.icon, style]} {...props} />;
 });
 
 // =============================================================================

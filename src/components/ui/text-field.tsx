@@ -455,7 +455,7 @@ function TextFieldLeadingIcon({ name }: TextFieldLeadingIconProps) {
   }, [leadingInset]);
 
   return (
-    <View style={styles.leadingIconWrapper} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+    <View style={styles.leadingIconWrapper} aria-hidden>
       <Icon name={name} size={ICON_SIZE} style={styles.leadingIcon} />
     </View>
   );
@@ -466,11 +466,7 @@ function TextFieldTrailingIcon({ name }: TextFieldTrailingIconProps) {
   const { disabled, error } = useTextField();
   styles.useVariants({ disabled, error });
   return (
-    <View
-      style={styles.trailingIconWrapper}
-      importantForAccessibility="no-hide-descendants"
-      accessibilityElementsHidden
-    >
+    <View style={styles.trailingIconWrapper} aria-hidden>
       <Icon name={name} size={ICON_SIZE} style={styles.trailingIcon} />
     </View>
   );

@@ -483,7 +483,7 @@ function SearchLeadingIcon({ name }: SearchLeadingIconProps) {
   const { disabled } = useSearch();
   useLeadingRegistration();
   return (
-    <View style={searchStyles.leadingIcon} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+    <View style={searchStyles.leadingIcon} aria-hidden>
       <Icon
         name={name}
         size={ICON_SIZE}

@@ -824,13 +824,8 @@ function MenuItemGlyph({ style, ...props }: MenuItemGlyphProps) {
   const { variant, tone, disabled } = useItemContentVariants();
   styles.useVariants({ tone, disabled });
 
-  return (
-    // The label names the item, so the glyph is hidden from screen readers. On a view, because `Icon` passes no
-    // accessibility props on.
-    <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Icon size={ICON_SIZE[variant]} style={[styles.supportContent, style]} {...props} />
-    </View>
-  );
+  // The label names the item, so the glyph is hidden from screen readers.
+  return <Icon size={ICON_SIZE[variant]} aria-hidden style={[styles.supportContent, style]} {...props} />;
 }
 
 /** The icon before the label. */

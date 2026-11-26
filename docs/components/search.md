@@ -53,7 +53,7 @@ Nothing scans `children`. `SearchBar` renders where the consumer puts it, `Searc
 - `SearchBar` is the collapsed pill. It is a `Pressable`, a `Surface` and a `StateLayer`, and a press opens the view.
 - `SearchLeadingIcon` is a decorative leading icon, hidden from the accessibility tree. For a pressable one, place an `IconButton`.
 - `SearchInput` is the placeholder text (or the current `value`) in the bar, and a `TextInput` in the header. It takes the props of a `TextInput`.
-- `SearchView` is the expanded overlay. It renders nothing while the search is closed.
+- `SearchView` is the expanded overlay. It renders nothing once the search has closed and the close animation has ended.
 - `SearchHeader` is the pill at the top of the view. It starts over the bar and moves up to its place.
 - `SearchBack` is the header's back button. It closes the view.
 - `SearchContent` is the results area. Full screen it fills the rest of the screen, docked it is a dropdown under the header.
@@ -73,11 +73,11 @@ Trailing actions are plain `IconButton`s, so every one needs an `accessibilityLa
 
 ### SearchBarProps
 
-`Pressable` props except `disabled`, `style` and `children`. `onPress` runs after the bar has started opening. `style` is applied to the bar container for background, padding and layout. `accessibilityLabel` defaults to `'Search'`.
+`Pressable` props except `disabled`, `style` and `children`. `onPress` runs after the press has asked the bar to open; on web the open state changes just after it. `style` is applied to the bar container for background, padding and layout. `accessibilityLabel` defaults to `'Search'`.
 
 ### SearchInputProps
 
-`TextInput` props except `style` and `editable`. `placeholder` defaults to `'Search'`. `autoFocus` defaults to `true` and only applies in a `SearchHeader`, where the input takes focus about 100ms after the view opens.
+`TextInput` props except `editable`; `style` is a text style. In a `SearchBar` only `value` and `placeholder` are used, and `style` and the other props apply to the header's text field. `placeholder` defaults to `'Search'`. `autoFocus` defaults to `true` and only applies in a `SearchHeader`, where the input takes focus about 100ms after the view opens.
 
 ### SearchBackProps
 
@@ -89,7 +89,7 @@ Trailing actions are plain `IconButton`s, so every one needs an `accessibilityLa
 
 `full-screen` puts a surface (`surfaceContainerLow`) over the whole screen, with the header under the status bar and the content filling the rest.
 
-`docked` dims the page with a scrim, keeps the header at the bar's place, and shows the content in a dropdown 2dp below it. The dropdown is 360dp to 720dp wide, at least 240dp and at most two thirds of the screen high (bar included), with the medium corner (`md.comp.search-view.contained.docked.results.shape`).
+`docked` dims the page with a scrim, moves the header from the bar's place to under the status bar, as full screen does, and shows the content in a dropdown 2dp below it. The dropdown is 360dp to 720dp wide, at least 240dp and at most two thirds of the screen high (bar included), with the medium corner (`md.comp.search-view.contained.docked.results.shape`).
 
 Only the contained style is built. The divided style is the M3 baseline and the spec says to use contained with Expressive.
 
@@ -100,7 +100,7 @@ Only the contained style is built. The divided style is the M3 baseline and the 
 One `progress` shared value (0 collapsed, 1 expanded) runs on the fast spatial spring (`md.comp.search-bar.contained.motion.spring`) and everything derives from it:
 
 - The horizontal margin of the bar and the header goes from 24dp to 12dp. It is a layout property on purpose, because the bar grows and its neighbours must reflow.
-- The header translates from the bar's measured position to its place under the status bar. The distance is measured when a press starts the expansion, and when `open` or `defaultOpen` opens the search from outside, so a search opened by state starts from the bar too.
+- The header translates from the bar's measured position to its place under the status bar. The distance is measured when a press starts the expansion, and when a later change of `open` opens it, so that search starts from the bar too. A search that is open on its first render appears already expanded, and the measurement only serves the close animation.
 - The full-screen surface, the docked dropdown and the scrim fade with `progress`, clamped.
 
 The overlay stays mounted until the close spring finishes. Under reduced motion the spring becomes a near-instant snap through `useMotionConfig`.
@@ -121,7 +121,7 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 
 - The bar and the header are 56dp high with 4dp padding at the sides and a 4dp gap. A leading icon or back button is a 48dp box, so the text starts one gap after it. With no leading icon the input adds 12dp, which puts the text 16dp from the edge.
 - Whether a leading icon is there is not read from `children`: `SearchLeadingIcon` and `SearchBack` register with their row in a layout effect, and the row counts them.
-- The bar has elevation level 3 (`md.comp.search-bar.container.elevation`) and no elevation while disabled. A disabled bar is dimmed with the state layer's disabled overlay, and its text and icon with the disabled content opacity. The header is a plain pill. The docked dropdown has no shadow, because `Surface` needs a `Pressable` and the library does not hand-roll shadows.
+- The bar has elevation level 3 (`md.comp.search-bar.container.elevation`) and no elevation while disabled. A disabled bar is dimmed with the state layer's disabled overlay, and its text and icon with the disabled content opacity. The header is a plain pill. The docked dropdown has no shadow: it is a plain view rather than a `Surface`, and the library does not hand-roll shadows.
 
 ---
 
@@ -142,4 +142,4 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 - `usePresence` is not used because it ignores reduced motion; the root keeps its own presence on `useMotionConfig`.
 - The divided style and predictive back are not built.
 
-<!-- docs-sync: b14a89275b67 -->
+<!-- docs-sync: d49c6a85b4fc -->

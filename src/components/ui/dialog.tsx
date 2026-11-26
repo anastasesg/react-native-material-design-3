@@ -377,11 +377,7 @@ function DialogIcon({ style, ...props }: DialogIconProps) {
   }
 
   return (
-    <View
-      style={dialogStyles.iconContainer}
-      importantForAccessibility="no-hide-descendants"
-      accessibilityElementsHidden
-    >
+    <View style={dialogStyles.iconContainer} aria-hidden>
       <Icon size={ICON_SIZE} style={[dialogStyles.icon, style]} {...props} />
     </View>
   );

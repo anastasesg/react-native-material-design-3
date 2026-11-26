@@ -54,7 +54,7 @@ Sub-components **must** be used inside a `Button`. Using them outside throws:
 | `variant`           | `'filled' \| 'elevated' \| 'tonal' \| 'outlined' \| 'text'` | `'filled'`  | Visual variant — determines container color, elevation, and border     |
 | `size`              | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'`    | `'small'`   | Size tier — controls padding, gap, typography, corner radii            |
 | `shape`             | `'rounded' \| 'square'`                                     | `'rounded'` | Shape style — pill or size-dependent corner radius                     |
-| `disabled`          | `boolean`                                                   | `false`     | Disables press events, dims content, removes elevation                 |
+| `disabled`          | `boolean`                                                   | `false`     | Disables press events, dims content, removes the default elevation     |
 | `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Ignored on `'text'` variant (dev warning). A `Selection` ambient turns it on |
 | `selected`          | `boolean`                                                   | —           | Controlled selected state (only when the button is a toggle)           |
 | `defaultSelected`   | `boolean`                                                   | `false`     | Initial selected state for uncontrolled toggle                         |
@@ -83,7 +83,7 @@ Extends `IconProps` from the `Icon` component.
 
 ### ButtonLabelProps
 
-Extends `TextProps` with an optional `numberOfLines` prop (default: `1`). Typography `variant` and `size` are derived from the parent Button's `size` automatically — consumer-supplied values for these two inherited `TextProps` fields are silently ignored to ensure M3 spec compliance.
+Extends `TextProps` with an optional `numberOfLines` prop (default: `1`). Typography `variant` and `size` default to values derived from the parent Button's `size`. A `variant` or `size` passed to `ButtonLabel` overrides them, which leaves the M3 type scale for that button size.
 
 ---
 
@@ -192,9 +192,10 @@ Pressable                       ← gesture handling, interaction progress conte
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
       └─ EdgesAmbient (reset)    ← clears the seam so it never reaches the content
           └─ SelectionAmbient (reset) ← clears the selection for the same reason
-              └─ ButtonProvider  ← Button context (size, shape, variant, selection, disabled)
-                  ├─ ButtonIcon  ← auto-sized icon
-                  └─ ButtonLabel ← auto-typed text label
+              └─ SeamScopeReset  ← a nested button never registers as a sibling
+                  └─ ButtonProvider  ← Button context (size, shape, variant, selection, disabled)
+                      ├─ ButtonIcon  ← auto-sized icon
+                      └─ ButtonLabel ← auto-typed text label
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
@@ -270,10 +271,10 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 
 ### Defaults
 
-`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `containerStyle` and `hitSlop` (a split button sets them per half: `containerStyle` is applied before the button's own `containerStyle`, and a `hitSlop` prop replaces the default), and `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
+`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `containerStyle` and `hitSlop` (a split button sets them per half: `containerStyle` is applied before the button's own `containerStyle`, and a `hitSlop` prop replaces the default), and `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding on both sides, plus 1dp, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
 
 ```tsx
-import { Defaults } from '@/utilities/defaults';
+import { Defaults } from 'react-native-material-design/utilities/defaults';
 
 <Defaults value={{ button: { size: 'large', variant: 'tonal' } }}>
   <Button>…</Button> {/* large, tonal */}
@@ -285,7 +286,7 @@ The DEV warnings and the context passed to `ButtonIcon` and `ButtonLabel` use th
 
 ### Edges
 
-When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the interaction shapes come from `seamInteractions`, whose `hover` and `focus` targets morph from the shape before the seam. A container that wraps a button in `EdgesAmbient` therefore controls how its corners meet the neighbour without `Button` knowing the container.
+When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the interaction shapes come from `seamInteractions`. It sets `hover` and `focus` targets only when the edges name corners for them, and they start from the rest shape with the seam applied. A container that wraps a button in `EdgesAmbient` therefore controls how its corners meet the neighbour without `Button` knowing the container.
 
 ### Selection
 
@@ -309,13 +310,13 @@ The button's content is wrapped in a scope reset, so a `Button` or `IconButton` 
 
 The state layer color depends on variant and selection state:
 
-| Variant    | None / Unselected      | Selected           |
-| ---------- | ---------------------- | ------------------ |
-| `filled`   | `onPrimary`            | `onPrimary`        |
-| `elevated` | `primary`              | `onPrimary`        |
-| `tonal`    | `onSecondaryContainer` | `onSecondary`      |
-| `outlined` | `onSurfaceVariant`     | `inverseOnSurface` |
-| `text`     | `primary`              | N/A                |
+| Variant    | None                   | Unselected             | Selected           |
+| ---------- | ---------------------- | ---------------------- | ------------------ |
+| `filled`   | `onPrimary`            | `onSurfaceVariant`     | `onPrimary`        |
+| `elevated` | `primary`              | `primary`              | `onPrimary`        |
+| `tonal`    | `onSecondaryContainer` | `onSecondaryContainer` | `onSecondary`      |
+| `outlined` | `onSurfaceVariant`     | `onSurfaceVariant`     | `inverseOnSurface` |
+| `text`     | `primary`              | `onSurfaceVariant`     | N/A                |
 
 State layer opacities follow the M3 system tokens: hover 8% (`theme.state.hover`), focus 10% (`theme.state.focus`), press 10% (`theme.state.pressed`), drag 16% (`theme.state.dragged`).
 
@@ -325,10 +326,10 @@ State layer opacities follow the M3 system tokens: hover 8% (`theme.state.hover`
 
 When `disabled={true}`:
 
-- All variant-applied `backgroundColor` and `borderColor` are cleared
+- Variant-applied `backgroundColor` and `borderColor` are cleared, except that a disabled unselected `filled` or `elevated` toggle keeps its `surfaceContainer` or `surfaceContainerLow` background, and a disabled `outlined` button keeps an `outlineVariant` border
 - `StateLayer` renders a disabled container overlay at 10% opacity (`BUTTON_DISABLED_CONTAINER_OPACITY = 0.1`), which differs from the system default of 12%
-- Label and icon colors change to `onSurface` at `theme.state.disabledContent` opacity
-- Elevation drops to 0 (no hover elevation interaction)
+- Label and icon colors change to `onSurface` at `theme.state.disabledContent` opacity. A disabled unselected `filled` toggle keeps `onSurfaceVariant` at that opacity
+- The default elevation drops to 0 and the hover and press elevation changes are removed. An explicit `elevation` prop is kept
 - Press events are suppressed
 
 Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant` at full opacity (per M3 spec).
@@ -343,7 +344,7 @@ Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant`
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.checked` — set on **native** platforms (iOS/Android) when toggle is active. VoiceOver announces "checked/not checked" and TalkBack announces toggle state reliably for `checked`. Not used on web.
 - `aria-pressed` — set on **web** for toggle buttons. This is the correct ARIA semantic for toggles (`aria-selected` would be wrong for a button role). React Native Web maps `accessibilityState.selected` to `aria-selected`, so we bypass that and set `aria-pressed` explicitly.
-- `ButtonIcon` is hidden from the accessibility tree (`importantForAccessibility="no"`, `accessibilityElementsHidden`) so screen readers don't announce the icon name as a separate element alongside the label text.
+- `ButtonIcon` is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon name as a separate element alongside the label text.
 
 ### Touch Targets
 
@@ -493,4 +494,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: fc9296b2956b -->
+<!-- docs-sync: 036c99ed7e09 -->

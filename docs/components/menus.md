@@ -63,7 +63,7 @@ Nothing scans `children`. A part renders where it is written, so an item's parts
 | `MenuSectionLabel`       | A heading over a cluster of items                                       |
 | `MenuDivider`            | A line between items                                                    |
 
-Every part must be inside a `Menu` and throws otherwise. `MenuItem` and `MenuGroup` must also be inside a `MenuView`, and the item parts inside a `MenuItem`.
+Every part except `MenuItemContent`, a plain `View`, must be inside a `Menu` and throws otherwise. `MenuItem` and `MenuGroup` must also be inside a `MenuView`, and the other item parts inside a `MenuItem`.
 
 ---
 
@@ -292,4 +292,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 47f942f448ff -->
+<!-- docs-sync: d708c393101b -->

@@ -514,7 +514,7 @@ type IconButtonIconProps = IconProps & {
  * Automatically sizes the icon based on the parent IconButton's size and applies
  * variant-appropriate coloring via unistyles variants.
  *
- * The icon is hidden from the accessibility tree (`importantForAccessibility="no"`)
+ * The icon is hidden from the accessibility tree (`aria-hidden`)
  * so screen readers don't announce the icon glyph name as a separate element —
  * the parent `IconButton`'s `accessibilityLabel` provides the semantic description.
  *
@@ -549,7 +549,7 @@ function IconButtonIcon({ selectedName, style, ...props }: IconButtonIconProps) 
 
   const iconSize = ICON_SIZE[size];
 
-  return <Icon size={iconSize} importantForAccessibility="no" style={[styles.icon, style]} {...props} />;
+  return <Icon size={iconSize} aria-hidden style={[styles.icon, style]} {...props} />;
 }
 
 // ---------------------------------------------------------------------------

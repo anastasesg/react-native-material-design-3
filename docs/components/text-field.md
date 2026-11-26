@@ -72,9 +72,9 @@ Nothing scans `children`. Parts that others depend on tell the field themselves,
 
 ### TextFieldInputProps
 
-`TextInput` props except `style` and `editable`. The field owns `editable` (it follows `disabled`), and wraps `onChangeText`, `onFocus` and `onBlur` so the label knows what is happening, calling yours after. A field that starts with text (`value` or `defaultValue`) is drawn with the label already floating. `placeholder` is shown only while the field is focused, because it would sit on top of the resting label.
+`TextInput` props except `editable`. `style` applies to the text input, after the field's own style. The field sets `editable` from `disabled` (a `readOnly` you pass overrides it), and wraps `onChangeText`, `onFocus` and `onBlur` so the label knows what is happening, calling yours after. A field that starts with text (`value` or `defaultValue`) is drawn with the label already floating. `placeholder` is shown only while the field is focused, because it would sit on top of the resting label.
 
-A `value` or `defaultValue` counts as text, so the label floats for it.
+A non-empty `value` or `defaultValue` counts as text, so the label floats for it.
 
 ---
 
@@ -89,9 +89,9 @@ The indicator and the label colors follow the state: rest, hover (pointer device
 
 ## Motion
 
-Two shared values drive the field. `progress` (0 resting, 1 floating) runs on the fast spatial spring and moves the label. `focusProgress` runs on the effects spring and drives the indicator thickness and the focus colors. Both react to `focused` and `hasValue` in an effect, so they respect reduced motion through `useMotionConfig`.
+Two shared values drive the field. `progress` (0 resting, 1 floating) runs on the fast spatial spring and moves the label. `focusProgress` runs on the effects spring and drives the indicator thickness and the focus colors. `progress` reacts to `focused` and `hasValue`, and `focusProgress` to `focused`, each in an effect, and both respect reduced motion through `useMotionConfig`.
 
-The label animates transforms only. It is laid out once at the body large size, and scales to the body small size (12 over 16) from its start edge while it moves, so no frame lays text out again. The resting position is the middle of the container, the filled floating position is 8dp from the top, and the outlined one is centered on the top edge.
+The label animates no layout property: it moves and scales with transforms, and its colors and the outlined notch background are animated styles. It is laid out once at the body large size, and scales to the body small size (12 over 16) from its left edge while it moves, so no frame lays text out again. The resting position is the middle of the container, the filled floating position is 8dp from the top, and the outlined one is centered on the top edge.
 
 The indicator and the outline animate a border width. That is a layout property, kept to an absolute view that nothing flows around.
 
@@ -126,10 +126,10 @@ The indicator and the outline animate a border width. That is a layout property,
 
 - Whether tapping the container reaches the input on every platform, with the container a `Pressable` around a `TextInput`, has not been exercised on a device.
 - The error hover color of a trailing icon (`on-error-container`) is not applied.
-- A trailing `IconButton` sits 4dp nearer the end edge through the `Defaults` margin, and has no gap of its own before the text, so the visible gap to the text is the button's 4dp inset.
+- A trailing `IconButton` sits 4dp nearer the end edge through the `Defaults` margin, and has no gap of its own before the text, so the button's container sits 4dp from the text, and its glyph 12dp.
 - A long label can run under a trailing icon, and a field with no label never shows its placeholder while unfocused.
 - `TextFieldInput` takes no `ref`.
 - The label's resting position assumes a 56dp container, so a multiline field keeps its label at the 56dp middle.
 - Text areas and a character counter are not built.
 
-<!-- docs-sync: 1c10645aa93a -->
+<!-- docs-sync: 6237f7746586 -->

@@ -48,7 +48,7 @@ Sub-components **must** be used inside an `ExtendedFAB`. Using them outside thro
 | ---------------------------- | --------------------------------------- | -------------------- | ------------------------------------------------------------------------------- |
 | `size`                       | `'small' \| 'medium' \| 'large'`        | `'medium'`           | Size tier — controls height, icon size, padding, gap, shape, and typography     |
 | `colorStyle`                 | `ExtendedFABColorStyle`                 | `'primaryContainer'` | Color scheme — determines container, icon/label, and state layer colors         |
-| `disabled`                   | `boolean`                               | `false`              | Disables press events, dims content, drops elevation to 0                       |
+| `disabled`                   | `boolean`                               | `false`              | Disables press events, dims content, drops the default elevation to 0           |
 | `toggle`                     | `boolean`                               | `false`              | Enables toggle mode — FAB alternates selected/unselected on each press          |
 | `selected`                   | `boolean`                               | —                    | Controlled selected state (only when `toggle={true}`)                           |
 | `defaultSelected`            | `boolean`                               | `false`              | Initial selected state for uncontrolled toggle                                  |
@@ -127,7 +127,7 @@ M3 Expressive deprecates the `surface` style — "No longer recommended." Use a 
 | Hover    | 4     | Animated via `Surface` `interactions.elevations`         |
 | Focus    | 3     | No elevation change on focus                             |
 | Pressed  | 3     | No elevation change on press                             |
-| Disabled | 0     | Flat, no shadow                                          |
+| Disabled | 0     | Flat, no shadow (an explicit `elevation` is kept)        |
 
 ### State Layer Opacity
 
@@ -151,7 +151,7 @@ On press, the border radius animates from rest shape toward a smaller pressed sh
 
 > Note: Pressed shape targets are inferred from M3 spec videos — no published tokens exist.
 
-Shape morphing is handled by `Surface`, which reads the spatial press progress from `Pressable` context and spring-animates each corner radius individually (see [`surface.md`](../building-blocks/surface.md)). ExtendedFAB passes `speed="default"` to `Surface` — this selects the M3 default spatial spring tier, appropriate for medium-coverage components (as opposed to `Surface`'s `'fast'` default, used by icon-only FABs). The root `Pressable` still uses `speed="fast"`.
+Shape morphing is handled by `Surface`, which reads the spatial press progress from `Pressable` context and spring-animates each corner radius individually (see [`surface.md`](../building-blocks/surface.md)). The press morph follows the root `Pressable`'s `speed="fast"` springs, as on `FAB`. The `speed="default"` passed to `Surface` only affects the transition between rest shapes when `restShape` or `size` changes.
 
 ---
 
@@ -166,13 +166,13 @@ Powered by `useControllableState` (`@/hooks/use-controllable-state`):
 ```tsx
 // Uncontrolled — manages its own state
 <ExtendedFAB toggle>
-  <ExtendedFABIcon name="bookmark_border" selectedName="bookmark" />
+  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
   <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
 </ExtendedFAB>
 
 // Controlled — parent manages state
 <ExtendedFAB toggle selected={isSaved} onSelectedChange={setIsSaved}>
-  <ExtendedFABIcon name="bookmark_border" selectedName="bookmark" />
+  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
   <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
 </ExtendedFAB>
 ```
@@ -193,7 +193,7 @@ In toggle mode, `selectedTooltip` and `selectedAccessibilityLabel` provide state
   accessibilityLabel="Bookmark this page"
   selectedAccessibilityLabel="Remove bookmark from this page"
 >
-  <ExtendedFABIcon name="bookmark_border" selectedName="bookmark" />
+  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
   <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
 </ExtendedFAB>
 ```
@@ -252,7 +252,7 @@ When `disabled={true}`:
 - Container `backgroundColor` is cleared (via variant)
 - `StateLayer` renders a disabled container overlay at `theme.state.disabledContainer` opacity (12%) — this matches the M3 system token and intentionally differs from Button's 10% override
 - Icon and label colors change to `onSurface` at `theme.state.disabledContent` (38%) opacity
-- Elevation drops to 0 (no hover interaction)
+- Elevation drops to 0 unless `elevation` is passed explicitly (no hover interaction either way)
 - Press events are suppressed
 - A `__DEV__` warning fires: M3 recommends hiding the FAB instead of disabling it
 
@@ -360,16 +360,16 @@ export type {
 
 ## Differences from FAB
 
-| Aspect              | FAB (icon-only)                                 | ExtendedFAB (icon + label)                                           |
-| ------------------- | ----------------------------------------------- | -------------------------------------------------------------------- |
-| Size names          | `regular`, `medium`, `large`                    | `small`, `medium`, `large`                                           |
-| Layout              | Square (width = height)                         | Flexible width (with minWidth), fixed height, `flexDirection: 'row'` |
-| Sub-components      | `FABIcon`                                       | `ExtendedFABIcon`, `ExtendedFABLabel`                                |
-| Accessibility label | Required (`accessibilityLabel` or `tooltip`)    | Optional (label text provides accessible name)                       |
-| Toggle a11y         | `selectedAccessibilityLabel`, `selectedTooltip` | `selectedAccessibilityLabel`, `selectedTooltip`                      |
-| Tooltip → a11y      | `tooltip` falls back as `accessibilityLabel`    | `tooltip` does **not** fall back (visible label suffices)            |
-| Shape motion speed  | `'fast'` (`Surface` default)                    | `'default'` (passed to `Surface`, medium-coverage component)         |
-| Child guard         | Validates `FABIcon` only                        | Validates `ExtendedFABIcon` + `ExtendedFABLabel`                     |
+| Aspect                      | FAB (icon-only)                                    | ExtendedFAB (icon + label)                                             |
+| --------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| Size names                  | `small` (deprecated), `regular`, `medium`, `large` | `small`, `medium`, `large`                                             |
+| Layout                      | Square (width = height)                            | Flexible width (with minWidth), fixed height, `flexDirection: 'row'`   |
+| Sub-components              | `FABIcon`                                          | `ExtendedFABIcon`, `ExtendedFABLabel`                                  |
+| Accessibility label         | Required (`accessibilityLabel` or `tooltip`)       | Optional (label text provides accessible name)                         |
+| Toggle a11y                 | `selectedAccessibilityLabel`, `selectedTooltip`    | `selectedAccessibilityLabel`, `selectedTooltip`                        |
+| Tooltip → a11y              | `tooltip` falls back as `accessibilityLabel`       | `tooltip` does **not** fall back (visible label suffices)              |
+| Rest-shape transition speed | `'fast'` (`Surface` default)                       | `'default'` (passed to `Surface`; the press morph is `'fast'` on both) |
+| Child guard                 | Validates `FABIcon` only                           | Validates `ExtendedFABIcon` + `ExtendedFABLabel`                       |
 
 ---
 
@@ -377,13 +377,13 @@ export type {
 
 Several values in the implementation are inferred from M3 spec diagrams/videos rather than published tokens:
 
-| Value                             | Status                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------- |
-| Pressed shape morph targets       | Inferred from spec videos — `medium`/`large` depending on size                  |
-| Label typography                  | No published Expressive token — uses `title medium`/`title large` from baseline |
-| Toggle FAB visual differentiation | Pending M3 Expressive publication — icon swap only, no container color change   |
+| Value                             | Status                                                                                                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pressed shape morph targets       | Inferred from spec videos — `medium`/`large` depending on size                                                                                            |
+| Label typography                  | Published per size (`title-medium`, `title-large`, `headline-small`); the code uses title medium for `medium` and title large for `large`, which deviates |
+| Toggle FAB visual differentiation | Pending M3 Expressive publication — icon swap only, no container color change                                                                             |
 
-All inferred values are documented in source comments with explicit notes about their status.
+The other inferred values are documented in source comments with explicit notes about their status.
 
 ---
 
@@ -433,13 +433,13 @@ All inferred values are documented in source comments with explicit notes about 
 ```tsx
 // Uncontrolled
 <ExtendedFAB toggle>
-  <ExtendedFABIcon name="bookmark_border" selectedName="bookmark" />
+  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
   <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
 </ExtendedFAB>
 
 // Controlled
 <ExtendedFAB toggle selected={isSaved} onSelectedChange={setIsSaved}>
-  <ExtendedFABIcon name="bookmark_border" selectedName="bookmark" />
+  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
   <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
 </ExtendedFAB>
 ```
@@ -479,9 +479,9 @@ All inferred values are documented in source comments with explicit notes about 
   accessibilityLabel="Bookmark this page"
   selectedAccessibilityLabel="Remove bookmark from this page"
 >
-  <ExtendedFABIcon name="bookmark_border" selectedName="bookmark" />
+  <ExtendedFABIcon name="bookmark_add" selectedName="bookmark_added" />
   <ExtendedFABLabel>Bookmark</ExtendedFABLabel>
 </ExtendedFAB>
 ```
 
-<!-- docs-sync: 662afdac7c0b -->
+<!-- docs-sync: 28a0639b7fbc -->

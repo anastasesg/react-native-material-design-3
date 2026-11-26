@@ -519,7 +519,7 @@ const ExtendedFABIcon = React.memo(function ({ selectedName, name, style, ...pro
   const iconSize = EFAB_ICON_SIZE[size];
   // Swap icon name when toggle is selected and a selectedName is provided
   const effectiveName = selectedName && selected ? selectedName : name;
-  return <Icon name={effectiveName} size={iconSize} style={[styles.icon, style]} {...props} />;
+  return <Icon name={effectiveName} size={iconSize} aria-hidden style={[styles.icon, style]} {...props} />;
 });
 
 // =============================================================================

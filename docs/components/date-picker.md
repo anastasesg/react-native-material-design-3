@@ -92,7 +92,7 @@ To put an edit icon button beside the headline, as the spec draws it, wrap `Date
 
 - `open`, `defaultOpen` and `onOpenChange` control the open state. `defaultOpen` is `false`. Every way of closing (a `DatePickerClose`, a `DatePickerConfirm`, the scrim, the hardware back button) reports through `onOpenChange(false)`.
 - `value`, `defaultValue` and `onValueChange` control the confirmed date. `onValueChange` runs when the person confirms, with the chosen date, and only when it falls on a different day from the current one. Cancelling or dismissing never calls it. With no `value` and no `defaultValue` the calendar opens on today, or on the nearest bound when today is outside `minimumDate` and `maximumDate`, and confirming without choosing another day confirms that date.
-- `minimumDate` and `maximumDate` bound the choice. A day outside them is disabled, compared by day so the time never decides, and the year grid runs from the minimum's year to the maximum's. Without them the year grid reaches 100 years back and 50 ahead of the current year. A minimum after the maximum, or a `value` outside them, warns in `__DEV__`.
+- `minimumDate` and `maximumDate` bound the choice. A day outside them is disabled, compared by day so the time never decides, and the year grid runs from the minimum's year to the maximum's. Without them the year grid reaches 100 years back and 50 ahead of the current year. A minimum after the maximum, or a `value` outside them, warns in `__DEV__`. These two warnings do not ignore the time: the minimum and maximum are compared with their times, and a `value` on the `maximumDate` day after midnight warns as outside.
 
 ### DatePickerTriggerProps, DatePickerCloseProps and DatePickerConfirmProps
 
@@ -176,6 +176,6 @@ The month and year button is not a `Button`. The spec draws it in `onSurfaceVari
 - `DatePickerNav` is one part: the month and year button and the two month buttons cannot be placed separately, and their icons are fixed.
 - The year grid mounts every year in its range (about 150 with no minimum or maximum) in a plain `ScrollView`. It is not virtualized.
 - The first interactive element does not take focus when the picker opens, and a keyboard Escape is left to the `Modal`'s `onRequestClose`. Neither has been checked on a device.
-- The grid uses seven equal columns of the window width, so a narrow window shrinks the date rows' spacing and not the 40dp dates. This has not been checked on a device.
+- The grid uses seven equal columns of the picker's width, so a narrow window shrinks the date rows' spacing and not the 40dp dates. This has not been checked on a device.
 
-<!-- docs-sync: 21b41a39cc42 -->
+<!-- docs-sync: 4a2b1f885eb2 -->

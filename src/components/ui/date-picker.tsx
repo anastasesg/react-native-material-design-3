@@ -703,8 +703,7 @@ function MenuButton({ children, expanded, onPress }: MenuButtonProps) {
           name={expanded ? 'arrow_drop_up' : 'arrow_drop_down'}
           size={MENU_BUTTON_ICON_SIZE}
           style={pickerStyles.menuButtonIcon}
-          importantForAccessibility="no"
-          accessibilityElementsHidden
+          aria-hidden
         />
       </Surface>
     </Pressable>

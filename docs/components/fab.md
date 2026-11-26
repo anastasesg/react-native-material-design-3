@@ -45,7 +45,7 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 | ---------------------------- | --------------------------------------- | -------------------- | ------------------------------------------------------------------------------- |
 | `size`                       | `FABSize`                               | `'medium'`           | Size tier — controls dimensions, icon size, and shape. `'small'` is deprecated  |
 | `colorStyle`                 | `FABColorStyle`                         | `'primaryContainer'` | Color scheme — determines container, icon, and state layer colors               |
-| `disabled`                   | `boolean`                               | `false`              | Disables press events, dims content, drops elevation to 0                       |
+| `disabled`                   | `boolean`                               | `false`              | Disables press events, dims content, drops the default elevation to 0           |
 | `toggle`                     | `boolean`                               | `false`              | Enables toggle mode — FAB alternates selected/unselected on each press          |
 | `selected`                   | `boolean`                               | —                    | Controlled selected state (only when `toggle={true}`)                           |
 | `defaultSelected`            | `boolean`                               | `false`              | Initial selected state for uncontrolled toggle                                  |
@@ -61,7 +61,7 @@ Sub-components **must** be used inside a `FAB`. Using them outside throws:
 | `containerStyle`             | `StyleProp<ViewStyle>`                  | —                    | Style for the inner Surface (the visible FAB)                                   |
 | `onPress`                    | `(e: TapEvent) => void`                 | —                    | Press callback                                                                  |
 
-`size`, `colorStyle` and `disabled` resolve as prop, then the [`Defaults`](../building-blocks/ambients.md) ambient (`fab`), then the default above. A [`FABMenu`](./fab-menu.md) sets them for its trigger and close button:
+`size`, `colorStyle` and `disabled` resolve as prop, then the [`Defaults`](../building-blocks/ambients.md) ambient (`fab`), then the default above. A [`FABMenu`](./fab-menu.md) uses it to set the trigger's `colorStyle`, and the close button's `colorStyle` and `disabled={false}`; the close button's size is fixed at `regular`. A `fab` entry of your own works the same way:
 
 ```tsx
 <Defaults value={{ fab: { size: 'large', colorStyle: 'tertiary' } }}>
@@ -117,7 +117,7 @@ Each `colorStyle` fully determines the container, icon content, and state layer 
 
 M3 Expressive deprecates the `surface` style — "No longer recommended." Use a container variant instead.
 
-> **Note:** For non-container Expressive styles (`primary`, `secondary`, `tertiary`), no state layer tokens are published. The spec prose says "state layer = primary" for the `primary` style, but this contradicts the general M3 rule "state layer = icon color" (icon = `onPrimary`). The implementation follows the general rule until Compose or published tokens clarify.
+> **Note:** For the non-container Expressive styles (`primary`, `secondary`, `tertiary`), the tokens publish the state layer as the `on*` role, which the implementation follows, although the spec prose says `primary` for the `primary` style.
 
 ---
 
@@ -171,12 +171,12 @@ Powered by `useControllableState` (`@/hooks/use-controllable-state`):
 ```tsx
 // Uncontrolled — manages its own state
 <FAB toggle tooltip="Bookmark">
-  <FABIcon name="bookmark_border" selectedName="bookmark" />
+  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 
 // Controlled — parent manages state
 <FAB toggle selected={isSaved} onSelectedChange={setIsSaved} tooltip="Bookmark">
-  <FABIcon name="bookmark_border" selectedName="bookmark" />
+  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 ```
 
@@ -235,7 +235,7 @@ When `disabled={true}`:
 - Container `backgroundColor` is cleared (via variant)
 - `StateLayer` renders a disabled container overlay at `theme.state.disabledContainer` opacity (12%) — this matches the M3 system token and intentionally differs from Button's 10% override
 - Icon color changes to `onSurface` at `theme.state.disabledContent` (38%) opacity
-- Elevation drops to 0 (no hover interaction)
+- Elevation drops to 0 unless `elevation` is passed explicitly (no hover interaction either way)
 - Press events are suppressed
 - A `__DEV__` warning fires: M3 recommends hiding the FAB instead of disabling it
 
@@ -265,7 +265,7 @@ Leaving the prop out never warns. For a rich or customized tooltip, leave it out
 
 ### Touch Targets
 
-All FAB sizes meet or exceed the 48dp minimum touch target:
+All FAB sizes except the deprecated `small` (40dp) meet or exceed the 48dp minimum touch target:
 
 | Size    | Dimensions | Exceeds 48dp? |
 | ------- | ---------- | ------------- |
@@ -274,7 +274,7 @@ All FAB sizes meet or exceed the 48dp minimum touch target:
 | medium  | 80×80      | Yes           |
 | large   | 96×96      | Yes           |
 
-The root `Pressable` has `minWidth`/`minHeight` set per size variant to guarantee touch targets even under clipping parents. Consumer-supplied `hitSlop` is accepted via `PressableProps` for further expansion — particularly relevant for `small` (40dp) which falls below the 48dp minimum.
+The root `Pressable` has `minWidth`/`minHeight` equal to the container size, so the touch target is not smaller than the visible FAB. No `hitSlop` is added automatically, so pass one for `small` (40dp), which falls below the 48dp minimum.
 
 ### Keyboard Navigation (Web)
 
@@ -344,12 +344,12 @@ export type {
 
 Several values in the implementation are inferred from M3 spec diagrams/videos rather than published tokens:
 
-| Value                             | Status                                                                             |
-| --------------------------------- | ---------------------------------------------------------------------------------- |
-| Regular (56dp) FAB rest shape     | No published Expressive token — uses `large` (16dp) inferred from size progression |
-| Pressed shape morph targets       | Inferred from spec videos — `small`/`medium`/`large` depending on size             |
-| Toggle FAB visual differentiation | Pending M3 Expressive publication — icon swap only, no container color change      |
-| Non-container state layer colors  | No published tokens — follows general "state layer = icon color" rule              |
+| Value                             | Status                                                                        |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| Regular (56dp) FAB rest shape     | Published as `md.comp.fab.container.shape` (`large`, 16dp)                    |
+| Pressed shape morph targets       | Inferred from spec videos — `small`/`medium`/`large` depending on size        |
+| Toggle FAB visual differentiation | Pending M3 Expressive publication — icon swap only, no container color change |
+| Non-container state layer colors  | Published as the `on*` role, which the implementation follows                 |
 
 All inferred values are documented in source comments with explicit notes about their status.
 
@@ -396,12 +396,12 @@ All inferred values are documented in source comments with explicit notes about 
 ```tsx
 // Uncontrolled
 <FAB toggle tooltip="Bookmark">
-  <FABIcon name="bookmark_border" selectedName="bookmark" />
+  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 
 // Controlled
 <FAB toggle selected={isSaved} onSelectedChange={setIsSaved} tooltip="Bookmark">
-  <FABIcon name="bookmark_border" selectedName="bookmark" />
+  <FABIcon name="bookmark_add" selectedName="bookmark_added" />
 </FAB>
 ```
 
@@ -429,4 +429,4 @@ const elevation = useSharedValue(3);
 </FAB>;
 ```
 
-<!-- docs-sync: e891d305453e -->
+<!-- docs-sync: bf58c8b4e894 -->
