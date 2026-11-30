@@ -37,7 +37,7 @@ Present the proposal and end the turn. The message contains no Edit, Write or Ag
 - The motion approach per animation, from the playbook.
 - A breaking-change statement: "This is a breaking API change at `1.0.0-alpha.01`."
 - Every in-repo consumer that will be updated, from the script's consumer list (other `src/` files, the example screen, `docs/`, `README.md`), plus any file you found by reading the source.
-- Files that will change: the component, `docs/components/<name>.md`, the example screen, consumers, the `scripts/legacy-components.txt` entry (removed), and the list of standard-following components in `.claude/rules/components.md`.
+- Files that will change: the component, `docs/components/<name>.md`, the example screen, consumers, and the `scripts/legacy-components.txt` entry (removed).
 - Anything the rewrite deliberately does not fix.
 
 Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate the full plan and wait again.
@@ -46,7 +46,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 
 1. Rewrite `src/components/ui/<name>.tsx` in the file shape `components.md` defines.
 2. Update every consumer so the repo type-checks with the new API. For a host that embeds buttons, this includes its call sites: replace the repeated restyling props with one `Defaults` provider around the subtree. An explicit prop at a call site keeps working and wins.
-3. Remove the component's line from `scripts/legacy-components.txt` (the checker fails on a clean file that is still listed). Update the sentence and list of standard-following components in `.claude/rules/components.md` to match.
+3. Remove the component's line from `scripts/legacy-components.txt` (the checker fails on a clean file that is still listed).
 4. Run `bun run verify`. A failing check stops the work and is reported as a blocker. Read the log in `logs/tooling/` instead of re-running.
 5. Update `docs/components/<name>.md` (create it from the structure of `docs/components/button.md` if it does not exist) so it describes the new API, not the old one.
 6. Update the example screen by following `.claude/skills/new-demo/SKILL.md` for this component, in this session: the `schema` covers every public prop, variant and size of the new API, and icon-only demos carry an `accessibilityLabel`. The plan above must include that skill's plan section for the screen (schema, preview, registration), so one yes covers both. Run its `demo-reviewer` step as well.

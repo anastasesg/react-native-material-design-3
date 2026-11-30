@@ -27,7 +27,7 @@ Source of truth is the official docs, mirrored at `.claude/skills/unistyles/refe
 
 ## Third-party views: `withUnistyles`
 
-Follow the docs' decision order: `react-native` and Reanimated views with `style` need nothing; wrap anything else (SVG `Path`/`Circle`, an `Icon` taking `color`, `NativeTextInput`) with `withUnistyles` so only that component re-renders. Map non-style props with `uniProps={(theme, rt) => ({ color: theme.scheme.onSurface })}`. Existing examples: `switch.tsx`, `slider.tsx`, `progress-indicator.tsx`, `text-field.tsx`. Create the wrapped component once at module scope, never inside a component.
+Follow the docs' decision order: `react-native` and Reanimated views with `style` need nothing; wrap anything else (SVG `Path`/`Circle`, an `Icon` taking `color`, `NativeTextInput`) with `withUnistyles` so only that component re-renders. Map non-style props with `uniProps={(theme, rt) => ({ color: theme.scheme.onSurface })}`. See `switch.tsx` and `text-field.tsx`. Create the wrapped component once at module scope, never inside a component.
 
 ## `useUnistyles`: allowed, but last
 
@@ -35,7 +35,7 @@ The hook re-renders the component whenever anything it reads changes, so it is t
 
 ## `ScopedTheme`
 
-`<ScopedTheme name="dark">` fixes a subtree to one registered theme; `invertedAdaptive` flips the adaptive theme and cannot combine with `name`; `reset` opts a child out. Library components must not assume the global theme: read styles through `StyleSheet.create` and `useAnimatedTheme` so a scoped parent is respected. Not used in this repo yet.
+`<ScopedTheme name="dark">` fixes a subtree to one registered theme; `invertedAdaptive` flips the adaptive theme and cannot combine with `name`; `reset` opts a child out. Library components must not assume the global theme: read styles through `StyleSheet.create` and `useAnimatedTheme` so a scoped parent is respected.
 
 ## Library-author notes
 
@@ -45,9 +45,8 @@ The hook re-renders the component whenever anything it reads changes, so it is t
 - The experimental Metro integration (`react-native-unistyles/metro`, `withUnistylesConfig(config)` in `metro.config.js`) replaces the Babel plugin and needs no options; setting up both throws. With it, `styles.useVariants()` returns the styles to read (`const s = styles.useVariants({...})`); the Babel plugin form this library uses today still works. Do not migrate without being asked.
 - If the React Compiler is added through `babel.config.js` in a bare project, it must run after the unistyles plugin, and the Metro integration cannot be combined with that setup. The example app enables `reactCompiler` through Expo, which needs no extra config.
 - `initialTheme` together with `adaptiveThemes: true` in `StyleSheet.configure` throws. Pick one.
-- Helper types `AppTheme`, `AppThemeName` and `AppBreakpoint` are exported from `react-native-unistyles` (confirmed in 3.8.2 `src/index.ts`).
-- `RepackUnistylePlugin` is deprecated since 3.9.0; irrelevant here (Metro only).
+- Helper types `AppTheme`, `AppThemeName` and `AppBreakpoint` are exported from `react-native-unistyles`.
 
 ## Version caveat
 
-Installed: 3.8.2. The docs are published for the latest release and reference "since 3.9.0" for the Re.Pack deprecation, so other pages may describe behavior newer than 3.8.2. When a doc claim looks version-sensitive, check `node_modules/react-native-unistyles/src` before relying on it. The variant-widening note above is not from release notes (none were found for 3.8); the only evidence in this repo is that commit 3eb7eae moved the rail label typography out of `variants` during the upgrade.
+The docs are published for the latest release, which may be newer than the installed package. When a doc claim looks version-sensitive, check `node_modules/react-native-unistyles/src` before relying on it.

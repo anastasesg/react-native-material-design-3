@@ -1,6 +1,7 @@
 ---
 paths:
   - "example/**/*.{ts,tsx}"
+  - "example/*.config.js"
 ---
 
 # Example app
@@ -26,9 +27,9 @@ A new screen is wired in two places, and `bun run check:demos` fails if either i
 1. `SCREENS` in `example/app/components/_layout.tsx`: `{ name: '<route>', label, icon, section, description }`. `name` is the file's basename. `section` is one of the existing section strings.
 2. `SECTIONS` in `example/app/components/index.tsx`: an item with `route: '/components/<route>'`. An item without `route` is a not-yet-implemented card, shown greyed out.
 
-`scripts/legacy-demos.txt` lists screens that predate the pattern and may skip `DemoPage`/`ConfigPanel` (today: `navigation-drawer`). Remove an entry when its screen is converted; the checker reports a stale entry. Do not add to the list.
+`scripts/legacy-demos.txt` lists screens that predate the pattern and may skip `DemoPage`/`ConfigPanel`. Remove an entry when its screen is converted; the checker reports a stale entry. Do not add to the list.
 
-Use `/new-demo <slug>` to scaffold a screen and `demo-reviewer` to review one.
+Use `/new-demo <slug>` to scaffold a screen.
 
 ## Types and imports
 
@@ -46,4 +47,4 @@ Use `/new-demo <slug>` to scaffold a screen and `demo-reviewer` to review one.
 
 ## Lab screens
 
-For a throwaway experiment, add `example/app/components/lab.tsx`, register it in `SCREENS` only, and delete both before the work ends. `check:demos` flags a screen that is not linked from `SECTIONS`, so a lab screen left behind fails `verify`. Record what the lab showed in `logs/claude-config/` or the project's log folder, because the source is not kept.
+For a throwaway experiment, add `example/app/components/lab.tsx`, register it in `SCREENS` only, and delete both before the work ends. `check:demos` flags a screen that is not linked from `SECTIONS`, so a lab screen left behind fails `verify`. Record what the lab showed under `logs/`, because the source is not kept.
