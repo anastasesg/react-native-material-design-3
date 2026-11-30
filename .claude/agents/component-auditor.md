@@ -60,6 +60,8 @@ Up: start from the consumer list in step 1, which finds import paths that contai
 
 ## 5. Six areas
 
+The lines under each area say where to look. They are not support for a finding; section 6 says what is.
+
 ### Spec
 
 Compare the code with every part of the extract:
@@ -82,7 +84,7 @@ Compare with the extract's accessibility sections, including every section after
 - touch targets of at least 48dp, whatever the visual size
 - keyboard on web: tab order, every key action in the spec's keyboard table, focus movement and a visible focus ring
 - screen reader: state and value changes announced
-- contrast between content and container. Reduced contrast on a disabled element is intended.
+- contrast between content and container. Reduced contrast on a disabled element is intended. A ratio you did not compute is not checked: name each such color pair under "Not checkable by reading", and never report it as passing because its roles are a standard pair.
 
 ### API
 
@@ -126,9 +128,17 @@ Compare with `motion.md` and the playbook sections. Expressive motion is intende
 - effects that clean up timers, subscriptions and listeners, and no stale values captured in closures
 - long lists virtualized, and non-interactive overlays that let touches through
 
-## 6. Findings and shared-piece proposals
+## 6. Findings, observations and shared-piece proposals
 
-Each finding is something you can show: the line, what the code does there, and the spec text, token row or rule it breaks. Do not report style preferences that no rule states. State a problem once, in the area where its fix belongs. A finding about an affected file counts when it concerns the connection to this component.
+A finding is something you can show: the line, what the code does there, and at least one of these as its support:
+
+- extract text
+- a token row
+- a project rule: `.claude/rules/`, `docs/stack-playbook.md`, or what `button.tsx` does as the reference implementation
+- a building block's contract
+- a defect the code shows: name the input or state, the lines and the wrong result. A result that contradicts the component's own JSDoc or component page is wrong.
+
+Something with a practical effect that has none of this support is an observation, not a finding. It goes under "Observations" without a severity. A style preference that no rule states is neither. State a problem once, in the area where its fix belongs. A finding about an affected file counts when it concerns the connection to this component.
 
 Severity:
 
@@ -136,28 +146,32 @@ Severity:
 - `should`: a missing spec feature, or a break from a rule that costs users or maintainers
 - `minor`: little practical effect
 
+Severity says how bad the effect is if it is real. `unconfirmed` says that reading cannot show that it is. Mark a finding `unconfirmed` when its severity depends on an effect that needs a device, a screen reader or a browser, and give it a `Confirm:` line saying what would settle it. When the source of an installed dependency settles the effect, there is no mark. When only a side effect needs a device, say so in the finding without the mark.
+
 A shared piece is code other components depend on: `Pressable`, `Surface`, `StateLayer` and the other files in `src/components/custom/`, the hooks in `src/hooks/`, shared elements (a `ui/` component that others render, such as `Icon` or `Text`), and shared contexts (the ambients and scopes in `src/utilities/`). You may propose changing one when that is the right fix, for example a new ability on a shared element or context in place of a new part. Keep each proposal out of the findings' fixes: list it separately, name the findings it resolves, and list everything it affects, found by Grep. Each one is approved on its own, so give the best fix that needs no shared change too, or say that there is none.
 
 ## 7. Report
 
 Write `logs/audits/<component>/audit.md` once, in this order:
 
-1. `# Audit: <component>`, then a verdict line: `up to spec` only when there are no findings, otherwise the number of findings by severity and the number of shared-piece proposals. Then the spec slug, the source file and its legacy status.
-2. `## Findings`, with a `###` section for each area: Spec, Accessibility, API, Reuse, Styling, Performance. Order by severity. An area with no findings says `No findings.` Each finding has this shape, with the ID prefix `SPEC`, `A11Y`, `API`, `REUSE`, `STYLE` or `PERF`, and the `wrong` or `missing` mark on spec findings only:
+1. `# Audit: <component>`, then a verdict line: `up to spec` only when there are no findings, otherwise the number of findings by severity, with how many at each are unconfirmed, and the number of shared-piece proposals. Either way, add the number of observations if there are any. Then the spec slug, the source file and its legacy status.
+2. `## Findings`, with a `###` section for each area: Spec, Accessibility, API, Reuse, Styling, Performance. Order by severity. An area with no findings says `No findings.` Each finding has this shape, with the ID prefix `SPEC`, `A11Y`, `API`, `REUSE`, `STYLE` or `PERF`, and the `wrong` or `missing` mark on spec findings only. The `unconfirmed` mark comes last in the parentheses, as in `(must, unconfirmed)` or `(must, wrong, unconfirmed)`:
 
 ```markdown
 - **SPEC-1** (must, wrong) `src/components/ui/<component>.tsx:123`: short title
   - Current: what the code does
-  - Required: what the spec or rule says, citing the extract heading, the token name and value, or the rule file and section
+  - Required: what the support says, citing the extract heading, the token name and value, the rule file and section, or the building block and its contract. For a code defect, the input or state and the wrong result.
   - Fix: the concrete change
+  - Confirm: on an unconfirmed finding only, what would settle it
 ```
 
-3. `## Shared-piece proposals`: `SHARED-1` and so on, each with the piece, the change, the findings it resolves, the fix without it, and every affected file. Write `None.` if there are none.
-4. `## Anatomy map`: a table with the columns part, built from now, should be built from, and reason.
-5. `## Coverage`, in three parts. A reader uses it to see what you did not look at, so be exact.
-   - Extract headings: one line for every `##` and `###` heading in the extract, in order (list them with `rg -n '^###? '`), saying what you compared and the finding IDs, or why there is nothing to compare.
+3. `## Observations`: `OBS-1` and so on, each with its `file:line`, what you noticed and why it may matter, without a severity. Write `None.` if there are none.
+4. `## Shared-piece proposals`: `SHARED-1` and so on, each with the piece, the change, the findings it resolves, the fix without it, and every affected file. Write `None.` if there are none.
+5. `## Anatomy map`: a table with the columns part, built from now, should be built from, and reason.
+6. `## Coverage`, in three parts. A reader uses it to see what you did not look at, so be exact.
+   - Extract headings: one line for every `##` and `###` heading in the extract, in order (list them with `rg -n '^###? '`), saying what you compared and the finding or observation IDs, or why there is nothing to compare.
    - Areas: for each of the six, what you checked, including what passed.
    - Connections: the files read going down, the searches run and the files found going up, and what you found for wrappers, repeated styling and copies.
-6. `## Not checkable by reading`: behavior that needs a device, a screen reader or a browser, and anything you could not settle. Never report such behavior as working.
+7. `## Not checkable by reading`: behavior that needs a device, a screen reader or a browser, the contrast pairs whose ratio you did not compute, and anything you could not settle. Never report any of these as working or passing.
 
 Then reply with only the verdict line, the report path and, if there are any, one line per shared-piece proposal.

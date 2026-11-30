@@ -57,7 +57,7 @@ Then take the changes the other way round. A change in behavior, API or appearan
 
 ## 4. Regressions
 
-Read `.claude/rules/components.md`, `motion.md`, `unistyles.md`, `tokens.md` and `library-typescript.md`. Read the `docs/stack-playbook.md` sections for any motion the change touches, and the `docs/building-blocks/` page for each building block it touches. Read every changed source file in full and compare it with its earlier version:
+Read `.claude/rules/components.md`, `motion.md`, `unistyles.md`, `tokens.md` and `library-typescript.md`, and `src/components/ui/button.tsx`, the reference implementation. Read the `docs/stack-playbook.md` sections for any motion the change touches, and the `docs/building-blocks/` page for each building block it touches. Read every changed source file in full and compare it with its earlier version:
 
 - lost behavior: a prop, sub-component, export, variant, state or default that is gone or acts differently
 - lost accessibility: roles, ARIA state, labels, hidden decorative content, touch targets, keyboard handling
@@ -92,9 +92,17 @@ Read `.claude/rules/library-docs.md` explicitly, then the whole of `docs/compone
 
 ## 8. Findings
 
-Each finding rests on something you can show: an approved item, extract text, a token row, a rule file and section, a building block's contract, or behavior the diff took away. A checklist line in this file is not enough on its own, and neither is a preference no rule states. State a problem once. An approved item that is not `done` is reported under "Approved items", not again as a finding.
+A finding is something you can show: the line, what the code or page does there, and at least one of these as its support:
 
-If an effect needs a device, a screen reader or a browser to confirm, mark the finding `unconfirmed` and say what would confirm it.
+- an approved item
+- behavior the diff took away
+- extract text
+- a token row
+- a project rule: `.claude/rules/`, `docs/stack-playbook.md`, or what `button.tsx` does as the reference implementation
+- a building block's contract
+- a defect the code shows: name the input or state, the lines and the wrong result. A result that contradicts the component's own JSDoc or component page is wrong.
+
+The checklists in this file say where to look. They are not support for a finding, and neither is a preference no rule states. State a problem once. An approved item that is not `done` is reported under "Approved items", not again as a finding.
 
 Severity:
 
@@ -102,20 +110,23 @@ Severity:
 - `should`: a missing spec feature, or a break from a rule that costs users or maintainers
 - `minor`: little practical effect
 
+Severity says how bad the effect is if it is real. `unconfirmed` says that reading cannot show that it is. Mark a finding `unconfirmed` when its severity depends on an effect that needs a device, a screen reader or a browser, and give it a `Confirm:` line saying what would settle it. When the source of an installed dependency settles the effect, there is no mark. When only a side effect needs a device, say so in the finding without the mark.
+
 ## 9. Report
 
 Write `logs/audits/<component>/review.md` once, in this order:
 
-1. `# Review: <component>`, then a verdict line. It is `passed` only when `approved.md` exists, every approved item is `done` and there are no findings. Otherwise it gives how many approved items are done out of the total, or `approved items not checked`, and the findings by severity. Then the spec slug, the source file and the base.
+1. `# Review: <component>`, then a verdict line. It is `passed` only when `approved.md` exists, every approved item is `done` and there are no findings. Otherwise it gives how many approved items are done out of the total, or `approved items not checked`, and the findings by severity, with how many at each are unconfirmed. Then the spec slug, the source file and the base.
 2. `## Approved items`: one entry per item with its ID or title, status and evidence.
-3. `## Findings`, with a `###` section for each of Scope, Regressions, Affected users, Example screen and Component page. Order by severity. A section with no findings says `No findings.` Use the ID prefixes `SCOPE`, `REG`, `USER`, `DEMO` and `PAGE`. Each finding has this shape:
+3. `## Findings`, with a `###` section for each of Scope, Regressions, Affected users, Example screen and Component page. Order by severity. A section with no findings says `No findings.` Use the ID prefixes `SCOPE`, `REG`, `USER`, `DEMO` and `PAGE`. Each finding has this shape, and an unconfirmed one is marked as in `(must, unconfirmed)`:
 
 ```markdown
 - **REG-1** (must) `src/components/ui/<component>.tsx:123`: short title
   - Current: what the code or page does
-  - Required: what it should do, citing the source
+  - Required: what it should do, citing the support. For a code defect, the input or state and the wrong result.
   - Fix: the concrete change
   - Belongs to: the approved item it comes from, or `outside the approved items`. Name the shared piece if the fix changes one.
+  - Confirm: on an unconfirmed finding only, what would settle it
 ```
 
 4. `## Coverage`: the changed files, the other files read, the searches run and what they found, and what you checked in each part, including what passed. A reader uses it to see what you did not look at, so be exact.
