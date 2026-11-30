@@ -95,7 +95,7 @@ The path must be `react-native-material-design/lib`, not the bare package name: 
 
 ### Initialize
 
-Import the init module once at the root of your app. This configures the default theme. It also loads the icon fonts and Roboto when `expo-font` is installed; without `expo-font`, they aren't loaded automatically.
+Import the init module once at the root of your app. This configures the default theme. It also loads the icon fonts and Roboto when `expo-font` is installed; without `expo-font`, they aren't loaded automatically. With `expo-font`, default text uses the bundled Roboto on iOS but not on Android or web, and on Android weight 500 draws as 400. See [Font Loading](docs/setup.md#font-loading).
 
 ```tsx
 // App.tsx or _layout.tsx

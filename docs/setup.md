@@ -532,7 +532,10 @@ The library bundles the Material Symbols fonts (Outlined, Rounded, Sharp) and Ro
 - Without `expo-font`, `loadFonts()` loads nothing. The package includes no configuration that links the fonts natively.
 - `configure()` returns without waiting for the fonts to load.
 - The promise from `loadFonts()` also resolves when `expo-font` is missing or loading fails, and it doesn't report the error. A resolved promise doesn't mean the fonts are available.
-- Each font is registered under its file name, such as `MaterialSymbolsOutlined-Regular` or `Roboto-Regular`. The default text styles use the family name `Roboto`, and `loadFonts()` registers nothing under that name.
+- Each font is registered under its file name, such as `MaterialSymbolsOutlined-Regular` or `Roboto-Regular`. The default text styles use the family name `Roboto`, and `loadFonts()` registers nothing under that name. With `expo-font`, default text renders as follows:
+  - iOS: it uses the bundled Roboto.
+  - Android: it doesn't use the bundled Roboto, and weight 500 draws as 400.
+  - Web: it doesn't use the bundled Roboto files.
 - The library doesn't load a custom `fontFamily`. Load that font in your app.
 
 ---
