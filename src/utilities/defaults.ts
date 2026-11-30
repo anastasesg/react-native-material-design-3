@@ -6,6 +6,7 @@ import type { ChipElevation, ChipType } from '@/components/ui/chips';
 import type { FABColorStyle, FABSize } from '@/components/ui/fab';
 import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
 import type { TooltipPlacement } from '@/components/ui/tooltips';
+import type { Scheme } from '@/theme/scheme';
 import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
 
 /**
@@ -39,6 +40,13 @@ type ComponentDefaults = {
     variant?: IconButtonVariant;
     shape?: IconButtonShape;
     disabled?: boolean;
+    /**
+     * Icon and state layer color of a `standard` button that is not selected. The other variants and a
+     * selected toggle keep their own, which contrasts with their container or marks the selection. A
+     * disabled icon is unchanged. There is no prop for it on the button. An app bar's leading slot sets
+     * `'onSurface'`.
+     */
+    standardColor?: keyof Scheme;
     /**
      * Style for the root, applied before the button's own `style`, so a prop adds to it instead of replacing it.
      * A group uses it to drop the root's 48dp minimum, which would otherwise keep neighbouring containers apart.

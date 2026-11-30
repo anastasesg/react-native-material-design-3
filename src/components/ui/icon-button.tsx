@@ -283,10 +283,11 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * ## Ambients
  *
  * `size`, `shape`, `variant` and `disabled` resolve as prop, then `Defaults`, then the built-in
- * default. A `Selection` ambient makes the button a toggle and supplies `selected`, so a button in a
- * group needs no `toggle` prop. When an `Edges` ambient marks a seam, the corners on that side take the
- * inner corner per state, and the other sides take the outer corner. A button standing alone is
- * unchanged. Its own `Edges` never reaches its children.
+ * default. `Defaults` can also set `standardColor`, the icon and state layer color of a standard
+ * button that is not selected, which has no prop. A `Selection` ambient makes the button a toggle and
+ * supplies `selected`, so a button in a group needs no `toggle` prop. When an `Edges` ambient marks a
+ * seam, the corners on that side take the inner corner per state, and the other sides take the outer
+ * corner. A button standing alone is unchanged. Its own `Edges` never reaches its children.
  *
  * Its children get the button's own two ambients. `Content` carries their appearance. `Selection` is reset
  * to the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
@@ -420,7 +421,10 @@ function IconButtonBody({
   );
 
   // -- State layer color -----------------------------------------------------
-  const stateLayerColor = getIconButtonStateLayerColor(variant, selection);
+  // A host recolors only the bare icon of a standard button: on a filled container, or as the mark of a
+  // selected toggle, the button's own color stays.
+  const hostColor = variant === 'standard' && selection !== 'selected' ? defaults?.standardColor : undefined;
+  const stateLayerColor = firstDefined(hostColor, getIconButtonStateLayerColor(variant, selection));
 
   // -- Press handler ---------------------------------------------------------
   const handlePress = React.useCallback((e: TapEvent) => {

@@ -101,12 +101,14 @@ The heights are minimums: a wrapped title or a subtitle makes the bar taller. Th
 
 ## Ambients
 
-`AppbarLeading` and `AppbarActions` set two [`Defaults`](../building-blocks/ambients.md) for what they hold:
+`AppbarLeading` and `AppbarActions` set [`Defaults`](../building-blocks/ambients.md) for what they hold. Both set:
 
 - `iconButton.variant` is `'standard'`, so a bare `IconButton` in a slot is drawn as M3 draws it.
 - `tooltip.placement` is `'bottom'`, so a [`Tooltip`](./tooltips.md) in a slot opens under its trigger, as M3 places one in an app bar.
 
-The providers sit on the slots, not on the root, so a button the consumer places in the content area of a flexible bar keeps its own look. A `variant` on an icon button, or a `placement` on a `TooltipView`, still wins.
+`AppbarLeading` also sets `iconButton.standardColor` to `'onSurface'`, the M3 color of the leading icon. It colors the icon and state layer of a standard icon button that is not selected. The icon buttons of `AppbarActions` keep `onSurfaceVariant`, the M3 color of the trailing icons.
+
+The providers sit on the slots, not on the root, so a button the consumer places in the content area of a flexible bar keeps its own look. A `variant` on an icon button, or a `placement` on a `TooltipView`, still wins. `standardColor` has no prop: a `Defaults` inside the slot replaces it, and a `color` on the `Icon` replaces the glyph's color only. As with every `Defaults`, it reaches each icon button below the slot, however deeply nested.
 
 `Appbar` reads nothing and resets nothing: it is not a seam host.
 
@@ -150,8 +152,7 @@ The providers sit on the slots, not on the root, so a button the consumer places
 
 - The bar does not watch a scroll view. `elevation="on-scroll"` is set by the consumer, and the hide-on-scroll and compress-to-small behaviors are not implemented.
 - The on-scroll container has no level-2 shadow: it is a plain view, not a `Surface`.
-- Leading icons are drawn in `on-surface-variant`. The spec wants `on-surface` for the leading icon, which needs a content color ambient.
 - The flexible variants have no taller minimum for a subtitle (136dp and 152dp in the spec). The title block's own height decides.
 - `Search` keeps an animated horizontal margin, and a `style` on it replaces that margin. Pass `style={{ marginHorizontal: 0 }}` to the `Search` in `AppbarSearch` and let the row padding set the spacing.
 
-<!-- docs-sync: c466b08b615d -->
+<!-- docs-sync: c9e3bae92b46 -->

@@ -53,6 +53,15 @@ const SLOT_DEFAULTS: Partial<ComponentDefaults> = {
   tooltip: { placement: 'bottom' },
 };
 
+/**
+ * `AppbarLeading` also recolors its icon button: md.comp.app-bar.leading-icon.color. The trailing color,
+ * md.comp.app-bar.trailing-icon.color, is the standard icon button's own.
+ */
+const LEADING_DEFAULTS: Partial<ComponentDefaults> = {
+  ...SLOT_DEFAULTS,
+  iconButton: { ...SLOT_DEFAULTS.iconButton, standardColor: 'onSurface' },
+};
+
 /** md.comp.app-bar.small.title.font, medium-flexible.title.font and large-flexible.title.font. */
 const TITLE_TYPOGRAPHY: Record<AppbarVariant, { variant: TextVariant; size: TextSize }> = {
   search: { variant: 'title', size: 'large' },
@@ -155,12 +164,12 @@ function AppbarRow({ style, ...props }: AppbarRowProps) {
 type AppbarLeadingProps = ViewProps;
 
 /**
- * The start slot, for the navigation icon button. For what it holds, icon buttons default to standard and
- * tooltips to the bottom side.
+ * The start slot, for the navigation icon button. For what it holds, icon buttons default to standard,
+ * with an `onSurface` icon while standard and not selected, and tooltips to the bottom side.
  */
 function AppbarLeading({ style, ...props }: AppbarLeadingProps) {
   return (
-    <Defaults value={SLOT_DEFAULTS}>
+    <Defaults value={LEADING_DEFAULTS}>
       <View style={[styles.slot, style]} {...props} />
     </Defaults>
   );
@@ -168,7 +177,10 @@ function AppbarLeading({ style, ...props }: AppbarLeadingProps) {
 
 type AppbarActionsProps = ViewProps;
 
-/** The end slot, for action icon buttons. It sets the same defaults as `AppbarLeading`. */
+/**
+ * The end slot, for action icon buttons. For what it holds, icon buttons default to standard and tooltips to
+ * the bottom side.
+ */
 function AppbarActions({ style, ...props }: AppbarActionsProps) {
   return (
     <Defaults value={SLOT_DEFAULTS}>

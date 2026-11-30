@@ -246,11 +246,13 @@ import { Defaults } from 'react-native-material-design/utilities/defaults';
 </Defaults>;
 ```
 
+The entry also takes `standardColor`, a theme color role with no prop on the button. It replaces `onSurfaceVariant` as the icon and state layer color of a `standard` button that is not selected. The other variants, a selected toggle and a disabled icon keep their own color. [`AppbarLeading`](./app-bar.md#ambients) sets it to `onSurface`.
+
 The entry also takes `style` and `hitSlop`. A `hitSlop` prop replaces the default. A `style` default is applied to the root before the button's own `style`, so a consumer's margin adds to it instead of replacing it. A connected [`ButtonGroup`](./button-group.md) sets both: the root's 48dp `minWidth` and `minHeight` would keep the containers of neighbouring icon buttons apart, so the group clears them, stretches the container to fill its item, and returns the touch target as a vertical `hitSlop`.
 
 ### Edges
 
-When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getIconButtonRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the pressed shape and the `hover` and `focus` targets come from `seamInteractions`. This replaces the old group-only flag that dropped the press morph inside a group: a group now sets the corners it wants, and the press morph stays.
+When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getIconButtonRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the pressed shape and the `hover` and `focus` targets come from `seamInteractions`. A group sets the corners it wants, and the press morph stays.
 
 ### Selection
 
@@ -277,7 +279,7 @@ The state layer color depends on variant and selection state:
 | `outlined` | `onSurfaceVariant`     | `onSurfaceVariant`     | `inverseOnSurface` |
 | `standard` | `onSurfaceVariant`     | `onSurfaceVariant`     | `primary`          |
 
-The color is chosen by the module-level helper `getIconButtonStateLayerColor(variant, selection)` and passed to `StateLayer`.
+The color is chosen by the module-level helper `getIconButtonStateLayerColor(variant, selection)` and passed to `StateLayer`. A [`Defaults`](#defaults) `standardColor` replaces it on a `standard` button that is not selected.
 
 State layer opacities follow the M3 system tokens: hover 8% (`theme.state.hover`), focus 10% (`theme.state.focus`), press 10% (`theme.state.pressed`), drag 16% (`theme.state.dragged`).
 
@@ -378,7 +380,7 @@ styles.useVariants({ size, variant, width, selection, disabled });
 
 This activates the matching variant styles from the `root` and `content` style definitions. Compound variants handle cross-variant combinations (e.g., width×size padding, outlined border width scaling, toggle selection colors).
 
-The icon has no stylesheet here. The button passes a theme color role through `Content`, the state layer color of the variant and selection or `onSurface` when disabled, and `Icon` resolves it in its own stylesheet.
+The icon has no stylesheet here. The button passes a theme color role through `Content`, its [state layer color](#state-layer-colors) or `onSurface` when disabled, and `Icon` resolves it in its own stylesheet.
 
 ### Style Override Points
 
@@ -509,4 +511,4 @@ import { Icon } from 'react-native-material-design/ui/icon';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 445e8e747d25 -->
+<!-- docs-sync: 9e29fe3d475b -->
