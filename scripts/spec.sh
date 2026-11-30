@@ -6,6 +6,8 @@
 #        spec.sh tokens <slug> [filter] [--all]    token rows as TSV: set, state, element, name, token, value
 #                                                  filter is a case-insensitive regex over set, state, element, name and token
 #                                                  deprecated rows are left out unless --all is given
+#        spec.sh extract <slug> <dir>              writes <dir>/spec-extract.md: every `## ` section, with its subsections, except Overview,
+#                                                  Availability & resources, Tokens and M2 to M3 differences; cleaned as `section` output is
 #        spec.sh digest <slug> <dir>               writes <dir>/spec-axis-1.md (the sections the spec-compliance audit compares) and <dir>/spec-axis-2.md
 #                                                  (Accessibility and Measurements) for audit agents that have no shell
 # <slug> is a file in docs/spec/components/ (for example buttons), or a style (color, motion, shape, spacing, typography, elevation, icons).
@@ -16,7 +18,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 spec_dir="$root/docs/spec"
 
 usage() {
-  sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -34,6 +36,13 @@ if [ -z "$base" ]; then
   exit 2
 fi
 
+# Image links print as their alt text, and the extractor's source comments are dropped.
+clean() {
+  sed -E 's/!\[([^]]*)\]\([^)]*\)/[image: \1]/g; /^<!-- sources: .* -->$/d'
+}
+
+excluded='^## (overview|availability & resources|resources & availability|tokens|m2 to m3 differences)$'
+
 case "$mode" in
   outline)
     awk '
@@ -48,7 +57,7 @@ case "$mode" in
     awk -v pat="$pattern" '
       /^## / { on = (tolower($0) ~ tolower(pat)) }
       on { print }
-    ' "$base.md" | sed -E 's/!\[([^]]*)\]\([^)]*\)/[image: \1]/g; /^<!-- sources: .* -->$/d'
+    ' "$base.md" | clean
     ;;
   tokens)
     filter=""
@@ -64,6 +73,18 @@ case "$mode" in
       | map(. // "-")
       | @tsv
     ' "$base.tokens.json"
+    ;;
+  extract)
+    dir="${3:-}"
+    [ -n "$dir" ] || usage
+    mkdir -p "$dir"
+    out="$dir/spec-extract.md"
+    awk -v skip="$excluded" '
+      /^## / { on = (tolower($0) !~ skip) }
+      on { print }
+    ' "$base.md" | clean >"$out"
+    left_out="$(awk -v skip="$excluded" '/^## / && tolower($0) ~ skip { sub(/^## /, ""); if (!seen[$0]++) print }' "$base.md" | paste -sd, - | sed 's/,/, /g')"
+    echo "extract: $(wc -c <"$out" | tr -d ' ') bytes, $(rg -c '^## ' "$out") of $(rg -c '^## ' "$base.md") sections ($out); left out: ${left_out:-none}"
     ;;
   digest)
     dir="${3:-}"
