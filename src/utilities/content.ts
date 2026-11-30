@@ -31,7 +31,7 @@ type TextContent = {
  * selection travels through the `Selection` ambient.
  */
 type Content = {
-  /** Set by every host. An `Icon` that finds it also hides its glyph from screen readers. */
+  /** Set by a host that places icons. An `Icon` that finds it also hides its glyph from screen readers. */
   icon?: IconContent;
   /** Set by a host with one text style. */
   text?: TextContent;

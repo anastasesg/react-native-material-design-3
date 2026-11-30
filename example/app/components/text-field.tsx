@@ -6,11 +6,11 @@ import {
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-  TextFieldLeadingIcon,
+  TextFieldLeading,
   TextFieldPrefix,
   TextFieldSuffix,
   TextFieldSupportingText,
-  TextFieldTrailingIcon,
+  TextFieldTrailing,
 } from 'react-native-material-design/ui/text-field';
 
 import { DemoPage } from '../../components/demo/demo-page';
@@ -51,11 +51,19 @@ export default function TextFieldScreen() {
       renderPreview={(v) => (
         <TextField variant={v.variant} error={v.error} disabled={v.disabled}>
           <TextFieldContainer>
-            {v.leadingIcon && <TextFieldLeadingIcon name="search" />}
+            {v.leadingIcon && (
+              <TextFieldLeading>
+                <Icon name="search" />
+              </TextFieldLeading>
+            )}
             {v.prefix !== '' && <TextFieldPrefix>{v.prefix}</TextFieldPrefix>}
             <TextFieldInput placeholder={v.placeholder} multiline={v.multiline} />
             {v.suffix !== '' && <TextFieldSuffix>{v.suffix}</TextFieldSuffix>}
-            {v.trailingIcon === 'icon' && <TextFieldTrailingIcon name="error" />}
+            {v.trailingIcon === 'icon' && (
+              <TextFieldTrailing>
+                <Icon name="error" />
+              </TextFieldTrailing>
+            )}
             {v.trailingIcon === 'button' && (
               <IconButton accessibilityLabel="Clear">
                 <Icon name="cancel" />

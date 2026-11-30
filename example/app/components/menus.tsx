@@ -10,9 +10,7 @@ import {
   MenuItemCheck,
   MenuItemContent,
   MenuItemLabel,
-  MenuItemLeadingIcon,
   MenuItemSupportingText,
-  MenuItemTrailingIcon,
   MenuItemTrailingText,
   MenuSectionLabel,
   MenuTrigger,
@@ -128,7 +126,7 @@ export default function MenusScreen() {
           closeOnPress={toCloseOnPress(v.closeOnPress)}
           disabled={v.disabledItem && item.label === lastLabel}
         >
-          {v.icons && <MenuItemLeadingIcon name={item.icon} />}
+          {v.icons && <Icon name={item.icon} />}
           {v.supportingText ? (
             <MenuItemContent>
               <MenuItemLabel>{item.label}</MenuItemLabel>
@@ -137,7 +135,7 @@ export default function MenusScreen() {
           ) : (
             <MenuItemLabel>{item.label}</MenuItemLabel>
           )}
-          {v.trailing === 'icon' && <MenuItemTrailingIcon name="chevron_right" />}
+          {v.trailing === 'icon' && <Icon name="chevron_right" />}
           {v.trailing === 'text' && item.shortcut !== '' && (
             <MenuItemTrailingText>{item.shortcut}</MenuItemTrailingText>
           )}

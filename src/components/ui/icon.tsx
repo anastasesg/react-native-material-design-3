@@ -3956,11 +3956,13 @@ const isIcon = (icon: string): icon is MaterialSymbol => Icons.includes(icon as 
 type IconVariant = 'outlined' | 'rounded' | 'sharp';
 
 type IconProps = {
-  /** The Material Symbol to draw. */
-  name: MaterialSymbol;
   /**
-   * Drawn in place of `name` while the `Selection` ambient says selected, as inside a selected toggle
-   * `Button`, `IconButton`, `FAB` or `ExtendedFAB`.
+   * The Material Symbol to draw. Omit it, with a `selectedName`, for an icon that appears only while selected.
+   */
+  name?: MaterialSymbol;
+  /**
+   * Drawn in place of `name` while the `Selection` ambient says selected, as inside a selected toggle host
+   * such as a `Button`, a `Chip` or a `MenuItem`.
    */
   selectedName?: MaterialSymbol;
   /**
@@ -3989,6 +3991,13 @@ function Icon(props: IconProps) {
   const size = firstDefined(sizeProp, icon?.size, 24);
   const glyph = selected && selectedName ? selectedName : name;
   styles.useVariants({ variant });
+
+  if (__DEV__ && name === undefined && selectedName === undefined) {
+    console.warn('Icon: pass a "name", or a "selectedName" for an icon that appears only while selected.');
+  }
+
+  // Only a `selectedName`, and not selected: there is nothing to draw, so the icon takes no room.
+  if (glyph === undefined) return null;
 
   return (
     <View style={styles.root(size)}>

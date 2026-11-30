@@ -5,7 +5,7 @@
 /// Accessibility: https://m3.material.io/components/switch/accessibility
 
 import React from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import Animated, {
   Extrapolation,
@@ -21,10 +21,11 @@ import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, useInteraction } from '@/components/custom/pressable';
 import { Icon } from '@/components/ui/icon';
-import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { SelectionAmbient } from '@/utilities/selection';
 
 const UniIcon = withUnistyles(Icon);
 
@@ -60,8 +61,6 @@ type SwitchToggleProps = {
   handleStyle?: StyleProp<ViewStyle>;
 };
 
-type SwitchLabelProps = Omit<TextProps, 'variant' | 'size'>;
-
 // =============================================================================
 // Context
 // =============================================================================
@@ -91,6 +90,8 @@ const HANDLE_SIZE_PRESSED = 28;
 const STATE_LAYER_SIZE = 40;
 const TARGET_SIZE = 48;
 const ICON_SIZE = 16;
+/** The space between the toggle and a label after it, which every `Text` inside a switch takes. */
+const LABEL_LAYOUT: TextStyle = { marginStart: 8 };
 
 // Handle travel distance: from left edge to right edge within the track
 // At unselected: handle center = TRACK_HEIGHT/2 (centered vertically = centered at left)
@@ -101,6 +102,19 @@ const HANDLE_TRAVEL = TRACK_WIDTH - TRACK_HEIGHT; // 20dp
 // Switch (parent — touch target + state management)
 // =============================================================================
 
+/**
+ * M3 switch: the touch target and the state. Place a `SwitchToggle` in it, and a `Text` for a label, which
+ * takes the switch's text color, typography and start margin. Its content reads whether it is on through
+ * `useSelection()`, which an `Icon` uses for `selectedName`.
+ *
+ * @example
+ * ```tsx
+ * <Switch defaultSelected>
+ *   <SwitchToggle />
+ *   <Text>Wi-Fi</Text>
+ * </Switch>
+ * ```
+ */
 function Switch({
   selected: selectedProp,
   defaultSelected = false,
@@ -140,6 +154,12 @@ function Switch({
     [selected, icon, disabled, selectProgress],
   );
 
+  // What a bare `Text` inside the switch looks like.
+  const content: Content = {
+    text: { color: 'onSurface', variant: 'body', size: 'large', style: LABEL_LAYOUT },
+    dimmed: disabled,
+  };
+
   return (
     <Pressable
       style={[styles.root, style]}
@@ -152,7 +172,11 @@ function Switch({
       }}
       accessibilityLabel={accessibilityLabel}
     >
-      <SwitchProvider value={ctx}>{children}</SwitchProvider>
+      <SelectionAmbient reset value={{ selected }}>
+        <ContentAmbient reset value={content}>
+          <SwitchProvider value={ctx}>{children}</SwitchProvider>
+        </ContentAmbient>
+      </SelectionAmbient>
     </Pressable>
   );
 }
@@ -167,8 +191,6 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
 
   const showIcon = iconMode === 'both' || (iconMode === 'selected' && selected);
   const hasIcon = iconMode !== 'none';
-
-  styles.useVariants({ disabled });
 
   const animatedTheme = useAnimatedTheme();
 
@@ -340,36 +362,28 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
           {/* Icon — uses withUnistyles for theme-reactive color prop */}
           {iconMode !== 'none' && (
             <Animated.View style={[styles.iconContainer, animatedIconStyle]}>
-              <UniIcon
-                name={showIcon && selected ? 'check' : 'close'}
-                size={ICON_SIZE}
-                uniProps={(theme) => ({
-                  color: disabled
-                    ? selected
-                      ? theme.scheme.onSurface
-                      : theme.scheme.surfaceContainerHighest
-                    : selected
-                      ? theme.scheme.onPrimaryContainer
-                      : theme.scheme.surfaceContainerHighest,
-                })}
-              />
+              {/* The thumb icon is the switch's own: it takes nothing from the label's `Content`, which would dim it twice. */}
+              <ContentAmbient reset value={{}}>
+                <UniIcon
+                  name={showIcon && selected ? 'check' : 'close'}
+                  size={ICON_SIZE}
+                  uniProps={(theme) => ({
+                    color: disabled
+                      ? selected
+                        ? theme.scheme.onSurface
+                        : theme.scheme.surfaceContainerHighest
+                      : selected
+                        ? theme.scheme.onPrimaryContainer
+                        : theme.scheme.surfaceContainerHighest,
+                  })}
+                />
+              </ContentAmbient>
             </Animated.View>
           )}
         </Animated.View>
       </Animated.View>
     </View>
   );
-}
-
-// =============================================================================
-// SwitchLabel (adjacent text)
-// =============================================================================
-
-function SwitchLabel({ style, ...props }: SwitchLabelProps) {
-  const { disabled } = useSwitch();
-  styles.useVariants({ disabled });
-
-  return <Text variant="body" size="large" style={[styles.label, style]} {...props} />;
 }
 
 // =============================================================================
@@ -424,19 +438,6 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: {
-    color: theme.scheme.onSurface,
-    marginStart: 8,
-
-    variants: {
-      disabled: {
-        true: {
-          opacity: 0.38,
-        },
-        false: {},
-      },
-    },
-  },
 }));
 
 // =============================================================================
@@ -445,7 +446,6 @@ const styles = StyleSheet.create((theme) => ({
 
 Switch.displayName = 'Switch';
 SwitchToggle.displayName = 'SwitchToggle';
-SwitchLabel.displayName = 'SwitchLabel';
 
-export type { SwitchIconMode, SwitchLabelProps, SwitchProps, SwitchToggleProps };
-export { Switch, SwitchLabel, SwitchToggle };
+export type { SwitchIconMode, SwitchProps, SwitchToggleProps };
+export { Switch, SwitchToggle };

@@ -29,11 +29,12 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { Surface } from '@/components/custom/surface';
-import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { Icon } from '@/components/ui/icon';
 import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 
@@ -86,7 +87,7 @@ type SearchBarProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> & 
    * @default 'Search'
    */
   accessibilityLabel?: string;
-  /** `SearchLeadingIcon`, `SearchInput` and icon buttons. */
+  /** `SearchLeading`, `SearchInput` and icon buttons. */
   children: React.ReactNode;
 };
 
@@ -110,9 +111,11 @@ type SearchBackProps = Omit<IconButtonProps, 'children'> & {
   accessibilityLabel?: string;
 };
 
-type SearchLeadingIconProps = {
-  /** Icon name. */
-  name: MaterialSymbol;
+type SearchLeadingProps = {
+  /** Style applied to the slot's container, for size and layout. */
+  style?: StyleProp<ViewStyle>;
+  /** A bare `Icon`. */
+  children: React.ReactNode;
 };
 
 // `placeholder` is the `TextInput` prop, defaulting to 'Search'. In the bar it is the text of the collapsed search,
@@ -160,7 +163,7 @@ const [SearchProvider, useSearch] = createComponentContext<SearchContextValue>('
 type SearchRowContextValue = {
   /** True inside the header, where the input is editable. */
   expanded: boolean;
-  /** Whether a leading icon or back button is present, which changes where the text starts. */
+  /** Whether a `SearchLeading` or back button is present, which changes where the text starts. */
   hasLeading: boolean;
   /** Counts one more leading part, and returns the function that takes it back. */
   registerLeading: () => () => void;
@@ -214,7 +217,7 @@ function useMarginStyle(progress: SharedValue<number>) {
   }));
 }
 
-/** Tells the row that a leading icon or back button is there, so the input does not add its own inset. */
+/** Tells the row that a leading slot or back button is there, so the input does not add its own inset. */
 function useLeadingRegistration() {
   const { registerLeading } = useSearchRow();
   React.useLayoutEffect(() => registerLeading(), [registerLeading]);
@@ -235,7 +238,9 @@ function useLeadingRegistration() {
  * ```tsx
  * <Search open={open} onOpenChange={setOpen}>
  *   <SearchBar>
- *     <SearchLeadingIcon name="search" />
+ *     <SearchLeading>
+ *       <Icon name="search" />
+ *     </SearchLeading>
  *     <SearchInput placeholder="Search" />
  *   </SearchBar>
  *   <SearchView>
@@ -350,7 +355,7 @@ function SearchRowScope({ expanded, children }: { expanded: boolean; children: R
 /**
  * The collapsed search bar. A press opens the view.
  *
- * Holds `SearchLeadingIcon`, `SearchInput` (shown as the placeholder) and any trailing icon buttons.
+ * Holds `SearchLeading`, `SearchInput` (shown as the placeholder) and any trailing icon buttons.
  */
 function SearchBar({ style, children, accessibilityLabel = 'Search', onPress, ...props }: SearchBarProps) {
   const { open, disabled, expand } = useSearch();
@@ -473,22 +478,32 @@ function SearchBack({ accessibilityLabel = 'Back', onPress, ...props }: SearchBa
 }
 
 // ---------------------------------------------------------------------------
-// SearchLeadingIcon
+// SearchLeading
 // ---------------------------------------------------------------------------
 
 /**
- * A decorative leading icon for the bar. For a pressable one, place an `IconButton` instead.
+ * The decorative leading slot of the bar: an `Icon` in it takes the leading icon size and color, and is
+ * hidden from screen readers. For a pressable leading icon, place an `IconButton` in the row instead.
+ *
+ * @example
+ * ```tsx
+ * <SearchLeading>
+ *   <Icon name="search" />
+ * </SearchLeading>
+ * ```
  */
-function SearchLeadingIcon({ name }: SearchLeadingIconProps) {
+function SearchLeading({ style, children }: SearchLeadingProps) {
   const { disabled } = useSearch();
   useLeadingRegistration();
+
+  // md.comp.search-bar.leading-icon.color
+  const content: Content = { icon: { color: 'onSurface', size: ICON_SIZE }, dimmed: disabled };
+
   return (
-    <View style={searchStyles.leadingIcon} aria-hidden>
-      <Icon
-        name={name}
-        size={ICON_SIZE}
-        style={[searchStyles.leadingIconGlyph, disabled && searchStyles.disabledContent]}
-      />
+    <View style={[searchStyles.leading, style]}>
+      <ContentAmbient reset value={content}>
+        {children}
+      </ContentAmbient>
     </View>
   );
 }
@@ -602,16 +617,11 @@ const searchStyles = StyleSheet.create((theme, rt) => ({
     backgroundColor: theme.scheme.surfaceContainerHigh,
   },
 
-  leadingIcon: {
+  leading: {
     width: 48,
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-
-  // md.comp.search-bar.leading-icon.color
-  leadingIconGlyph: {
-    color: theme.scheme.onSurface,
   },
 
   disabledContent: {
@@ -707,7 +717,7 @@ SearchBar.displayName = 'SearchBar';
 SearchView.displayName = 'SearchView';
 SearchHeader.displayName = 'SearchHeader';
 SearchBack.displayName = 'SearchBack';
-SearchLeadingIcon.displayName = 'SearchLeadingIcon';
+SearchLeading.displayName = 'SearchLeading';
 SearchInput.displayName = 'SearchInput';
 SearchContent.displayName = 'SearchContent';
 
@@ -718,7 +728,7 @@ export type {
   SearchHeaderProps,
   SearchInputProps,
   SearchLayout,
-  SearchLeadingIconProps,
+  SearchLeadingProps,
   SearchProps,
   SearchViewProps,
 };
@@ -729,7 +739,7 @@ export {
   SearchContent,
   SearchHeader,
   SearchInput,
-  SearchLeadingIcon,
+  SearchLeading,
   SearchView,
   useSearch,
 };

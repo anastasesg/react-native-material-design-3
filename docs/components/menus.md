@@ -21,7 +21,6 @@ import {
   Menu,
   MenuItem,
   MenuItemLabel,
-  MenuItemLeadingIcon,
   MenuItemTrailingText,
   MenuTrigger,
   MenuView,
@@ -35,13 +34,15 @@ import {
   </MenuTrigger>
   <MenuView>
     <MenuItem onPress={cut}>
-      <MenuItemLeadingIcon name="content_cut" />
+      <Icon name="content_cut" />
       <MenuItemLabel>Cut</MenuItemLabel>
       <MenuItemTrailingText>Ctrl+X</MenuItemTrailingText>
     </MenuItem>
   </MenuView>
 </Menu>;
 ```
+
+An item's icons are bare `Icon`s, which take the item's icon color and size through the [`Content`](../building-blocks/ambients.md#content) ambient. Its text comes in the item's text parts, because an item has several text styles.
 
 Nothing scans `children`. A part renders where it is written, so an item's parts appear in the order you write them, and an item or a menu can also hold views of your own (an image, a progress indicator, a color swatch). M3 asks that a menu item keep a single action, so do not put a switch or a button inside one.
 
@@ -55,10 +56,8 @@ Nothing scans `children`. A part renders where it is written, so an item's parts
 | `MenuGroup`              | A cluster of items, and its own container in a grouped menu             |
 | `MenuItem`               | One choice: `Pressable`, `Surface`, `StateLayer`                        |
 | `MenuItemContent`        | The column for a label and its supporting text                          |
-| `MenuItemLeadingIcon`    | The icon before the label                                               |
 | `MenuItemLabel`          | The item's `label-large` text                                           |
 | `MenuItemSupportingText` | A `body-small` line under the label                                     |
-| `MenuItemTrailingIcon`   | The icon at the item's end                                              |
 | `MenuItemTrailingText`   | Text at the item's end, such as a shortcut                              |
 | `MenuItemCheck`          | A checkmark shown while the item is selected                            |
 | `MenuSectionLabel`       | A heading over a cluster of items                                       |
@@ -121,7 +120,7 @@ The rest of `PressableProps` passes through.
 
 - `MenuGroup` takes `ViewProps`. `style` applies to the group's container.
 - `MenuItemContent` takes `ViewProps`.
-- `MenuItemLeadingIcon` and `MenuItemTrailingIcon` take `IconProps` without `size` and `color`; change the color through `style`. `MenuItemCheck` does too, and its `name` defaults to `'check'`.
+- `MenuItemCheck` takes `IconProps` without `size` and `color`; change the color through `style`. Its `name` defaults to `'check'`.
 - `MenuItemLabel`, `MenuItemSupportingText`, `MenuItemTrailingText` and `MenuSectionLabel` take `TextProps` without `variant` and `size`.
 - `MenuDivider` takes `style`.
 
@@ -151,7 +150,7 @@ The rest of `PressableProps` passes through.
 
 An item with a `value` reads its state from the menu, and a press asks to flip it. A `selected` prop on such an item changes only what it shows, and warns in `__DEV__`. In single mode, pressing the selected item deselects it unless `required` is set. A single-select menu closes on a press and a multi-select menu stays open. For a selection you hold yourself, skip `selectionMode` and pass `selected` to each item.
 
-A selected item changes color and shape. M3 advises a second signal as well, which is what `MenuItemCheck` is for.
+A selected item changes color and shape. M3 advises a second signal as well, which is what `MenuItemCheck` is for. A bare `Icon` with a `selectedName` swaps its glyph while the item is selected.
 
 ---
 
@@ -238,7 +237,7 @@ The menu closes on an item press (not in multi mode, and not with `closeOnPress=
 
 - The trigger announces `aria-expanded`. Name an icon-only trigger with `accessibilityLabel`.
 - The container has the `menu` role and each item the `menuitem` role, named by its text. A selectable item reports `checked` on native and `aria-checked` on web.
-- Item icons are hidden from the accessibility tree.
+- An `Icon` in an item is hidden from the accessibility tree.
 - The dismiss layer is a button named `'Close menu'`.
 - The focus ring is drawn inside the item, in `secondary`.
 
@@ -248,7 +247,7 @@ None of this has been checked with a screen reader.
 
 ## Ambients
 
-`MenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
+`MenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. Each `MenuItem` publishes `Content` for its icons and sets `Selection` to its own state (`{ selected }` on a selectable item, empty otherwise). An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
 
 ---
 
@@ -281,9 +280,7 @@ export {
   MenuItemCheck,
   MenuItemContent,
   MenuItemLabel,
-  MenuItemLeadingIcon,
   MenuItemSupportingText,
-  MenuItemTrailingIcon,
   MenuItemTrailingText,
   MenuSectionLabel,
   MenuTrigger,
@@ -293,4 +290,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 7b8af4176b5f -->
+<!-- docs-sync: a8ff1f9d9392 -->

@@ -1,11 +1,11 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { Button } from 'react-native-material-design/ui/button';
-import { Chip, ChipGroup, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
+import { Chip, ChipGroup } from 'react-native-material-design/ui/chips';
 import { Icon, isIcon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Slider } from 'react-native-material-design/ui/slider';
-import { Switch, SwitchLabel, SwitchToggle } from 'react-native-material-design/ui/switch';
+import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
 import { Text } from 'react-native-material-design/ui/text';
 import {
   TextField,
@@ -57,8 +57,8 @@ function SelectControl({
       >
         {field.options.map((option) => (
           <Chip key={option} value={option}>
-            <ChipIcon selectedName="check" />
-            <ChipLabel>{capitalize(option)}</ChipLabel>
+            <Icon selectedName="check" />
+            <Text>{capitalize(option)}</Text>
           </Chip>
         ))}
       </ChipGroup>
@@ -78,7 +78,7 @@ function SwitchControl({
   return (
     <Switch selected={value} onSelectedChange={onChange}>
       <SwitchToggle />
-      <SwitchLabel>{field.label}</SwitchLabel>
+      <Text>{field.label}</Text>
     </Switch>
   );
 }

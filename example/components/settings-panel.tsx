@@ -8,7 +8,7 @@ import {
   useThemeSettings,
 } from 'react-native-material-design';
 import { Button } from 'react-native-material-design/ui/button';
-import { Chip, ChipGroup, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
+import { Chip, ChipGroup } from 'react-native-material-design/ui/chips';
 import {
   Dialog,
   DialogClose,
@@ -34,7 +34,7 @@ import {
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-  TextFieldLeadingIcon,
+  TextFieldLeading,
 } from 'react-native-material-design/ui/text-field';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -103,8 +103,8 @@ function SettingsContent() {
       >
         {THEME_MODES.map((mode) => (
           <Chip key={mode} value={mode}>
-            <ChipIcon selectedName="check" />
-            <ChipLabel>{capitalize(mode)}</ChipLabel>
+            <Icon selectedName="check" />
+            <Text>{capitalize(mode)}</Text>
           </Chip>
         ))}
       </ChipGroup>
@@ -130,7 +130,9 @@ function SettingsContent() {
       </View>
       <TextField variant="outlined" style={styles.hexField}>
         <TextFieldContainer>
-          <TextFieldLeadingIcon name="palette" />
+          <TextFieldLeading>
+            <Icon name="palette" />
+          </TextFieldLeading>
           <TextFieldInput
             value={hexInput}
             onChangeText={setHexInput}
@@ -160,8 +162,8 @@ function SettingsContent() {
       >
         {MOTION_SCHEMES.map((scheme) => (
           <Chip key={scheme} value={scheme}>
-            <ChipIcon selectedName="check" />
-            <ChipLabel>{capitalize(scheme)}</ChipLabel>
+            <Icon selectedName="check" />
+            <Text>{capitalize(scheme)}</Text>
           </Chip>
         ))}
       </ChipGroup>
@@ -184,8 +186,8 @@ function SettingsContent() {
       >
         {REDUCED_MOTION_OPTIONS.map((opt) => (
           <Chip key={opt.key} value={opt.key}>
-            <ChipIcon selectedName="check" />
-            <ChipLabel>{opt.label}</ChipLabel>
+            <Icon selectedName="check" />
+            <Text>{opt.label}</Text>
           </Chip>
         ))}
       </ChipGroup>

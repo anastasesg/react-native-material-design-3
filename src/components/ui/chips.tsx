@@ -5,16 +5,23 @@
 /// Accessibility: https://m3.material.io/components/chips/accessibility
 
 import React, { useMemo } from 'react';
-import { Image, type ImageProps, type ImageStyle, type StyleProp, View, type ViewStyle } from 'react-native';
+import {
+  Image,
+  type ImageProps,
+  type ImageStyle,
+  type StyleProp,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { Surface, type SurfaceInteractions } from '@/components/custom/surface';
-import { Icon, type IconProps, type MaterialSymbol } from '@/components/ui/icon';
-import { Text, type TextProps } from '@/components/ui/text';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import { Defaults, useDefaults } from '@/utilities/defaults';
@@ -80,6 +87,8 @@ const CHIP_ICON_SIZE = 18;
 const CHIP_AVATAR_SIZE = 24;
 /** The spec's "padding between elements" and the label's share of the 16dp edge padding. */
 const CHIP_ELEMENT_GAP = 8;
+/** The label's margins, which every `Text` inside a chip takes. */
+const CHIP_LABEL_LAYOUT: TextStyle = { marginHorizontal: CHIP_ELEMENT_GAP };
 /** md.comp.*-chip.flat.unselected.outline.width. The border is always drawn, transparent when there is no outline, so selecting never moves the content. */
 const CHIP_OUTLINE_WIDTH = 1;
 /**
@@ -93,6 +102,40 @@ const CHIP_HIT_SLOP = { top: 8, bottom: 8 } as const;
 
 /** M3 elevated: hover lifts 1 → 2, press returns to 1, drag lifts to 4. Flat chips have no elevation changes. */
 const ELEVATED_INTERACTIONS: SurfaceInteractions = { elevations: { hover: 2, press: 1, drag: 4 } };
+
+/** A content color per selection. Only filter and input chips can be selected. */
+type ChipContentColor = { unselected: keyof Scheme; selected: keyof Scheme };
+
+/** md.comp.*-chip.label-text.color */
+const CHIP_LABEL_COLOR: Record<ChipType, ChipContentColor> = {
+  assist: { unselected: 'onSurface', selected: 'onSurface' },
+  filter: { unselected: 'onSurfaceVariant', selected: 'onSecondaryContainer' },
+  input: { unselected: 'onSurfaceVariant', selected: 'onSecondaryContainer' },
+  suggestion: { unselected: 'onSurfaceVariant', selected: 'onSurfaceVariant' },
+};
+
+/**
+ * md.comp.*-chip.with-leading-icon.leading-icon.color. A selected input chip draws it in `primary`
+ * (md.comp.input-chip.with-leading-icon.selected.leading-icon.color).
+ */
+const CHIP_LEADING_ICON_COLOR: Record<ChipType, ChipContentColor> = {
+  assist: { unselected: 'primary', selected: 'primary' },
+  filter: { unselected: 'primary', selected: 'onSecondaryContainer' },
+  input: { unselected: 'onSurfaceVariant', selected: 'primary' },
+  suggestion: { unselected: 'primary', selected: 'primary' },
+};
+
+/** md.comp.*-chip.with-trailing-icon.trailing-icon.color: the same for every type, changed only by selection. */
+const CHIP_TRAILING_ICON_COLOR: ChipContentColor = {
+  unselected: 'onSurfaceVariant',
+  selected: 'onSecondaryContainer',
+};
+
+/** Disabled content is `onSurface`, which the `Content` ambient also dims. */
+function getChipContentColor(color: ChipContentColor, selected: boolean, disabled: boolean): keyof Scheme {
+  if (disabled) return 'onSurface';
+  return selected ? color.selected : color.unselected;
+}
 
 /**
  * Returns the M3 state layer color for a chip type and selection.
@@ -175,8 +218,8 @@ type ChipProps = Omit<PressableProps, 'disabled' | 'style'> & {
 /**
  * M3 Chip — a compact element for an action, a filter, a piece of input or a suggestion.
  *
- * Composable: assemble sub-components (`ChipIcon`, `ChipAvatar`, `ChipLabel`, `ChipTrailingIcon`) as
- * children rather than passing content via props. State flows to them through context.
+ * Composable: place an `Icon` or a `ChipAvatar`, a `Text` and a `ChipTrailing` as children rather than
+ * passing content via props. A bare `Icon` and `Text` take the chip's color, size and typography.
  *
  * ## Layer stack
  *
@@ -184,10 +227,11 @@ type ChipProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * Pressable                       ← gestures, interaction progress context
  *   └─ Surface                    ← 8dp shape, elevation, focus ring
  *       ├─ StateLayer             ← press/hover/focus tint, disabled container fill
- *       └─ ChipProvider           ← context (type, elevation, selected, disabled)
- *           ├─ ChipAvatar / ChipIcon
- *           ├─ ChipLabel
- *           └─ ChipTrailingIcon
+ *       └─ ContentAmbient         ← icon size, icon color, label style, dimmed
+ *           └─ ChipProvider       ← context (type, elevation, selected, disabled)
+ *               ├─ ChipAvatar / Icon
+ *               ├─ Text
+ *               └─ ChipTrailing   ← trailing icon color
  * ```
  *
  * The container carries 7dp of padding and each part its own margin, so a chip with an icon, an avatar
@@ -201,19 +245,22 @@ type ChipProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * ## Ambients
  *
  * `type`, `elevation` and `disabled` resolve as prop, then `Defaults`, then the built-in default. Its own
- * `Edges` and `Selection` never reach its children.
+ * `Edges` never reach its children. Its `Selection` is replaced by the chip's own selected state, which an
+ * `Icon` reads for `selectedName`.
  *
  * @example
  * ```tsx
  * <Chip type="filter" defaultSelected>
- *   <ChipIcon selectedName="check" />
- *   <ChipLabel>Walking</ChipLabel>
+ *   <Icon selectedName="check" />
+ *   <Text>Walking</Text>
  * </Chip>
  *
  * <Chip type="input">
  *   <ChipAvatar source={photo} />
- *   <ChipLabel>Ada</ChipLabel>
- *   <ChipTrailingIcon name="close" />
+ *   <Text>Ada</Text>
+ *   <ChipTrailing>
+ *     <Icon name="close" />
+ *   </ChipTrailing>
  * </Chip>
  * ```
  */
@@ -283,7 +330,7 @@ function Chip({
     supported: selectable,
   });
 
-  styles.useVariants({ type, elevation, selected, disabled });
+  styles.useVariants({ elevation, selected, disabled });
 
   const elevated = elevation === 'elevated' && !disabled;
 
@@ -294,6 +341,19 @@ function Chip({
   }, [disabled, toggle, setSelected, onPress]);
 
   const ctx = useMemo<ChipCtx>(() => ({ type, elevation, selected, disabled }), [type, elevation, selected, disabled]);
+
+  // What a bare `Icon` and `Text` inside the chip look like. M3: a chip label stays on one line.
+  const content: Content = {
+    icon: { color: getChipContentColor(CHIP_LEADING_ICON_COLOR[type], selected, disabled), size: CHIP_ICON_SIZE },
+    text: {
+      color: getChipContentColor(CHIP_LABEL_COLOR[type], selected, disabled),
+      variant: 'label',
+      size: 'large',
+      numberOfLines: 1,
+      style: CHIP_LABEL_LAYOUT,
+    },
+    dimmed: disabled,
+  };
 
   // A selectable chip is a checkbox, or a radio inside a single-selection group. An action chip is a button.
   const a11yRole = !selectable ? 'button' : group?.selectionMode === 'single' ? 'radio' : 'checkbox';
@@ -312,17 +372,16 @@ function Chip({
     const childArray = React.Children.toArray(children);
     const count = (name: string) =>
       childArray.filter((child) => React.isValidElement(child) && childGuard(name)(child)).length;
-    const hasLabel = count('ChipLabel') > 0;
-    if (!accessibilityLabel && !hasLabel) {
-      console.warn('Chip: a chip without a ChipLabel requires an accessibilityLabel prop for screen readers.');
+    if (!accessibilityLabel && count('Text') === 0) {
+      console.warn('Chip: a chip without a Text label requires an accessibilityLabel prop for screen readers.');
     }
-    if (count('ChipAvatar') > 0 && count('ChipIcon') > 0) {
-      console.warn('Chip: use a ChipAvatar or a ChipIcon at the start of a chip, not both.');
+    if (count('ChipAvatar') > 0 && count('Icon') > 0) {
+      console.warn('Chip: use a ChipAvatar or a leading Icon at the start of a chip, not both.');
     }
     if (count('ChipAvatar') > 0 && type !== 'input') {
       console.warn(`Chip: the M3 spec has an avatar on input chips only, not on a "${type}" chip.`);
     }
-    if (count('ChipTrailingIcon') > 0 && !selectable) {
+    if (count('ChipTrailing') > 0 && !selectable) {
       console.warn(`Chip: the M3 spec has a trailing icon on filter and input chips only, not on a "${type}" chip.`);
     }
     if (group?.selection != null && value === undefined) {
@@ -354,52 +413,19 @@ function Chip({
           color={getChipStateLayerColor(type, selected)}
           disabled={disabled && (elevation === 'elevated' || selected)}
         />
-        {/* A chip's seam and selection are not its content's. */}
+        {/* A chip's seam is not its content's. */}
         <EdgesAmbient reset value={{}}>
-          <SelectionAmbient reset value={{}}>
-            <ChipProvider value={ctx}>{children}</ChipProvider>
+          {/* The content reads this chip's own selection, never the one a group gave the chip. */}
+          <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
+            <ContentAmbient reset value={content}>
+              <ChipProvider value={ctx}>{children}</ChipProvider>
+            </ContentAmbient>
           </SelectionAmbient>
         </EdgesAmbient>
       </Surface>
     </Pressable>
   );
 }
-
-// ---------------------------------------------------------------------------
-// ChipIcon
-// ---------------------------------------------------------------------------
-
-type ChipIconProps = Omit<IconProps, 'name'> & {
-  /** Icon shown at the start of the chip. Omit it, with a `selectedName`, for an icon that appears only when selected. */
-  name?: MaterialSymbol;
-  /**
-   * Icon shown instead of `name` while the chip is selected. A filter chip's checkmark is
-   * `<ChipIcon selectedName="check" />`. Without a `name` the icon renders nothing until selected.
-   */
-  selectedName?: MaterialSymbol;
-};
-
-/**
- * Leading icon for {@link Chip}: 18dp, colored per type and selection. Must be used inside a Chip.
- * Hidden from the accessibility tree, because the label names the chip.
- *
- * @example
- * ```tsx
- * <Chip type="assist">
- *   <ChipIcon name="event" />
- *   <ChipLabel>Add to calendar</ChipLabel>
- * </Chip>
- * ```
- */
-const ChipIcon = React.memo(function ({ name, selectedName, style, ...props }: ChipIconProps) {
-  const { type, selected, disabled } = useChip();
-  styles.useVariants({ type, selected, disabled });
-
-  const effectiveName = selected && selectedName !== undefined ? selectedName : name;
-  if (effectiveName === undefined) return null;
-
-  return <Icon name={effectiveName} size={CHIP_ICON_SIZE} aria-hidden style={[styles.leadingIcon, style]} {...props} />;
-});
 
 // ---------------------------------------------------------------------------
 // ChipAvatar
@@ -412,14 +438,13 @@ type ChipAvatarProps = Omit<ImageProps, 'style'> & {
 
 /**
  * Leading circular image for an input chip: 24dp, with 4dp before it and 8dp after it. Must be used
- * inside a Chip. Use it instead of `ChipIcon`, not with it. Hidden from the accessibility tree.
+ * inside a Chip. Use it instead of a leading `Icon`, not with it. Hidden from the accessibility tree.
  *
  * @example
  * ```tsx
  * <Chip type="input">
  *   <ChipAvatar source={{ uri }} />
- *   <ChipLabel>Ada</ChipLabel>
- *   <ChipTrailingIcon name="close" />
+ *   <Text>Ada</Text>
  * </Chip>
  * ```
  */
@@ -435,57 +460,42 @@ const ChipAvatar = React.memo(function ({ style, ...props }: ChipAvatarProps) {
 });
 
 // ---------------------------------------------------------------------------
-// ChipLabel
+// ChipTrailing
 // ---------------------------------------------------------------------------
 
-type ChipLabelProps = TextProps & {
-  /**
-   * Maximum number of lines before truncation. M3: a chip label stays on one line and under 20 characters.
-   * @default 1
-   */
-  numberOfLines?: number;
+type ChipTrailingProps = {
+  /** A bare `Icon`. */
+  children: React.ReactNode;
 };
 
 /**
- * Text label for {@link Chip}: `label-large`, colored per type and selection. Must be used inside a Chip.
- * It carries the 8dp margins that make up the chip's padding.
- *
- * @example
- * ```tsx
- * <Chip type="suggestion">
- *   <ChipLabel>What song is this?</ChipLabel>
- * </Chip>
- * ```
- */
-const ChipLabel = React.memo(function ({ numberOfLines = 1, style, ...props }: ChipLabelProps) {
-  const { type, selected, disabled } = useChip();
-  styles.useVariants({ type, selected, disabled });
-  return <Text variant="label" size="large" numberOfLines={numberOfLines} style={[styles.label, style]} {...props} />;
-});
-
-// ---------------------------------------------------------------------------
-// ChipTrailingIcon
-// ---------------------------------------------------------------------------
-
-type ChipTrailingIconProps = IconProps;
-
-/**
- * Trailing icon for filter and input chips: 18dp. Must be used inside a Chip. It is part of the chip's
- * one press target, not an action of its own.
+ * The trailing slot of a filter or input chip: the `Icon` in it takes the trailing icon color, which differs
+ * from the leading one. Must be used inside a Chip. It is part of the chip's one press target, not an
+ * action of its own.
  *
  * @example
  * ```tsx
  * <Chip type="input">
- *   <ChipLabel>Ada</ChipLabel>
- *   <ChipTrailingIcon name="close" />
+ *   <Text>Ada</Text>
+ *   <ChipTrailing>
+ *     <Icon name="close" />
+ *   </ChipTrailing>
  * </Chip>
  * ```
  */
-const ChipTrailingIcon = React.memo(function ({ style, ...props }: ChipTrailingIconProps) {
+function ChipTrailing({ children }: ChipTrailingProps) {
   const { selected, disabled } = useChip();
-  styles.useVariants({ selected, disabled });
-  return <Icon size={CHIP_ICON_SIZE} aria-hidden style={[styles.trailingIcon, style]} {...props} />;
-});
+  const content: Content = {
+    icon: { color: getChipContentColor(CHIP_TRAILING_ICON_COLOR, selected, disabled), size: CHIP_ICON_SIZE },
+    dimmed: disabled,
+  };
+
+  return (
+    <ContentAmbient reset value={content}>
+      {children}
+    </ContentAmbient>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // ChipGroup
@@ -527,8 +537,8 @@ type ChipGroupProps = SelectionGroupInput & {
  * @example
  * ```tsx
  * <ChipGroup type="filter" selectionMode="multi" value={amenities} onValueChange={setAmenities}>
- *   <Chip value="wifi"><ChipIcon selectedName="check" /><ChipLabel>Wi-Fi</ChipLabel></Chip>
- *   <Chip value="pool"><ChipIcon selectedName="check" /><ChipLabel>Pool</ChipLabel></Chip>
+ *   <Chip value="wifi"><Icon selectedName="check" /><Text>Wi-Fi</Text></Chip>
+ *   <Chip value="pool"><Icon selectedName="check" /><Text>Pool</Text></Chip>
  * </ChipGroup>
  * ```
  */
@@ -583,17 +593,9 @@ function withOpacity(color: string, opacity: number): string {
 // ---------------------------------------------------------------------------
 // Styles
 // ---------------------------------------------------------------------------
-// Colors per type (M3 spec tokens):
-//
-//   Type       | Label (unselected / selected)               | Leading icon (unselected / selected)
-//   -----------|---------------------------------------------|------------------------------------
-//   assist     | onSurface                                    | primary
-//   filter     | onSurfaceVariant / onSecondaryContainer      | primary / onSecondaryContainer
-//   input      | onSurfaceVariant / onSecondaryContainer      | onSurfaceVariant / primary
-//   suggestion | onSurfaceVariant                             | primary
-//
 // A selected chip (filter, input) fills with secondaryContainer and has no outline. A flat unselected
 // chip has a 1dp outlineVariant outline. An elevated unselected chip fills with surfaceContainerLow.
+// Content colors come from the tables above, through the `Content` ambient.
 
 const styles = StyleSheet.create((theme) => ({
   // Empty root style — the anchor for a consumer `style` on the Pressable.
@@ -663,69 +665,6 @@ const styles = StyleSheet.create((theme) => ({
     height: CHIP_AVATAR_SIZE,
   },
 
-  label: {
-    marginHorizontal: CHIP_ELEMENT_GAP,
-
-    variants: {
-      type: {
-        assist: { color: theme.scheme.onSurface },
-        filter: { color: theme.scheme.onSurfaceVariant },
-        input: { color: theme.scheme.onSurfaceVariant },
-        suggestion: { color: theme.scheme.onSurfaceVariant },
-      },
-      selected: { true: {}, false: {} },
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
-    compoundVariants: [
-      { type: 'filter', selected: true, styles: { color: theme.scheme.onSecondaryContainer } },
-      { type: 'input', selected: true, styles: { color: theme.scheme.onSecondaryContainer } },
-      // Compound variants resolve after the simple ones, so a disabled selected chip needs its own.
-      { selected: true, disabled: true, styles: { color: theme.scheme.onSurface } },
-    ],
-  },
-
-  leadingIcon: {
-    variants: {
-      type: {
-        assist: { color: theme.scheme.primary },
-        filter: { color: theme.scheme.primary },
-        input: { color: theme.scheme.onSurfaceVariant },
-        suggestion: { color: theme.scheme.primary },
-      },
-      selected: { true: {}, false: {} },
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
-    compoundVariants: [
-      { type: 'filter', selected: true, styles: { color: theme.scheme.onSecondaryContainer } },
-      // md.comp.input-chip.with-leading-icon.selected.leading-icon.color is primary.
-      { type: 'input', selected: true, styles: { color: theme.scheme.primary } },
-      { selected: true, disabled: true, styles: { color: theme.scheme.onSurface } },
-    ],
-  },
-
-  // The same color for every type; only a selected chip (always filter or input) changes it.
-  trailingIcon: {
-    color: theme.scheme.onSurfaceVariant,
-
-    variants: {
-      selected: {
-        true: { color: theme.scheme.onSecondaryContainer },
-        false: {},
-      },
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
-    compoundVariants: [{ selected: true, disabled: true, styles: { color: theme.scheme.onSurface } }],
-  },
-
   // md: "maintain at least 8dp of separation among chips".
   group: {
     flexDirection: 'row',
@@ -735,20 +674,9 @@ const styles = StyleSheet.create((theme) => ({
 }));
 
 Chip.displayName = 'Chip';
-ChipIcon.displayName = 'ChipIcon';
 ChipAvatar.displayName = 'ChipAvatar';
-ChipLabel.displayName = 'ChipLabel';
-ChipTrailingIcon.displayName = 'ChipTrailingIcon';
+ChipTrailing.displayName = 'ChipTrailing';
 ChipGroup.displayName = 'ChipGroup';
 
-export type {
-  ChipAvatarProps,
-  ChipElevation,
-  ChipGroupProps,
-  ChipIconProps,
-  ChipLabelProps,
-  ChipProps,
-  ChipTrailingIconProps,
-  ChipType,
-};
-export { Chip, ChipAvatar, ChipGroup, ChipIcon, ChipLabel, ChipTrailingIcon, useChip };
+export type { ChipAvatarProps, ChipElevation, ChipGroupProps, ChipProps, ChipTrailingProps, ChipType };
+export { Chip, ChipAvatar, ChipGroup, ChipTrailing, useChip };

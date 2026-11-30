@@ -13,10 +13,10 @@ import { Overlay, OverlayCard } from '@/components/custom/overlay';
 import type { PressableProps } from '@/components/custom/pressable';
 import { PressTrigger } from '@/components/custom/trigger';
 import { Divider } from '@/components/ui/divider';
-import { Icon, type IconProps } from '@/components/ui/icon';
 import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { childGuard } from '@/utilities/children';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 
@@ -96,7 +96,12 @@ type DialogViewProps = {
   children?: React.ReactNode;
 };
 
-type DialogIconProps = Omit<IconProps, 'size' | 'color'>;
+type DialogMediaProps = {
+  /** Style applied to the slot's container, for padding and layout. */
+  style?: StyleProp<ViewStyle>;
+  /** A bare `Icon`. */
+  children: React.ReactNode;
+};
 
 type DialogHeadlineProps = Omit<TextProps, 'variant' | 'size'>;
 
@@ -131,10 +136,10 @@ const [DialogProvider, useDialog] = createComponentContext<DialogContextValue>('
 /** What `DialogView` shares with its parts. */
 type DialogViewContextValue = {
   variant: DialogVariant;
-  /** Whether a `DialogIcon` is mounted. A basic dialog centers its headline then. */
-  hasIcon: boolean;
-  /** Counts a `DialogIcon` while it is mounted, and returns what stops counting it. */
-  registerIcon: () => () => void;
+  /** Whether a `DialogMedia` is mounted. A basic dialog centers its headline then. */
+  hasMedia: boolean;
+  /** Counts a `DialogMedia` while it is mounted, and returns what stops counting it. */
+  registerMedia: () => () => void;
   /** The `nativeID` of the headline, which `aria-labelledby` on the container points at. */
   headlineId: string;
 };
@@ -151,10 +156,10 @@ const BASIC_MAX_WIDTH = 560;
 /** Padding on every side of the basic container. */
 const BASIC_PADDING = 24;
 
-/** md.comp.dialog.with-icon.icon.size. */
-const ICON_SIZE = 24;
-/** Padding between the icon and the headline. */
-const ICON_GAP = 16;
+/** md.comp.dialog.with-icon.icon.size and .icon.color: what a bare `Icon` in the media slot takes. */
+const MEDIA_CONTENT: Content = { icon: { color: 'secondary', size: 24 } };
+/** Padding between the media and the headline. */
+const MEDIA_GAP = 16;
 /** Padding between the headline and the body. */
 const HEADLINE_GAP = 16;
 /** Padding between the body and the actions. */
@@ -313,16 +318,16 @@ type DialogBodyProps = Pick<DialogViewProps, 'accessibilityLabel' | 'style' | 'c
 
 function DialogBody({ variant, accessibilityLabel, style, children }: DialogBodyProps) {
   const headlineId = React.useId();
-  // A count, not a flag, so the dialog still knows about one icon when another unmounts.
-  const [iconCount, setIconCount] = React.useState(0);
-  const registerIcon = React.useCallback(() => {
-    setIconCount((count) => count + 1);
-    return () => setIconCount((count) => count - 1);
+  // A count, not a flag, so the dialog still knows about one media slot when another unmounts.
+  const [mediaCount, setMediaCount] = React.useState(0);
+  const registerMedia = React.useCallback(() => {
+    setMediaCount((count) => count + 1);
+    return () => setMediaCount((count) => count - 1);
   }, []);
 
   const ctx = React.useMemo<DialogViewContextValue>(
-    () => ({ variant, hasIcon: iconCount > 0, registerIcon, headlineId }),
-    [variant, iconCount, registerIcon, headlineId],
+    () => ({ variant, hasMedia: mediaCount > 0, registerMedia, headlineId }),
+    [variant, mediaCount, registerMedia, headlineId],
   );
 
   const isBasic = variant === 'basic';
@@ -359,26 +364,35 @@ function DialogBody({ variant, accessibilityLabel, style, children }: DialogBody
 }
 
 // ---------------------------------------------------------------------------
-// DialogIcon
+// DialogMedia
 // ---------------------------------------------------------------------------
 
 /**
- * A decorative icon above the headline of a basic dialog. It is hidden from the accessibility tree, and it
- * centers the headline.
+ * The decorative slot above the headline of a basic dialog. It centers its content and the headline, and an
+ * `Icon` in it takes the dialog's icon size and color and is hidden from screen readers.
+ *
+ * @example
+ * ```tsx
+ * <DialogMedia>
+ *   <Icon name="delete" />
+ * </DialogMedia>
+ * ```
  */
-function DialogIcon({ style, ...props }: DialogIconProps) {
-  const { variant, registerIcon } = useDialogView();
-  React.useLayoutEffect(() => registerIcon(), [registerIcon]);
+function DialogMedia({ style, children }: DialogMediaProps) {
+  const { variant, registerMedia } = useDialogView();
+  React.useLayoutEffect(() => registerMedia(), [registerMedia]);
 
   if (__DEV__ && variant === 'full-screen') {
     console.warn(
-      'DialogIcon: a full-screen dialog has no icon slot, so the icon is drawn above the content. Use a basic dialog.',
+      'DialogMedia: a full-screen dialog has no media slot, so it is drawn above the content. Use a basic dialog.',
     );
   }
 
   return (
-    <View style={dialogStyles.iconContainer} aria-hidden>
-      <Icon size={ICON_SIZE} style={[dialogStyles.icon, style]} {...props} />
+    <View style={[dialogStyles.media, style]}>
+      <ContentAmbient reset value={MEDIA_CONTENT}>
+        {children}
+      </ContentAmbient>
     </View>
   );
 }
@@ -389,9 +403,9 @@ function DialogIcon({ style, ...props }: DialogIconProps) {
 
 /** The dialog's title. It also names the dialog for a screen reader, unless the view has an `accessibilityLabel`. */
 function DialogHeadline({ style, children, ...props }: DialogHeadlineProps) {
-  const { variant, hasIcon, headlineId } = useDialogView();
+  const { variant, hasMedia, headlineId } = useDialogView();
   const isFullScreen = variant === 'full-screen';
-  dialogStyles.useVariants({ variant, hasIcon });
+  dialogStyles.useVariants({ variant, hasMedia });
 
   return (
     <Text
@@ -530,14 +544,9 @@ const dialogStyles = StyleSheet.create((theme, rt) => ({
     },
   },
 
-  iconContainer: {
+  media: {
     alignItems: 'center',
-    marginBottom: ICON_GAP,
-  },
-
-  // md.comp.dialog.with-icon.icon.color.
-  icon: {
-    color: theme.scheme.secondary,
+    marginBottom: MEDIA_GAP,
   },
 
   headline: {
@@ -553,12 +562,12 @@ const dialogStyles = StyleSheet.create((theme, rt) => ({
           marginHorizontal: FULL_SCREEN_HEADER_GAP,
         },
       },
-      hasIcon: {
+      hasMedia: {
         true: {},
         false: {},
       },
     },
-    compoundVariants: [{ variant: 'basic', hasIcon: true, styles: { textAlign: 'center' as const } }],
+    compoundVariants: [{ variant: 'basic', hasMedia: true, styles: { textAlign: 'center' as const } }],
   },
 
   // md.comp.dialog.supporting-text.color.
@@ -634,7 +643,7 @@ DialogTrigger.displayName = 'DialogTrigger';
 DialogClose.displayName = 'DialogClose';
 DialogView.displayName = 'DialogView';
 DialogBody.displayName = 'DialogBody';
-DialogIcon.displayName = 'DialogIcon';
+DialogMedia.displayName = 'DialogMedia';
 DialogHeadline.displayName = 'DialogHeadline';
 DialogDescription.displayName = 'DialogDescription';
 DialogContent.displayName = 'DialogContent';
@@ -650,7 +659,7 @@ export type {
   DialogDividerProps,
   DialogHeaderProps,
   DialogHeadlineProps,
-  DialogIconProps,
+  DialogMediaProps,
   DialogProps,
   DialogTriggerProps,
   DialogVariant,
@@ -665,7 +674,7 @@ export {
   DialogDivider,
   DialogHeader,
   DialogHeadline,
-  DialogIcon,
+  DialogMedia,
   DialogTrigger,
   DialogView,
   useDialog,

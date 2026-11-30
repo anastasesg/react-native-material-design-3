@@ -23,10 +23,11 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeadline,
-  DialogIcon,
+  DialogMedia,
   DialogTrigger,
   DialogView,
 } from 'react-native-material-design/ui/dialog';
+import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 
 <Dialog>
@@ -36,7 +37,9 @@ import { Text } from 'react-native-material-design/ui/text';
     </Button>
   </DialogTrigger>
   <DialogView>
-    <DialogIcon name="delete" />
+    <DialogMedia>
+      <Icon name="delete" />
+    </DialogMedia>
     <DialogHeadline>Discard draft?</DialogHeadline>
     <DialogContent>
       <DialogDescription>Your changes will be lost.</DialogDescription>
@@ -84,7 +87,7 @@ A full-screen dialog has a header slot:
 - `DialogTrigger` opens the dialog and sets `aria-expanded` on what it wraps. It sits beside the view.
 - `DialogView` is the overlay: the scrim and the container. It renders nothing while the dialog is closed.
 - `DialogClose` closes the dialog. Wrap a dialog action, or the close button of the full-screen header.
-- `DialogIcon` is a decorative icon above the headline of a basic dialog. It centers the headline.
+- `DialogMedia` is the decorative slot above the headline of a basic dialog. A bare `Icon` in it takes the dialog's icon size and color. It centers the headline.
 - `DialogHeadline` is the title. It also names the dialog for a screen reader.
 - `DialogDescription` is the supporting text, in `onSurfaceVariant`.
 - `DialogContent` is the scrolling body.
@@ -116,7 +119,7 @@ There is no `DialogAction`: an action is a `Button` (a text button, because the 
 
 ### Other parts
 
-`DialogIcon` takes the `Icon` props except `size` and `color`. `DialogHeadline` and `DialogDescription` take `Text` props except `variant` and `size`. `DialogContent` takes `ScrollView` props except `contentContainerStyle`, and its `style` applies to the scrolled content. `DialogDivider` takes `style`. `DialogActions` and `DialogHeader` take `View` props.
+`DialogMedia` takes `children` and `style`. `DialogHeadline` and `DialogDescription` take `Text` props except `variant` and `size`. `DialogContent` takes `ScrollView` props except `contentContainerStyle`, and its `style` applies to the scrolled content. `DialogDivider` takes `style`. `DialogActions` and `DialogHeader` take `View` props.
 
 ---
 
@@ -126,7 +129,7 @@ There is no `DialogAction`: an action is a `Button` (a text button, because the 
 
 A centered card on a scrim. The container is `surfaceContainerHigh` with the extra-large corner (28dp) and elevation level 3, 24dp of padding, 280dp to 560dp wide, and it keeps 56dp from the window edge. Its height follows its content up to the window less that margin, and past it `DialogContent` scrolls while the headline and the actions stay in view.
 
-The icon sits 16dp above the headline and the headline 16dp above the body. The actions sit 24dp below the body, end-aligned with 8dp between them. A basic dialog with an icon centers its headline.
+The media slot sits 16dp above the headline and the headline 16dp above the body. The actions sit 24dp below the body, end-aligned with 8dp between them. A basic dialog with a media slot centers its headline.
 
 ### Full-screen
 
@@ -154,6 +157,8 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DialogActions` sets `Defaults` for `button` to the text variant. `DialogHeader` does the same and also sets `iconButton` to standard, so the buttons a consumer places in either row look as the spec draws them. The defaults sit on those two rows only, so a button inside `DialogContent` keeps its own look, and a prop on a button still wins.
 
+`DialogMedia` publishes [`Content`](../building-blocks/ambients.md#content) for its icon: 24dp in `secondary`.
+
 `DialogView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope around the container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
 
 ---
@@ -168,7 +173,7 @@ The container is the `Surface` of an [`OverlayCard`](../building-blocks/overlay.
 
 - The card's animated frame has `role="alertdialog"` for a basic dialog (the spec asks for it on web) and `role="dialog"` for a full-screen one, with `aria-modal` and `accessibilityViewIsModal`.
 - The headline names the dialog through `aria-labelledby`, which points at the headline's `nativeID`. An `accessibilityLabel` on `DialogView` replaces it. React Native supports `aria-labelledby` on Android and web, and not on iOS as far as I know, so pass an `accessibilityLabel` where VoiceOver must name the dialog. Unverified on a device.
-- `DialogIcon` sits in a view that is hidden from the accessibility tree.
+- An `Icon` in `DialogMedia` is hidden from the accessibility tree. Anything else placed in the slot is not hidden.
 - The scrim is a button labelled `scrimLabel`, and the hardware back button closes the dialog through `onRequestClose`.
 - An icon-only close button needs its own `accessibilityLabel`.
 
@@ -178,7 +183,7 @@ In `__DEV__` mode, warnings fire for:
 
 - A `DialogView` with no direct `DialogHeadline` or `DialogHeader` child and no `accessibilityLabel`
 - A `DialogHeader` in a basic dialog
-- A `DialogIcon` in a full-screen dialog
+- A `DialogMedia` in a full-screen dialog
 
 ---
 
@@ -191,4 +196,4 @@ In `__DEV__` mode, warnings fire for:
 - A scrim press closes a basic dialog, though the spec says a basic dialog needs an operation to close.
 - The full-screen container is as high as the window (`rt.screen.height`, set by `OverlayCard`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
 
-<!-- docs-sync: ef1b241dd2ea -->
+<!-- docs-sync: 6dd15a120b4d -->

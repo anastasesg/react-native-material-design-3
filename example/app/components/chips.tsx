@@ -1,12 +1,7 @@
 import React from 'react';
-import {
-  Chip,
-  ChipAvatar,
-  ChipGroup,
-  ChipIcon,
-  ChipLabel,
-  ChipTrailingIcon,
-} from 'react-native-material-design/ui/chips';
+import { Chip, ChipAvatar, ChipGroup, ChipTrailing } from 'react-native-material-design/ui/chips';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema, ConfigValues } from '../../components/demo/types';
@@ -58,17 +53,21 @@ function chipParts(v: Values) {
       <ChipAvatar key="avatar" source={require('../../assets/images/react-logo.png')} />
     ) : null,
     v.icon || checkmark ? (
-      <ChipIcon
+      <Icon
         key="icon"
         name={v.icon ? 'stars' : undefined}
         selectedName={checkmark ? 'check' : undefined}
         variant="outlined"
       />
     ) : null,
-    <ChipLabel key="label" numberOfLines={v.maxLines}>
+    <Text key="label" numberOfLines={v.maxLines}>
       {v.label}
-    </ChipLabel>,
-    v.trailing && selectable ? <ChipTrailingIcon key="trailing" name="close" /> : null,
+    </Text>,
+    v.trailing && selectable ? (
+      <ChipTrailing key="trailing">
+        <Icon name="close" />
+      </ChipTrailing>
+    ) : null,
   ];
 }
 

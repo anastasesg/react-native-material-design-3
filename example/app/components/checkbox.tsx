@@ -1,5 +1,6 @@
 import React from 'react';
-import { Checkbox, CheckboxLabel, CheckboxToggle } from 'react-native-material-design/ui/checkbox';
+import { Checkbox, CheckboxToggle } from 'react-native-material-design/ui/checkbox';
+import { Text } from 'react-native-material-design/ui/text';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -27,7 +28,7 @@ export default function CheckboxScreen() {
       renderPreview={(v) => (
         <Checkbox value={v.value} error={v.error} disabled={v.disabled}>
           <CheckboxToggle />
-          <CheckboxLabel>{v.label}</CheckboxLabel>
+          <Text>{v.label}</Text>
         </Checkbox>
       )}
     />

@@ -151,7 +151,7 @@ A component that reads `Selection` to toggle also resets it for its children, as
 </SelectionAmbient>
 ```
 
-`Button`, `IconButton`, `FAB` and `ExtendedFAB` reset it to their own resolved state instead, so their content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
+A toggle host that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `Checkbox`, `RadioButton` and `Switch`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
 
 ### Selection groups
 
@@ -217,21 +217,22 @@ A color is a theme color role passed as data, and `Icon` and `Text` resolve it i
 
 A host publishes with `reset`, so the nearest host wins outright and nothing from an outer one shows through. An outer container that must change what an inner host looks like does it through `Defaults`.
 
-- `Button` publishes `icon`, `text` (with a one-line limit) and `dimmed`.
-- `IconButton` and `FAB` publish `icon` and `dimmed`. A `Text` inside them keeps its own look.
-- `ExtendedFAB` publishes `icon`, `text` and `dimmed`.
+- `Button`, `ExtendedFAB` and `Chip` publish `icon`, `text` and `dimmed`. `Button` and `Chip` limit the text to one line, and `Chip` adds the label's margins.
+- `IconButton`, `FAB` and `MenuItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming.
 - A FAB menu item publishes `icon` and `text`, with the text allowed to wrap.
+- `Checkbox`, `RadioButton` and `Switch` publish `text` and `dimmed`, and `Switch` adds the label's start margin.
+- A slot publishes `icon` for the one place it marks: `ChipTrailing`, `TextFieldLeading`, `TextFieldTrailing` and `SearchLeading` with `dimmed` while disabled, and `DialogMedia`.
 
-An enabled host's content color is its state layer color. A disabled one publishes `onSurface` and `dimmed`.
+In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, an enabled host's content color is its state layer color. The others take the content color tokens of their own spec. A disabled `Button`, `IconButton`, `Chip`, `Checkbox`, `RadioButton`, `Switch`, `SearchLeading` or text field slot publishes `onSurface` and `dimmed`. A disabled `MenuItem` publishes `onSurface` in a baseline menu and for an unselected standard item, and keeps its tone's color otherwise.
 
 ### What Icon and Text read
 
 A prop wins over the ambient, the ambient wins over the component's default, and a `style` applies last.
 
-- `Icon` takes `size` (default 24) and its color role (default `onBackground`; a `color` prop or a `style` color wins). Inside a host it is also `aria-hidden`, because the host's label or `accessibilityLabel` names the action. Pass `aria-hidden={false}` to expose it.
+- `Icon` takes `size` (default 24) and its color role (default `onBackground`; a `color` prop or a `style` color wins). Under a `Content` that sets `icon` it is also `aria-hidden`, because the host's label or `accessibilityLabel` names the action. Pass `aria-hidden={false}` to expose it.
 - `Text` takes `variant` (default `body`), `size` (default `medium`), `numberOfLines`, the color role and the layout style.
 
-A toggle host also resets `Selection` to its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`:
+A toggle host also resets `Selection` to its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`. An indeterminate `Checkbox` is not selected. An `Icon` with a `selectedName` and no `name` renders nothing until selected.
 
 ```tsx
 <IconButton toggle accessibilityLabel="Bookmark">
@@ -263,8 +264,8 @@ A host replaces `Content` rather than passing it on. A component whose own text 
 
 `Button` and `IconButton` resolve `size`, `shape`, `variant` and `disabled` as prop, then `Defaults`, then their built-in default. Their toggle state comes from `useToggleState`. Their rest shape is the size, shape and selection token passed through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and their interaction shapes come from `seamInteractions`. A button with no `Edges` and no `Selection` above it stands alone: it keeps its own corners and toggle state. An explicit `restShape` or `interactionShapes` on a `Button` is used as given and ignores `Edges`.
 
-For their content, both publish `Content` and reset `Selection` to their own state, and `FAB` and `ExtendedFAB` do the same. A toggle nested inside a toggle button would take that state with no change handler and could not change it. Pressables are not nested, so this is not guarded.
+For their content, both publish `Content` and reset `Selection` to their own state, as every toggle host does. A toggle nested inside a toggle host would take that state with no change handler and could not change it. Pressables are not nested, so this is not guarded.
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 201bc41eaeca -->
+<!-- docs-sync: 2e08e2d07b04 -->

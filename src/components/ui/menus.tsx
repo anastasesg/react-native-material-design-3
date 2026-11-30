@@ -28,11 +28,17 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
 import { applySeam, type Edges } from '@/utilities/edges';
-import { type SelectionGroup, type SelectionGroupInput, useSelectionGroup } from '@/utilities/selection';
+import {
+  SelectionAmbient,
+  type SelectionGroup,
+  type SelectionGroupInput,
+  useSelectionGroup,
+} from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -158,10 +164,6 @@ type MenuItemProps = Omit<PressableProps, 'disabled' | 'style'> & {
 };
 
 type MenuItemContentProps = ViewProps;
-
-type MenuItemLeadingIconProps = Omit<IconProps, 'size' | 'color'>;
-
-type MenuItemTrailingIconProps = Omit<IconProps, 'size' | 'color'>;
 
 type MenuItemCheckProps = Omit<IconProps, 'size' | 'color' | 'name'> & {
   /**
@@ -333,6 +335,26 @@ const STATE_LAYER_COLOR: Record<MenuTone, keyof Scheme> = {
   vibrantSelected: 'onTertiary',
 };
 
+/** md.comp.menus.*.menu-item.*.leading-icon.color and .trailing-icon.color, per tone. */
+const ICON_COLOR: Record<MenuTone, keyof Scheme> = {
+  baseline: 'onSurfaceVariant',
+  baselineSelected: 'onSecondaryContainer',
+  standard: 'onSurfaceVariant',
+  standardSelected: 'onTertiaryContainer',
+  vibrant: 'onTertiaryContainer',
+  vibrantSelected: 'onTertiary',
+};
+
+/** A disabled item's content is `onSurface` unless its color set or selection has its own. */
+const DISABLED_ICON_COLOR: Record<MenuTone, keyof Scheme> = {
+  baseline: 'onSurface',
+  baselineSelected: 'onSurface',
+  standard: 'onSurface',
+  standardSelected: 'onTertiaryContainer',
+  vibrant: 'onTertiaryContainer',
+  vibrantSelected: 'onTertiary',
+};
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -458,7 +480,7 @@ function placeMenu(
  *   </MenuTrigger>
  *   <MenuView>
  *     <MenuItem onPress={cut}>
- *       <MenuItemLeadingIcon name="content_cut" />
+ *       <Icon name="content_cut" />
  *       <MenuItemLabel>Cut</MenuItemLabel>
  *       <MenuItemTrailingText>Ctrl+X</MenuItemTrailingText>
  *     </MenuItem>
@@ -701,7 +723,10 @@ function MenuGroup({ style, onLayout: onLayoutProp, children, ...props }: MenuGr
 // MenuItem
 // ---------------------------------------------------------------------------
 
-/** One choice of the menu. Must be inside a `MenuView`. */
+/**
+ * One choice of the menu. Must be inside a `MenuView`. A bare `Icon` inside it takes the item's icon color
+ * and size, and reads the item's selected state for `selectedName`. Its text comes in the item's text parts.
+ */
 function MenuItem({
   value,
   selected: selectedProp,
@@ -761,6 +786,12 @@ function MenuItem({
 
   const ctx = useMemo<MenuItemContextValue>(() => ({ selected, disabled }), [selected, disabled]);
 
+  // What a bare `Icon` inside the item looks like. The item has several text styles, so it sets none.
+  const content: Content = {
+    icon: { color: (disabled ? DISABLED_ICON_COLOR : ICON_COLOR)[tone], size: ICON_SIZE[variant] },
+    dimmed: disabled,
+  };
+
   // As a button does: `checked` on native, and ARIA on web.
   const accessibilityState = useMemo(
     () => ({ disabled, ...(selectable && Platform.OS !== 'web' && { checked: selected }) }),
@@ -784,7 +815,11 @@ function MenuItem({
           <Surface shape={shape} focus={ITEM_FOCUS} style={[styles.item, containerStyle]}>
             {dimmedFill && <View pointerEvents="none" style={styles.dimmedFill} />}
             <StateLayer color={STATE_LAYER_COLOR[tone]} />
-            <MenuItemProvider value={ctx}>{children}</MenuItemProvider>
+            <SelectionAmbient reset value={{ selected: selectable ? selected : undefined }}>
+              <ContentAmbient reset value={content}>
+                <MenuItemProvider value={ctx}>{children}</MenuItemProvider>
+              </ContentAmbient>
+            </SelectionAmbient>
           </Surface>
         </Pressable>
       ) : null}
@@ -808,31 +843,10 @@ function MenuItemContent({ style, ...props }: MenuItemContentProps) {
   return <View style={[styles.itemColumn, style]} {...props} />;
 }
 
-type MenuItemGlyphProps = Omit<IconProps, 'size' | 'color'>;
-
-/** An item's icon, in the size of the variant. */
-function MenuItemGlyph({ style, ...props }: MenuItemGlyphProps) {
-  const { variant, tone, disabled } = useItemContentVariants();
-  styles.useVariants({ tone, disabled });
-
-  // The label names the item, so the glyph is hidden from screen readers.
-  return <Icon size={ICON_SIZE[variant]} aria-hidden style={[styles.supportContent, style]} {...props} />;
-}
-
-/** The icon before the label. */
-function MenuItemLeadingIcon(props: MenuItemLeadingIconProps) {
-  return <MenuItemGlyph {...props} />;
-}
-
-/** The icon at the item's end. */
-function MenuItemTrailingIcon(props: MenuItemTrailingIconProps) {
-  return <MenuItemGlyph {...props} />;
-}
-
 /** A checkmark shown only while the item is selected: the second signal M3 advises beside color and shape. */
 function MenuItemCheck({ name = 'check', ...props }: MenuItemCheckProps) {
   const { selected } = useMenuItem();
-  return selected ? <MenuItemGlyph name={name} {...props} /> : null;
+  return selected ? <Icon name={name} {...props} /> : null;
 }
 
 /** The item's text, `label-large`. */
@@ -1006,7 +1020,7 @@ const styles = StyleSheet.create((theme, rt) => ({
     },
     compoundVariants: [{ disabled: true, tone: 'baselineSelected', styles: { color: theme.scheme.onSurface } }],
   },
-  // Icons, trailing text and supporting text.
+  // Trailing text and supporting text.
   supportContent: {
     variants: {
       tone: {
@@ -1066,9 +1080,6 @@ MenuView.displayName = 'MenuView';
 MenuGroup.displayName = 'MenuGroup';
 MenuItem.displayName = 'MenuItem';
 MenuItemContent.displayName = 'MenuItemContent';
-MenuItemGlyph.displayName = 'MenuItemGlyph';
-MenuItemLeadingIcon.displayName = 'MenuItemLeadingIcon';
-MenuItemTrailingIcon.displayName = 'MenuItemTrailingIcon';
 MenuItemCheck.displayName = 'MenuItemCheck';
 MenuItemLabel.displayName = 'MenuItemLabel';
 MenuItemSupportingText.displayName = 'MenuItemSupportingText';
@@ -1083,10 +1094,8 @@ export type {
   MenuItemCheckProps,
   MenuItemContentProps,
   MenuItemLabelProps,
-  MenuItemLeadingIconProps,
   MenuItemProps,
   MenuItemSupportingTextProps,
-  MenuItemTrailingIconProps,
   MenuItemTrailingTextProps,
   MenuLayout,
   MenuProps,
@@ -1103,9 +1112,7 @@ export {
   MenuItemCheck,
   MenuItemContent,
   MenuItemLabel,
-  MenuItemLeadingIcon,
   MenuItemSupportingText,
-  MenuItemTrailingIcon,
   MenuItemTrailingText,
   MenuSectionLabel,
   MenuTrigger,

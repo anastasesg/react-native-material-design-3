@@ -10,7 +10,7 @@ import {
   DialogDivider,
   DialogHeader,
   DialogHeadline,
-  DialogIcon,
+  DialogMedia,
   DialogTrigger,
   DialogView,
 } from 'react-native-material-design/ui/dialog';
@@ -75,7 +75,11 @@ export default function DialogScreen() {
               </DialogView>
             ) : (
               <DialogView>
-                {v.icon !== '' && <DialogIcon name={v.icon} />}
+                {v.icon !== '' && (
+                  <DialogMedia>
+                    <Icon name={v.icon} />
+                  </DialogMedia>
+                )}
                 <DialogHeadline>{v.headline}</DialogHeadline>
                 <DialogContent>
                   <DialogDescription>{v.description}</DialogDescription>

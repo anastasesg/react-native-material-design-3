@@ -1,14 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { Icon, Icons, MaterialSymbol } from 'react-native-material-design/ui/icon';
-import {
-  Menu,
-  MenuItem,
-  MenuItemLabel,
-  MenuItemLeadingIcon,
-  MenuTrigger,
-  MenuView,
-} from 'react-native-material-design/ui/menus';
+import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design/ui/menus';
 import { Text } from 'react-native-material-design/ui/text';
 import {
   TextField,
@@ -79,7 +72,7 @@ export function IconPicker({ value, onChange, clearable = false, placeholder = '
           )}
           {filtered.map((name) => (
             <MenuItem key={name} selected={name === value} onPress={() => handleSelect(name)}>
-              <MenuItemLeadingIcon name={name} />
+              <Icon name={name} />
               <MenuItemLabel>{name.replace(/_/g, ' ')}</MenuItemLabel>
             </MenuItem>
           ))}

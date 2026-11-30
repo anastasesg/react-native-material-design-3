@@ -1,5 +1,6 @@
 import React from 'react';
-import { Switch, SwitchLabel, SwitchToggle } from 'react-native-material-design/ui/switch';
+import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
+import { Text } from 'react-native-material-design/ui/text';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -26,7 +27,7 @@ export default function SwitchScreen() {
       renderPreview={(v) => (
         <Switch defaultSelected={false} icon={v.icon} disabled={v.disabled}>
           <SwitchToggle />
-          <SwitchLabel>{v.label}</SwitchLabel>
+          <Text>{v.label}</Text>
         </Switch>
       )}
     />

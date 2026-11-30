@@ -19,9 +19,10 @@ import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, useInteraction } from '@/components/custom/pressable';
-import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { SelectionAmbient } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -52,8 +53,6 @@ type CheckboxToggleProps = {
   /** Style applied to the checkbox square container. */
   containerStyle?: StyleProp<ViewStyle>;
 };
-
-type CheckboxLabelProps = Omit<TextProps, 'variant' | 'size'>;
 
 // =============================================================================
 // Context
@@ -91,6 +90,19 @@ const DASH_HEIGHT = 2;
 // Checkbox (parent — touch target + state management)
 // =============================================================================
 
+/**
+ * M3 checkbox: the touch target and the state. Place a `CheckboxToggle` in it, and a `Text` for a label,
+ * which takes the checkbox's text color and typography. Its content reads whether it is `'selected'`
+ * through `useSelection()`, which an `Icon` uses for `selectedName`; `'indeterminate'` is not selected.
+ *
+ * @example
+ * ```tsx
+ * <Checkbox defaultValue="selected">
+ *   <CheckboxToggle />
+ *   <Text>Remember me</Text>
+ * </Checkbox>
+ * ```
+ */
 function Checkbox({
   value: valueProp,
   defaultValue = 'unselected',
@@ -132,6 +144,9 @@ function Checkbox({
     [value, error, disabled, checkProgress],
   );
 
+  // What a bare `Text` inside the checkbox looks like.
+  const content: Content = { text: { color: 'onSurface', variant: 'body', size: 'large' }, dimmed: disabled };
+
   return (
     <Pressable
       style={[styles.root, style]}
@@ -144,7 +159,11 @@ function Checkbox({
       }}
       accessibilityLabel={accessibilityLabel}
     >
-      <CheckboxProvider value={ctx}>{children}</CheckboxProvider>
+      <SelectionAmbient reset value={{ selected: value === 'selected' }}>
+        <ContentAmbient reset value={content}>
+          <CheckboxProvider value={ctx}>{children}</CheckboxProvider>
+        </ContentAmbient>
+      </SelectionAmbient>
     </Pressable>
   );
 }
@@ -237,17 +256,6 @@ function CheckboxToggle({ style, containerStyle }: CheckboxToggleProps) {
       </View>
     </View>
   );
-}
-
-// =============================================================================
-// CheckboxLabel (adjacent text)
-// =============================================================================
-
-function CheckboxLabel({ style, ...props }: CheckboxLabelProps) {
-  const { disabled } = useCheckbox();
-  styles.useVariants({ disabled });
-
-  return <Text variant="body" size="large" style={[styles.label, style]} {...props} />;
 }
 
 // =============================================================================
@@ -391,18 +399,6 @@ const styles = StyleSheet.create((theme) => ({
       },
     },
   },
-  label: {
-    color: theme.scheme.onSurface,
-
-    variants: {
-      disabled: {
-        true: {
-          opacity: 0.38,
-        },
-        false: {},
-      },
-    },
-  },
 }));
 
 // =============================================================================
@@ -411,7 +407,6 @@ const styles = StyleSheet.create((theme) => ({
 
 Checkbox.displayName = 'Checkbox';
 CheckboxToggle.displayName = 'CheckboxToggle';
-CheckboxLabel.displayName = 'CheckboxLabel';
 
-export type { CheckboxLabelProps, CheckboxProps, CheckboxToggleProps, CheckboxValue };
-export { Checkbox, CheckboxLabel, CheckboxToggle };
+export type { CheckboxProps, CheckboxToggleProps, CheckboxValue };
+export { Checkbox, CheckboxToggle };

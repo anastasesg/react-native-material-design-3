@@ -9,7 +9,7 @@ import {
   SearchContent,
   SearchHeader,
   SearchInput,
-  SearchLeadingIcon,
+  SearchLeading,
   SearchView,
 } from 'react-native-material-design/ui/search';
 import { Text } from 'react-native-material-design/ui/text';
@@ -52,7 +52,11 @@ export default function SearchScreen() {
             disabled={v.disabled}
           >
             <SearchBar>
-              {v.leadingIcon && <SearchLeadingIcon name="search" />}
+              {v.leadingIcon && (
+                <SearchLeading>
+                  <Icon name="search" />
+                </SearchLeading>
+              )}
               <SearchInput placeholder="Search" value={query} />
               {v.trailingAction && (
                 <IconButton accessibilityLabel="Voice search">

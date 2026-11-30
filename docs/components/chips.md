@@ -15,26 +15,37 @@ M3 Spec: [Overview](https://m3.material.io/components/chips/overview) · [Specs]
 Chips use a **compound component** pattern. Content is children, never props:
 
 ```tsx
-import { Chip, ChipIcon, ChipLabel } from 'react-native-material-design/ui/chips';
+import { Chip } from 'react-native-material-design/ui/chips';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
 
 <Chip type="filter" defaultSelected>
-  <ChipIcon selectedName="check" />
-  <ChipLabel>Walking</ChipLabel>
+  <Icon selectedName="check" />
+  <Text>Walking</Text>
 </Chip>;
 ```
 
-State flows from `Chip` to its parts through React Context (`useChip()`). No part reads its siblings: the container carries 7dp of horizontal padding, and the label and the avatar carry their own margins, so a chip with a leading icon, an avatar or a trailing icon takes the spec's padding with no child scanning.
+`Chip` gives a bare `Icon` and `Text` inside it their color, size and typography through the [`Content`](../building-blocks/ambients.md#content) ambient, and its own parts read its state from context (`useChip()`). No part reads its siblings: the container carries 7dp of horizontal padding, and the label and the avatar carry their own margins, so a chip with a leading icon, an avatar or a trailing icon takes the spec's padding with no child scanning.
+
+A chip with a trailing icon puts it in `ChipTrailing`:
+
+```tsx
+<Chip type="input">
+  <Text>Ada</Text>
+  <ChipTrailing>
+    <Icon name="close" />
+  </ChipTrailing>
+</Chip>
+```
 
 ### Sub-components
 
 - `Chip` is the root. It owns selection and renders `Pressable` → `Surface` → `StateLayer`.
-- `ChipIcon` is the leading 18dp icon, with `selectedName` for the icon shown while selected.
 - `ChipAvatar` is a leading 24dp circular image, for input chips.
-- `ChipLabel` is the `label-large` text, one line, 8dp horizontal margin.
-- `ChipTrailingIcon` is the 18dp trailing icon. It is part of the chip's one press target, not an action of its own.
+- `ChipTrailing` is the trailing slot, whose `Icon` takes the trailing icon color. It is part of the chip's one press target, not an action of its own.
 - `ChipGroup` is a wrapping row of chips, 8dp apart, that can own the selection.
 
-The parts must be used inside a `Chip`. Using them outside throws `<Chip> sub-component used outside of <Chip>.`
+The leading icon is a bare `Icon` (18dp), and the label a bare `Text`: `label-large`, one line, 8dp horizontal margin. `ChipAvatar` and `ChipTrailing` must be used inside a `Chip`. Using them outside throws `<Chip> sub-component used outside of <Chip>.`
 
 ---
 
@@ -53,17 +64,17 @@ The parts must be used inside a `Chip`. Using them outside throws `<Chip> sub-co
 
 `type`, `elevation` and `disabled` fall back to a `Defaults` ambient before the built-in default. Every other `PressableProps` entry passes through to the root; `speed` is `"fast"` and `hitSlop` is `{ top: 8, bottom: 8 }` unless overridden. `selected`, `defaultSelected` and `onSelectedChange` on an assist or suggestion chip warn in dev and do nothing.
 
-### ChipIconProps
+### The icon and the label
 
-Extends `IconProps` with an optional `name` and a `selectedName`. The icon shown is `selectedName` while the chip is selected and one is given, otherwise `name`. With neither, it renders nothing. A filter chip's checkmark is `<ChipIcon selectedName="check" />`, and a filter chip with its own icon is `<ChipIcon name="stars" selectedName="check" />`.
+A chip takes an `Icon` as its leading icon and a `Text` as its label. `selectedName` is drawn while the chip is selected, and an `Icon` with only a `selectedName` renders nothing until then. A filter chip's checkmark is `<Icon selectedName="check" />`, and a filter chip with its own icon is `<Icon name="stars" selectedName="check" />`. A prop or a `style` on either wins over what the chip gives it. M3 keeps a chip label on one line and under 20 characters; `numberOfLines` on the `Text` changes the limit.
 
 ### ChipAvatarProps
 
-Extends `ImageProps`. The image sits in a 24dp circle (radius 12, static) with a −4dp start margin, which makes the spec's 4dp start padding, and the label's margin gives the 8dp after it. Use it instead of `ChipIcon`. It is hidden from the accessibility tree and dims to 0.38 when the chip is disabled.
+Extends `ImageProps`. The image sits in a 24dp circle (radius 12, static) with a −4dp start margin, which makes the spec's 4dp start padding, and the label's margin gives the 8dp after it. Use it instead of a leading `Icon`. It is hidden from the accessibility tree and dims to 0.38 when the chip is disabled.
 
-### ChipLabelProps
+### ChipTrailingProps
 
-Extends `TextProps` with `numberOfLines`, default `1`. M3 keeps a chip label on one line and under 20 characters.
+`children` only: a bare `Icon`.
 
 ### ChipGroupProps
 
@@ -108,11 +119,12 @@ Pressable                          ← gestures, interaction progress (speed "fa
   └─ Surface                       ← 8dp shape, elevation, focus ring
       ├─ StateLayer                ← press/hover/focus tint, disabled container fill
       └─ EdgesAmbient (reset)
-          └─ SelectionAmbient (reset)
-              └─ ChipProvider      ← type, elevation, selected, disabled
-                  ├─ ChipAvatar / ChipIcon
-                  ├─ ChipLabel
-                  └─ ChipTrailingIcon
+          └─ SelectionAmbient      ← the chip's selected state
+              └─ ContentAmbient    ← icon size and color, label style, dimmed
+                  └─ ChipProvider  ← type, elevation, selected, disabled
+                      ├─ ChipAvatar / Icon
+                      ├─ Text
+                      └─ ChipTrailing
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. All interaction animation runs on the UI thread through the building blocks, without a React re-render. A press on a filter or input chip re-renders it when its selection changes.
@@ -129,16 +141,16 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 
 ```tsx
 <ChipGroup type="filter" selectionMode="single" required value={view} onValueChange={setView}>
-  <Chip value="day"><ChipIcon selectedName="check" /><ChipLabel>Day</ChipLabel></Chip>
-  <Chip value="week"><ChipIcon selectedName="check" /><ChipLabel>Week</ChipLabel></Chip>
+  <Chip value="day"><Icon selectedName="check" /><Text>Day</Text></Chip>
+  <Chip value="week"><Icon selectedName="check" /><Text>Week</Text></Chip>
 </ChipGroup>
 ```
 
 `ChipGroup` follows the `RadioButtonGroup` pattern: `useSelectionGroup`, its own optional context that `Chip` reads, and `useSelectionItem` in the chip. It resets `Selection` for its content. A single-selection group is a `radiogroup` to a screen reader and its chips are radios. To scroll instead of wrap, put the group in a horizontal `ScrollView`.
 
-### Reset for children
+### Ambients for children
 
-`Chip` wraps its children in `<EdgesAmbient reset value={{}}>` and `<SelectionAmbient reset value={{}}>`. It does not reset `Defaults`.
+`Chip` resets `Edges` for its children and does not reset `Defaults`. It replaces `Selection` with its own resolved state (`{ selected }` on a filter or input chip, empty otherwise), which an `Icon` reads for `selectedName` and a custom child through `useSelection()`. It publishes `Content`, and `ChipTrailing` publishes it again with the trailing icon color.
 
 ---
 
@@ -155,8 +167,8 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 
 - An assist or suggestion chip is `accessibilityRole="button"`. A filter or input chip is a `checkbox`, or a `radio` inside a single-selection `ChipGroup`, with `accessibilityState.checked`.
 - `checked` is passed through `accessibilityState` only. React Native Web 0.21.4 reads `aria-checked` or `accessibilityChecked`, not `accessibilityState`, so a `checkbox` or `radio` chip gets no `aria-checked` on web. This follows from the library source and has not been checked in a browser.
-- The label text names the chip. A chip with no `ChipLabel` and no `accessibilityLabel` warns in dev. The dev composition checks also warn for an avatar together with a leading icon, an avatar on a chip that is not an input chip, a trailing icon on an assist or suggestion chip, and a chip in a selecting group with no `value`. They read a chip's direct children only, so parts wrapped in a component of the consumer's own are not seen, and a chip built that way needs an `accessibilityLabel` to silence the first.
-- Icons and the avatar are hidden from the accessibility tree.
+- The label text names the chip. A chip with no `Text` and no `accessibilityLabel` warns in dev. The dev composition checks also warn for an avatar together with a leading icon, an avatar on a chip that is not an input chip, a trailing icon on an assist or suggestion chip, and a chip in a selecting group with no `value`. They read a chip's direct children only, so parts wrapped in a component of the consumer's own are not seen, and a chip built that way needs an `accessibilityLabel` to silence the first.
+- An `Icon` in a chip and the avatar are hidden from the accessibility tree.
 - The 32dp container gets 8dp of vertical `hitSlop` to reach 48dp.
 - Web keyboard activation and the focus ring come from `Pressable` and `Surface`.
 
@@ -168,4 +180,4 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 - Input chip editing, reordering between fields and expansion are not provided. `draggable` passes through to `Pressable`.
 - The checkmark appears with no layout animation.
 
-<!-- docs-sync: 10be3690f529 -->
+<!-- docs-sync: 71ea67db016a -->

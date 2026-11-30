@@ -19,7 +19,7 @@ import {
   SearchContent,
   SearchHeader,
   SearchInput,
-  SearchLeadingIcon,
+  SearchLeading,
   SearchView,
 } from 'react-native-material-design/ui/search';
 import { Text } from 'react-native-material-design/ui/text';
@@ -109,7 +109,9 @@ export default function AppBarsScreen() {
                   <AppbarSearch>
                     <Search layout="docked" style={styles.searchBar}>
                       <SearchBar>
-                        <SearchLeadingIcon name="search" />
+                        <SearchLeading>
+                          <Icon name="search" />
+                        </SearchLeading>
                         <SearchInput placeholder="Search" />
                         <IconButton accessibilityLabel="Voice search">
                           <Icon name="mic" />

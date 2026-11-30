@@ -1,10 +1,6 @@
 import React from 'react';
-import {
-  RadioButton,
-  RadioButtonGroup,
-  RadioButtonLabel,
-  RadioButtonToggle,
-} from 'react-native-material-design/ui/radio-button';
+import { RadioButton, RadioButtonGroup, RadioButtonToggle } from 'react-native-material-design/ui/radio-button';
+import { Text } from 'react-native-material-design/ui/text';
 
 import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
@@ -20,7 +16,7 @@ function renderOptions(count: number) {
   return Array.from({ length: count }, (_, i) => (
     <RadioButton key={i} value={`option-${i + 1}`}>
       <RadioButtonToggle />
-      <RadioButtonLabel>{`Option ${i + 1}`}</RadioButtonLabel>
+      <Text>{`Option ${i + 1}`}</Text>
     </RadioButton>
   ));
 }
@@ -37,7 +33,7 @@ export default function RadioButtonScreen() {
           // Outside a group each button owns its state: a press selects it and nothing deselects it.
           <RadioButton disabled={v.disabled}>
             <RadioButtonToggle />
-            <RadioButtonLabel>Standalone</RadioButtonLabel>
+            <Text>Standalone</Text>
           </RadioButton>
         ) : (
           <RadioButtonGroup defaultValue="option-1" disabled={v.disabled}>

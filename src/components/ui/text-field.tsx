@@ -27,10 +27,10 @@ import { StyleSheet, withUnistyles } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, type PressableProps, useInteraction } from '@/components/custom/pressable';
-import { Icon, type MaterialSymbol } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 
@@ -71,7 +71,7 @@ type TextFieldContainerProps = Omit<PressableProps, 'disabled' | 'style' | 'onPr
    * label of the outlined variant, which has to cover the outline.
    */
   style?: StyleProp<ViewStyle>;
-  /** `TextFieldLabel`, `TextFieldLeadingIcon`, `TextFieldPrefix`, `TextFieldInput`, `TextFieldSuffix` and icons. */
+  /** `TextFieldLeading`, `TextFieldPrefix`, `TextFieldInput`, `TextFieldSuffix`, `TextFieldTrailing` and `TextFieldLabel`. */
   children: React.ReactNode;
 };
 
@@ -82,14 +82,18 @@ type TextFieldLabelProps = {
   style?: StyleProp<TextStyle>;
 };
 
-type TextFieldLeadingIconProps = {
-  /** Icon name. */
-  name: MaterialSymbol;
+type TextFieldLeadingProps = {
+  /** Style applied to the slot's container, for margins and layout. */
+  style?: StyleProp<ViewStyle>;
+  /** A bare `Icon`. */
+  children: React.ReactNode;
 };
 
-type TextFieldTrailingIconProps = {
-  /** Icon name. For a pressable trailing icon, place an `IconButton` in the container instead. */
-  name: MaterialSymbol;
+type TextFieldTrailingProps = {
+  /** Style applied to the slot's container, for margins and layout. */
+  style?: StyleProp<ViewStyle>;
+  /** A bare `Icon`. For a pressable trailing icon, place an `IconButton` in the container instead. */
+  children: React.ReactNode;
 };
 
 type TextFieldAffixProps = {
@@ -129,7 +133,7 @@ type TextFieldContextValue = {
   progress: SharedValue<number>;
   /** 0 unfocused, 1 focused. Drives the indicator thickness and the focus colors. */
   focusProgress: SharedValue<number>;
-  /** How far the leading icon pushes the label and the text to the end, set by `TextFieldLeadingIcon`. */
+  /** How far the leading slot pushes the label and the text to the end, set by `TextFieldLeading`. */
   leadingInset: SharedValue<number>;
   /** The container's `backgroundColor`, or an empty string for the variant's own. Set by `TextFieldContainer`. */
   containerColor: SharedValue<string>;
@@ -165,7 +169,7 @@ const FILLED_TEXT_BOTTOM = 8;
 const OUTLINED_DISABLED_OUTLINE_OPACITY = 0.12;
 
 // The icon buttons a container places: small and standard, pulled to the end edge like the decorative trailing
-// icon. Only the end side, because an icon button is a trailing action; a leading one is a `TextFieldLeadingIcon`.
+// icon. Only the end side, because an icon button is a trailing action; a leading icon goes in `TextFieldLeading`.
 // Module-level so the provider's value keeps its identity. Scoped to the container row, so the
 // supporting text and anything the consumer puts around the field keep their own look.
 const CONTAINER_ICON_BUTTON_STYLE: ViewStyle = { marginEnd: -ICON_PULL };
@@ -204,6 +208,12 @@ function getIndicatorColors(scheme: Scheme, variant: TextFieldVariant, error: bo
   };
 }
 
+/** The trailing icon's color. Disabled wins over error. */
+function getTrailingIconColor(error: boolean, disabled: boolean): keyof Scheme {
+  if (disabled) return 'onSurface';
+  return error ? 'error' : 'onSurfaceVariant';
+}
+
 /** Focus wins over hover, and both fade in with their own progress. */
 function mixColors(colors: StateColors, hover: number, focus: number): string {
   'worklet';
@@ -224,7 +234,9 @@ function mixColors(colors: StateColors, hover: number, focus: number): string {
  * ```tsx
  * <TextField variant="outlined">
  *   <TextFieldContainer>
- *     <TextFieldLeadingIcon name="search" />
+ *     <TextFieldLeading>
+ *       <Icon name="search" />
+ *     </TextFieldLeading>
  *     <TextFieldInput value={query} onChangeText={setQuery} />
  *     <TextFieldLabel>Search</TextFieldLabel>
  *   </TextFieldContainer>
@@ -438,15 +450,24 @@ function TextFieldLabel({ children, style }: TextFieldLabelProps) {
 }
 
 // ---------------------------------------------------------------------------
-// Icons
+// Leading and trailing slots
 // ---------------------------------------------------------------------------
 
-/** A decorative leading icon. A pressable action belongs at the end of the row, as an `IconButton`. */
-function TextFieldLeadingIcon({ name }: TextFieldLeadingIconProps) {
+/**
+ * The decorative leading slot: an `Icon` in it takes the field's icon size and color, and is hidden from
+ * screen readers. A pressable action belongs at the end of the row, as an `IconButton`.
+ *
+ * @example
+ * ```tsx
+ * <TextFieldLeading>
+ *   <Icon name="search" />
+ * </TextFieldLeading>
+ * ```
+ */
+function TextFieldLeading({ style, children }: TextFieldLeadingProps) {
   const { disabled, leadingInset } = useTextField();
-  styles.useVariants({ disabled });
 
-  // The label and the text start after the icon, which only the icon knows is there.
+  // The label and the text start after the slot, which only the slot knows is there.
   React.useLayoutEffect(() => {
     leadingInset.value = LEADING_INSET;
     return () => {
@@ -454,20 +475,44 @@ function TextFieldLeadingIcon({ name }: TextFieldLeadingIconProps) {
     };
   }, [leadingInset]);
 
+  const content: Content = {
+    icon: { color: disabled ? 'onSurface' : 'onSurfaceVariant', size: ICON_SIZE },
+    dimmed: disabled,
+  };
+
   return (
-    <View style={styles.leadingIconWrapper} aria-hidden>
-      <Icon name={name} size={ICON_SIZE} style={styles.leadingIcon} />
+    <View style={[styles.leading, style]}>
+      <ContentAmbient reset value={content}>
+        {children}
+      </ContentAmbient>
     </View>
   );
 }
 
-/** A decorative trailing icon, drawn in the error color while the field is in error. */
-function TextFieldTrailingIcon({ name }: TextFieldTrailingIconProps) {
+/**
+ * The decorative trailing slot: an `Icon` in it takes the field's icon size and color, the error color while
+ * the field is in error, and is hidden from screen readers.
+ *
+ * @example
+ * ```tsx
+ * <TextFieldTrailing>
+ *   <Icon name="error" />
+ * </TextFieldTrailing>
+ * ```
+ */
+function TextFieldTrailing({ style, children }: TextFieldTrailingProps) {
   const { disabled, error } = useTextField();
-  styles.useVariants({ disabled, error });
+
+  const content: Content = {
+    icon: { color: getTrailingIconColor(error, disabled), size: ICON_SIZE },
+    dimmed: disabled,
+  };
+
   return (
-    <View style={styles.trailingIconWrapper} aria-hidden>
-      <Icon name={name} size={ICON_SIZE} style={styles.trailingIcon} />
+    <View style={[styles.trailing, style]}>
+      <ContentAmbient reset value={content}>
+        {children}
+      </ContentAmbient>
     </View>
   );
 }
@@ -711,43 +756,17 @@ const styles = StyleSheet.create((theme) => ({
     },
   },
 
-  // -- Icons --
-  leadingIconWrapper: {
+  // -- Leading and trailing slots --
+  leading: {
     alignSelf: 'center',
     marginStart: -ICON_PULL,
     marginEnd: ICON_TEXT_GAP,
   },
 
-  trailingIconWrapper: {
+  trailing: {
     alignSelf: 'center',
     marginStart: ICON_TEXT_GAP,
     marginEnd: -ICON_PULL,
-  },
-
-  leadingIcon: {
-    color: theme.scheme.onSurfaceVariant,
-
-    variants: {
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
-  },
-
-  trailingIcon: {
-    color: theme.scheme.onSurfaceVariant,
-
-    variants: {
-      error: {
-        true: { color: theme.scheme.error },
-        false: {},
-      },
-      disabled: {
-        true: { color: theme.scheme.onSurface, opacity: theme.state.disabledContent },
-        false: {},
-      },
-    },
   },
 
   // -- Supporting text --
@@ -776,8 +795,8 @@ const styles = StyleSheet.create((theme) => ({
 TextField.displayName = 'TextField';
 TextFieldContainer.displayName = 'TextFieldContainer';
 TextFieldLabel.displayName = 'TextFieldLabel';
-TextFieldLeadingIcon.displayName = 'TextFieldLeadingIcon';
-TextFieldTrailingIcon.displayName = 'TextFieldTrailingIcon';
+TextFieldLeading.displayName = 'TextFieldLeading';
+TextFieldTrailing.displayName = 'TextFieldTrailing';
 TextFieldPrefix.displayName = 'TextFieldPrefix';
 TextFieldSuffix.displayName = 'TextFieldSuffix';
 TextFieldInput.displayName = 'TextFieldInput';
@@ -788,10 +807,10 @@ export type {
   TextFieldContainerProps,
   TextFieldInputProps,
   TextFieldLabelProps,
-  TextFieldLeadingIconProps,
+  TextFieldLeadingProps,
   TextFieldProps,
   TextFieldSupportingTextProps,
-  TextFieldTrailingIconProps,
+  TextFieldTrailingProps,
   TextFieldVariant,
 };
 export {
@@ -799,10 +818,10 @@ export {
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-  TextFieldLeadingIcon,
+  TextFieldLeading,
   TextFieldPrefix,
   TextFieldSuffix,
   TextFieldSupportingText,
-  TextFieldTrailingIcon,
+  TextFieldTrailing,
   useTextField,
 };

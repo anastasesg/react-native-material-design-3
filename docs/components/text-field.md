@@ -12,7 +12,7 @@ M3 Spec: [Overview](https://m3.material.io/components/text-fields/overview) · [
 
 ## Composition Pattern
 
-`TextField` is a compound component. The label, the icons and the prefix and suffix are children, never props:
+`TextField` is a compound component. The label, the leading and trailing slots and the prefix and suffix are children, never props:
 
 ```tsx
 import { Icon } from 'react-native-material-design/ui/icon';
@@ -21,7 +21,7 @@ import {
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-  TextFieldLeadingIcon,
+  TextFieldLeading,
   TextFieldPrefix,
   TextFieldSuffix,
   TextFieldSupportingText,
@@ -30,7 +30,9 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 <TextField variant="outlined" error={invalid}>
   <TextFieldContainer>
-    <TextFieldLeadingIcon name="payments" />
+    <TextFieldLeading>
+      <Icon name="payments" />
+    </TextFieldLeading>
     <TextFieldPrefix>$</TextFieldPrefix>
     <TextFieldInput value={amount} onChangeText={setAmount} keyboardType="numeric" />
     <TextFieldSuffix>USD</TextFieldSuffix>
@@ -43,14 +45,14 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 </TextField>;
 ```
 
-Nothing scans `children`. Parts that others depend on tell the field themselves, through context: the input says whether it holds text, the leading icon says how far it pushes the text, and the container says which color is behind the label.
+Nothing scans `children`. Parts that others depend on tell the field themselves, through context: the input says whether it holds text, the leading slot says how far it pushes the text, and the container says which color is behind the label.
 
 ### Sub-components
 
 - `TextField` is the root. It owns the focus and value state and the label animation, and renders a column.
 - `TextFieldContainer` is the box: container color, active indicator or outline, hover layer, and the row that holds everything else. A press focuses the input.
 - `TextFieldLabel` is the label. Its text is its children. It is absolutely positioned, so it can sit anywhere in the container; put it last so it draws on top.
-- `TextFieldLeadingIcon` and `TextFieldTrailingIcon` are decorative icons, hidden from the accessibility tree. For a pressable action, place an `IconButton` at the end of the container. A leading action is not supported.
+- `TextFieldLeading` and `TextFieldTrailing` are the decorative slots at the start and the end. A bare `Icon` in one takes the field's icon size and color and is hidden from the accessibility tree. For a pressable action, place an `IconButton` at the end of the container, outside the slots. A leading action is not supported.
 - `TextFieldPrefix` and `TextFieldSuffix` are text before and after the input. They show while the field is focused or has text.
 - `TextFieldInput` is the `TextInput`.
 - `TextFieldSupportingText` sits under the container.
@@ -77,6 +79,10 @@ Nothing scans `children`. Parts that others depend on tell the field themselves,
 
 A non-empty `value` or `defaultValue` counts as text, so the label floats for it.
 
+### TextFieldLeadingProps and TextFieldTrailingProps
+
+`children` is a bare `Icon`, and `style` applies to the slot's view.
+
 ---
 
 ## Variants
@@ -100,7 +106,9 @@ The indicator and the outline animate a border width. That is a layout property,
 
 ## Ambients
 
-`TextFieldContainer` sets `Defaults` for `iconButton` to small and standard (and disabled when the field is), with a margin that pulls the button to the end edge like the decorative trailing icon. The `Defaults` sit on the row only, so the supporting text and anything around the field keep their own look. A prop on an icon button still wins.
+`TextFieldContainer` sets `Defaults` for `iconButton` to small and standard (and disabled when the field is), with a margin that pulls the button to the end edge like the trailing slot. The `Defaults` sit on the row only, so the supporting text and anything around the field keep their own look. A prop on an icon button still wins.
+
+`TextFieldLeading` and `TextFieldTrailing` publish [`Content`](../building-blocks/ambients.md#content) for their icon: 24dp in `onSurfaceVariant`, `error` for the trailing one while the field is in error, and dimmed `onSurface` while it is disabled.
 
 `TextField` reads and resets no `Edges` or `Selection`.
 
@@ -118,7 +126,7 @@ The indicator and the outline animate a border width. That is a layout property,
 ## Accessibility
 
 - The container is not an accessibility element itself (`accessible={false}`); the text input is.
-- The decorative icons are hidden from the accessibility tree, so a trailing `IconButton` needs its own `accessibilityLabel`.
+- An `Icon` in `TextFieldLeading` or `TextFieldTrailing` is hidden from the accessibility tree; anything else placed in a slot is not. A trailing `IconButton` needs its own `accessibilityLabel`.
 - The input takes its accessible name from the label: `TextFieldLabel` registers its text when its children are a string, and `TextFieldInput` uses it as `accessibilityLabel`. A non-string label does not register, so pass an `accessibilityLabel` to the input; one you pass always wins.
 
 ---
@@ -133,4 +141,4 @@ The indicator and the outline animate a border width. That is a layout property,
 - The label's resting position assumes a 56dp container, so a multiline field keeps its label at the 56dp middle.
 - Text areas and a character counter are not built.
 
-<!-- docs-sync: 6237f7746586 -->
+<!-- docs-sync: 589c67fa1fd3 -->

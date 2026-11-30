@@ -20,7 +20,7 @@ import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, useInteraction } from '@/components/custom/pressable';
-import { Text, type TextProps } from '@/components/ui/text';
+import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import {
   SelectionAmbient,
@@ -71,8 +71,6 @@ type RadioButtonToggleProps = {
   /** Style applied to the outer ring container. */
   containerStyle?: StyleProp<ViewStyle>;
 };
-
-type RadioButtonLabelProps = Omit<TextProps, 'variant' | 'size'>;
 
 // =============================================================================
 // Context (for RadioButtonGroup → RadioButton communication)
@@ -149,6 +147,19 @@ const [RadioButtonProvider, useRadioButton] = createComponentContext<RadioButton
 // RadioButton (parent — touch target + state management)
 // =============================================================================
 
+/**
+ * M3 radio button: the touch target and the state. Place a `RadioButtonToggle` in it, and a `Text` for a
+ * label, which takes the radio button's text color and typography. Its content reads whether it is selected
+ * through `useSelection()`, which an `Icon` uses for `selectedName`.
+ *
+ * @example
+ * ```tsx
+ * <RadioButton value="weekly">
+ *   <RadioButtonToggle />
+ *   <Text>Weekly</Text>
+ * </RadioButton>
+ * ```
+ */
 function RadioButton({
   value: itemValue,
   selected: selectedProp,
@@ -209,6 +220,9 @@ function RadioButton({
     [selected, disabled, selectProgress],
   );
 
+  // What a bare `Text` inside the radio button looks like.
+  const content: Content = { text: { color: 'onSurface', variant: 'body', size: 'large' }, dimmed: disabled };
+
   return (
     <Pressable
       style={[styles.root, style]}
@@ -221,9 +235,11 @@ function RadioButton({
       }}
       accessibilityLabel={accessibilityLabel}
     >
-      {/* This button's selection is not its content's. */}
-      <SelectionAmbient reset value={{}}>
-        <RadioButtonProvider value={ctx}>{children}</RadioButtonProvider>
+      {/* The content reads this button's own selection, never the one a group gave the button. */}
+      <SelectionAmbient reset value={{ selected }}>
+        <ContentAmbient reset value={content}>
+          <RadioButtonProvider value={ctx}>{children}</RadioButtonProvider>
+        </ContentAmbient>
       </SelectionAmbient>
     </Pressable>
   );
@@ -293,17 +309,6 @@ function RadioButtonToggle({ style, containerStyle }: RadioButtonToggleProps) {
 }
 
 // =============================================================================
-// RadioButtonLabel (adjacent text)
-// =============================================================================
-
-function RadioButtonLabel({ style, ...props }: RadioButtonLabelProps) {
-  const { disabled } = useRadioButton();
-  styles.useVariants({ disabled });
-
-  return <Text variant="body" size="large" style={[styles.label, style]} {...props} />;
-}
-
-// =============================================================================
 // Styles
 // =============================================================================
 
@@ -369,18 +374,6 @@ const styles = StyleSheet.create((theme) => ({
       },
     },
   },
-  label: {
-    color: theme.scheme.onSurface,
-
-    variants: {
-      disabled: {
-        true: {
-          opacity: 0.38,
-        },
-        false: {},
-      },
-    },
-  },
 }));
 
 // =============================================================================
@@ -390,7 +383,6 @@ const styles = StyleSheet.create((theme) => ({
 RadioButton.displayName = 'RadioButton';
 RadioButtonGroup.displayName = 'RadioButtonGroup';
 RadioButtonToggle.displayName = 'RadioButtonToggle';
-RadioButtonLabel.displayName = 'RadioButtonLabel';
 
-export type { RadioButtonGroupProps, RadioButtonLabelProps, RadioButtonProps, RadioButtonToggleProps };
-export { RadioButton, RadioButtonGroup, RadioButtonLabel, RadioButtonToggle };
+export type { RadioButtonGroupProps, RadioButtonProps, RadioButtonToggleProps };
+export { RadioButton, RadioButtonGroup, RadioButtonToggle };
