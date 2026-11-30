@@ -3,7 +3,6 @@
 A cross-platform **Material Design 3** component library for React Native.
 
 [![Alpha](https://img.shields.io/badge/status-alpha-orange.svg)]()
-[![npm version](https://img.shields.io/npm/v/react-native-material-design.svg)](https://www.npmjs.com/package/react-native-material-design)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/platform-ios%20%7C%20android%20%7C%20web-lightgrey.svg)](https://reactnative.dev/)
 
@@ -24,44 +23,48 @@ Components are assembled from sub-components rather than configured through prop
 
 There's no `icon` prop, no `label` prop, no `trailing` slot. You compose what you need, in the order you want. The parent coordinates styles across its children automatically.
 
-Button, Icon Button, Split Button, FAB and Extended FAB follow this pattern today. The other components are being rewritten to it, and some still take content through props.
+Components marked Rewrite pending in [Components and roadmap](#components-and-roadmap) are on an older API, and some of them still take content through props.
 
 ### Built against the spec
 
-Every component is implemented against the actual [Material Design 3 specifications](https://m3.material.io/components) — dimensions, color roles, state layers, motion, and accessibility.
+The target is the [Material Design 3 specification](https://m3.material.io/components), using the Expressive values where they differ from the baseline ones. [Components and roadmap](#components-and-roadmap) shows whether each component has been audited against it.
 
-### Animations that feel native
+### Motion
 
-All animations run on the UI thread via `react-native-reanimated`. State layers, ripple-like interactions, layout transitions, and gesture-driven components all target 60fps without touching the JS thread.
+Animations use `react-native-reanimated`, and gestures use `react-native-gesture-handler`. The theme provides the springs, easing curves and durations.
 
 ### Theming from a single color
 
-One source color generates an entire Material Design 3 color scheme — 49 semantic color roles, light and dark variants, tonal palettes — using Google's own [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities). The theme system is built on `react-native-unistyles` for C++-level style binding performance.
+One source color generates an entire Material Design 3 color scheme — 49 semantic color roles, light and dark variants, tonal palettes — using Google's own [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities). The theme system is built on `react-native-unistyles`.
 
 ## Features
 
-- **38 M3 components** — actions, navigation, selection, containment, communication, text input
+- **M3 components** — actions, communication, containment, navigation, selection, text input; see [Components and roadmap](#components-and-roadmap)
 - **Dynamic color** — generate complete themes from a single hex color
 - **Adaptive themes** — automatic light/dark mode following system settings
 - **3900+ icons** — Material Symbols in Outlined, Rounded, and Sharp styles
 - **Cross-platform** — iOS, Android, and Web
-- **TypeScript** — full type definitions for all components and theme tokens
-- **Tree-shakeable** — import only what you use
+- **TypeScript** — written in TypeScript and ships type definitions
+- **Per-component imports** — each component has its own entry point
 
 ## Quick Start
 
 ### Install
 
+> This library isn't published to npm yet. The `react-native-material-design` package on npm is a different library, so don't install it by name.
+
+Install the peer dependencies:
+
 #### Expo
 
 ```bash
-npx expo install react-native-material-design react-native-unistyles@^3.8.0 react-native-reanimated react-native-worklets react-native-gesture-handler react-native-svg react-native-nitro-modules@^0.37.1
+npx expo install react-native-unistyles@^3.8.0 react-native-reanimated react-native-worklets react-native-gesture-handler react-native-svg react-native-nitro-modules@^0.37.1
 ```
 
 #### React Native (bare)
 
 ```bash
-bun add react-native-material-design react-native-unistyles@^3.8.0 react-native-reanimated react-native-worklets react-native-gesture-handler react-native-svg react-native-nitro-modules@^0.37.1
+bun add react-native-unistyles@^3.8.0 react-native-reanimated react-native-worklets react-native-gesture-handler react-native-svg react-native-nitro-modules@^0.37.1
 cd ios && pod install
 ```
 
@@ -92,7 +95,7 @@ The path must be `react-native-material-design/lib`, not the bare package name: 
 
 ### Initialize
 
-Import the init module once at the root of your app. This configures the default theme and loads the icon fonts.
+Import the init module once at the root of your app. This configures the default theme. It also loads the icon fonts and Roboto when `expo-font` is installed; without `expo-font`, they aren't loaded automatically.
 
 ```tsx
 // App.tsx or _layout.tsx
@@ -101,24 +104,29 @@ import 'react-native-material-design/init';
 
 ### Use a component
 
+Gesture Handler needs `GestureHandlerRootView` at the root of your app.
+
 ```tsx
 import { View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Button } from 'react-native-material-design/ui/button';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 
 export default function App() {
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text variant="headline" size="large">
-        Hello, Material Design 3
-      </Text>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <Text variant="headline" size="large">
+          Hello, Material Design 3
+        </Text>
 
-      <Button variant="filled" size="medium">
-        <Icon name="stars" />
-        <Text>Get Started</Text>
-      </Button>
-    </View>
+        <Button variant="filled" size="medium">
+          <Icon name="stars" />
+          <Text>Get Started</Text>
+        </Button>
+      </View>
+    </GestureHandlerRootView>
   );
 }
 ```
@@ -255,6 +263,7 @@ Icon, Shape, Text. These have no component spec, so they carry no status.
 | React Native                 | >= 0.85   |
 | react-native-unistyles       | ^3.8.0    |
 | react-native-reanimated      | >= 4.7    |
+| react-native-worklets        | >= 0.13.0 |
 | react-native-gesture-handler | >= 3      |
 | react-native-svg             | >= 13     |
 | react-native-nitro-modules   | >= 0.37.1 |
@@ -283,19 +292,19 @@ To run the example app:
 bun run example:ios    # or example:android, example:web
 ```
 
-The library builds via `react-native-builder-bob`. Run `bun run watch` during development for automatic rebuilds. Components follow the standard described in [docs/architecture.md](docs/architecture.md); `button.tsx` is the reference implementation.
+The library builds via `react-native-builder-bob`. Run `bun run watch` during development for automatic rebuilds. New and rewritten components follow the standard described in [docs/architecture.md](docs/architecture.md); `button.tsx` is the reference implementation.
 
 ### What we need help with
 
 - **Bug reports** — if something doesn't match the M3 spec or doesn't work on a platform, open an issue
-- **Component rewrites** — only five components follow the compound standard so far; the rest are listed in `scripts/legacy-components.txt` and need rewriting
-- **Accessibility** — screen reader support, focus management, and keyboard navigation need attention
+- **Component rewrites** — components marked Rewrite pending in [Components and roadmap](#components-and-roadmap) need rewriting; `scripts/legacy-components.txt` lists the files still on the older standard
+- **Accessibility** — keyboard navigation and focus management are limited, and screen reader behavior needs testing on devices
 - **Testing** — there is no test suite yet
-- **Documentation** — component-level docs, usage guides, and a docs site
+- **Documentation** — pages for the components that don't have one in `docs/components/`, usage guides, and a docs site
 
 ### Before you submit a PR
 
-- Run `bun run verify` (lint with fixes, typecheck, component and demo conformance checks, build, example typecheck). Any failing step blocks the PR
+- Run `bun run verify` (lint with fixes, typecheck, component, demo and docs checks, build, example typecheck). Any failing step blocks the PR
 - Keep changes focused — one component or concern per PR
 - If you're making a large change, open an issue first to discuss the approach
 

@@ -45,14 +45,14 @@ Agents: `component-reviewer` (after writing a component), `demo-reviewer` (after
 
 ## Docs
 
-`bun run check:docs` (`scripts/check-docs.sh`) checks `README.md`, `docs/*.md`, `docs/building-blocks/` and `docs/components/` against the code: every file path a doc mentions exists, no doc mentions a removed thing, `pkg@range` strings match the `package.json` peer ranges, and each mapped doc's `<!-- docs-sync: <hash> -->` marker matches a hash of its source files. `scripts/docs-map.tsv` maps each doc to its sources, and a new doc under `docs/components/` or `docs/building-blocks/` needs a row there. `scripts/docs-ignore-paths.txt` lists intentional references to files that no longer exist.
+`bun run check:docs` (`scripts/check-docs.sh`) checks `README.md`, `docs/*.md`, `docs/building-blocks/` and `docs/components/` against the code: every file path a doc mentions exists, no doc mentions a removed thing, `pkg@range` strings match the `package.json` peer ranges, and each mapped doc's `<!-- docs-sync: <hash> -->` marker matches a hash of its source files. It also fails when the README roadmap differs from what `scripts/readme-roadmap.sh` generates or the component map is invalid; run that script to regenerate the roadmap. `scripts/docs-map.tsv` maps each doc to its sources, and a new doc under `docs/components/` or `docs/building-blocks/` needs a row there. `scripts/docs-ignore-paths.txt` lists intentional references to files that no longer exist.
 
 When a doc is out of sync, read its sources, correct the doc, then run `bash scripts/check-docs.sh --stamp <doc>`. Stamping asserts you verified the doc, so never stamp one you did not read against the source.
 
-A `Stop` hook (`scripts/docs-stop-hook.sh`, registered in `.claude/settings.json`) runs the checker at the end of a turn when `src/`, `docs/`, `README.md` or `package.json` have uncommitted changes, and sends Claude back to fix any drift once. `docs/spec/` and files matching `docs/*_PLAN.md` are not checked.
+A `Stop` hook (`scripts/docs-stop-hook.sh`, registered in `.claude/settings.json`) runs the checker at the end of a turn when `src/`, `docs/`, `README.md`, `package.json`, the Claude setup (`CLAUDE.md`, `.claude/`), the checker's own files or the roadmap's inputs (component map, legacy list, roadmap script) have uncommitted changes, and sends Claude back to fix any drift once. `docs/spec/` and files matching `docs/*_PLAN.md` are not checked.
 
 ## Theming and exports
 
-`generateTheme(dark, sourceColor)` builds a full theme from one source color using `@material/material-color-utilities`. Importing `react-native-material-design/init` configures unistyles with the default themes and loads the Material Symbols fonts.
+`generateTheme({ dark, sourceColor })` builds a full theme from one source color using `@material/material-color-utilities`. Importing `react-native-material-design/init` configures unistyles with the default themes and loads the Material Symbols fonts.
 
 `package.json` `exports` defines the public entries; each public composition primitive has its own `./utilities/*` entry. Peer dependency ranges are in `package.json`; do not copy them here.
