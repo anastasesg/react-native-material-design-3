@@ -89,7 +89,7 @@ An item holds a bare `Icon` and `Text`. `FABMenuItem` publishes the [`Content`](
 
 ### FABMenuCloseProps
 
-`FABProps` without `size` and the toggle props. `colorStyle` defaults to the menu's solid color. `accessibilityLabel` defaults to `'Toggle menu'`, and the children to a 20dp `close` icon; pass `<Icon name="…" size={20} />` to change it. `onPress` runs, then the menu closes.
+`FABProps` without `size` and the toggle props. `colorStyle` defaults to the menu's solid color. `accessibilityLabel` defaults to `'Toggle menu'`, and the children to a `close` icon; pass `<Icon name="…" />` to change it. The button draws its `Icon` at 20dp, and a `size` on the `Icon` wins. `onPress` runs, then the menu closes.
 
 ---
 
@@ -117,7 +117,7 @@ A position set on the `FAB` itself leaves the view empty, and the menu then open
 | `secondary` | `secondaryContainer`  | `secondary`  | `secondaryContainer` / `onSecondaryContainer` |
 | `tertiary`  | `tertiaryContainer`   | `tertiary`   | `tertiaryContainer` / `onTertiaryContainer` |
 
-The trigger and the close button get theirs through [`Defaults`](../building-blocks/ambients.md): `FABMenuTrigger` sets `fab.colorStyle`, and `FABMenuClose` sets `fab.colorStyle` and `fab.disabled` (`false`, so a subtree default cannot disable the way out) for its own `FAB`, which is always `'regular'`. A prop wins:
+The trigger and the close button get theirs through [`Defaults`](../building-blocks/ambients.md): `FABMenuTrigger` sets `fab.colorStyle`, and `FABMenuClose` sets `fab.colorStyle`, `fab.iconSize` (20) and `fab.disabled` (`false`, so a subtree default cannot disable the way out) for its own `FAB`, which is always `'regular'`. A prop wins:
 
 ```tsx
 <FABMenuTrigger asChild>
@@ -201,4 +201,4 @@ export {
 };
 ```
 
-<!-- docs-sync: a46eb7e8efa9 -->
+<!-- docs-sync: b559fbc2ba7f -->

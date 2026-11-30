@@ -135,8 +135,8 @@ type FABMenuCloseProps = Omit<
   accessibilityLabel?: string;
 
   /**
-   * The button's content. Pass an `Icon` with `size={20}` to change the icon.
-   * @default a 20dp `close` icon
+   * The button's content. Pass an `Icon` to change the icon: the button draws it at 20dp.
+   * @default a `close` icon
    */
   children?: React.ReactNode;
 };
@@ -476,7 +476,7 @@ function FABMenuClose({ accessibilityLabel = 'Toggle menu', onPress, children, .
   const { progress } = useOverlay();
   const defaults = useMemo<Partial<ComponentDefaults>>(
     // Never disabled by a subtree default: it is the visible way out of the menu.
-    () => ({ fab: { colorStyle: color, disabled: false } }),
+    () => ({ fab: { colorStyle: color, disabled: false, iconSize: CLOSE_ICON_SIZE } }),
     [color],
   );
 
@@ -503,7 +503,7 @@ function FABMenuClose({ accessibilityLabel = 'Toggle menu', onPress, children, .
           accessibilityLabel={accessibilityLabel}
           onPress={handlePress}
         >
-          {children ?? <Icon name="close" size={CLOSE_ICON_SIZE} />}
+          {children ?? <Icon name="close" />}
         </FAB>
       </Defaults>
     </Animated.View>

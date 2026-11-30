@@ -153,6 +153,7 @@ type FABBaseProps = Omit<PressableProps, 'disabled' | 'style' | 'children' | 'ac
   disabled?: boolean;
   /**
    * FAB size. When omitted, a `Defaults` ambient above the FAB supplies it first.
+   * It sets the size of an `Icon` inside too, unless that ambient names an `iconSize`.
    * @default 'medium'
    */
   size?: FABSize;
@@ -421,7 +422,7 @@ const FAB = React.memo(function ({
   const content = {
     icon: {
       color: disabled ? ('onSurface' as const) : FAB_STATE_LAYER_COLOR[colorStyle],
-      size: FAB_ICON_SIZE[size],
+      size: firstDefined(defaults?.iconSize, FAB_ICON_SIZE[size]),
     },
     dimmed: disabled,
   };

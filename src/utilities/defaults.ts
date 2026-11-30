@@ -69,6 +69,11 @@ type ComponentDefaults = {
     size?: FABSize;
     colorStyle?: FABColorStyle;
     disabled?: boolean;
+    /**
+     * Size in dp of an `Icon` in the FAB, instead of the one that follows from the FAB's size. A `size` on the
+     * `Icon` wins over it. There is no prop for it on the FAB. A FAB menu's close button sets 20.
+     */
+    iconSize?: number;
   };
 };
 

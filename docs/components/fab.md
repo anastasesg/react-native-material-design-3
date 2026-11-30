@@ -21,7 +21,7 @@ import { Icon } from 'react-native-material-design/ui/icon';
 </FAB>;
 ```
 
-`FAB` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` takes the icon size for the FAB's `size`, the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the FAB, and a `style` applies last. The FAB publishes no `text` entry. It has no sub-components, context or hook of its own.
+`FAB` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` takes the icon size for the FAB's `size` (or `fab.iconSize` from [`Defaults`](../building-blocks/ambients.md#defaults)), the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the FAB, and a `style` applies last. The FAB publishes no `text` entry. It has no sub-components, context or hook of its own.
 
 The FAB resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the FAB is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the FAB's `size`, `colorStyle` or `disabled`.
 
@@ -51,7 +51,7 @@ The FAB resets the [`Selection`](../building-blocks/ambients.md) ambient for its
 | `containerStyle`             | `StyleProp<ViewStyle>`                  | —                    | Style for the inner Surface (the visible FAB)                                   |
 | `onPress`                    | `(e: TapEvent) => void`                 | —                    | Press callback                                                                  |
 
-`size`, `colorStyle` and `disabled` resolve as prop, then the [`Defaults`](../building-blocks/ambients.md) ambient (`fab`), then the default above. A [`FABMenu`](./fab-menu.md) uses it to set the trigger's `colorStyle`, and the close button's `colorStyle` and `disabled={false}`; the close button's size is fixed at `regular`. A `fab` entry of your own works the same way:
+`size`, `colorStyle` and `disabled` resolve as prop, then the [`Defaults`](../building-blocks/ambients.md) ambient (`fab`), then the default above. The `fab` entry also takes `iconSize`, the size in dp of an `Icon` inside, which has no prop on `FAB`: left out, the size follows from the FAB's `size`, and a `size` on the `Icon` wins over both. A [`FABMenu`](./fab-menu.md) uses the ambient to set the trigger's `colorStyle`, and the close button's `colorStyle`, `iconSize` and `disabled={false}`; the close button's size is fixed at `regular`. A `fab` entry of your own works the same way:
 
 ```tsx
 <Defaults value={{ fab: { size: 'large', colorStyle: 'tertiary' } }}>
@@ -286,7 +286,7 @@ The stylesheet uses three variant axes: `size`, `colorStyle`, and `disabled`. `F
 styles.useVariants({ size, colorStyle, disabled });
 ```
 
-The icon has no stylesheet here. The FAB passes a theme color role through `Content`, the state layer color of the `colorStyle` or `onSurface` when disabled, and `Icon` resolves it in its own stylesheet. The icon size comes from the `FAB_ICON_SIZE` table.
+The icon has no stylesheet here. The FAB passes a theme color role through `Content`, the state layer color of the `colorStyle` or `onSurface` when disabled, and `Icon` resolves it in its own stylesheet. The icon size comes from `fab.iconSize` in `Defaults`, or else from the `FAB_ICON_SIZE` table.
 
 ### Style Override Points
 
@@ -405,4 +405,4 @@ const elevation = useSharedValue(3);
 </FAB>;
 ```
 
-<!-- docs-sync: e124d7434896 -->
+<!-- docs-sync: 6653630095f1 -->
