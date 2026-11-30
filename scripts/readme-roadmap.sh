@@ -3,7 +3,8 @@
 # Usage: readme-roadmap.sh                        rewrites that text, and only that text
 #        readme-roadmap.sh --check                fails when that text is out of date
 #        readme-roadmap.sh --fingerprint <slug>   prints the value an audit records in the audit column of the map
-# Every mode but --fingerprint first verifies scripts/component-map.tsv (`component-info.sh --check` and the columns the roadmap reads),
+#        readme-roadmap.sh --ready                prints the source of each Ready component, one per line
+# The writing and --check modes first verify scripts/component-map.tsv (`component-info.sh --check` and the columns the roadmap reads),
 # and writes nothing when the map or a marker is wrong.
 # Status of a component, first match:
 #   no source, with a replacement      Not planned
@@ -14,7 +15,7 @@
 # Foundations are the files in src/components/ui/ without a map row.
 # The fingerprint covers what an audit reads, the `spec.sh extract` output and the current token rows, so it ignores the spec's
 # frontmatter, deprecated tokens and the sections the extract leaves out.
-# Full output is also written to logs/tooling/readme-roadmap.txt.
+# Output is also written to logs/tooling/readme-roadmap.txt, except with --ready.
 
 set -u -o pipefail
 
@@ -77,7 +78,7 @@ marker_problems() {
   [ "$s" -lt "$e" ] || echo "README.md has '$end' before '$start'"
 }
 
-# category, name, status, note
+# category, name, status, note, source
 statuses() {
   local slug source name category audit replacement status note current
   while IFS=$'\t' read -r slug source _ name category audit replacement; do
@@ -94,7 +95,7 @@ statuses() {
     fi
     note=""
     [ "$replacement" != "-" ] && note="No longer recommended by Material 3; use $replacement"
-    printf '%s\t%s\t%s\t%s\n' "$category" "$name" "$status" "$note"
+    printf '%s\t%s\t%s\t%s\t%s\n' "$category" "$name" "$status" "$note" "$source"
   done < <(rows)
 }
 
@@ -150,7 +151,7 @@ KEY
     echo
     {
       printf 'Component\tStatus\tNote\n'
-      awk -F'\t' -v c="$category" '$1 == c' <<<"$data" | LC_ALL=C sort -t$'\t' -k2,2 | cut -f2-
+      awk -F'\t' -v c="$category" '$1 == c' <<<"$data" | LC_ALL=C sort -t$'\t' -k2,2 | cut -f2-4
     } | table
   done < <(tr '|' '\n' <<<"$categories")
 
@@ -214,13 +215,19 @@ run() {
 }
 
 usage() {
-  echo "usage: readme-roadmap.sh [--check | --fingerprint <slug>]" >&2
+  echo "usage: readme-roadmap.sh [--check | --ready | --fingerprint <slug>]" >&2
   exit 2
 }
 
 case "${1:-}" in
   '') [ $# -eq 0 ] || usage; mode=write ;;
   --check) mode=check ;;
+  --ready)
+    [ $# -eq 1 ] || usage
+    data="$(statuses)" || exit 1
+    awk -F'\t' '$3 == "Ready" { print $5 }' <<<"$data"
+    exit
+    ;;
   --fingerprint)
     slug="${2:-}"
     [ -n "$slug" ] || usage

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code Stop hook: before Claude finishes a turn, make it update docs that the working tree has outdated.
+# Claude Code Stop hook: before Claude finishes a turn, make it fix what scripts/check-docs.sh reports.
 # Runs scripts/check-docs.sh only when src/, docs/, README.md, package.json, the Claude setup (CLAUDE.md, .claude/), the checker's own
 # files or the roadmap's inputs (component map, legacy list, roadmap script) have uncommitted changes.
 # On drift it blocks the stop once and tells Claude what to fix; the second stop (stop_hook_active) is always allowed.
@@ -23,10 +23,10 @@ if out="$(bash "$root/scripts/check-docs.sh" 2>&1)"; then
 fi
 
 reason="$(printf '%s\n\n%s\n' \
-  "The docs no longer match the code (docs-check failed). Fix every DRIFT below before finishing." \
+  "docs-check failed. Fix every DRIFT below before finishing." \
   "$out")"
 reason="$reason
-For each doc that is out of sync: read the source files named after 'out of sync with:', correct the doc, then run 'bash scripts/check-docs.sh --stamp <doc>'. Never stamp a doc you did not verify. If a missing-path hit is intentional, add it to scripts/docs-ignore-paths.txt. Full report: logs/tooling/docs-check.txt"
+For each doc that is out of sync: read the source files named after 'out of sync with:' and change only the text they made wrong, where it stands, without adding update or status notes. A doc that is still accurate needs only a new stamp. Stamp with 'bash scripts/check-docs.sh --stamp <doc>', and never stamp a doc you did not verify. For history wording or a commit hash in CLAUDE.md or .claude/, rewrite that line to describe what is. For a Ready component page, make it follow .claude/rules/library-docs.md. If a missing-path hit is intentional, add it to scripts/docs-ignore-paths.txt. Full report: logs/tooling/docs-check.txt"
 
 jq -n --arg reason "$reason" '{decision: "block", reason: $reason}'
 exit 0

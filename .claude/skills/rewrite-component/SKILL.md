@@ -100,4 +100,4 @@ A component is Ready only when all of these hold:
 - the review findings within the approved scope are fixed
 - every missing or broken behavior left unfixed is approved by the user and listed under Known limits on its page
 
-A dropped finding with no effect on a library user does not block it. A component that no longer meets them has `-` in its audit column. To mark it, write the fingerprint recorded in `audit-base.txt` into the audit column of the component's row in `scripts/component-map.tsv`, then run `bash scripts/readme-roadmap.sh`. Use the recorded value, so that a spec change since the audit leaves the component "Usable, not yet audited".
+A dropped finding with no effect on a library user does not block it. A component that stops meeting them has `-` in its audit column. To mark it, write the fingerprint recorded in `audit-base.txt` into the audit column of the component's row in `scripts/component-map.tsv`, then run `bash scripts/readme-roadmap.sh`. Use the recorded value, so that a spec change since the audit leaves the component "Usable, not yet audited".
