@@ -22,7 +22,7 @@ if [ -z "$row" ]; then
   rg -v '^(#|slug\t)' "$map" | cut -f1 | paste -sd' ' - >&2
   exit 2
 fi
-IFS=$'\t' read -r _ source example <<<"$row"
+IFS=$'\t' read -r _ source example _ <<<"$row"
 
 {
   echo "demo: $slug"

@@ -10,6 +10,7 @@
 #   sync     every doc in scripts/docs-map.tsv carries `<!-- docs-sync: <hash> -->` and the hash matches
 #            the current content of the source files mapped to it; a doc under docs/components/ or
 #            docs/building-blocks/ without a map entry is DRIFT too
+#   roadmap  the component roadmap in README.md matches what scripts/readme-roadmap.sh generates, and the component map is good
 #
 # After you have verified a doc against its sources (and fixed it), re-stamp it:
 #   bash scripts/check-docs.sh --stamp docs/components/button.md [more docs...]
@@ -97,7 +98,7 @@ note() { echo "DRIFT   $*"; drift=$((drift + 1)); }
 
   echo "== paths (files mentioned in docs must exist)"
   while IFS= read -r d; do
-    rg -o -n --no-heading -e '(src|example|scripts|docs)/[A-Za-z0-9_./@-]+\.(tsx?|mdx?|sh|mjs|json|tsv|txt)' "$root/$d" 2>/dev/null |
+    rg -o -n --no-heading -e '(src|example|scripts|docs)/[A-Za-z0-9_./@-]+\.(tsv|tsx?|mdx?|sh|mjs|json|txt)' "$root/$d" 2>/dev/null |
       while IFS=: read -r line path; do
         [ -e "$root/$path" ] && continue
         [ -f "$ignore" ] && rg -qxF -e "$path" "$ignore" && continue
@@ -147,6 +148,14 @@ note() { echo "DRIFT   $*"; drift=$((drift + 1)); }
       echo "ok      $d"
     fi
   done <"$map"
+
+  echo "== roadmap (README.md vs scripts/readme-roadmap.sh)"
+  if roadmap="$(bash "$root/scripts/readme-roadmap.sh" --check 2>&1)"; then
+    echo "ok      README.md roadmap"
+  else
+    printf '%s\n' "$roadmap" | sed 's/^/        /'
+    note "the README.md roadmap is out of date or cannot be generated (see logs/tooling/readme-roadmap.txt; fix any map or marker problem, then run 'bash scripts/readme-roadmap.sh')"
+  fi
 } >"$log" 2>&1
 
 # `note` inside piped loops counts in subshells, so the report is the source of truth.

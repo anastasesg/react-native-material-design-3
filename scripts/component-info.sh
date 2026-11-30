@@ -16,7 +16,7 @@ rows() { rg -v '^(#|slug\t)' "$map"; }
 
 if [ "${1:-}" = "--check" ]; then
   bad=0
-  while IFS=$'\t' read -r slug source example; do
+  while IFS=$'\t' read -r slug source example _; do
     [ -f "$root/docs/spec/components/$slug.md" ] || { echo "map: no spec file for slug '$slug'"; bad=$((bad + 1)); }
     [ -f "$root/docs/spec/components/$slug.tokens.json" ] || { echo "map: no tokens.json for slug '$slug'"; bad=$((bad + 1)); }
     if [ "$source" != "-" ]; then
@@ -52,7 +52,7 @@ if [ -z "$row" ]; then
   rows | cut -f1 | paste -sd' ' - >&2
   exit 2
 fi
-IFS=$'\t' read -r _ source example <<<"$row"
+IFS=$'\t' read -r _ source example _ <<<"$row"
 
 spec="docs/spec/components/$slug.md"
 log="$logs/component-info-$slug.txt"
