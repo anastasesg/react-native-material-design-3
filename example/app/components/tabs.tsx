@@ -1,15 +1,25 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
-import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { Tab, TabIcon, TabLabel, Tabs } from 'react-native-material-design/ui/tabs';
+import { Badge } from 'react-native-material-design/ui/badge';
+import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
+import { Tab, Tabs } from 'react-native-material-design/ui/tabs';
+import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ConfigPanel } from '../../components/demo/config-panel';
+import { DemoPage } from '../../components/demo/demo-page';
 import type { ConfigSchema } from '../../components/demo/types';
 import { useConfig } from '../../components/demo/use-config';
 
-const TAB_ICONS: MaterialSymbol[] = ['stars', 'favorite', 'settings', 'home', 'search', 'person'];
-const TAB_LABELS = ['Stars', 'Favorites', 'Settings', 'Home', 'Search', 'Profile'];
+const TABS: { icon: MaterialSymbol; label: string }[] = [
+  { icon: 'stars', label: 'Stars' },
+  { icon: 'favorite', label: 'Favorites' },
+  { icon: 'settings', label: 'Settings' },
+  { icon: 'home', label: 'Home' },
+  { icon: 'search', label: 'Search' },
+  { icon: 'person', label: 'Profile' },
+];
+
+/** M3 spec: fixed tabs hold at most four. */
+const MAX_FIXED_TABS = 4;
 
 const schema = {
   variant: {
@@ -21,55 +31,82 @@ const schema = {
   scrollable: { type: 'switch', label: 'Scrollable', default: false },
   tabCount: {
     type: 'number',
-    label: 'Tab count',
+    label: 'Tab count (fixed shows at most 4)',
     min: 2,
     max: 6,
     default: 3,
   },
-  icons: { type: 'switch', label: 'Show icons', default: false },
+  content: {
+    type: 'select',
+    label: 'Content',
+    options: ['label', 'icon-and-label', 'icon'],
+    default: 'label',
+  },
+  selectedIcon: {
+    type: 'symbol',
+    label: 'Selected icon (active tab)',
+    placeholder: 'Search selected icon...',
+    default: '',
+    optional: true,
+  },
+  badge: { type: 'switch', label: 'Badge on the second icon', default: false },
+  uncontrolled: { type: 'switch', label: 'Uncontrolled', default: false },
 } as const satisfies ConfigSchema;
 
 export default function TabsScreen() {
   const config = useConfig(schema);
-  const v = config.values;
   const [activeTab, setActiveTab] = React.useState('tab-0');
 
-  // Reset active tab when tab count decreases below the current selection
+  const { scrollable, tabCount } = config.values;
+  const count = scrollable ? tabCount : Math.min(tabCount, MAX_FIXED_TABS);
+
+  // Reset the active tab when the tab count drops below it
   React.useEffect(() => {
-    const idx = Number(activeTab.split('-')[1]);
-    if (idx >= v.tabCount) {
+    const index = Number(activeTab.split('-')[1]);
+    if (index >= count) {
       setActiveTab('tab-0');
     }
-  }, [v.tabCount, activeTab]);
+  }, [count, activeTab]);
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <Tabs
-        key={`${v.variant}-${v.scrollable}-${v.tabCount}-${v.icons}`}
-        variant={v.variant}
-        scrollable={v.scrollable}
-        value={activeTab}
-        onValueChange={setActiveTab}
-      >
-        {Array.from({ length: v.tabCount }, (_, i) => (
-          <Tab key={i} value={`tab-${i}`}>
-            {v.icons && <TabIcon name={TAB_ICONS[i]!} variant="outlined" />}
-            <TabLabel>{TAB_LABELS[i]!}</TabLabel>
-          </Tab>
-        ))}
-      </Tabs>
+    <DemoPage
+      schema={schema}
+      config={config}
+      renderPreview={(v) => {
+        const showIcon = v.content !== 'label';
+        const iconOnly = v.content === 'icon';
 
-      <ConfigPanel schema={schema} config={config} />
-    </ScrollView>
+        return (
+          <Tabs
+            // Remounts only to switch between controlled and uncontrolled.
+            key={v.uncontrolled ? 'uncontrolled' : 'controlled'}
+            variant={v.variant}
+            scrollable={v.scrollable}
+            value={v.uncontrolled ? undefined : activeTab}
+            defaultValue={v.uncontrolled ? 'tab-0' : undefined}
+            onValueChange={setActiveTab}
+            style={styles.tabs}
+          >
+            {TABS.slice(0, count).map((tab, index) => {
+              const icon = <Icon name={tab.icon} selectedName={v.selectedIcon || undefined} />;
+
+              return (
+                <Tab key={tab.label} value={`tab-${index}`} accessibilityLabel={iconOnly ? tab.label : undefined}>
+                  {showIcon && (v.badge && index === 1 ? <Badge>{icon}</Badge> : icon)}
+                  {!iconOnly && <Text>{tab.label}</Text>}
+                </Tab>
+              );
+            })}
+          </Tabs>
+        );
+      }}
+    />
   );
 }
 
-const styles = StyleSheet.create((theme, rt) => ({
-  root: {
-    flex: 1,
-    backgroundColor: theme.scheme.background,
-  },
-  content: {
-    paddingBottom: rt.insets.bottom + 24,
+const styles = StyleSheet.create(() => ({
+  // The preview centers its child, and tabs span the width they are given.
+  tabs: {
+    alignSelf: 'stretch',
   },
 }));

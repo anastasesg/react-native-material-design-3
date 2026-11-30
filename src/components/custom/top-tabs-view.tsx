@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { MaterialSymbol } from '@/components/ui/icon';
-import { Tab, TabIcon, TabLabel, Tabs as TabsComponent, type TabVariant } from '@/components/ui/tabs';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { Tab, Tabs as TabsComponent, type TabVariant } from '@/components/ui/tabs';
+import { Text } from '@/components/ui/text';
 
 // =============================================================================
 // Shared TopTabs view
@@ -44,17 +45,33 @@ type TopTabsViewProps = {
   variant?: TabVariant;
   /** Whether the tab bar is horizontally scrollable. */
   scrollable?: boolean;
+  /** Called on every press of a tab, the focused one included. */
   onSelect: (name: string) => void;
+  /** Called when a tab is long-pressed. */
+  onLongPress: (name: string) => void;
 };
 
-function TopTabsView({ items, value, content, variant = 'primary', scrollable = false, onSelect }: TopTabsViewProps) {
+function TopTabsView({
+  items,
+  value,
+  content,
+  variant = 'primary',
+  scrollable = false,
+  onSelect,
+  onLongPress,
+}: TopTabsViewProps) {
   return (
     <View style={styles.container}>
-      <TabsComponent variant={variant} scrollable={scrollable} value={value} onValueChange={onSelect}>
+      <TabsComponent variant={variant} scrollable={scrollable} value={value}>
         {items.map((item) => (
-          <Tab key={item.key} value={item.name}>
-            {item.icon && <TabIcon name={item.icon} />}
-            <TabLabel>{item.label}</TabLabel>
+          <Tab
+            key={item.key}
+            value={item.name}
+            onPress={() => onSelect(item.name)}
+            onLongPress={() => onLongPress(item.name)}
+          >
+            {item.icon && <Icon name={item.icon} />}
+            <Text>{item.label}</Text>
           </Tab>
         ))}
       </TabsComponent>

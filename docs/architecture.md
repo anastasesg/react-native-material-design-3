@@ -159,7 +159,7 @@ Absolute-positioned overlay that provides visual interaction feedback per M3's s
 1. Reads `InteractionProgress.effects` from the nearest Pressable via `useInteraction()`
 2. Multiplies each interaction's progress (0–1) by its M3 state opacity
 3. Takes the **max** of all active opacities as the layer opacity
-4. Tints with the specified theme color (`color`, default `'onSurface'`)
+4. Tints with the specified theme color (`color`, default `'onSurface'`), or with `pressedColor`, when given, while press is the strongest interaction
 
 #### M3 State Opacities
 
@@ -510,4 +510,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 | `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (seven explicit entries) |
 
-<!-- docs-sync: 4bed1fdfc344 -->
+<!-- docs-sync: c3c6661113d7 -->

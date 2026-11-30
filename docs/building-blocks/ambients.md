@@ -151,7 +151,7 @@ A component that reads `Selection` to toggle also resets it for its children, as
 </SelectionAmbient>
 ```
 
-A toggle host that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `Checkbox`, `RadioButton` and `Switch`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
+A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `Checkbox`, `RadioButton`, `Switch` and `Tab`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
 
 ### Selection groups
 
@@ -185,7 +185,7 @@ function Choice({ value, children }: { value: string; children: ReactNode }) {
 
 Here `useChoiceGroup` reads a context of the consumer's own, which holds what `useSelectionGroup` returned.
 
-[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, ignore the `Selection` ambient and only ever ask to be selected.
+[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, take nothing from a `Selection` ambient above them and only ever ask to be selected. A [`Tab`](../components/tabs.md) publishes its own state to its content.
 
 ---
 
@@ -221,6 +221,7 @@ A host publishes with `reset`, so the nearest host wins outright and nothing fro
 - `IconButton`, `FAB` and `MenuItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming.
 - A FAB menu item publishes `icon` and `text`, with the text allowed to wrap.
 - `Checkbox`, `RadioButton` and `Switch` publish `text` and `dimmed`, and `Switch` adds the label's start margin.
+- `Tab` publishes `icon` and `text`. It limits the text to one line, and adds the label's centering and shrink.
 - A slot publishes `icon` for the one place it marks: `ChipTrailing`, `TextFieldLeading`, `TextFieldTrailing` and `SearchLeading` with `dimmed` while disabled, and `DialogMedia`.
 
 In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, an enabled host's content color is its state layer color. The others take the content color tokens of their own spec. A disabled `Button`, `IconButton`, `Chip`, `Checkbox`, `RadioButton`, `Switch`, `SearchLeading` or text field slot publishes `onSurface` and `dimmed`. A disabled `MenuItem` publishes `onSurface` in a baseline menu and for an unselected standard item, and keeps its tone's color otherwise.
@@ -232,7 +233,7 @@ A prop wins over the ambient, the ambient wins over the component's default, and
 - `Icon` takes `size` (default 24) and its color role (default `onBackground`; a `color` prop or a `style` color wins). Under a `Content` that sets `icon` it is also `aria-hidden`, because the host's label or `accessibilityLabel` names the action. Pass `aria-hidden={false}` to expose it.
 - `Text` takes `variant` (default `body`), `size` (default `medium`), `numberOfLines`, the color role and the layout style.
 
-A toggle host also resets `Selection` to its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`. An indeterminate `Checkbox` is not selected. An `Icon` with a `selectedName` and no `name` renders nothing until selected.
+A host with a selected state also resets `Selection` to its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`. An indeterminate `Checkbox` is not selected. An `Icon` with a `selectedName` and no `name` renders nothing until selected.
 
 ```tsx
 <IconButton toggle accessibilityLabel="Bookmark">

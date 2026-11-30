@@ -42,9 +42,16 @@ function TopTabsContent({ state, descriptors, actions, emitter, variant, scrolla
       canPreventDefault: true,
     });
 
-    if (!event.defaultPrevented) {
+    // The focused tab emits too, so a listener can act on a repeat press.
+    if (name !== focusedRoute.name && !event.defaultPrevented) {
       actions.navigate(name);
     }
+  };
+
+  const handleLongPress = (name: string) => {
+    const target = state.routes.find((r) => r.name === name)?.key;
+
+    emitter.emit({ type: 'tabLongPress', target });
   };
 
   return (
@@ -55,6 +62,7 @@ function TopTabsContent({ state, descriptors, actions, emitter, variant, scrolla
       variant={variant}
       scrollable={scrollable}
       onSelect={handleSelect}
+      onLongPress={handleLongPress}
     />
   );
 }

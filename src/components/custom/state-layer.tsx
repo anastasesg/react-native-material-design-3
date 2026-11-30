@@ -12,6 +12,11 @@ type StateLayerProps = {
    * @default 'onSurface'
    */
   color?: keyof Scheme;
+  /**
+   * Theme color key for the tint while press is the strongest interaction, for a spec that presses in another
+   * color than it hovers and focuses in. When omitted, `color` applies to every interaction.
+   */
+  pressedColor?: keyof Scheme;
   /** When true, renders a semi-transparent disabled overlay above the state layer. */
   disabled?: boolean;
   /**
@@ -44,7 +49,7 @@ type StateLayerProps = {
  * </Pressable>
  * ```
  */
-function StateLayer({ color = 'onSurface', disabled = false, disabledOpacity, style }: StateLayerProps) {
+function StateLayer({ color = 'onSurface', pressedColor, disabled = false, disabledOpacity, style }: StateLayerProps) {
   const progress = useInteraction();
   const animatedTheme = useAnimatedTheme();
 
@@ -59,9 +64,11 @@ function StateLayer({ color = 'onSurface', disabled = false, disabledOpacity, st
     const press = e.press.value * t.state.pressed;
     const focus = e.focus.value * t.state.focus;
     const hover = e.hover.value * t.state.hover;
+    const opacity = Math.max(drag, press, focus, hover);
+    const pressLeads = press > 0 && press === opacity;
     return {
-      backgroundColor: t.scheme[color],
-      opacity: Math.max(drag, press, focus, hover),
+      backgroundColor: t.scheme[pressLeads && pressedColor ? pressedColor : color],
+      opacity,
     };
   });
 

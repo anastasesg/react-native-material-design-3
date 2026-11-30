@@ -36,7 +36,7 @@ sliders	slider	slider	Slider	Selection	-	-
 snackbar	snackbar	snackbar	Snackbar	Communication	-	-
 split-button	split-button	split-buttons	Split Button	Actions	-	-
 switch	switch	switch	Switch	Selection	-	-
-tabs	tabs	tabs	Tabs	Navigation	-	-
+tabs	tabs	tabs	Tabs	Navigation	4092e9152b95	-
 text-fields	text-field	text-field	Text Field	Text Input	-	-
 time-pickers	time-picker	time-picker	Time Picker	Selection	-	-
 toolbars	toolbars	toolbars	Toolbar	Navigation	-	-

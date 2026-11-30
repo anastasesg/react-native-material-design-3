@@ -19,6 +19,7 @@ The state layer is separate from the component's content and container color. Th
 ```tsx
 type StateLayerProps = {
   color?: keyof Scheme; // Default: 'onSurface'
+  pressedColor?: keyof Scheme; // Default: `color`
   disabled?: boolean; // Default: false
   disabledOpacity?: number; // Default: theme.state.disabledContainer (0.12)
   style?: React.ComponentProps<Animated.View>['style'];
@@ -28,6 +29,7 @@ type StateLayerProps = {
 | Prop              | Description                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------- |
 | `color`           | Theme color key for the tint. Should match content color (e.g., `'onPrimary'` for filled surfaces) |
+| `pressedColor`    | Theme color key for the tint while press is the strongest interaction. Falls back to `color`       |
 | `disabled`        | When true, renders an additional disabled container overlay                                        |
 | `disabledOpacity` | Override disabled overlay opacity. Button uses 0.10 instead of the default 0.12                    |
 | `style`           | Additional style merged onto the state layer view                                                  |
@@ -73,6 +75,12 @@ The `color` prop specifies which theme color to tint with. The M3 rule: use the 
 | `primary`            | `onPrimary`            | Content on primary surfaces is onPrimary |
 | `secondaryContainer` | `onSecondaryContainer` | Content on tonal surfaces                |
 | `surface`            | `onSurface`            | Default surface content                  |
+
+Some specs press in another color than they hover and focus in. `pressedColor` replaces the tint while the press term is the largest of the four, and `color` applies otherwise. An inactive primary [tab](../components/tabs.md) hovers and focuses in `onSurface` and presses in `primary`:
+
+```tsx
+<StateLayer color="onSurface" pressedColor="primary" />
+```
 
 ---
 
@@ -170,4 +178,4 @@ export type { StateLayerProps };
 export { StateLayer };
 ```
 
-<!-- docs-sync: 0b2df8b1b172 -->
+<!-- docs-sync: 9a8e2c3410d9 -->
