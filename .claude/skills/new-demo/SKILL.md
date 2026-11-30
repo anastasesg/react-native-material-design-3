@@ -1,6 +1,6 @@
 ---
 name: new-demo
-description: Build or update the example-app screen for a component, from its props and the reference screen buttons.tsx. Plans first, stops for approval, then writes the screen, registers it, verifies and runs the demo reviewer. Use when the user types /new-demo, or when /new-component or /rewrite-component reach their example-screen step.
+description: Build or update the example-app screen for a component, from its props and the reference screen buttons.tsx. Plans first, stops for approval, then writes the screen, registers it and verifies. Use when the user types /new-demo, or when /new-component or /rewrite-component reach their example-screen step.
 argument-hint: spec slug as in docs/spec/components (for example buttons, checkbox)
 disable-model-invocation: true
 ---
@@ -11,7 +11,7 @@ disable-model-invocation: true
 /new-demo <spec-slug>
 ```
 
-Creates the example screen for a component, or brings an existing screen in line with the component's current API. It does not change the component.
+Creates the example screen for a component, or brings an existing screen in line with the component's current API. It does not change the component, and it runs no agent. Inside `/new-component` or `/rewrite-component`, the workflow's plan holds this skill's plan, and the workflow runs `verify` and reports.
 
 ## 1. Gather (read-only)
 
@@ -37,9 +37,9 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 
 1. Write or update `example/app/components/<route>.tsx` following `buttons.tsx`: `schema ... as const satisfies ConfigSchema`, `useConfig`, `DemoPage` (or `ConfigPanel` for a floating element). No `any`, no `as`.
 2. Register it in `SCREENS` and `SECTIONS`.
-3. Run `bun run verify` and read the log on failure (`logs/tooling/`). A failing check stops the work and is reported as a blocker, whoever caused it.
-4. Run the `demo-reviewer` agent (`model: "sonnet"`, `component-name`, `output-file: logs/audits/<name>/demo-review.md`), read the file, and fix what belongs to this screen.
+3. Check the screen against the component's source: `select` options and `slider` stops list every value of the prop's union type and no others, and a person can reach the disabled state, the selected or toggled state, and every state specific to the component.
+4. Run `bun run verify` and read the log on failure (`logs/tooling/`). A failing check stops the work and is reported as a blocker, whoever caused it.
 
 ## 4. Report
 
-State what was verified (which checks passed) and what was not. The screen has not been run on a device: name what to check by hand, which is the schema controls moving the preview, the toggle and disabled states, and icon-only labels. Do not call it green unless format, types, build, the component checker and the demo checker all passed.
+State what was verified (which checks passed) and what was not. The screen has not been run on a device: name what to check by hand, which is the schema controls moving the preview, the toggle and disabled states, and icon-only labels. Do not call it green unless every `verify` step passed.

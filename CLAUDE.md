@@ -36,12 +36,13 @@ Path-scoped rules in `.claude/rules/` load when you read or edit a matching file
 
 Skills (`.claude/skills/`):
 
-- `/new-component`, `/rewrite-component`: plan first, stop for approval, then implement, run `verify`, update `docs/components/<name>.md`, and hand the example screen to `/new-demo`
-- `/new-demo`: scaffold or update an example screen and register it
-- `/m3-audit <component>`: six-axis audit into `logs/audits/<component>/`
+- `/rewrite-component <slug>`: audit any implemented component, plan the fixes and stop for approval, then fix, `verify` and review. Stopping at the plan gives the audit alone
+- `/new-component <slug>`: plan and stop for approval, then build the component with its page and example screen, `verify`, audit and fix
+- `/new-demo <slug>`: plan and stop for approval, then write or update an example screen and register it
+- `/m3-audit <component>`: six-axis audit into `logs/audits/<component>/`, run by the six `m3-audit-*` agents
 - `unistyles`: deep lookup into the official unistyles docs, for what the rule does not answer
 
-Agents: `component-reviewer` (after writing a component), `demo-reviewer` (after writing a screen), and the six `m3-audit-*` agents that `/m3-audit` runs.
+Agents: the component workflows run `component-auditor` and `component-reviewer`, on Sonnet, each at most once per workflow. A repeat run or a stronger model happens only when the user asks.
 
 ## Docs
 
