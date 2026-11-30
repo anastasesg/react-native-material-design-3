@@ -6,13 +6,9 @@
 
 ## Installation
 
-### 1. Install the library
+> This library isn't published to npm yet. The `react-native-material-design` package on npm is a different library, so don't install it by name.
 
-```bash
-bun add react-native-material-design
-```
-
-### 2. Install peer dependencies
+### 1. Install peer dependencies
 
 Required:
 
@@ -22,7 +18,7 @@ bun add react-native-unistyles@^3.8.0 \
         react-native-worklets \
         react-native-gesture-handler@^3 \
         react-native-nitro-modules@^0.37.1 \
-        react-native-svg@^13
+        react-native-svg
 ```
 
 The library requires React Native 0.85 or newer. In an Expo project, use `npx expo install` for the packages Expo manages (Reanimated, worklets, Gesture Handler, SVG) so Expo picks the versions that match your SDK.
@@ -34,7 +30,7 @@ bun add @react-navigation/native@^7   # React Navigation adapters
 bun add expo-router@^58                # Expo Router adapters
 ```
 
-### 3. Configure Babel
+### 2. Configure Babel
 
 Unistyles requires a Babel plugin. Add to your `babel.config.js`:
 
@@ -63,7 +59,7 @@ The `autoProcessPaths` option tells unistyles to process `StyleSheet.create` cal
 
 **Important:** `autoProcessPaths` does a **substring match on the full filesystem path**. Since the library is named `react-native-material-design`, using just the package name would match every file in the tree (including unistyles' own internals). Always use the more specific `react-native-material-design/lib` path.
 
-### 4. Wrap your app root
+### 3. Wrap your app root
 
 Gesture Handler requires a root view wrapper:
 
@@ -87,7 +83,7 @@ There are two ways to initialize the library:
 import 'react-native-material-design/init';
 ```
 
-This generates light/dark themes from M3's default purple (`#6750A4`), configures unistyles with adaptive theme switching and M3 breakpoints, and loads fonts.
+This generates light/dark themes from M3's default purple (`#6750A4`), configures unistyles with adaptive theme switching and M3 breakpoints, and starts [font loading](#font-loading).
 
 ### Option B: Custom configuration
 
@@ -97,7 +93,7 @@ import { configure } from 'react-native-material-design';
 configure({ sourceColor: '#1B6B52' });
 ```
 
-Use `configure()` when you need a custom brand color, motion scheme, font, or overrides. It does the same work as the `init` import — generates themes, configures unistyles, loads fonts — but accepts options. Do **not** combine both; use one or the other.
+Use `configure()` when you need a custom brand color, motion scheme, font, or overrides. It does the same work as the `init` import — generates themes, configures unistyles, starts [font loading](#font-loading) — but accepts options. Do **not** combine both; use one or the other.
 
 ### TypeScript Setup
 
@@ -500,7 +496,7 @@ type TypographyStyle = {
 };
 ```
 
-The default font family is Roboto (loaded automatically). The `emphasized` variants use heavier font weights.
+The default font family is `Roboto` (see [Font Loading](#font-loading)). The `emphasized` variants use heavier font weights.
 
 ---
 
@@ -530,19 +526,14 @@ const styles = StyleSheet.create((theme, runtime) => ({
 
 ## Font Loading
 
-The library bundles Material Symbols (Outlined, Rounded, Sharp) and Roboto fonts. Both `configure()` and the `init` import load fonts automatically.
+The library bundles the Material Symbols fonts (Outlined, Rounded, Sharp) and Roboto. `configure()`, and therefore the `init` import, calls `loadFonts()`.
 
-### Expo Projects
-
-Uses `expo-font` to load fonts asynchronously. Fonts are available after the promise resolves.
-
-### Bare React Native Projects
-
-If `expo-font` is not available, fonts must be linked via native asset linking:
-
-```bash
-npx react-native-asset
-```
+- With `expo-font` installed, `loadFonts()` loads the bundled fonts through it.
+- Without `expo-font`, `loadFonts()` loads nothing. The package includes no configuration that links the fonts natively.
+- `configure()` returns without waiting for the fonts to load.
+- The promise from `loadFonts()` also resolves when `expo-font` is missing or loading fails, and it doesn't report the error. A resolved promise doesn't mean the fonts are available.
+- Each font is registered under its file name, such as `MaterialSymbolsOutlined-Regular` or `Roboto-Regular`. The default text styles use the family name `Roboto`, and `loadFonts()` registers nothing under that name.
+- The library doesn't load a custom `fontFamily`. Load that font in your app.
 
 ---
 
@@ -628,17 +619,17 @@ if (saved) {
 
 ## Entry Points
 
-| Import Path                                      | Contents                                                                                                                                                                                        |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Import Path                                      | Contents                                                                                                                                                                                                   |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `react-native-material-design`                   | `configure`, `generateTheme`, `generateThemes`, `updateThemeSettings`, `useThemeSettings`, `getThemeSettings`, `onThemeSettingsChange`, `loadFonts`, theme types, and the `createComponentContext` helpers |
-| `react-native-material-design/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                                                         |
-| `react-native-material-design/ui/*`              | UI components (per-component imports)                                                                                                                                                           |
-| `react-native-material-design/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                 |
-| `react-native-material-design/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                   |
-| `react-native-material-design/utilities/*`       | Composition primitives, six explicit entries: `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot`                                                                                            |
+| `react-native-material-design/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                                                                    |
+| `react-native-material-design/ui/*`              | UI components (per-component imports)                                                                                                                                                                      |
+| `react-native-material-design/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                            |
+| `react-native-material-design/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                              |
+| `react-native-material-design/utilities/*`       | Composition primitives. Entries: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot`                                                                                     |
 
 ### Why Per-Component Imports?
 
-Components are imported individually (`react-native-material-design/ui/button`) rather than from a barrel export. This ensures tree-shaking works correctly — you only bundle the components you use.
+Components have no barrel export. Import each one from its own path, such as `react-native-material-design/ui/button`.
 
 <!-- docs-sync: ad7741747911 -->
