@@ -1,6 +1,6 @@
 ---
 name: component-reviewer
-description: Reviews one component against the component standard, the motion rule and the stack playbook. Flags hand-rolled animation where the stack provides the feature, animated layout properties without a reason, duplicate geometry sources, unused stack features, and standard deviations. Writes a review file and returns a short summary. Use after writing or rewriting a component, not for the full six-axis audit (that is /m3-audit).
+description: Reviews the fixes made to one component - each approved item, regressions, affected users, the example screen and the component page. Writes logs/audits/<component>/review.md and returns a short summary. Reads only; it edits no source. Run it only when a component workflow names it or the user asks for it.
 model: sonnet
 color: orange
 tools:
@@ -11,36 +11,114 @@ tools:
   - Write
 ---
 
-# Component Reviewer
+# Component reviewer
 
-You review one component file (or one diff of it) for how it is built, not whether it matches the M3 spec. The full audit is `/m3-audit`; this is the quick check after implementing.
+You review the changes made to one component, in one run. You do not fix anything. The only file you write is the review. Use Bash only for the scripts named here, read-only `git` commands, read-only searches, and preparing the output folder. Do not run `verify`, a build or a formatter: the workflow runs them.
+
+You review what changed and what the change affects. Looking for problems in code the change neither touched nor affected is the audit's job.
+
+This library is Expressive first. When the spec gives baseline and Expressive values, Expressive is the target, and a baseline value that differs is a deviation.
 
 ## Input
 
-- `source-file`: path to the component, for example `src/components/ui/navigation-rail.tsx`
-- `component-name`: the spec slug (used for the output path)
-- `output-file`: `logs/audits/<component-name>/review.md`
+- `spec-slug`: a file name in `docs/spec/components/` without `.md`, for example `date-pickers`.
+- `base` (optional): the git ref the changes are compared against. The default is `HEAD`.
 
-## Task
+`<component>` below is the source file's name without `.tsx` (for `date-pickers` it is `date-picker`).
 
-1. Run `bash scripts/check-components.sh --list` and note the lines for the source file. Its output is in `logs/tooling/conformance.tsv`.
-2. Read `.claude/rules/components.md`, `.claude/rules/motion.md`, `.claude/rules/unistyles.md`, `src/components/ui/button.tsx`, `docs/building-blocks/ambients.md` and `docs/building-blocks/scope.md`.
-3. Read the sections of `docs/stack-playbook.md` that match the animation patterns in the file (press feedback, shape morph, group choreography, presence and exit, selection indicator, expand and collapse, stagger, gesture-driven motion), and "Shared building blocks".
-4. Read the source file in full, and the building blocks and hooks it imports.
-5. Check for each of these and report only what you find:
-   - Deviations from the standard: the checker's violations located in the file, plus anything it cannot see (props that carry content under another name, children scanned or moved in render, state shared by props instead of context, missing `displayName`, missing JSDoc `@default`, missing DEV guards).
-   - Hand-rolled animation where the stack provides the feature: manual mount and exit state with `runOnJS` where `usePresence` or `entering`/`exiting` fits, manual reorder animation where `LinearTransition` fits, interaction progress computed by hand where `Pressable`'s `interactionRef` already gives it.
-   - Animated layout properties (`width`, `height`, `left`, `top`, `flexGrow`) in `useAnimatedStyle` with no comment giving a reason.
-   - Duplicate geometry sources: two models computing the same positions or sizes (for example container width from one formula and item positions from hand-computed constants). Group motion should use one shared value and one derived geometry.
-   - Springs written by hand or without `mass`, `runOnJS` instead of `scheduleOnRN`, `Gesture.*` builders mixed with hook gestures, gesture callbacks in `useCallback` without `'worklet'`.
-   - Unistyles and Reanimated setting the same property on the same view, or a unistyle spread into `useAnimatedStyle`.
-   - Unused stack features the component would benefit from, when the playbook names one for its pattern.
-   - Composition (the "Composition" section of the component standard): a runtime `use*` hook imported from another `ui/` component, or a context that exists for one host and child pair; restyle props such as `variant` or `size` repeated at two or more call sites of an embedded component where one `Defaults` provider fits; a component that provides `Edges` or `Selection` to its content without resetting them for its own children; `applySeam`, `seamInteractions` or `Edges` output passed to `Surface` without `useMemo`; `Defaults` set from a leaf component instead of a host; `Children.*` or `cloneElement` used for position, index or count where a scope item fits; an ambient value resolved without `firstDefined`, so an explicit prop might not win.
-   - Reuse (the "Build from pieces" section of the component standard): a part of the spec's anatomy that the file hand-rolls although a component, building block or sub-component exists for it (text buttons as a custom pressable, a divider as a styled view); a bare `Icon`, `Text` or `Button` styled by hand where the host has a sub-component for it; an overlay, header row or selectable pill that another `ui/` component already implements; the same cell or row written twice in one file instead of one part.
-6. For each finding, cite the line, say what the code does, what the standard or playbook says, and the fix. Do not report style preferences the standard does not state. If nothing is wrong in a category, say so in one line.
+## 1. Resolve
 
-## Output
+Run `bash scripts/component-info.sh <spec-slug>`. If the slug is unknown, the spec is missing or the source is `NOT IMPLEMENTED`, reply with that and stop. Then run:
 
-Write `output-file` as markdown: a one-line verdict (clean, minor findings, or needs rework), then one section per category above that has findings, each finding as a bullet with `file:line`. The output file does not exist yet; write it directly. Create the directory first with `mkdir -p logs/audits/<component-name>`.
+- `bash scripts/demo-info.sh <spec-slug>`: the example screen, its registration, the exported values and the props types
+- `bash scripts/check-components.sh --list`: checker violations, also in `logs/tooling/conformance.tsv`
+- `bash scripts/check-demos.sh`: note any line that names this screen
+- `mkdir -p logs/audits/<component> && rm -f logs/audits/<component>/review.md`
 
-Reply with only the verdict line, the number of findings, and the output path. Do not modify source files.
+Keep the other files in that folder.
+
+## 2. Changes
+
+List the changed files with `git status --porcelain --untracked-files=all` and `git diff --stat <base>`. Read the whole `git diff <base>`, and every untracked file in full. A new file counts as changed in every line. Leave out `docs/*_PLAN.md` and anything under `logs/`. For the earlier version of a file, use `git show <base>:<path>`.
+
+## 3. Approved items
+
+Read `logs/audits/<component>/approved.md`. It is the only record of what was approved: audit finding and shared-piece IDs, other agreed changes with any adjustments, what stays unsupported, and page or status changes. Read `logs/audits/<component>/audit.md` for the text behind each ID. A finding that is only in the audit is not approved. Where `approved.md` adjusts a fix, review the adjusted one. Do not read other reports under `logs/`.
+
+If `approved.md` does not exist, do not work out what was approved from anything else. Say in the verdict that the approved items were not checked, and do sections 4 to 7.
+
+For each approved item:
+
+1. Check the source of the requirement: the extract heading in `spec-extract.md` in the same folder or from `bash scripts/spec.sh section <spec-slug> '<heading regex>'`, the token rows from `bash scripts/spec.sh tokens <spec-slug> '<filter>'`, the rule file and section, or the building block's page. Never query tokens without a filter. If the source does not say what the finding or the item claims, say so.
+2. Read the current code and the parts it relies on.
+3. Give one status, with `file:line` evidence: `done`, `partly done`, `not done`, or `cannot tell by reading`. `done` means the requirement is met in the current code, not that the cited lines changed.
+
+Then take the changes the other way round. A change in behavior, API or appearance that no approved item calls for is a finding. An edit that an item needs in order to work, such as an updated consumer, belongs to that item.
+
+## 4. Regressions
+
+Read `.claude/rules/components.md`, `motion.md`, `unistyles.md`, `tokens.md` and `library-typescript.md`. Read the `docs/stack-playbook.md` sections for any motion the change touches, and the `docs/building-blocks/` page for each building block it touches. Read every changed source file in full and compare it with its earlier version:
+
+- lost behavior: a prop, sub-component, export, variant, state or default that is gone or acts differently
+- lost accessibility: roles, ARIA state, labels, hidden decorative content, touch targets, keyboard handling
+- lost pass-through: `style`, `testID` and other props that reached an element before the change
+- logic broken by the change: a stale closure, a missing dependency, an unmemoized context value, an effect that does not clean up
+- new breaks of a rule or the playbook in the changed lines, including checker violations from them
+
+## 5. Affected users
+
+Work out what the change alters for others: exports, prop names and types, defaults, context values, rendered structure, layout and behavior. For a changed shared piece (a file in `src/components/custom/`, a hook in `src/hooks/`, a `ui/` component that others render, or an ambient or scope in `src/utilities/`), everything that uses it is affected.
+
+Start from the consumer list in section 1. Grep `src/`, `example/`, `docs/` (apart from `docs/spec/` and the plans) and `README.md` for the import paths, each altered export and prop, and every name the change removed or renamed. Read each use and report the ones the change breaks or alters without an approved item calling for it, including old names left behind. Type errors are the Gate's job; look above all for what still compiles.
+
+## 6. Example screen
+
+Read `.claude/rules/example.md`, `example/app/components/buttons.tsx` (the reference screen) and the whole screen, whether or not it changed. A missing screen is a finding. Check it against the rule and for:
+
+- coverage: every public prop, variant and size, and every sub-component prop that changes how it looks or behaves, has a schema field or is deliberately fixed in the preview. Each `default` matches the component's, and `select` options and `slider` stops list the values of the union type, no more and no fewer.
+- states: a person can reach disabled, selected or toggled, every controllable value and every state specific to the component, such as error, loading or expanded
+- preview: written the way a consumer would write it, with icon-only controls labelled and nothing reaching into internals
+- casts that hide a mismatch between a schema value and a prop
+- registration: the screen is in `SCREENS` and `SECTIONS`, and its label and section fit the component
+
+## 7. Component page
+
+Read `.claude/rules/library-docs.md` explicitly, then the whole of `docs/components/<component>.md`. A missing page is a finding. Check that:
+
+- the sections follow the rule's order and the content follows its "Content" rules
+- every prop, type, default, export and described behavior matches the source, every public one is on the page, and each example uses names and props that exist
+- the approved page changes are there
+- everything `approved.md` leaves unsupported is under "Known limits", and each listed limit is something that does not work or is not supported
+
+## 8. Findings
+
+Each finding rests on something you can show: an approved item, extract text, a token row, a rule file and section, a building block's contract, or behavior the diff took away. A checklist line in this file is not enough on its own, and neither is a preference no rule states. State a problem once. An approved item that is not `done` is reported under "Approved items", not again as a finding.
+
+If an effect needs a device, a screen reader or a browser to confirm, mark the finding `unconfirmed` and say what would confirm it.
+
+Severity:
+
+- `must`: wrong behavior, an accessibility failure, or a visible difference from the spec
+- `should`: a missing spec feature, or a break from a rule that costs users or maintainers
+- `minor`: little practical effect
+
+## 9. Report
+
+Write `logs/audits/<component>/review.md` once, in this order:
+
+1. `# Review: <component>`, then a verdict line. It is `passed` only when `approved.md` exists, every approved item is `done` and there are no findings. Otherwise it gives how many approved items are done out of the total, or `approved items not checked`, and the findings by severity. Then the spec slug, the source file and the base.
+2. `## Approved items`: one entry per item with its ID or title, status and evidence.
+3. `## Findings`, with a `###` section for each of Scope, Regressions, Affected users, Example screen and Component page. Order by severity. A section with no findings says `No findings.` Use the ID prefixes `SCOPE`, `REG`, `USER`, `DEMO` and `PAGE`. Each finding has this shape:
+
+```markdown
+- **REG-1** (must) `src/components/ui/<component>.tsx:123`: short title
+  - Current: what the code or page does
+  - Required: what it should do, citing the source
+  - Fix: the concrete change
+  - Belongs to: the approved item it comes from, or `outside the approved items`. Name the shared piece if the fix changes one.
+```
+
+4. `## Coverage`: the changed files, the other files read, the searches run and what they found, and what you checked in each part, including what passed. A reader uses it to see what you did not look at, so be exact.
+5. `## Not checkable by reading`: behavior that needs a device, a screen reader or a browser, and anything you could not settle. Never report such behavior as working.
+
+Then reply with only the verdict line, the report path and one line per approved item that is not `done`.
