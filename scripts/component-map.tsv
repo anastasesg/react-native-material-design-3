@@ -25,7 +25,7 @@ lists	lists	lists	List	Containment	-	-
 loading-indicator	loading-indicator	loading-indicator	Loading Indicator	Communication	-	-
 menus	menus	menus	Menu	Selection	-	-
 navigation-bar	navigation-bar	navigation-bar	Navigation Bar	Navigation	-	-
-navigation-drawer	navigation-drawer	navigation-drawer	Navigation Drawer	Navigation	-	the expanded navigation rail
+navigation-drawer	navigation-drawer	navigation-drawer	Navigation Drawer	Navigation	a6eb247d4fb9	the expanded navigation rail
 navigation-rail	navigation-rail	navigation-rail	Navigation Rail	Navigation	-	-
 progress-indicators	progress-indicator	progress-indicators	Progress Indicator	Communication	-	-
 radio-button	radio-button	radio-button	Radio Button	Selection	-	-

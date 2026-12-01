@@ -62,7 +62,8 @@ function DrawerContent({ state, descriptors, actions, emitter, variant, appbar }
 
     if (event.defaultPrevented) return false;
 
-    actions.navigate(name);
+    // Navigating to the focused screen would replace its params.
+    if (target !== focusedRoute.key) actions.navigate(name);
     return true;
   };
 

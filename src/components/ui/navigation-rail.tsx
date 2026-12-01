@@ -154,7 +154,7 @@ const HORIZONTAL_LEADING_SPACE = 16;
 /** Horizontal icon-label space — md.comp.nav-rail.item.horizontal.icon-label-space = 8dp */
 const HORIZONTAL_ICON_LABEL_SPACE = 8;
 
-/** Scrim opacity — matching NavigationDrawer pattern (0.32) */
+/** Scrim opacity — the M3 scrim's 32% */
 const SCRIM_OPACITY = 0.32;
 
 /** Menu button size */

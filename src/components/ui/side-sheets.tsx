@@ -5,12 +5,12 @@
 /// Accessibility: https://m3.material.io/components/side-sheets/accessibility
 
 import React from 'react';
-import type { LayoutChangeEvent, ScrollViewProps, StyleProp, ViewStyle } from 'react-native';
+import type { ScrollViewProps, StyleProp, ViewStyle } from 'react-native';
 import { ScrollView, StyleSheet as NativeStyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
-import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
-import { Overlay, useOverlay } from '@/components/custom/overlay';
+import { ModalEdgeSheet, StandardEdgeSheet } from '@/components/custom/edge-sheet';
+import { Overlay } from '@/components/custom/overlay';
 import type { PressableProps } from '@/components/custom/pressable';
 import { type ShapeSpec, Surface } from '@/components/custom/surface';
 import { PressTrigger } from '@/components/custom/trigger';
@@ -19,13 +19,10 @@ import { Icon } from '@/components/ui/icon';
 import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
-import { useMotionConfig } from '@/hooks/use-motion-config';
-import { useOverlayPresence } from '@/hooks/use-overlay-presence';
 import type { ElevationLevel } from '@/theme/elevation';
 import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { sheetMotion } from '@/utilities/sheet-motion';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -193,8 +190,8 @@ const HEADER_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { size: 'small
 // ---------------------------------------------------------------------------
 
 /**
- * The width a sheet should have before it is measured, so it does not jump when the measurement arrives:
- * a numeric `style` width, else the spec's.
+ * The sheet's width: a numeric `style` width up to the maximum, else the spec's. A standard sheet's frame grows
+ * to it, and a modal one moves by it until it is measured.
  */
 function expectedWidth(style: StyleProp<ViewStyle>): number {
   const width = NativeStyleSheet.flatten(style)?.width;
@@ -317,7 +314,7 @@ function SideSheetView({
 
   const { open, setOpen } = useSideSheet();
   const dismiss = React.useCallback(() => setOpen(false), [setOpen]);
-  const initialWidth = expectedWidth(style);
+  const width = expectedWidth(style);
 
   const body = (
     <SideSheetBody variant={variant} accessibilityLabel={accessibilityLabel} style={style}>
@@ -327,83 +324,19 @@ function SideSheetView({
 
   if (variant === 'standard') {
     return (
-      <StandardSideSheet open={open} initialWidth={initialWidth}>
+      <StandardEdgeSheet open={open} edge="end" width={width + DIVIDER_WIDTH}>
+        <Divider orientation="vertical" />
         {body}
-      </StandardSideSheet>
+      </StandardEdgeSheet>
     );
   }
 
   return (
     <Overlay open={open} onDismiss={dismiss} scrimStyle={scrimStyle} scrimLabel={scrimLabel ?? 'Close side sheet'}>
-      <ModalSideSheet initialWidth={initialWidth}>{body}</ModalSideSheet>
+      <ModalEdgeSheet edge="end" initialWidth={width}>
+        {body}
+      </ModalEdgeSheet>
     </Overlay>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// ModalSideSheet (internal): slides in from the end edge inside the overlay
-// ---------------------------------------------------------------------------
-
-type SheetFrameProps = {
-  /** The width to move by until the sheet is measured. */
-  initialWidth: number;
-  children: React.ReactNode;
-};
-
-function ModalSideSheet({ initialWidth, children }: SheetFrameProps) {
-  const { progress, fade } = useOverlay();
-  const { reducedMotion } = useMotionConfig('fast');
-  const width = useSharedValue(initialWidth);
-  // A transform does not mirror in RTL, where the end edge is on the left.
-  const direction = UnistylesRuntime.rtl ? -1 : 1;
-
-  const handleLayout = (e: LayoutChangeEvent) => {
-    width.value = e.nativeEvent.layout.width;
-  };
-
-  const animatedStyle = useAnimatedStyle(() => {
-    const { position, opacity } = sheetMotion(progress.value, fade.value, reducedMotion);
-    return { opacity, transform: [{ translateX: (1 - position) * width.value * direction }] };
-  });
-
-  return (
-    <View style={sheetStyles.modalAnchor} pointerEvents="box-none">
-      <Animated.View onLayout={handleLayout} style={[sheetStyles.row, animatedStyle]}>
-        {children}
-      </Animated.View>
-    </View>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// StandardSideSheet (internal): grows from the end of its row
-// ---------------------------------------------------------------------------
-
-function StandardSideSheet({ open, initialWidth, children }: SheetFrameProps & { open: boolean }) {
-  const { mounted, progress, fade } = useOverlayPresence(open);
-  const { reducedMotion } = useMotionConfig('fast');
-  const width = useSharedValue(initialWidth + DIVIDER_WIDTH);
-
-  const handleLayout = (e: LayoutChangeEvent) => {
-    width.value = e.nativeEvent.layout.width;
-  };
-
-  // `width` is a layout property on purpose: the content beside a standard sheet has to reflow around it.
-  const animatedStyle = useAnimatedStyle(() => {
-    const { position, opacity } = sheetMotion(progress.value, fade.value, reducedMotion);
-    return { opacity, width: width.value * position };
-  });
-
-  if (!mounted) return null;
-
-  return (
-    <Animated.View style={[sheetStyles.clip, animatedStyle]}>
-      {/* Keeps the sheet's own width while the view around it grows, and reports it. */}
-      <View style={sheetStyles.row} onLayout={handleLayout}>
-        <Divider orientation="vertical" />
-        {children}
-      </View>
-    </Animated.View>
   );
 }
 
@@ -525,23 +458,8 @@ function SideSheetActions({ showDivider = false, children }: SideSheetActionsPro
 // ---------------------------------------------------------------------------
 
 const sheetStyles = StyleSheet.create((theme, rt) => ({
-  // Fills the overlay and puts the sheet at the end edge. It clips the sheet while it is off screen.
-  modalAnchor: {
-    ...StyleSheet.absoluteFillObject,
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
-  },
-
   row: {
     flexDirection: 'row',
-  },
-
-  // A standard sheet's outer view: as tall as its row, and it clips the sheet while it grows.
-  clip: {
-    flexDirection: 'row',
-    height: '100%',
-    overflow: 'hidden',
   },
 
   // Applied to the Surface's inner view, which fills the height. Surface owns the corners.
@@ -614,8 +532,6 @@ SideSheet.displayName = 'SideSheet';
 SideSheetTrigger.displayName = 'SideSheetTrigger';
 SideSheetClose.displayName = 'SideSheetClose';
 SideSheetView.displayName = 'SideSheetView';
-ModalSideSheet.displayName = 'ModalSideSheet';
-StandardSideSheet.displayName = 'StandardSideSheet';
 SideSheetBody.displayName = 'SideSheetBody';
 SideSheetHeader.displayName = 'SideSheetHeader';
 SideSheetHeadline.displayName = 'SideSheetHeadline';

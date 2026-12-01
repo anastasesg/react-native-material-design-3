@@ -139,14 +139,15 @@ The presence of something that floats above the app: when to mount it, and the t
 ```tsx
 import { useOverlayPresence } from '@/hooks/use-overlay-presence';
 
-const { mounted, progress, fade } = useOverlayPresence(open);
-// progress: fast spatial spring, 0→1, can overshoot. Scale and position.
-// fade: fast effects spring, 0→1, no overshoot. Opacity.
+const { mounted, progress, fade } = useOverlayPresence(open, speed);
+// progress: spatial spring, 0→1, can overshoot. Scale and position.
+// fade: effects spring, 0→1, no overshoot. Opacity.
+// speed (optional): 'fast' (default), 'default' or 'slow', as in useMotionConfig.
 
 if (!mounted) return null;
 ```
 
-`mounted` turns `true` on open and `false` when `fade` finishes on close. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md) and the standard [side sheet](../components/side-sheets.md) and [bottom sheet](../components/bottom-sheet.md).
+`mounted` turns `true` on open and `false` when `fade` finishes on close. The enter springs start once the content has mounted, so a slow first render cannot swallow the animation. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md), the standard [bottom sheet](../components/bottom-sheet.md) and, through [`StandardEdgeSheet`](./overlay.md#edge-sheets), the standard [side sheet](../components/side-sheets.md) and [navigation drawer](../components/navigation-drawer.md).
 
 ### useAnchorRect
 
@@ -198,4 +199,4 @@ value.value = withSpring(target, motion.spatial.value); // position, shape, scal
 - Reduced motion — spatial springs snap near-instantly, effect springs use faster fades. The device setting or the library's `reducedMotion` theme setting decides.
 - Re-resolving when speed, scheme, or reduced motion preference changes
 
-<!-- docs-sync: 5dcf51ba9bdd -->
+<!-- docs-sync: 7d7012d2feb9 -->

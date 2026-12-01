@@ -31,6 +31,7 @@ import { ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { EdgesAmbient } from '@/utilities/edges';
 import { SelectionAmbient, type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
+import { moveTabFocus, type TabListKeyEvent } from '@/utilities/tab-list-focus';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -175,29 +176,6 @@ function getIndicatorTarget({ layout, contentWidth }: TabMeasure, variant: TabVa
   if (contentWidth === undefined) return undefined;
   const width = Math.max(PRIMARY_INDICATOR_MIN_WIDTH, contentWidth - 2 * PRIMARY_INDICATOR_INSET);
   return { x: layout.x + (layout.width - width) / 2, width };
-}
-
-type TabListKeyEvent = Parameters<NonNullable<ViewProps['onKeyDown']>>[0];
-
-/** What the tab list's DOM element offers on web. */
-type TabListElement = { querySelectorAll: (selector: string) => ArrayLike<{ focus: () => void }> };
-
-function isTabListElement(node: unknown): node is TabListElement {
-  return typeof node === 'object' && node !== null && 'querySelectorAll' in node;
-}
-
-/** Web: the arrow keys move focus to the neighbouring tab, without wrapping around. */
-function moveTabFocus(event: TabListKeyEvent) {
-  const { key } = event.nativeEvent;
-  if (key !== 'ArrowLeft' && key !== 'ArrowRight') return;
-  const list: unknown = event.currentTarget;
-  if (!isTabListElement(list)) return;
-  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-  const index = tabs.findIndex((tab: unknown) => tab === event.target);
-  if (index === -1) return;
-  event.preventDefault();
-  const forward = (key === 'ArrowRight') !== UnistylesRuntime.rtl;
-  tabs[index + (forward ? 1 : -1)]?.focus();
 }
 
 // ---------------------------------------------------------------------------
@@ -402,7 +380,7 @@ function Tabs({
   const handleKeyDown = useCallback(
     (event: TabListKeyEvent) => {
       onKeyDown?.(event);
-      moveTabFocus(event);
+      moveTabFocus(event, 'horizontal');
     },
     [onKeyDown],
   );

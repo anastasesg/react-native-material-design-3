@@ -182,4 +182,4 @@ export type { TabProps, TabsProps, TabVariant };
 export { Tab, Tabs, useTabs };
 ```
 
-<!-- docs-sync: 1c605c2a2c15 -->
+<!-- docs-sync: 7e522440c56a -->

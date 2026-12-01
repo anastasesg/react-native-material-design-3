@@ -156,12 +156,12 @@ The headline takes the free width. Without one, `SideSheetBack` stays at the sta
 
 ## Motion
 
-The modal sheet is hosted in an [`Overlay`](../building-blocks/overlay.md), and the standard one uses [`useOverlayPresence`](../building-blocks/context-and-hooks.md#useoverlaypresence) directly. Both read the same two values:
+The modal sheet is hosted in an [`Overlay`](../building-blocks/overlay.md) and framed by `ModalEdgeSheet`. The standard one is framed by `StandardEdgeSheet`, which uses [`useOverlayPresence`](../building-blocks/context-and-hooks.md#useoverlaypresence). Both [edge sheets](../building-blocks/overlay.md#edge-sheets) read the same two values:
 
 - A modal sheet slides in from the end edge with `translateX`. A standard sheet grows from `0` to its width. That is a layout property on purpose, because the content beside it has to reflow.
-- Both take the lower of `progress` and `fade` as their position, clamped from 0 to 1. Opening therefore follows the fast spatial spring, and closing the fast effects spring, which also decides when the sheet unmounts.
+- Both take the lower of `progress` and `fade` as their position, clamped from 0 to 1. Opening therefore follows the spatial spring, and closing the effects spring, which also decides when the sheet unmounts. A modal sheet uses the fast springs, and a standard one the slow springs.
 - The position does not overshoot, so no gap opens at the edge.
-- Until the sheet is measured, it moves by a numeric `width` from `style`, or by 256dp.
+- A standard sheet grows to a numeric `width` from `style`, up to 400dp, or to 256dp, plus its divider. A modal sheet moves by the same width until it is measured.
 - Under reduced motion the sheet does not move: it takes its place at once and fades with `fade`.
 - The scrim fades to 32% opacity.
 
@@ -202,7 +202,7 @@ The container is a `Surface` with no `Pressable` above it. A sheet is not intera
 - Focus does not move into the sheet when it opens, and the keyboard order and Escape are left to the platform. Not checked on a device.
 - The hardware back button does not close a standard sheet.
 - The width does not adapt to the window.
-- A `width` in `style` should be in dp. A standard sheet measures its content inside a view that grows from nothing, so a percentage has nothing to resolve against.
+- A `width` in `style` should be in dp. A standard sheet takes its width only from a number there, read when it renders: a percentage, `minWidth` or `maxWidth` does not resize it.
 - The action row's bottom padding is the bottom inset up to 24dp, so a window without an inset has none, where the spec draws 24dp.
 - Neither variant has been run on a device, in right-to-left layouts or on web.
 
@@ -225,4 +225,4 @@ export {
 };
 ```
 
-<!-- docs-sync: fb327608822c -->
+<!-- docs-sync: f4604351bd6e -->

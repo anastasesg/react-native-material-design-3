@@ -2,7 +2,7 @@
 
 > The shell a modal surface is hosted in: a native `Modal`, an optional scrim and the presence motion, so a dialog or a sheet only draws itself.
 
-Source: [`src/components/custom/overlay.tsx`](../../src/components/custom/overlay.tsx)
+Source: [`src/components/custom/overlay.tsx`](../../src/components/custom/overlay.tsx) · The sheet frames: [`src/components/custom/edge-sheet.tsx`](../../src/components/custom/edge-sheet.tsx)
 
 ---
 
@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu, the modal side and bottom sheets and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. The other overlays (the navigation drawer, search) still carry their own copy and move onto it when they are rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu, the modal side and bottom sheets, the modal navigation drawer and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. Search still carries its own copy and moves onto it when it is rewritten.
 
 ---
 
@@ -57,7 +57,7 @@ The hook throws outside an `Overlay`, like `createComponentContext`. The web [`F
 
 ## Mounting
 
-The overlay renders nothing while closed. [`useOverlayPresence`](./context-and-hooks.md#useoverlaypresence) does this part, and the web floating layer shares it. On open it mounts, `progress` springs to `1` and `fade` springs to `1`. On close both spring to `0`, and the content unmounts when `fade` finishes, through `scheduleOnRN`, because opacity is what the eye follows out (and under reduced motion `progress` snaps at once while `fade` still plays). An overlay that is open on its first render still animates in, and one that starts closed does not run an exit.
+The overlay renders nothing while closed. [`useOverlayPresence`](./context-and-hooks.md#useoverlaypresence) does this part, and the web floating layer shares it. On open it mounts, and once the content is there, `progress` and `fade` spring to `1`. Springs started along with the mount can finish before the first frame. On close both spring to `0`, and the content unmounts when `fade` finishes, through `scheduleOnRN`, because opacity is what the eye follows out (and under reduced motion `progress` snaps at once while `fade` still plays). An overlay that is open on its first render still animates in, and one that starts closed does not run an exit.
 
 Content therefore mounts fresh on every open, so its state resets. A host that must keep state across opens keeps it above the `Overlay`.
 
@@ -86,9 +86,28 @@ The card a modal surface draws inside an `Overlay`: a centered, animated frame a
 
 The `Surface` has no `Pressable` above it, so it draws its rest shape and elevation and takes no focus ring. A `Pressable` would put a gesture detector over the card's own buttons and scroll area.
 
-The card resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a card opened from inside a button group stands alone, a button inside it does not register with the group, and one opened from inside a button does not take its icon and text styles. The reset is `ContentReset` ([`src/utilities/content-reset.tsx`](../../src/utilities/content-reset.tsx)), which the side and bottom sheets use too.
+The card resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a card opened from inside a button group stands alone, a button inside it does not register with the group, and one opened from inside a button does not take its icon and text styles. The reset is `ContentReset` ([`src/utilities/content-reset.tsx`](../../src/utilities/content-reset.tsx)), which the side and bottom sheets and the navigation drawer use too.
 
 It must be inside an `Overlay`. It reads `useOverlay()` and throws otherwise.
+
+---
+
+## Edge sheets
+
+The frames a side sheet and a navigation drawer are drawn in. Both take an `edge`, `'start'` or `'end'`, which mirrors in right-to-left layouts.
+
+- `ModalEdgeSheet` goes inside an `Overlay`. It puts its children at that edge and slides them in from there with `translateX`. It measures them, and moves by `initialWidth` until then.
+- `StandardEdgeSheet` goes in a row beside the page's content and takes `open`. It grows from `0` to `width`, which is a layout property on purpose, because the content beside it has to reflow. It does not measure its children, so pass the width they will have. It renders nothing while closed.
+
+```tsx
+<Overlay open={open} onDismiss={dismiss}>
+  <ModalEdgeSheet edge="start" initialWidth={360}>
+    <Sheet />
+  </ModalEdgeSheet>
+</Overlay>
+```
+
+Both take the lower of `progress` and `fade` as the position, clamped from `0` to `1`, so opening follows the spatial spring, closing the effects spring, and nothing overshoots the edge. The modal frame moves on the overlay's fast springs, and the standard one on the slow springs. Under reduced motion the sheet does not move and only fades.
 
 ---
 
@@ -104,6 +123,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md), the modal [`SideSheetView`](../components/side-sheets.md) and [`BottomSheetView`](../components/bottom-sheet.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
+[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md), the modal [`SideSheetView`](../components/side-sheets.md), [`NavigationDrawerView`](../components/navigation-drawer.md) and [`BottomSheetView`](../components/bottom-sheet.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
 
-<!-- docs-sync: 3b522457ebee -->
+<!-- docs-sync: 50dc4022af7f -->

@@ -453,7 +453,7 @@ value.value = withSpring(target, motion.effects.value);
 
 ### useOverlayPresence
 
-The presence behind `Overlay` and the web floating layer. Returns `{ mounted, progress, fade }`: `progress` moves on the fast spatial spring and `fade` on the fast effects spring, both through `useMotionConfig`, so reduced motion applies.
+The presence behind `Overlay`, the web floating layer and the standard side sheet, navigation drawer and bottom sheet. Returns `{ mounted, progress, fade }`: `progress` moves on a spatial spring and `fade` on an effects spring, the fast ones unless an optional speed says otherwise, both through `useMotionConfig`, so reduced motion applies. The enter springs start once the content has mounted.
 
 ### useAnchorRect
 
@@ -510,4 +510,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 | `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (seven explicit entries) |
 
-<!-- docs-sync: c3c6661113d7 -->
+<!-- docs-sync: b1af61465c0f -->

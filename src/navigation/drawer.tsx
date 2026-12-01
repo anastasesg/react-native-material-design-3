@@ -140,9 +140,10 @@ function DrawerNavigator({
 
     if (event.defaultPrevented) return false;
 
-    navigation.navigate(name);
+    // Navigating to the focused screen would replace its params.
+    if (target !== state.routes[state.index]?.key) navigation.navigate(name);
     return true;
-  }, [state.routes, navigation]);
+  }, [state.routes, state.index, navigation]);
 
   return (
     <NavigationContent>

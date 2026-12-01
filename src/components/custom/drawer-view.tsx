@@ -6,15 +6,16 @@ import type { PressableProps } from '@/components/custom/pressable';
 import { PressTrigger } from '@/components/custom/trigger';
 import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
 import { Divider } from '@/components/ui/divider';
-import type { MaterialSymbol } from '@/components/ui/icon';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
 import {
   NavigationDrawer as NavigationDrawerComponent,
-  NavigationDrawerIcon,
   NavigationDrawerItem,
-  NavigationDrawerLabel,
-  NavigationDrawerSectionLabel,
+  NavigationDrawerSection,
   type NavigationDrawerVariant,
+  NavigationDrawerView,
 } from '@/components/ui/navigation-drawer';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
 
 // =============================================================================
 // Shared Drawer view
@@ -153,71 +154,76 @@ type DrawerViewProps = {
 };
 
 function DrawerView({ items, value, content, variant = 'modal', appbar, onSelect, onOpenChange }: DrawerViewProps) {
-  const [drawerOpen, setDrawerOpen] = React.useState(false);
-
-  const handleOpenChange = React.useCallback((open: boolean) => {
-    setDrawerOpen(open);
-    onOpenChange(open);
-  }, [onOpenChange]);
+  // The setter reports changes only, so opening an open drawer or closing a closed one emits nothing.
+  const [drawerOpen, setDrawerOpen] = useControllableState({ defaultValue: false, onChange: onOpenChange });
 
   const focusedLabel = items.find((item) => item.name === value)?.label ?? value;
 
   const drawerCtx = React.useMemo<DrawerContextValue>(
     () => ({
-      open: () => handleOpenChange(true),
-      close: () => handleOpenChange(false),
-      toggle: () => handleOpenChange(!drawerOpen),
+      open: () => setDrawerOpen(true),
+      close: () => setDrawerOpen(false),
+      toggle: () => setDrawerOpen((prev) => !prev),
       isOpen: drawerOpen,
       focusedLabel,
     }),
-    [drawerOpen, handleOpenChange, focusedLabel],
+    [drawerOpen, setDrawerOpen, focusedLabel],
   );
 
   // Group items by section (consecutive items with the same section are grouped)
   const sections = React.useMemo(() => {
-    const groups: { section: string | undefined; items: DrawerViewItem[] }[] = [];
+    // A section can come up twice with others between, so a group is keyed by its first item.
+    const groups: { key: string; section: string | undefined; items: DrawerViewItem[] }[] = [];
     for (const item of items) {
       const last = groups[groups.length - 1];
       if (last && last.section === item.section) {
         last.items.push(item);
       } else {
-        groups.push({ section: item.section, items: [item] });
+        groups.push({ key: item.key, section: item.section, items: [item] });
       }
     }
     return groups;
   }, [items]);
 
+  const isStandard = variant === 'standard';
+
   return (
     <DrawerContext.Provider value={drawerCtx}>
-      <View style={styles.container}>
-        {appbar}
-        <View style={styles.content}>{content}</View>
-      </View>
-
-      <NavigationDrawerComponent
-        variant={variant}
-        open={drawerOpen}
-        onOpenChange={handleOpenChange}
-        value={value}
-        onValueChange={(name: string) => {
-          if (onSelect(name)) {
-            setDrawerOpen(false);
-          }
-        }}
-      >
-        {sections.map((group, groupIndex) => (
-          <React.Fragment key={group.section ?? groupIndex}>
-            {groupIndex > 0 && <Divider />}
-            {group.section && <NavigationDrawerSectionLabel>{group.section}</NavigationDrawerSectionLabel>}
-            {group.items.map((item) => (
-              <NavigationDrawerItem key={item.key} value={item.name}>
-                {item.icon && <NavigationDrawerIcon name={item.icon} />}
-                <NavigationDrawerLabel>{item.label}</NavigationDrawerLabel>
-              </NavigationDrawerItem>
+      {/* A standard drawer takes its width from this row. A modal one floats, so its place here does not matter. */}
+      <View style={[styles.container, isStandard && styles.row]}>
+        <NavigationDrawerComponent open={drawerOpen} onOpenChange={setDrawerOpen} value={value}>
+          {/* The item press below closes the drawer itself, so that a prevented press leaves it open. */}
+          <NavigationDrawerView variant={variant} dismissOnSelect={false}>
+            {sections.map((group, groupIndex) => (
+              <React.Fragment key={group.key}>
+                {groupIndex > 0 && <Divider />}
+                <NavigationDrawerSection>
+                  {group.section && <Text accessibilityRole="header">{group.section}</Text>}
+                  {group.items.map((item) => (
+                    <NavigationDrawerItem
+                      key={item.key}
+                      value={item.name}
+                      onPress={() => {
+                        // A standard drawer stays open when the press leads nowhere new.
+                        const closes = !isStandard || item.name !== value;
+                        if (onSelect(item.name) && closes) setDrawerOpen(false);
+                      }}
+                    >
+                      {item.icon && <Icon name={item.icon} />}
+                      <Text>{item.label}</Text>
+                    </NavigationDrawerItem>
+                  ))}
+                </NavigationDrawerSection>
+              </React.Fragment>
             ))}
-          </React.Fragment>
-        ))}
-      </NavigationDrawerComponent>
+          </NavigationDrawerView>
+        </NavigationDrawerComponent>
+
+        <View style={styles.main}>
+          {appbar}
+          <View style={styles.content}>{content}</View>
+        </View>
+      </View>
     </DrawerContext.Provider>
   );
 }
@@ -226,6 +232,12 @@ DrawerView.displayName = 'DrawerView';
 
 const styles = StyleSheet.create(() => ({
   container: {
+    flex: 1,
+  },
+  row: {
+    flexDirection: 'row',
+  },
+  main: {
     flex: 1,
   },
   content: {
