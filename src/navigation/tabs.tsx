@@ -92,11 +92,19 @@ function TabsNavigator({
 
   const items = state.routes.map((route) => {
     const { options } = descriptors[route.key]!;
-    return { key: route.key, name: route.name, icon: options.tabIcon, label: options.tabLabel ?? route.name };
+    return {
+      key: route.key,
+      name: route.name,
+      icon: options.tabIcon,
+      selectedIcon: options.tabSelectedIcon,
+      label: options.tabLabel ?? route.name,
+    };
   });
 
-  const handleSelect = (name: string) => {
-    const target = state.routes.find((r) => r.name === name)?.key;
+  const getRouteKey = (name: string) => state.routes.find((r) => r.name === name)?.key;
+
+  const handlePress = (name: string) => {
+    const target = getRouteKey(name);
 
     const event = navigation.emit({
       type: 'tabPress',
@@ -104,9 +112,14 @@ function TabsNavigator({
       canPreventDefault: true,
     });
 
-    if (!event.defaultPrevented) {
+    // Navigating to the focused screen would replace its params.
+    if (!event.defaultPrevented && target !== focusedRoute.key) {
       navigation.navigate(name);
     }
+  };
+
+  const handleLongPress = (name: string) => {
+    navigation.emit({ type: 'tabLongPress', target: getRouteKey(name) });
   };
 
   return (
@@ -116,7 +129,8 @@ function TabsNavigator({
         value={focusedRoute.name}
         content={focusedDescriptor.render()}
         itemLayout={itemLayout}
-        onSelect={handleSelect}
+        onPress={handlePress}
+        onLongPress={handleLongPress}
       />
     </NavigationContent>
   );

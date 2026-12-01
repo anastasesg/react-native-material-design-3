@@ -2,14 +2,12 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { MaterialSymbol } from '@/components/ui/icon';
-import {
-  NavigationBar,
-  NavigationBarIcon,
-  NavigationBarItem,
-  type NavigationBarItemLayout,
-  NavigationBarLabel,
-} from '@/components/ui/navigation-bar';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { NavigationBar, NavigationBarItem, type NavigationBarItemLayout } from '@/components/ui/navigation-bar';
+import { Text } from '@/components/ui/text';
+
+/** The bar's icon size (md.comp.nav-bar.item.icon.size). */
+const ICON_SIZE = 24;
 
 // =============================================================================
 // Shared Tabs view
@@ -19,7 +17,7 @@ import {
 // (`navigation/expo/tabs`) can both render it without sharing any navigation types.
 
 type TabsNavigationEventMap = {
-  /** Fires when the user taps a tab in the navigation bar. */
+  /** Fires on every press of a tab in the navigation bar, the focused one included. */
   tabPress: { data: undefined; canPreventDefault: true };
   /** Fires when the user long-presses a tab in the navigation bar. */
   tabLongPress: { data: undefined; canPreventDefault: false };
@@ -28,15 +26,18 @@ type TabsNavigationEventMap = {
 type TabsScreenOptions = {
   /** Material Symbol icon name for the tab. */
   tabIcon?: MaterialSymbol;
+  /** Material Symbol icon name shown in place of `tabIcon` while the tab is focused. */
+  tabSelectedIcon?: MaterialSymbol;
   /** Label text for the tab. Falls back to screen name if omitted. */
   tabLabel?: string;
 };
 
 type TabsViewItem = {
   key: string;
-  /** Route name — the value reported through `onSelect`. */
+  /** Route name — the value reported through `onPress` and `onLongPress`. */
   name: string;
   icon: MaterialSymbol | undefined;
+  selectedIcon: MaterialSymbol | undefined;
   label: string;
 };
 
@@ -47,18 +48,30 @@ type TabsViewProps = {
   /** Rendered screen of the focused route. */
   content: ReactNode;
   itemLayout?: NavigationBarItemLayout;
-  onSelect: (name: string) => void;
+  /** Called on every press of a tab, the focused one included. */
+  onPress: (name: string) => void;
+  onLongPress: (name: string) => void;
 };
 
-function TabsView({ items, value, content, itemLayout = 'vertical', onSelect }: TabsViewProps) {
+function TabsView({ items, value, content, itemLayout = 'vertical', onPress, onLongPress }: TabsViewProps) {
   return (
     <View style={styles.container}>
       <View style={styles.content}>{content}</View>
-      <NavigationBar value={value} onValueChange={onSelect} itemLayout={itemLayout}>
+      <NavigationBar value={value} itemLayout={itemLayout}>
         {items.map((item) => (
-          <NavigationBarItem key={item.key} value={item.name}>
-            {item.icon && <NavigationBarIcon name={item.icon} />}
-            <NavigationBarLabel>{item.label}</NavigationBarLabel>
+          <NavigationBarItem
+            key={item.key}
+            value={item.name}
+            onPress={() => onPress(item.name)}
+            onLongPress={() => onLongPress(item.name)}
+          >
+            {item.icon ? (
+              <Icon name={item.icon} selectedName={item.selectedIcon} />
+            ) : (
+              // A vertical item places its text under an icon, so a screen without one keeps the room empty.
+              itemLayout === 'vertical' && <View style={styles.iconPlaceholder} />
+            )}
+            <Text>{item.label}</Text>
           </NavigationBarItem>
         ))}
       </NavigationBar>
@@ -74,6 +87,10 @@ const styles = StyleSheet.create(() => ({
   },
   content: {
     flex: 1,
+  },
+  iconPlaceholder: {
+    width: ICON_SIZE,
+    height: ICON_SIZE,
   },
 }));
 

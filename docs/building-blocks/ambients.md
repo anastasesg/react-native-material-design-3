@@ -151,7 +151,7 @@ A component that reads `Selection` to toggle also resets it for its children, as
 </SelectionAmbient>
 ```
 
-A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `Checkbox`, `RadioButton`, `Switch`, `Tab` and `NavigationDrawerItem`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
+A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `Checkbox`, `RadioButton`, `Switch`, `Tab`, `NavigationBarItem` and `NavigationDrawerItem`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
 
 ### Selection groups
 
@@ -185,7 +185,7 @@ function Choice({ value, children }: { value: string; children: ReactNode }) {
 
 Here `useChoiceGroup` reads a context of the consumer's own, which holds what `useSelectionGroup` returned.
 
-[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, take nothing from a `Selection` ambient above them and only ever ask to be selected. A [`Tab`](../components/tabs.md) and a [`NavigationDrawerItem`](../components/navigation-drawer.md) publish their own state to their content.
+[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, take nothing from a `Selection` ambient above them and only ever ask to be selected. A [`Tab`](../components/tabs.md), a [`NavigationBarItem`](../components/navigation-bar.md) and a [`NavigationDrawerItem`](../components/navigation-drawer.md) publish their own state to their content.
 
 ---
 
@@ -222,6 +222,7 @@ A host publishes with `reset`, so the nearest host wins outright and nothing fro
 - A FAB menu item publishes `icon` and `text`, with the text allowed to wrap.
 - `Checkbox`, `RadioButton` and `Switch` publish `text` and `dimmed`, and `Switch` adds the label's start margin.
 - `Tab` publishes `icon` and `text`. It limits the text to one line, and adds the label's centering and shrink.
+- `NavigationBarItem` publishes `icon` and `text`. It limits the text to two lines, and adds the label's centering, its place beside or under the icon and the active weight.
 - `NavigationDrawerItem` publishes `icon` and `text`. It limits the text to one line, and adds the label's free width and the active weight.
 - `NavigationDrawerSection` publishes `text`, for its title. It limits it to one line and adds its padding.
 - A slot publishes `icon` for the one place it marks: `ChipTrailing`, `TextFieldLeading`, `TextFieldTrailing` and `SearchLeading` with `dimmed` while disabled, and `DialogMedia`.

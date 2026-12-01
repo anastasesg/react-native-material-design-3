@@ -24,7 +24,7 @@ icon-buttons	icon-button	icon-buttons	Icon Button	Actions	-	-
 lists	lists	lists	List	Containment	-	-
 loading-indicator	loading-indicator	loading-indicator	Loading Indicator	Communication	-	-
 menus	menus	menus	Menu	Selection	-	-
-navigation-bar	navigation-bar	navigation-bar	Navigation Bar	Navigation	-	-
+navigation-bar	navigation-bar	navigation-bar	Navigation Bar	Navigation	f6c5756023a1	-
 navigation-drawer	navigation-drawer	navigation-drawer	Navigation Drawer	Navigation	a6eb247d4fb9	the expanded navigation rail
 navigation-rail	navigation-rail	navigation-rail	Navigation Rail	Navigation	-	-
 progress-indicators	progress-indicator	progress-indicators	Progress Indicator	Communication	-	-
