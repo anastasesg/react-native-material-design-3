@@ -38,7 +38,7 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 - Clamp the interpolated radius, since spring overshoot can go below 0 (rendering of a negative radius per platform is unverified). Use absolute numbers, not percentages, when interpolating.
 
 ### Group choreography (siblings affect each other)
-- Continuous, driven by a gesture or a selection: one group-level shared value, provided through the component context, and every item derives its own geometry from it. Spike 4 did this with a single `progress` shared value feeding a `useDerivedValue` that returns all widths and offsets, then one `useAnimatedStyle` per item. User report: works. This guarantees neighbours always agree, which is the failure the rail has today with two geometry models.
+- Continuous, driven by a gesture or a selection: one group-level shared value, provided through the component context, and every item derives its own geometry from it. Spike 4 did this with a single `progress` shared value feeding a `useDerivedValue` that returns all widths and offsets, then one `useAnimatedStyle` per item. User report: works. This guarantees neighbours always agree, which is the failure that two separate geometry models cause. The navigation rail shares one expanded `progress` through its context this way.
 - Discrete, driven by React state (items added, removed, reordered, a section expands): let React change the layout and put `layout={LinearTransition.springify()...}` on the affected siblings. Spike 1 and 3 ran this on Unistyles-styled views with a variant colour change; user report: works.
 - Layout transition springs: `.springify().stiffness(s).damping(d).mass(1)`. The 4.7.1 builder drops falsy values, so `.duration(0)` and `.overshootClamping(false)` are ignored until 4.8.0.
 - Open: a theme or breakpoint switch during a running layout transition has not been tried.
@@ -78,7 +78,7 @@ Docs at docs.swmansion.com track newer releases than the ones installed (Reanima
 
 Decided from the research and the lab, to be built in the component sessions that need them, not here:
 - `usePresence` is the single presence path. Consume it from the overlays that hand-roll `mounted` today.
-- A group-motion context, created with `createComponentContext`: one shared `progress` (or pressed index) plus a derived geometry value that items read. Needed by button groups and the rail; confirmed only by spike 4.
+- A group-motion context, created with `createComponentContext`: one shared `progress` (or pressed index) plus a derived geometry value that items read. Needed by button groups, and used by the navigation rail for its expanded progress; confirmed only by spike 4.
 - A small `useLayoutTransition(speed)` hook returning a memoized `LinearTransition` built from the theme spring with `mass(1)`. The shared values from `useMotionConfig` cannot feed builders, which need plain numbers.
 
 ## Spring mass fix

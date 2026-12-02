@@ -12,7 +12,7 @@ Every modal surface needs the same four things: a layer above the app, a scrim t
 
 A host passes `open` and `onDismiss`, and animates its own views from one `progress` value. It never tracks `mounted`.
 
-`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu, the modal side and bottom sheets, the modal navigation drawer and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. Search still carries its own copy and moves onto it when it is rewritten.
+`OverlayCard` is the card drawn inside it, shared by every modal that is a centered card. `Dialog` is the first consumer. The pickers use it too. The FAB menu, the menu, the modal side and bottom sheets, the modal navigation drawer, the modal navigation rail and the native [`FloatingLayer`](./floating-layer.md) use `Overlay` without the card. Search still carries its own copy and moves onto it when it is rewritten.
 
 ---
 
@@ -96,8 +96,8 @@ It must be inside an `Overlay`. It reads `useOverlay()` and throws otherwise.
 
 The frames a side sheet and a navigation drawer are drawn in. Both take an `edge`, `'start'` or `'end'`, which mirrors in right-to-left layouts.
 
-- `ModalEdgeSheet` goes inside an `Overlay`. It puts its children at that edge and slides them in from there with `translateX`. It measures them, and moves by `initialWidth` until then.
-- `StandardEdgeSheet` goes in a row beside the page's content and takes `open`. It grows from `0` to `width`, which is a layout property on purpose, because the content beside it has to reflow. It does not measure its children, so pass the width they will have. It renders nothing while closed.
+- `ModalEdgeSheet` goes inside an `Overlay`. It puts its children at that edge and slides them in from there with `translateX`. It measures them, and moves by `initialWidth` until then. The navigation rail uses it when it is modal and hides while collapsed.
+- `StandardEdgeSheet` goes in a row beside the page's content and takes `open`. It grows from `0` to `width`, which is a layout property on purpose, because the content beside it has to reflow. It does not measure its children, so pass the width they will have. It renders nothing while closed. The navigation rail uses it when it is standard and hides while collapsed.
 
 ```tsx
 <Overlay open={open} onDismiss={dismiss}>
@@ -123,6 +123,6 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 ## Used by
 
-[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md), the modal [`SideSheetView`](../components/side-sheets.md), [`NavigationDrawerView`](../components/navigation-drawer.md) and [`BottomSheetView`](../components/bottom-sheet.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
+[`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md), the modal [`SideSheetView`](../components/side-sheets.md), [`NavigationDrawerView`](../components/navigation-drawer.md), the modal [`NavigationRail`](../components/navigation-rail.md) and [`BottomSheetView`](../components/bottom-sheet.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
 
 <!-- docs-sync: 50dc4022af7f -->

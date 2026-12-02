@@ -33,3 +33,4 @@ docs/components/bottom-sheet.md	src/components/ui/bottom-sheet.tsx
 docs/components/tabs.md	src/components/ui/tabs.tsx
 docs/components/navigation-drawer.md	src/components/ui/navigation-drawer.tsx
 docs/components/navigation-bar.md	src/components/ui/navigation-bar.tsx src/components/custom/tabs-view.tsx src/navigation/tabs.tsx src/navigation/expo/tabs.tsx
+docs/components/navigation-rail.md	src/components/ui/navigation-rail.tsx src/components/custom/rail-view.tsx src/navigation/rail.tsx src/navigation/expo/rail.tsx

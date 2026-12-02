@@ -15,7 +15,7 @@ Source of truth is the official docs, mirrored at `.claude/skills/unistyles/refe
 - Never put a unistyle inside `useAnimatedStyle` (`...styles.container`). Keep unistyles and Reanimated on separate style objects and combine them in the array: `style={[styles.container, animatedStyle]}`. Both libraries writing the same property on one view fight at the ShadowTree.
 - Call `styles.useVariants({...})` before reading `styles.*` in the component body. Boolean variants are keyed `true` / `false`, with `default` as the fallback key.
 - Pass animated or consumer overrides last in the style array; the last entry wins.
-- Spreading a typography token into a `variants` object can widen its types under 3.8 (`fontWeight` becomes `string`). Keep typography tokens outside `variants`, as `navigation-rail.tsx` does, or narrow them where the type matters.
+- Spreading a typography token into a `variants` object can widen its types under 3.8 (`fontWeight` becomes `string`). Keep typography tokens outside `variants`, or narrow them where the type matters.
 - The theme field is `pallettes` (double l) throughout this library.
 
 ## Reading the theme

@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/navigation-drawer';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
+import { groupBySection } from '@/utilities/group-by-section';
 
 // =============================================================================
 // Shared Drawer view
@@ -170,20 +171,7 @@ function DrawerView({ items, value, content, variant = 'modal', appbar, onSelect
     [drawerOpen, setDrawerOpen, focusedLabel],
   );
 
-  // Group items by section (consecutive items with the same section are grouped)
-  const sections = React.useMemo(() => {
-    // A section can come up twice with others between, so a group is keyed by its first item.
-    const groups: { key: string; section: string | undefined; items: DrawerViewItem[] }[] = [];
-    for (const item of items) {
-      const last = groups[groups.length - 1];
-      if (last && last.section === item.section) {
-        last.items.push(item);
-      } else {
-        groups.push({ key: item.key, section: item.section, items: [item] });
-      }
-    }
-    return groups;
-  }, [items]);
+  const sections = React.useMemo(() => groupBySection(items), [items]);
 
   const isStandard = variant === 'standard';
 

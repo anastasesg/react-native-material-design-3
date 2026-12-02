@@ -4,15 +4,22 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
 import { Divider } from '@/components/ui/divider';
-import type { MaterialSymbol } from '@/components/ui/icon';
+import { Icon, type MaterialSymbol } from '@/components/ui/icon';
+import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import {
   NavigationRail as NavigationRailComponent,
-  NavigationRailIcon,
+  type NavigationRailAlignment,
+  NavigationRailHeader,
   NavigationRailItem,
-  NavigationRailLabel,
+  NavigationRailItems,
   type NavigationRailMode,
   NavigationRailSectionLabel,
+  NavigationRailTrigger,
+  useNavigationRail,
 } from '@/components/ui/navigation-rail';
+import { Text } from '@/components/ui/text';
+import { useControllableState } from '@/hooks/use-controllable-state';
+import { groupBySection } from '@/utilities/group-by-section';
 
 // =============================================================================
 // Shared Rail view
@@ -23,7 +30,7 @@ import {
 // it, and both expose the same `useRail` / `RailAppbar`.
 
 type RailNavigationEventMap = {
-  /** Fires when the user taps a rail item. */
+  /** Fires on every press of a rail item, the focused one included. */
   railItemPress: { data: undefined; canPreventDefault: true };
   /** Fires when the rail expands. */
   railOpen: { data: undefined; canPreventDefault: false };
@@ -88,6 +95,22 @@ function RailAppbarTitle({ children, ...props }: RailAppbarTitleProps) {
 RailAppbarTitle.displayName = 'RailAppbarTitle';
 
 // =============================================================================
+// RailMenuButton
+// =============================================================================
+
+/** The button that expands and collapses the rail. `NavigationRailTrigger` gives it the press. */
+function RailMenuButton(props: Omit<IconButtonProps, 'children'>) {
+  const { expanded } = useNavigationRail();
+
+  return (
+    <IconButton accessibilityLabel={expanded ? 'Collapse navigation rail' : 'Expand navigation rail'} {...props}>
+      <Icon name={expanded ? 'menu_open' : 'menu'} />
+    </IconButton>
+  );
+}
+RailMenuButton.displayName = 'RailMenuButton';
+
+// =============================================================================
 // RailView
 // =============================================================================
 
@@ -106,17 +129,18 @@ type RailViewProps = {
   value: string;
   /** Rendered screen of the focused route. */
   content: React.ReactNode;
-  /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'modal'. */
+  /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'standard'. */
   mode?: NavigationRailMode;
   /** Header content rendered below the menu button in the rail (FAB, etc.). */
   header?: React.ReactNode;
   /** Alignment of items within the rail. */
-  alignItems?: 'top' | 'center';
+  alignItems?: NavigationRailAlignment;
   /** Width of the expanded rail. Clamped to 220-360dp. */
   expandedWidth?: number;
   /** Composable app bar rendered above the content area. Use RailAppbar. */
   appbar?: React.ReactElement<RailAppbarProps>;
-  onSelect: (name: string) => void;
+  /** Called on every item press. Return `true` if navigation was not prevented (a modal rail then closes). */
+  onSelect: (name: string) => boolean;
   /** Called when the rail expands or collapses; adapters use it to emit `railOpen` / `railClose`. */
   onExpandedChange: (expanded: boolean) => void;
 };
@@ -125,7 +149,7 @@ function RailView({
   items,
   value,
   content,
-  mode = 'modal',
+  mode = 'standard',
   header,
   alignItems,
   expandedWidth,
@@ -133,68 +157,62 @@ function RailView({
   onSelect,
   onExpandedChange,
 }: RailViewProps) {
-  const [railExpanded, setRailExpanded] = React.useState(false);
-
-  const handleExpandedChange = React.useCallback((expanded: boolean) => {
-    setRailExpanded(expanded);
-    onExpandedChange(expanded);
-  }, [onExpandedChange]);
+  // The setter reports changes only, so expanding an expanded rail or collapsing a collapsed one emits nothing.
+  const [railExpanded, setRailExpanded] = useControllableState({ defaultValue: false, onChange: onExpandedChange });
 
   const focusedLabel = items.find((item) => item.name === value)?.label ?? value;
 
   const railCtx = React.useMemo<RailContextValue>(
     () => ({
-      expand: () => handleExpandedChange(true),
-      collapse: () => handleExpandedChange(false),
-      toggle: () => handleExpandedChange(!railExpanded),
+      expand: () => setRailExpanded(true),
+      collapse: () => setRailExpanded(false),
+      toggle: () => setRailExpanded((prev) => !prev),
       isExpanded: railExpanded,
       focusedLabel,
     }),
-    [railExpanded, handleExpandedChange, focusedLabel],
+    [railExpanded, setRailExpanded, focusedLabel],
   );
 
-  // Group items by section
-  const sections = React.useMemo(() => {
-    const groups: { section: string | undefined; items: RailViewItem[] }[] = [];
-    for (const item of items) {
-      const last = groups[groups.length - 1];
-      if (last && last.section === item.section) {
-        last.items.push(item);
-      } else {
-        groups.push({ section: item.section, items: [item] });
-      }
-    }
-    return groups;
-  }, [items]);
-
-  const railItems = sections.map((group, groupIndex) => (
-    <React.Fragment key={group.section ?? groupIndex}>
-      {groupIndex > 0 && <Divider />}
-      {group.section && <NavigationRailSectionLabel>{group.section}</NavigationRailSectionLabel>}
-      {group.items.map((item) => (
-        <NavigationRailItem key={item.key} value={item.name}>
-          {item.icon && <NavigationRailIcon name={item.icon} />}
-          <NavigationRailLabel>{item.label}</NavigationRailLabel>
-        </NavigationRailItem>
-      ))}
-    </React.Fragment>
-  ));
+  const sections = React.useMemo(() => groupBySection(items), [items]);
 
   return (
     <RailContext.Provider value={railCtx}>
       <View style={styles.row}>
-        {/* NavigationRail handles collapsed/expanded internally */}
+        {/* The item press below closes a modal rail itself, so that a prevented press leaves it open. */}
         <NavigationRailComponent
           mode={mode}
           open={railExpanded}
-          onOpenChange={handleExpandedChange}
+          onOpenChange={setRailExpanded}
           value={value}
-          onValueChange={onSelect}
-          header={header}
-          alignItems={alignItems}
+          dismissOnSelect={false}
           expandedWidth={expandedWidth}
         >
-          {railItems}
+          <NavigationRailHeader>
+            <NavigationRailTrigger asChild>
+              <RailMenuButton />
+            </NavigationRailTrigger>
+            {header}
+          </NavigationRailHeader>
+          <NavigationRailItems alignItems={alignItems}>
+            {sections.map((group, groupIndex) => (
+              <React.Fragment key={group.key}>
+                {groupIndex > 0 && <Divider />}
+                {group.section && <NavigationRailSectionLabel>{group.section}</NavigationRailSectionLabel>}
+                {group.items.map((item) => (
+                  <NavigationRailItem
+                    key={item.key}
+                    value={item.name}
+                    onPress={() => {
+                      if (onSelect(item.name) && mode === 'modal') setRailExpanded(false);
+                    }}
+                  >
+                    {item.icon && <Icon name={item.icon} />}
+                    <Text>{item.label}</Text>
+                  </NavigationRailItem>
+                ))}
+              </React.Fragment>
+            ))}
+          </NavigationRailItems>
         </NavigationRailComponent>
 
         {/* Content area */}

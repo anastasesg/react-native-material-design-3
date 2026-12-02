@@ -19,7 +19,7 @@ import {
 import type { NavigationRailMode } from '@/components/ui/navigation-rail';
 
 type RailNavigatorProps = {
-  /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'modal'. */
+  /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'standard'. */
   mode?: NavigationRailMode;
   /** Header content rendered below the menu button in the rail (FAB, etc.). */
   header?: React.ReactNode;
@@ -74,9 +74,9 @@ function RailContent({
       canPreventDefault: true,
     });
 
-    if (!event.defaultPrevented) {
-      actions.navigate(name);
-    }
+    if (event.defaultPrevented) return false;
+    if (name !== focusedRoute.name) actions.navigate(name);
+    return true;
   };
 
   return (

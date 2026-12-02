@@ -99,7 +99,7 @@ const progress = useInteraction();
 // progress.spatial.hover.value — spatial spring (0–1)
 ```
 
-Used by StateLayer and Surface internally, and by Checkbox, RadioButton, Switch, TextField and NavigationRail for their own interaction-driven animation. A component that renders the Pressable itself and needs the same values reads them through Pressable's `interactionRef` prop instead.
+Used by StateLayer and Surface internally, and by Checkbox, RadioButton, Switch and TextField for their own interaction-driven animation. A component that renders the Pressable itself and needs the same values reads them through Pressable's `interactionRef` prop instead.
 
 ### usePresence
 
@@ -147,7 +147,7 @@ const { mounted, progress, fade } = useOverlayPresence(open, speed);
 if (!mounted) return null;
 ```
 
-`mounted` turns `true` on open and `false` when `fade` finishes on close. The enter springs start once the content has mounted, so a slow first render cannot swallow the animation. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md), the standard [bottom sheet](../components/bottom-sheet.md) and, through [`StandardEdgeSheet`](./overlay.md#edge-sheets), the standard [side sheet](../components/side-sheets.md) and [navigation drawer](../components/navigation-drawer.md).
+`mounted` turns `true` on open and `false` when `fade` finishes on close. The enter springs start once the content has mounted, so a slow first render cannot swallow the animation. Unlike `usePresence`, the springs come from `useMotionConfig`, so reduced motion applies, and content that is open on its first render animates in. Used by [`Overlay`](./overlay.md), the web [`FloatingLayer`](./floating-layer.md), the standard [bottom sheet](../components/bottom-sheet.md) and, through [`StandardEdgeSheet`](./overlay.md#edge-sheets), the standard [side sheet](../components/side-sheets.md), [navigation drawer](../components/navigation-drawer.md) and [navigation rail](../components/navigation-rail.md) that hides while collapsed.
 
 ### useAnchorRect
 

@@ -37,14 +37,20 @@ type BadgeProps = {
   /** Whether the badge is visible. Defaults to true. */
   visible?: boolean;
 
-  /** The content to wrap (typically an Icon). */
-  children: React.ReactNode;
+  /** The content to wrap (typically an Icon). Without it the badge sits where it is written. */
+  children?: React.ReactNode;
 
   /** Style for the outer wrapper. */
   style?: StyleProp<ViewStyle>;
 
   /** Style for the badge indicator itself. */
   badgeStyle?: StyleProp<ViewStyle>;
+
+  /** Identifies the badge in tests. */
+  testID?: string;
+
+  /** Replaces the label a screen reader reads: the count, the label, or "New notification". */
+  accessibilityLabel?: string;
 };
 
 // =============================================================================
@@ -73,11 +79,24 @@ function getAccessibilityLabel(size: BadgeSize, count: number | undefined, label
 // Component
 // =============================================================================
 
-function Badge({ size = 'small', count, label, visible = true, children, style, badgeStyle }: BadgeProps) {
+function Badge({
+  size = 'small',
+  count,
+  label,
+  visible = true,
+  children,
+  style,
+  badgeStyle,
+  testID,
+  accessibilityLabel: accessibilityLabelProp,
+}: BadgeProps) {
   const displayLabel = size === 'large' ? formatBadgeLabel(count, label) : undefined;
-  const accessibilityLabel = getAccessibilityLabel(size, count, label);
+  const accessibilityLabel = accessibilityLabelProp ?? getAccessibilityLabel(size, count, label);
 
-  styles.useVariants({ size, visible });
+  // With nothing to anchor to, the badge takes its own room in the layout.
+  const anchored = children !== undefined && children !== null;
+
+  styles.useVariants({ size, visible, anchored });
 
   return (
     <View style={[styles.wrapper, style]}>
@@ -90,6 +109,7 @@ function Badge({ size = 'small', count, label, visible = true, children, style, 
           size="small"
           style={[styles.badge, badgeStyle]}
           numberOfLines={1}
+          testID={testID}
           accessibilityLabel={accessibilityLabel}
           accessibilityRole="text"
         >
@@ -112,11 +132,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   badge: {
     zIndex: 1,
-    position: 'absolute',
     color: theme.scheme.onError,
     backgroundColor: theme.scheme.error,
 
-    alignSelf: 'flex-end',
     textAlign: 'center',
     textAlignVertical: 'center',
     overflow: 'hidden',
@@ -127,13 +145,8 @@ const styles = StyleSheet.create((theme) => ({
           width: 6,
           height: 6,
           borderRadius: 3,
-          top: 0,
-          right: 0,
         },
         large: {
-          top: -4,
-          left: '100%',
-          marginLeft: -12,
           height: 16,
           minWidth: 16,
           borderRadius: 8,
@@ -148,7 +161,20 @@ const styles = StyleSheet.create((theme) => ({
           display: 'none',
         },
       },
+      anchored: {
+        true: {
+          position: 'absolute',
+          alignSelf: 'flex-end',
+        },
+        false: {
+          alignSelf: 'flex-start',
+        },
+      },
     },
+    compoundVariants: [
+      { anchored: true, size: 'small', styles: { top: 0, right: 0 } },
+      { anchored: true, size: 'large', styles: { top: -4, left: '100%', marginLeft: -12 } },
+    ],
   },
 }));
 

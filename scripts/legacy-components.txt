@@ -7,6 +7,5 @@ src/components/custom/tabs-view.tsx
 src/components/custom/top-tabs-view.tsx
 src/components/ui/badge.tsx
 src/components/ui/lists.tsx
-src/components/ui/navigation-rail.tsx
 src/components/ui/progress-indicator.tsx
 src/components/ui/slider.tsx

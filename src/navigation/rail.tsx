@@ -64,7 +64,7 @@ type RailNavigatorProps = DefaultNavigatorOptions<
   RailNavigationProp<ParamListBase>
 > &
   TabRouterOptions & {
-    /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'modal'. */
+    /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'standard'. */
     mode?: NavigationRailMode;
     /** Header content rendered below the menu button in the rail (FAB, etc.). */
     header?: React.ReactNode;
@@ -144,10 +144,10 @@ function RailNavigator({
       canPreventDefault: true,
     });
 
-    if (!event.defaultPrevented) {
-      navigation.navigate(name);
-    }
-  }, [state.routes, navigation]);
+    if (event.defaultPrevented) return false;
+    if (name !== state.routes[state.index]?.name) navigation.navigate(name);
+    return true;
+  }, [state.routes, state.index, navigation]);
 
   return (
     <NavigationContent>
