@@ -158,7 +158,7 @@ The month and year button is not a `Button`. The spec draws it in `onSurfaceVari
 ## Accessibility
 
 - The container has `role="dialog"`, with `aria-modal` and `accessibilityViewIsModal`, and it is named by `accessibilityLabel`.
-- Every date announces its full date, with the weekday, month, day and year ("Wednesday, August 17, 2022"), and today's adds "Today, ". The cell reports `selected` and `disabled`, and the grid has the `grid` role. Weekday letters have the `columnheader` role and announce the whole weekday name.
+- Every date announces its full date, with the weekday, month, day and year ("Wednesday, August 17, 2022"), and today's adds "Today, ". The cell reports `selected` and `disabled` (`aria-pressed` for the selection on web), and the grid has the `grid` role. Weekday letters have the `columnheader` role and announce the whole weekday name.
 - Dates and years reach 48dp with `hitSlop`, as the spec asks.
 - The month and year button reports `aria-expanded` and is named by its label. The arrow is hidden from the accessibility tree.
 - The scrim is a button labelled `scrimLabel`, and the hardware back button closes the picker through `onRequestClose`.
@@ -179,4 +179,4 @@ The month and year button is not a `Button`. The spec draws it in `onSurfaceVari
 - The first interactive element does not take focus when the picker opens, and a keyboard Escape is left to the `Modal`'s `onRequestClose`. Neither has been checked on a device.
 - The grid uses seven equal columns of the picker's width, so a narrow window shrinks the date rows' spacing and not the 40dp dates. This has not been checked on a device.
 
-<!-- docs-sync: 529d30787b4d -->
+<!-- docs-sync: 775ac54d2da3 -->

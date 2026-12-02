@@ -448,6 +448,8 @@ function SplitButtonTrailing({ onPress, accessibilityLabel, children, ...props }
       // `Button` spreads its props after its own accessibility state, so this replaces it and carries `disabled`.
       accessibilityState={trailingProps.accessibilityState}
       accessibilityHint={trailingProps.accessibilityHint}
+      // RN Web does not read `accessibilityState`, so the web attribute is set by hand.
+      {...(Platform.OS === 'web' && { 'aria-expanded': trailingProps.accessibilityState.expanded })}
       onPress={handlePress}
       {...props}
     >

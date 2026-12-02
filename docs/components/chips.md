@@ -166,7 +166,7 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 ## Accessibility
 
 - An assist or suggestion chip is `accessibilityRole="button"`. A filter or input chip is a `checkbox`, or a `radio` inside a single-selection `ChipGroup`, with `accessibilityState.checked`.
-- `checked` is passed through `accessibilityState` only. React Native Web 0.21.4 reads `aria-checked` or `accessibilityChecked`, not `accessibilityState`, so a `checkbox` or `radio` chip gets no `aria-checked` on web. This follows from the library source and has not been checked in a browser.
+- A filter or input chip reports `checked` through `accessibilityState` on native and `aria-checked` on web.
 - The label text names the chip. A chip with no `Text` and no `accessibilityLabel` warns in dev. The dev composition checks also warn for an avatar together with a leading icon, an avatar on a chip that is not an input chip, a trailing icon on an assist or suggestion chip, and a chip in a selecting group with no `value`. They read a chip's direct children only, so parts wrapped in a component of the consumer's own are not seen, and a chip built that way needs an `accessibilityLabel` to silence the first.
 - An `Icon` in a chip and the avatar are hidden from the accessibility tree.
 - The 32dp container gets 8dp of vertical `hitSlop` to reach 48dp.
@@ -180,4 +180,4 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 - Input chip editing, reordering between fields and expansion are not provided. `draggable` passes through to `Pressable`.
 - The checkmark appears with no layout animation.
 
-<!-- docs-sync: 71ea67db016a -->
+<!-- docs-sync: f16fab8d15ec -->

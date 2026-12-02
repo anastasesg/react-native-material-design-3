@@ -9,6 +9,7 @@ import {
   Image,
   type ImageProps,
   type ImageStyle,
+  Platform,
   type StyleProp,
   type TextStyle,
   View,
@@ -358,8 +359,8 @@ function Chip({
   // A selectable chip is a checkbox, or a radio inside a single-selection group. An action chip is a button.
   const a11yRole = !selectable ? 'button' : group?.selectionMode === 'single' ? 'radio' : 'checkbox';
 
-  // `checked` goes on web too: RN Web maps it to `aria-checked`, which is the right attribute for the
-  // `checkbox` and `radio` roles (unlike a button's `selected`, which maps to the wrong one).
+  // RN Web does not read `accessibilityState`, so a selectable chip also sets `aria-checked` on web, the
+  // right attribute for the `checkbox` and `radio` roles.
   const a11yState = useMemo(
     () => ({ disabled, checked: selectable ? selected : undefined }),
     [disabled, selectable, selected],
@@ -400,6 +401,7 @@ function Chip({
       accessibilityRole={a11yRole}
       accessibilityState={a11yState}
       accessibilityLabel={accessibilityLabel}
+      {...(selectable && Platform.OS === 'web' && { 'aria-checked': selected })}
       {...props}
     >
       <Surface

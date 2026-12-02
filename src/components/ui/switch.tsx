@@ -6,7 +6,7 @@
 
 import React from 'react';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -170,6 +170,8 @@ function Switch({
         checked: selected,
         disabled,
       }}
+      // RN Web does not read `accessibilityState`, so the web attribute is set by hand.
+      {...(Platform.OS === 'web' && { 'aria-checked': selected })}
       accessibilityLabel={accessibilityLabel}
     >
       <SelectionAmbient reset value={{ selected }}>

@@ -6,7 +6,7 @@
 
 import React from 'react';
 import type { Insets, ScrollViewInstance, StyleProp, ViewProps, ViewStyle } from 'react-native';
-import { ScrollView, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Overlay, OverlayCard } from '@/components/custom/overlay';
@@ -886,6 +886,8 @@ const SelectableCell = React.memo(function ({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected, disabled }}
+      // Web: RN Web does not read `accessibilityState`, and `aria-selected` is invalid on a `button`.
+      {...(Platform.OS === 'web' && { 'aria-pressed': selected })}
     >
       <Surface shape="full" style={cellStyles.container}>
         <StateLayer color={stateLayerColor} />

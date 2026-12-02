@@ -6,7 +6,7 @@
 
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -157,6 +157,10 @@ function Checkbox({
         checked: value === 'indeterminate' ? 'mixed' : value === 'selected',
         disabled,
       }}
+      // RN Web does not read `accessibilityState`, so the web attribute is set by hand.
+      {...(Platform.OS === 'web' && {
+        'aria-checked': value === 'indeterminate' ? ('mixed' as const) : value === 'selected',
+      })}
       accessibilityLabel={accessibilityLabel}
     >
       <SelectionAmbient reset value={{ selected: value === 'selected' }}>

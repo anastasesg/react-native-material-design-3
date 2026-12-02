@@ -7,6 +7,7 @@
 import React from 'react';
 import {
   Modal,
+  Platform,
   type StyleProp,
   TextInput as NativeTextInput,
   type TextInputProps,
@@ -378,6 +379,8 @@ function SearchBar({ style, children, accessibilityLabel = 'Search', onPress, ..
       accessibilityRole="search"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled, expanded: open }}
+      // RN Web does not read `accessibilityState`, so the web attribute is set by hand.
+      {...(Platform.OS === 'web' && { 'aria-expanded': open })}
       {...props}
     >
       <Surface shape="full" elevation={disabled ? 0 : BAR_ELEVATION} style={[searchStyles.bar, style]}>

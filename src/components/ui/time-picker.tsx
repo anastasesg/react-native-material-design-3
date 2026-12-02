@@ -792,7 +792,7 @@ function TimeField({ field, accessibilityLabel, style }: TimeFieldProps) {
       // The label replaces the text for a screen reader, so it carries the value too.
       accessibilityLabel={`${accessibilityLabel} ${text}`}
       accessibilityState={{ selected: active }}
-      // Web: a toggle reports `aria-pressed`; RN Web maps `selected` to the wrong attribute.
+      // Web: RN Web does not read `accessibilityState`, so a toggle reports `aria-pressed`.
       {...(Platform.OS === 'web' && { 'aria-pressed': active })}
     >
       <Surface shape="large" style={[fieldStyles.container, style]}>

@@ -482,9 +482,8 @@ function IconButtonBody({
       accessibilityState={a11yState}
       accessibilityLabel={resolvedA11yLabel}
       accessibilityHint={accessibilityLabel && tooltip ? tooltip : undefined}
-      // Web: aria-pressed is semantically correct for toggle buttons (RN Web maps
-      // accessibilityState.selected to aria-selected, which is wrong for toggles).
-      // Ignored on native platforms.
+      // Web: RN Web does not read `accessibilityState`, so a toggle sets `aria-pressed`, the right
+      // attribute for a button (`aria-selected` is invalid on one). Ignored on native platforms.
       {...(toggle && { 'aria-pressed': selected })}
       {...props}
     >

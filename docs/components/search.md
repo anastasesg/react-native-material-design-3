@@ -138,7 +138,7 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 
 ## Accessibility
 
-- The bar has `accessibilityRole="search"`, an `accessibilityLabel` (default `'Search'`) and `accessibilityState` with `disabled` and `expanded`.
+- The bar has `accessibilityRole="search"`, an `accessibilityLabel` (default `'Search'`) and `accessibilityState` with `disabled` and `expanded` (`aria-expanded` on web).
 - A bare `Icon` in `SearchLeading` is hidden from the accessibility tree. An `IconButton` placed in the slot is not, and needs an `accessibilityLabel`.
 - The scrim of the docked layout is a button labelled `'Close search'`.
 - `SearchBack` is labelled `'Back'` and the hardware back button closes the overlay through `onRequestClose`.
@@ -153,4 +153,4 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 - `usePresence` is not used because it ignores reduced motion; the root keeps its own presence on `useMotionConfig`.
 - The divided style and predictive back are not built.
 
-<!-- docs-sync: 4e731c01733b -->
+<!-- docs-sync: 4df90877bd88 -->

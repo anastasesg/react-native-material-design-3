@@ -6,7 +6,7 @@
 
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import Animated, {
   Easing,
   Extrapolation,
@@ -234,6 +234,8 @@ function RadioButton({
         checked: selected,
         disabled,
       }}
+      // RN Web does not read `accessibilityState`, so the web attribute is set by hand.
+      {...(Platform.OS === 'web' && { 'aria-checked': selected })}
       accessibilityLabel={accessibilityLabel}
     >
       {/* The content reads this button's own selection, never the one a group gave the button. */}

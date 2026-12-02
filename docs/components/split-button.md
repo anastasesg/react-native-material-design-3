@@ -342,7 +342,7 @@ Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant`
 
 - **Root View**: `accessibilityRole="none"` — the root is a layout container, not an interactive element. Each half has its own role.
 - **Leading half**: `accessibilityRole="button"` with `accessibilityState={{ disabled }}`, from `Button`.
-- **Trailing half**: `accessibilityRole="button"` with `accessibilityState={{ expanded, disabled }}` — the `expanded` state tells screen readers this is a disclosure control. VoiceOver announces: "More options, collapsed/expanded, button". On iOS an `accessibilityHint` of "Expanded"/"Collapsed" supplements it. `SplitButtonTrailing` sets both.
+- **Trailing half**: `accessibilityRole="button"` with `accessibilityState={{ expanded, disabled }}` — the `expanded` state tells screen readers this is a disclosure control. VoiceOver announces: "More options, collapsed/expanded, button". On iOS an `accessibilityHint` of "Expanded"/"Collapsed" supplements it, and on web `aria-expanded` carries the state. `SplitButtonTrailing` sets all of them.
 - **Trailing label**: falls back to "More options" when `accessibilityLabel` is not provided. A dev warning encourages a descriptive label (e.g., "More save options").
 
 ### Touch Targets
@@ -513,4 +513,4 @@ const [menuOpen, setMenuOpen] = useState(false);
 </SplitButton>
 ```
 
-<!-- docs-sync: 220bf88c1f04 -->
+<!-- docs-sync: e6490e4c9ddc -->

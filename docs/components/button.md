@@ -331,7 +331,7 @@ Exception: disabled outlined buttons retain `borderColor: scheme.outlineVariant`
 - `accessibilityRole="button"` — always, even for toggle buttons (`"togglebutton"` has no native equivalent on iOS/Android and silently falls back)
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.checked` — set on **native** platforms (iOS/Android) when toggle is active. VoiceOver announces "checked/not checked" and TalkBack announces toggle state reliably for `checked`. Not used on web.
-- `aria-pressed` — set on **web** for toggle buttons. This is the correct ARIA semantic for toggles (`aria-selected` would be wrong for a button role). React Native Web maps `accessibilityState.selected` to `aria-selected`, so we bypass that and set `aria-pressed` explicitly.
+- `aria-pressed` — set on **web** for toggle buttons. This is the correct ARIA semantic for toggles (`aria-selected` would be wrong for a button role). React Native Web 0.21.4 does not read `accessibilityState`, so `aria-pressed` is set explicitly.
 - An `Icon` inside the button is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon name as a separate element alongside the label text. Pass `aria-hidden={false}` to expose it.
 
 ### Touch Targets
@@ -475,4 +475,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: aa75c0a654fb -->
+<!-- docs-sync: 41b90b3cdde2 -->

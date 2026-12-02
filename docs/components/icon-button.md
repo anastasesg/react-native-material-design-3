@@ -339,7 +339,7 @@ For a rich or customized tooltip, leave the prop out and wrap the button. The to
 - `accessibilityRole="button"` — always, even for toggle buttons (`"togglebutton"` has no native equivalent on iOS/Android and silently falls back to a plain View, losing button semantics)
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.checked` — native only, set when toggle is active, reflecting current selection. VoiceOver and TalkBack announce `checked` reliably on `role="button"`, while `selected` is ambiguous.
-- `aria-pressed` — web only, set when toggle is active. RN Web maps `accessibilityState.selected` to `aria-selected`, which is wrong for toggles.
+- `aria-pressed` — web only, set when toggle is active. React Native Web 0.21.4 does not read `accessibilityState`, and `aria-selected` would be wrong for a button.
 - An `Icon` inside the button is hidden from the accessibility tree (`aria-hidden`) so screen readers don't announce the icon glyph name as a separate element alongside the button label. Pass `aria-hidden={false}` to expose it
 
 ### Touch Targets
@@ -511,4 +511,4 @@ import { Icon } from 'react-native-material-design/ui/icon';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 9e29fe3d475b -->
+<!-- docs-sync: fcc7a2046632 -->

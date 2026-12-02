@@ -82,7 +82,8 @@ DEV-only prop-misuse guards written inline (not in an effect), controllable stat
 
 ## Accessibility
 
-- Buttons use `accessibilityRole="button"`. A toggle sets `accessibilityState.checked` on native and `aria-pressed` on web, because RN Web maps `selected` to the wrong ARIA attribute.
+- Buttons use `accessibilityRole="button"`. A toggle sets `accessibilityState.checked` on native and `aria-pressed` on web.
+- RN Web 0.21.4 does not read `accessibilityState` at all (`disabled` is the exception: its `Pressable` turns the `disabled` prop into `aria-disabled`). Wherever `accessibilityState` carries `checked`, `selected` or `expanded`, also set the matching `aria-*` on web, behind `Platform.OS === 'web'`, as `menus.tsx` does: `aria-pressed` for a toggle button, `aria-checked` for a `checkbox`, `radio` or `switch`, `aria-selected` for an item whose role allows it, and `aria-expanded` for a disclosure.
 - Icon-only usage needs an `accessibilityLabel`; warn in `__DEV__` when it is missing.
 - Icons beside a visible label are hidden from the accessibility tree with `aria-hidden`. `Icon` does it by itself inside a `Content` host.
 - Smaller sizes reach 48dp with `hitSlop`.
