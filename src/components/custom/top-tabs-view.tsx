@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { type KeptScreen, KeptScreens } from '@/components/custom/kept-screens';
 import { Icon, type MaterialSymbol } from '@/components/ui/icon';
 import { Tab, Tabs as TabsComponent, type TabVariant } from '@/components/ui/tabs';
 import { Text } from '@/components/ui/text';
@@ -39,8 +39,10 @@ type TopTabsViewProps = {
   items: TopTabsViewItem[];
   /** Route name of the focused tab. */
   value: string;
-  /** Rendered screen of the focused route. */
-  content: ReactNode;
+  /** Every route's screen, in route order. A screen mounts the first time its route is focused and stays mounted. */
+  screens: KeptScreen[];
+  /** Key of the focused route. */
+  focusedKey: string;
   /** Tab bar variant: 'primary' or 'secondary'. */
   variant?: TabVariant;
   /** Whether the tab bar is horizontally scrollable. */
@@ -54,7 +56,8 @@ type TopTabsViewProps = {
 function TopTabsView({
   items,
   value,
-  content,
+  screens,
+  focusedKey,
   variant = 'primary',
   scrollable = false,
   onSelect,
@@ -75,7 +78,10 @@ function TopTabsView({
           </Tab>
         ))}
       </TabsComponent>
-      <View style={styles.content}>{content}</View>
+      <View style={styles.content}>
+        {/* The spec pairs Tabs with a lateral slide, which is not built, so the screens swap without a transition. */}
+        <KeptScreens screens={screens} focusedKey={focusedKey} transition="none" />
+      </View>
     </View>
   );
 }

@@ -172,6 +172,7 @@ A modal drawer slides in from the start edge. A standard drawer grows from nothi
 
 - Every press on an item emits `drawerItemPress`, a press on the focused one included. Calling `preventDefault()` on the event stops the navigation and leaves the drawer open. Otherwise a press on another screen's item goes to that screen and closes the drawer, in both variants. A press on the focused screen's item does not navigate, so the screen keeps its params: it closes a modal drawer and leaves a standard one open.
 - `drawerOpen` and `drawerClose` fire when the drawer opens and closes.
+- A screen mounts the first time its item is chosen and stays mounted, so its state and scroll position survive a switch. Switching fades the old screen out and then the new one in, as the M3 top-level transition does. A screen that is not focused is hidden from touch and from screen readers, but it stays laid out and its effects keep running. Work that should happen whenever the screen is shown belongs in `useFocusEffect` or behind `useIsFocused`, not in a mount effect.
 - `useDrawer()` returns `{ open, close, toggle, isOpen, focusedLabel }` to a component under the navigator, a screen included, and throws outside it. `focusedLabel` is the focused screen's label.
 - `DrawerTrigger`, `DrawerAppbar` and `DrawerAppbarTitle` are described in [App bar](./app-bar.md).
 

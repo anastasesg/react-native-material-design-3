@@ -2,6 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { type KeptScreen, KeptScreens } from '@/components/custom/kept-screens';
 import type { PressableProps } from '@/components/custom/pressable';
 import { PressTrigger } from '@/components/custom/trigger';
 import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
@@ -142,8 +143,10 @@ type DrawerViewProps = {
   items: DrawerViewItem[];
   /** Route name of the focused item. */
   value: string;
-  /** Rendered screen of the focused route. */
-  content: React.ReactNode;
+  /** Every route's screen, in route order. A screen mounts the first time its route is focused and stays mounted. */
+  screens: KeptScreen[];
+  /** Key of the focused route. */
+  focusedKey: string;
   /** Drawer variant. Default: 'modal'. */
   variant?: NavigationDrawerVariant;
   /** Composable app bar rendered above the content area. Use DrawerAppbar. */
@@ -154,7 +157,16 @@ type DrawerViewProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-function DrawerView({ items, value, content, variant = 'modal', appbar, onSelect, onOpenChange }: DrawerViewProps) {
+function DrawerView({
+  items,
+  value,
+  screens,
+  focusedKey,
+  variant = 'modal',
+  appbar,
+  onSelect,
+  onOpenChange,
+}: DrawerViewProps) {
   // The setter reports changes only, so opening an open drawer or closing a closed one emits nothing.
   const [drawerOpen, setDrawerOpen] = useControllableState({ defaultValue: false, onChange: onOpenChange });
 
@@ -209,7 +221,9 @@ function DrawerView({ items, value, content, variant = 'modal', appbar, onSelect
 
         <View style={styles.main}>
           {appbar}
-          <View style={styles.content}>{content}</View>
+          <View style={styles.content}>
+            <KeptScreens screens={screens} focusedKey={focusedKey} />
+          </View>
         </View>
       </View>
     </DrawerContext.Provider>

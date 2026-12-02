@@ -31,7 +31,7 @@ type DrawerContentProps = NavigatorContentProps<DrawerScreenOptions, DrawerNavig
 
 function DrawerContent({ state, descriptors, actions, emitter, variant, appbar }: DrawerContentProps) {
   const focusedRoute = state.routes[state.index]!;
-  const focusedDescriptor = descriptors[focusedRoute.key]!;
+  const screens = state.routes.map((route) => ({ key: route.key, render: descriptors[route.key]!.render }));
 
   const items = state.routes.map((route) => {
     const { options } = descriptors[route.key]!;
@@ -71,7 +71,8 @@ function DrawerContent({ state, descriptors, actions, emitter, variant, appbar }
     <DrawerView
       items={items}
       value={focusedRoute.name}
-      content={focusedDescriptor.render()}
+      screens={screens}
+      focusedKey={focusedRoute.key}
       variant={variant}
       appbar={appbar}
       onSelect={handleSelect}

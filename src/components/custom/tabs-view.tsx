@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { type KeptScreen, KeptScreens } from '@/components/custom/kept-screens';
 import { Icon, type MaterialSymbol } from '@/components/ui/icon';
 import { NavigationBar, NavigationBarItem, type NavigationBarItemLayout } from '@/components/ui/navigation-bar';
 import { Text } from '@/components/ui/text';
@@ -45,18 +45,22 @@ type TabsViewProps = {
   items: TabsViewItem[];
   /** Route name of the focused tab. */
   value: string;
-  /** Rendered screen of the focused route. */
-  content: ReactNode;
+  /** Every route's screen, in route order. A screen mounts the first time its route is focused and stays mounted. */
+  screens: KeptScreen[];
+  /** Key of the focused route. */
+  focusedKey: string;
   itemLayout?: NavigationBarItemLayout;
   /** Called on every press of a tab, the focused one included. */
   onPress: (name: string) => void;
   onLongPress: (name: string) => void;
 };
 
-function TabsView({ items, value, content, itemLayout = 'vertical', onPress, onLongPress }: TabsViewProps) {
+function TabsView({ items, value, screens, focusedKey, itemLayout = 'vertical', onPress, onLongPress }: TabsViewProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.content}>{content}</View>
+      <View style={styles.content}>
+        <KeptScreens screens={screens} focusedKey={focusedKey} />
+      </View>
       <NavigationBar value={value} itemLayout={itemLayout}>
         {items.map((item) => (
           <NavigationBarItem

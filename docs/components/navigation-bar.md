@@ -94,6 +94,8 @@ Pressing an item makes it active. Pressing the active item keeps it active. The 
 
 The navigator emits `tabPress` on every press of a tab, the focused one included, and navigates only to a tab that is not focused. Calling `preventDefault()` on the event stops the navigation. It emits `tabLongPress` on a long press, which does not switch tabs.
 
+A screen mounts the first time its tab is focused and stays mounted, so its state and scroll position survive a switch. Switching fades the old screen out and then the new one in, as the M3 top-level transition does. A screen that is not focused is hidden from touch and from screen readers, but it stays laid out and its effects keep running. Work that should happen whenever the tab is shown belongs in `useFocusEffect` or behind `useIsFocused`, not in a mount effect.
+
 ---
 
 ## Customization
@@ -128,7 +130,6 @@ The navigator emits `tabPress` on every press of a tab, the focused one included
 - Without `value` or `defaultValue`, no item is active.
 - An item cannot be disabled.
 - A vertical item without an icon is not supported: its text overlaps the indicator.
-- The tabs navigator renders the focused screen only, with no transition between screens. Leaving a screen unmounts it, so its state and scroll position are lost.
 - The tabs navigator has no screen options for a badge or an accessibility label.
 
 ---
@@ -168,4 +169,4 @@ export type { NavigationBarItemLayout, NavigationBarItemProps, NavigationBarProp
 export { NavigationBar, NavigationBarItem, useNavigationBar };
 ```
 
-<!-- docs-sync: f735bab91138 -->
+<!-- docs-sync: 1c37a943e1a3 -->

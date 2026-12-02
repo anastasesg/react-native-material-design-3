@@ -88,7 +88,8 @@ function TabsNavigator({
   });
 
   const focusedRoute = state.routes[state.index]!;
-  const focusedDescriptor = descriptors[focusedRoute.key]!;
+
+  const screens = state.routes.map((route) => ({ key: route.key, render: descriptors[route.key]!.render }));
 
   const items = state.routes.map((route) => {
     const { options } = descriptors[route.key]!;
@@ -127,7 +128,8 @@ function TabsNavigator({
       <TabsView
         items={items}
         value={focusedRoute.name}
-        content={focusedDescriptor.render()}
+        screens={screens}
+        focusedKey={focusedRoute.key}
         itemLayout={itemLayout}
         onPress={handlePress}
         onLongPress={handleLongPress}

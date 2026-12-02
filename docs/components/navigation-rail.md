@@ -171,6 +171,8 @@ The navigator emits `railItemPress` on every press of an item, the focused one i
 
 `useRail()` returns `expand`, `collapse`, `toggle`, `isExpanded` and `focusedLabel` anywhere inside the navigator. `RailAppbar` and `RailAppbarTitle` build an app bar that shows the focused screen's label.
 
+A screen mounts the first time its item is chosen and stays mounted, so its state and scroll position survive a switch. Switching fades the old screen out and then the new one in, as the M3 top-level transition does. A screen that is not focused is hidden from touch and from screen readers, but it stays laid out and its effects keep running. Work that should happen whenever the screen is shown belongs in `useFocusEffect` or behind `useIsFocused`, not in a mount effect.
+
 ---
 
 ## Customization
@@ -204,7 +206,6 @@ The navigator emits `railItemPress` on every press of an item, the focused one i
 - The text and the indicator do not cross-fade or morph between the collapsed and expanded layouts.
 - The rail does not choose `mode` or its expanded state from the window size.
 - An item cannot be disabled.
-- The rail navigators render the focused screen only, with no transition between screens. Leaving a screen unmounts it, so its state and scroll position are lost.
 - The rail navigators have no screen options for a selected icon, a badge or an accessibility label.
 
 ---
@@ -280,4 +281,4 @@ export {
 };
 ```
 
-<!-- docs-sync: f246dbb7457e -->
+<!-- docs-sync: 0d8384e179b6 -->

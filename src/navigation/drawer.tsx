@@ -105,7 +105,7 @@ function DrawerNavigator({
   });
 
   const focusedRoute = state.routes[state.index]!;
-  const focusedDescriptor = descriptors[focusedRoute.key]!;
+  const screens = state.routes.map((route) => ({ key: route.key, render: descriptors[route.key]!.render }));
 
   const items = React.useMemo(
     () =>
@@ -150,7 +150,8 @@ function DrawerNavigator({
       <DrawerView
         items={items}
         value={focusedRoute.name}
-        content={focusedDescriptor.render()}
+        screens={screens}
+        focusedKey={focusedRoute.key}
         variant={variant}
         appbar={appbar}
         onSelect={handleSelect}

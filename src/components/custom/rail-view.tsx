@@ -2,6 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { type KeptScreen, KeptScreens } from '@/components/custom/kept-screens';
 import { AppbarHeader, type AppbarHeaderProps, AppbarTitle, type AppbarTitleProps } from '@/components/ui/app-bar';
 import { Divider } from '@/components/ui/divider';
 import { Icon, type MaterialSymbol } from '@/components/ui/icon';
@@ -127,8 +128,10 @@ type RailViewProps = {
   items: RailViewItem[];
   /** Route name of the focused item. */
   value: string;
-  /** Rendered screen of the focused route. */
-  content: React.ReactNode;
+  /** Every route's screen, in route order. A screen mounts the first time its route is focused and stays mounted. */
+  screens: KeptScreen[];
+  /** Key of the focused route. */
+  focusedKey: string;
   /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'standard'. */
   mode?: NavigationRailMode;
   /** Header content rendered below the menu button in the rail (FAB, etc.). */
@@ -148,7 +151,8 @@ type RailViewProps = {
 function RailView({
   items,
   value,
-  content,
+  screens,
+  focusedKey,
   mode = 'standard',
   header,
   alignItems,
@@ -218,7 +222,9 @@ function RailView({
         {/* Content area */}
         <View style={styles.content}>
           {appbar}
-          <View style={styles.content}>{content}</View>
+          <View style={styles.content}>
+            <KeptScreens screens={screens} focusedKey={focusedKey} />
+          </View>
         </View>
       </View>
     </RailContext.Provider>
