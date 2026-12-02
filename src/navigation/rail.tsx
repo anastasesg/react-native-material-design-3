@@ -157,13 +157,14 @@ function RailNavigator({
         screens={screens}
         focusedKey={focusedRoute.key}
         mode={mode}
-        header={header}
         alignItems={alignItems}
         expandedWidth={expandedWidth}
         appbar={appbar}
         onSelect={handleSelect}
         onExpandedChange={handleExpandedChange}
-      />
+      >
+        {header}
+      </RailView>
     </NavigationContent>
   );
 }

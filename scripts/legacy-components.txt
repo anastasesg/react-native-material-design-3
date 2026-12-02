@@ -1,10 +1,6 @@
 # Files allowed to break the component standard (.claude/rules/components.md) until they are rewritten.
 # Read by scripts/check-components.sh and eslint.config.mjs. Remove an entry when its file is clean; the checker fails on a clean file that is still listed.
-src/components/custom/drawer-view.tsx
 src/components/custom/pressable.tsx
-src/components/custom/rail-view.tsx
-src/components/custom/tabs-view.tsx
-src/components/custom/top-tabs-view.tsx
 src/components/ui/badge.tsx
 src/components/ui/progress-indicator.tsx
 src/components/ui/slider.tsx

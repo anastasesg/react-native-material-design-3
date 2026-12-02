@@ -65,6 +65,9 @@ violations_for() {
   [ "$(count_child_type "$f")" -gt 0 ] && v+=(child-type)
   local content
   content="$(count_code "^\s+($content_names)\??:\s*(React\.)?(ReactNode|ReactElement|string|MaterialSymbol)\b" "$f")"
+  # A shared navigator view takes the route's icon and label as plain data from the adapter's screen options, and
+  # renders them as `Icon` and `Text` children itself. Only its ReactNode props are checked.
+  case "$f" in "$root/src/components/custom/"*-view.tsx) content=0 ;; esac
   local nodes
   nodes="$(rg -n --no-heading '^\s+\w+\??:\s*(React\.)?ReactNode\b' "$f" 2>/dev/null | rg -v '^[0-9]+:\s*children\b' | wc -l | tr -d ' ')"
   [ "$((content + nodes))" -gt 0 ] && v+=(content-prop)

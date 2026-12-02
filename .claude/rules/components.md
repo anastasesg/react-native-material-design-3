@@ -21,7 +21,7 @@ The consumer assembles a component from sub-components. The parent owns state an
 - No child-type scanning in render. A parent must not walk `children` with `child.type === X` to find slots, count children or move them. Each sub-component renders itself where the consumer put it. Scanning `children` inside an `if (__DEV__)` block to warn about bad composition is allowed (`childGuard`, `warnUnexpectedChild`).
 - A component whose layout needs a slot (a trailing area, an anchor) exposes a sub-component for that slot rather than splitting its children.
 
-`scripts/check-components.sh` enforces these, and also flags a file under `src/components/ui/` that imports a runtime `use*` hook from another `ui/` file (`cross-hook`). ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`, and both the checker and ESLint exempt `slot.tsx` from the `cloneElement` ban.
+`scripts/check-components.sh` enforces these, and also flags a file under `src/components/ui/` that imports a runtime `use*` hook from another `ui/` file (`cross-hook`). ESLint bans `cloneElement`, `forwardRef` and `any` in `src/`, and both the checker and ESLint exempt `slot.tsx` from the `cloneElement` ban. The shared navigator views (`src/components/custom/*-view.tsx`) take the route's icon and label as plain data from the adapter's screen options, so the checker applies only its `ReactNode` check to them.
 
 ## Composition
 

@@ -135,7 +135,7 @@ type RailViewProps = {
   /** How the expanded rail behaves: standard (inline) or modal (overlay). Default: 'standard'. */
   mode?: NavigationRailMode;
   /** Header content rendered below the menu button in the rail (FAB, etc.). */
-  header?: React.ReactNode;
+  children?: React.ReactNode;
   /** Alignment of items within the rail. */
   alignItems?: NavigationRailAlignment;
   /** Width of the expanded rail. Clamped to 220-360dp. */
@@ -154,7 +154,7 @@ function RailView({
   screens,
   focusedKey,
   mode = 'standard',
-  header,
+  children,
   alignItems,
   expandedWidth,
   appbar,
@@ -195,7 +195,7 @@ function RailView({
             <NavigationRailTrigger asChild>
               <RailMenuButton />
             </NavigationRailTrigger>
-            {header}
+            {children}
           </NavigationRailHeader>
           <NavigationRailItems alignItems={alignItems}>
             {sections.map((group, groupIndex) => (
