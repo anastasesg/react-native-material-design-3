@@ -76,13 +76,11 @@ const FAB_ICON_SIZE: Record<FABSize, number> = { small: 24, regular: 24, medium:
  * For container styles (`primaryContainer`, etc.), published tokens confirm this:
  * `md.comp.fab.primary-container.hovered.state-layer.color = on-primary-container`.
  *
- * For non-container Expressive styles (`primary`, `secondary`, `tertiary`), no tokens
- * are published. The spec prose says "state layer = primary" for the `primary` style,
- * which contradicts the general "state layer = icon color" rule (icon = `onPrimary`).
- * We follow the general rule (state layer = icon color = `onPrimary`) until Compose
- * or published tokens clarify the intended behavior.
+ * For the Expressive styles `primary`, `secondary` and `tertiary`, the tokens are published
+ * the same way: `md.comp.fab.primary.hovered.state-layer.color = on-primary`, and likewise
+ * for `focused`, `pressed` and the other two styles (`on-secondary`, `on-tertiary`).
  *
- * TODO: verify against Compose reference implementation when accessible.
+ * `surface` is published too: `md.comp.fab.surface.hover.state-layer.color = primary`.
  */
 const FAB_STATE_LAYER_COLOR: Record<FABColorStyle, keyof Scheme> = {
   primaryContainer: 'onPrimaryContainer',
@@ -106,8 +104,7 @@ const FAB_DISABLED_CONTAINER_OPACITY = 0.12;
 /**
  * Rest shape per size (M3 spec tokens):
  * - small   → `medium` (12dp) — `md.sys.shape.corner.medium` (baseline, deprecated)
- * - regular → `large` (16dp) — **unconfirmed**: no published `md.comp.fab.regular.container.shape`
- *   token exists. Inferred from the progression (medium=12dp deprecated → large=16dp → large-increased=20dp).
+ * - regular → `large` (16dp) — `md.comp.fab.container.shape = corner.large`
  * - medium  → `largeIncreased` (20dp) — `md.comp.fab.medium.container.shape = corner.large-increased`
  * - large   → `xlarge` (28dp) — `md.comp.fab.large.container.shape = corner.extra-large`
  */
