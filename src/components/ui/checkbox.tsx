@@ -330,7 +330,7 @@ const styles = StyleSheet.create((theme) => ({
       disabled: {
         true: {
           borderColor: theme.scheme.onSurface,
-          opacity: 0.38,
+          opacity: theme.state.disabledContent,
         },
         false: {},
       },
@@ -344,7 +344,7 @@ const styles = StyleSheet.create((theme) => ({
     ...StyleSheet.absoluteFillObject,
     borderRadius: CONTAINER_RADIUS,
     backgroundColor: theme.scheme.onSurface,
-    opacity: 0.38,
+    opacity: theme.state.disabledContent,
   },
   iconContainer: {
     position: 'absolute',

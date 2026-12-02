@@ -239,7 +239,7 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
 
     if (disabled) {
       const color = interpolateColor(sel, [0, 1], [t.scheme.onSurface, t.scheme.surface]);
-      const opacity = interpolate(sel, [0, 1], [0.38, 1], Extrapolation.CLAMP);
+      const opacity = interpolate(sel, [0, 1], [t.state.disabledContent, 1], Extrapolation.CLAMP);
       return { backgroundColor: color, opacity };
     }
 
@@ -266,7 +266,7 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
 
     if (disabled) {
       const color = interpolateColor(sel, [0, 1], [t.scheme.surfaceContainerHighest, t.scheme.onSurface]);
-      return { backgroundColor: color, opacity: 0.12 };
+      return { backgroundColor: color, opacity: t.state.disabledContainer };
     }
 
     const color = interpolateColor(sel, [0, 1], [t.scheme.surfaceContainerHighest, t.scheme.primary]);
@@ -281,7 +281,12 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
     if (disabled) {
       return {
         borderColor: t.scheme.onSurface,
-        opacity: interpolate(sel, [0, 0.5, 1], [0.12, 0.12, 0], Extrapolation.CLAMP),
+        opacity: interpolate(
+          sel,
+          [0, 0.5, 1],
+          [t.state.disabledContainer, t.state.disabledContainer, 0],
+          Extrapolation.CLAMP,
+        ),
       };
     }
 
@@ -328,10 +333,10 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
   });
 
   // Icon opacity (visibility by icon mode + disabled dimming)
-  const disabledOpacity = disabled ? 0.38 : 1;
   const animatedIconStyle = useAnimatedStyle(() => {
     'worklet';
     const sel = selectProgress.value;
+    const disabledOpacity = disabled ? animatedTheme.value.state.disabledContent : 1;
 
     if (iconMode === 'both') {
       return { opacity: disabledOpacity };

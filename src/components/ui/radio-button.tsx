@@ -283,7 +283,7 @@ function RadioButtonToggle({ style, containerStyle }: RadioButtonToggleProps) {
     if (disabled) {
       return {
         borderColor: t.scheme.onSurface,
-        opacity: 0.38,
+        opacity: t.state.disabledContent,
       };
     }
     // Interpolate between onSurfaceVariant (unselected) and primary (selected)
@@ -368,7 +368,7 @@ const styles = StyleSheet.create((theme) => ({
       disabled: {
         true: {
           backgroundColor: theme.scheme.onSurface,
-          opacity: 0.38,
+          opacity: theme.state.disabledContent,
         },
         false: {},
       },
