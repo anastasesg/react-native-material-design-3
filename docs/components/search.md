@@ -54,7 +54,7 @@ Nothing scans `children`. `SearchBar` renders where the consumer puts it, `Searc
 
 - `Search` is the root. It owns the open state and the expand and collapse motion.
 - `SearchBar` is the collapsed pill. It is a `Pressable`, a `Surface` and a `StateLayer`, and a press opens the view.
-- `SearchLeading` is the decorative leading slot. A bare `Icon` in it takes the leading icon's size and color and is hidden from the accessibility tree. For a pressable one, place an `IconButton` in the row instead.
+- `SearchLeading` is the leading slot. A bare `Icon` in it takes the leading icon's size and color and is hidden from the accessibility tree. For a pressable one, put an `IconButton` in the slot: it takes the leading color.
 - `SearchInput` is the placeholder text (or the current `value`) in the bar, and a `TextInput` in the header. It takes the props of a `TextInput`.
 - `SearchView` is the expanded overlay. It renders nothing once the search has closed and the close animation has ended.
 - `SearchHeader` is the pill at the top of the view. It starts over the bar and moves up to its place.
@@ -88,7 +88,7 @@ Trailing actions are plain `IconButton`s, so every one needs an `accessibilityLa
 
 ### SearchLeadingProps
 
-`children` is a bare `Icon`, and `style` applies to the slot's 48dp box.
+`children` is a bare `Icon` or an `IconButton`, and `style` applies to the slot's 48dp box.
 
 ---
 
@@ -122,6 +122,8 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 
 `SearchLeading` publishes [`Content`](../building-blocks/ambients.md#content) for its icon: 24dp, `onSurface`, and dimmed while the search is disabled.
 
+`SearchLeading` and `SearchBack` also set `Defaults` for `iconButton.standardColor` to `onSurface`, the color of the leading icon. A standard icon button in the slot, and the back button, draw their icon and state layer in it. An icon button placed directly in the row keeps `onSurfaceVariant`, the color of the trailing icons. A `variant` or a nested `Defaults` still wins.
+
 `Search` reads and resets no `Edges` or `Selection`.
 
 ---
@@ -137,7 +139,7 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 ## Accessibility
 
 - The bar has `accessibilityRole="search"`, an `accessibilityLabel` (default `'Search'`) and `accessibilityState` with `disabled` and `expanded`.
-- The icon in `SearchLeading` is hidden from the accessibility tree. Anything else placed in the slot is not hidden.
+- A bare `Icon` in `SearchLeading` is hidden from the accessibility tree. An `IconButton` placed in the slot is not, and needs an `accessibilityLabel`.
 - The scrim of the docked layout is a button labelled `'Close search'`.
 - `SearchBack` is labelled `'Back'` and the hardware back button closes the overlay through `onRequestClose`.
 - Trailing icon buttons need their own `accessibilityLabel`.
@@ -151,4 +153,4 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 - `usePresence` is not used because it ignores reduced motion; the root keeps its own presence on `useMotionConfig`.
 - The divided style and predictive back are not built.
 
-<!-- docs-sync: 6f89eeb7248e -->
+<!-- docs-sync: 4e731c01733b -->

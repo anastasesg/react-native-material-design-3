@@ -203,6 +203,11 @@ const ROW_DEFAULTS_DISABLED: Partial<ComponentDefaults> = {
   iconButton: { size: 'small', variant: 'standard', disabled: true },
 };
 
+// The leading icon button is `on-surface`, where the trailing ones keep the `on-surface-variant` of a standard
+// icon button. So the color is set by the two leading parts and not by the rows.
+// md.comp.search-bar.leading-icon.color, md.comp.search-view.header.leading-icon.color
+const LEADING_DEFAULTS: Partial<ComponentDefaults> = { iconButton: { standardColor: 'onSurface' } };
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -471,9 +476,11 @@ function SearchBack({ accessibilityLabel = 'Back', onPress, ...props }: SearchBa
   }, [collapse, onPress]);
 
   return (
-    <IconButton accessibilityLabel={accessibilityLabel} onPress={handlePress} {...props}>
-      <Icon name="arrow_back" />
-    </IconButton>
+    <Defaults value={LEADING_DEFAULTS}>
+      <IconButton accessibilityLabel={accessibilityLabel} onPress={handlePress} {...props}>
+        <Icon name="arrow_back" />
+      </IconButton>
+    </Defaults>
   );
 }
 
@@ -482,8 +489,8 @@ function SearchBack({ accessibilityLabel = 'Back', onPress, ...props }: SearchBa
 // ---------------------------------------------------------------------------
 
 /**
- * The decorative leading slot of the bar: an `Icon` in it takes the leading icon size and color, and is
- * hidden from screen readers. For a pressable leading icon, place an `IconButton` in the row instead.
+ * The leading slot of the bar: an `Icon` in it takes the leading icon size and color, and is hidden from
+ * screen readers. For a pressable leading icon, put an `IconButton` in the slot: it takes the leading color.
  *
  * @example
  * ```tsx
@@ -501,9 +508,11 @@ function SearchLeading({ style, children }: SearchLeadingProps) {
 
   return (
     <View style={[searchStyles.leading, style]}>
-      <ContentAmbient reset value={content}>
-        {children}
-      </ContentAmbient>
+      <Defaults value={LEADING_DEFAULTS}>
+        <ContentAmbient reset value={content}>
+          {children}
+        </ContentAmbient>
+      </Defaults>
     </View>
   );
 }

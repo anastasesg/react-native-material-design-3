@@ -246,7 +246,7 @@ import { Defaults } from 'react-native-material-design/utilities/defaults';
 </Defaults>;
 ```
 
-The entry also takes `standardColor`, a theme color role with no prop on the button. It replaces `onSurfaceVariant` as the icon and state layer color of a `standard` button that is not selected. The other variants, a selected toggle and a disabled icon keep their own color. [`AppbarLeading`](./app-bar.md#ambients) sets it to `onSurface`.
+The entry also takes `standardColor`, a theme color role with no prop on the button. It replaces `onSurfaceVariant` as the icon and state layer color of a `standard` button that is not selected. The other variants, a selected toggle and a disabled icon keep their own color. [`AppbarLeading`](./app-bar.md#ambients), `SearchLeading` and `SearchBack` (see [search](./search.md#ambients)) set it to `onSurface`.
 
 The entry also takes `style` and `hitSlop`. A `hitSlop` prop replaces the default. A `style` default is applied to the root before the button's own `style`, so a consumer's margin adds to it instead of replacing it. A connected [`ButtonGroup`](./button-group.md) sets both: the root's 48dp `minWidth` and `minHeight` would keep the containers of neighbouring icon buttons apart, so the group clears them, stretches the container to fill its item, and returns the touch target as a vertical `hitSlop`.
 
