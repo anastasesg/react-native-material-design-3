@@ -14,7 +14,7 @@ import { Pressable, type PressableProps, type TapEvent } from '@/components/cust
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import type { IconProps } from '@/components/ui/icon';
-import type { TextProps } from '@/components/ui/text';
+import type { TextProps, TextSize, TextVariant } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
@@ -75,13 +75,13 @@ type ExtendedFABColorStyle =
 const EFAB_ICON_SIZE: Record<ExtendedFABSize, number> = { small: 24, medium: 28, large: 36 };
 
 /**
- * Label typography size per Extended FAB size.
- * Uses `Text variant="title"` with this size.
+ * Label typography per Extended FAB size: `md.comp.extended-fab.<size>.label-text` is `title-medium`
+ * for small, `title-large` for medium and `headline-small` for large.
  */
-const EFAB_LABEL_SIZE: Record<ExtendedFABSize, 'medium' | 'large'> = {
-  small: 'medium',
-  medium: 'medium',
-  large: 'large',
+const EFAB_LABEL_TEXT: Record<ExtendedFABSize, { variant: TextVariant; size: TextSize }> = {
+  small: { variant: 'title', size: 'medium' },
+  medium: { variant: 'title', size: 'large' },
+  large: { variant: 'headline', size: 'small' },
 };
 
 /**
@@ -402,7 +402,7 @@ const ExtendedFAB = React.memo(function ({
   const contentColor: keyof Scheme = disabled ? 'onSurface' : EFAB_STATE_LAYER_COLOR[colorStyle];
   const content = {
     icon: { color: contentColor, size: EFAB_ICON_SIZE[size] },
-    text: { color: contentColor, variant: 'title' as const, size: EFAB_LABEL_SIZE[size] },
+    text: { color: contentColor, ...EFAB_LABEL_TEXT[size] },
     dimmed: disabled,
   };
 

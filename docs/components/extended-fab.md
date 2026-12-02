@@ -29,7 +29,7 @@ import { Text } from 'react-native-material-design/ui/text';
 | Part   | From the Extended FAB                                                                               |
 | ------ | --------------------------------------------------------------------------------------------------- |
 | `Icon` | The icon size for the `size`, the content color, the disabled opacity. It is hidden from screen readers |
-| `Text` | The `title` variant and the label size for the `size`, the content color, the disabled opacity      |
+| `Text` | The label typography for the `size`, the content color, the disabled opacity                        |
 
 A prop on the `Icon` or `Text` wins over the Extended FAB, and a `style` applies last. A `variant` or `size` on the `Text` therefore leaves the typography for that size. Place the `Icon` before the `Text`: the container is a row, so this puts the icon on the left in LTR and on the right in RTL.
 
@@ -74,8 +74,8 @@ ExtendedFAB implements three M3 Expressive sizes. The `small` size replaces the 
 | Size   | Height | MinWidth | Icon Size | Shape (rest)     | dp   | Padding (h) | Gap  | Label Typography | M3 Status            |
 | ------ | ------ | -------- | --------- | ---------------- | ---- | ----------- | ---- | ---------------- | -------------------- |
 | small  | 56dp   | 80dp     | 24dp      | `large`          | 16dp | 16dp        | 8dp  | title/medium     | Baseline replacement |
-| medium | 80dp   | 80dp     | 28dp      | `largeIncreased` | 20dp | 26dp        | 12dp | title/medium     | Expressive (default) |
-| large  | 96dp   | 96dp     | 36dp      | `xlarge`         | 28dp | 28dp        | 16dp | title/large      | Expressive           |
+| medium | 80dp   | 80dp     | 28dp      | `largeIncreased` | 20dp | 26dp        | 12dp | title/large      | Expressive (default) |
+| large  | 96dp   | 96dp     | 36dp      | `xlarge`         | 28dp | 28dp        | 16dp | headline/small   | Expressive           |
 
 ---
 
@@ -305,7 +305,7 @@ The stylesheet uses three variant axes: `size`, `colorStyle`, and `disabled`. `E
 styles.useVariants({ size, colorStyle, disabled });
 ```
 
-The icon and label have no stylesheet here. The Extended FAB passes a theme color role through `Content`, the state layer color of the `colorStyle` or `onSurface` when disabled, and `Icon` and `Text` resolve it in their own stylesheets. The icon size and label size come from the `EFAB_ICON_SIZE` and `EFAB_LABEL_SIZE` tables.
+The icon and label have no stylesheet here. The Extended FAB passes a theme color role through `Content`, the state layer color of the `colorStyle` or `onSurface` when disabled, and `Icon` and `Text` resolve it in their own stylesheets. The icon size and label typography come from the `EFAB_ICON_SIZE` and `EFAB_LABEL_TEXT` tables.
 
 ### Style Override Points
 
@@ -358,7 +358,6 @@ Several values in the implementation are inferred from M3 spec diagrams/videos r
 | Value                             | Status                                                                                                                                                    |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pressed shape morph targets       | Inferred from spec videos — `medium`/`large` depending on size                                                                                            |
-| Label typography                  | Published per size (`title-medium`, `title-large`, `headline-small`); the code uses title medium for `medium` and title large for `large`, which deviates |
 | Toggle FAB visual differentiation | Pending M3 Expressive publication — icon swap only, no container color change                                                                             |
 
 The other inferred values are documented in source comments with explicit notes about their status.
@@ -462,4 +461,4 @@ The other inferred values are documented in source comments with explicit notes 
 </ExtendedFAB>
 ```
 
-<!-- docs-sync: 8006e405899d -->
+<!-- docs-sync: 0eff5be9861c -->
