@@ -87,4 +87,6 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`MenuView`](../components/menus.md) creates two vertical scopes, one for items and one for groups, and each `MenuGroup` creates an item scope of its own. Neither shares anything: a `MenuItem` and a `MenuGroup` read only their `position`, and turn it into the `Edges` for their corners.
 
+[`List`](../components/lists.md) creates a vertical scope of its own with nothing shared. Each `ListItem` registers in it, reads its `position`, and in a segmented list turns it into the `Edges` for its corners. A `ListItem` outside a `List` finds no scope through `useInScope()` and stands alone.
+
 <!-- docs-sync: 4460c97f15a7 -->

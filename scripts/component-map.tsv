@@ -21,7 +21,7 @@ extended-fab	extended-fab	extended-fabs	Extended FAB	Actions	-	-
 fab-menu	fab-menu	fab-menu	FAB Menu	Actions	-	-
 floating-action-button	fab	fabs	FAB	Actions	-	-
 icon-buttons	icon-button	icon-buttons	Icon Button	Actions	-	-
-lists	lists	lists	List	Containment	-	-
+lists	lists	lists	List	Containment	3afdd4ee5769	-
 loading-indicator	loading-indicator	loading-indicator	Loading Indicator	Communication	-	-
 menus	menus	menus	Menu	Selection	-	-
 navigation-bar	navigation-bar	navigation-bar	Navigation Bar	Navigation	f6c5756023a1	-

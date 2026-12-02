@@ -90,7 +90,7 @@ type Edges = {
 };
 ```
 
-Sides are logical, so RTL works with no component knowing the direction. `axis` is the direction the siblings are laid out in, `'horizontal'` when left out. On `'vertical'`, `start` is the top side and `end` is the bottom side, so `applySeam` writes both top corners or both bottom corners, as the items of a [menu](../components/menus.md) need. `inner` is the corner on a seam side per state, and `outer` is the corner on the sides that touch nothing, each a shape token or a number. A state left out keeps the component's own corner. `rest` is the shape with no interaction and no selection. `selected` is the rest shape of a toggle in its selected state, which a toggle does not fall back to `rest` for, because its own selected shape differs (a selected rounded button inverts to square). `outer` applies even when there is no seam, so a group of one can still set its outside.
+Sides are logical, so RTL works with no component knowing the direction. `axis` is the direction the siblings are laid out in, `'horizontal'` when left out. On `'vertical'`, `start` is the top side and `end` is the bottom side, so `applySeam` writes both top corners or both bottom corners, as the items of a [menu](../components/menus.md) and of a [segmented list](../components/lists.md) need. `inner` is the corner on a seam side per state, and `outer` is the corner on the sides that touch nothing, each a shape token or a number. A state left out keeps the component's own corner. `rest` is the shape with no interaction and no selection. `selected` is the rest shape of a toggle in its selected state, which a toggle does not fall back to `rest` for, because its own selected shape differs (a selected rounded button inverts to square). `outer` applies even when there is no seam, so a group of one can still set its outside.
 
 ```tsx
 // A container the library never shipped, built from the public pieces.
@@ -151,7 +151,7 @@ A component that reads `Selection` to toggle also resets it for its children, as
 </SelectionAmbient>
 ```
 
-A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `Checkbox`, `RadioButton`, `Switch`, `Tab`, `NavigationBarItem`, `NavigationDrawerItem` and `NavigationRailItem`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
+A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `Tab`, `NavigationBarItem`, `NavigationDrawerItem` and `NavigationRailItem`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
 
 ### Selection groups
 
@@ -218,7 +218,7 @@ A color is a theme color role passed as data, and `Icon` and `Text` resolve it i
 A host publishes with `reset`, so the nearest host wins outright and nothing from an outer one shows through. An outer container that must change what an inner host looks like does it through `Defaults`.
 
 - `Button`, `ExtendedFAB` and `Chip` publish `icon`, `text` and `dimmed`. `Button` and `Chip` limit the text to one line, and `Chip` adds the label's margins.
-- `IconButton`, `FAB` and `MenuItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming.
+- `IconButton`, `FAB`, `MenuItem` and `ListItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming.
 - A FAB menu item publishes `icon` and `text`, with the text allowed to wrap.
 - `Checkbox`, `RadioButton` and `Switch` publish `text` and `dimmed`, and `Switch` adds the label's start margin.
 - `Tab` publishes `icon` and `text`. It limits the text to one line, and adds the label's centering and shrink.
@@ -228,7 +228,7 @@ A host publishes with `reset`, so the nearest host wins outright and nothing fro
 - `NavigationDrawerSection` publishes `text`, for its title. It limits it to one line and adds its padding.
 - A slot publishes `icon` for the one place it marks: `ChipTrailing`, `TextFieldLeading`, `TextFieldTrailing` and `SearchLeading` with `dimmed` while disabled, and `DialogMedia`.
 
-In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, an enabled host's content color is its state layer color. The others take the content color tokens of their own spec. A disabled `Button`, `IconButton`, `Chip`, `Checkbox`, `RadioButton`, `Switch`, `SearchLeading` or text field slot publishes `onSurface` and `dimmed`. A disabled `MenuItem` publishes `onSurface` in a baseline menu and for an unselected standard item, and keeps its tone's color otherwise.
+In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, an enabled host's content color is its state layer color. The others take the content color tokens of their own spec. A disabled `Button`, `IconButton`, `Chip`, `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `SearchLeading` or text field slot publishes `onSurface` and `dimmed`. A disabled `MenuItem` publishes `onSurface` in a baseline menu and for an unselected standard item, and keeps its tone's color otherwise.
 
 ### What Icon and Text read
 
