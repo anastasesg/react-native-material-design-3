@@ -186,7 +186,7 @@ Fallback chain for selected state: `selectedAccessibilityLabel` → `selectedToo
 
 - On web, `aria-pressed` communicates the toggle state
 - On native, `accessibilityState.selected` triggers idiomatic "selected / not selected" announcements in VoiceOver/TalkBack
-- `accessibilityValue.text` is kept as a supplementary hint for screen readers that announce it
+- On native, `accessibilityValue.text` is kept as a supplementary hint for screen readers that announce it
 
 ---
 
@@ -249,7 +249,7 @@ When `disabled={true}`:
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.selected` — reflects toggle state on **native** (idiomatic VoiceOver/TalkBack announcement)
 - `aria-pressed` — set on **web** for toggle FABs (correct ARIA semantic for toggle buttons)
-- `accessibilityValue.text` — supplementary hint for toggle FABs ("selected" / "not selected")
+- `accessibilityValue.text` — supplementary hint for toggle FABs on **native** ("selected" / "not selected")
 
 ### Labeling
 

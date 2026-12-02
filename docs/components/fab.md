@@ -166,7 +166,7 @@ Toggle currently drives **icon glyph swap only** (the `Icon`'s `selectedName`). 
 ### Toggle Accessibility
 
 - On web, `aria-pressed` communicates the toggle state
-- On native, `accessibilityState.selected` triggers idiomatic "selected/not selected" announcements in VoiceOver/TalkBack. `accessibilityValue.text` is kept as a supplementary hint.
+- On native, `accessibilityState.selected` triggers idiomatic "selected/not selected" announcements in VoiceOver/TalkBack. `accessibilityValue.text` is kept as a supplementary hint there.
 - `selectedAccessibilityLabel` and `selectedTooltip` props allow state-specific labeling
 
 ---
@@ -229,7 +229,7 @@ When `disabled={true}`:
 - `accessibilityState.disabled` — reflects the `disabled` prop
 - `accessibilityState.selected` — set for toggle FABs on **native** (idiomatic VoiceOver/TalkBack announcements)
 - `aria-pressed` — set on **web** for toggle FABs (correct ARIA semantic for toggle buttons)
-- `accessibilityValue.text` — supplementary hint for toggle FABs ("selected" / "not selected")
+- `accessibilityValue.text` — supplementary hint for toggle FABs on **native** ("selected" / "not selected")
 
 ### Labeling
 
