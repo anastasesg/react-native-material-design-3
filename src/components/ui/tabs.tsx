@@ -501,11 +501,14 @@ function Tab({ value, style, containerStyle, onPress, accessibilityLabel, childr
   const pressedColor: keyof Scheme | undefined = variant === 'primary' ? 'primary' : undefined;
 
   const contentColor: keyof Scheme = active ? ACTIVE_CONTENT_COLOR[variant] : 'onSurfaceVariant';
+  // An inactive tab turns `onSurface` on hover, focus and press (md.comp.*-navigation-tab.inactive.hover.*).
+  const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
   const content = {
-    icon: { color: contentColor, size: ICON_SIZE },
+    icon: { color: contentColor, interactionColor, size: ICON_SIZE },
     // md.sys.typescale.title-small, on one line.
     text: {
       color: contentColor,
+      interactionColor,
       variant: 'title' as const,
       size: 'small' as const,
       numberOfLines: 1,

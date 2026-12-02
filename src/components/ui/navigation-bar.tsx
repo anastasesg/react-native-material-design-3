@@ -22,6 +22,7 @@ import type { IconProps } from '@/components/ui/icon';
 import type { TextProps } from '@/components/ui/text';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { ElevationLevel } from '@/theme/elevation';
+import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
 import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
@@ -272,11 +273,14 @@ function NavigationBarItem({
   );
 
   const vertical = itemLayout === 'vertical';
+  // An inactive item turns `onSurface` on hover, focus and press (md.comp.navigation-bar.inactive.hover.*).
+  const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
   const content: Content = {
-    icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', size: ICON_SIZE },
+    icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', interactionColor, size: ICON_SIZE },
     // md.sys.typescale.label-medium, with the prominent weight when active. Larger text wraps to two lines.
     text: {
       color: active ? 'secondary' : 'onSurfaceVariant',
+      interactionColor,
       variant: 'label',
       size: 'medium',
       numberOfLines: 2,

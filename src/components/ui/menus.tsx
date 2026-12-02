@@ -345,6 +345,12 @@ const ICON_COLOR: Record<MenuTone, keyof Scheme> = {
   vibrantSelected: 'onTertiary',
 };
 
+/**
+ * md.comp.menus.vibrant.menu-item.{hovered,focused,pressed}.leading-icon.color and .trailing-icon.color: an
+ * unselected vibrant item's icons turn `tertiary`. The other tones keep their color in every state.
+ */
+const ICON_INTERACTION_COLOR: Partial<Record<MenuTone, keyof Scheme>> = { vibrant: 'tertiary' };
+
 /** A disabled item's content is `onSurface` unless its color set or selection has its own. */
 const DISABLED_ICON_COLOR: Record<MenuTone, keyof Scheme> = {
   baseline: 'onSurface',
@@ -788,7 +794,11 @@ function MenuItem({
 
   // What a bare `Icon` inside the item looks like. The item has several text styles, so it sets none.
   const content: Content = {
-    icon: { color: (disabled ? DISABLED_ICON_COLOR : ICON_COLOR)[tone], size: ICON_SIZE[variant] },
+    icon: {
+      color: (disabled ? DISABLED_ICON_COLOR : ICON_COLOR)[tone],
+      interactionColor: ICON_INTERACTION_COLOR[tone],
+      size: ICON_SIZE[variant],
+    },
     dimmed: disabled,
   };
 

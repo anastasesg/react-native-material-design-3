@@ -11,6 +11,7 @@ import Animated, {
   Easing,
   Extrapolation,
   interpolate,
+  interpolateColor,
   type SharedValue,
   useAnimatedStyle,
   useSharedValue,
@@ -288,8 +289,13 @@ function RadioButtonToggle({ style, containerStyle }: RadioButtonToggleProps) {
     }
     // Interpolate between onSurfaceVariant (unselected) and primary (selected)
     // Since we can't interpolate colors in a worklet easily, we swap at the midpoint
+    if (selectProgress.value > 0.5) return { borderColor: t.scheme.primary, opacity: 1 };
+    // md.comp.radio-button.unselected.{hover,focus,pressed}.icon.color: the unselected ring turns `onSurface`,
+    // fading with the state layer. The selected ring is `primary` in every state.
+    const e = interaction?.effects;
+    const amount = e ? Math.max(e.press.value, e.hover.value, e.focus.value) : 0;
     return {
-      borderColor: selectProgress.value > 0.5 ? t.scheme.primary : t.scheme.onSurfaceVariant,
+      borderColor: interpolateColor(amount, [0, 1], [t.scheme.onSurfaceVariant, t.scheme.onSurface]),
       opacity: 1,
     };
   });

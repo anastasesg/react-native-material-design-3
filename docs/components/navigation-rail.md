@@ -157,7 +157,7 @@ A modal rail closes through its trigger, the scrim, the hardware back button, an
 
 With `hideWhenCollapsed`, a collapsed rail renders nothing, so its trigger goes with it. Open it from a button of your own through `open`. A trigger in its header still closes it.
 
-The active icon is `onSecondaryContainer`. The active text is `secondary` under the icon and `onSecondaryContainer` beside it. Inactive content is `onSurfaceVariant`, and the indicator is `secondaryContainer`.
+The active icon is `onSecondaryContainer`. The active text is `secondary` under the icon and `onSecondaryContainer` beside it. Inactive content is `onSurfaceVariant`, which fades to `onSurface` while the item is hovered, focused or pressed, and the indicator is `secondaryContainer`.
 
 Pressing an item makes it active, and pressing the active item keeps it active. The indicator grows from the icon and fades in. While the rail expands or collapses, the icons travel to their new places and the text and the indicator take their new shape at once. With reduced motion on, the movement is immediate.
 
@@ -280,4 +280,4 @@ export {
 };
 ```
 
-<!-- docs-sync: bd3b312e13b7 -->
+<!-- docs-sync: f246dbb7457e -->

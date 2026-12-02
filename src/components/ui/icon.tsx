@@ -1,6 +1,7 @@
-import { Text as RNText, type TextProps, View } from 'react-native';
+import { StyleSheet as RNStyleSheet, Text as RNText, type TextProps, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { InteractiveText } from '@/components/custom/interactive-text';
 import type { Scheme } from '@/theme/scheme';
 import { useContent } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
@@ -3999,16 +4000,34 @@ function Icon(props: IconProps) {
   // Only a `selectedName`, and not selected: there is nothing to draw, so the icon takes no room.
   if (glyph === undefined) return null;
 
+  // The color a hovered, focused or pressed host gives the icon. A color of the icon's own keeps it out.
+  const interactionColor =
+    !color && RNStyleSheet.flatten(style)?.color === undefined ? icon?.interactionColor : undefined;
+  // A host's label or its `accessibilityLabel` names the action, so the glyph name is not read as well.
+  const hidden = textProps['aria-hidden'] ?? (icon ? true : undefined);
+  const symbol = isIcon(glyph) ? GlyphMap[glyph] : glyph;
+
   return (
     <View style={styles.root(size)}>
-      <RNText
-        {...textProps}
-        // A host's label or its `accessibilityLabel` names the action, so the glyph name is not read as well.
-        aria-hidden={textProps['aria-hidden'] ?? (icon ? true : undefined)}
-        style={[styles.text(size, color, icon?.color, dimmed), style]}
-      >
-        {isIcon(glyph) ? GlyphMap[glyph] : glyph}
-      </RNText>
+      {interactionColor ? (
+        <InteractiveText
+          {...textProps}
+          aria-hidden={hidden}
+          rest={icon?.color ?? 'onBackground'}
+          target={interactionColor}
+          style={[styles.glyph(size, dimmed), style]}
+        >
+          {symbol}
+        </InteractiveText>
+      ) : (
+        <RNText
+          {...textProps}
+          aria-hidden={hidden}
+          style={[styles.glyph(size, dimmed), styles.tint(color, icon?.color), style]}
+        >
+          {symbol}
+        </RNText>
+      )}
     </View>
   );
 }
@@ -4020,8 +4039,11 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   }),
-  text: (size: number, color: string | undefined, role: keyof Scheme | undefined, dimmed: boolean | undefined) => ({
+  // The color is its own style, so an icon that changes color with the interaction draws without it.
+  tint: (color: string | undefined, role: keyof Scheme | undefined) => ({
     color: color || theme.scheme[role ?? 'onBackground'],
+  }),
+  glyph: (size: number, dimmed: boolean | undefined) => ({
     ...(dimmed && { opacity: theme.state.disabledContent }),
     fontSize: size,
     lineHeight: size * 1.1,

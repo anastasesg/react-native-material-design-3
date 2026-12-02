@@ -3,9 +3,10 @@
 /// Specs: https://m3.material.io/styles/typography/type-scale-tokens
 /// Guidelines: https://m3.material.io/styles/typography/applying-type
 
-import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
+import { StyleSheet as RNStyleSheet, Text as RNText, type TextProps as RNTextProps } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { InteractiveText } from '@/components/custom/interactive-text';
 import type { Scheme } from '@/theme/scheme';
 import { useContent } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
@@ -35,10 +36,26 @@ function Text({ style, variant: variantProp, size: sizeProp, numberOfLines, ...p
   const variant = firstDefined(variantProp, text?.variant, 'body');
   const size = firstDefined(sizeProp, text?.size, 'medium');
   styles.useVariants({ variant, size });
+
+  // The color a hovered, focused or pressed host gives the text. A color in a style of the text keeps it out.
+  const interactionColor =
+    RNStyleSheet.flatten([text?.style, style])?.color === undefined ? text?.interactionColor : undefined;
+  if (interactionColor) {
+    return (
+      <InteractiveText
+        numberOfLines={numberOfLines ?? text?.numberOfLines}
+        rest={text?.color ?? 'onSurface'}
+        target={interactionColor}
+        style={[styles.label, styles.content(undefined, dimmed), text?.style, style]}
+        {...props}
+      />
+    );
+  }
+
   return (
     <RNText
       numberOfLines={numberOfLines ?? text?.numberOfLines}
-      style={[styles.label, styles.content(text?.color, dimmed), text?.style, style]}
+      style={[styles.label, styles.base, styles.content(text?.color, dimmed), text?.style, style]}
       {...props}
     />
   );
@@ -50,9 +67,11 @@ const styles = StyleSheet.create((theme) => ({
     ...(role && { color: theme.scheme[role] }),
     ...(dimmed && { opacity: theme.state.disabledContent }),
   }),
-  label: {
+  // The default color, apart from `label` so a text that changes color with the interaction draws without it.
+  base: {
     color: theme.scheme.onSurface,
-
+  },
+  label: {
     variants: {
       variant: {
         label: {},

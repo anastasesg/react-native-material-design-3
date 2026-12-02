@@ -196,6 +196,8 @@ Without a `MenuTrigger` there is nothing to place it against: it opens in the wi
 | Selected container         | `secondaryContainer`  | `tertiaryContainer`   | `tertiary`            |
 | Selected content           | `onSecondaryContainer` | `onTertiaryContainer` | `onTertiary`         |
 
+The icons of an unselected vibrant item fade to `tertiary` while the item is hovered, focused or pressed. The other items keep their color in every state.
+
 A disabled item's content is at 38% opacity. When it is also selected, its container color is drawn at 38% too, on a fill of its own so the content is not dimmed twice.
 
 ---
@@ -290,4 +292,4 @@ export {
 };
 ```
 
-<!-- docs-sync: a8ff1f9d9392 -->
+<!-- docs-sync: 04d763d91267 -->

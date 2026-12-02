@@ -473,11 +473,14 @@ function NavigationDrawerItem({
   // An enabled item's state layer matches its content, except that every item presses in the active color.
   const stateLayerColor: keyof Scheme = active ? 'onSecondaryContainer' : 'onSurface';
   const contentColor: keyof Scheme = active ? 'onSecondaryContainer' : 'onSurfaceVariant';
+  // An inactive item turns `onSurface` on hover, focus and press (md.comp.navigation-drawer.inactive.hover.*).
+  const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
   const content: Content = {
-    icon: { color: contentColor, size: ICON_SIZE },
+    icon: { color: contentColor, interactionColor, size: ICON_SIZE },
     // md.sys.typescale.label-large, on one line, with the prominent weight when active.
     text: {
       color: contentColor,
+      interactionColor,
       variant: 'label',
       size: 'large',
       numberOfLines: 1,

@@ -75,7 +75,7 @@ A tab publishes the [`Content`](../building-blocks/ambients.md#content) ambient,
 | `primary`   | Icon stacked over text   | `primary`    | 3dp, as wide as the content less 4dp, at least 24dp    |
 | `secondary` | Icon and text in a row   | `onSurface`  | 2dp, as wide as the tab                                |
 
-Inactive content is `onSurfaceVariant` in both. Use primary tabs for the main destinations of a screen, above any secondary tabs.
+Inactive content is `onSurfaceVariant` in both, and fades to `onSurface` while the tab is hovered, focused or pressed. Use primary tabs for the main destinations of a screen, above any secondary tabs.
 
 A tab is at least 48dp tall and grows with its content: a primary tab with an icon over its text is 64dp.
 
@@ -122,7 +122,6 @@ The navigator emits `tabPress` on every press of a tab, the focused one included
 
 ## Known limits
 
-- Inactive content stays `onSurfaceVariant` on hover, focus and press, where M3 turns it `onSurface`. The state layer does react.
 - No badge placement after the label. A badge can wrap the icon.
 - No swipe between contents, in `Tabs` or the top tabs navigator.
 - Fixed tabs always share the full width. M3's large-screen layout, with tabs as wide as the widest one at the start or center, is not provided.
@@ -182,4 +181,4 @@ export type { TabProps, TabsProps, TabVariant };
 export { Tab, Tabs, useTabs };
 ```
 
-<!-- docs-sync: 7e522440c56a -->
+<!-- docs-sync: 5194fdf01d97 -->

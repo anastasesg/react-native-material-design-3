@@ -154,7 +154,7 @@ A modal drawer floats above the app, so where its view is written does not matte
 
 Pressing an item makes it active. Pressing the active item keeps it active. `onPress` runs on every press, and `onValueChange` only when the active destination changes. With neither `value` nor `defaultValue`, none is active until one is pressed.
 
-The active item has a full-round `secondaryContainer` indicator, `onSecondaryContainer` content and the prominent label weight. Inactive content is `onSurfaceVariant`. The state layer is `onSurface` on an inactive item when hovered or focused, and `onSecondaryContainer` when pressed and on the active item.
+The active item has a full-round `secondaryContainer` indicator, `onSecondaryContainer` content and the prominent label weight. Inactive content is `onSurfaceVariant`, and fades to `onSurface` while the item is hovered, focused or pressed. The state layer is `onSurface` on an inactive item when hovered or focused, and `onSecondaryContainer` when pressed and on the active item.
 
 ### Size
 
@@ -202,7 +202,6 @@ A modal drawer slides in from the start edge. A standard drawer grows from nothi
 
 ## Known limits
 
-- Inactive content stays `onSurfaceVariant` on hover, focus and press, where M3 turns it `onSurface`. The state layer does react.
 - No swipe to open or close the drawer.
 - Icons have no filled form. `selectedName` swaps the active item to a different glyph.
 - A `Divider` in the drawer is `outlineVariant`, where the drawer's M3 token is `outline`. A `style` on the divider changes it.
@@ -263,4 +262,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 9cda6cf61305 -->
+<!-- docs-sync: 6ed2910e80d0 -->

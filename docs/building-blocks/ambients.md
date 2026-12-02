@@ -199,9 +199,10 @@ The appearance a host gives the [`Icon`](#what-icon-and-text-read) and `Text` pl
 
 ```ts
 type Content = {
-  icon?: { color?: keyof Scheme; size?: number };
+  icon?: { color?: keyof Scheme; interactionColor?: keyof Scheme; size?: number };
   text?: {
     color?: keyof Scheme;
+    interactionColor?: keyof Scheme;
     variant?: TextVariant;
     size?: TextSize;
     numberOfLines?: number;
@@ -213,18 +214,20 @@ type Content = {
 
 A color is a theme color role passed as data, and `Icon` and `Text` resolve it in their own stylesheets, so a theme change and a `ScopedTheme` reach it. `text.style` is the layout a host needs from its text, as a FAB menu item needs `flexShrink`. `dimmed` draws icons and text at `theme.state.disabledContent` opacity.
 
+`interactionColor` is the role an icon or text takes in place of `color` while the nearest `Pressable` is hovered, focused or pressed. It is how an inactive navigation item turns `onSurface`. `Icon` and `Text` blend to it by the strongest of the press, hover and focus progress on the effects springs, so it fades with the state layer, on the UI thread and with no re-render. Only content whose host sets it draws through that path, in an internal `InteractiveText`, so every other `Icon` and `Text` is unchanged. A `color` of its own on the `Icon`, or in its `style`, or in the `style` of a `Text`, keeps it out. Without a `Pressable` above, the color stays at `color`.
+
 ### Hosts
 
 A host publishes with `reset`, so the nearest host wins outright and nothing from an outer one shows through. An outer container that must change what an inner host looks like does it through `Defaults`.
 
 - `Button`, `ExtendedFAB` and `Chip` publish `icon`, `text` and `dimmed`. `Button` and `Chip` limit the text to one line, and `Chip` adds the label's margins.
-- `IconButton`, `FAB`, `MenuItem` and `ListItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming.
+- `IconButton`, `FAB`, `MenuItem` and `ListItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming. An unselected `MenuItem` in a vibrant menu sets `interactionColor` to `tertiary` for its icons.
 - A FAB menu item publishes `icon` and `text`, with the text allowed to wrap.
 - `Checkbox`, `RadioButton` and `Switch` publish `text` and `dimmed`, and `Switch` adds the label's start margin.
-- `Tab` publishes `icon` and `text`. It limits the text to one line, and adds the label's centering and shrink.
-- `NavigationBarItem` publishes `icon` and `text`. It limits the text to two lines, and adds the label's centering, its place beside or under the icon and the active weight.
-- `NavigationDrawerItem` publishes `icon` and `text`. It limits the text to one line, and adds the label's free width and the active weight.
-- `NavigationRailItem` publishes `icon` and `text`. It limits the text to two lines, and adds the label's wrapping beside the icon or its centering and place under it. The type scale size and the active color follow the collapsed or expanded layout.
+- `Tab` publishes `icon` and `text`. It limits the text to one line, and adds the label's centering and shrink. An inactive tab sets `interactionColor` to `onSurface`.
+- `NavigationBarItem` publishes `icon` and `text`. It limits the text to two lines, and adds the label's centering, its place beside or under the icon and the active weight. An inactive item sets `interactionColor` to `onSurface`.
+- `NavigationDrawerItem` publishes `icon` and `text`. It limits the text to one line, and adds the label's free width and the active weight. An inactive item sets `interactionColor` to `onSurface`.
+- `NavigationRailItem` publishes `icon` and `text`. It limits the text to two lines, and adds the label's wrapping beside the icon or its centering and place under it. The type scale size and the active color follow the collapsed or expanded layout. An inactive item sets `interactionColor` to `onSurface`.
 - `NavigationDrawerSection` publishes `text`, for its title. It limits it to one line and adds its padding.
 - A slot publishes `icon` for the one place it marks: `ChipTrailing`, `TextFieldLeading`, `TextFieldTrailing` and `SearchLeading` with `dimmed` while disabled, and `DialogMedia`.
 
@@ -273,4 +276,4 @@ For their content, both publish `Content` and reset `Selection` to their own sta
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 2e08e2d07b04 -->
+<!-- docs-sync: cc3c0f3f5afb -->

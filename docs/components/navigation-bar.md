@@ -84,7 +84,7 @@ Use vertical items in compact windows and horizontal items in medium windows.
 
 The bar is at least 64dp tall, plus the bottom safe-area inset, and grows when larger text needs the room. It also keeps clear of the side insets. It casts a level 2 shadow.
 
-The active content is `onSecondaryContainer` for the icon and `secondary` for the text, and inactive content is `onSurfaceVariant`. The indicator is `secondaryContainer`.
+The active content is `onSecondaryContainer` for the icon and `secondary` for the text, and inactive content is `onSurfaceVariant`, which fades to `onSurface` while the item is hovered, focused or pressed. The indicator is `secondaryContainer`.
 
 Pressing an item makes it active. Pressing the active item keeps it active. The indicator grows from its middle and fades in. With the device's reduced motion setting on, it appears and disappears at once. With only the library's `reducedMotion` setting on, it still fades, and its growth snaps.
 
@@ -122,7 +122,7 @@ The navigator emits `tabPress` on every press of a tab, the focused one included
 ## Known limits
 
 - No filled form of an icon for the active item, which M3 asks for. `selectedName` swaps in another glyph.
-- Hover shows no smaller indicator, and the icon's color does not change on hover.
+- Hover shows no smaller indicator.
 - The bar does not choose `itemLayout` from the window size.
 - The bar does not hide on scroll.
 - Without `value` or `defaultValue`, no item is active.
@@ -168,4 +168,4 @@ export type { NavigationBarItemLayout, NavigationBarItemProps, NavigationBarProp
 export { NavigationBar, NavigationBarItem, useNavigationBar };
 ```
 
-<!-- docs-sync: 3d61430101e5 -->
+<!-- docs-sync: f735bab91138 -->

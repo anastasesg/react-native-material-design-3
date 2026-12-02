@@ -8,6 +8,12 @@ import { createAmbient } from '@/utilities/create-ambient';
 type IconContent = {
   /** A theme color role, which the `Icon` resolves in its own stylesheet, so a theme change reaches it. */
   color?: keyof Scheme;
+  /**
+   * A theme color role the icon takes in place of `color` while the nearest `Pressable` is hovered, focused or
+   * pressed, as an inactive navigation item does. It fades with the state layer and causes no re-render. A
+   * `color` on the `Icon` or in its `style` wins.
+   */
+  interactionColor?: keyof Scheme;
   /** Size in dp. */
   size?: number;
 };
@@ -16,6 +22,12 @@ type IconContent = {
 type TextContent = {
   /** A theme color role, which the `Text` resolves in its own stylesheet, so a theme change reaches it. */
   color?: keyof Scheme;
+  /**
+   * A theme color role the text takes in place of `color` while the nearest `Pressable` is hovered, focused or
+   * pressed, as an inactive navigation item does. It fades with the state layer and causes no re-render. A
+   * `color` in the `style` of the `Text` wins.
+   */
+  interactionColor?: keyof Scheme;
   /** Type scale role. */
   variant?: TextVariant;
   /** Type scale size. */

@@ -37,6 +37,7 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { resolveSpring, useMotionConfig } from '@/hooks/use-motion-config';
 import type { ElevationLevel } from '@/theme/elevation';
+import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
 import { type Content, ContentAmbient } from '@/utilities/content';
 import { ContentReset } from '@/utilities/content-reset';
@@ -774,11 +775,14 @@ function NavigationRailItem({
   );
 
   // md.comp.nav-rail.item: the active text is `secondary` under the icon, and in the indicator's color beside it.
+  // An inactive item turns `onSurface` on hover, focus and press (md.comp.navigation-rail.inactive.hover.*).
+  const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
   const content: Content = {
-    icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', size: ICON_SIZE },
+    icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', interactionColor, size: ICON_SIZE },
     // `label-medium` under the icon and `label-large` beside it. Larger text wraps to two lines.
     text: {
       color: active ? (expanded ? 'onSecondaryContainer' : 'secondary') : 'onSurfaceVariant',
+      interactionColor,
       variant: 'label',
       size: expanded ? 'large' : 'medium',
       numberOfLines: 2,
