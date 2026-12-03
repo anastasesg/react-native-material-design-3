@@ -3952,7 +3952,10 @@ const GlyphMap = Icons.reduce(
   {} as Record<MaterialSymbol, string>,
 );
 
-const isIcon = (icon: string): icon is MaterialSymbol => Icons.includes(icon as MaterialSymbol);
+// A set, so the check in every `Icon` render is a lookup and not a scan of every symbol name.
+const IconNames: ReadonlySet<string> = new Set(Icons);
+
+const isIcon = (icon: string): icon is MaterialSymbol => IconNames.has(icon);
 
 type IconVariant = 'outlined' | 'rounded' | 'sharp';
 
