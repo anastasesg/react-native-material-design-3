@@ -85,7 +85,7 @@ Each takes `style` and `children`. On the view, `style` applies to the column th
 
 ### Item content
 
-An item holds a bare `Icon` and `Text`. `FABMenuItem` publishes the [`Content`](../building-blocks/ambients.md#content) ambient: the `Icon` is 24dp, the `Text` is `title-medium` and wraps, and both take the set's content color. The `Icon` is hidden from screen readers. A prop on either one wins, including `variant` and `size` on the `Text`, and a `style` applies last.
+An item holds a bare `Icon` and `Text`. `FABMenuItem` publishes one [`HostFrame`](../building-blocks/ambients.md) with its `Content`: the `Icon` is 24dp, the `Text` is `title-medium` and wraps, and both take the set's content color. The `Icon` is hidden from screen readers. A prop on either one wins, including `variant` and `size` on the `Text`, and a `style` applies last.
 
 ### FABMenuCloseProps
 
@@ -169,7 +169,7 @@ The menu closes on an item press, on the close button, on a scrim press and on t
 
 ## Ambients
 
-`FABMenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `FABMenuItem` resets the menu's own scope for its content and publishes its own `Content`. `Defaults` is not reset.
+`FABMenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `FABMenuItem` resets the menu's own scope for its content and publishes one `HostFrame` with its own `Content`, which replaces the frame above it. `Defaults` is not reset.
 
 ---
 
@@ -201,4 +201,4 @@ export {
 };
 ```
 
-<!-- docs-sync: b559fbc2ba7f -->
+<!-- docs-sync: 79eceb1f8ebf -->

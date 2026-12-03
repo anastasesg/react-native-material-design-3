@@ -25,11 +25,11 @@ import { Icon } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
-import { ContentAmbient } from '@/utilities/content';
 import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { createScope } from '@/utilities/create-scope';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { HostFrame } from '@/utilities/host-frame';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -401,7 +401,7 @@ function FABMenuItems({ style, children }: FABMenuItemsProps) {
  * One action of the menu. A press runs `onPress` and closes the menu. Must be inside `FABMenuItems`.
  *
  * Its content is a bare `Icon` and `Text`, which take the item's color, the 24dp icon size and `title-medium`
- * from the `Content` ambient. The text wraps instead of truncating, as M3 asks.
+ * from the item's `HostFrame`. The text wraps instead of truncating, as M3 asks.
  */
 function FABMenuItem({ onPress, style, containerStyle, children, ...props }: FABMenuItemProps) {
   const { color, setOpen } = useFABMenu();
@@ -428,11 +428,18 @@ function FABMenuItem({ onPress, style, containerStyle, children, ...props }: FAB
 
   styles.useVariants({ color });
 
-  // What a bare `Icon` and `Text` inside the item look like.
-  const content = {
-    icon: { color: ITEM_COLOR[color], size: ITEM_ICON_SIZE },
-    text: { color: ITEM_COLOR[color], variant: 'title' as const, size: 'medium' as const, style: styles.itemLabel },
-  };
+  // The one frame the item publishes: what a bare `Icon` and `Text` inside it look like. Memoized: a new
+  // frame re-renders everything that reads it. `styles.itemLabel` is read after `useVariants`, so it is a dep.
+  const itemLabelStyle = styles.itemLabel;
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: {
+        icon: { color: ITEM_COLOR[color], size: ITEM_ICON_SIZE },
+        text: { color: ITEM_COLOR[color], variant: 'title', size: 'medium', style: itemLabelStyle },
+      },
+    }),
+    [color, itemLabelStyle],
+  );
 
   const handlePress = useCallback(
     (e: TapEvent) => {
@@ -453,9 +460,7 @@ function FABMenuItem({ onPress, style, containerStyle, children, ...props }: FAB
         >
           <StateLayer color={ITEM_COLOR[color]} />
           <FABMenuScopeReset>
-            <ContentAmbient reset value={content}>
-              {children}
-            </ContentAmbient>
+            <HostFrame value={frame}>{children}</HostFrame>
           </FABMenuScopeReset>
         </Surface>
       </Pressable>

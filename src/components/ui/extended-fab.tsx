@@ -19,8 +19,7 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard, warnUnexpectedChild } from '@/utilities/children';
-import { ContentAmbient } from '@/utilities/content';
-import { SelectionAmbient } from '@/utilities/selection';
+import { HostFrame } from '@/utilities/host-frame';
 
 // =============================================================================
 // Types & Constants
@@ -246,7 +245,7 @@ type ExtendedFABProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> 
  * Pressable                         ← RNGH gesture tracking, interaction progress context
  *   └─ Surface                ← animated borderRadius + elevation shadow + focus ring
  *           ├─ StateLayer           ← press/hover/focus tint overlay + disabled container overlay
- *           └─ ContentAmbient       ← icon size, text style, content color, dimmed
+ *           └─ HostFrame            ← icon size, text style, content color, dimmed, selection
  *               ├─ Icon             ← Material Symbol icon
  *               └─ Text             ← label
  * ```
@@ -262,8 +261,8 @@ type ExtendedFABProps = Omit<PressableProps, 'disabled' | 'style' | 'children'> 
  * via {@link useControllableState}. In toggle mode, `selectedTooltip` and
  * `selectedAccessibilityLabel` provide state-aware descriptions.
  *
- * The FAB resets the `Selection` ambient to its own state for its children, `{ selected }`
- * on a toggle and empty otherwise, which is how `<Icon selectedName="…">` swaps its glyph.
+ * The FAB publishes one `HostFrame` for its children, so nothing from a parent reaches them. Its selection is
+ * `{ selected }` on a toggle and empty otherwise, which is how `<Icon selectedName="…">` swaps its glyph.
  *
  * ## Shape override
  *
@@ -400,11 +399,18 @@ const ExtendedFAB = React.memo(function ({
 
   // What a bare `Icon` and `Text` inside the FAB look like. Disabled content is dimmed `onSurface`.
   const contentColor: keyof Scheme = disabled ? 'onSurface' : EFAB_STATE_LAYER_COLOR[colorStyle];
-  const content = {
-    icon: { color: contentColor, size: EFAB_ICON_SIZE[size] },
-    text: { color: contentColor, ...EFAB_LABEL_TEXT[size] },
-    dimmed: disabled,
-  };
+  // The one frame the FAB publishes, with its own selection. Memoized: a new frame re-renders everything that reads it.
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: {
+        icon: { color: contentColor, size: EFAB_ICON_SIZE[size] },
+        text: { color: contentColor, ...EFAB_LABEL_TEXT[size] },
+        dimmed: disabled,
+      },
+      selection: { selected: toggle ? selected : undefined },
+    }),
+    [contentColor, size, disabled, toggle, selected],
+  );
 
   // Accessibility: 'button' role + toggle state.
   // Web: aria-pressed is set via the spread below.
@@ -450,11 +456,7 @@ const ExtendedFAB = React.memo(function ({
           disabled={disabled}
           disabledOpacity={EFAB_DISABLED_CONTAINER_OPACITY}
         />
-        <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
-          <ContentAmbient reset value={content}>
-            {children}
-          </ContentAmbient>
-        </SelectionAmbient>
+        <HostFrame value={frame}>{children}</HostFrame>
       </Surface>
     </Pressable>
   );

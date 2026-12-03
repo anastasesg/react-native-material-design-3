@@ -21,9 +21,9 @@ import { Icon } from 'react-native-material-design/ui/icon';
 </FAB>;
 ```
 
-`FAB` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` takes the icon size for the FAB's `size` (or `fab.iconSize` from [`Defaults`](../building-blocks/ambients.md#defaults)), the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the FAB, and a `style` applies last. The FAB publishes no `text` entry. It has no sub-components, context or hook of its own.
+`FAB` publishes one [`HostFrame`](../building-blocks/ambients.md), and the `Icon` takes the icon size for the FAB's `size` (or `fab.iconSize` from [`Defaults`](../building-blocks/ambients.md#defaults)), the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the FAB, and a `style` applies last. The FAB publishes no `text` entry. It has no sub-components, context or hook of its own.
 
-The FAB resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the FAB is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the FAB's `size`, `colorStyle` or `disabled`.
+The frame replaces its parent's, so nothing a parent set reaches the FAB's children, and it carries the FAB's own selection: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the FAB is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the FAB's `size`, `colorStyle` or `disabled`.
 
 ---
 
@@ -180,9 +180,8 @@ Pressable                       ← gesture tracking (speed="fast"), interaction
   └─ Surface                    ← animated borderRadius + elevation shadow (3, hover 4) + focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint)
       │                            + disabled container overlay (onSurface @ 12% opacity)
-      └─ SelectionAmbient (reset) ← the FAB's own selection state, for the content
-          └─ ContentAmbient (reset) ← icon size, icon color, dimmed
-              └─ Icon            ← Material Symbol icon
+      └─ HostFrame               ← icon size, icon color, dimmed, the FAB's own selection
+          └─ Icon                ← Material Symbol icon
 ```
 
 ### Building Block Responsibilities
@@ -405,4 +404,4 @@ const elevation = useSharedValue(3);
 </FAB>;
 ```
 
-<!-- docs-sync: fa891b2e825d -->
+<!-- docs-sync: e23ec7071147 -->

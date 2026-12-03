@@ -24,7 +24,7 @@ import { Text } from 'react-native-material-design/ui/text';
 </ExtendedFAB>;
 ```
 
-`ExtendedFAB` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` and `Text` take their size, color and typography from it, with no prop injection or `cloneElement`. It has no sub-components, context or hook of its own.
+`ExtendedFAB` publishes one [`HostFrame`](../building-blocks/ambients.md), and the `Icon` and `Text` take their size, color and typography from it, with no prop injection or `cloneElement`. It has no sub-components, context or hook of its own.
 
 | Part   | From the Extended FAB                                                                               |
 | ------ | --------------------------------------------------------------------------------------------------- |
@@ -33,7 +33,7 @@ import { Text } from 'react-native-material-design/ui/text';
 
 A prop on the `Icon` or `Text` wins over the Extended FAB, and a `style` applies last. A `variant` or `size` on the `Text` therefore leaves the typography for that size. Place the `Icon` before the `Text`: the container is a row, so this puts the icon on the left in LTR and on the right in RTL.
 
-The Extended FAB resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while it is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for its `size`, `colorStyle` or `disabled`.
+The Extended FAB publishes one [`HostFrame`](../building-blocks/ambients.md) that replaces its parent's, so nothing a parent set reaches its children. The frame carries its own selection: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while it is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for its `size`, `colorStyle` or `disabled`.
 
 ---
 
@@ -199,10 +199,9 @@ Pressable                         ← gesture tracking (speed="fast"), interacti
   └─ Surface                      ← animated borderRadius + elevation shadow (3, hover 4) + focus ring
       ├─ StateLayer               ← interaction feedback overlay (press/hover/focus tint)
       │                             + disabled container overlay (onSurface @ 12% opacity)
-      └─ SelectionAmbient (reset) ← its own selection state, for the content
-          └─ ContentAmbient (reset) ← icon size, text style, content color, dimmed
-              ├─ Icon             ← Material Symbol icon
-              └─ Text             ← label
+      └─ HostFrame                ← icon size, text style, content color, dimmed, its own selection
+          ├─ Icon                 ← Material Symbol icon
+          └─ Text                 ← label
 ```
 
 ### Building Block Responsibilities
@@ -461,4 +460,4 @@ The other inferred values are documented in source comments with explicit notes 
 </ExtendedFAB>
 ```
 
-<!-- docs-sync: 0eff5be9861c -->
+<!-- docs-sync: 2e338e7479a7 -->

@@ -22,13 +22,12 @@ import { StateLayer } from '@/components/custom/state-layer';
 import { Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { type Content, ContentAmbient } from '@/utilities/content';
+import type { Content } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import { Defaults, useDefaults } from '@/utilities/defaults';
-import { EdgesAmbient } from '@/utilities/edges';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 import {
-  SelectionAmbient,
   type SelectionGroup,
   type SelectionGroupInput,
   type SelectionMode,
@@ -228,7 +227,7 @@ type ChipProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * Pressable                       ← gestures, interaction progress context
  *   └─ Surface                    ← 8dp shape, elevation, focus ring
  *       ├─ StateLayer             ← press/hover/focus tint, disabled container fill
- *       └─ ContentAmbient         ← icon size, icon color, label style, dimmed
+ *       └─ HostFrame              ← icon size, icon color, label style, dimmed, selection
  *           └─ ChipProvider       ← context (type, elevation, selected, disabled)
  *               ├─ ChipAvatar / Icon
  *               ├─ Text
@@ -246,8 +245,8 @@ type ChipProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * ## Ambients
  *
  * `type`, `elevation` and `disabled` resolve as prop, then `Defaults`, then the built-in default. Its own
- * `Edges` never reach its children. Its `Selection` is replaced by the chip's own selected state, which an
- * `Icon` reads for `selectedName`.
+ * frame replaces its parent's, so nothing a group or host set reaches its children. The frame carries the
+ * chip's content look and its own selected state, which an `Icon` reads for `selectedName`.
  *
  * @example
  * ```tsx
@@ -344,17 +343,21 @@ function Chip({
   const ctx = useMemo<ChipCtx>(() => ({ type, elevation, selected, disabled }), [type, elevation, selected, disabled]);
 
   // What a bare `Icon` and `Text` inside the chip look like. M3: a chip label stays on one line.
-  const content: Content = {
-    icon: { color: getChipContentColor(CHIP_LEADING_ICON_COLOR[type], selected, disabled), size: CHIP_ICON_SIZE },
-    text: {
-      color: getChipContentColor(CHIP_LABEL_COLOR[type], selected, disabled),
-      variant: 'label',
-      size: 'large',
-      numberOfLines: 1,
-      style: CHIP_LABEL_LAYOUT,
-    },
-    dimmed: disabled,
-  };
+  const iconColor = getChipContentColor(CHIP_LEADING_ICON_COLOR[type], selected, disabled);
+  const labelColor = getChipContentColor(CHIP_LABEL_COLOR[type], selected, disabled);
+  // The one frame the chip publishes: its content look and its own selection, never a group's. Memoized: a
+  // new frame re-renders everything that reads it.
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: {
+        icon: { color: iconColor, size: CHIP_ICON_SIZE },
+        text: { color: labelColor, variant: 'label', size: 'large', numberOfLines: 1, style: CHIP_LABEL_LAYOUT },
+        dimmed: disabled,
+      },
+      selection: { selected: toggle ? selected : undefined },
+    }),
+    [iconColor, labelColor, disabled, toggle, selected],
+  );
 
   // A selectable chip is a checkbox, or a radio inside a single-selection group. An action chip is a button.
   const a11yRole = !selectable ? 'button' : group?.selectionMode === 'single' ? 'radio' : 'checkbox';
@@ -415,15 +418,10 @@ function Chip({
           color={getChipStateLayerColor(type, selected)}
           disabled={disabled && (elevation === 'elevated' || selected)}
         />
-        {/* A chip's seam is not its content's. */}
-        <EdgesAmbient reset value={{}}>
-          {/* The content reads this chip's own selection, never the one a group gave the chip. */}
-          <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
-            <ContentAmbient reset value={content}>
-              <ChipProvider value={ctx}>{children}</ChipProvider>
-            </ContentAmbient>
-          </SelectionAmbient>
-        </EdgesAmbient>
+        {/* The frame replaces the parent's, so a chip's seam and a group's selection never reach its content. */}
+        <HostFrame value={frame}>
+          <ChipProvider value={ctx}>{children}</ChipProvider>
+        </HostFrame>
       </Surface>
     </Pressable>
   );
@@ -487,15 +485,17 @@ type ChipTrailingProps = {
  */
 function ChipTrailing({ children }: ChipTrailingProps) {
   const { selected, disabled } = useChip();
-  const content: Content = {
-    icon: { color: getChipContentColor(CHIP_TRAILING_ICON_COLOR, selected, disabled), size: CHIP_ICON_SIZE },
-    dimmed: disabled,
-  };
+  const trailingColor = getChipContentColor(CHIP_TRAILING_ICON_COLOR, selected, disabled);
+  const content = useMemo<Content>(
+    () => ({ icon: { color: trailingColor, size: CHIP_ICON_SIZE }, dimmed: disabled }),
+    [trailingColor, disabled],
+  );
 
+  // `extend` keeps the chip's selection, which the trailing `Icon` reads; only `content` is replaced.
   return (
-    <ContentAmbient reset value={content}>
+    <HostFrame extend value={{ content }}>
       {children}
-    </ContentAmbient>
+    </HostFrame>
   );
 }
 
@@ -561,8 +561,8 @@ function ChipGroup({
 
   return (
     <ChipGroupProvider value={ctx}>
-      {/* A `Selection` above the group is not about its chips. */}
-      <SelectionAmbient reset value={{}}>
+      {/* A frame above the group is not about its chips. */}
+      <HostFrame value={EMPTY_FRAME}>
         {/* `undefined` leaves a parent `Defaults` alone; `false` would override its `disabled`. */}
         <Defaults value={{ chip: { type, elevation, disabled: disabled ? true : undefined } }}>
           <View
@@ -574,7 +574,7 @@ function ChipGroup({
             {children}
           </View>
         </Defaults>
-      </SelectionAmbient>
+      </HostFrame>
     </ChipGroupProvider>
   );
 }

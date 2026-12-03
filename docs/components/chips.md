@@ -118,13 +118,11 @@ The trailing icon is `onSurfaceVariant`, and `onSecondaryContainer` when a filte
 Pressable                          ← gestures, interaction progress (speed "fast")
   └─ Surface                       ← 8dp shape, elevation, focus ring
       ├─ StateLayer                ← press/hover/focus tint, disabled container fill
-      └─ EdgesAmbient (reset)
-          └─ SelectionAmbient      ← the chip's selected state
-              └─ ContentAmbient    ← icon size and color, label style, dimmed
-                  └─ ChipProvider  ← type, elevation, selected, disabled
-                      ├─ ChipAvatar / Icon
-                      ├─ Text
-                      └─ ChipTrailing
+      └─ HostFrame             ← icon size and color, label style, dimmed, the chip's selected state
+          └─ ChipProvider      ← type, elevation, selected, disabled
+              ├─ ChipAvatar / Icon
+              ├─ Text
+              └─ ChipTrailing
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. All interaction animation runs on the UI thread through the building blocks, without a React re-render. A press on a filter or input chip re-renders it when its selection changes.
@@ -146,11 +144,11 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 </ChipGroup>
 ```
 
-`ChipGroup` follows the `RadioButtonGroup` pattern: `useSelectionGroup`, its own optional context that `Chip` reads, and `useSelectionItem` in the chip. It resets `Selection` for its content. A single-selection group is a `radiogroup` to a screen reader and its chips are radios. To scroll instead of wrap, put the group in a horizontal `ScrollView`.
+`ChipGroup` follows the `RadioButtonGroup` pattern: `useSelectionGroup`, its own optional context that `Chip` reads, and `useSelectionItem` in the chip. It publishes an empty `HostFrame` for its content. A single-selection group is a `radiogroup` to a screen reader and its chips are radios. To scroll instead of wrap, put the group in a horizontal `ScrollView`.
 
 ### Ambients for children
 
-`Chip` resets `Edges` for its children and does not reset `Defaults`. It replaces `Selection` with its own resolved state (`{ selected }` on a filter or input chip, empty otherwise), which an `Icon` reads for `selectedName` and a custom child through `useSelection()`. It publishes `Content`, and `ChipTrailing` publishes it again with the trailing icon color.
+`Chip` publishes one `HostFrame` that replaces its parent's, so no `Edges`, group `Selection` or other host setting reaches its children, and it does not reset `Defaults`. The frame carries the chip's own resolved selection (`{ selected }` on a filter or input chip, empty otherwise), which an `Icon` reads for `selectedName` and a custom child through `useSelection()`, and its `Content`. `ChipTrailing` extends that frame with `Content` for the trailing icon color and keeps the chip's selection.
 
 ---
 
@@ -180,4 +178,4 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 - Input chip editing, reordering between fields and expansion are not provided. `draggable` passes through to `Pressable`.
 - The checkmark appears with no layout animation.
 
-<!-- docs-sync: f16fab8d15ec -->
+<!-- docs-sync: 52e85478f9fd -->
