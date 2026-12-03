@@ -7,7 +7,22 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { setFrameHudEnabled, useFrameHudEnabled, useFrameStats } from './use-frame-stats';
+import {
+  type NavigationTiming,
+  setFrameHudEnabled,
+  useFrameHudEnabled,
+  useFrameStats,
+  useNavigationTiming,
+} from './use-frame-stats';
+
+// ---------------------------------------------------------------------------
+// Navigation line
+// ---------------------------------------------------------------------------
+
+function navigationLabel(timing: NavigationTiming) {
+  if (!timing) return 'nav —';
+  return timing.ms === null ? `nav ${timing.route} cached` : `nav ${timing.route} ${timing.ms} ms`;
+}
 
 // ---------------------------------------------------------------------------
 // FrameHud
@@ -20,6 +35,7 @@ import { setFrameHudEnabled, useFrameHudEnabled, useFrameStats } from './use-fra
 function FrameHud() {
   const router = useRouter();
   const stats = useFrameStats();
+  const navigation = useNavigationTiming();
 
   return (
     <View pointerEvents="box-none" style={styles.overlay}>
@@ -32,6 +48,9 @@ function FrameHud() {
             <Icon name="close" />
           </IconButton>
         </View>
+        <Text variant="label" size="medium" style={styles.text}>
+          {navigationLabel(navigation)}
+        </Text>
         <Button variant="tonal" onPress={() => router.push('/dev/perf')}>
           <Icon name="speed" />
           <Text>Performance lab</Text>

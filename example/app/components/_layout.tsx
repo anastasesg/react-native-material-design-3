@@ -1,6 +1,6 @@
 import { usePathname } from 'expo-router';
-import React, { useState } from 'react';
-import { useWindowDimensions } from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import { useWindowDimensions, View } from 'react-native';
 import {
   Drawer,
   DrawerAppbar,
@@ -18,7 +18,9 @@ import {
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { StyleSheet } from 'react-native-unistyles';
 
+import { markFirstLayout, markRouteChange } from '../../components/perf/use-frame-stats';
 import { SettingsPanel } from '../../components/settings-panel';
 import { EXPANDED_BREAKPOINT } from '../../constants/breakpoints';
 
@@ -301,9 +303,47 @@ function ScreenSubtitle() {
   return description ? <AppbarSubtitle>{description}</AppbarSubtitle> : null;
 }
 
+// ---------------------------------------------------------------------------
+// Navigation timing (development builds, for the frame HUD)
+// ---------------------------------------------------------------------------
+
+/**
+ * Tells the HUD that the route changed. It renders nothing, and sits ahead of the navigators so that it renders
+ * first in the pass that mounts the new screen. Only it re-renders on a route change, not the layout.
+ */
+function NavigationTimer() {
+  const pathname = usePathname();
+  markRouteChange(pathname.split('/')[2] ?? 'index');
+  return null;
+}
+
+/** Reports the first layout of one screen to the HUD. */
+function FirstLayoutProbe({ route, children }: { route: string; children: React.ReactNode }) {
+  const reported = useRef(false);
+  const onLayout = useCallback(() => {
+    if (reported.current) return;
+    reported.current = true;
+    markFirstLayout(route);
+  }, [route]);
+
+  return (
+    <View style={styles.screen} onLayout={onLayout}>
+      {children}
+    </View>
+  );
+}
+
+/** Wraps every screen of both navigators. A release build passes nothing, so the screens are not wrapped. */
+const screenLayout = __DEV__
+  ? ({ route, children }: { route: { name: string }; children: React.ReactElement }) => (
+      <FirstLayoutProbe route={route.name}>{children}</FirstLayoutProbe>
+    )
+  : undefined;
+
 function DrawerLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
   return (
     <Drawer
+      screenLayout={screenLayout}
       appbar={
         <DrawerAppbar variant="medium-flexible">
           <AppbarRow>
@@ -345,6 +385,7 @@ function RailLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
   return (
     <Rail
       mode="standard"
+      screenLayout={screenLayout}
       appbar={
         <RailAppbar variant="medium-flexible">
           <AppbarRow>
@@ -383,8 +424,15 @@ export default function ComponentsLayout() {
 
   return (
     <>
+      {__DEV__ && <NavigationTimer />}
       {useRailLayout ? <RailLayout onOpenSettings={openSettings} /> : <DrawerLayout onOpenSettings={openSettings} />}
       <SettingsPanel open={settingsOpen} onOpenChange={setSettingsOpen} />
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+});

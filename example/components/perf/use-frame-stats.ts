@@ -31,6 +31,71 @@ export function useFrameHudEnabled() {
 }
 
 // ---------------------------------------------------------------------------
+// Navigation timing
+// ---------------------------------------------------------------------------
+
+/**
+ * The last screen change: `ms` is the time from the route change to the screen's first layout, or `null` for a
+ * screen that was already mounted, which has no first layout to wait for.
+ */
+export type NavigationTiming = { route: string; ms: number | null } | null;
+
+// Plain module state, not React state: a navigation must not add a commit to the screens being measured.
+let pendingNavigation: { route: string; start: number } | null = null;
+let lastNavigation: NavigationTiming = null;
+let currentRoute: string | null = null;
+const laidOutRoutes = new Set<string>();
+const navigationListeners = new Set<() => void>();
+
+function subscribeNavigation(listener: () => void) {
+  navigationListeners.add(listener);
+  return () => {
+    navigationListeners.delete(listener);
+  };
+}
+
+function getNavigationSnapshot() {
+  return lastNavigation;
+}
+
+function publishNavigation(next: NavigationTiming) {
+  lastNavigation = next;
+  navigationListeners.forEach((listener) => listener());
+}
+
+/**
+ * Starts the clock when the current route changes. It is called while rendering, ahead of the navigators, so the
+ * new screen's render counts, and it ignores a repeat call for the route it already knows. The first route it sees
+ * is the one the app opened on, which has no change to time. Does nothing while the HUD is off.
+ */
+export function markRouteChange(route: string) {
+  if (route === currentRoute) return;
+  const opening = currentRoute === null;
+  currentRoute = route;
+  if (opening || !hudEnabled) return;
+  if (laidOutRoutes.has(route)) {
+    pendingNavigation = null;
+    publishNavigation({ route, ms: null });
+    return;
+  }
+  pendingNavigation = { route, start: performance.now() };
+}
+
+/** Stops the clock when a screen lays out for the first time. Remembers the screen even while the HUD is off. */
+export function markFirstLayout(route: string) {
+  laidOutRoutes.add(route);
+  if (pendingNavigation?.route !== route) return;
+  const ms = Math.round(performance.now() - pendingNavigation.start);
+  pendingNavigation = null;
+  publishNavigation({ route, ms });
+}
+
+/** The last screen change measured while the HUD was on. */
+export function useNavigationTiming(): NavigationTiming {
+  return useSyncExternalStore(subscribeNavigation, getNavigationSnapshot, getNavigationSnapshot);
+}
+
+// ---------------------------------------------------------------------------
 // Stats
 // ---------------------------------------------------------------------------
 
