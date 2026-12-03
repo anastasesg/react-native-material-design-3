@@ -508,6 +508,7 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/ui/*`              | Individual UI components                                                                        |
 | `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
-| `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `host-frame`, `layout-motion`, `selection`, `slot` (nine explicit entries) |
+| `react-native-material-design/utilities/*`       | Composition primitives, one entry per file of `src/utilities/`: `content`, `create-ambient`, `defaults`, `edges`, `host-frame`, `layout-motion`, `selection` and the rest |
+| `react-native-material-design/custom/*`          | Building blocks, one entry per file of `src/components/custom/`: `slot`, `create-scope`, `seam-scope`, `pressable`, `surface` and the rest |
 
 <!-- docs-sync: 11d9c4a3df8b -->

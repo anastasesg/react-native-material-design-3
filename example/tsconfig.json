@@ -8,12 +8,8 @@
       "react-native-material-design/ui/*": ["../lib/typescript/src/components/ui/*.d.ts"],
       "react-native-material-design/navigation/*": ["../lib/typescript/src/navigation/*.d.ts"],
       "react-native-material-design/navigation/expo/*": ["../lib/typescript/src/navigation/expo/*.d.ts"],
-      "react-native-material-design/utilities/create-ambient": ["../lib/typescript/src/utilities/create-ambient.d.ts"],
-      "react-native-material-design/utilities/create-scope": ["../lib/typescript/src/components/custom/create-scope.d.ts"],
-      "react-native-material-design/utilities/defaults": ["../lib/typescript/src/utilities/defaults.d.ts"],
-      "react-native-material-design/utilities/edges": ["../lib/typescript/src/utilities/edges.d.ts"],
-      "react-native-material-design/utilities/selection": ["../lib/typescript/src/utilities/selection.d.ts"],
-      "react-native-material-design/utilities/slot": ["../lib/typescript/src/components/custom/slot.d.ts"]
+      "react-native-material-design/utilities/*": ["../lib/typescript/src/utilities/*.d.ts"],
+      "react-native-material-design/custom/*": ["../lib/typescript/src/components/custom/*.d.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]

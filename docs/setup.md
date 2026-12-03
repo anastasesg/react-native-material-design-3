@@ -629,7 +629,8 @@ if (saved) {
 | `react-native-material-design/ui/*`              | UI components (per-component imports)                                                                                                                                                                      |
 | `react-native-material-design/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                            |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                              |
-| `react-native-material-design/utilities/*`       | Composition primitives. Entries: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot`                                                                                     |
+| `react-native-material-design/utilities/*`       | Composition primitives, one entry per file of `src/utilities/`, such as `content`, `create-ambient`, `defaults`, `edges`, `host-frame`, `layout-motion` and `selection` |
+| `react-native-material-design/custom/*`          | Building blocks, one entry per file of `src/components/custom/`, such as `slot`, `create-scope` and `seam-scope` |
 
 ### Why Per-Component Imports?
 

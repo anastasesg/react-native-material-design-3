@@ -30,50 +30,15 @@
       "types": "./lib/typescript/src/navigation/expo/*.d.ts",
       "default": "./lib/module/navigation/expo/*.js"
     },
-    "./utilities/content": {
-      "source": "./src/utilities/content.ts",
-      "types": "./lib/typescript/src/utilities/content.d.ts",
-      "default": "./lib/module/utilities/content.js"
+    "./utilities/*": {
+      "source": "./src/utilities/*.ts",
+      "types": "./lib/typescript/src/utilities/*.d.ts",
+      "default": "./lib/module/utilities/*.js"
     },
-    "./utilities/create-ambient": {
-      "source": "./src/utilities/create-ambient.ts",
-      "types": "./lib/typescript/src/utilities/create-ambient.d.ts",
-      "default": "./lib/module/utilities/create-ambient.js"
-    },
-    "./utilities/create-scope": {
-      "source": "./src/components/custom/create-scope.tsx",
-      "types": "./lib/typescript/src/components/custom/create-scope.d.ts",
-      "default": "./lib/module/components/custom/create-scope.js"
-    },
-    "./utilities/defaults": {
-      "source": "./src/utilities/defaults.ts",
-      "types": "./lib/typescript/src/utilities/defaults.d.ts",
-      "default": "./lib/module/utilities/defaults.js"
-    },
-    "./utilities/edges": {
-      "source": "./src/utilities/edges.ts",
-      "types": "./lib/typescript/src/utilities/edges.d.ts",
-      "default": "./lib/module/utilities/edges.js"
-    },
-    "./utilities/host-frame": {
-      "source": "./src/utilities/host-frame.ts",
-      "types": "./lib/typescript/src/utilities/host-frame.d.ts",
-      "default": "./lib/module/utilities/host-frame.js"
-    },
-    "./utilities/layout-motion": {
-      "source": "./src/utilities/layout-motion.ts",
-      "types": "./lib/typescript/src/utilities/layout-motion.d.ts",
-      "default": "./lib/module/utilities/layout-motion.js"
-    },
-    "./utilities/selection": {
-      "source": "./src/utilities/selection.ts",
-      "types": "./lib/typescript/src/utilities/selection.d.ts",
-      "default": "./lib/module/utilities/selection.js"
-    },
-    "./utilities/slot": {
-      "source": "./src/components/custom/slot.tsx",
-      "types": "./lib/typescript/src/components/custom/slot.d.ts",
-      "default": "./lib/module/components/custom/slot.js"
+    "./custom/*": {
+      "source": "./src/components/custom/*.tsx",
+      "types": "./lib/typescript/src/components/custom/*.d.ts",
+      "default": "./lib/module/components/custom/*.js"
     },
     "./package.json": "./package.json"
   },

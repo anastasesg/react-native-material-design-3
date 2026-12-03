@@ -55,4 +55,4 @@ A `Stop` hook (`scripts/docs-stop-hook.sh`, registered in `.claude/settings.json
 
 `generateTheme({ dark, sourceColor })` builds a full theme from one source color using `@material/material-color-utilities`. Importing `react-native-material-design/init` configures unistyles with the default themes and loads the Material Symbols fonts.
 
-`package.json` `exports` defines the public entries; each public composition primitive has its own `./utilities/*` entry. Peer dependency ranges are in `package.json`; do not copy them here.
+`package.json` `exports` defines the public entries; `./utilities/*` and `./custom/*` are one pattern each, shaped like `./ui/*`, so every file of `src/utilities/` and of `src/components/custom/` is importable. Peer dependency ranges are in `package.json`; do not copy them here.
