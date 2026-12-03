@@ -207,4 +207,4 @@ M3 gives no values for the rich tooltip's widths, the space between its parts, i
 - With the `tooltip` shortcut, a button is remounted when its tooltip text appears or disappears, as on a toggle FAB with `selectedTooltip` and no `tooltip`. Web keyboard focus and the release animation of that press are then lost. Give both states a text, or neither, to avoid it.
 - Nothing here has been run on a device or in a browser: whether a long press survives the `Modal` opening, the Android status bar offset, RTL placement, hover and focus on web and screen reader output are all unchecked.
 
-<!-- docs-sync: d50fbd9adb39 -->
+<!-- docs-sync: ffe1724f6c2a -->

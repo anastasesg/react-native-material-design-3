@@ -8,11 +8,9 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { InteractiveText } from '@/components/custom/interactive-text';
 import type { Scheme } from '@/theme/scheme';
+import type { TextSize, TextVariant } from '@/utilities/component-options';
 import { useContent } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
-
-type TextVariant = 'label' | 'body' | 'title' | 'headline' | 'display';
-type TextSize = 'small' | 'medium' | 'large';
 
 type TextProps = RNTextProps & {
   /**

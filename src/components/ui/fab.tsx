@@ -18,6 +18,7 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard, warnUnexpectedChild } from '@/utilities/children';
+import type { FABColorStyle, FABSize } from '@/utilities/component-options';
 import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
 import { HostFrame } from '@/utilities/host-frame';
@@ -25,45 +26,6 @@ import { HostFrame } from '@/utilities/host-frame';
 // =============================================================================
 // Types & Constants
 // =============================================================================
-
-/**
- * M3 FAB sizes:
- * - `'small'`   — 40×40dp (**deprecated**: use a larger size per M3 Expressive guidance)
- * - `'regular'` — 56×56dp (the standard "FAB" in Expressive nomenclature)
- * - `'medium'` — 80×80dp (recommended for most situations)
- * - `'large'`  — 96×96dp
- */
-type FABSize =
-
-    /** @deprecated M3 Expressive: "Not recommended — use a larger size." */
-    'small' | 'regular' | 'medium' | 'large';
-
-/**
- * M3 FAB color styles. Each determines the container, icon, and state layer colors.
- *
- * Container variants (`*Container`) use a tonal container with its `on*` content color.
- * Non-container variants use the role color directly (higher contrast, bolder presence).
- *
- * | Color              | Container               | Icon                    | State Layer            |
- * |--------------------|-------------------------|-------------------------|------------------------|
- * | primaryContainer   | primaryContainer        | onPrimaryContainer      | onPrimaryContainer     |
- * | secondaryContainer | secondaryContainer      | onSecondaryContainer    | onSecondaryContainer   |
- * | tertiaryContainer  | tertiaryContainer       | onTertiaryContainer     | onTertiaryContainer    |
- * | primary            | primary                 | onPrimary               | onPrimary              |
- * | secondary          | secondary               | onSecondary             | onSecondary            |
- * | tertiary           | tertiary                | onTertiary              | onTertiary             |
- * | surface            | surfaceContainerHigh    | primary                 | primary                |
- */
-type FABColorStyle =
-
-    | 'primaryContainer'
-    | 'secondaryContainer'
-    | 'tertiaryContainer'
-    | 'primary'
-    | 'secondary'
-    | 'tertiary'
-    /** @deprecated M3 Expressive: "No longer recommended." Use a container variant instead. */
-    | 'surface';
 
 /** Icon dp size per FAB size (M3 spec: small 24dp, regular 24dp, medium 28dp, large 36dp). */
 const FAB_ICON_SIZE: Record<FABSize, number> = { small: 24, regular: 24, medium: 28, large: 36 };

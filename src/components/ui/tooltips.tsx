@@ -18,6 +18,7 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
+import type { TooltipPlacement } from '@/utilities/component-options';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults, useDefaults } from '@/utilities/defaults';
@@ -29,9 +30,6 @@ import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 /** A plain tooltip labels an element. A rich tooltip explains it, with an optional subhead and actions. */
 type TooltipVariant = 'plain' | 'rich';
-
-/** The side of its trigger a tooltip prefers. It takes the other side when it does not fit on this one. */
-type TooltipPlacement = 'top' | 'bottom';
 
 /**
  * What keeps a transient tooltip open. The dismiss timer starts when the last of these lets go, so a pointer

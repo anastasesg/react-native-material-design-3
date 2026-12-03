@@ -508,4 +508,4 @@ import { Icon } from 'react-native-material-design/ui/icon';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 6fff0d4fb16f -->
+<!-- docs-sync: a01bee933e7d -->

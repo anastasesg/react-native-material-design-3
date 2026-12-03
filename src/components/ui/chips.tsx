@@ -22,6 +22,7 @@ import { StateLayer } from '@/components/custom/state-layer';
 import { Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
+import type { ChipElevation, ChipType } from '@/utilities/component-options';
 import type { Content } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
@@ -39,18 +40,6 @@ import {
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
-
-/**
- * Chip type, as the M3 spec names them.
- * - `'assist'`: a smart or automated action, like a button.
- * - `'filter'`: refines content, selectable, shows a checkmark when selected.
- * - `'input'`: a piece of user input, selectable.
- * - `'suggestion'`: a dynamically generated suggestion, like a button.
- */
-type ChipType = 'assist' | 'filter' | 'input' | 'suggestion';
-
-/** Chip container style: `'flat'` has an outline, `'elevated'` a raised container for busy backgrounds. */
-type ChipElevation = 'flat' | 'elevated';
 
 // ---------------------------------------------------------------------------
 // Internal context — shared between Chip and its parts

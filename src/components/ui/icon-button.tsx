@@ -15,6 +15,7 @@ import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } fr
 import type { IconProps } from '@/components/ui/icon';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
+import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/utilities/component-options';
 import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
@@ -116,15 +117,6 @@ const ICON_SIZE: Record<IconButtonSize, number> = {
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
-
-/** Icon button size — controls container dimensions, icon size, and padding. */
-type IconButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
-
-/** Icon button shape — 'rounded' (pill) or 'square' (size-dependent corner radius). */
-type IconButtonShape = 'rounded' | 'square';
-
-/** Icon button variant — determines container color and border treatment. */
-type IconButtonVariant = 'filled' | 'outlined' | 'standard' | 'tonal';
 
 /**
  * Derived toggle selection state — computed internally from `toggle` + `selected`.

@@ -510,4 +510,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 | `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `host-frame`, `layout-motion`, `selection`, `slot` (nine explicit entries) |
 
-<!-- docs-sync: 15232981b733 -->
+<!-- docs-sync: 11d9c4a3df8b -->

@@ -17,6 +17,7 @@ import type { TextProps, TextSize, TextVariant } from '@/components/ui/text';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
+import type { ButtonShape, ButtonSize, ButtonVariant } from '@/utilities/component-options';
 import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
@@ -98,15 +99,6 @@ function getButtonStateLayerColor(variant: ButtonVariant, selection: ButtonSelec
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
-
-/** Button size — controls padding, gap, typography, and default shape tokens. */
-type ButtonSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
-
-/** Button shape — 'rounded' (pill) or 'square' (size-dependent corner radius). */
-type ButtonShape = 'rounded' | 'square';
-
-/** Button variant — determines container color, elevation, and border treatment. */
-type ButtonVariant = 'filled' | 'elevated' | 'tonal' | 'outlined' | 'text';
 
 /**
  * Derived toggle selection state — computed internally from `toggle` + `selected`.

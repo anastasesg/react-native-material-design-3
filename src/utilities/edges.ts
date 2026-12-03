@@ -1,10 +1,5 @@
-import {
-  normalizeShape,
-  type ShapeCorner,
-  type ShapeSpec,
-  type SurfaceInteractions,
-} from '@/components/custom/surface';
 import { useHostFrame } from '@/utilities/host-frame';
+import { normalizeShape, type ShapeCorner, type ShapeSpec, type SurfaceInteractions } from '@/utilities/shape-spec';
 
 /**
  * The states a corner can differ in. `rest` is the shape at no interaction and no selection, `selected`

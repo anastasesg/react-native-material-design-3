@@ -1,11 +1,19 @@
 import type { Insets, StyleProp, ViewStyle } from 'react-native';
 
-import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/button';
-import type { ChipElevation, ChipType } from '@/components/ui/chips';
-import type { FABColorStyle, FABSize } from '@/components/ui/fab';
-import type { IconButtonShape, IconButtonSize, IconButtonVariant } from '@/components/ui/icon-button';
-import type { TooltipPlacement } from '@/components/ui/tooltips';
 import type { Scheme } from '@/theme/scheme';
+import type {
+  ButtonShape,
+  ButtonSize,
+  ButtonVariant,
+  ChipElevation,
+  ChipType,
+  FABColorStyle,
+  FABSize,
+  IconButtonShape,
+  IconButtonSize,
+  IconButtonVariant,
+  TooltipPlacement,
+} from '@/utilities/component-options';
 import { createAmbient, mergePerKey } from '@/utilities/create-ambient';
 
 /**

@@ -2,7 +2,7 @@
 
 > M3 container building block — animated shape (borderRadius), elevation (shadow), and focus ring in a single composable component.
 
-Source: [`src/components/custom/surface.tsx`](../../src/components/custom/surface.tsx)
+Source: [`src/components/custom/surface.tsx`](../../src/components/custom/surface.tsx) · [`src/utilities/shape-spec.ts`](../../src/utilities/shape-spec.ts)
 
 ---
 
@@ -84,7 +84,7 @@ Asymmetric shapes using logical (RTL-aware) directions. Each corner is a token o
 }}>
 ```
 
-`ShapeSpec` is `ShapeToken | PerCornerShape`, so a bare number is not accepted as `shape`. Use a number only as a corner value. `normalizeShape(shape)` expands a token into the per-corner form.
+`ShapeSpec` is `ShapeToken | PerCornerShape`, so a bare number is not accepted as `shape`. Use a number only as a corner value. `normalizeShape(shape)` expands a token into the per-corner form. The shape types and `normalizeShape` are declared in `src/utilities/shape-spec.ts`, so `Edges` and the other utilities can name them without importing a component, and `surface.tsx` re-exports them.
 
 ### Shape Token Scale
 
@@ -310,10 +310,10 @@ The Surface speed column is the `speed` prop passed to Surface (or its default).
 ## Exports
 
 ```tsx
-// Component and helper
+// Component and helper (`normalizeShape` is re-exported from `shape-spec.ts`)
 export { Surface, normalizeShape };
 
-// Types
+// Types (the shape and interaction types are re-exported from `shape-spec.ts`)
 export type {
   SurfaceProps,
   SurfaceInteractions,
@@ -327,4 +327,4 @@ export type {
 };
 ```
 
-<!-- docs-sync: d4ff849cddbd -->
+<!-- docs-sync: 1fc222d43b30 -->

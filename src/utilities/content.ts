@@ -1,7 +1,7 @@
 import type { StyleProp, TextStyle } from 'react-native';
 
-import type { TextSize, TextVariant } from '@/components/ui/text';
 import type { Scheme } from '@/theme/scheme';
+import type { TextSize, TextVariant } from '@/utilities/component-options';
 import { useHostFrame } from '@/utilities/host-frame';
 
 /** How an `Icon` looks when it says nothing itself. */

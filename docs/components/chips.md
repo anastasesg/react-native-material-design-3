@@ -178,4 +178,4 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 - Input chip editing, reordering between fields and expansion are not provided. `draggable` passes through to `Pressable`.
 - The checkmark appears with no layout animation.
 
-<!-- docs-sync: 52e85478f9fd -->
+<!-- docs-sync: 4a5c259363d4 -->
