@@ -89,7 +89,7 @@ Pressing a tab makes it active. Pressing the active tab keeps it active. The ind
 
 The navigator emits `tabPress` on every press of a tab, the focused one included, and navigates only to a tab that is not focused. Calling `preventDefault()` on the event stops the navigation. It emits `tabLongPress` on a long press.
 
-A screen mounts the first time its tab is focused and stays mounted, so its state and scroll position survive a switch. The screens swap without a transition. A screen that is not focused is hidden from touch and from screen readers, but it stays laid out and its effects keep running. Work that should happen whenever the tab is shown belongs in `useFocusEffect` or behind `useIsFocused`, not in a mount effect.
+A screen mounts the first time its tab is focused and stays mounted, so its state and scroll position survive a switch. Switching tabs slides the screens sideways together in tab order (the M3 lateral transition), and with reduced motion on they switch without sliding. Swiping the content to change tab is not built. A screen that is not focused is hidden from touch and from screen readers, but it stays laid out and its effects keep running. Work that should happen whenever the tab is shown belongs in `useFocusEffect` or behind `useIsFocused`, not in a mount effect.
 
 ---
 

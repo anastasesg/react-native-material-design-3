@@ -79,8 +79,8 @@ function TopTabsView({
         ))}
       </TabsComponent>
       <View style={styles.content}>
-        {/* The spec pairs Tabs with a lateral slide, which is not built, so the screens swap without a transition. */}
-        <KeptScreens screens={screens} focusedKey={focusedKey} transition="none" />
+        {/* The spec pairs Tabs with the lateral transition: the screens slide together in tab order. */}
+        <KeptScreens screens={screens} focusedKey={focusedKey} transition="lateral" />
       </View>
     </View>
   );
