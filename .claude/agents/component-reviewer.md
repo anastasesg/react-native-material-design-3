@@ -63,11 +63,12 @@ Read `.claude/rules/components.md`, `motion.md`, `unistyles.md`, `tokens.md` and
 - lost accessibility: roles, ARIA state, labels, hidden decorative content, touch targets, keyboard handling
 - lost pass-through: `style`, `testID` and other props that reached an element before the change
 - logic broken by the change: a stale closure, a missing dependency, an unmemoized context value, an effect that does not clean up
+- a host that stacks providers around its content or passes `reset`, publishes a `HostFrame` that is not memoized, or puts a field in its frame that it does not give its content, such as edges or a seam that a nested component would inherit
 - new breaks of a rule or the playbook in the changed lines, including checker violations from them
 
 ## 5. Affected users
 
-Work out what the change alters for others: exports, prop names and types, defaults, context values, rendered structure, layout and behavior. For a changed shared piece (a file in `src/components/custom/`, a hook in `src/hooks/`, a `ui/` component that others render, or an ambient or scope in `src/utilities/`), everything that uses it is affected.
+Work out what the change alters for others: exports, prop names and types, defaults, context values, rendered structure, layout and behavior. For a changed shared piece (a file in `src/components/custom/`, a hook in `src/hooks/`, a `ui/` component that others render, the host frame or `Defaults` in `src/utilities/`, or a scope in `src/utilities/` or `src/components/custom/`), everything that uses it is affected.
 
 Start from the consumer list in section 1. Grep `src/`, `example/`, `docs/` (apart from `docs/spec/` and the plans) and `README.md` for the import paths, each altered export and prop, and every name the change removed or renamed. Read each use and report the ones the change breaks or alters without an approved item calling for it, including old names left behind. Type errors are the Gate's job; look above all for what still compiles.
 

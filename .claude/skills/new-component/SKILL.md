@@ -33,7 +33,7 @@ Present a plan and end the turn. The plan message contains no Edit, Write or Age
 - Props with defaults, as `button.tsx` documents them; controlled and uncontrolled state through `useControllableState`.
 - An anatomy map: each part of the spec's anatomy, what it is built from (an existing component, building block or sub-component), and each new shared sub-component or part the component adds. If a missing shared part blocks the component, say so and propose building it first. See "Build from pieces" in `components.md`.
 - Which building blocks it uses (`Pressable`, `Surface`, `StateLayer`) and which it does not, with the reason.
-- Composition: which ambients and scopes the component reads, provides and resets (`Defaults`, `Edges`, `Selection`, a scope), and which components it embeds, with the `Defaults` it sets for them. Write "none" if there are none.
+- Composition: which fields of the host frame the component reads (`content`, `selection`, `edges`, `layoutMotion`, `seam`), the one memoized `HostFrame` it publishes around its children and what that frame holds, which scopes it uses, which `Defaults` it reads, and which components it embeds, with the `Defaults` it sets for them. Write "none" if there are none.
 - The motion pattern for each animation, taken from the playbook, and the spring tokens it uses.
 - Spec items deliberately left out, which the page lists under Known limits, and Expressive values chosen where the spec gives both.
 - The example screen, as "Plan, then stop" in `.claude/skills/new-demo/SKILL.md` describes it.
@@ -44,7 +44,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 
 ## 3. Build (after the yes)
 
-1. Write `src/components/ui/<component>.tsx` in the file shape `components.md` defines, starting with the five-line M3 spec link block. In the component body, follow the body order there: the ambient reads (`Defaults`, `Edges`, `Selection`) come first and resolve with `firstDefined(prop, ambient, default)`, and the component resets `Edges` and `Selection` around its own children. Do not add the file to `scripts/legacy-components.txt`.
+1. Write `src/components/ui/<component>.tsx` in the file shape `components.md` defines, starting with the five-line M3 spec link block. In the component body, follow the body order there: the `Defaults` read and the frame reads (`useEdges`, `useSelection`, `useHostFrame`) come first and resolve with `firstDefined(prop, ambient, default)`, and the component publishes one memoized `HostFrame` around its own children, with no stacked providers and no `reset` prop. Do not add the file to `scripts/legacy-components.txt`.
 2. In the component's row of `scripts/component-map.tsv`, set the source and the example screen. The file's header describes the columns.
 3. Write `docs/components/<component>.md` following `library-docs.md`, and add its row to `scripts/docs-map.tsv`. After reading the page against the source, run `bash scripts/check-docs.sh --stamp docs/components/<component>.md`.
 4. Add the example screen by following `.claude/skills/new-demo/SKILL.md`, "Gather" and steps 1 to 3 of "Implement", in this session.

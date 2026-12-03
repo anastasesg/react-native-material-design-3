@@ -44,7 +44,7 @@ Present the plan and end the turn. The message contains no Edit, Write or Agent 
 - The observations, and which of them you propose to fix. An observation is fixed only when approved.
 - API changes: old and new usage side by side as short JSX pairs, every new or changed sub-component with its props and the context it reads, and the statement "This is a breaking API change at `1.0.0-alpha.01`."
 - Anatomy changes: what each new or changed part is built from. If a missing shared part blocks the work, propose building it first, as its own rewrite or new component. See "Build from pieces" in `components.md`.
-- Composition, with old and new JSX: which ambients and scopes the component provides, reads and resets (`Defaults`, `Edges`, `Selection`, a scope), the `Defaults` it sets for the components it embeds, and the pair-specific imports or child scanning it drops.
+- Composition, with old and new JSX: which fields of the host frame the component reads (`content`, `selection`, `edges`, `layoutMotion`, `seam`), the one memoized `HostFrame` it publishes around its children and what that frame holds, which scopes it uses, which `Defaults` it reads, the `Defaults` it sets for the components it embeds, and the pair-specific imports or child scanning it drops.
 - The motion approach for each new or changed animation, from the playbook.
 - Every consumer that changes: other `src/` files, the example screen, `docs/` and `README.md`, from the script's consumer list and from reading the source.
 - The changes the component page needs to follow `library-docs.md`.
