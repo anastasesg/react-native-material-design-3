@@ -1,7 +1,8 @@
 import { useCallback, useMemo } from 'react';
 
 import { useControllableState } from '@/hooks/use-controllable-state';
-import { createAmbient, firstDefined } from '@/utilities/create-ambient';
+import { firstDefined } from '@/utilities/create-ambient';
+import { createFrameAmbient } from '@/utilities/host-frame';
 
 /**
  * What a group tells the toggle below it. Setting `selected` makes the component a toggle in that state,
@@ -18,7 +19,11 @@ type Selection = {
  * Selection of the component below. A component that reads it must also reset it for its own children
  * (`<SelectionAmbient reset value={{}}>`), because a button's selection is not its label's.
  */
-const [SelectionAmbient, useSelection] = createAmbient<Selection>('Selection');
+const [SelectionAmbient, useSelection] = createFrameAmbient<Selection>(
+  'Selection',
+  (frame) => frame.selection,
+  (selection) => ({ selection }),
+);
 
 type SelectionMode = 'single' | 'multi';
 

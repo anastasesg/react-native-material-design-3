@@ -1,6 +1,6 @@
 import type { LinearTransition } from 'react-native-reanimated';
 
-import { createAmbient } from '@/utilities/create-ambient';
+import { createFrameAmbient } from '@/utilities/host-frame';
 
 /** How the parts of a host move when the host's own size changes. */
 type LayoutMotion = {
@@ -15,7 +15,11 @@ type LayoutMotion = {
  * Publish it with `reset`, so that a host without a transition does not inherit an outer one:
  * `<LayoutMotionAmbient reset value={{ transition }}>`. A part reads it with `useLayoutMotion().transition`.
  */
-const [LayoutMotionAmbient, useLayoutMotion] = createAmbient<LayoutMotion>('LayoutMotion');
+const [LayoutMotionAmbient, useLayoutMotion] = createFrameAmbient<LayoutMotion>(
+  'LayoutMotion',
+  (frame) => frame.layoutMotion,
+  (layoutMotion) => ({ layoutMotion }),
+);
 
 export type { LayoutMotion };
 export { LayoutMotionAmbient, useLayoutMotion };

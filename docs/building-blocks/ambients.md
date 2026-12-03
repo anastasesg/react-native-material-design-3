@@ -2,7 +2,7 @@
 
 > Context that configures the components below it, so a container never needs to know its children and a child never needs to know its host.
 
-Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts) · [`src/utilities/content.ts`](../../src/utilities/content.ts) · [`src/utilities/layout-motion.ts`](../../src/utilities/layout-motion.ts)
+Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/host-frame.ts`](../../src/utilities/host-frame.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts) · [`src/utilities/content.ts`](../../src/utilities/content.ts) · [`src/utilities/layout-motion.ts`](../../src/utilities/layout-motion.ts)
 
 ---
 
@@ -27,7 +27,7 @@ Use `createComponentContext` for state a component shares with its own parts (`u
 ```tsx
 import { createAmbient } from '@/utilities/create-ambient';
 
-const [EdgesAmbient, useEdges] = createAmbient<Edges>('Edges');
+const [DensityAmbient, useDensity] = createAmbient<{ compact?: boolean }>('Density');
 ```
 
 `createAmbient<T>(name, merge?)` returns a provider and a hook. The hook returns `Partial<T>`, an empty object outside any provider. A component resolves a field with `firstDefined`, which returns the first argument that is not `undefined`:
@@ -51,6 +51,16 @@ The provider merges `value` over the parent's with `merge`. The default merge is
 ### Stability
 
 The merged value keeps its identity while its entries stay equal, compared two levels deep. An inline `value={{ button: { size } }}` is a new object on every render, and without this the whole subtree would re-render with it. Values that are not plain objects, such as a shared value, are compared by identity. The hook behind this, `useStableValue`, is exported so that [a scope](./scope.md) can keep its `shared` object stable the same way.
+
+---
+
+## The host frame
+
+`Edges`, `Selection`, `Content` and `LayoutMotion` are not contexts of their own. Their providers are thin wrappers over one context, the host frame (`HostFrame` in `src/utilities/host-frame.ts`), which holds one optional field per ambient: `content`, `selection`, `edges` and `layoutMotion`. `useContent`, `useSelection`, `useEdges` and `useLayoutMotion` read their field of the frame, and an empty object when it is not set.
+
+`HostFrame` is the provider. It replaces the parent's frame by default, and with `extend` it keeps the parent's fields and overrides the ones in `value`. It keeps its identity while its fields stay the same. `useHostFrame()` returns the frame and `EMPTY_FRAME` is the frame outside any host.
+
+Each of the four providers builds its field with `createFrameAmbient` and keeps the behavior described below: it merges `value` over the parent's field (over nothing with `reset`), keeps the result stable with `useStableValue`, and publishes it with `extend`, so the other three fields pass through untouched. A `reset` therefore resets its own field only, exactly as when each ambient was a separate context.
 
 ---
 
@@ -297,4 +307,4 @@ For their content, both publish `Content` and reset `Selection` to their own sta
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 2ab267d6db40 -->
+<!-- docs-sync: 80e4f017470c -->

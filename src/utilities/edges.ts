@@ -4,7 +4,7 @@ import {
   type ShapeSpec,
   type SurfaceInteractions,
 } from '@/components/custom/surface';
-import { createAmbient } from '@/utilities/create-ambient';
+import { createFrameAmbient } from '@/utilities/host-frame';
 
 /**
  * The states a corner can differ in. `rest` is the shape at no interaction and no selection, `selected`
@@ -40,7 +40,11 @@ type Edges = {
  * Edges of the component below. A component that reads it must also reset it for its own children
  * (`<EdgesAmbient reset value={{}}>`), because a button's seam is not its label's.
  */
-const [EdgesAmbient, useEdges] = createAmbient<Edges>('Edges');
+const [EdgesAmbient, useEdges] = createFrameAmbient<Edges>(
+  'Edges',
+  (frame) => frame.edges,
+  (edges) => ({ edges }),
+);
 
 /**
  * Replaces the corners the group sets for `state`: seam sides take `inner`, the other sides take `outer`.

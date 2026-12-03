@@ -55,6 +55,11 @@
       "types": "./lib/typescript/src/utilities/edges.d.ts",
       "default": "./lib/module/utilities/edges.js"
     },
+    "./utilities/host-frame": {
+      "source": "./src/utilities/host-frame.ts",
+      "types": "./lib/typescript/src/utilities/host-frame.d.ts",
+      "default": "./lib/module/utilities/host-frame.js"
+    },
     "./utilities/layout-motion": {
       "source": "./src/utilities/layout-motion.ts",
       "types": "./lib/typescript/src/utilities/layout-motion.d.ts",

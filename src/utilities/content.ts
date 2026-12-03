@@ -2,7 +2,7 @@ import type { StyleProp, TextStyle } from 'react-native';
 
 import type { TextSize, TextVariant } from '@/components/ui/text';
 import type { Scheme } from '@/theme/scheme';
-import { createAmbient } from '@/utilities/create-ambient';
+import { createFrameAmbient } from '@/utilities/host-frame';
 
 /** How an `Icon` looks when it says nothing itself. */
 type IconContent = {
@@ -67,7 +67,11 @@ type Content = {
  * </ContentAmbient>
  * ```
  */
-const [ContentAmbient, useContent] = createAmbient<Content>('Content');
+const [ContentAmbient, useContent] = createFrameAmbient<Content>(
+  'Content',
+  (frame) => frame.content,
+  (content) => ({ content }),
+);
 
 export type { Content, IconContent, TextContent };
 export { ContentAmbient, useContent };
