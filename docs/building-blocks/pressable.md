@@ -115,14 +115,14 @@ function Item({ children }: { children: ReactNode }) {
   const interaction = useInteractionProgress();
 
   // The wrapper reads interaction.spatial.press in its own worklets.
-  return <HoistInteraction value={interaction}>{children}</HoistInteraction>;
+  return <DriveInteraction value={interaction}>{children}</DriveInteraction>;
 }
 
 // Or directly, on a Pressable you render yourself:
 <Pressable interaction={interaction} onPress={handlePress} />;
 ```
 
-A Pressable drives the first of these that is present: its `interaction` prop, the nearest `HoistInteraction`, its own progress. The progress a component reads and the progress handed down to be driven share one interaction context, `{ progress, drive }`. `HoistInteraction` sets `drive` and keeps the `progress` of the level above. `value={null}` clears `drive` and keeps `progress`. `HoistInteraction` reaches only the nearest Pressable: every Pressable publishes `{ progress }` alone for its subtree, so a nested Pressable drives its own progress. `useInteraction()` in the children returns whichever object was driven, so `StateLayer` and `Surface` need no change.
+A Pressable drives the first of these that is present: its `interaction` prop, the nearest `DriveInteraction`, its own progress. The progress a component reads and the progress handed down to be driven share one interaction context, `{ progress, drive }`. `DriveInteraction` sets `drive` and keeps the `progress` of the level above. `value={null}` clears `drive` and keeps `progress`. `DriveInteraction` reaches only the nearest Pressable: every Pressable publishes `{ progress }` alone for its subtree, so a nested Pressable drives its own progress. `useInteraction()` in the children returns whichever object was driven, so `StateLayer` and `Surface` need no change.
 
 A Pressable always allocates its own eight shared values, because hooks cannot allocate lazily. When progress is handed in, those stay unused. With no prop and no provider, nothing differs from before.
 
@@ -260,8 +260,8 @@ This avoids reading nested theme properties inside worklets — Reanimated's JS/
 // Components
 export { Pressable };
 
-// Context hook, hoisting hook and ambient
-export { useInteraction, useInteractionProgress, HoistInteraction };
+// Context hook, hoisting hook and provider
+export { useInteraction, useInteractionProgress, DriveInteraction };
 
 // Types
 export type {
@@ -289,13 +289,11 @@ import { Surface } from '@/components/custom/surface';
 <Pressable onPress={handlePress} speed="fast" disabled={disabled} hitSlop={hitSlop}>
   <Surface shape="full" elevation={0} interactions={{ shapes: { press: 'small' }, elevations: { hover: 1 } }}>
     <StateLayer color="onPrimary" disabled={disabled} />
-    <ContentAmbient reset value={content}>
-      {children}
-    </ContentAmbient>
+    <HostFrame value={frame}>{children}</HostFrame>
   </Surface>
 </Pressable>;
 ```
 
 The building blocks inside read interaction progress automatically via `useInteraction()` — no wiring needed.
 
-<!-- docs-sync: 545b7301aee0 -->
+<!-- docs-sync: 93db5289ab04 -->

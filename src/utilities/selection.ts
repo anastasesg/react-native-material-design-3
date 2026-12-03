@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { firstDefined } from '@/utilities/create-ambient';
-import { createFrameAmbient } from '@/utilities/host-frame';
+import { useHostFrame } from '@/utilities/host-frame';
 
 /**
  * What a group tells the toggle below it. Setting `selected` makes the component a toggle in that state,
@@ -15,15 +15,16 @@ type Selection = {
   onSelectedChange?: (selected: boolean) => void;
 };
 
+const EMPTY_SELECTION: Partial<Selection> = Object.freeze({});
+
 /**
- * Selection of the component below. A component that reads it must also reset it for its own children
- * (`<SelectionAmbient reset value={{}}>`), because a button's selection is not its label's.
+ * The selection the group gave the component below, from the `selection` field of its `HostFrame`. A
+ * component that reads it publishes a frame of its own for its children without `selection`, because a
+ * button's selection is not its label's.
  */
-const [SelectionAmbient, useSelection] = createFrameAmbient<Selection>(
-  'Selection',
-  (frame) => frame.selection,
-  (selection) => ({ selection }),
-);
+function useSelection(): Partial<Selection> {
+  return useHostFrame().selection ?? EMPTY_SELECTION;
+}
 
 type SelectionMode = 'single' | 'multi';
 
@@ -138,7 +139,7 @@ function useSelectionGroup(input: SelectionGroupInput): SelectionGroup | null {
 
 /**
  * The item half of a selection group: what `group` says about item `value`, in the shape of a
- * {@link Selection}, so it feeds {@link SelectionAmbient} or a component's own toggle state. It is empty
+ * {@link Selection}, so it feeds the `selection` field of a `HostFrame` or a component's own toggle state. It is empty
  * without a group or without a `value`.
  */
 function useSelectionItem(group: SelectionGroup | null, value: string | undefined): Selection {
@@ -178,7 +179,7 @@ type ToggleState = {
 };
 
 /**
- * Resolves a toggle's state from its own props and the `Selection` ambient above it.
+ * Resolves a toggle's state from its own props and the `selection` of the frame above it.
  *
  * `toggle` and `selected` resolve as prop, then ambient, then default. Both handlers run on a change,
  * the component's first, so a consumer can listen to one button inside a group. With no ambient and no
@@ -212,4 +213,4 @@ function useToggleState({
 }
 
 export type { Selection, SelectionGroup, SelectionGroupInput, SelectionMode, ToggleState, ToggleStateInput };
-export { SelectionAmbient, useSelection, useSelectionGroup, useSelectionItem, useToggleState };
+export { useSelection, useSelectionGroup, useSelectionItem, useToggleState };

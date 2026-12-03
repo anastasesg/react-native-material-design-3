@@ -10,7 +10,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { HoistInteraction, useInteractionProgress } from '@/components/custom/pressable';
+import { DriveInteraction, useInteractionProgress } from '@/components/custom/pressable';
 import { type ScopePosition, type ScopeValue, useScopeItemIn, useScopeValue } from '@/utilities/create-scope';
 import { type Edges, useEdges } from '@/utilities/edges';
 import { HostFrame, type SlotBox, useHostFrame } from '@/utilities/host-frame';
@@ -87,22 +87,6 @@ function useSeamItem() {
   }
   return useScopeItemIn(seam);
 }
-
-/** Frame fields that take the seam away and leave the rest. Module-level so its identity is stable. */
-const NO_SEAM: HostFrame = { seam: undefined };
-
-/**
- * Clears the seam scope for its children, keeping the rest of the frame, so a button in a container that
- * is not a host of its own never registers with a group outside it.
- */
-function SeamScopeReset({ children }: { children?: React.ReactNode }) {
-  return (
-    <HostFrame extend value={NO_SEAM}>
-      {children}
-    </HostFrame>
-  );
-}
-SeamScopeReset.displayName = 'SeamScopeReset';
 
 /** Edges that leave a component's own corners alone. Module-level so its identity is stable. */
 const NO_EDGES: Edges = {};
@@ -222,7 +206,7 @@ type StandardSlotProps = {
  * The slot of one item in a standard group. It animates its own width from one list the group owns, so
  * neighbours always agree, and the button inside knows nothing of it.
  *
- * It hoists the interaction progress of the button inside (`HoistInteraction`), so it can read the press
+ * It hoists the interaction progress of the button inside (`DriveInteraction`), so it can read the press
  * without reaching into the button, and publishes the slot's frame with the `holdWidth` the button holds.
  * It publishes how many dp its own press widens it by ({@link PRESSED_WIDTH_MULTIPLIER} of its width at full
  * press) into its slot of the group's `grow` list.
@@ -316,9 +300,9 @@ function StandardSlot({ index, count, onLayout, grow, slack, fixedWidth, frame, 
 
   return (
     <Animated.View onLayout={handleLayout} style={animatedStyle}>
-      <HoistInteraction value={interaction}>
+      <DriveInteraction value={interaction}>
         <HostFrame value={{ ...frame, holdWidth }}>{children}</HostFrame>
-      </HoistInteraction>
+      </DriveInteraction>
     </Animated.View>
   );
 }
@@ -338,4 +322,4 @@ SeamSlot.displayName = 'SeamSlot';
 StandardSlot.displayName = 'StandardSlot';
 
 export type { SeamLayout, SeamScopeProps, SeamShared, SeamSlotProps, SeamValue };
-export { NO_EDGES, PRESSED_WIDTH_MULTIPLIER, SeamScope, SeamScopeReset, SeamSlot, useInSeamScope };
+export { NO_EDGES, PRESSED_WIDTH_MULTIPLIER, SeamScope, SeamSlot, useInSeamScope };

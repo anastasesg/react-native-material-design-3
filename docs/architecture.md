@@ -25,13 +25,13 @@ Components use a **composable/compound** pattern. Consumers assemble sub-compone
 <Button icon="save" label="Save" />
 ```
 
-This gives consumers full control over ordering, conditional rendering, and per-child props without the component needing to anticipate every layout permutation. In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, the `Icon` and `Text` are the library's plain ones: they take the host's size, color and typography from the [`Content`](./building-blocks/ambients.md#content) ambient.
+This gives consumers full control over ordering, conditional rendering, and per-child props without the component needing to anticipate every layout permutation. In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, the `Icon` and `Text` are the library's plain ones: they take the host's size, color and typography from the `content` field of the [host frame](./building-blocks/ambients.md#content).
 
 `button.tsx` is the reference implementation, and rewritten components have consumer docs in [`docs/components/`](./components/). The legacy components still pass some content as props; they are listed in `scripts/legacy-components.txt` and get rewritten to the compound pattern rather than patched. `bun run check:components` enforces the standard on everything not on that list.
 
 ### Context-Driven State
 
-Parent components share state with sub-components via React Context, not `cloneElement` or prop injection. Where the children only need the parent's look, the parent publishes the `Content` ambient. Two factory functions create the contexts a component shares with its own sub-components:
+Parent components share state with sub-components via React Context, not `cloneElement` or prop injection. Where the children only need the parent's look, the parent publishes `content` in its host frame. Two factory functions create the contexts a component shares with its own sub-components:
 
 | Factory                                   | Behavior                                 | Use Case                                 |
 | ----------------------------------------- | ---------------------------------------- | ---------------------------------------- |
@@ -74,7 +74,7 @@ Every interactive M3 component is built from the same three building blocks, com
 Pressable                       ← gesture handling + interaction progress
   └─ Surface                    ← animated shape + shadow + focus ring
       ├─ StateLayer              ← interaction feedback overlay + disabled overlay
-      └─ [Content]               ← component-specific children (given a context provider or the Content ambient)
+      └─ [Content]               ← component-specific children (given a context provider or a host frame)
 ```
 
 Each layer reads from the layer above it via context — no prop wiring between them. This means a component author wires together the layers once, and interaction animations "just work." A component never animates shape, state layer, elevation, or focus ring itself and never hand-rolls shadow or clip views.
@@ -112,7 +112,7 @@ Each value is a `SharedValue<number>` that springs between 0 (inactive) and 1 (a
 | `effects` | Effects (damped)  | Opacity, color, elevation — should settle cleanly  |
 | `spatial` | Spatial (elastic) | Shape morphing, position — can have elastic bounce |
 
-A component that renders the Pressable and needs these values itself (to drive an animation outside the Pressable tree) passes an `interactionRef` and reads the same shared values from it. A wrapper that must own the progress of a Pressable it does not control creates it with `useInteractionProgress()` and hands it in through the `interaction` prop or the `HoistInteraction` ambient; the Pressable then drives that progress instead of its own (see [Pressable](./building-blocks/pressable.md#hoisting-progress)).
+A component that renders the Pressable and needs these values itself (to drive an animation outside the Pressable tree) passes an `interactionRef` and reads the same shared values from it. A wrapper that must own the progress of a Pressable it does not control creates it with `useInteractionProgress()` and hands it in through the `interaction` prop or the `DriveInteraction` provider; the Pressable then drives that progress instead of its own (see [Pressable](./building-blocks/pressable.md#hoisting-progress)).
 
 #### Gesture Composition
 
@@ -508,6 +508,6 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/ui/*`              | Individual UI components                                                                        |
 | `react-native-material-design/navigation/*`      | React Navigation adapters                                                                       |
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
-| `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (seven explicit entries) |
+| `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `host-frame`, `layout-motion`, `selection`, `slot` (nine explicit entries) |
 
-<!-- docs-sync: 2fb7f27428dd -->
+<!-- docs-sync: 15232981b733 -->

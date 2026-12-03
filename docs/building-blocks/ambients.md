@@ -10,15 +10,15 @@ Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.t
 
 Some combinations are the consumer's to make: a button inside a toolbar, two buttons forming a split button, an icon button inside a text field. Without a shared mechanism each combination needs code in the library, and each host ends up restyling the components it embeds one call site at a time.
 
-An ambient is a context a component reads to resolve its own configuration. The provider says what to aim at, and the component and its building blocks do the animating. Nothing knows who provided the value, so a consumer's own container is built from the same public pieces as the library's.
+Two contexts carry configuration across component boundaries. The host frame is what one level gives the components directly inside it, and each host replaces it, so nothing leaks through. `Defaults` is the one value meant for a whole subtree. In both, the provider says what to aim at, and the component and its building blocks do the animating. Nothing knows who provided the value, so a consumer's own container is built from the same public pieces as the library's.
 
-Three rules hold for every ambient:
+Three rules hold for both:
 
-- An explicit prop wins over an ambient, and an ambient wins over the component's default.
+- An explicit prop wins over the frame or `Defaults`, and either wins over the component's default.
 - The library never blocks an unusual combination. It only warns in `__DEV__`.
-- An ambient is named for what it configures, never for who provides it. The set stays small.
+- A field is named for what it configures, never for who provides it. The set stays small.
 
-Use `createComponentContext` for state a component shares with its own parts (`useDialog`). Use an ambient for configuration that crosses component boundaries.
+Use `createComponentContext` for state a component shares with its own parts (`useDialog`). Use the host frame or `Defaults` for configuration that crosses component boundaries.
 
 ---
 
@@ -30,7 +30,7 @@ import { createAmbient } from '@/utilities/create-ambient';
 const [DensityAmbient, useDensity] = createAmbient<{ compact?: boolean }>('Density');
 ```
 
-`createAmbient<T>(name, merge?)` returns a provider and a hook. The hook returns `Partial<T>`, an empty object outside any provider. A component resolves a field with `firstDefined`, which returns the first argument that is not `undefined`:
+`createAmbient<T>(name, merge?)` makes a subtree ambient: `Defaults` is the one the library has. It returns a provider and a hook. The hook returns `Partial<T>`, an empty object outside any provider. A component resolves a field with `firstDefined`, which returns the first argument that is not `undefined`:
 
 ```tsx
 import { firstDefined } from '@/utilities/create-ambient';
@@ -43,7 +43,7 @@ The last argument is the built-in default and the type requires it, so the resul
 The provider takes three props:
 
 - `value` is what this provider sets. Entries that are `undefined` are skipped, so the parent's value survives.
-- `reset` ignores the parent and starts from an empty ambient. A component uses it to keep its own ambient out of its content.
+- `reset` ignores the parent and starts from an empty ambient. The library never uses it, because `Defaults` is meant for the whole subtree.
 - `children`.
 
 The provider merges `value` over the parent's with `merge`. The default merge is one level (`shallowMerge`): a field replaces the same field in the parent. `mergePerKey` is two levels, for an ambient keyed by component.
@@ -56,11 +56,24 @@ The merged value keeps its identity while its entries stay equal, compared two l
 
 ## The host frame
 
-`Edges`, `Selection`, `Content` and `LayoutMotion` are not contexts of their own. Their providers are thin wrappers over one context, the host frame (`HostFrame` in `src/utilities/host-frame.ts`), which holds one optional field per ambient: `content`, `selection`, `edges` and `layoutMotion`, and three that no ambient has. A group slot gives the one button inside it `holdWidth` and `slot`, and a group's [scope](./scope.md) gives the buttons below it `seam`, the group they register with. `useContent`, `useSelection`, `useEdges` and `useLayoutMotion` read their field of the frame, and an empty object when it is not set.
+```tsx
+import { EMPTY_FRAME, HostFrame, useHostFrame } from 'react-native-material-design/utilities/host-frame';
+```
 
-`HostFrame` is the provider. It replaces the parent's frame by default, and with `extend` it keeps the parent's fields and overrides the ones in `value`. `extend` is for a consumer too: `<HostFrame extend value={{ edges }}>` around a button in a group sets the corners of that one item, and wins over the group's, and the button still registers, because `extend` keeps the `seam`. A plain `<HostFrame value>` in a group clears the `seam`, so the button inside stands alone. It keeps its identity while its fields stay the same. `useHostFrame()` returns the frame and `EMPTY_FRAME` is the frame outside any host.
+A frame is what one level gives the components directly inside it. It is one context (`src/utilities/host-frame.ts`) with one optional field per thing a host can say:
 
-Each of the four providers builds its field with `createFrameAmbient` and keeps the behavior described below: it merges `value` over the parent's field (over nothing with `reset`), keeps the result stable with `useStableValue`, and publishes it with `extend`, so the other three fields pass through untouched. A `reset` therefore resets its own field only, exactly as when each ambient was a separate context.
+- `content`: how a bare `Icon` or `Text` looks. See [Content](#content).
+- `selection`: what a group tells the toggle below it, or what a toggle host tells its `Icon`. See [Selection](#selection).
+- `edges`: the corners a group wants for the component below. See [Edges](#edges).
+- `layoutMotion`: how the parts of a host move when its size changes. See [LayoutMotion](#layoutmotion).
+- `holdWidth` and `slot`: a group slot gives the one button inside it `holdWidth`, and a split button gives each half its `containerStyle` and `hitSlop` through `slot`.
+- `seam`: the group a `Button` or `IconButton` registers with, set by the group's [scope](./scope.md).
+
+`HostFrame` is the provider. By default it replaces the parent's frame, so nothing the parent set reaches this host's content: a host publishes what it gives its content and nothing else, and needs no reset. With `extend` it keeps the parent's fields and overrides the ones in `value`. `extend` is for a consumer too: `<HostFrame extend value={{ edges }}>` around a button in a group sets the corners of that one item and wins over the group's, and the button still registers, because `extend` keeps the `seam`. A plain `<HostFrame value>` in a group clears the `seam`, so the button inside stands alone.
+
+A host publishes one memoized frame object, so no merge runs on the default path. The frame keeps its identity while its fields stay the same, so an inline `value={{ content: { icon: { size } } }}` does not re-render the subtree. `EMPTY_FRAME` is the frame outside any host, and a container with nothing to give its content, such as an overlay, a menu or a sheet, publishes it to cut off everything from the host it was opened from.
+
+`useHostFrame()` returns the frame. `useContent`, `useSelection`, `useEdges` and `useLayoutMotion` return their field of it, and an empty object when it is not set.
 
 ---
 
@@ -81,7 +94,7 @@ Subtree defaults keyed by component, then by field. The first button is large. T
 
 Hosts set it as narrowly as the buttons they place themselves, so a consumer's own buttons in the content keep their look. `SideSheetHeader` sets `iconButton` to small and standard for its back and close buttons. `DialogActions` sets `button` to the text variant, and `DialogHeader` (the full-screen dialog's header) does the same and also sets `iconButton` to standard for its close button. A button the consumer puts in a dialog's action row or full-screen header takes the same defaults, and a prop on it still wins. `ToolbarContainer` sets `iconButton` to the standard variant, and `ToolbarFab` sets `fab` to the regular size (56dp, where `small` is 40dp). `AppbarLeading` and `AppbarActions` set `iconButton` to standard the same way, and set `tooltip.placement` to `'bottom'`, so a tooltip in an app bar opens under its trigger. `AppbarLeading` also sets `iconButton.standardColor` to `'onSurface'`, and so do [`SearchLeading` and `SearchBack`](../components/search.md#ambients). [`NavigationRailHeader`](../components/navigation-rail.md) sets `iconButton` to the standard variant, for the rail's menu button. [`TooltipActions`](../components/tooltips.md) sets `button` to the small text variant. An icon button the consumer puts in a `SideSheetHeader` takes its defaults too. `SideSheetBack` relies on them, so outside a [`SideSheetHeader`](../components/side-sheets.md) it renders as a filled icon button.
 
-`button`, `iconButton`, `fab`, `chip` and `tooltip` are registered. `tooltip` takes `placement`, which `TooltipView` reads. `button` and `iconButton` each take `size`, `variant`, `shape` and `disabled`, `fab` takes `size`, `colorStyle`, `disabled` and `iconSize` (the size in dp of an `Icon` inside, with no prop on the component), which `FAB` reads (`ExtendedFAB` does not), and `chip` takes `type`, `elevation` and `disabled`. `ChipGroup` sets `chip` from its own `type`, `elevation` and `disabled` props, so a set of filter chips does not repeat `type="filter"`. `FABMenuTrigger` sets a `fab` color for the FAB it wraps, and `FABMenuClose` sets its own FAB's color and a 20dp `iconSize`, and keeps it enabled. `button` also takes `containerStyle`, which is applied before the button's own `containerStyle`, and `hitSlop`, which a prop replaces. A split button sets its paddings and vertical touch target per half through the `slot` field of the host frame instead, which wins over `Defaults`, and a standard button group gives its buttons `holdWidth` there too: a shared value with the width the content row must hold, `0` at rest, so that a narrowed button loses width from its padding and not its label. Neither reaches a button nested inside the one it was given to. `iconButton` also takes `style` and `hitSlop`, which a group uses to drop the icon button's 48dp root box and give the touch target back as a `hitSlop`, and `standardColor`, an entry with no prop on the component: the theme color role of the icon and state layer of a standard button that is not selected. A `Defaults` style does not follow the prop-wins rule: the component applies it before its own `style`, so a consumer's margin adds to it instead of replacing it. `hitSlop` is a value, so a prop replaces it. A component's key is added when its first consumer is migrated. The registry imports component types with `import type`, so it creates no runtime cycle.
+`button`, `iconButton`, `fab`, `chip` and `tooltip` are registered. `tooltip` takes `placement`, which `TooltipView` reads. `button` and `iconButton` each take `size`, `variant`, `shape` and `disabled`, `fab` takes `size`, `colorStyle`, `disabled` and `iconSize` (the size in dp of an `Icon` inside, with no prop on the component), which `FAB` reads (`ExtendedFAB` does not), and `chip` takes `type`, `elevation` and `disabled`. `ChipGroup` sets `chip` from its own `type`, `elevation` and `disabled` props, so a set of filter chips does not repeat `type="filter"`. `FABMenuTrigger` sets a `fab` color for the FAB it wraps, and `FABMenuClose` sets its own FAB's color and a 20dp `iconSize`, and keeps it enabled. `button` also takes `containerStyle`, which is applied before the button's own `containerStyle`, and `hitSlop`, which a prop replaces. A split button sets its paddings and vertical touch target per half through the `slot` field of the [host frame](#the-host-frame) instead, which wins over `Defaults`, and a standard button group gives its buttons `holdWidth` there too: a shared value with the width the content row must hold, `0` at rest, so that a narrowed button loses width from its padding and not its label. Neither reaches a button nested inside the one it was given to. `iconButton` also takes `style` and `hitSlop`, which a group uses to drop the icon button's 48dp root box and give the touch target back as a `hitSlop`, and `standardColor`, an entry with no prop on the component: the theme color role of the icon and state layer of a standard button that is not selected. A `Defaults` style does not follow the prop-wins rule: the component applies it before its own `style`, so a consumer's margin adds to it instead of replacing it. `hitSlop` is a value, so a prop replaces it. A component's key is added when its first consumer is migrated. The registry imports component types with `import type`, so it creates no runtime cycle.
 
 ---
 
@@ -106,7 +119,11 @@ Sides are logical, so RTL works with no component knowing the direction. `axis` 
 // A container the library never shipped, built from the public pieces.
 function PillPair({ children }: { children: ReactNode }) {
   const edges = useMemo(() => ({ seam: { end: true }, inner: { rest: 'xsmall', press: 'medium' } }), []);
-  return <EdgesAmbient value={edges}>{children}</EdgesAmbient>;
+  return (
+    <HostFrame extend value={{ edges }}>
+      {children}
+    </HostFrame>
+  );
 }
 ```
 
@@ -118,31 +135,23 @@ function PillPair({ children }: { children: ReactNode }) {
 
 Memoize the result of both. `Surface` keys its shape effects on the identity of `shape` and of each `interactions.shapes` entry, so a fresh object on every render restarts them.
 
-### Resetting
+### Standing alone
 
-A component that reads `Edges` also resets it for its children:
-
-```tsx
-<EdgesAmbient reset value={{}}>
-  {children}
-</EdgesAmbient>
-```
-
-A button's seam is not its label's, and a button nested inside another component must stand alone. `Button` and `IconButton` do this.
+A component that reads `edges` publishes a frame of its own for its children, without `edges`. A button's seam is not its label's, and a button nested inside another component must stand alone. `Button` and `IconButton` do this through their one frame.
 
 ---
 
 ## Selection
 
 ```tsx
-import { SelectionAmbient } from '@/utilities/selection';
+import { HostFrame } from 'react-native-material-design/utilities/host-frame';
 
-<SelectionAmbient value={{ selected, onSelectedChange: setSelected }}>
+<HostFrame extend value={{ selection: { selected, onSelectedChange: setSelected } }}>
   <Button>…</Button>
-</SelectionAmbient>;
+</HostFrame>;
 ```
 
-What a group tells the toggle below it. Setting `selected` to `true` or `false` makes the component below a toggle in that state, so a button inside a group needs no `toggle` prop of its own, and the provider owns the state. `onSelectedChange` is called with the next state when the component is pressed.
+What a group tells the toggle below it, in the `selection` field of the frame. Setting `selected` to `true` or `false` makes the component below a toggle in that state, so a button inside a group needs no `toggle` prop of its own, and the provider owns the state. `onSelectedChange` is called with the next state when the component is pressed.
 
 ```ts
 type Selection = {
@@ -151,21 +160,15 @@ type Selection = {
 };
 ```
 
-A component reads it with `useToggleState`, which resolves `toggle` and `selected` as prop, then ambient, then default. It wraps `useControllableState`, so a toggle with no `Selection` above it runs on its own props alone. An explicit `toggle={false}` keeps a button from toggling inside a group. Both handlers run on a change, the component's own first, so a consumer can listen to one button inside a group. A component that cannot toggle, such as a text button, passes `supported: false`, and the hook reports the request so the component can warn.
+A component reads it with `useToggleState`, which resolves `toggle` and `selected` as prop, then frame, then default. It wraps `useControllableState`, so a toggle with no `selection` above it runs on its own props alone. An explicit `toggle={false}` keeps a button from toggling inside a group. Both handlers run on a change, the component's own first, so a consumer can listen to one button inside a group. A component that cannot toggle, such as a text button, passes `supported: false`, and the hook reports the request so the component can warn.
 
-A component that reads `Selection` to toggle also resets it for its children, as with `Edges`:
+A component that reads `selection` to toggle publishes a frame of its own for its children, as with `Edges`: its content gets the component's resolved state, not the group's.
 
-```tsx
-<SelectionAmbient reset value={{}}>
-  {children}
-</SelectionAmbient>
-```
-
-A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `Tab`, `NavigationBarItem`, `NavigationDrawerItem` and `NavigationRailItem`) resets it to its own resolved state instead, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to reset it for.
+A host with a selected state that publishes `Content` (`Button`, `IconButton`, `FAB`, `ExtendedFAB`, `Chip`, `MenuItem`, `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `Tab`, `NavigationBarItem`, `NavigationDrawerItem` and `NavigationRailItem`) sets `selection` to its own resolved state in that frame, so its content can show it. See [Content](#content). `Icon` only reads it, for `selectedName`, and has no children to publish it for.
 
 ### Selection groups
 
-A selection group is two hooks around this ambient. `useSelectionGroup` holds which items are selected, by their `value`, and `useSelectionItem` turns that into the `Selection` of one item.
+A selection group is two hooks around this field. `useSelectionGroup` holds which items are selected, by their `value`, and `useSelectionItem` turns that into the `Selection` of one item.
 
 ```ts
 type SelectionGroup = {
@@ -186,26 +189,24 @@ The group shares the result with its items through its own context or scope. The
 function Choice({ value, children }: { value: string; children: ReactNode }) {
   const selection = useSelectionItem(useChoiceGroup(), value);
   return (
-    <SelectionAmbient reset value={selection}>
-      {children}
-    </SelectionAmbient>
+    <HostFrame value={{ selection }}>{children}</HostFrame>
   );
 }
 ```
 
 Here `useChoiceGroup` reads a context of the consumer's own, which holds what `useSelectionGroup` returned.
 
-[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot provides the ambient. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `Selection`. The group resets `Selection` for its content, so a provider above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, take nothing from a `Selection` ambient above them and only ever ask to be selected. A [`Tab`](../components/tabs.md), a [`NavigationBarItem`](../components/navigation-bar.md), a [`NavigationDrawerItem`](../components/navigation-drawer.md) and a [`NavigationRailItem`](../components/navigation-rail.md) publish their own state to their content.
+[`ButtonGroup`](../components/button-group.md) puts the group in its scope, and each button's slot publishes it in the frame. `RadioButtonGroup` puts it in its context, and each `RadioButton` reads its item directly, resolving `selected` as prop, then group, then `selection`. The group's content gets a frame of its own, so a frame above the group never reaches its radio buttons. An explicit `selected` inside a group overrides what the group says about that one button, and warns in `__DEV__`. `NavigationBar`, `NavigationRail`, `NavigationDrawer` and `Tabs` also put the group in their context, in `required` single mode. Their items read it directly, take nothing from a `selection` above them and only ever ask to be selected. A [`Tab`](../components/tabs.md), a [`NavigationBarItem`](../components/navigation-bar.md), a [`NavigationDrawerItem`](../components/navigation-drawer.md) and a [`NavigationRailItem`](../components/navigation-rail.md) publish their own state to their content.
 
 ---
 
 ## Content
 
 ```tsx
-import { ContentAmbient, useContent } from '@/utilities/content';
+import { useContent } from 'react-native-material-design/utilities/content';
 ```
 
-The appearance a host gives the [`Icon`](#what-icon-and-text-read) and `Text` placed in it, so a button needs no icon or label part of its own. It carries appearance only. Selection travels through `Selection`.
+The appearance a host gives the [`Icon`](#what-icon-and-text-read) and `Text` placed in it, so a button needs no icon or label part of its own. It travels in the `content` field of the frame and carries appearance only. Selection travels in `selection`.
 
 ```ts
 type Content = {
@@ -228,7 +229,7 @@ A color is a theme color role passed as data, and `Icon` and `Text` resolve it i
 
 ### Hosts
 
-A host publishes with `reset`, so the nearest host wins outright and nothing from an outer one shows through. An outer container that must change what an inner host looks like does it through `Defaults`.
+A host's frame replaces the one above it, so the nearest host wins outright and nothing from an outer one shows through. An outer container that must change what an inner host looks like does it through `Defaults`.
 
 - `Button`, `ExtendedFAB` and `Chip` publish `icon`, `text` and `dimmed`. `Button` and `Chip` limit the text to one line, and `Chip` adds the label's margins.
 - `IconButton`, `FAB`, `MenuItem` and `ListItem` publish `icon` and `dimmed`. A `Text` inside them keeps its own look, apart from the dimming. An unselected `MenuItem` in a vibrant menu sets `interactionColor` to `tertiary` for its icons.
@@ -245,12 +246,12 @@ In `Button`, `IconButton`, `FAB`, `ExtendedFAB` and a FAB menu item, an enabled 
 
 ### What Icon and Text read
 
-A prop wins over the ambient, the ambient wins over the component's default, and a `style` applies last.
+A prop wins over the frame, the frame wins over the component's default, and a `style` applies last.
 
-- `Icon` takes `size` (default 24) and its color role (default `onBackground`; a `color` prop or a `style` color wins). Under a `Content` that sets `icon` it is also `aria-hidden`, because the host's label or `accessibilityLabel` names the action. Pass `aria-hidden={false}` to expose it.
+- `Icon` takes `size` (default 24) and its color role (default `onBackground`; a `color` prop or a `style` color wins). Under a frame whose `content` sets `icon` it is also `aria-hidden`, because the host's label or `accessibilityLabel` names the action. Pass `aria-hidden={false}` to expose it.
 - `Text` takes `variant` (default `body`), `size` (default `medium`), `numberOfLines`, the color role and the layout style.
 
-A host with a selected state also resets `Selection` to its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`. An indeterminate `Checkbox` is not selected. An `Icon` with a `selectedName` and no `name` renders nothing until selected.
+A host with a selected state also publishes `selection` with its own resolved state, which `Icon` reads for `selectedName` and a custom child reads through `useSelection()`. An indeterminate `Checkbox` is not selected. An `Icon` with a `selectedName` and no `name` renders nothing until selected.
 
 ```tsx
 <IconButton toggle accessibilityLabel="Bookmark">
@@ -264,27 +265,27 @@ A host with a selected state also resets `Selection` to its own resolved state, 
 function Tag({ children }: { children: ReactNode }) {
   return (
     <View style={styles.tag}>
-      <ContentAmbient reset value={{ icon: { color: 'primary', size: 16 }, text: { color: 'primary', variant: 'label', size: 'small' } }}>
+      <HostFrame value={{ content: { icon: { color: 'primary', size: 16 }, text: { color: 'primary', variant: 'label', size: 'small' } } }}>
         {children}
-      </ContentAmbient>
+      </HostFrame>
     </View>
   );
 }
 ```
 
-### Resetting
+### Cutting content off
 
-A host replaces `Content` rather than passing it on. A component whose own text or icon must not take a surrounding host's look publishes an empty one, `<ContentAmbient reset value={{}}>`. Overlays, sheets, menus, tooltips and the FAB menu do it through the internal `ContentReset`, which also resets `Edges`, `Selection`, `LayoutMotion` and the seam scope. `Badge` does it around its own label only, so the content it wraps still takes the host's color and size.
+A component whose own text or icon must not take a surrounding host's look publishes a frame without `content`. Overlays, sheets, menus, tooltips and the FAB menu publish `EMPTY_FRAME`, which also drops `edges`, `selection`, `layoutMotion` and the `seam`, so one opened from inside a button group stands alone, one opened from inside a button keeps its own text and icon styles, and one opened from inside a rail does not move with the rail. `Badge` does it around its own label only, so the content it wraps still takes the host's color and size.
 
 ---
 
 ## LayoutMotion
 
 ```tsx
-import { LayoutMotionAmbient, useLayoutMotion } from 'react-native-material-design/utilities/layout-motion';
+import { useLayoutMotion } from 'react-native-material-design/utilities/layout-motion';
 ```
 
-How the parts of a host move when the host's own size changes. It carries one field, `transition`, a Reanimated `LinearTransition`. A host that reflows its children publishes it, and a part passes it as `layout` to an `Animated.View`, so it glides with its siblings instead of jumping.
+How the parts of a host move when the host's own size changes, in the `layoutMotion` field of the frame. It carries one field, `transition`, a Reanimated `LinearTransition`. A host that reflows its children publishes it, and a part passes it as `layout` to an `Animated.View`, so it glides with its siblings instead of jumping.
 
 ```tsx
 function MyDivider() {
@@ -293,18 +294,18 @@ function MyDivider() {
 }
 ```
 
-The navigation rail publishes it for its items, its section labels and every `Divider` between them, built from the theme's fast spatial spring, and publishes none under reduced motion. A host publishes it with `reset`, so a host without a transition does not inherit an outer one. `Divider` reads it and renders as before when nothing publishes it. A part with no host above it gets no transition.
+The navigation rail publishes it for its items, its section labels and every `Divider` between them, built from the theme's fast spatial spring, and publishes none under reduced motion. A host's frame replaces the one above it, so a host without a transition does not inherit an outer one. `Divider` reads it and renders as before when nothing publishes it. A part with no host above it gets no transition.
 
-An overlay, menu, tooltip or sheet opened from inside the host resets it through `ContentReset`, so its own parts do not move with the host.
+An overlay, menu, tooltip or sheet opened from inside the host publishes `EMPTY_FRAME`, so its own parts do not move with the host.
 
 ---
 
 ## How Button and IconButton use them
 
-`Button` and `IconButton` resolve `size`, `shape`, `variant` and `disabled` as prop, then `Defaults`, then their built-in default. Their toggle state comes from `useToggleState`. Their rest shape is the size, shape and selection token passed through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and their interaction shapes come from `seamInteractions`. A button with no `Edges` and no `Selection` above it stands alone: it keeps its own corners and toggle state. An explicit `restShape` or `interactionShapes` on a `Button` is used as given and ignores `Edges`.
+`Button` and `IconButton` resolve `size`, `shape`, `variant` and `disabled` as prop, then `Defaults`, then their built-in default. Their toggle state comes from `useToggleState`. Their rest shape is the size, shape and selection token passed through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and their interaction shapes come from `seamInteractions`. A button with no `edges` and no `selection` above it stands alone: it keeps its own corners and toggle state. An explicit `restShape` or `interactionShapes` on a `Button` is used as given and ignores `edges`.
 
-For their content, both publish one host frame with `content` and `selection` set to their own state, which replaces the frame above them, as every toggle host's reset does. A toggle nested inside a toggle host would take that state with no change handler and could not change it. Pressables are not nested, so this is not guarded.
+For their content, both publish one host frame with `content` and `selection` set to their own state, which replaces the frame above them, like every host's. A toggle nested inside a toggle host would take that state with no change handler and could not change it. Pressables are not nested, so this is not guarded.
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 4a568733beb4 -->
+<!-- docs-sync: 22cbee9ce373 -->

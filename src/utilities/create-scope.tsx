@@ -222,7 +222,7 @@ function useScopeItemIn<S>({ store, shared }: ScopeValue<S>): ScopeItem<S> {
  * function GroupItem({ children }: { children: ReactNode }) {
  *   const { position, onLayout } = useGroupItem();
  *   const edges = useMemo(() => connectedEdges(position), [position]);
- *   return <View onLayout={onLayout}><EdgesAmbient value={edges}>{children}</EdgesAmbient></View>;
+ *   return <View onLayout={onLayout}><HostFrame extend value={{ edges }}>{children}</HostFrame></View>;
  * }
  * ```
  */

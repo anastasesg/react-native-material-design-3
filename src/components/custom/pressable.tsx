@@ -90,7 +90,7 @@ function useInteraction(): InteractionProgress | null {
  * `Pressable` clears it for its subtree, so a nested `Pressable` never picks up its parent's.
  * `value={null}` clears a hoist from above, and keeps the progress that `useInteraction()` returns.
  */
-function HoistInteraction({ value, children }: { value: InteractionProgress | null; children?: React.ReactNode }) {
+function DriveInteraction({ value, children }: { value: InteractionProgress | null; children?: React.ReactNode }) {
   const parent = useContext(InteractionContext)?.progress ?? null;
   const next = useMemo<InteractionValue>(
     () => (value ? { progress: parent, drive: value } : { progress: parent }),
@@ -104,7 +104,7 @@ function HoistInteraction({ value, children }: { value: InteractionProgress | nu
  * two channels) and returns them as one stable object.
  *
  * Call it in a wrapper that needs to own the progress, then pass the result to a `Pressable`
- * through its `interaction` prop or provide it with {@link HoistInteraction}.
+ * through its `interaction` prop or provide it with {@link DriveInteraction}.
  */
 function useInteractionProgress(): InteractionProgress {
   // Effects springs — for opacity, color, elevation (no overshoot)
@@ -228,7 +228,7 @@ type PressableProps = Omit<ViewProps, 'style' | 'hitSlop'> & {
   /**
    * Progress object to drive instead of this Pressable's own, from {@link useInteractionProgress}.
    * Use it when a wrapper must own the press progress of a Pressable it renders.
-   * Resolution order: this prop, then the nearest {@link HoistInteraction}, then the Pressable's own.
+   * Resolution order: this prop, then the nearest {@link DriveInteraction}, then the Pressable's own.
    * A Pressable that is handed progress still allocates its own eight shared values (hooks cannot
    * allocate lazily); they stay unused.
    */
@@ -523,4 +523,4 @@ const styles = StyleSheet.create({
 });
 
 export type { HoverEvent, InteractionProgress, InteractionSet, LongPressEvent, MotionSpeed, PressableProps, TapEvent };
-export { HoistInteraction, Pressable, useInteraction, useInteractionProgress };
+export { DriveInteraction, Pressable, useInteraction, useInteractionProgress };

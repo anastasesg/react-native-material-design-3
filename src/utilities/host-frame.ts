@@ -3,7 +3,7 @@ import type { Insets, StyleProp, ViewStyle } from 'react-native';
 import type { SharedValue } from 'react-native-reanimated';
 
 import type { Content } from '@/utilities/content';
-import { type AmbientProps, shallowMerge, useStableValue } from '@/utilities/create-ambient';
+import { useStableValue } from '@/utilities/create-ambient';
 import type { Edges } from '@/utilities/edges';
 import type { LayoutMotion } from '@/utilities/layout-motion';
 import type { SeamValue } from '@/utilities/seam-scope';
@@ -75,33 +75,5 @@ function useHostFrame(): HostFrame {
   return useContext(FrameContext);
 }
 
-/**
- * Builds the provider and hook of one frame field, with the behavior of an ambient: the provider merges
- * its `value` over the parent's field (or over nothing with `reset`), keeps the result stable while its
- * entries stay equal, and publishes it into the frame, leaving the frame's other fields as they are.
- *
- * Internal to the ambients that still exist as shims over the frame.
- */
-function createFrameAmbient<T extends object>(
-  name: string,
-  read: (frame: HostFrame) => Partial<T> | undefined,
-  write: (field: Partial<T>) => HostFrame,
-) {
-  const empty: Partial<T> = {};
-
-  function Ambient({ value, reset = false, children }: AmbientProps<T>) {
-    const parent = read(useHostFrame());
-    const merged = useStableValue(shallowMerge(reset || parent === undefined ? empty : parent, value));
-    return createElement(HostFrame, { value: write(merged), extend: true }, children);
-  }
-  Ambient.displayName = `${name}Ambient`;
-
-  function useField(): Partial<T> {
-    return read(useHostFrame()) ?? empty;
-  }
-
-  return [Ambient, useField] as const;
-}
-
 export type { HostFrameProps, SlotBox };
-export { createFrameAmbient, EMPTY_FRAME, HostFrame, useHostFrame };
+export { EMPTY_FRAME, HostFrame, useHostFrame };

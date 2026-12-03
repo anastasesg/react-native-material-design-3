@@ -4,7 +4,7 @@ import {
   type ShapeSpec,
   type SurfaceInteractions,
 } from '@/components/custom/surface';
-import { createFrameAmbient } from '@/utilities/host-frame';
+import { useHostFrame } from '@/utilities/host-frame';
 
 /**
  * The states a corner can differ in. `rest` is the shape at no interaction and no selection, `selected`
@@ -36,15 +36,16 @@ type Edges = {
   outer?: Partial<Record<SeamState, ShapeCorner>>;
 };
 
+const EMPTY_EDGES: Partial<Edges> = Object.freeze({});
+
 /**
- * Edges of the component below. A component that reads it must also reset it for its own children
- * (`<EdgesAmbient reset value={{}}>`), because a button's seam is not its label's.
+ * The edges the group gave the component below, from the `edges` field of its `HostFrame`. A component
+ * that reads it publishes a frame of its own for its children without `edges`, because a button's seam is not
+ * its label's.
  */
-const [EdgesAmbient, useEdges] = createFrameAmbient<Edges>(
-  'Edges',
-  (frame) => frame.edges,
-  (edges) => ({ edges }),
-);
+function useEdges(): Partial<Edges> {
+  return useHostFrame().edges ?? EMPTY_EDGES;
+}
 
 /**
  * Replaces the corners the group sets for `state`: seam sides take `inner`, the other sides take `outer`.
@@ -105,4 +106,4 @@ function seamInteractions(
 }
 
 export type { Edges, SeamState };
-export { applySeam, EdgesAmbient, seamInteractions, useEdges };
+export { applySeam, seamInteractions, useEdges };

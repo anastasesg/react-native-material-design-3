@@ -118,7 +118,7 @@ function firstDefined<T extends string | number | boolean | object>(...values: [
  *
  * @example
  * ```tsx
- * const [EdgesAmbient, useEdges] = createAmbient<Edges>('Edges');
+ * const [DensityAmbient, useDensity] = createAmbient<{ compact?: boolean }>('Density');
  * ```
  */
 function createAmbient<T extends object>(name: string, merge: AmbientMerge<T> = shallowMerge) {

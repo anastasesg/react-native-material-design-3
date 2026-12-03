@@ -11,7 +11,7 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { FloatingLayer } from '@/components/custom/floating-layer';
 import { useOverlay } from '@/components/custom/overlay';
-import { HoistInteraction, type PressableProps } from '@/components/custom/pressable';
+import { DriveInteraction, type PressableProps } from '@/components/custom/pressable';
 import { type ShapeSpec, Surface } from '@/components/custom/surface';
 import { PressTrigger } from '@/components/custom/trigger';
 import { Text, type TextProps } from '@/components/ui/text';
@@ -561,13 +561,13 @@ function TooltipView({
   // A button group hands its button's press progress to the next `Pressable` below. With the `tooltip`
   // shortcut that would also reach the layer's own, so a press outside the tooltip would move the button.
   return (
-    <HoistInteraction value={null}>
+    <DriveInteraction value={null}>
       <FloatingLayer open={open} onDismiss={hide} anchorRef={triggerRef} dismissLabel={dismissLabel}>
         <TooltipPopup placement={placement} offset={offset} style={style}>
           {children}
         </TooltipPopup>
       </FloatingLayer>
-    </HoistInteraction>
+    </DriveInteraction>
   );
 }
 

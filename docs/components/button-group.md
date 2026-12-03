@@ -160,7 +160,7 @@ An item in a connected group provides, per state:
 
 ### Standard geometry
 
-The group creates one shared value, `grow`: a list with the dp each item is widening by right now, by index. Each `StandardSlot` wraps its button in `HoistInteraction` with progress from `useInteractionProgress()`, so the `Button` inside drives progress the item can read without the button knowing it is in a group.
+The group creates one shared value, `grow`: a list with the dp each item is widening by right now, by index. Each `StandardSlot` wraps its button in `DriveInteraction` with progress from `useInteractionProgress()`, so the `Button` inside drives progress the item can read without the button knowing it is in a group.
 
 - **Publishing.** A reaction on the item's own press writes `press × 15% × natural width` into the item's slot of `grow`. Press progress is clamped at 0, so a spring's undershoot on release never makes an item narrower than it is at rest. When the item moves to another index, or unmounts, it clears the slot it leaves.
 - **Deriving.** Each item reads `grow` and its own `index` and `count` and returns its width: `natural + its own growth - what its neighbours take`. A neighbour in the middle takes half of the pressed item's growth, a pressed first or last item has one neighbour, which takes all of it. Everything else is `auto`.
@@ -246,7 +246,11 @@ A container the library never shipped is built from the same pieces, because not
 ```tsx
 function PillPair({ children }: { children: ReactNode }) {
   const edges = useMemo(() => ({ seam: { end: true }, inner: { rest: 'xsmall', press: 'medium' } }), []);
-  return <EdgesAmbient value={edges}>{children}</EdgesAmbient>;
+  return (
+    <HostFrame extend value={{ edges }}>
+      {children}
+    </HostFrame>
+  );
 }
 ```
 

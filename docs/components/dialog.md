@@ -159,7 +159,7 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DialogMedia` publishes one `HostFrame` with the [`Content`](../building-blocks/ambients.md#content) of its icon: 24dp in `secondary`. The frame replaces the one outside, so nothing a parent set reaches the media.
 
-`DialogView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope around the container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
+`DialogView` reads no ambient. Its `OverlayCard` publishes `EMPTY_FRAME` around the container, which drops `edges`, `selection`, `content`, `layoutMotion` and the `seam`. A `Modal` keeps React context, so without the empty frame a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
 
 ---
 

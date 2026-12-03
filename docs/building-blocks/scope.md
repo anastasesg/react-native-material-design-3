@@ -10,7 +10,7 @@ Source: [`src/utilities/create-scope.tsx`](../../src/utilities/create-scope.tsx)
 
 A button group needs each button to know whether it is first, last or in the middle, so the corners that touch a neighbour can change. Reading that from `Children.toArray` and `cloneElement` ties the container to the exact children it is given. A scope inverts it: each item registers with the scope above it, and reads its own place as data.
 
-A scope pairs with [ambients](./ambients.md). The scope says where an item is, an ambient such as `Edges` says what to aim at, and `Surface` and `Pressable` do the animating.
+A scope pairs with [ambients](./ambients.md). The scope says where an item is, a field of the host frame such as `edges` says what to aim at, and `Surface` and `Pressable` do the animating.
 
 Use `createComponentContext` for state a component shares with its own parts. Use a scope when siblings that the container does not render itself need to know about each other.
 
@@ -45,7 +45,9 @@ function GroupItem({ children }: { children: ReactNode }) {
   const edges = useMemo(() => connectedEdges(position), [position]);
   return (
     <View onLayout={onLayout}>
-      <EdgesAmbient value={edges}>{children}</EdgesAmbient>
+      <HostFrame extend value={{ edges }}>
+        {children}
+      </HostFrame>
     </View>
   );
 }
@@ -81,7 +83,7 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 ## Used by
 
-`seam-scope.tsx` makes the one scope that buttons register in, `SeamScope`. It is built from `useScopeValue` and puts its value in the [host frame](./ambients.md) as `seam`, keeping the rest of the frame, so a button finds it with `useInSeamScope()` and a host's own frame, which replaces the one above it, clears it. `SeamScopeReset` clears it for a container that is not a host (`ContentReset` renders it). Its `shared` is `{ layout, edges, slot, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `slot` map (the `containerStyle` and `hitSlop` of the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, publishes one host frame with `edges`, `selection` and `slot` for the button, and in a standard group adds `holdWidth` and animates the item's width. The containers never read their children, and the buttons never import a container.
+`seam-scope.tsx` makes the one scope that buttons register in, `SeamScope`. It is built from `useScopeValue` and puts its value in the [host frame](./ambients.md) as `seam`, keeping the rest of the frame, so a button finds it with `useInSeamScope()` and a host's own frame, which replaces the one above it, clears it. A container that is not a host and must cut a group off publishes `EMPTY_FRAME`. Its `shared` is `{ layout, edges, slot, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `slot` map (the `containerStyle` and `hitSlop` of the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, publishes one host frame with `edges`, `selection` and `slot` for the button, and in a standard group adds `holdWidth` and animates the item's width. The containers never read their children, and the buttons never import a container.
 
 [`ButtonGroup`](../components/button-group.md) and [`SplitButton`](../components/split-button.md) provide it. The group passes the corners per position. The split button gives its first position the leading half's corners and paddings and its last position the trailing half's, and its trailing corner follows `open`. The standard group's slot reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
 
@@ -91,4 +93,4 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`List`](../components/lists.md) creates a vertical scope of its own with nothing shared. Each `ListItem` registers in it, reads its `position`, and in a segmented list turns it into the `Edges` for its corners. A `ListItem` outside a `List` finds no scope through `useInScope()` and stands alone.
 
-<!-- docs-sync: 596fb6b6827e -->
+<!-- docs-sync: 6fabf162ccbe -->

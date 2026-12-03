@@ -2,7 +2,7 @@ import type { StyleProp, TextStyle } from 'react-native';
 
 import type { TextSize, TextVariant } from '@/components/ui/text';
 import type { Scheme } from '@/theme/scheme';
-import { createFrameAmbient } from '@/utilities/host-frame';
+import { useHostFrame } from '@/utilities/host-frame';
 
 /** How an `Icon` looks when it says nothing itself. */
 type IconContent = {
@@ -40,7 +40,7 @@ type TextContent = {
 
 /**
  * The appearance a host gives the `Icon` and `Text` placed in it. It carries appearance only: state such as
- * selection travels through the `Selection` ambient.
+ * selection travels through the `selection` field of the frame.
  */
 type Content = {
   /** Set by a host that places icons. An `Icon` that finds it also hides its glyph from screen readers. */
@@ -51,27 +51,27 @@ type Content = {
   dimmed?: boolean;
 };
 
+const EMPTY_CONTENT: Partial<Content> = Object.freeze({});
+
 /**
- * What a host such as `Button` publishes so a bare `Icon` or `Text` inside it takes its color, size and
- * typography. A prop on the `Icon` or `Text` wins over it, and it wins over the component's own default.
+ * What a host such as `Button` publishes in its `HostFrame` so a bare `Icon` or `Text` inside it takes its
+ * color, size and typography. A prop on the `Icon` or `Text` wins over it, and it wins over the component's own
+ * default.
  *
- * A host publishes with `reset`, so the nearest host wins outright. A component whose own icon or text must
- * not take a surrounding host's look, as an overlay or a badge label, publishes an empty one:
- * `<ContentAmbient reset value={{}}>`.
+ * A host's frame replaces the one above it, so the nearest host wins outright. A component whose own icon or
+ * text must not take a surrounding host's look, as an overlay, publishes `EMPTY_FRAME`.
  *
  * @example
  * ```tsx
- * <ContentAmbient reset value={{ icon: { color: 'primary', size: 20 }, text: { color: 'primary', variant: 'label' } }}>
+ * <HostFrame value={{ content: { icon: { color: 'primary', size: 20 }, text: { color: 'primary', variant: 'label' } } }}>
  *   <Icon name="add" />
  *   <Text>Add</Text>
- * </ContentAmbient>
+ * </HostFrame>
  * ```
  */
-const [ContentAmbient, useContent] = createFrameAmbient<Content>(
-  'Content',
-  (frame) => frame.content,
-  (content) => ({ content }),
-);
+function useContent(): Partial<Content> {
+  return useHostFrame().content ?? EMPTY_CONTENT;
+}
 
 export type { Content, IconContent, TextContent };
-export { ContentAmbient, useContent };
+export { useContent };
