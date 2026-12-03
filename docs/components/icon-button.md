@@ -259,7 +259,7 @@ When the `selection` of the host frame sets `selected`, the icon button is a tog
 
 `IconButton` is a thin outer component around `IconButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), it wraps `IconButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`, which registers the button, so it knows its position, and publishes the `edges` and `selection` the body reads in one host frame, unless an explicit `edges` is already set above it (an empty one does not count). Outside a scope the body renders directly. `value` is read by the slot only, with the same dev warnings as `Button`. As with `Button`, the slot mounts the button one commit after the group's first render, so a consumer `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the button out of a standard group's width geometry. The button's frame has no `seam`, so a button nested inside never registers as a sibling.
 
-### Reset for children
+### Frame for children
 
 `IconButton` publishes one host frame for its children, which replaces the frame above it, so a seam never reaches a button nested inside it. The frame holds the button's own `content` and `selection` and nothing else, so nothing from above the button reaches its content. A toggle nested inside a toggle button would take the outer state with no change handler and could not change it. Pressables are not nested, so this is not guarded. `IconButton` does not reset `Defaults`.
 

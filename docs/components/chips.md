@@ -146,7 +146,7 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 
 `ChipGroup` follows the `RadioButtonGroup` pattern: `useSelectionGroup`, its own optional context that `Chip` reads, and `useSelectionItem` in the chip. It publishes an empty `HostFrame` for its content. A single-selection group is a `radiogroup` to a screen reader and its chips are radios. To scroll instead of wrap, put the group in a horizontal `ScrollView`.
 
-### Ambients for children
+### Frame for children
 
 `Chip` publishes one `HostFrame` that replaces its parent's, so no `edges`, group `selection` or other host setting reaches its children, and it does not reset `Defaults`. The frame carries the chip's own resolved selection (`{ selected }` on a filter or input chip, empty otherwise), which an `Icon` reads for `selectedName` and a custom child through `useSelection()`, and its `Content`. `ChipTrailing` extends that frame with `Content` for the trailing icon color and keeps the chip's selection.
 

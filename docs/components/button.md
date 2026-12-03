@@ -292,7 +292,7 @@ The slot mounts the button only once it has registered, which is one commit afte
 
 The button's frame has no `seam`, so a `Button` or `IconButton` nested inside one never registers as a sibling of it.
 
-### Reset for children
+### Frame for children
 
 `Button` publishes one host frame for its children, which replaces the frame above it, so a seam applies to the button's own container and never to a button or icon button nested inside it. The frame holds the button's own `content` and `selection` and nothing else, so nothing from above the button reaches its content. A toggle nested inside a toggle button would take the outer state with no change handler and could not change it. Pressables are not nested, so this is not guarded. `Button` does not reset `Defaults`.
 

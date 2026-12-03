@@ -169,7 +169,7 @@ The group creates one shared value, `grow`: a list with the dp each item is wide
 - **Natural width.** An item records its width from `onLayout` only while every slot of `grow` is 0, because during a press the widths are the animated ones. The scope's `onLayout` is skipped then too. It is zero until the first layout, which keeps the width `auto`.
 - **A fixed width.** A `Button` whose `style` sets a `width` keeps it: it neither widens nor gives up width, and it contributes no growth.
 
-### Reset
+### Frame per slot
 
 Each slot publishes a host frame that replaces the one above it, except that an `edges` already set above the button wins (an empty one does not count), so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. Each button publishes its own frame for its children: its own `selection` and its [`content`](../building-blocks/ambients.md#content), with no `edges`. `Defaults` is not reset: subtree-wide is the point.
 
