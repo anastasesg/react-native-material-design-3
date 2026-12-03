@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import {
@@ -72,7 +73,13 @@ function capitalize(s: string) {
 // Settings content (shared between Dialog and SideSheet)
 // ---------------------------------------------------------------------------
 
-function SettingsContent() {
+type SettingsContentProps = {
+  /** Closes the panel, before navigating away from it. */
+  onClose: () => void;
+};
+
+function SettingsContent({ onClose }: SettingsContentProps) {
+  const router = useRouter();
   const settings = useThemeSettings();
   const [hexInput, setHexInput] = useState('');
 
@@ -191,6 +198,25 @@ function SettingsContent() {
           </Chip>
         ))}
       </ChipGroup>
+
+      {__DEV__ && (
+        <>
+          <Divider />
+          <Text variant="label" size="large" style={styles.sectionLabel}>
+            Development
+          </Text>
+          <Button
+            variant="tonal"
+            onPress={() => {
+              onClose();
+              router.push('/dev/perf');
+            }}
+          >
+            <Icon name="speed" />
+            <Text>Performance lab</Text>
+          </Button>
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -221,7 +247,7 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
             </SideSheetClose>
           </SideSheetHeader>
           <SideSheetContent>
-            <SettingsContent />
+            <SettingsContent onClose={() => onOpenChange(false)} />
           </SideSheetContent>
         </SideSheetView>
       </SideSheet>
@@ -245,7 +271,7 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
           </DialogClose>
         </DialogHeader>
         <DialogContent>
-          <SettingsContent />
+          <SettingsContent onClose={() => onOpenChange(false)} />
         </DialogContent>
       </DialogView>
     </Dialog>
