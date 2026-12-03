@@ -21,15 +21,9 @@ import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, useInteraction } from '@/components/custom/pressable';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
-import {
-  SelectionAmbient,
-  type SelectionGroup,
-  useSelectionGroup,
-  useSelectionItem,
-  useToggleState,
-} from '@/utilities/selection';
+import { HostFrame } from '@/utilities/host-frame';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem, useToggleState } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -95,6 +89,9 @@ const TARGET_SIZE = 48;
 const OUTER_STROKE = 2;
 const INNER_DOT_SIZE = 10;
 
+/** Clears the `selection` field of the frame and leaves its other fields. Module-level so its identity is stable. */
+const NO_SELECTION: HostFrame = { selection: undefined };
+
 // =============================================================================
 // RadioButtonGroup (container — manages mutual exclusion via context)
 // =============================================================================
@@ -122,12 +119,12 @@ function RadioButtonGroup({
 
   return (
     <RadioGroupProvider value={contextValue}>
-      {/* A `Selection` above the group is not about its radio buttons. */}
-      <SelectionAmbient reset value={{}}>
+      {/* A `Selection` above the group is not about its radio buttons; everything else the frame holds stays. */}
+      <HostFrame extend value={NO_SELECTION}>
         <View accessibilityRole="radiogroup" style={style}>
           {children}
         </View>
-      </SelectionAmbient>
+      </HostFrame>
     </RadioGroupProvider>
   );
 }
@@ -221,8 +218,15 @@ function RadioButton({
     [selected, disabled, selectProgress],
   );
 
-  // What a bare `Text` inside the radio button looks like.
-  const content: Content = { text: { color: 'onSurface', variant: 'body', size: 'large' }, dimmed: disabled };
+  // What a bare `Text` inside the radio button looks like, and this button's own selection, never the one a
+  // group gave the button.
+  const frame = React.useMemo<HostFrame>(
+    () => ({
+      content: { text: { color: 'onSurface', variant: 'body', size: 'large' }, dimmed: disabled },
+      selection: { selected },
+    }),
+    [disabled, selected],
+  );
 
   return (
     <Pressable
@@ -238,12 +242,9 @@ function RadioButton({
       {...(Platform.OS === 'web' && { 'aria-checked': selected })}
       accessibilityLabel={accessibilityLabel}
     >
-      {/* The content reads this button's own selection, never the one a group gave the button. */}
-      <SelectionAmbient reset value={{ selected }}>
-        <ContentAmbient reset value={content}>
-          <RadioButtonProvider value={ctx}>{children}</RadioButtonProvider>
-        </ContentAmbient>
-      </SelectionAmbient>
+      <HostFrame value={frame}>
+        <RadioButtonProvider value={ctx}>{children}</RadioButtonProvider>
+      </HostFrame>
     </Pressable>
   );
 }

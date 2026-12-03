@@ -169,7 +169,7 @@ The menu closes on an item press, on the close button, on a scrim press and on t
 
 ## Ambients
 
-`FABMenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `FABMenuItem` resets the menu's own scope for its content and publishes one `HostFrame` with its own `Content`, which replaces the frame above it. `Defaults` is not reset.
+`FABMenuView` publishes an empty `HostFrame` for its content, which replaces the frame above it, so a menu opened from inside a button group or a button stands alone. `FABMenuItem` resets the menu's own scope for its content and publishes one `HostFrame` with its own `Content`, which replaces the frame above it. `Defaults` is not reset.
 
 ---
 
@@ -201,4 +201,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 79eceb1f8ebf -->
+<!-- docs-sync: 2fe7cdc186d2 -->

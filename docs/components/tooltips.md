@@ -156,7 +156,7 @@ M3 asks for a 4dp gap under a trigger with a visible edge and 8dp under one with
 ## Ambients
 
 - `TooltipView` reads `Defaults.tooltip.placement`.
-- `TooltipView` resets `Edges`, `Selection`, `Content` and the button group scope for its content, so a tooltip opened from a button in a group does not take the group's corners or selection, or the button's icon and text styles.
+- `TooltipView` publishes an empty `HostFrame` for its content, which replaces the frame above it, so a tooltip opened from a button in a group does not take the group's corners or selection, or the button's icon and text styles.
 - `TooltipView` also clears [`HoistInteraction`](../building-blocks/pressable.md#hoisting-progress) for its whole layer. Without that, a standard button group's press progress would reach the layer's own pressables, and a press outside the tooltip would move the button.
 - `TooltipActions` sets `Defaults.button` to the text variant at the small size. A prop on a button still wins.
 
@@ -207,4 +207,4 @@ M3 gives no values for the rich tooltip's widths, the space between its parts, i
 - With the `tooltip` shortcut, a button is remounted when its tooltip text appears or disappears, as on a toggle FAB with `selectedTooltip` and no `tooltip`. Web keyboard focus and the release animation of that press are then lost. Give both states a text, or neither, to avoid it.
 - Nothing here has been run on a device or in a browser: whether a long press survives the `Modal` opening, the Android status bar offset, RTL placement, hover and focus on web and screen reader output are all unchecked.
 
-<!-- docs-sync: ceb57c76a2e0 -->
+<!-- docs-sync: eb4a4b7b0c2d -->

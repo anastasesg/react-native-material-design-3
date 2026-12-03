@@ -10,7 +10,7 @@ import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Text } from '@/components/ui/text';
-import { ContentAmbient } from '@/utilities/content';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 // =============================================================================
 // Types
@@ -103,7 +103,7 @@ function Badge({
       {children}
       {/* <View style={[styles.badge, badgeStyle]} accessibilityLabel={accessibilityLabel} accessibilityRole="text"> */}
       {/* The label keeps its own look inside a host such as `IconButton`. The wrapped content still takes the host's. */}
-      <ContentAmbient reset value={{}}>
+      <HostFrame value={EMPTY_FRAME}>
         <Text
           variant="label"
           size="small"
@@ -115,7 +115,7 @@ function Badge({
         >
           {displayLabel}
         </Text>
-      </ContentAmbient>
+      </HostFrame>
       {/* </View> */}
     </View>
   );

@@ -18,10 +18,10 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
-import { ContentReset } from '@/utilities/content-reset';
 import { firstDefined } from '@/utilities/create-ambient';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults, useDefaults } from '@/utilities/defaults';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -537,7 +537,7 @@ function TooltipPopup({ placement, offset, style, children }: TooltipPopupProps)
         style={[styles.container, style]}
       >
         {/* The tooltip's content stands alone: it takes nothing from a group or a button around the trigger. */}
-        <ContentReset>{children}</ContentReset>
+        <HostFrame value={EMPTY_FRAME}>{children}</HostFrame>
       </Surface>
     </Animated.View>
   );

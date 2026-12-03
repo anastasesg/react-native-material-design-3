@@ -86,7 +86,7 @@ The card a modal surface draws inside an `Overlay`: a centered, animated frame a
 
 The `Surface` has no `Pressable` above it, so it draws its rest shape and elevation and takes no focus ring. A `Pressable` would put a gesture detector over the card's own buttons and scroll area.
 
-The card resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a card opened from inside a button group stands alone, a button inside it does not register with the group, and one opened from inside a button does not take its icon and text styles. The reset is `ContentReset` ([`src/utilities/content-reset.tsx`](../../src/utilities/content-reset.tsx)), which the side and bottom sheets and the navigation drawer use too.
+The card publishes an empty `HostFrame` (`EMPTY_FRAME`) for its content, which replaces the frame above it, so a card opened from inside a button group stands alone, a button inside it does not register with the group, and one opened from inside a button does not take its icon and text styles. The side and bottom sheets, the tooltip, the menu views and the FAB menu view publish the same empty frame.
 
 It must be inside an `Overlay`. It reads `useOverlay()` and throws otherwise.
 
@@ -117,7 +117,7 @@ The overlay is an RN `Modal`. `.claude/rules/motion.md` asks for an always-mount
 
 Two things come with the `Modal` and live in this file for every host. The content sits in a `GestureHandlerRootView`, because `Pressable` runs on gesture handler and a `Modal`'s content is outside the app's root view on Android. And the `Modal` lists all four orientations, because on iOS it supports portrait only unless told otherwise. Neither has been checked on a device.
 
-Every host sits behind this one file, so a portal host replaces the `Modal` here and nowhere else. React context passes through a `Modal`, so a host's ambients (`Defaults`, `Edges`, `Selection`) reach the overlay's content. A host that must keep its seam out of its content resets them, as `DialogView` does.
+Every host sits behind this one file, so a portal host replaces the `Modal` here and nowhere else. React context passes through a `Modal`, so a host's ambients (`Defaults`, `Edges`, `Selection`) reach the overlay's content. A host that must keep its seam out of its content publishes its own frame, as `DialogView` does through its card.
 
 ---
 
@@ -125,4 +125,4 @@ Every host sits behind this one file, so a portal host replaces the `Modal` here
 
 [`Dialog`](../components/dialog.md), [`DatePicker`](../components/date-picker.md) and [`TimePicker`](../components/time-picker.md), each through both `Overlay` and `OverlayCard`. [`FABMenu`](../components/fab-menu.md), [`Menu`](../components/menus.md), the modal [`SideSheetView`](../components/side-sheets.md), [`NavigationDrawerView`](../components/navigation-drawer.md), the modal [`NavigationRail`](../components/navigation-rail.md) and [`BottomSheetView`](../components/bottom-sheet.md) and the native [`FloatingLayer`](./floating-layer.md) through `Overlay` alone. A menu and a floating layer make the scrim transparent through `scrimStyle`, so it still dismisses and draws nothing.
 
-<!-- docs-sync: 50dc4022af7f -->
+<!-- docs-sync: 8193a598bcdf -->

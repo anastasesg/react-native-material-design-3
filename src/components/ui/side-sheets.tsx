@@ -20,9 +20,9 @@ import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { ElevationLevel } from '@/theme/elevation';
-import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -369,8 +369,8 @@ function SideSheetBody({ variant, accessibilityLabel, style, children }: SideShe
         focus={false}
         style={[sheetStyles.container, style]}
       >
-        {/* The sheet's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
-        <ContentReset>{children}</ContentReset>
+        {/* The sheet's seam and selection are not its content's: an empty frame so a nested Button or IconButton stands alone. */}
+        <HostFrame value={EMPTY_FRAME}>{children}</HostFrame>
       </Surface>
     </View>
   );

@@ -10,7 +10,7 @@ M3 Spec: [Overview](https://m3.material.io/components/lists/overview) · [Specs]
 
 ## Composition
 
-A `ListItem` has three slots, `ListItemLeading`, `ListItemContent` and `ListItemTrailing`, and renders them in the order you write them. Icons are bare `Icon`s, which take the item's color and size (20dp) through the [`Content`](../building-blocks/ambients.md#content) ambient. The text goes in the item's text parts, because an item has several text styles.
+A `ListItem` has three slots, `ListItemLeading`, `ListItemContent` and `ListItemTrailing`, and renders them in the order you write them. Icons are bare `Icon`s, which take the item's color and size (20dp) from the item's [`HostFrame`](../building-blocks/ambients.md). The text goes in the item's text parts, because an item has several text styles.
 
 ```tsx
 import { Divider } from 'react-native-material-design/ui/divider';
@@ -241,4 +241,4 @@ From `react-native-material-design/ui/lists`:
 - Hook: `useListItem`.
 - Types: `ListProps`, `ListVariant`, `ListLines`, `ListItemProps`, `ListItemLeadingProps`, `ListItemContentProps`, `ListItemTrailingProps`, `ListItemLabelProps`, `ListItemSupportingTextProps`, `ListItemOverlineProps`, `ListItemTrailingTextProps`, `ListItemLeadingAvatarProps`, `ListItemLeadingImageProps`.
 
-<!-- docs-sync: 96d7b8e733eb -->
+<!-- docs-sync: fa8514c8ff54 -->

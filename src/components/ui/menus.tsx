@@ -28,17 +28,11 @@ import { Text, type TextProps } from '@/components/ui/text';
 import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '@/hooks/use-anchor-rect';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
-import { type Content, ContentAmbient } from '@/utilities/content';
-import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
 import { applySeam, type Edges } from '@/utilities/edges';
-import {
-  SelectionAmbient,
-  type SelectionGroup,
-  type SelectionGroupInput,
-  useSelectionGroup,
-} from '@/utilities/selection';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
+import { type SelectionGroup, type SelectionGroupInput, useSelectionGroup } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -589,7 +583,7 @@ function MenuPopup({ layout, scrollable, style, children }: MenuPopupProps) {
 
   const content = (
     // The menu's content stands alone: it takes nothing from a group or a button around the menu.
-    <ContentReset>
+    <HostFrame value={EMPTY_FRAME}>
       <MenuViewProvider value={viewCtx}>
         <MenuGroupScope axis="vertical" shared={SCOPE_SHARED}>
           <MenuItemScope axis="vertical" shared={SCOPE_SHARED}>
@@ -597,7 +591,7 @@ function MenuPopup({ layout, scrollable, style, children }: MenuPopupProps) {
           </MenuItemScope>
         </MenuGroupScope>
       </MenuViewProvider>
-    </ContentReset>
+    </HostFrame>
   );
 
   return (
@@ -792,15 +786,22 @@ function MenuItem({
 
   const ctx = useMemo<MenuItemContextValue>(() => ({ selected, disabled }), [selected, disabled]);
 
-  // What a bare `Icon` inside the item looks like. The item has several text styles, so it sets none.
-  const content: Content = {
-    icon: {
-      color: (disabled ? DISABLED_ICON_COLOR : ICON_COLOR)[tone],
-      interactionColor: ICON_INTERACTION_COLOR[tone],
-      size: ICON_SIZE[variant],
-    },
-    dimmed: disabled,
-  };
+  // What a bare `Icon` inside the item looks like, and the item's own selection. The item has several text
+  // styles, so it sets none.
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: {
+        icon: {
+          color: (disabled ? DISABLED_ICON_COLOR : ICON_COLOR)[tone],
+          interactionColor: ICON_INTERACTION_COLOR[tone],
+          size: ICON_SIZE[variant],
+        },
+        dimmed: disabled,
+      },
+      selection: { selected: selectable ? selected : undefined },
+    }),
+    [disabled, tone, variant, selectable, selected],
+  );
 
   // As a button does: `checked` on native, and ARIA on web.
   const accessibilityState = useMemo(
@@ -825,11 +826,9 @@ function MenuItem({
           <Surface shape={shape} focus={ITEM_FOCUS} style={[styles.item, containerStyle]}>
             {dimmedFill && <View pointerEvents="none" style={styles.dimmedFill} />}
             <StateLayer color={STATE_LAYER_COLOR[tone]} />
-            <SelectionAmbient reset value={{ selected: selectable ? selected : undefined }}>
-              <ContentAmbient reset value={content}>
-                <MenuItemProvider value={ctx}>{children}</MenuItemProvider>
-              </ContentAmbient>
-            </SelectionAmbient>
+            <HostFrame value={frame}>
+              <MenuItemProvider value={ctx}>{children}</MenuItemProvider>
+            </HostFrame>
           </Surface>
         </Pressable>
       ) : null}

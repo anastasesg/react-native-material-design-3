@@ -9,8 +9,8 @@ import { Pressable } from '@/components/custom/pressable';
 import { type ShapeSpec, Surface } from '@/components/custom/surface';
 import { type OverlayPresence, useOverlayPresence } from '@/hooks/use-overlay-presence';
 import type { ElevationLevel } from '@/theme/elevation';
-import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 // ---------------------------------------------------------------------------
 // Context
@@ -201,8 +201,8 @@ type OverlayCardProps = {
  * The `Surface` has no `Pressable` above it, so it draws its rest shape and elevation and takes no focus ring.
  * A `Pressable` would put a gesture detector over the card's own buttons and scroll area.
  *
- * It resets `Edges`, `Selection` and the seam scope for its content: a card's seam is not its content's, so a
- * card opened from inside a button group stands alone.
+ * It publishes an empty `HostFrame` for its content, which replaces the one above it: a card's seam is not its
+ * content's, so a card opened from inside a button group or a button stands alone.
  *
  * @example
  * ```tsx
@@ -251,8 +251,8 @@ function OverlayCard({
           focus={false}
           style={[overlayStyles.card(fullScreen, inset), style]}
         >
-          {/* The card's seam and selection are not its content's: reset so a nested Button or IconButton stands alone. */}
-          <ContentReset>{children}</ContentReset>
+          {/* The card's seam and selection are not its content's: an empty frame so a nested Button or IconButton stands alone. */}
+          <HostFrame value={EMPTY_FRAME}>{children}</HostFrame>
         </Surface>
       </Animated.View>
     </View>

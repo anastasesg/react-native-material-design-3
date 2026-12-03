@@ -25,11 +25,10 @@ import { Icon } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
-import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { createScope } from '@/utilities/create-scope';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { HostFrame } from '@/utilities/host-frame';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -348,7 +347,7 @@ function FABMenuColumn({ style, children }: FABMenuViewProps) {
       ]}
     >
       {/* A menu opened from inside a group or a button stands alone: its content takes nothing from either. */}
-      <ContentReset>{children}</ContentReset>
+      <HostFrame value={EMPTY_FRAME}>{children}</HostFrame>
     </Animated.View>
   );
 }

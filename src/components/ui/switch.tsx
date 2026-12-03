@@ -23,9 +23,8 @@ import { Pressable, useInteraction } from '@/components/custom/pressable';
 import { Icon } from '@/components/ui/icon';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { SelectionAmbient } from '@/utilities/selection';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 
 const UniIcon = withUnistyles(Icon);
 
@@ -154,11 +153,14 @@ function Switch({
     [selected, icon, disabled, selectProgress],
   );
 
-  // What a bare `Text` inside the switch looks like.
-  const content: Content = {
-    text: { color: 'onSurface', variant: 'body', size: 'large', style: LABEL_LAYOUT },
-    dimmed: disabled,
-  };
+  // What a bare `Text` inside the switch looks like, and the switch's own state for an `Icon`'s `selectedName`.
+  const frame = React.useMemo<HostFrame>(
+    () => ({
+      content: { text: { color: 'onSurface', variant: 'body', size: 'large', style: LABEL_LAYOUT }, dimmed: disabled },
+      selection: { selected },
+    }),
+    [disabled, selected],
+  );
 
   return (
     <Pressable
@@ -174,11 +176,9 @@ function Switch({
       {...(Platform.OS === 'web' && { 'aria-checked': selected })}
       accessibilityLabel={accessibilityLabel}
     >
-      <SelectionAmbient reset value={{ selected }}>
-        <ContentAmbient reset value={content}>
-          <SwitchProvider value={ctx}>{children}</SwitchProvider>
-        </ContentAmbient>
-      </SelectionAmbient>
+      <HostFrame value={frame}>
+        <SwitchProvider value={ctx}>{children}</SwitchProvider>
+      </HostFrame>
     </Pressable>
   );
 }
@@ -370,7 +370,7 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
           {iconMode !== 'none' && (
             <Animated.View style={[styles.iconContainer, animatedIconStyle]}>
               {/* The thumb icon is the switch's own: it takes nothing from the label's `Content`, which would dim it twice. */}
-              <ContentAmbient reset value={{}}>
+              <HostFrame value={EMPTY_FRAME}>
                 <UniIcon
                   name={showIcon && selected ? 'check' : 'close'}
                   size={ICON_SIZE}
@@ -384,7 +384,7 @@ function SwitchToggle({ style, trackStyle, handleStyle }: SwitchToggleProps) {
                         : theme.scheme.surfaceContainerHighest,
                   })}
                 />
-              </ContentAmbient>
+              </HostFrame>
             </Animated.View>
           )}
         </Animated.View>

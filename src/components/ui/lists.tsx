@@ -22,16 +22,11 @@ import { StateLayer } from '@/components/custom/state-layer';
 import { type FocusRing, type ShapeToken, Surface } from '@/components/custom/surface';
 import { Text, type TextProps } from '@/components/ui/text';
 import type { Scheme } from '@/theme/scheme';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
-import { applySeam, type Edges, EdgesAmbient, seamInteractions, type SeamState } from '@/utilities/edges';
-import {
-  SelectionAmbient,
-  type SelectionGroup,
-  type SelectionGroupInput,
-  useSelectionGroup,
-} from '@/utilities/selection';
+import { applySeam, type Edges, seamInteractions, type SeamState } from '@/utilities/edges';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
+import { type SelectionGroup, type SelectionGroupInput, useSelectionGroup } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -313,7 +308,7 @@ type ListItemBodyProps = ListItemProps & { position: ScopePosition };
  * One row of a {@link List}. Its content is its children, in three slots: {@link ListItemLeading},
  * {@link ListItemContent} and {@link ListItemTrailing}.
  *
- * A bare `Icon` inside it takes the item's color and size (20dp) from the `Content` ambient, and reads the
+ * A bare `Icon` inside it takes the item's color and size (20dp) from the item's `HostFrame`, and reads the
  * item's selected state for `selectedName`. The item has several text styles, so its text is in
  * {@link ListItemLabel}, {@link ListItemSupportingText}, {@link ListItemOverline} and
  * {@link ListItemTrailingText}.
@@ -324,18 +319,18 @@ type ListItemBodyProps = ListItemProps & { position: ScopePosition };
  * Pressable                ← gestures, interaction progress
  *   └─ Surface             ← corners per state, focus ring
  *        ├─ StateLayer
- *        └─ ContentAmbient ← icon color and size, dimmed
+ *        └─ HostFrame      ← icon color and size, dimmed, selected
  *             └─ slots
  * ```
  *
  * An item with no `onPress` that is not part of a selection is static: a `Surface` with no `Pressable`.
  *
- * ## Ambients
+ * ## Frame
  *
  * Inside a `List` the item reads its place from the list's scope and takes the corners for it as `Edges`, and
  * its selection from the list's group. Outside a `List`, in a `FlatList` for instance, it stands alone with
- * square corners at rest. Its own `Edges` never reaches its children, and `Selection` is reset to the item's
- * own state.
+ * square corners at rest. The item publishes one `HostFrame` with its own `Content` and `Selection`, which
+ * replaces the frame above it, so its `Edges` and any seam never reach its children.
  *
  * @example
  * ```tsx
@@ -428,7 +423,15 @@ function ListItemBody({
 
   // M3: a selected item's icons are on-secondary-container, a disabled item's are on-surface (dimmed).
   const iconColor: keyof Scheme = disabled ? 'onSurface' : selected ? 'onSecondaryContainer' : 'onSurfaceVariant';
-  const content: Content = { icon: { color: iconColor, size: ICON_SIZE }, dimmed: disabled };
+  // The item's own frame: an item's seam is not its content's, so the content of a button or a nested part
+  // stands alone.
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: { icon: { color: iconColor, size: ICON_SIZE }, dimmed: disabled },
+      selection: { selected: selected ? true : undefined },
+    }),
+    [iconColor, disabled, selected],
+  );
 
   // On native a selection item is a radio or a checkbox with `checked`, as a toggle is elsewhere; any other
   // selected item reports `selected`. RN Web does not read `accessibilityState`, so the web attributes follow.
@@ -443,14 +446,9 @@ function ListItemBody({
       {interactive && (
         <StateLayer color="onSurface" disabled={disabled} disabledOpacity={DISABLED_STATE_LAYER_OPACITY} />
       )}
-      {/* An item's seam is not its content's: reset so a button or a nested part stands alone. */}
-      <EdgesAmbient reset value={{}}>
-        <SelectionAmbient reset value={{ selected: selected ? true : undefined }}>
-          <ContentAmbient reset value={content}>
-            <ListItemProvider value={ctx}>{children}</ListItemProvider>
-          </ContentAmbient>
-        </SelectionAmbient>
-      </EdgesAmbient>
+      <HostFrame value={frame}>
+        <ListItemProvider value={ctx}>{children}</ListItemProvider>
+      </HostFrame>
     </>
   );
 
@@ -549,11 +547,11 @@ function ListItemLeadingAvatar({ children, style, ...props }: ListItemLeadingAva
   return (
     <View style={[styles.avatar, style]} {...props}>
       {/* The avatar's own colors, not the item's: it does not dim with a disabled item. */}
-      <ContentAmbient reset value={{}}>
+      <HostFrame value={EMPTY_FRAME}>
         <Text variant="title" size="medium" style={styles.avatarLabel}>
           {children}
         </Text>
-      </ContentAmbient>
+      </HostFrame>
     </View>
   );
 }

@@ -28,8 +28,8 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { type OverlayPresence, useOverlayPresence } from '@/hooks/use-overlay-presence';
 import type { ElevationLevel } from '@/theme/elevation';
-import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 import { sheetMotion } from '@/utilities/sheet-motion';
 
 // ---------------------------------------------------------------------------
@@ -703,7 +703,7 @@ function BottomSheetBody({
         focus={false}
         style={[styles.container(maxHeight), style, styles.fill, heightStyle]}
       >
-        <ContentReset>{children}</ContentReset>
+        <HostFrame value={EMPTY_FRAME}>{children}</HostFrame>
       </Surface>
     </View>
   );

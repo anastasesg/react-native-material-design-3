@@ -173,7 +173,7 @@ The modal overlay is an RN `Modal`, like the library's other overlays, because t
 
 `SideSheetHeader` sets `Defaults` for `iconButton` to small and standard, for its back and close buttons and any other icon button put there. A prop on a button still wins. The defaults sit on the header only, so buttons in the content and the actions keep their own look.
 
-`SideSheetView` resets `Edges`, `Selection`, `Content` and the seam scope around the container, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam, and one written inside a button does not take its icon and text styles. It reads no ambient.
+`SideSheetView` publishes an empty `HostFrame` around the container, which replaces the frame above it, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam, and one written inside a button does not take its icon and text styles. It reads no ambient.
 
 ---
 
@@ -225,4 +225,4 @@ export {
 };
 ```
 
-<!-- docs-sync: f4604351bd6e -->
+<!-- docs-sync: 7a0afb8cadab -->

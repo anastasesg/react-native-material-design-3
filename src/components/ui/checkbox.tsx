@@ -20,9 +20,8 @@ import { useAnimatedTheme } from 'react-native-unistyles/reanimated';
 
 import { Pressable, useInteraction } from '@/components/custom/pressable';
 import { useControllableState } from '@/hooks/use-controllable-state';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { SelectionAmbient } from '@/utilities/selection';
+import { HostFrame } from '@/utilities/host-frame';
 
 // =============================================================================
 // Types
@@ -144,8 +143,15 @@ function Checkbox({
     [value, error, disabled, checkProgress],
   );
 
-  // What a bare `Text` inside the checkbox looks like.
-  const content: Content = { text: { color: 'onSurface', variant: 'body', size: 'large' }, dimmed: disabled };
+  // What a bare `Text` inside the checkbox looks like, and the checkbox's own state for an `Icon`'s `selectedName`.
+  const selected = value === 'selected';
+  const frame = React.useMemo<HostFrame>(
+    () => ({
+      content: { text: { color: 'onSurface', variant: 'body', size: 'large' }, dimmed: disabled },
+      selection: { selected },
+    }),
+    [disabled, selected],
+  );
 
   return (
     <Pressable
@@ -163,11 +169,9 @@ function Checkbox({
       })}
       accessibilityLabel={accessibilityLabel}
     >
-      <SelectionAmbient reset value={{ selected: value === 'selected' }}>
-        <ContentAmbient reset value={content}>
-          <CheckboxProvider value={ctx}>{children}</CheckboxProvider>
-        </ContentAmbient>
-      </SelectionAmbient>
+      <HostFrame value={frame}>
+        <CheckboxProvider value={ctx}>{children}</CheckboxProvider>
+      </HostFrame>
     </Pressable>
   );
 }

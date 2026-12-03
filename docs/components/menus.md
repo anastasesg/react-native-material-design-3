@@ -42,7 +42,7 @@ import {
 </Menu>;
 ```
 
-An item's icons are bare `Icon`s, which take the item's icon color and size through the [`Content`](../building-blocks/ambients.md#content) ambient. Its text comes in the item's text parts, because an item has several text styles.
+An item's icons are bare `Icon`s, which take the item's icon color and size from the item's [`HostFrame`](../building-blocks/ambients.md). Its text comes in the item's text parts, because an item has several text styles.
 
 Nothing scans `children`. A part renders where it is written, so an item's parts appear in the order you write them, and an item or a menu can also hold views of your own (an image, a progress indicator, a color swatch). M3 asks that a menu item keep a single action, so do not put a switch or a button inside one.
 
@@ -249,7 +249,7 @@ None of this has been checked with a screen reader.
 
 ## Ambients
 
-`MenuView` resets `Edges`, `Selection`, `Content` and the seam scope for its content, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. Each `MenuItem` publishes `Content` for its icons and sets `Selection` to its own state (`{ selected }` on a selectable item, empty otherwise). An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
+`MenuView` publishes an empty `HostFrame` for its content, which replaces the frame above it, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. Each `MenuItem` publishes one `HostFrame` with `Content` for its icons and `Selection` set to its own state (`{ selected }` on a selectable item, empty otherwise). An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
 
 ---
 
@@ -292,4 +292,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 04d763d91267 -->
+<!-- docs-sync: d680b3e35200 -->
