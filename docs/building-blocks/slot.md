@@ -2,7 +2,7 @@
 
 > Renders its one child with a host's props merged in, so the host decides what a part does and the consumer decides what it is.
 
-Source: [`src/utilities/slot.tsx`](../../src/utilities/slot.tsx)
+Source: [`src/components/custom/slot.tsx`](../../src/components/custom/slot.tsx)
 
 ---
 
@@ -89,4 +89,4 @@ Inside the library the triggers share this shape as `PressTrigger` (`src/compone
 </AppbarLeading>
 ```
 
-<!-- docs-sync: 537504bc89f3 -->
+<!-- docs-sync: a47dd5a1470f -->

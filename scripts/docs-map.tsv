@@ -13,12 +13,12 @@ docs/components/fab.md	src/components/ui/fab.tsx
 docs/components/extended-fab.md	src/components/ui/extended-fab.tsx
 docs/components/fab-menu.md	src/components/ui/fab-menu.tsx
 docs/building-blocks/ambients.md	src/utilities/create-ambient.ts src/utilities/defaults.ts src/utilities/host-frame.ts src/utilities/edges.ts src/utilities/selection.ts src/utilities/content.ts src/utilities/layout-motion.ts src/utilities/shape-spec.ts src/utilities/component-options.ts
-docs/building-blocks/scope.md	src/utilities/create-scope.tsx src/components/custom/seam-scope.tsx src/utilities/seam.ts
+docs/building-blocks/scope.md	src/components/custom/create-scope.tsx src/components/custom/seam-scope.tsx src/utilities/seam.ts src/utilities/scope.ts
 docs/components/button-group.md	src/components/ui/button-group.tsx
 docs/components/search.md	src/components/ui/search.tsx
 docs/components/text-field.md	src/components/ui/text-field.tsx
 docs/components/app-bar.md	src/components/ui/app-bar.tsx
-docs/building-blocks/slot.md	src/utilities/slot.tsx src/components/custom/trigger.tsx
+docs/building-blocks/slot.md	src/components/custom/slot.tsx src/components/custom/trigger.tsx
 docs/components/dialog.md	src/components/ui/dialog.tsx
 docs/building-blocks/overlay.md	src/components/custom/overlay.tsx src/components/custom/edge-sheet.tsx
 docs/components/date-picker.md	src/components/ui/date-picker.tsx

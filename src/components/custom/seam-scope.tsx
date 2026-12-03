@@ -10,8 +10,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { useScopeItemIn, useScopeValue } from '@/components/custom/create-scope';
 import { DriveInteraction, useInteractionProgress } from '@/components/custom/pressable';
-import { useScopeItemIn, useScopeValue } from '@/utilities/create-scope';
 import { type Edges, useEdges } from '@/utilities/edges';
 import { HostFrame, useHostFrame } from '@/utilities/host-frame';
 import type { SeamShared } from '@/utilities/seam';

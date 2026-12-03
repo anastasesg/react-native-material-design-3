@@ -2,7 +2,7 @@
 
 > Siblings that register themselves, so a container can tell each one where it sits without scanning its `children`.
 
-Source: [`src/utilities/create-scope.tsx`](../../src/utilities/create-scope.tsx) · The button scope: [`src/components/custom/seam-scope.tsx`](../../src/components/custom/seam-scope.tsx) and its types in [`src/utilities/seam.ts`](../../src/utilities/seam.ts)
+Source: [`src/components/custom/create-scope.tsx`](../../src/components/custom/create-scope.tsx), its types in [`src/utilities/scope.ts`](../../src/utilities/scope.ts) · The button scope: [`src/components/custom/seam-scope.tsx`](../../src/components/custom/seam-scope.tsx) and its types in [`src/utilities/seam.ts`](../../src/utilities/seam.ts)
 
 ---
 
@@ -19,7 +19,7 @@ Use `createComponentContext` for state a component shares with its own parts. Us
 ## createScope
 
 ```tsx
-import { createScope } from '@/utilities/create-scope';
+import { createScope } from '@/components/custom/create-scope';
 
 const [GroupScope, useGroupItem, useInGroup] = createScope<{ size: ButtonSize }>('ButtonGroup');
 ```
@@ -93,4 +93,4 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`List`](../components/lists.md) creates a vertical scope of its own with nothing shared. Each `ListItem` registers in it, reads its `position`, and in a segmented list turns it into the `Edges` for its corners. A `ListItem` outside a `List` finds no scope through `useInScope()` and stands alone.
 
-<!-- docs-sync: 6973b3458f4e -->
+<!-- docs-sync: 84f5552e18a2 -->

@@ -1,8 +1,8 @@
 import type { SharedValue } from 'react-native-reanimated';
 
-import type { ScopePosition, ScopeValue } from '@/utilities/create-scope';
 import type { Edges } from '@/utilities/edges';
 import type { SlotBox } from '@/utilities/host-frame';
+import type { ScopePosition, ScopeValue } from '@/utilities/scope';
 import type { SelectionGroup } from '@/utilities/selection';
 
 /**

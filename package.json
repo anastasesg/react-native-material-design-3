@@ -41,9 +41,9 @@
       "default": "./lib/module/utilities/create-ambient.js"
     },
     "./utilities/create-scope": {
-      "source": "./src/utilities/create-scope.tsx",
-      "types": "./lib/typescript/src/utilities/create-scope.d.ts",
-      "default": "./lib/module/utilities/create-scope.js"
+      "source": "./src/components/custom/create-scope.tsx",
+      "types": "./lib/typescript/src/components/custom/create-scope.d.ts",
+      "default": "./lib/module/components/custom/create-scope.js"
     },
     "./utilities/defaults": {
       "source": "./src/utilities/defaults.ts",
@@ -71,9 +71,9 @@
       "default": "./lib/module/utilities/selection.js"
     },
     "./utilities/slot": {
-      "source": "./src/utilities/slot.tsx",
-      "types": "./lib/typescript/src/utilities/slot.d.ts",
-      "default": "./lib/module/utilities/slot.js"
+      "source": "./src/components/custom/slot.tsx",
+      "types": "./lib/typescript/src/components/custom/slot.d.ts",
+      "default": "./lib/module/components/custom/slot.js"
     },
     "./package.json": "./package.json"
   },

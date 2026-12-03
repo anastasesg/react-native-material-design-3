@@ -241,4 +241,4 @@ From `react-native-material-design/ui/lists`:
 - Hook: `useListItem`.
 - Types: `ListProps`, `ListVariant`, `ListLines`, `ListItemProps`, `ListItemLeadingProps`, `ListItemContentProps`, `ListItemTrailingProps`, `ListItemLabelProps`, `ListItemSupportingTextProps`, `ListItemOverlineProps`, `ListItemTrailingTextProps`, `ListItemLeadingAvatarProps`, `ListItemLeadingImageProps`.
 
-<!-- docs-sync: fa8514c8ff54 -->
+<!-- docs-sync: af6b7d8e4218 -->

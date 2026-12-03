@@ -15,6 +15,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { createScope } from '@/components/custom/create-scope';
 import { Overlay, useOverlay } from '@/components/custom/overlay';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
@@ -26,7 +27,6 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { createScope } from '@/utilities/create-scope';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
 

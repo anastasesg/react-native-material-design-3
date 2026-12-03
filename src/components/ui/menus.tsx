@@ -17,6 +17,7 @@ import {
 import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import { StyleSheet, UnistylesRuntime } from 'react-native-unistyles';
 
+import { createScope } from '@/components/custom/create-scope';
 import { Overlay, useOverlay } from '@/components/custom/overlay';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
@@ -29,9 +30,9 @@ import { type AnchorNode, type AnchorRect, useAnchorRect, useTriggerRef } from '
 import { useControllableState } from '@/hooks/use-controllable-state';
 import type { Scheme } from '@/theme/scheme';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
-import { createScope, type ScopePosition } from '@/utilities/create-scope';
 import { applySeam, type Edges } from '@/utilities/edges';
 import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
+import type { ScopePosition } from '@/utilities/scope';
 import { type SelectionGroup, type SelectionGroupInput, useSelectionGroup } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------

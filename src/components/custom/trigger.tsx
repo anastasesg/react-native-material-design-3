@@ -1,5 +1,5 @@
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
-import { Slot } from '@/utilities/slot';
+import { Slot } from '@/components/custom/slot';
 
 // ---------------------------------------------------------------------------
 // Types

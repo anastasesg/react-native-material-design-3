@@ -82,7 +82,7 @@ export default defineConfig([
   {
     // Slot is the one place that clones an element: it merges a host's props into its single child
     // (docs/building-blocks/slot.md). scripts/check-components.sh skips the same file.
-    files: ['src/utilities/slot.tsx'],
+    files: ['src/components/custom/slot.tsx'],
     rules: { 'no-restricted-syntax': ['error', forwardRefBan] },
   },
   {

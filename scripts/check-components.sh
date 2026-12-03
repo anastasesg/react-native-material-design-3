@@ -57,12 +57,14 @@ no_header_ok='src/components/ui/icon.tsx'
 
 violations_for() {
   local f="$1" v=()
-  # Slot (docs/building-blocks/slot.md) is the one file allowed to clone an element; eslint.config.mjs exempts the same file.
-  [ "$f" != "$root/src/utilities/slot.tsx" ] && [ "$(count_code '\bcloneElement\b' "$f")" -gt 0 ] && v+=(cloneElement)
+  # Slot (docs/building-blocks/slot.md) is the one file allowed to clone an element and to read a child's `type` (it unwraps a Fragment); eslint.config.mjs exempts the same file from the clone ban.
+  local is_slot=0
+  [ "$f" = "$root/src/components/custom/slot.tsx" ] && is_slot=1
+  [ "$is_slot" -eq 0 ] && [ "$(count_code '\bcloneElement\b' "$f")" -gt 0 ] && v+=(cloneElement)
   [ "$(count_code '\bforwardRef\b' "$f")" -gt 0 ] && v+=(forwardRef)
   [ "$(count_code ':\s*any\b|\bas any\b|<any[,>]|\bany\[\]' "$f")" -gt 0 ] && v+=(any)
   case "$f" in "$root/src/components/"*) ;; *) local IFS=,; echo "${v[*]:-}"; return ;; esac
-  [ "$(count_child_type "$f")" -gt 0 ] && v+=(child-type)
+  [ "$is_slot" -eq 0 ] && [ "$(count_child_type "$f")" -gt 0 ] && v+=(child-type)
   local content
   content="$(count_code "^\s+($content_names)\??:\s*(React\.)?(ReactNode|ReactElement|string|MaterialSymbol)\b" "$f")"
   # A shared navigator view takes the route's icon and label as plain data from the adapter's screen options, and

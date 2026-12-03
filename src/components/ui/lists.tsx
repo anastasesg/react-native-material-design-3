@@ -17,15 +17,16 @@ import {
 } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { createScope } from '@/components/custom/create-scope';
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type FocusRing, type ShapeToken, Surface } from '@/components/custom/surface';
 import { Text, type TextProps } from '@/components/ui/text';
 import type { Scheme } from '@/theme/scheme';
 import { createComponentContext, createOptionalComponentContext } from '@/utilities/create-component-context';
-import { createScope, type ScopePosition } from '@/utilities/create-scope';
 import { applySeam, type Edges, seamInteractions, type SeamState } from '@/utilities/edges';
 import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
+import type { ScopePosition } from '@/utilities/scope';
 import { type SelectionGroup, type SelectionGroupInput, useSelectionGroup } from '@/utilities/selection';
 
 // =============================================================================
