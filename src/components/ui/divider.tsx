@@ -5,8 +5,10 @@
 /// Accessibility: https://m3.material.io/components/divider/accessibility
 
 import type { StyleProp, ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
+
+import { useLayoutMotion } from '@/utilities/layout-motion';
 
 // =============================================================================
 // Types
@@ -27,8 +29,10 @@ type DividerProps = {
 
 function Divider({ variant = 'fullWidth', orientation = 'horizontal', style }: DividerProps) {
   styles.useVariants({ variant, orientation });
+  // A host that moves its parts (the navigation rail) publishes the transition, so the divider moves with them.
+  const { transition } = useLayoutMotion();
 
-  return <View accessibilityRole="none" style={[styles.root, style]} />;
+  return <Animated.View accessibilityRole="none" layout={transition} style={[styles.root, style]} />;
 }
 
 // =============================================================================

@@ -55,6 +55,11 @@
       "types": "./lib/typescript/src/utilities/edges.d.ts",
       "default": "./lib/module/utilities/edges.js"
     },
+    "./utilities/layout-motion": {
+      "source": "./src/utilities/layout-motion.ts",
+      "types": "./lib/typescript/src/utilities/layout-motion.d.ts",
+      "default": "./lib/module/utilities/layout-motion.js"
+    },
     "./utilities/selection": {
       "source": "./src/utilities/selection.ts",
       "types": "./lib/typescript/src/utilities/selection.d.ts",

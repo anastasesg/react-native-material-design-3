@@ -61,6 +61,8 @@ The rail draws itself only. Put it first in a row, beside the content, and rende
 
 `useNavigationRail()` returns `{ open, setOpen, expanded }` to a component placed inside the rail. It throws outside `NavigationRail`. `expanded` is the layout of the rail around the component. It differs from `open` in the collapsed rail that stays behind an open modal one.
 
+The rail publishes [`LayoutMotion`](../building-blocks/ambients.md#layoutmotion), so its items, its section labels and a `Divider` placed between them move with the rail when it expands or collapses. A part of your own joins in with `useLayoutMotion().transition` as the `layout` of an `Animated.View`. Under reduced motion they move at once. A menu or dialog opened from inside the rail does not take the transition.
+
 A modal rail draws its children twice while it is open, in the collapsed rail and in the expanded one above it. A child with state of its own has that state twice.
 
 ---
@@ -281,4 +283,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 7e3ad6c39028 -->
+<!-- docs-sync: 7f4935aacae3 -->

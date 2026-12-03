@@ -12,7 +12,7 @@ docs/components/split-button.md	src/components/ui/split-button.tsx
 docs/components/fab.md	src/components/ui/fab.tsx
 docs/components/extended-fab.md	src/components/ui/extended-fab.tsx
 docs/components/fab-menu.md	src/components/ui/fab-menu.tsx
-docs/building-blocks/ambients.md	src/utilities/create-ambient.ts src/utilities/defaults.ts src/utilities/edges.ts src/utilities/selection.ts src/utilities/content.ts
+docs/building-blocks/ambients.md	src/utilities/create-ambient.ts src/utilities/defaults.ts src/utilities/edges.ts src/utilities/selection.ts src/utilities/content.ts src/utilities/layout-motion.ts
 docs/building-blocks/scope.md	src/utilities/create-scope.tsx src/utilities/seam-scope.tsx
 docs/components/button-group.md	src/components/ui/button-group.tsx
 docs/components/search.md	src/components/ui/search.tsx

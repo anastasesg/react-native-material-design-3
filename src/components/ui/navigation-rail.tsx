@@ -44,6 +44,7 @@ import { ContentReset } from '@/utilities/content-reset';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
 import { EdgesAmbient } from '@/utilities/edges';
+import { LayoutMotionAmbient, useLayoutMotion } from '@/utilities/layout-motion';
 import { SelectionAmbient, type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 import { moveTabFocus, type TabListKeyEvent } from '@/utilities/tab-list-focus';
 
@@ -240,7 +241,6 @@ type NavigationRailFrameContextValue = {
   closeOnPress: boolean;
   /** `0` collapsed to `1` expanded, while the rail moves between them. A rail that never does has none. */
   progress: SharedValue<number> | undefined;
-  layoutTransition: LinearTransition | undefined;
 };
 
 const [NavigationRailFrameProvider, useNavigationRailFrame] =
@@ -567,9 +567,11 @@ function NavigationRailFrame({
 
   const context = useMemo<NavigationRailContextValue>(() => ({ open, setOpen, expanded }), [open, setOpen, expanded]);
   const frameContext = useMemo<NavigationRailFrameContextValue>(
-    () => ({ selection, collapsedWidth, expandedIndicator, closeOnPress, progress, layoutTransition }),
-    [selection, collapsedWidth, expandedIndicator, closeOnPress, progress, layoutTransition],
+    () => ({ selection, collapsedWidth, expandedIndicator, closeOnPress, progress }),
+    [selection, collapsedWidth, expandedIndicator, closeOnPress, progress],
   );
+  // Memoized by identity: the ambient keeps its value while the transition is the same object.
+  const layoutMotion = useMemo(() => (layoutTransition ? { transition: layoutTransition } : {}), [layoutTransition]);
 
   return (
     <NavigationRailProvider value={context}>
@@ -587,7 +589,12 @@ function NavigationRailFrame({
               {/* The layout has its final width at once, and the view above uncovers it. */}
               <View style={styles.layout(expanded ? expandedWidth : collapsedWidth)}>
                 {/* A host's seam, selection and content styles are not the rail's: reset so the rail stands alone. */}
-                <ContentReset>{children}</ContentReset>
+                <ContentReset>
+                  {/* Published after the reset, which clears it, and with `reset` so reduced motion clears an outer one. */}
+                  <LayoutMotionAmbient reset value={layoutMotion}>
+                    {children}
+                  </LayoutMotionAmbient>
+                </ContentReset>
               </View>
             </Animated.View>
           </Surface>
@@ -705,8 +712,8 @@ function NavigationRailItem({
   ...props
 }: NavigationRailItemProps) {
   const { setOpen, expanded } = useNavigationRail();
-  const { selection, collapsedWidth, expandedIndicator, closeOnPress, progress, layoutTransition } =
-    useNavigationRailFrame();
+  const { selection, collapsedWidth, expandedIndicator, closeOnPress, progress } = useNavigationRailFrame();
+  const { transition: layoutTransition } = useLayoutMotion();
   const item = useSelectionItem(selection, value);
   const active = item.selected ?? false;
   const motion = useMotionConfig('fast');
@@ -865,7 +872,7 @@ function NavigationRailBadge({ children, style, testID, accessibilityLabel }: Na
 /** The name of a group of destinations. It shows in the expanded rail only, and moves with the items around it. */
 function NavigationRailSectionLabel({ style, ...props }: NavigationRailSectionLabelProps) {
   const { expanded } = useNavigationRail();
-  const { layoutTransition } = useNavigationRailFrame();
+  const { transition: layoutTransition } = useLayoutMotion();
 
   if (!expanded) return null;
 

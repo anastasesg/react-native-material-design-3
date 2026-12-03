@@ -2,7 +2,7 @@
 
 > Context that configures the components below it, so a container never needs to know its children and a child never needs to know its host.
 
-Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts) · [`src/utilities/content.ts`](../../src/utilities/content.ts)
+Source: [`src/utilities/create-ambient.ts`](../../src/utilities/create-ambient.ts) · [`src/utilities/defaults.ts`](../../src/utilities/defaults.ts) · [`src/utilities/edges.ts`](../../src/utilities/edges.ts) · [`src/utilities/selection.ts`](../../src/utilities/selection.ts) · [`src/utilities/content.ts`](../../src/utilities/content.ts) · [`src/utilities/layout-motion.ts`](../../src/utilities/layout-motion.ts)
 
 ---
 
@@ -264,7 +264,28 @@ function Tag({ children }: { children: ReactNode }) {
 
 ### Resetting
 
-A host replaces `Content` rather than passing it on. A component whose own text or icon must not take a surrounding host's look publishes an empty one, `<ContentAmbient reset value={{}}>`. Overlays, sheets, menus, tooltips and the FAB menu do it through the internal `ContentReset`, which also resets `Edges`, `Selection` and the seam scope. `Badge` does it around its own label only, so the content it wraps still takes the host's color and size.
+A host replaces `Content` rather than passing it on. A component whose own text or icon must not take a surrounding host's look publishes an empty one, `<ContentAmbient reset value={{}}>`. Overlays, sheets, menus, tooltips and the FAB menu do it through the internal `ContentReset`, which also resets `Edges`, `Selection`, `LayoutMotion` and the seam scope. `Badge` does it around its own label only, so the content it wraps still takes the host's color and size.
+
+---
+
+## LayoutMotion
+
+```tsx
+import { LayoutMotionAmbient, useLayoutMotion } from 'react-native-material-design/utilities/layout-motion';
+```
+
+How the parts of a host move when the host's own size changes. It carries one field, `transition`, a Reanimated `LinearTransition`. A host that reflows its children publishes it, and a part passes it as `layout` to an `Animated.View`, so it glides with its siblings instead of jumping.
+
+```tsx
+function MyDivider() {
+  const { transition } = useLayoutMotion();
+  return <Animated.View layout={transition} style={styles.line} />;
+}
+```
+
+The navigation rail publishes it for its items, its section labels and every `Divider` between them, built from the theme's fast spatial spring, and publishes none under reduced motion. A host publishes it with `reset`, so a host without a transition does not inherit an outer one. `Divider` reads it and renders as before when nothing publishes it. A part with no host above it gets no transition.
+
+An overlay, menu, tooltip or sheet opened from inside the host resets it through `ContentReset`, so its own parts do not move with the host.
 
 ---
 
@@ -276,4 +297,4 @@ For their content, both publish `Content` and reset `Selection` to their own sta
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: cc3c0f3f5afb -->
+<!-- docs-sync: 2ab267d6db40 -->
