@@ -635,4 +635,4 @@ if (saved) {
 
 Components have no barrel export. Import each one from its own path, such as `react-native-material-design/ui/button`.
 
-<!-- docs-sync: ad7741747911 -->
+<!-- docs-sync: 6b173c6bbaf6 -->

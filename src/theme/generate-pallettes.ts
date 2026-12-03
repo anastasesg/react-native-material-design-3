@@ -1,7 +1,7 @@
 import type { Theme } from '@material/material-color-utilities';
 
+import { generatePallette } from '@/theme/generate-pallette';
 import type { Palettes } from '@/theme/pallette';
-import { generatePallette } from '@/utilities/generate-pallette';
 
 export function generatePalettes(palettes: Theme['palettes']): Palettes {
   return {

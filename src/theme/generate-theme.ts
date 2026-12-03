@@ -1,18 +1,18 @@
 import { argbFromHex, themeFromSourceColor } from '@material/material-color-utilities';
 
+import { buildElevation } from '@/theme/defaults/elevation';
+import { buildMotion } from '@/theme/defaults/motion';
+import { buildShape } from '@/theme/defaults/shape';
+import { buildState } from '@/theme/defaults/state';
+import { buildTypography } from '@/theme/defaults/typography';
+import { generatePalettes } from '@/theme/generate-pallettes';
+import { generateScheme } from '@/theme/generate-scheme';
+import { getDynamicScheme } from '@/theme/get-dynamic-scheme';
 import type { Motion, MotionScheme } from '@/theme/motion';
 import type { Shape } from '@/theme/shape';
 import type { State } from '@/theme/state';
 import type { Theme, Themes } from '@/theme/theme';
 import type { Typography } from '@/theme/typography';
-import { buildElevation } from '@/utilities/defaults/elevation';
-import { buildMotion } from '@/utilities/defaults/motion';
-import { buildShape } from '@/utilities/defaults/shape';
-import { buildState } from '@/utilities/defaults/state';
-import { buildTypography } from '@/utilities/defaults/typography';
-import { generatePalettes } from '@/utilities/generate-pallettes';
-import { generateScheme } from '@/utilities/generate-scheme';
-import { getDynamicScheme } from '@/utilities/get-dynamic-scheme';
 
 // ---------------------------------------------------------------------------
 // Options types

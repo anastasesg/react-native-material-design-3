@@ -45,10 +45,10 @@
 import { useSyncExternalStore } from 'react';
 import { UnistylesRuntime } from 'react-native-unistyles';
 
+import { buildMotion } from '@/theme/defaults/motion';
+import { generateThemes, type GenerateThemesOptions } from '@/theme/generate-theme';
 import type { MotionScheme } from '@/theme/motion';
 import type { Themes } from '@/theme/theme';
-import { buildMotion } from '@/utilities/defaults/motion';
-import { generateThemes, type GenerateThemesOptions } from '@/utilities/generate-theme';
 
 // ---------------------------------------------------------------------------
 // Types

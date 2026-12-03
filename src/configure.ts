@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native-unistyles';
 
 import type { Breakpoints } from '@/theme/breakpoints';
+import { buildBreakpoints } from '@/theme/defaults/breakpoints';
+import { generateThemes, type GenerateThemesOptions } from '@/theme/generate-theme';
+import { loadFonts } from '@/theme/load-fonts';
 import { initThemeSettings } from '@/theme/settings';
 import type { Themes } from '@/theme/theme';
-import { buildBreakpoints } from '@/utilities/defaults/breakpoints';
-import { generateThemes, type GenerateThemesOptions } from '@/utilities/generate-theme';
-import { loadFonts } from '@/utilities/load-fonts';
 
 // ---------------------------------------------------------------------------
 // Configuration types
