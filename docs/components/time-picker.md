@@ -165,7 +165,7 @@ A period button springs between its pill and its selected corners through `Surfa
 
 `TimePickerActions` sets `Defaults` for `button` to the text variant and for `iconButton` to standard, so the buttons a consumer places there look as the spec draws them. A prop on a button still wins.
 
-`TimePickerView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope for the picker's content.
+`TimePickerView` reads nothing from the host frame. Its `OverlayCard` publishes an empty `HostFrame` for the picker's content, which replaces the frame above it, so a picker opened from inside a `ButtonGroup` stands alone.
 
 ---
 

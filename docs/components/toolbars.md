@@ -88,7 +88,7 @@ A vertical toolbar is taller than it is wide, and `Surface` caps `full` at half 
 
 `ToolbarFab` sets `Defaults.fab` to the regular size, 56dp. The `small` FAB is 40dp, so it is not the toolbar's. A `size` on the FAB still wins.
 
-`Toolbar` reads nothing and resets nothing: it has no seam or selection of its own, so a button group inside it behaves as it does anywhere else.
+`Toolbar` reads nothing from the host frame and publishes none: it has no seam or selection of its own, so a button group inside it behaves as it does anywhere else.
 
 ---
 

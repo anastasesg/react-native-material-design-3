@@ -110,7 +110,7 @@ The heights are minimums: a wrapped title or a subtitle makes the bar taller. Th
 
 The providers sit on the slots, not on the root, so a button the consumer places in the content area of a flexible bar keeps its own look. A `variant` on an icon button, or a `placement` on a `TooltipView`, still wins. `standardColor` has no prop: a `Defaults` inside the slot replaces it, and a `color` on the `Icon` replaces the glyph's color only. As with every `Defaults`, it reaches each icon button below the slot, however deeply nested.
 
-`Appbar` reads nothing and resets nothing: it is not a seam host.
+`Appbar` reads nothing from the host frame and publishes none: it is not a seam host.
 
 ---
 

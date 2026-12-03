@@ -40,7 +40,7 @@ The button publishes its own `selection` in its [host frame](../building-blocks/
 | `shape`            | `'rounded' \| 'square'`                                  | `'rounded'` | Shape style — pill or size-dependent corner radius                   |
 | `width`            | `'narrow' \| 'regular' \| 'wide'`                        | `'regular'` | Container width — controls horizontal padding (M3 Expressive)        |
 | `disabled`         | `boolean`                                                | `false`     | Disables press events, dims content                                  |
-| `toggle`           | `boolean`                                                | `false`     | Enables toggle mode (alternates selected/unselected on press). A `Selection` ambient turns it on |
+| `toggle`           | `boolean`                                                | `false`     | Enables toggle mode (alternates selected/unselected on press). A `selection` in the host frame turns it on |
 | `selected`         | `boolean`                                                | —           | Controlled selected state (only when the button is a toggle)         |
 | `defaultSelected`  | `boolean`                                                | `false`     | Initial selected state for uncontrolled toggle                       |
 | `onSelectedChange` | `(selected: boolean) => void`                            | —           | Called when toggle state changes                                     |
@@ -50,7 +50,7 @@ The button publishes its own `selection` in its [host frame](../building-blocks/
 | `containerStyle`   | `StyleProp<ViewStyle>`                                   | —           | Style for the inner Surface (the visible container)                  |
 | `onPress`          | `(e: TapEvent) => void`                                  | —           | Press callback                                                       |
 
-`variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#ambients) ambient.
+`variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to the `selection` field of the [host frame](../building-blocks/ambients.md#selection).
 
 `IconButtonProps` extends `Omit<PressableProps, 'disabled'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `IconButton` sets `speed="fast"` before spreading, so a consumer `speed` overrides it.
 
@@ -122,7 +122,7 @@ When `toggle` is active and selection is `'selected'`, the shape **inverts**: ro
 
 ## Toggle Mode
 
-Toggle mode turns the icon button into a binary selection control. Enable with `toggle={true}`, or let a `Selection` ambient above the button do it.
+Toggle mode turns the icon button into a binary selection control. Enable with `toggle={true}`, or let a `selection` in the host frame above the button do it.
 
 ### Controlled vs Uncontrolled
 
@@ -229,7 +229,7 @@ The pressed shape is computed by the module-level helper `getIconButtonPressedSh
 
 ## Ambients
 
-`IconButton` reads three [ambients](../building-blocks/ambients.md): `Defaults`, `Edges` and `Selection`. With none above it, an icon button behaves exactly as described elsewhere in this document.
+`IconButton` reads the [`Defaults`](../building-blocks/ambients.md#defaults) ambient and the `edges` and `selection` fields of its [host frame](../building-blocks/ambients.md). With none above it, an icon button behaves exactly as described elsewhere in this document.
 
 ### Defaults
 
@@ -249,11 +249,11 @@ The entry also takes `style` and `hitSlop`. A `hitSlop` prop replaces the defaul
 
 ### Edges
 
-When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getIconButtonRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the pressed shape and the `hover` and `focus` targets come from `seamInteractions`. A group sets the corners it wants, and the press morph stays.
+When the `edges` of the host frame mark a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getIconButtonRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the pressed shape and the `hover` and `focus` targets come from `seamInteractions`. A group sets the corners it wants, and the press morph stays.
 
 ### Selection
 
-When a `Selection` ambient sets `selected`, the icon button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, and both `onSelectedChange` handlers run on a press, the button's own first. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `Button`.
+When the `selection` of the host frame sets `selected`, the icon button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the frame's `selection`, and both `onSelectedChange` handlers run on a press, the button's own first. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `Button`.
 
 ### Group slot
 
@@ -360,7 +360,7 @@ All of this lives in `Pressable` and `Surface`; `IconButton` adds nothing of its
 In `__DEV__` mode, warnings fire for the following. They are written inline in the component body, so they repeat on every render until the prop is fixed:
 
 - Missing `accessibilityLabel` and `tooltip` (icon-only buttons need a label)
-- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
+- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `selection` in the host frame
 - A toggle with a direct `Icon` child that has no `selectedName` (no visual selection feedback). A wrapped icon is not checked
 
 ---
@@ -422,7 +422,7 @@ export type { IconButtonSelection };
 | Touch target         | `hitSlop` on smaller sizes              | `minWidth`/`minHeight` on root               |
 | `restShape` override | Supported                               | Not supported                                |
 | `interactionShapes`  | Supported (pass `{}` to disable)        | Not supported                                |
-| Ambients             | `Defaults`, `Edges`, `Selection`        | `Defaults`, `Edges`, `Selection`             |
+| Reads                | `Defaults`, frame `edges` and `selection` | `Defaults`, frame `edges` and `selection`  |
 | Inside a group       | `interactionShapes` and `restShape` can opt out of the group's corners | No opt-out: the group's corners and press morph always apply |
 | `React.memo`         | Wrapped                                 | Not wrapped                                  |
 

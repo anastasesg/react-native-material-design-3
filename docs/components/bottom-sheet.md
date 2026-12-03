@@ -168,7 +168,7 @@ The modal overlay is an RN `Modal`, like the library's other overlays, because t
 
 ## Ambients
 
-`BottomSheetView` publishes an empty `HostFrame` for its parts, which replaces the frame above it, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam, and one written inside a button does not take its icon and text styles. It reads no ambient and sets no `Defaults`.
+`BottomSheetView` publishes an empty `HostFrame` for its parts, which replaces the frame above it, so a sheet written inside a `ButtonGroup` does not give its buttons the group's seam, and one written inside a button does not take its icon and text styles. It reads nothing from the host frame and sets no `Defaults`.
 
 ---
 

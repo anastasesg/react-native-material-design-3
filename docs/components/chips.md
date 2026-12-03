@@ -25,7 +25,7 @@ import { Text } from 'react-native-material-design/ui/text';
 </Chip>;
 ```
 
-`Chip` gives a bare `Icon` and `Text` inside it their color, size and typography through the [`Content`](../building-blocks/ambients.md#content) ambient, and its own parts read its state from context (`useChip()`). No part reads its siblings: the container carries 7dp of horizontal padding, and the label and the avatar carry their own margins, so a chip with a leading icon, an avatar or a trailing icon takes the spec's padding with no child scanning.
+`Chip` gives a bare `Icon` and `Text` inside it their color, size and typography through the `content` field of its [host frame](../building-blocks/ambients.md#content), and its own parts read its state from context (`useChip()`). No part reads its siblings: the container carries 7dp of horizontal padding, and the label and the avatar carry their own margins, so a chip with a leading icon, an avatar or a trailing icon takes the spec's padding with no child scanning.
 
 A chip with a trailing icon puts it in `ChipTrailing`:
 
@@ -135,7 +135,7 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 
 ## Selection and ChipGroup
 
-`Chip` resolves `selected` as the prop, then the `ChipGroup` above (through `value`), then a `Selection` ambient, then the uncontrolled state, with `useToggleState` from `src/utilities/selection.ts`. Both `onSelectedChange` handlers run on a change, the chip's first.
+`Chip` resolves `selected` as the prop, then the `ChipGroup` above (through `value`), then the `selection` in the host frame, then the uncontrolled state, with `useToggleState` from `src/utilities/selection.ts`. Both `onSelectedChange` handlers run on a change, the chip's first.
 
 ```tsx
 <ChipGroup type="filter" selectionMode="single" required value={view} onValueChange={setView}>
@@ -148,7 +148,7 @@ An elevated chip rests at level 1 and lifts to 2 on hover, returns to 1 on press
 
 ### Ambients for children
 
-`Chip` publishes one `HostFrame` that replaces its parent's, so no `Edges`, group `Selection` or other host setting reaches its children, and it does not reset `Defaults`. The frame carries the chip's own resolved selection (`{ selected }` on a filter or input chip, empty otherwise), which an `Icon` reads for `selectedName` and a custom child through `useSelection()`, and its `Content`. `ChipTrailing` extends that frame with `Content` for the trailing icon color and keeps the chip's selection.
+`Chip` publishes one `HostFrame` that replaces its parent's, so no `edges`, group `selection` or other host setting reaches its children, and it does not reset `Defaults`. The frame carries the chip's own resolved selection (`{ selected }` on a filter or input chip, empty otherwise), which an `Icon` reads for `selectedName` and a custom child through `useSelection()`, and its `Content`. `ChipTrailing` extends that frame with `Content` for the trailing icon color and keeps the chip's selection.
 
 ---
 

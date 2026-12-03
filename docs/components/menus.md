@@ -249,7 +249,7 @@ None of this has been checked with a screen reader.
 
 ## Ambients
 
-`MenuView` publishes an empty `HostFrame` for its content, which replaces the frame above it, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. Each `MenuItem` publishes one `HostFrame` with `Content` for its icons and `Selection` set to its own state (`{ selected }` on a selectable item, empty otherwise). An item does not read the `Edges` ambient: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
+`MenuView` publishes an empty `HostFrame` for its content, which replaces the frame above it, so a menu opened from inside a button group or a button stands alone. `Defaults` is not reset. Each `MenuItem` publishes one `HostFrame` with `content` for its icons and `selection` set to its own state (`{ selected }` on a selectable item, empty otherwise). An item does not read the `edges` field of the host frame: it builds its own `Edges`, on the vertical axis, from its position in the group's [scope](../building-blocks/scope.md).
 
 ---
 

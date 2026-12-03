@@ -113,7 +113,7 @@ Set `selectionMode` and the group owns which items are selected, by `value`:
 <ButtonGroup variant="connected" selectionMode="multi" defaultValue={['bold']} onValueChange={setFormats}>…</ButtonGroup>
 ```
 
-The state comes from `useSelectionGroup`, the public [selection group](../building-blocks/ambients.md#selection-groups) hook. Every button's slot then publishes a [`selection`](../building-blocks/ambients.md#selection) in its host frame for its button, with `selected` and a handler that reports the press to the group. That is what turns a bare `Button` into a toggle, so the buttons carry no `toggle` prop. A `Button`'s own `toggle`, `selected` or `onSelectedChange` still win over the ambient, and its own `onSelectedChange` runs first, so a consumer can listen to one button.
+The state comes from `useSelectionGroup`, the public [selection group](../building-blocks/ambients.md#selection-groups) hook. Every button's slot then publishes a [`selection`](../building-blocks/ambients.md#selection) in its host frame for its button, with `selected` and a handler that reports the press to the group. That is what turns a bare `Button` into a toggle, so the buttons carry no `toggle` prop. A `Button`'s own `toggle`, `selected` or `onSelectedChange` still win over the frame's `selection`, and its own `onSelectedChange` runs first, so a consumer can listen to one button.
 
 - **Single**: pressing an unselected item selects it and deselects the other. Pressing the selected item deselects it, unless `required`, where nothing happens. `onValueChange` receives the item, or `null`.
 - **Multi**: pressing toggles the item. With `required` the last selected item cannot be deselected. `onValueChange` receives every selected item, in the order they were selected.

@@ -56,7 +56,7 @@ The `Icon` must appear **before** the `Text` in JSX order (icon-leading per M3 s
 | `size`              | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'`    | `'small'`   | Size tier — controls padding, gap, typography, corner radii            |
 | `shape`             | `'rounded' \| 'square'`                                     | `'rounded'` | Shape style — pill or size-dependent corner radius                     |
 | `disabled`          | `boolean`                                                   | `false`     | Disables press events, dims content, removes the default elevation     |
-| `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Ignored on `'text'` variant (dev warning). A `Selection` ambient turns it on |
+| `toggle`            | `boolean`                                                   | `false`     | Enables toggle mode (M3 Expressive). Ignored on `'text'` variant (dev warning). A `selection` in the host frame turns it on |
 | `selected`          | `boolean`                                                   | —           | Controlled selected state (only when the button is a toggle)           |
 | `defaultSelected`   | `boolean`                                                   | `false`     | Initial selected state for uncontrolled toggle                         |
 | `onSelectedChange`  | `(selected: boolean) => void`                               | —           | Called when toggle state changes                                       |
@@ -69,7 +69,7 @@ The `Icon` must appear **before** the `Text` in JSX order (icon-leading per M3 s
 | `value`             | `string`                                                    | —           | Identifies the button in the selection of the `ButtonGroup` it sits in. Does nothing outside a group (dev warning) |
 | `onPress`           | `(e: TapEvent) => void`                                     | —           | Press callback                                                         |
 
-`variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to a [`Selection`](#selection) ambient. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by an `Edges` ambient when the button sits beside a sibling.
+`variant`, `size`, `shape` and `disabled` fall back to a [`Defaults`](#ambients) ambient before the built-in default shown above, and `toggle` and `selected` fall back to the [`selection`](#selection) field of the host frame. `restShape` and `interactionShapes` are computed from size, shape and selection, then adjusted by the `edges` field of the host frame when the button sits beside a sibling.
 
 `ButtonProps` extends `Omit<PressableProps, 'disabled' | 'style'>`, so every other `PressableProps` entry passes through to the root `Pressable` (e.g., `onPressIn`, `onHoverIn`, `onLongPress`, `hitSlop`, `speed`, `scheme`, `gesture`, `interactionRef`). `Button` sets `speed="fast"` before spreading, so a consumer `speed` overrides it. The `elevation` default is level 1 for `elevated` and 0 otherwise, and a disabled `elevated` button defaults to 0.
 
@@ -129,7 +129,7 @@ When `toggle` is active and selection is `'selected'`, the shape **inverts**: ro
 
 ## Toggle Mode
 
-Toggle mode turns the button into a binary selection control. Enable with `toggle={true}`, or let a [`Selection`](#selection) ambient above the button do it. It is not supported on the `text` variant: a `__DEV__` warning fires and toggle is ignored, so selection stays `'none'`.
+Toggle mode turns the button into a binary selection control. Enable with `toggle={true}`, or let a [`selection`](#selection) in the host frame above the button do it. It is not supported on the `text` variant: a `__DEV__` warning fires and toggle is ignored, so selection stays `'none'`.
 
 ### Controlled vs Uncontrolled
 
@@ -246,13 +246,13 @@ The pressed shape is computed by the module-level helper `getPressedShapeToken(s
 <Button interactionShapes={{}}>...</Button>
 ```
 
-An explicit `restShape` or `interactionShapes` is used as given and ignores any `Edges` ambient above the button.
+An explicit `restShape` or `interactionShapes` is used as given and ignores any `edges` in the host frame above the button.
 
 ---
 
 ## Ambients
 
-`Button` reads three [ambients](../building-blocks/ambients.md): `Defaults`, `Edges` and `Selection`. With none above it, a button behaves exactly as described elsewhere in this document.
+`Button` reads the [`Defaults`](../building-blocks/ambients.md#defaults) ambient and the `edges` and `selection` fields of its [host frame](../building-blocks/ambients.md). With none above it, a button behaves exactly as described elsewhere in this document.
 
 ### Defaults
 
@@ -282,7 +282,7 @@ When the `edges` of the host frame mark a seam, the corners on the seam side tak
 
 ### Selection
 
-When the `selection` of the host frame sets `selected`, the button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, then the default, and both `onSelectedChange` handlers run on a press, the button's own first. The text variant still cannot toggle: the dev warning fires and the request is ignored. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `IconButton`.
+When the `selection` of the host frame sets `selected`, the button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the frame's `selection`, then the default, and both `onSelectedChange` handlers run on a press, the button's own first. The text variant still cannot toggle: the dev warning fires and the request is ignored. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `IconButton`.
 
 ### Group slot
 
@@ -364,7 +364,7 @@ In `__DEV__` mode, warnings fire for:
 - More than one `Icon` in the same button
 - An `Icon` placed after the `Text` (should be leading)
 - Using `toggle` with `text` variant (not supported per M3 spec)
-- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `Selection` ambient
+- Using `selected`, `defaultSelected`, or `onSelectedChange` without `toggle={true}` or a `selection` in the host frame
 
 The child checks look at the direct children only, and find them by the `displayName` `Icon` or `Text`.
 

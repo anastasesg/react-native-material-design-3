@@ -143,7 +143,7 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DatePickerActions` sets `Defaults` for `button` to the text variant, so the buttons a consumer places there look as the spec draws them. `DatePickerHeader` sets `iconButton` to standard, for an icon button placed beside the headline. `DatePickerNav` sets `iconButton` to standard around the two month buttons, which would otherwise be filled. These sit on those rows only, so a button elsewhere in the view keeps its own look, and a prop on a button still wins.
 
-`DatePickerView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope for the picker's content, so a picker opened from inside a `ButtonGroup` stands alone.
+`DatePickerView` reads nothing from the host frame. Its `OverlayCard` publishes an empty `HostFrame` for the picker's content, which replaces the frame above it, so a picker opened from inside a `ButtonGroup` stands alone.
 
 ---
 
