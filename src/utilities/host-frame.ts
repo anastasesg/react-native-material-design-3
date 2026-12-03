@@ -1,4 +1,6 @@
 import { createContext, createElement, type ReactNode, useContext } from 'react';
+import type { Insets, StyleProp, ViewStyle } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 
 import type { Content } from '@/utilities/content';
 import { type AmbientProps, shallowMerge, useStableValue } from '@/utilities/create-ambient';
@@ -19,6 +21,21 @@ type HostFrame = {
   edges?: Partial<Edges>;
   /** How the parts of a host move when the host's own size changes. */
   layoutMotion?: Partial<LayoutMotion>;
+  /**
+   * The width a `Button` must hold while a standard group moves its buttons, `0` at rest. A standard group's
+   * slot gives it to the one button inside it.
+   */
+  holdWidth?: SharedValue<number>;
+  /** What a slot says about the box of the one button inside it: a split button sets it per half. */
+  slot?: SlotBox;
+};
+
+/** The box of a button as a slot sets it. A `hitSlop` prop on the button still wins over it. */
+type SlotBox = {
+  /** Style for the button's inner container, applied before the button's own `containerStyle`. */
+  containerStyle?: StyleProp<ViewStyle>;
+  /** Touch target outside the layout box. */
+  hitSlop?: Insets | number;
 };
 
 type HostFrameProps = {
@@ -80,5 +97,5 @@ function createFrameAmbient<T extends object>(
   return [Ambient, useField] as const;
 }
 
-export type { HostFrameProps };
+export type { HostFrameProps, SlotBox };
 export { createFrameAmbient, EMPTY_FRAME, HostFrame, useHostFrame };

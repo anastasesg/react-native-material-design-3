@@ -1,5 +1,4 @@
 import type { Insets, StyleProp, ViewStyle } from 'react-native';
-import type { SharedValue } from 'react-native-reanimated';
 
 import type { ButtonShape, ButtonSize, ButtonVariant } from '@/components/ui/button';
 import type { ChipElevation, ChipType } from '@/components/ui/chips';
@@ -20,19 +19,11 @@ type ComponentDefaults = {
     shape?: ButtonShape;
     disabled?: boolean;
     /**
-     * The button's width at rest while a group is moving its buttons, `0` otherwise. With it set, the
-     * icon and label row cannot be narrower than that width less the padding, so a button narrowed by a
-     * pressed neighbour loses width from its padding and the content never truncates. Yoga measures a
-     * label against the container's inner width, so `flexShrink` cannot do this. A standard
-     * `ButtonGroup` provides it. Unset, a long label in a narrow parent still ellipsizes.
-     */
-    holdWidth?: SharedValue<number>;
-    /**
      * Style for the inner container, applied before the button's own `containerStyle`, so a prop adds to it.
-     * A split button uses it for the paddings of each half.
+     * A group slot's `slot.containerStyle` (a split button's paddings per half) wins over it.
      */
     containerStyle?: StyleProp<ViewStyle>;
-    /** Touch target outside the layout box. A `hitSlop` prop on the button replaces it. */
+    /** Touch target outside the layout box. A `slot.hitSlop` wins over it, and a `hitSlop` prop on the button over both. */
     hitSlop?: Insets | number;
   };
   iconButton: {

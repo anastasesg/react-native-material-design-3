@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo } from 'react';
+import React, { useCallback, useLayoutEffect } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { View } from 'react-native';
 import Animated, {
@@ -12,9 +12,9 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { HoistInteraction, useInteractionProgress } from '@/components/custom/pressable';
 import { createScope, type ScopePosition } from '@/utilities/create-scope';
-import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { type Edges, EdgesAmbient, useEdges } from '@/utilities/edges';
-import { SelectionAmbient, type SelectionGroup, useSelectionItem } from '@/utilities/selection';
+import { type Edges, useEdges } from '@/utilities/edges';
+import { HostFrame, type SlotBox } from '@/utilities/host-frame';
+import { type SelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
 // Types
@@ -40,12 +40,8 @@ type SeamShared = {
   layout: SeamLayout;
   /** The corners per position. A position left out has none, so the item keeps its own. */
   edges: Readonly<Partial<Record<ScopePosition, Edges>>>;
-  /**
-   * `Defaults` per position, for the button in that slot only (a split button's paddings differ per half).
-   * Leave it out when no position needs any: whether it is set must not change while the scope lives,
-   * because it adds a wrapper to the slot.
-   */
-  defaults?: Readonly<Partial<Record<ScopePosition, Partial<ComponentDefaults>>>>;
+  /** The box of the button per position, for the button in that slot only (a split button's paddings differ per half). */
+  slot?: Readonly<Partial<Record<ScopePosition, SlotBox>>>;
   /** `null` when the container manages no selection. */
   selection: SelectionGroup | null;
 };
@@ -63,9 +59,6 @@ const [SeamScope, useSeamItem, useInSeamScope, SeamScopeReset] = createScope<Sea
 
 /** Edges that leave a component's own corners alone. Module-level so its identity is stable. */
 const NO_EDGES: Edges = {};
-
-/** Defaults that change nothing. */
-const NO_DEFAULTS: Partial<ComponentDefaults> = {};
 
 /**
  * Standard variant: how much a pressed item widens, as a share of its own width, at full press.
@@ -92,18 +85,18 @@ type SeamSlotProps = {
  * The slot of one button in a container. `Button` and `IconButton` render themselves inside it when a
  * {@link SeamScope} is above, and the button inside knows nothing of it.
  *
- * It registers with the scope, so it knows whether it is first, middle, last or alone, and provides the
- * corners that follow (`Edges`) and, when the container manages selection, the item's state
- * (`Selection`). An `Edges` ambient that is already set wins over the scope's, so a component can
- * override its own side, as an open split button's trailing half does. Both ambients are reset first, so
- * a button nested in a button never inherits its parent's.
+ * It registers with the scope, so it knows whether it is first, middle, last or alone, and publishes one
+ * host frame with the corners that follow (`edges`), the item's state when the container manages
+ * selection (`selection`) and the box the container sets for the position (`slot`). An explicit `edges`
+ * in the frame above wins over the scope's, so a consumer can set the corners of one item. The frame
+ * replaces the one above, so a button nested in a button never inherits its parent's.
  *
  * The button mounts only once the slot has registered. Until then the position is `only`, and a button
  * that started with all-pill corners would spring to the real ones as the group appears.
  */
 function SeamSlot({ name, value, fixedWidth = false, children }: SeamSlotProps) {
   const { position, registered, index, count, onLayout, shared } = useSeamItem();
-  const { layout, edges: edgesByPosition, defaults: defaultsByPosition, selection } = shared;
+  const { layout, edges: edgesByPosition, slot: slotByPosition, selection } = shared;
   const explicit = useEdges();
   const hasExplicitEdges = explicit.seam !== undefined || explicit.inner !== undefined || explicit.outer !== undefined;
   const scopeEdges = edgesByPosition[position] ?? NO_EDGES;
@@ -117,25 +110,14 @@ function SeamSlot({ name, value, fixedWidth = false, children }: SeamSlotProps) 
 
   const selectionValue = useSelectionItem(selection, value);
 
-  let content: React.ReactNode = registered ? children : null;
-  if (selection !== null) {
-    content = (
-      <SelectionAmbient reset value={selectionValue}>
-        {content}
-      </SelectionAmbient>
-    );
-  }
-  // Always rendered, with the explicit edges when there are any: a wrapper that came and went with an
-  // `Edges` above (an open split half) would change the tree's shape and remount the button.
-  content = (
-    <EdgesAmbient reset value={hasExplicitEdges ? explicit : scopeEdges}>
-      {content}
-    </EdgesAmbient>
-  );
-
-  if (defaultsByPosition !== undefined) {
-    content = <Defaults value={defaultsByPosition[position] ?? NO_DEFAULTS}>{content}</Defaults>;
-  }
+  // One frame, with the explicit edges when there are any. It is always published, with or without them: a
+  // wrapper that came and went with an `Edges` above (an open split half) would change the tree's shape and
+  // remount the button. A group that manages no selection publishes none, so the button reads none from above.
+  const frame: HostFrame = {
+    edges: hasExplicitEdges ? explicit : scopeEdges,
+    selection: selection === null ? undefined : selectionValue,
+    slot: slotByPosition?.[position],
+  };
 
   if (layout.kind === 'standard') {
     return (
@@ -146,15 +128,16 @@ function SeamSlot({ name, value, fixedWidth = false, children }: SeamSlotProps) 
         grow={layout.grow}
         slack={layout.slack}
         fixedWidth={fixedWidth}
+        frame={frame}
       >
-        {content}
+        {registered ? children : null}
       </StandardSlot>
     );
   }
 
   return (
     <View onLayout={onLayout} style={layout.kind === 'connected' ? slotStyles.connected : undefined}>
-      {content}
+      <HostFrame value={frame}>{registered ? children : null}</HostFrame>
     </View>
   );
 }
@@ -183,6 +166,8 @@ type StandardSlotProps = {
   /** The most width this item gives up when a neighbour is pressed. */
   slack: number;
   fixedWidth: boolean;
+  /** What the slot gives the button inside; this slot adds `holdWidth`. */
+  frame: HostFrame;
   children?: React.ReactNode;
 };
 
@@ -191,8 +176,9 @@ type StandardSlotProps = {
  * neighbours always agree, and the button inside knows nothing of it.
  *
  * It hoists the interaction progress of the button inside (`HoistInteraction`), so it can read the press
- * without reaching into the button. It publishes how many dp its own press widens it by
- * ({@link PRESSED_WIDTH_MULTIPLIER} of its width at full press) into its slot of the group's `grow` list.
+ * without reaching into the button, and publishes the slot's frame with the `holdWidth` the button holds.
+ * It publishes how many dp its own press widens it by ({@link PRESSED_WIDTH_MULTIPLIER} of its width at full
+ * press) into its slot of the group's `grow` list.
  * Its width is then its natural width, plus its own growth, minus what its neighbours take: a pressed
  * item in the middle takes half its growth from each side, and a pressed first or last item takes all of
  * it from its one neighbour, so the row keeps its width. A neighbour never gives up more than `slack`, so
@@ -201,7 +187,7 @@ type StandardSlotProps = {
  * Every press adds to the same list, so a second press blends in with a release still running, with no
  * owner to hand over and no jump.
  */
-function StandardSlot({ index, count, onLayout, grow, slack, fixedWidth, children }: StandardSlotProps) {
+function StandardSlot({ index, count, onLayout, grow, slack, fixedWidth, frame, children }: StandardSlotProps) {
   const interaction = useInteractionProgress();
   const press = interaction.spatial.press;
   // The width this item has at rest, from layout. Zero until measured, so the width stays `auto`.
@@ -221,7 +207,6 @@ function StandardSlot({ index, count, onLayout, grow, slack, fixedWidth, childre
   // A button reads it as a minimum for its content row, and at rest the minimum must be off, or the width
   // recorded above would grow with it.
   const holdWidth = useDerivedValue(() => (isGrowing(grow.value, count.value) ? natural.value : 0));
-  const holdDefaults = useMemo(() => ({ button: { holdWidth } }), [holdWidth]);
 
   // False once the item is unmounting, so a reaction still queued cannot write into the list again.
   const mounted = useSharedValue(true);
@@ -285,7 +270,7 @@ function StandardSlot({ index, count, onLayout, grow, slack, fixedWidth, childre
   return (
     <Animated.View onLayout={handleLayout} style={animatedStyle}>
       <HoistInteraction value={interaction}>
-        <Defaults value={holdDefaults}>{children}</Defaults>
+        <HostFrame value={{ ...frame, holdWidth }}>{children}</HostFrame>
       </HoistInteraction>
     </Animated.View>
   );

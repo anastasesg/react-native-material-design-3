@@ -25,7 +25,7 @@ import { Text } from 'react-native-material-design/ui/text';
 </Button>;
 ```
 
-`Button` publishes the [`Content`](../building-blocks/ambients.md#content) ambient, and the `Icon` and `Text` take their size, color and typography from it, with no prop injection or `cloneElement`. It has no sub-components, context or hook of its own. `Button` and its inner `ButtonBody` are wrapped in `React.memo`.
+`Button` publishes `content` in its [host frame](../building-blocks/ambients.md#content), and the `Icon` and `Text` take their size, color and typography from it, with no prop injection or `cloneElement`. It has no sub-components, context or hook of its own. `Button` and its inner `ButtonBody` are wrapped in `React.memo`.
 
 ### What the content takes
 
@@ -38,7 +38,7 @@ A prop on the `Icon` or `Text` wins over the button, and a `style` applies last.
 
 ### Selection in the content
 
-The button resets the [`Selection`](../building-blocks/ambients.md) ambient for its children to its own state: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
+The button publishes its own `selection` in its [host frame](../building-blocks/ambients.md) for its children: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
 
 ### Ordering
 
@@ -178,12 +178,10 @@ The Button renders this component tree:
 Pressable                       ← gesture handling, interaction progress context
   └─ Surface                    ← animated corner radii (shape morphing), elevation shadow, focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
-      └─ EdgesAmbient (reset)    ← clears the seam so it never reaches the content
-          └─ SelectionAmbient (reset) ← the button's own selection state, for the content
-              └─ SeamScopeReset  ← a nested button never registers as a sibling
-                  └─ ContentAmbient (reset) ← icon size, text style, content color, dimmed
-                      ├─ Icon    ← Material Symbol icon
-                      └─ Text    ← label
+      └─ SeamScopeReset          ← a nested button never registers as a sibling
+          └─ HostFrame           ← icon size, text style, content color, dimmed; the button's own selection; no seam
+              ├─ Icon            ← Material Symbol icon
+              └─ Text            ← label
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
@@ -259,7 +257,7 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 
 ### Defaults
 
-`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `containerStyle` and `hitSlop` (a split button sets them per half: `containerStyle` is applied before the button's own `containerStyle`, and a `hitSlop` prop replaces the default), and `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding on both sides, plus 1dp, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
+`size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `containerStyle`, which is applied before the button's own `containerStyle`, and `hitSlop`, which a `hitSlop` prop replaces.
 
 ```tsx
 import { Defaults } from 'react-native-material-design/utilities/defaults';
@@ -270,19 +268,26 @@ import { Defaults } from 'react-native-material-design/utilities/defaults';
 </Defaults>;
 ```
 
-The DEV warnings and the `Content` the button publishes use the resolved values.
+The DEV warnings and the `content` the button publishes use the resolved values.
+
+### Slot fields
+
+A group slot gives the one `Button` inside it two more things through its host frame, not through `Defaults`, so they never reach a button nested inside:
+
+- `holdWidth`, which has no prop: a shared value with the button's width at rest while a group is moving its buttons, and `0` otherwise. With it set, `Button` wraps its children in a row whose `minWidth` is that width less the horizontal padding on both sides, plus 1dp, so a button narrowed by a pressed neighbour loses width from its padding and the label never truncates. A `flexShrink` on the label cannot do this, because Yoga measures a child against the container's inner width before it shrinks anything. A standard `ButtonGroup` provides it, and a standalone button still ellipsizes a long label in a narrow parent.
+- `slot`, the box of the button for its position: a `containerStyle` that is applied before the button's own `containerStyle` and wins over a `Defaults` one, and a `hitSlop` that wins over a `Defaults` one. A `hitSlop` prop replaces both. A split button sets it per half for the paddings and the vertical touch target.
 
 ### Edges
 
-When an `Edges` ambient marks a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the interaction shapes come from `seamInteractions`. It sets `hover` and `focus` targets only when the edges name corners for them, and they start from the rest shape with the seam applied. A container that wraps a button in `EdgesAmbient` therefore controls how its corners meet the neighbour without `Button` knowing the container.
+When the `edges` of the host frame mark a seam, the corners on the seam side take the inner corner for each state, and the other sides take the outer corner. The rest shape is the token from `getRestShapeToken` through `applySeam`, with the state `selected` for a selected toggle and `rest` otherwise, and the interaction shapes come from `seamInteractions`. It sets `hover` and `focus` targets only when the edges name corners for them, and they start from the rest shape with the seam applied. A container that wraps a button in `<HostFrame extend value={{ edges }}>` therefore controls how its corners meet the neighbour without `Button` knowing the container.
 
 ### Selection
 
-When a `Selection` ambient sets `selected`, the button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, then the default, and both `onSelectedChange` handlers run on a press, the button's own first. The text variant still cannot toggle: the dev warning fires and the request is ignored. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `IconButton`.
+When the `selection` of the host frame sets `selected`, the button is a toggle in that state, with no `toggle` prop. `toggle` and `selected` resolve as the prop, then the ambient, then the default, and both `onSelectedChange` handlers run on a press, the button's own first. The text variant still cannot toggle: the dev warning fires and the request is ignored. The resolution is `useToggleState` in `src/utilities/selection.ts`, shared with `IconButton`.
 
 ### Group slot
 
-`Button` is a thin outer component around `ButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), `Button` wraps `ButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`. The slot registers the button with the scope, so it knows its position, and provides the `Edges` and `Selection` the body reads, unless an explicit `Edges` is already set above the button. In a standard group it also animates the item's width. Outside a scope the body renders directly and nothing extra is allocated. A `style` with a `width` makes the button opt out of the width geometry. `value` is read by the slot only: it keys the button in the group's selection, and a dev warning fires when it is set outside a `ButtonGroup`, or in one that manages no selection (and when a selecting group's button has none).
+`Button` is a thin outer component around `ButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), `Button` wraps `ButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`. The slot registers the button with the scope, so it knows its position, and publishes the `edges` and `selection` the body reads, and a `holdWidth` and a `slot` when the group has them, unless an explicit `edges` is already set above the button (an empty one does not count). In a standard group it also animates the item's width. Outside a scope the body renders directly and nothing extra is allocated. A `style` with a `width` makes the button opt out of the width geometry. `value` is read by the slot only: it keys the button in the group's selection, and a dev warning fires when it is set outside a `ButtonGroup`, or in one that manages no selection (and when a selecting group's button has none).
 
 The slot mounts the button only once it has registered, which is one commit after the group's first render. A consumer `ref` or `interactionRef` on a button in a group is therefore `null` during the parent's mount effects, and set from the next commit. A standalone button is unaffected.
 
@@ -290,7 +295,7 @@ The button's content is wrapped in a scope reset, so a `Button` or `IconButton` 
 
 ### Reset for children
 
-`Button` wraps its children in `<EdgesAmbient reset value={{}}>`, so a seam applies to the button's own container and never to a button or icon button nested inside it. `Selection` and `Content` are reset to the button's own values, so nothing from above the button reaches its content. A toggle nested inside a toggle button would take the outer state with no change handler and could not change it. Pressables are not nested, so this is not guarded. `Button` does not reset `Defaults`.
+`Button` publishes one host frame for its children, which replaces the frame above it, so a seam applies to the button's own container and never to a button or icon button nested inside it. The frame holds the button's own `content` and `selection` and nothing else, so nothing from above the button reaches its content. A toggle nested inside a toggle button would take the outer state with no change handler and could not change it. Pressables are not nested, so this is not guarded. `Button` does not reset `Defaults`.
 
 ---
 
@@ -475,4 +480,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: 41b90b3cdde2 -->
+<!-- docs-sync: c881fe044c2f -->

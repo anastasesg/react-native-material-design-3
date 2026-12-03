@@ -30,7 +30,7 @@ import { Text } from 'react-native-material-design/ui/text';
 The leading half is a plain `Button` and knows nothing of the split button. `SplitButton` sets what it aims at (see [`ambients.md`](../building-blocks/ambients.md) and [`scope.md`](../building-blocks/scope.md)):
 
 - `Defaults` gives both halves `size`, `variant` and `disabled`, and pins `shape: 'rounded'`, so an ancestor `Defaults` asking for square buttons cannot reach the pill halves.
-- A scope the two buttons register in gives each its corners (`Edges`) and its split paddings and hit slop (`Defaults`), by position: the first button is the leading half, the last is the trailing one.
+- A scope the two buttons register in gives each its corners (`Edges`) and its split paddings and hit slop (`slot`), by position: the first button is the leading half, the last is the trailing one.
 - Context gives the chevron and the trailing half the `open` state.
 
 State flows through `createComponentContext`. `useSplitButton()` returns `{ size, variant, disabled, open, setOpen, trailingProps }`, and must be called inside a `SplitButton`, or it throws:
@@ -185,10 +185,10 @@ Each half is a `Button`, which follows the component standard (`Pressable` → `
 
 ```
 View (root)                           ← non-pressable layout container, 2dp gap
-  └─ EdgesAmbient (reset)             ← clears an Edges from above, which would win over the scope's
+  └─ HostFrame (extend)               ← clears an edges from above, which would win over the scope's
        └─ SeamScope                   ← corners and paddings of each half, by position
             └─ Defaults               ← size, variant, shape, disabled
-                 ├─ View (slot)       ← registers the button; first position
+                 ├─ View (slot)       ← registers the button; first position; publishes its frame
                  │    └─ Button       ← leading half: Pressable → Surface → StateLayer
                  │         ├─ Icon
                  │         └─ Text
@@ -204,8 +204,8 @@ The split button owns no building block. `Button` owns `Pressable`, `Surface` an
 
 | Piece           | What It Does                                                                                                                                                                              |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Defaults`      | `SplitButton` sets `size`, `variant`, `shape: 'rounded'` and `disabled` for the buttons below it, and the scope's slots add each half's `containerStyle` (the split paddings) and `hitSlop`. |
-| `Edges`         | The scope gives each half which side touches its sibling and the corner per state, and the trailing half's inner corner follows `open`. `Button` reads it and resets it for its own children. See [`ambients.md`](../building-blocks/ambients.md). |
+| `Defaults`      | `SplitButton` sets `size`, `variant`, `shape: 'rounded'` and `disabled` for the buttons below it. |
+| Host frame      | The scope's slots publish each half's `edges` (which side touches its sibling and the corner per state, the trailing half's inner corner following `open`) and its `slot` (the `containerStyle` for the split paddings and the `hitSlop`). `Button` reads them and publishes a frame of its own for its children. See [`ambients.md`](../building-blocks/ambients.md). |
 | `Button`        | Everything a pressable half needs: gestures, shape morph, state layer, elevation, focus ring, hit slop, disabled appearance and accessibility role.                                     |
 | `SplitButtonChevron` | Wraps the chevron icon in an `Animated.View`. Drives a spring-based 180° rotation + vertical offset correction, independent of the shape morphing animation.                                           |
 
@@ -239,9 +239,9 @@ Split buttons use **asymmetric** corner shapes — outer corners (the pill ends)
 
 A plain `Button` morphs all four corners on press. A split half keeps its outer corners `full` through `outer`, so the halves pass no `interactionShapes`, and only the inner corners change. A consumer `interactionShapes` or `restShape` still replaces the computed one.
 
-While `open`, the trailing half's `Edges` have `full` as the inner corner in every state. The scope's slot always renders an `EdgesAmbient`, so toggling `open` changes only its value: the button does not remount, and the corner morphs.
+While `open`, the trailing half's `Edges` have `full` as the inner corner in every state. The scope's slot always publishes a host frame, so toggling `open` changes only its `edges`: the button does not remount, and the corner morphs.
 
-The paddings and hit slop travel the same way. The scope's `shared` has a `defaults` map by position, and each slot wraps its button in a `Defaults` with `containerStyle` and `hitSlop`. `Button` applies a `Defaults` container style before its own `containerStyle`.
+The paddings and hit slop travel the same way. The scope's `shared` has a `slot` map by position, and each slot publishes its entry, with `containerStyle` and `hitSlop`, in its frame. `Button` applies a slot container style before its own `containerStyle`, and a slot `hitSlop` before a `Defaults` one.
 
 ### Inner Corner Rest Shape
 
@@ -375,7 +375,7 @@ In `__DEV__` mode, warnings fire for:
 
 ### What Is Styled Here
 
-The only stylesheet entry is the root row (`flexDirection: 'row'`, 2dp gap). It sets no `alignSelf`, like `Button`, so the parent decides placement and a centered parent centers it. Colors, borders, elevation, typography and disabled appearance all come from `Button`'s variants. The size paddings are module-level `Record<SplitButtonSize, ViewStyle>` tables that the scope's slots hand to each `Button` as a `Defaults` `containerStyle`, so the halves carry no split-specific props.
+The only stylesheet entry is the root row (`flexDirection: 'row'`, 2dp gap). It sets no `alignSelf`, like `Button`, so the parent decides placement and a centered parent centers it. Colors, borders, elevation, typography and disabled appearance all come from `Button`'s variants. The size paddings are module-level `Record<SplitButtonSize, ViewStyle>` tables that the scope's slots hand to each `Button` as a `slot` `containerStyle`, so the halves carry no split-specific props.
 
 ### Style Override Points
 
@@ -513,4 +513,4 @@ const [menuOpen, setMenuOpen] = useState(false);
 </SplitButton>
 ```
 
-<!-- docs-sync: e6490e4c9ddc -->
+<!-- docs-sync: 2a69f77f02ed -->

@@ -30,7 +30,7 @@ import { Text } from 'react-native-material-design/ui/text';
 The group never reads its children, and they never read the group. It puts what the buttons aim at in a [scope](../building-blocks/scope.md) (`SeamScope`, in `src/utilities/seam-scope.tsx`), and each `Button` or `IconButton` inside wraps itself in a slot that registers there, so it knows where it sits. That is why the buttons carry no `toggle`, no `size` and no corner props.
 
 - `ButtonGroup` provides `Defaults` for `button` and `iconButton` (`size`, `shape`, `disabled`, and for icon buttons `style` and `hitSlop`), and the scope with the corners per position, the selection and the layout.
-- The slot of each button provides `Edges` (the corners for its position, unless an explicit `Edges` is already set) and `Selection` (its selected state, when the group manages one). In a standard group it also provides `holdWidth` through `Defaults`.
+- The slot of each button publishes one host frame with `edges` (the corners for its position, unless an explicit `edges` is already set) and `selection` (its selected state, when the group manages one). In a standard group it also publishes `holdWidth`.
 
 Any child that is not a `Button` or `IconButton` (a `View`, a `Text`) does not register, so it does not count for position. A component of your own that renders a `Button` works.
 
@@ -113,7 +113,7 @@ Set `selectionMode` and the group owns which items are selected, by `value`:
 <ButtonGroup variant="connected" selectionMode="multi" defaultValue={['bold']} onValueChange={setFormats}>…</ButtonGroup>
 ```
 
-The state comes from `useSelectionGroup`, the public [selection group](../building-blocks/ambients.md#selection-groups) hook. Every button's slot then provides a [`Selection`](../building-blocks/ambients.md#selection) ambient to its button, with `selected` and a handler that reports the press to the group. That is what turns a bare `Button` into a toggle, so the buttons carry no `toggle` prop. A `Button`'s own `toggle`, `selected` or `onSelectedChange` still win over the ambient, and its own `onSelectedChange` runs first, so a consumer can listen to one button.
+The state comes from `useSelectionGroup`, the public [selection group](../building-blocks/ambients.md#selection-groups) hook. Every button's slot then publishes a [`selection`](../building-blocks/ambients.md#selection) in its host frame for its button, with `selected` and a handler that reports the press to the group. That is what turns a bare `Button` into a toggle, so the buttons carry no `toggle` prop. A `Button`'s own `toggle`, `selected` or `onSelectedChange` still win over the ambient, and its own `onSelectedChange` runs first, so a consumer can listen to one button.
 
 - **Single**: pressing an unselected item selects it and deselects the other. Pressing the selected item deselects it, unless `required`, where nothing happens. `onValueChange` receives the item, or `null`.
 - **Multi**: pressing toggles the item. With `required` the last selected item cannot be deselected. `onValueChange` receives every selected item, in the order they were selected.
@@ -135,7 +135,7 @@ ButtonGroup                       ← size, shape, disabled as Defaults; selecti
   └─ SeamScope                    ← buttons register by id, so each knows its position
       └─ View (toolbar)           ← the row, with the gap
           └─ Button / IconButton  ← renders itself inside a SeamSlot when a scope is above
-              └─ SeamSlot         ← EdgesAmbient (reset) + SelectionAmbient (reset)
+              └─ SeamSlot         ← one HostFrame: edges, selection (and holdWidth in a standard group)
                   └─ View (connected) / StandardSlot (standard)   ← onLayout; the standard one also animates width
                       └─ ButtonBody / IconButtonBody   ← reads Defaults, Edges and Selection
 ```
@@ -165,13 +165,13 @@ The group creates one shared value, `grow`: a list with the dp each item is wide
 - **Publishing.** A reaction on the item's own press writes `press × 15% × natural width` into the item's slot of `grow`. Press progress is clamped at 0, so a spring's undershoot on release never makes an item narrower than it is at rest. When the item moves to another index, or unmounts, it clears the slot it leaves.
 - **Deriving.** Each item reads `grow` and its own `index` and `count` and returns its width: `natural + its own growth - what its neighbours take`. A neighbour in the middle takes half of the pressed item's growth, a pressed first or last item has one neighbour, which takes all of it. Everything else is `auto`.
 - **No owner.** Every press adds to the same list, so a second press while a release is still running blends in with it. There is no hand-over and no jump.
-- **The padding gives.** A neighbour never gives up more than its padding can lose (`NEIGHBOUR_SLACK`: 8, 8, 24, 32 and 64dp by size, the smaller of a `Button`'s and an `IconButton`'s). Each item provides a `holdWidth` to its `Button` through `Defaults`: its natural width while any item is widening, `0` at rest. The button keeps its icon and label row at that width less the padding (`minWidth`), because a label is measured against the container's inner width and would truncate before any `flexShrink` applied. The row overflows into the padding evenly, so the padding on both sides shrinks, never the content. At rest the minimum is off, so the width an item records is the content's own. An icon button has no label to squeeze, so it needs nothing of the kind. While any item is widening, every item has an explicit width, a still one included, because its content row holds a minimum then and an `auto` width would let that minimum make it wider than at rest. If the cap binds, the row grows slightly instead.
+- **The padding gives.** A neighbour never gives up more than its padding can lose (`NEIGHBOUR_SLACK`: 8, 8, 24, 32 and 64dp by size, the smaller of a `Button`'s and an `IconButton`'s). Each item provides a `holdWidth` to its `Button` through its host frame: its natural width while any item is widening, `0` at rest. The button keeps its icon and label row at that width less the padding (`minWidth`), because a label is measured against the container's inner width and would truncate before any `flexShrink` applied. The row overflows into the padding evenly, so the padding on both sides shrinks, never the content. At rest the minimum is off, so the width an item records is the content's own. An icon button has no label to squeeze, so it needs nothing of the kind. While any item is widening, every item has an explicit width, a still one included, because its content row holds a minimum then and an `auto` width would let that minimum make it wider than at rest. If the cap binds, the row grows slightly instead.
 - **Natural width.** An item records its width from `onLayout` only while every slot of `grow` is 0, because during a press the widths are the animated ones. The scope's `onLayout` is skipped then too. It is zero until the first layout, which keeps the width `auto`.
 - **A fixed width.** A `Button` whose `style` sets a `width` keeps it: it neither widens nor gives up width, and it contributes no growth.
 
 ### Reset
 
-Each slot resets `Edges` and `Selection` before providing its own, except that an `Edges` already set above the button wins, so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. Each button resets `Edges` for its own children, resets `Selection` to its own state and publishes its own [`Content`](../building-blocks/ambients.md#content). `Defaults` is not reset: subtree-wide is the point.
+Each slot publishes a host frame that replaces the one above it, except that an `edges` already set above the button wins (an empty one does not count), so a group nested inside a button, or a standard group with no selection inside a selecting one, does not inherit the parent's. Each button publishes its own frame for its children: its own `selection` and its [`content`](../building-blocks/ambients.md#content), with no `edges`. `Defaults` is not reset: subtree-wide is the point.
 
 ---
 
@@ -183,7 +183,7 @@ Each slot resets `Edges` and `Selection` before providing its own, except that a
 - **A `SplitButton` in a group.** It opens its own scope, so it does not take part in the group's positions or width geometry.
 - **Changing `variant` remounts the items.** A standard item and a connected item are different views, so switching the variant at runtime remounts the buttons and drops their uncontrolled state. Pick a variant per group.
 - **Fixed neighbours.** The cap on a neighbour's loss is the smaller of a `Button`'s and an `IconButton`'s padding, because the group cannot tell which a child is. A button with more padding gives up less than it could.
-- **`holdWidth` reaches every `Button` below a slot.** `Defaults` is not reset, so a `Button` nested inside a group button also holds the width.
+- **`holdWidth` reaches only the button of the slot.** It travels in the slot's host frame, which the button replaces for its children, so a `Button` nested inside a group button stands alone and does not hold the width.
 - **Geometry is per item.** Each item derives its own width from the shared `grow` list. `motion.md` prefers one derived geometry for the group, but each item's natural width is its own measurement, so the group cannot compute every width once.
 - **Minimum width.** The spec asks for a 48dp minimum width at `xsmall` and `small`. The items do not enforce it.
 

@@ -15,12 +15,12 @@ import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } fr
 import type { IconProps } from '@/components/ui/icon';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { ContentAmbient } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
-import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
-import { SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
-import { SelectionAmbient, useToggleState } from '@/utilities/selection';
+import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
+import { HostFrame, useHostFrame } from '@/utilities/host-frame';
+import { NO_EDGES, SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
+import { useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Shape resolution helpers
@@ -249,7 +249,7 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * M3 Icon Button — a button that displays a single icon.
  *
  * Composable: place a bare `Icon` inside as the child. It takes its size and color from the `Content`
- * ambient the button publishes.
+ * ambient the button publishes in its host frame.
  *
  * ## Layer stack
  *
@@ -257,7 +257,7 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * Pressable                    ← RNGH gesture tracking, interaction progress context
  *   └─ Surface          ← animated borderRadius (shape morphing + focus ring)
  *       ├─ StateLayer          ← press/hover/focus tint overlay + disabled container overlay
- *       └─ ContentAmbient      ← icon size, icon color, dimmed
+ *       └─ HostFrame           ← icon size, icon color, dimmed, selection
  *           └─ Icon            ← Material Symbol icon
  * ```
  *
@@ -289,8 +289,8 @@ type IconButtonProps = Omit<PressableProps, 'disabled'> & {
  * seam, the corners on that side take the inner corner per state, and the other sides take the outer
  * corner. A button standing alone is unchanged. Its own `Edges` never reaches its children.
  *
- * Its children get the button's own two ambients. `Content` carries their appearance. `Selection` is reset
- * to the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
+ * Its children get one host frame of the button's own, which replaces the one above. `content` carries their
+ * appearance. `selection` is the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
  * `<Icon selectedName="…">` swaps its glyph and how a custom child reads the state, through `useSelection()`.
  * A toggle nested inside a toggle button would take that state and could not change it. Pressables are not
  * nested, so this is not guarded. M3 asks a toggle to show an outlined icon when unselected and a filled one
@@ -374,7 +374,8 @@ function IconButtonBody({
   const variant = firstDefined(variantProp, defaults?.variant, 'filled');
   const shape = firstDefined(shapeProp, defaults?.shape, 'rounded');
   const disabled = firstDefined(disabledProp, defaults?.disabled, false);
-  const edges = useEdges();
+  // The corners a group slot gave this button.
+  const { edges = NO_EDGES } = useHostFrame();
 
   // -- Toggle state ----------------------------------------------------------
   // A `Selection` ambient can ask for a toggle too, so this runs before the DEV-only warnings.
@@ -437,10 +438,16 @@ function IconButtonBody({
 
   // -- Content ---------------------------------------------------------------
   // What a bare `Icon` inside the button looks like. A disabled icon is dimmed `onSurface`.
-  const content = {
-    icon: { color: disabled ? ('onSurface' as const) : stateLayerColor, size: ICON_SIZE[size] },
-    dimmed: disabled,
-  };
+  // The one frame the button publishes. Memoized: a new frame re-renders everything that reads it.
+  const iconColor = disabled ? ('onSurface' as const) : stateLayerColor;
+  const frame = React.useMemo<HostFrame>(
+    () => ({
+      content: { icon: { color: iconColor, size: ICON_SIZE[size] }, dimmed: disabled },
+      // The content reads this button's own selection, never the one a group gave the button.
+      selection: { selected: toggle ? selected : undefined },
+    }),
+    [iconColor, size, disabled, toggle, selected],
+  );
 
   // -- Accessibility ---------------------------------------------------------
   // Always use 'button' — 'togglebutton' has no native equivalent on iOS/Android
@@ -489,17 +496,11 @@ function IconButtonBody({
     >
       <Surface shape={restShape} interactions={{ shapes }} style={[styles.content, containerStyle]}>
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={DISABLED_STATE_LAYER_OPACITY} />
-        {/* A button's seam is not its content's: reset so a nested button stands alone. */}
-        <EdgesAmbient reset value={{}}>
-          {/* The content reads this button's own selection, never the one a group gave the button. */}
-          <SelectionAmbient reset value={{ selected: toggle ? selected : undefined }}>
-            <SeamScopeReset>
-              <ContentAmbient reset value={content}>
-                {children}
-              </ContentAmbient>
-            </SeamScopeReset>
-          </SelectionAmbient>
-        </EdgesAmbient>
+        {/* The frame replaces the slot's, so the seam never reaches the content and a nested button stands alone. */}
+        {/* The scope is reset too, so a button nested in this one never registers as a sibling of it. */}
+        <SeamScopeReset>
+          <HostFrame value={frame}>{children}</HostFrame>
+        </SeamScopeReset>
       </Surface>
     </Pressable>
   );

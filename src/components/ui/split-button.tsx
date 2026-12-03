@@ -17,8 +17,9 @@ import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { Defaults } from '@/utilities/defaults';
-import { type Edges, EdgesAmbient } from '@/utilities/edges';
-import { NO_EDGES, SeamScope, type SeamShared } from '@/utilities/seam-scope';
+import type { Edges } from '@/utilities/edges';
+import { HostFrame } from '@/utilities/host-frame';
+import { SeamScope, type SeamShared } from '@/utilities/seam-scope';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -129,6 +130,9 @@ function getSplitInnerPressedToken(size: SplitButtonSize): ShapeToken {
   return 'medium';
 }
 
+/** Clears an `edges` from above and keeps the rest of the frame. Module-level so its identity is stable. */
+const CLEAR_EDGES: HostFrame = { edges: undefined };
+
 /**
  * The `Edges` of one half. The leading half touches the trailing one on its end side, the trailing half
  * on its start side, and logical sides keep RTL working. Split halves morph on hover and focus as well
@@ -217,7 +221,7 @@ const TRAILING_ICON_OFFSET: Record<SplitButtonSize, number> = {
  *
  * - `Defaults` gives both `size`, `variant` and `disabled`.
  * - A scope the buttons register in gives each its corners (`Edges`), and its split paddings and hit
- *   slop (`Defaults`), by position.
+ *   slop (`slot`), by position, in the host frame of its slot.
  * - Context gives the chevron and the trailing half the `open` state.
  *
  * ## Composition
@@ -300,9 +304,9 @@ function SplitButton({
     return {
       layout: { kind: 'plain' },
       edges: { first: splitEdges('leading', size, false), last: splitEdges('trailing', size, open) },
-      defaults: {
-        first: { button: { containerStyle: LEADING_CONTAINER[size], hitSlop } },
-        last: { button: { containerStyle: TRAILING_CONTAINER[size], hitSlop } },
+      slot: {
+        first: { containerStyle: LEADING_CONTAINER[size], hitSlop },
+        last: { containerStyle: TRAILING_CONTAINER[size], hitSlop },
       },
       selection: null,
     };
@@ -318,12 +322,12 @@ function SplitButton({
     // interactive element. Each half has its own role="button".
     <View ref={ref} style={[styles.root, style]} accessibilityRole="none" {...viewProps}>
       <SplitButtonProvider value={ctx}>
-        {/* An `Edges` from above would win over the scope's, so it is cleared. */}
-        <EdgesAmbient reset value={NO_EDGES}>
+        {/* An `edges` from above would win over the scope's, so it is cleared; the rest of the frame stays. */}
+        <HostFrame extend value={CLEAR_EDGES}>
           <SeamScope shared={shared}>
             <Defaults value={defaults}>{children}</Defaults>
           </SeamScope>
-        </EdgesAmbient>
+        </HostFrame>
       </SplitButtonProvider>
     </View>
   );

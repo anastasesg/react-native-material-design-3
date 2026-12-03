@@ -79,7 +79,7 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 ## Used by
 
-`seam-scope.tsx` creates the one scope that buttons register in, `SeamScope`, with `shared` of `{ layout, edges, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `defaults` map (`Defaults` for the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `defaults` adds a wrapper to every slot, so it is either always or never set for the life of a scope. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, provides `Edges` and `Selection` for the button, and in a standard group animates the item's width. The containers never read their children, and the buttons never import a container.
+`seam-scope.tsx` creates the one scope that buttons register in, `SeamScope`, with `shared` of `{ layout, edges, slot, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `slot` map (the `containerStyle` and `hitSlop` of the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, publishes one host frame with `edges`, `selection` and `slot` for the button, and in a standard group adds `holdWidth` and animates the item's width. The containers never read their children, and the buttons never import a container.
 
 [`ButtonGroup`](../components/button-group.md) and [`SplitButton`](../components/split-button.md) provide it. The group passes the corners per position. The split button gives its first position the leading half's corners and paddings and its last position the trailing half's, and its trailing corner follows `open`. The standard group's slot reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
 
@@ -89,4 +89,4 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`List`](../components/lists.md) creates a vertical scope of its own with nothing shared. Each `ListItem` registers in it, reads its `position`, and in a segmented list turns it into the `Edges` for its corners. A `ListItem` outside a `List` finds no scope through `useInScope()` and stands alone.
 
-<!-- docs-sync: 4460c97f15a7 -->
+<!-- docs-sync: 099c1b3d6e37 -->

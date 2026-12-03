@@ -17,12 +17,12 @@ import type { TextProps, TextSize, TextVariant } from '@/components/ui/text';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { ContentAmbient } from '@/utilities/content';
 import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
-import { applySeam, EdgesAmbient, seamInteractions, type SeamState, useEdges } from '@/utilities/edges';
-import { SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
-import { SelectionAmbient, useToggleState } from '@/utilities/selection';
+import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
+import { HostFrame, useHostFrame } from '@/utilities/host-frame';
+import { NO_EDGES, SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
+import { useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
 // Shape resolution helpers
@@ -309,7 +309,7 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  *
  * Composable: place a bare `Icon` and `Text` inside as children rather than passing
  * content via props. They take their size, color and typography from the `Content`
- * ambient the button publishes — no prop injection or `cloneElement`.
+ * ambient the button publishes in its host frame — no prop injection or `cloneElement`.
  *
  * Place the `Icon` **before** the `Text`. The container uses `flexDirection: 'row'`, so
  * this order puts the icon on the left in LTR and on the right in RTL, as M3 asks.
@@ -320,7 +320,7 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * Pressable                    ← RNGH gesture tracking, interaction progress context
  *   └─ Surface           ← animated borderRadius + elevation shadow + focus ring
  *           ├─ StateLayer      ← press/hover/focus tint overlay + disabled container overlay
- *           └─ ContentAmbient  ← icon size, text style, content color, dimmed
+ *           └─ HostFrame       ← icon size, text style, content color, dimmed, selection
  *               ├─ Icon        ← Material Symbol icon
  *               └─ Text        ← label
  * ```
@@ -350,8 +350,8 @@ type ButtonProps = Omit<PressableProps, 'disabled' | 'style'> & {
  * inner corner per state, and the other sides take the outer corner. A button standing alone is
  * unchanged. Its own `Edges` never reaches its children.
  *
- * Its children get the button's own two ambients. `Content` carries their appearance. `Selection` is reset
- * to the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
+ * Its children get one host frame of the button's own, which replaces the one above. `content` carries their
+ * appearance. `selection` is the button's resolved state, `{ selected }` on a toggle and empty otherwise, which is how
  * `<Icon selectedName="…">` swaps its glyph and how a custom child reads the state, through `useSelection()`.
  * A toggle nested inside a toggle button would take that state and could not change it. Pressables are not
  * nested, so this is not guarded.
@@ -430,9 +430,9 @@ const ButtonBody = React.memo(function ({
   const shape = firstDefined(shapeProp, defaults?.shape, 'rounded');
   const variant = firstDefined(variantProp, defaults?.variant, 'filled');
   const disabled = firstDefined(disabledProp, defaults?.disabled, false);
-  const holdWidth = defaults?.holdWidth;
-  const defaultContainerStyle = defaults?.containerStyle;
-  const edges = useEdges();
+  // What a group slot gave this button: its corners, and the width it holds.
+  const { edges = NO_EDGES, holdWidth, slot } = useHostFrame();
+  const containerStyleDefault = slot?.containerStyle ?? defaults?.containerStyle;
 
   // M3 spec: toggle is not supported on the 'text' variant. `supported` silently disables it so downstream
   // logic (selection state, shape inversion) doesn't activate. A `Selection` ambient can ask for a toggle too.
@@ -505,7 +505,7 @@ const ButtonBody = React.memo(function ({
 
   // Ensure minimum 48dp touch target for smaller sizes.
   // hitSlop adds to each edge: xsmall (32dp + 8+8 = 48dp), small (40dp + 4+4 = 48dp).
-  const hitSlop = hitSlopProp ?? defaults?.hitSlop ?? BUTTON_HIT_SLOP[size];
+  const hitSlop = hitSlopProp ?? slot?.hitSlop ?? defaults?.hitSlop ?? BUTTON_HIT_SLOP[size];
 
   const handlePress = React.useCallback((e: TapEvent) => {
     if (disabled) return;
@@ -515,12 +515,25 @@ const ButtonBody = React.memo(function ({
 
   // What a bare `Icon` and `Text` inside the button look like. Disabled content is dimmed `onSurface`.
   const contentColor: keyof Scheme = disabled ? 'onSurface' : stateLayerColor;
-  const content = {
-    icon: { color: contentColor, size: BUTTON_ICON_SIZE[size] },
-    // M3 spec: the label stays on one line.
-    text: { color: contentColor, variant: BUTTON_TEXT_VARIANT[size], size: BUTTON_TEXT_SIZE[size], numberOfLines: 1 },
-    dimmed: disabled,
-  };
+  // The one frame the button publishes. Memoized: a new frame re-renders everything that reads it.
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: {
+        icon: { color: contentColor, size: BUTTON_ICON_SIZE[size] },
+        // M3 spec: the label stays on one line.
+        text: {
+          color: contentColor,
+          variant: BUTTON_TEXT_VARIANT[size],
+          size: BUTTON_TEXT_SIZE[size],
+          numberOfLines: 1,
+        },
+        dimmed: disabled,
+      },
+      // The content reads this button's own selection, never the one a group gave the button.
+      selection: { selected: effectiveToggle ? selected : undefined },
+    }),
+    [contentColor, size, disabled, effectiveToggle, selected],
+  );
 
   // Always use 'button' — 'togglebutton' has no native equivalent on iOS/Android
   // and silently falls back to 'button'. Toggle state is communicated via accessibilityState.
@@ -582,27 +595,22 @@ const ButtonBody = React.memo(function ({
         elevation={elevationLevel}
         interactions={{ shapes, elevations: elevationInteractions }}
         // A `Defaults` container style comes before the prop, so a consumer's padding adds to it.
-        style={[styles.container, defaultContainerStyle, containerStyle]}
+        style={[styles.container, containerStyleDefault, containerStyle]}
       >
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
-        {/* A button's seam is not its content's: reset so a nested Button or IconButton stands alone. */}
-        <EdgesAmbient reset value={{}}>
-          {/* The content reads this button's own selection, never the one a group gave the button. */}
-          <SelectionAmbient reset value={{ selected: effectiveToggle ? selected : undefined }}>
-            {/* Reset the scope too, so a button nested in this one never registers as a sibling of it. */}
-            <SeamScopeReset>
-              <ContentAmbient reset value={content}>
-                {holdWidth === undefined ? (
-                  children
-                ) : (
-                  <ButtonContent size={size} holdWidth={holdWidth}>
-                    {children}
-                  </ButtonContent>
-                )}
-              </ContentAmbient>
-            </SeamScopeReset>
-          </SelectionAmbient>
-        </EdgesAmbient>
+        {/* The frame replaces the slot's, so the seam never reaches the content and a nested button stands alone. */}
+        {/* The scope is reset too, so a button nested in this one never registers as a sibling of it. */}
+        <SeamScopeReset>
+          <HostFrame value={frame}>
+            {holdWidth === undefined ? (
+              children
+            ) : (
+              <ButtonContent size={size} holdWidth={holdWidth}>
+                {children}
+              </ButtonContent>
+            )}
+          </HostFrame>
+        </SeamScopeReset>
       </Surface>
     </Pressable>
   );
