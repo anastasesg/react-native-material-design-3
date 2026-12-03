@@ -6,6 +6,10 @@
  * on their own, and can memoize its rows and run each press series on a timer (A5). The totals live in a
  * ref, never in state, so recording a commit does not cause another one. "Log baseline" prints one block to paste into the log.
  *
+ * Two more list sections explain the commit right after the list mounts (B10): `list-plain` renders the same
+ * rows outside a `List`, so no scope and no registration gate, and `list-bare` renders segmented rows with a
+ * label only. "Log baseline" also prints the first commits of each section, with their start and commit times.
+ *
  * Profiler timings exist only in development builds: compare runs on the same build and device.
  */
 import { useRouter } from 'expo-router';
@@ -32,29 +36,48 @@ import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/u
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-const SECTIONS = ['buttons', 'list', 'groups', 'split', 'menu'] as const;
+const SECTIONS = ['buttons', 'list', 'list-plain', 'list-bare', 'groups', 'split', 'menu'] as const;
 type SectionId = (typeof SECTIONS)[number];
 
 // `list-controls` and `list-items` nest inside `list`: they split the list's cost into the control buttons
 // and the `List` with its items (A5). Their numbers are part of the `list` row, not additional to it.
-const STAT_IDS = ['buttons', 'list', 'list-controls', 'list-items', 'groups', 'split', 'menu'] as const;
+const STAT_IDS = [
+  'buttons',
+  'list',
+  'list-controls',
+  'list-items',
+  'list-plain',
+  'list-bare',
+  'groups',
+  'split',
+  'menu',
+] as const;
 type StatId = (typeof STAT_IDS)[number];
 
+/** One commit as the Profiler reports it, with the times as `performance.now()` values. */
+type CommitRecord = { phase: string; duration: number; base: number; start: number; commit: number };
+
+/** How many commits per section `first` keeps: the mount and the settle after it (B10). */
+const FIRST_COMMITS = 3;
+
 type PhaseStats = { commits: number; total: number; max: number };
-type SectionStats = { mount: PhaseStats; update: PhaseStats };
+type SectionStats = { mount: PhaseStats; update: PhaseStats; first: CommitRecord[] };
 type Stats = Record<StatId, SectionStats>;
 
 const emptyPhase = (): PhaseStats => ({ commits: 0, total: 0, max: 0 });
+const emptySection = (): SectionStats => ({ mount: emptyPhase(), update: emptyPhase(), first: [] });
 
 function emptyStats(): Stats {
   return {
-    buttons: { mount: emptyPhase(), update: emptyPhase() },
-    list: { mount: emptyPhase(), update: emptyPhase() },
-    'list-controls': { mount: emptyPhase(), update: emptyPhase() },
-    'list-items': { mount: emptyPhase(), update: emptyPhase() },
-    groups: { mount: emptyPhase(), update: emptyPhase() },
-    split: { mount: emptyPhase(), update: emptyPhase() },
-    menu: { mount: emptyPhase(), update: emptyPhase() },
+    buttons: emptySection(),
+    list: emptySection(),
+    'list-controls': emptySection(),
+    'list-items': emptySection(),
+    'list-plain': emptySection(),
+    'list-bare': emptySection(),
+    groups: emptySection(),
+    split: emptySection(),
+    menu: emptySection(),
   };
 }
 
@@ -108,6 +131,35 @@ function formatStats(stats: Stats, remounts: number): string {
           ms(p.max).padStart(7),
         ].join(' '),
       );
+    }
+  }
+
+  // The first commits of each section, in ms from the earliest start among them. `dur` is `actualDuration`
+  // (render only, no layout effects) and `base` the cost of rendering the whole subtree without memoization.
+  // The gap between one commit's `commit` and the next one's `start` holds the layout effects, for every
+  // section that committed in the same pass, so it bounds a section's own effects from above.
+  const records = STAT_IDS.flatMap((id) => stats[id].first);
+  if (records.length > 0) {
+    const origin = Math.min(...records.map((r) => r.start));
+    lines.push(
+      '',
+      'first commits (ms from the earliest start)',
+      'section       #  phase         start  commit     dur    base',
+    );
+    for (const id of STAT_IDS) {
+      stats[id].first.forEach((r, i) => {
+        lines.push(
+          [
+            id.padEnd(13),
+            String(i + 1).padStart(1),
+            r.phase.padEnd(13),
+            ms(r.start - origin).padStart(7),
+            ms(r.commit - origin).padStart(7),
+            ms(r.duration).padStart(7),
+            ms(r.base).padStart(7),
+          ].join(' '),
+        );
+      });
     }
   }
   return lines.join('\n');
@@ -237,6 +289,35 @@ function ListSection() {
   );
 }
 
+/**
+ * The same rows as `ListSection`, outside a `List`: a `ListItem` with no scope mounts its body in the first
+ * commit, with nothing to register with (B10). Its corners are the standard list's, not the segmented list's.
+ */
+function PlainListSection() {
+  return (
+    <View style={styles.stretch}>
+      {Array.from({ length: LIST_COUNT }, (_, i) => (
+        <RowContent key={i} id={i} memoize={false} />
+      ))}
+    </View>
+  );
+}
+
+/** A segmented list of rows with a label and no leading icon, to tell the rows' contents from the item itself (B10). */
+function BareListSection() {
+  return (
+    <List variant="segmented" style={styles.stretch}>
+      {Array.from({ length: LIST_COUNT }, (_, i) => (
+        <ListItem key={i} onPress={noop}>
+          <ListItemContent>
+            <ListItemLabel>{`Item ${i}`}</ListItemLabel>
+          </ListItemContent>
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+
 function GroupsSection() {
   const [single, setSingle] = useState<string | null>(GROUP_LABELS[0]);
   const [multi, setMulti] = useState<string[]>([]);
@@ -296,6 +377,8 @@ function MenuSection() {
 const SECTION_VIEWS: Record<SectionId, { title: string; Component: () => React.JSX.Element }> = {
   buttons: { title: `${BUTTON_COUNT} buttons, half with icons`, Component: ButtonsSection },
   list: { title: `Segmented list, ${LIST_COUNT} items`, Component: ListSection },
+  'list-plain': { title: `${LIST_COUNT} list items outside a list`, Component: PlainListSection },
+  'list-bare': { title: `Segmented list, ${LIST_COUNT} items, label only`, Component: BareListSection },
   groups: { title: 'Connected and standard button groups', Component: GroupsSection },
   split: { title: 'Split button', Component: SplitSection },
   menu: { title: 'Menu', Component: MenuSection },
@@ -348,12 +431,23 @@ export default function PerfScreen() {
   const stats = useRef<Stats>(emptyStats());
   const [remounts, setRemounts] = useState(0);
 
-  const onRender = useCallback<ProfilerOnRenderCallback>((id, phase, actualDuration) => {
+  const onRender = useCallback<ProfilerOnRenderCallback>((
+    id,
+    phase,
+    actualDuration,
+    baseDuration,
+    startTime,
+    commitTime,
+  ) => {
     if (!isStatId(id)) return;
-    const p = stats.current[id][phase === 'mount' ? 'mount' : 'update'];
+    const section = stats.current[id];
+    const p = section[phase === 'mount' ? 'mount' : 'update'];
     p.commits += 1;
     p.total += actualDuration;
     p.max = Math.max(p.max, actualDuration);
+    if (section.first.length < FIRST_COMMITS) {
+      section.first.push({ phase, duration: actualDuration, base: baseDuration, start: startTime, commit: commitTime });
+    }
   }, []);
 
   return (
