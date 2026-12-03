@@ -56,9 +56,9 @@ The merged value keeps its identity while its entries stay equal, compared two l
 
 ## The host frame
 
-`Edges`, `Selection`, `Content` and `LayoutMotion` are not contexts of their own. Their providers are thin wrappers over one context, the host frame (`HostFrame` in `src/utilities/host-frame.ts`), which holds one optional field per ambient: `content`, `selection`, `edges` and `layoutMotion`, and two that no ambient has, which a group slot gives the one button inside it: `holdWidth` and `slot`. `useContent`, `useSelection`, `useEdges` and `useLayoutMotion` read their field of the frame, and an empty object when it is not set.
+`Edges`, `Selection`, `Content` and `LayoutMotion` are not contexts of their own. Their providers are thin wrappers over one context, the host frame (`HostFrame` in `src/utilities/host-frame.ts`), which holds one optional field per ambient: `content`, `selection`, `edges` and `layoutMotion`, and three that no ambient has. A group slot gives the one button inside it `holdWidth` and `slot`, and a group's [scope](./scope.md) gives the buttons below it `seam`, the group they register with. `useContent`, `useSelection`, `useEdges` and `useLayoutMotion` read their field of the frame, and an empty object when it is not set.
 
-`HostFrame` is the provider. It replaces the parent's frame by default, and with `extend` it keeps the parent's fields and overrides the ones in `value`. `extend` is for a consumer too: `<HostFrame extend value={{ edges }}>` around a button in a group sets the corners of that one item, and wins over the group's. It keeps its identity while its fields stay the same. `useHostFrame()` returns the frame and `EMPTY_FRAME` is the frame outside any host.
+`HostFrame` is the provider. It replaces the parent's frame by default, and with `extend` it keeps the parent's fields and overrides the ones in `value`. `extend` is for a consumer too: `<HostFrame extend value={{ edges }}>` around a button in a group sets the corners of that one item, and wins over the group's, and the button still registers, because `extend` keeps the `seam`. A plain `<HostFrame value>` in a group clears the `seam`, so the button inside stands alone. It keeps its identity while its fields stay the same. `useHostFrame()` returns the frame and `EMPTY_FRAME` is the frame outside any host.
 
 Each of the four providers builds its field with `createFrameAmbient` and keeps the behavior described below: it merges `value` over the parent's field (over nothing with `reset`), keeps the result stable with `useStableValue`, and publishes it with `extend`, so the other three fields pass through untouched. A `reset` therefore resets its own field only, exactly as when each ambient was a separate context.
 
@@ -307,4 +307,4 @@ For their content, both publish one host frame with `content` and `selection` se
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: f0aafb1d334f -->
+<!-- docs-sync: 4a568733beb4 -->

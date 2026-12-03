@@ -11,9 +11,9 @@ import Animated, {
 import { StyleSheet } from 'react-native-unistyles';
 
 import { HoistInteraction, useInteractionProgress } from '@/components/custom/pressable';
-import { createScope, type ScopePosition } from '@/utilities/create-scope';
+import { type ScopePosition, type ScopeValue, useScopeItemIn, useScopeValue } from '@/utilities/create-scope';
 import { type Edges, useEdges } from '@/utilities/edges';
-import { HostFrame, type SlotBox } from '@/utilities/host-frame';
+import { HostFrame, type SlotBox, useHostFrame } from '@/utilities/host-frame';
 import { type SelectionGroup, useSelectionItem } from '@/utilities/selection';
 
 // =============================================================================
@@ -50,12 +50,59 @@ type SeamShared = {
 // Scope
 // =============================================================================
 
+/** What the seam scope puts in the host frame: its store of registered buttons, and {@link SeamShared}. */
+type SeamValue = ScopeValue<SeamShared>;
+
+type SeamScopeProps = {
+  shared: SeamShared;
+  children?: React.ReactNode;
+};
+
 /**
- * The one scope buttons register in. `Button` and `IconButton` read {@link useInSeamScope} and wrap
- * themselves in a {@link SeamSlot} when it is `true`, so a container takes bare buttons as children and
- * never scans them.
+ * The one scope buttons register in. It lives in the host frame, as `seam`, and keeps the rest of the frame
+ * as it is. `Button` and `IconButton` read {@link useInSeamScope} and wrap themselves in a {@link SeamSlot}
+ * when it is `true`, so a container takes bare buttons as children and never scans them. A host's own frame
+ * has no `seam`, so a button inside a button stands alone.
  */
-const [SeamScope, useSeamItem, useInSeamScope, SeamScopeReset] = createScope<SeamShared>('Seam');
+function SeamScope({ shared, children }: SeamScopeProps) {
+  const seam = useScopeValue(shared, 'horizontal');
+  return (
+    <HostFrame extend value={{ seam }}>
+      {children}
+    </HostFrame>
+  );
+}
+SeamScope.displayName = 'SeamScope';
+
+/** Whether a seam scope is above. */
+function useInSeamScope(): boolean {
+  return useHostFrame().seam !== undefined;
+}
+
+/** Where the button of this slot sits in its group. Throws outside a {@link SeamScope}. */
+function useSeamItem() {
+  const { seam } = useHostFrame();
+  if (seam === undefined) {
+    throw new Error('Seam item used outside of its <SeamScope>.');
+  }
+  return useScopeItemIn(seam);
+}
+
+/** Frame fields that take the seam away and leave the rest. Module-level so its identity is stable. */
+const NO_SEAM: HostFrame = { seam: undefined };
+
+/**
+ * Clears the seam scope for its children, keeping the rest of the frame, so a button in a container that
+ * is not a host of its own never registers with a group outside it.
+ */
+function SeamScopeReset({ children }: { children?: React.ReactNode }) {
+  return (
+    <HostFrame extend value={NO_SEAM}>
+      {children}
+    </HostFrame>
+  );
+}
+SeamScopeReset.displayName = 'SeamScopeReset';
 
 /** Edges that leave a component's own corners alone. Module-level so its identity is stable. */
 const NO_EDGES: Edges = {};
@@ -290,5 +337,5 @@ const slotStyles = StyleSheet.create({
 SeamSlot.displayName = 'SeamSlot';
 StandardSlot.displayName = 'StandardSlot';
 
-export type { SeamLayout, SeamShared, SeamSlotProps };
+export type { SeamLayout, SeamScopeProps, SeamShared, SeamSlotProps, SeamValue };
 export { NO_EDGES, PRESSED_WIDTH_MULTIPLIER, SeamScope, SeamScopeReset, SeamSlot, useInSeamScope };

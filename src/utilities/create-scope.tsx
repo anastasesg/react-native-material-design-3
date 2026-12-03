@@ -6,7 +6,6 @@ import {
   useId,
   useLayoutEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { I18nManager, type LayoutChangeEvent } from 'react-native';
@@ -51,10 +50,25 @@ type ScopeItem<S> = {
   shared: S;
 };
 
-type ScopeContextValue<S> = {
-  order: readonly string[];
-  register: (id: string) => () => void;
+/**
+ * What a scope's items register with. It has a stable identity for as long as the scope's `axis` holds, and
+ * keeps the order of the items outside React: an item is told its position only when that changed, and the
+ * `index` and `count` shared values are written here, so a registration re-renders no sibling.
+ */
+type ScopeStore = {
+  /** How many items the scope has, for worklets. */
+  count: SharedValue<number>;
+  /**
+   * Adds an item and returns the function that removes it. `onPosition` is called with the item's position
+   * when it is first known and each time it changes, never otherwise.
+   */
+  register: (id: string, index: SharedValue<number>, onPosition: (position: ScopePosition) => void) => () => void;
   reportLayout: (id: string, layout: { x: number; y: number }) => void;
+};
+
+/** What a scope hands its items: the store, and the group state. It changes only when the state does. */
+type ScopeValue<S> = {
+  store: ScopeStore;
   shared: S;
 };
 
@@ -85,13 +99,119 @@ function sortByStart(
 }
 
 /**
+ * Makes the store a scope's items register with. The order lives here, in plain variables; React sees it
+ * only through the position each item is told.
+ */
+function createScopeStore(axis: ScopeAxis, count: SharedValue<number>): ScopeStore {
+  let order: readonly string[] = [];
+  let lastCount: number | null = null;
+  const starts = new Map<string, number>();
+  const items = new Map<
+    string,
+    {
+      index: SharedValue<number>;
+      onPosition: (position: ScopePosition) => void;
+      /** What the item was last told and last given, so nothing is written or called twice. */
+      position: ScopePosition | null;
+      slot: number | null;
+    }
+  >();
+
+  /** Writes the shared values and tells the items whose position is not the one they were told. */
+  function apply() {
+    const total = order.length;
+    if (lastCount !== total) {
+      lastCount = total;
+      count.value = total;
+    }
+    order.forEach((id, slot) => {
+      const item = items.get(id);
+      if (item === undefined) return;
+      if (item.slot !== slot) {
+        item.slot = slot;
+        item.index.value = slot;
+      }
+      const position = getPosition(slot, total);
+      if (item.position !== position) {
+        item.position = position;
+        item.onPosition(position);
+      }
+    });
+  }
+
+  return {
+    count,
+    register(id, index, onPosition) {
+      items.set(id, { index, onPosition, position: null, slot: null });
+      if (!order.includes(id)) order = [...order, id];
+      apply();
+      return () => {
+        items.delete(id);
+        starts.delete(id);
+        order = order.filter((other) => other !== id);
+        apply();
+      };
+    },
+    reportLayout(id, layout) {
+      starts.set(id, axis === 'horizontal' ? layout.x : layout.y);
+      // In RTL a row runs right to left, and `x` is measured from the left, so logical order is descending.
+      const descending = axis === 'horizontal' && I18nManager.getConstants().isRTL;
+      const sorted = sortByStart(order, starts, descending);
+      if (sorted === order) return;
+      order = sorted;
+      apply();
+    },
+  };
+}
+
+/**
+ * The value a scope provides: its store and the group state, memoized so it changes only when `shared` does
+ * (compared entry by entry) or the `axis` does. A scope calls this and hands the result to its items through
+ * a context, or, for the seam scope, through the host frame.
+ */
+function useScopeValue<S extends object>(shared: S, axis: ScopeAxis): ScopeValue<S> {
+  const count = useSharedValue(0);
+  const store = useMemo(() => createScopeStore(axis, count), [axis, count]);
+  const stableShared = useStableValue(shared);
+  return useMemo(() => ({ store, shared: stableShared }), [store, stableShared]);
+}
+
+/** The item hook behind `createScope`, for a scope whose value does not travel in a context of its own. */
+function useScopeItemIn<S>({ store, shared }: ScopeValue<S>): ScopeItem<S> {
+  const id = useId();
+  const index = useSharedValue(-1);
+  // `null` until the layout effect below has registered this item; the re-render it causes runs before the first paint.
+  const [position, setPosition] = useState<ScopePosition | null>(null);
+  useLayoutEffect(() => store.register(id, index, setPosition), [store, id, index]);
+
+  const onLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      const { x, y } = event.nativeEvent.layout;
+      store.reportLayout(id, { x, y });
+    },
+    [store, id],
+  );
+
+  // An unregistered item is not in the order, so it says nothing about where it sits: report `only`.
+  return {
+    position: position ?? 'only',
+    registered: position !== null,
+    index,
+    count: store.count,
+    onLayout,
+    shared,
+  };
+}
+
+/**
  * Creates a scope: siblings that register themselves, so a container can tell each one where it sits
  * without scanning `children`.
  *
  * Items register by id in a layout effect, which puts the initial order in tree order before the first
  * paint. `onLayout` then refines it, so an insert, a remove or a reorder later on is picked up. Each item
  * reads its `position` as data and its `index` and `count` as shared values, so a reorder cannot freeze a
- * number a worklet captured.
+ * number a worklet captured. An item re-renders when its own `position` changes, or the scope's `shared`
+ * does, and for no other sibling's registration.
  *
  * `useScopeItem` throws outside the scope's provider, like `createComponentContext`.
  *
@@ -107,37 +227,11 @@ function sortByStart(
  * ```
  */
 function createScope<S extends object>(name: string) {
-  const Context = createContext<ScopeContextValue<S> | null>(null);
+  const Context = createContext<ScopeValue<S> | null>(null);
   Context.displayName = name;
 
   function Scope({ shared, axis = 'horizontal', children }: ScopeProps<S>) {
-    const [order, setOrder] = useState<readonly string[]>([]);
-    const starts = useRef(new Map<string, number>());
-    const stableShared = useStableValue(shared);
-
-    const register = useCallback((id: string) => {
-      setOrder((prev) => (prev.includes(id) ? prev : [...prev, id]));
-      return () => {
-        starts.current.delete(id);
-        setOrder((prev) => prev.filter((other) => other !== id));
-      };
-    }, []);
-
-    const reportLayout = useCallback(
-      (id: string, layout: { x: number; y: number }) => {
-        starts.current.set(id, axis === 'horizontal' ? layout.x : layout.y);
-        // In RTL a row runs right to left, and `x` is measured from the left, so logical order is descending.
-        const descending = axis === 'horizontal' && I18nManager.getConstants().isRTL;
-        setOrder((prev) => sortByStart(prev, starts.current, descending));
-      },
-      [axis],
-    );
-
-    const value = useMemo<ScopeContextValue<S>>(
-      () => ({ order, register, reportLayout, shared: stableShared }),
-      [order, register, reportLayout, stableShared],
-    );
-
+    const value = useScopeValue(shared, axis);
     return <Context.Provider value={value}>{children}</Context.Provider>;
   }
   Scope.displayName = `${name}Scope`;
@@ -147,39 +241,7 @@ function createScope<S extends object>(name: string) {
     if (scope === null) {
       throw new Error(`${name} item used outside of its <${name}Scope>.`);
     }
-    const { order, register, reportLayout, shared } = scope;
-    const id = useId();
-
-    useLayoutEffect(() => register(id), [register, id]);
-
-    // -1 until the layout effect has registered this item; the re-render it causes runs before the first paint.
-    const slot = order.indexOf(id);
-    const count = order.length;
-    const index = useSharedValue(slot);
-    const countValue = useSharedValue(count);
-    useLayoutEffect(() => {
-      index.value = slot;
-      countValue.value = count;
-    }, [index, countValue, slot, count]);
-
-    const onLayout = useCallback(
-      (event: LayoutChangeEvent) => {
-        const { x, y } = event.nativeEvent.layout;
-        reportLayout(id, { x, y });
-      },
-      [reportLayout, id],
-    );
-
-    // An unregistered item is not in `order`, so its slot says nothing about where it sits: report `only`.
-    const registered = slot >= 0;
-    return {
-      position: registered ? getPosition(slot, count) : 'only',
-      registered,
-      index,
-      count: countValue,
-      onLayout,
-      shared,
-    };
+    return useScopeItemIn(scope);
   }
 
   /**
@@ -202,5 +264,5 @@ function createScope<S extends object>(name: string) {
   return [Scope, useScopeItem, useInScope, ScopeReset] as const;
 }
 
-export type { ScopeAxis, ScopeItem, ScopePosition, ScopeProps };
-export { createScope };
+export type { ScopeAxis, ScopeItem, ScopePosition, ScopeProps, ScopeStore, ScopeValue };
+export { createScope, useScopeItemIn, useScopeValue };

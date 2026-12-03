@@ -6,6 +6,7 @@ import type { Content } from '@/utilities/content';
 import { type AmbientProps, shallowMerge, useStableValue } from '@/utilities/create-ambient';
 import type { Edges } from '@/utilities/edges';
 import type { LayoutMotion } from '@/utilities/layout-motion';
+import type { SeamValue } from '@/utilities/seam-scope';
 import type { Selection } from '@/utilities/selection';
 
 /**
@@ -28,6 +29,11 @@ type HostFrame = {
   holdWidth?: SharedValue<number>;
   /** What a slot says about the box of the one button inside it: a split button sets it per half. */
   slot?: SlotBox;
+  /**
+   * The group a `Button` or `IconButton` registers with, set by the group's scope. A host's own frame
+   * replaces it, so a button inside a button stands alone; `extend` keeps it.
+   */
+  seam?: SeamValue;
 };
 
 /** The box of a button as a slot sets it. A `hitSlop` prop on the button still wins over it. */

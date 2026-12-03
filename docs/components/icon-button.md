@@ -170,9 +170,8 @@ The IconButton renders this component tree:
 Pressable                       ← gesture handling, interaction progress context
   └─ Surface                    ← animated corner radii (shape morphing) + focus ring
       ├─ StateLayer             ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
-      └─ SeamScopeReset         ← a nested button never registers as a sibling
-          └─ HostFrame          ← icon size, icon color, dimmed; the button's own selection; no seam
-              └─ Icon           ← Material Symbol icon
+      └─ HostFrame              ← icon size, icon color, dimmed; the button's own selection; no seam, so a nested button never registers as a sibling
+          └─ Icon               ← Material Symbol icon
 ```
 
 The whole tree sits inside the internal `LabelTooltip`, which shows the `tooltip` string.
@@ -258,7 +257,7 @@ When a `Selection` ambient sets `selected`, the icon button is a toggle in that 
 
 ### Group slot
 
-`IconButton` is a thin outer component around `IconButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), it wraps `IconButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`, which registers the button, so it knows its position, and publishes the `edges` and `selection` the body reads in one host frame, unless an explicit `edges` is already set above it (an empty one does not count). Outside a scope the body renders directly. `value` is read by the slot only, with the same dev warnings as `Button`. As with `Button`, the slot mounts the button one commit after the group's first render, so a consumer `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the button out of a standard group's width geometry. The button's content is wrapped in a scope reset, so a button nested inside never registers as a sibling.
+`IconButton` is a thin outer component around `IconButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), it wraps `IconButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`, which registers the button, so it knows its position, and publishes the `edges` and `selection` the body reads in one host frame, unless an explicit `edges` is already set above it (an empty one does not count). Outside a scope the body renders directly. `value` is read by the slot only, with the same dev warnings as `Button`. As with `Button`, the slot mounts the button one commit after the group's first render, so a consumer `ref` is `null` during the parent's mount effects. A `style` with a `width` keeps the button out of a standard group's width geometry. The button's frame has no `seam`, so a button nested inside never registers as a sibling.
 
 ### Reset for children
 
@@ -509,4 +508,4 @@ import { Icon } from 'react-native-material-design/ui/icon';
 </ButtonGroup>
 ```
 
-<!-- docs-sync: 14834d9b1dea -->
+<!-- docs-sync: 6fff0d4fb16f -->

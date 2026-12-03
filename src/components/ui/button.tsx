@@ -21,7 +21,7 @@ import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
 import { HostFrame, useHostFrame } from '@/utilities/host-frame';
-import { NO_EDGES, SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
+import { NO_EDGES, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
@@ -598,19 +598,16 @@ const ButtonBody = React.memo(function ({
         style={[styles.container, containerStyleDefault, containerStyle]}
       >
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={BUTTON_DISABLED_CONTAINER_OPACITY} />
-        {/* The frame replaces the slot's, so the seam never reaches the content and a nested button stands alone. */}
-        {/* The scope is reset too, so a button nested in this one never registers as a sibling of it. */}
-        <SeamScopeReset>
-          <HostFrame value={frame}>
-            {holdWidth === undefined ? (
-              children
-            ) : (
-              <ButtonContent size={size} holdWidth={holdWidth}>
-                {children}
-              </ButtonContent>
-            )}
-          </HostFrame>
-        </SeamScopeReset>
+        {/* The frame replaces the slot's, so neither the seam nor the group's scope reaches the content and a nested button stands alone. */}
+        <HostFrame value={frame}>
+          {holdWidth === undefined ? (
+            children
+          ) : (
+            <ButtonContent size={size} holdWidth={holdWidth}>
+              {children}
+            </ButtonContent>
+          )}
+        </HostFrame>
       </Surface>
     </Pressable>
   );

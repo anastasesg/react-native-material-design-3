@@ -19,7 +19,7 @@ import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
 import { HostFrame, useHostFrame } from '@/utilities/host-frame';
-import { NO_EDGES, SeamScopeReset, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
+import { NO_EDGES, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------
@@ -496,11 +496,8 @@ function IconButtonBody({
     >
       <Surface shape={restShape} interactions={{ shapes }} style={[styles.content, containerStyle]}>
         <StateLayer color={stateLayerColor} disabled={disabled} disabledOpacity={DISABLED_STATE_LAYER_OPACITY} />
-        {/* The frame replaces the slot's, so the seam never reaches the content and a nested button stands alone. */}
-        {/* The scope is reset too, so a button nested in this one never registers as a sibling of it. */}
-        <SeamScopeReset>
-          <HostFrame value={frame}>{children}</HostFrame>
-        </SeamScopeReset>
+        {/* The frame replaces the slot's, so neither the seam nor the group's scope reaches the content and a nested button stands alone. */}
+        <HostFrame value={frame}>{children}</HostFrame>
       </Surface>
     </Pressable>
   );

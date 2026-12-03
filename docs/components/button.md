@@ -178,10 +178,9 @@ The Button renders this component tree:
 Pressable                       ← gesture handling, interaction progress context
   └─ Surface                    ← animated corner radii (shape morphing), elevation shadow, focus ring
       ├─ StateLayer              ← interaction feedback overlay (press/hover/focus tint) + disabled overlay
-      └─ SeamScopeReset          ← a nested button never registers as a sibling
-          └─ HostFrame           ← icon size, text style, content color, dimmed; the button's own selection; no seam
-              ├─ Icon            ← Material Symbol icon
-              └─ Text            ← label
+      └─ HostFrame               ← icon size, text style, content color, dimmed; the button's own selection; no seam, so a nested button never registers as a sibling
+          ├─ Icon                ← Material Symbol icon
+          └─ Text                ← label
 ```
 
 `Surface` is the only container for shape, elevation and focus ring. `Button` never hand-rolls shadow or clip views, and it must sit inside the `Pressable` because `Surface` reads interaction progress from it.
@@ -291,7 +290,7 @@ When the `selection` of the host frame sets `selected`, the button is a toggle i
 
 The slot mounts the button only once it has registered, which is one commit after the group's first render. A consumer `ref` or `interactionRef` on a button in a group is therefore `null` during the parent's mount effects, and set from the next commit. A standalone button is unaffected.
 
-The button's content is wrapped in a scope reset, so a `Button` or `IconButton` nested inside one never registers as a sibling of it.
+The button's frame has no `seam`, so a `Button` or `IconButton` nested inside one never registers as a sibling of it.
 
 ### Reset for children
 
@@ -480,4 +479,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: c881fe044c2f -->
+<!-- docs-sync: cfe9c3446eb9 -->
