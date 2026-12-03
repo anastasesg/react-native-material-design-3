@@ -39,13 +39,12 @@ import { resolveSpring, useMotionConfig } from '@/hooks/use-motion-config';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { type Content, ContentAmbient } from '@/utilities/content';
-import { ContentReset } from '@/utilities/content-reset';
+import type { Content } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
-import { EdgesAmbient } from '@/utilities/edges';
-import { LayoutMotionAmbient, useLayoutMotion } from '@/utilities/layout-motion';
-import { SelectionAmbient, type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
+import { HostFrame } from '@/utilities/host-frame';
+import { useLayoutMotion } from '@/utilities/layout-motion';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 import { moveTabFocus, type TabListKeyEvent } from '@/utilities/tab-list-focus';
 
 // ---------------------------------------------------------------------------
@@ -570,8 +569,12 @@ function NavigationRailFrame({
     () => ({ selection, collapsedWidth, expandedIndicator, closeOnPress, progress }),
     [selection, collapsedWidth, expandedIndicator, closeOnPress, progress],
   );
-  // Memoized by identity: the ambient keeps its value while the transition is the same object.
-  const layoutMotion = useMemo(() => (layoutTransition ? { transition: layoutTransition } : {}), [layoutTransition]);
+  // The rail's frame: it replaces a host's, so the rail stands alone. Under reduced motion `layoutMotion` is empty,
+  // which also clears an outer rail's transition.
+  const frame = useMemo<HostFrame>(
+    () => ({ layoutMotion: layoutTransition ? { transition: layoutTransition } : {} }),
+    [layoutTransition],
+  );
 
   return (
     <NavigationRailProvider value={context}>
@@ -588,13 +591,7 @@ function NavigationRailFrame({
             <Animated.View style={[styles.clip, widthStyle]}>
               {/* The layout has its final width at once, and the view above uncovers it. */}
               <View style={styles.layout(expanded ? expandedWidth : collapsedWidth)}>
-                {/* A host's seam, selection and content styles are not the rail's: reset so the rail stands alone. */}
-                <ContentReset>
-                  {/* Published after the reset, which clears it, and with `reset` so reduced motion clears an outer one. */}
-                  <LayoutMotionAmbient reset value={layoutMotion}>
-                    {children}
-                  </LayoutMotionAmbient>
-                </ContentReset>
+                <HostFrame value={frame}>{children}</HostFrame>
               </View>
             </Animated.View>
           </Surface>
@@ -784,18 +781,22 @@ function NavigationRailItem({
   // md.comp.nav-rail.item: the active text is `secondary` under the icon, and in the indicator's color beside it.
   // An inactive item turns `onSurface` on hover, focus and press (md.comp.navigation-rail.inactive.hover.*).
   const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
-  const content: Content = {
-    icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', interactionColor, size: ICON_SIZE },
-    // `label-medium` under the icon and `label-large` beside it. Larger text wraps to two lines.
-    text: {
-      color: active ? (expanded ? 'onSecondaryContainer' : 'secondary') : 'onSurfaceVariant',
-      interactionColor,
-      variant: 'label',
-      size: expanded ? 'large' : 'medium',
-      numberOfLines: 2,
-      style: expanded ? styles.expandedLabel : styles.collapsedLabel,
-    },
-  };
+  // One frame for the item's content: its text and icon styles and its own selected state.
+  const frame = useMemo<HostFrame>(() => {
+    const content: Content = {
+      icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', interactionColor, size: ICON_SIZE },
+      // `label-medium` under the icon and `label-large` beside it. Larger text wraps to two lines.
+      text: {
+        color: active ? (expanded ? 'onSecondaryContainer' : 'secondary') : 'onSurfaceVariant',
+        interactionColor,
+        variant: 'label',
+        size: expanded ? 'large' : 'medium',
+        numberOfLines: 2,
+        style: expanded ? styles.expandedLabel : styles.collapsedLabel,
+      },
+    };
+    return { content, selection: { selected: active } };
+  }, [active, expanded, interactionColor]);
 
   if (__DEV__ && !accessibilityLabel && !props['aria-label']) {
     const isLabel = childGuard<TextProps>('Text');
@@ -825,13 +826,7 @@ function NavigationRailItem({
               <StateLayer color="onSecondaryContainer" />
             </Surface>
           </View>
-          <EdgesAmbient reset value={{}}>
-            <SelectionAmbient reset value={{ selected: active }}>
-              <ContentAmbient reset value={content}>
-                {children}
-              </ContentAmbient>
-            </SelectionAmbient>
-          </EdgesAmbient>
+          <HostFrame value={frame}>{children}</HostFrame>
         </Animated.View>
       </Pressable>
     </Animated.View>

@@ -24,10 +24,10 @@ import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { type Content, ContentAmbient } from '@/utilities/content';
+import type { Content } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SelectionAmbient, type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
+import { HostFrame } from '@/utilities/host-frame';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 import { moveTabFocus, type TabListKeyEvent } from '@/utilities/tab-list-focus';
 
 // ---------------------------------------------------------------------------
@@ -275,18 +275,22 @@ function NavigationBarItem({
   const vertical = itemLayout === 'vertical';
   // An inactive item turns `onSurface` on hover, focus and press (md.comp.navigation-bar.inactive.hover.*).
   const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
-  const content: Content = {
-    icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', interactionColor, size: ICON_SIZE },
-    // md.sys.typescale.label-medium, with the prominent weight when active. Larger text wraps to two lines.
-    text: {
-      color: active ? 'secondary' : 'onSurfaceVariant',
-      interactionColor,
-      variant: 'label',
-      size: 'medium',
-      numberOfLines: 2,
-      style: [vertical ? styles.verticalLabel : styles.horizontalLabel, active && styles.activeLabel],
-    },
-  };
+  // One frame for the item's content: its text and icon styles and its own selected state.
+  const frame = useMemo<HostFrame>(() => {
+    const content: Content = {
+      icon: { color: active ? 'onSecondaryContainer' : 'onSurfaceVariant', interactionColor, size: ICON_SIZE },
+      // md.sys.typescale.label-medium, with the prominent weight when active. Larger text wraps to two lines.
+      text: {
+        color: active ? 'secondary' : 'onSurfaceVariant',
+        interactionColor,
+        variant: 'label',
+        size: 'medium',
+        numberOfLines: 2,
+        style: [vertical ? styles.verticalLabel : styles.horizontalLabel, active && styles.activeLabel],
+      },
+    };
+    return { content, selection: { selected: active } };
+  }, [active, interactionColor, vertical]);
 
   if (__DEV__ && !accessibilityLabel && !props['aria-label']) {
     const isLabel = childGuard<TextProps>('Text');
@@ -315,15 +319,7 @@ function NavigationBarItem({
     </>
   );
 
-  const parts = (
-    <EdgesAmbient reset value={{}}>
-      <SelectionAmbient reset value={{ selected: active }}>
-        <ContentAmbient reset value={content}>
-          {children}
-        </ContentAmbient>
-      </SelectionAmbient>
-    </EdgesAmbient>
-  );
+  const parts = <HostFrame value={frame}>{children}</HostFrame>;
 
   return (
     <Pressable

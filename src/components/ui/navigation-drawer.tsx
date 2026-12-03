@@ -35,11 +35,10 @@ import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { ElevationLevel } from '@/theme/elevation';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { type Content, ContentAmbient } from '@/utilities/content';
-import { ContentReset } from '@/utilities/content-reset';
+import type { Content } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SelectionAmbient, type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
+import { EMPTY_FRAME, HostFrame } from '@/utilities/host-frame';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 import { focusFirstTab, moveTabFocus, type TabListKeyEvent } from '@/utilities/tab-list-focus';
 
 // ---------------------------------------------------------------------------
@@ -401,8 +400,8 @@ function NavigationDrawerSheet({ variant, style, children, ...props }: Navigatio
         focus={false}
         style={[styles.container, style]}
       >
-        {/* A host's seam, selection and content styles are not the drawer's: reset so the drawer stands alone. */}
-        <ContentReset>
+        {/* The drawer's frame replaces a host's, so the drawer stands alone. */}
+        <HostFrame value={EMPTY_FRAME}>
           <ScrollView
             style={styles.scrollContent}
             contentContainerStyle={styles.scrollContentContainer}
@@ -419,7 +418,7 @@ function NavigationDrawerSheet({ variant, style, children, ...props }: Navigatio
               {children}
             </View>
           </ScrollView>
-        </ContentReset>
+        </HostFrame>
       </Surface>
     </View>
   );
@@ -475,18 +474,22 @@ function NavigationDrawerItem({
   const contentColor: keyof Scheme = active ? 'onSecondaryContainer' : 'onSurfaceVariant';
   // An inactive item turns `onSurface` on hover, focus and press (md.comp.navigation-drawer.inactive.hover.*).
   const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
-  const content: Content = {
-    icon: { color: contentColor, interactionColor, size: ICON_SIZE },
-    // md.sys.typescale.label-large, on one line, with the prominent weight when active.
-    text: {
-      color: contentColor,
-      interactionColor,
-      variant: 'label',
-      size: 'large',
-      numberOfLines: 1,
-      style: [styles.label, active && styles.activeLabel],
-    },
-  };
+  // One frame for the item's content: its text and icon styles and its own selected state.
+  const frame = React.useMemo<HostFrame>(() => {
+    const content: Content = {
+      icon: { color: contentColor, interactionColor, size: ICON_SIZE },
+      // md.sys.typescale.label-large, on one line, with the prominent weight when active.
+      text: {
+        color: contentColor,
+        interactionColor,
+        variant: 'label',
+        size: 'large',
+        numberOfLines: 1,
+        style: [styles.label, active && styles.activeLabel],
+      },
+    };
+    return { content, selection: { selected: active } };
+  }, [active, contentColor, interactionColor]);
 
   if (__DEV__ && !accessibilityLabel && !props['aria-label']) {
     const isLabel = childGuard<TextProps>('Text');
@@ -510,13 +513,7 @@ function NavigationDrawerItem({
         <Animated.View pointerEvents="none" style={[styles.indicator, indicatorAnimatedStyle, indicatorStyle]} />
         <StateLayer color={stateLayerColor} pressedColor="onSecondaryContainer" />
         <View style={styles.content}>
-          <EdgesAmbient reset value={{}}>
-            <SelectionAmbient reset value={{ selected: active }}>
-              <ContentAmbient reset value={content}>
-                {children}
-              </ContentAmbient>
-            </SelectionAmbient>
-          </EdgesAmbient>
+          <HostFrame value={frame}>{children}</HostFrame>
         </View>
       </Surface>
     </Pressable>
@@ -531,9 +528,9 @@ function NavigationDrawerItem({
 function NavigationDrawerBadge({ style, ...props }: NavigationDrawerBadgeProps) {
   return (
     // The badge has its own color and layout, so it takes none of the item's text style.
-    <ContentAmbient reset value={{}}>
+    <HostFrame value={EMPTY_FRAME}>
       <Text variant="label" size="large" style={[styles.badge, style]} numberOfLines={1} {...props} />
-    </ContentAmbient>
+    </HostFrame>
   );
 }
 
@@ -558,21 +555,24 @@ function NavigationDrawerBadge({ style, ...props }: NavigationDrawerBadgeProps) 
  */
 function NavigationDrawerSection({ children, ...props }: NavigationDrawerSectionProps) {
   // md.comp.navigation-drawer.headline: `title-small` in `onSurfaceVariant`, on one line.
-  const content: Content = {
-    text: {
-      color: 'onSurfaceVariant',
-      variant: 'title',
-      size: 'small',
-      numberOfLines: 1,
-      style: styles.sectionTitle,
-    },
-  };
+  const frame = React.useMemo<HostFrame>(
+    () => ({
+      content: {
+        text: {
+          color: 'onSurfaceVariant',
+          variant: 'title',
+          size: 'small',
+          numberOfLines: 1,
+          style: styles.sectionTitle,
+        },
+      },
+    }),
+    [],
+  );
 
   return (
     <View {...props}>
-      <ContentAmbient reset value={content}>
-        {children}
-      </ContentAmbient>
+      <HostFrame value={frame}>{children}</HostFrame>
     </View>
   );
 }

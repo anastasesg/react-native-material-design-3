@@ -29,7 +29,7 @@ import { Text } from 'react-native-material-design/ui/text';
 </Tabs>;
 ```
 
-A tab publishes the [`Content`](../building-blocks/ambients.md#content) ambient, so the icon is 24dp, the text is `title-small` on one line, and both take the tab's color. A prop on the `Icon` or `Text` wins. It also publishes [`Selection`](../building-blocks/ambients.md#selection) with its own state, so `<Icon selectedName="…">` swaps the glyph while the tab is active, and a component of your own can read the state through `useSelection()`.
+A tab publishes one [`HostFrame`](../building-blocks/ambients.md), so the icon is 24dp, the text is `title-small` on one line, and both take the tab's color. A prop on the `Icon` or `Text` wins. The frame replaces its parent's, so nothing a parent set reaches the tab's children, and it carries the tab's own selected state, so `<Icon selectedName="…">` swaps the glyph while the tab is active, and a component of your own can read the state through `useSelection()`.
 
 `Tabs` draws the bar only. Render the active content below it yourself, or use the top tabs navigator from `react-native-material-design/navigation/top-tabs` or `react-native-material-design/navigation/expo/top-tabs`.
 
@@ -183,4 +183,4 @@ export type { TabProps, TabsProps, TabVariant };
 export { Tab, Tabs, useTabs };
 ```
 
-<!-- docs-sync: 5194fdf01d97 -->
+<!-- docs-sync: e9c03e068082 -->

@@ -55,13 +55,13 @@ import { Text } from 'react-native-material-design/ui/text';
 </NavigationRail>;
 ```
 
-An item publishes the [`Content`](../building-blocks/ambients.md#content) ambient, so the icon is 24dp and both take the item's color. The text is `label-medium` under the icon and `label-large` beside it, on up to two lines. A prop on the `Icon` or `Text` wins. The item also publishes [`Selection`](../building-blocks/ambients.md#selection) with its own state, so `<Icon selectedName="…">` swaps the glyph while the item is active, and a component of your own can read the state through `useSelection()`.
+An item publishes one [`HostFrame`](../building-blocks/ambients.md), so the icon is 24dp and both take the item's color. The text is `label-medium` under the icon and `label-large` beside it, on up to two lines. A prop on the `Icon` or `Text` wins. The frame replaces its parent's, so nothing a parent set reaches the item's children, and it carries the item's own selected state, so `<Icon selectedName="…">` swaps the glyph while the item is active, and a component of your own can read the state through `useSelection()`.
 
 The rail draws itself only. Put it first in a row, beside the content, and render the active destination yourself, or use the [rail navigator](#rail-navigator).
 
 `useNavigationRail()` returns `{ open, setOpen, expanded }` to a component placed inside the rail. It throws outside `NavigationRail`. `expanded` is the layout of the rail around the component. It differs from `open` in the collapsed rail that stays behind an open modal one.
 
-The rail publishes [`LayoutMotion`](../building-blocks/ambients.md#layoutmotion), so its items, its section labels and a `Divider` placed between them move with the rail when it expands or collapses. A part of your own joins in with `useLayoutMotion().transition` as the `layout` of an `Animated.View`. Under reduced motion they move at once. A menu or dialog opened from inside the rail does not take the transition.
+The rail publishes one [`HostFrame`](../building-blocks/ambients.md) with `LayoutMotion` and nothing else, which replaces the frame above it, so a rail written inside a button or a button group stands alone. Its items, its section labels and a `Divider` placed between them move with the rail when it expands or collapses. A part of your own joins in with `useLayoutMotion().transition` as the `layout` of an `Animated.View`. Under reduced motion they move at once. A menu or dialog opened from inside the rail does not take the transition.
 
 A modal rail draws its children twice while it is open, in the collapsed rail and in the expanded one above it. A child with state of its own has that state twice.
 
@@ -283,4 +283,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 7f4935aacae3 -->
+<!-- docs-sync: 2cca4780b2f7 -->

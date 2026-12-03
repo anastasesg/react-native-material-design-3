@@ -27,10 +27,9 @@ import type { TextProps } from '@/components/ui/text';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
 import { childGuard } from '@/utilities/children';
-import { ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
-import { EdgesAmbient } from '@/utilities/edges';
-import { SelectionAmbient, type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
+import { HostFrame } from '@/utilities/host-frame';
+import { type SelectionGroup, useSelectionGroup, useSelectionItem } from '@/utilities/selection';
 import { moveTabFocus, type TabListKeyEvent } from '@/utilities/tab-list-focus';
 
 // ---------------------------------------------------------------------------
@@ -503,18 +502,25 @@ function Tab({ value, style, containerStyle, onPress, accessibilityLabel, childr
   const contentColor: keyof Scheme = active ? ACTIVE_CONTENT_COLOR[variant] : 'onSurfaceVariant';
   // An inactive tab turns `onSurface` on hover, focus and press (md.comp.*-navigation-tab.inactive.hover.*).
   const interactionColor: keyof Scheme | undefined = active ? undefined : 'onSurface';
-  const content = {
-    icon: { color: contentColor, interactionColor, size: ICON_SIZE },
-    // md.sys.typescale.title-small, on one line.
-    text: {
-      color: contentColor,
-      interactionColor,
-      variant: 'title' as const,
-      size: 'small' as const,
-      numberOfLines: 1,
-      style: styles.label,
-    },
-  };
+  // One frame for the tab's content: its text and icon styles and its own selected state.
+  const frame = useMemo<HostFrame>(
+    () => ({
+      content: {
+        icon: { color: contentColor, interactionColor, size: ICON_SIZE },
+        // md.sys.typescale.title-small, on one line.
+        text: {
+          color: contentColor,
+          interactionColor,
+          variant: 'title',
+          size: 'small',
+          numberOfLines: 1,
+          style: styles.label,
+        },
+      },
+      selection: { selected: active },
+    }),
+    [active, contentColor, interactionColor],
+  );
 
   if (__DEV__ && !accessibilityLabel && !props['aria-label']) {
     const isLabel = childGuard<TextProps>('Text');
@@ -539,13 +545,7 @@ function Tab({ value, style, containerStyle, onPress, accessibilityLabel, childr
         <Surface shape="none" focus={TAB_FOCUS} style={[styles.surface, containerStyle]}>
           <StateLayer color={stateLayerColor} pressedColor={pressedColor} />
           <View style={styles.content} onLayout={handleContentLayout}>
-            <EdgesAmbient reset value={{}}>
-              <SelectionAmbient reset value={{ selected: active }}>
-                <ContentAmbient reset value={content}>
-                  {children}
-                </ContentAmbient>
-              </SelectionAmbient>
-            </EdgesAmbient>
+            <HostFrame value={frame}>{children}</HostFrame>
           </View>
         </Surface>
       </Pressable>

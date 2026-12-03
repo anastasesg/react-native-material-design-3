@@ -64,11 +64,11 @@ import { Text } from 'react-native-material-design/ui/text';
 - `NavigationDrawerBadge` is a count or short status at the end of an item.
 - `NavigationDrawerSection` groups destinations: an optional `Text` as its title, then its items. A drawer's headline is the title of its first section.
 
-An item publishes the [`Content`](../building-blocks/ambients.md#content) ambient, so its icon is 24dp, its text is `label-large` on one line, and both take the item's color. A prop on the `Icon` or `Text` wins. It also publishes [`Selection`](../building-blocks/ambients.md#selection) with its own state, so `<Icon selectedName="…">` swaps the glyph while the item is active, and a component of your own can read the state through `useSelection()`.
+An item publishes one [`HostFrame`](../building-blocks/ambients.md), so its icon is 24dp, its text is `label-large` on one line, and both take the item's color. A prop on the `Icon` or `Text` wins. The frame replaces its parent's, so nothing a parent set reaches the item's children, and it carries the item's own selected state, so `<Icon selectedName="…">` swaps the glyph while the item is active, and a component of your own can read the state through `useSelection()`.
 
-A section publishes `Content` too, so a bare `Text` placed in it is its title: `title-small` in `onSurfaceVariant`, on one line. Any other bare `Text` placed directly in a section takes the same style. The items keep their own.
+A section publishes a `HostFrame` with `Content`, so a bare `Text` placed in it is its title: `title-small` in `onSurfaceVariant`, on one line. Any other bare `Text` placed directly in a section takes the same style. The items keep their own.
 
-The view resets `Edges`, `Selection`, `Content` and the seam scope for the drawer, so a drawer written inside a button or a button group stands alone.
+The view publishes an empty `HostFrame` for the drawer, which replaces the frame above it, so a drawer written inside a button or a button group stands alone. `Defaults` is not reset.
 
 ---
 
@@ -263,4 +263,4 @@ export {
 };
 ```
 
-<!-- docs-sync: 6ed2910e80d0 -->
+<!-- docs-sync: 403e68f5cae7 -->

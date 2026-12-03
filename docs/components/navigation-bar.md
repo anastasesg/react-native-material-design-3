@@ -36,7 +36,7 @@ import { Text } from 'react-native-material-design/ui/text';
 </NavigationBar>;
 ```
 
-An item publishes the [`Content`](../building-blocks/ambients.md#content) ambient, so the icon is 24dp, the text is `label-medium` on up to two lines, and both take the item's color. The active item's text has the prominent weight. A prop on the `Icon` or `Text` wins. The item also publishes [`Selection`](../building-blocks/ambients.md#selection) with its own state, so `<Icon selectedName="…">` swaps the glyph while the item is active, and a component of your own can read the state through `useSelection()`.
+An item publishes one [`HostFrame`](../building-blocks/ambients.md), so the icon is 24dp, the text is `label-medium` on up to two lines, and both take the item's color. The active item's text has the prominent weight. A prop on the `Icon` or `Text` wins. The frame replaces its parent's, so nothing a parent set reaches the item's children, and it carries the item's own selected state, so `<Icon selectedName="…">` swaps the glyph while the item is active, and a component of your own can read the state through `useSelection()`.
 
 The bar draws itself only. Render the active destination yourself, or use the [tabs navigator](#tabs-navigator).
 
@@ -169,4 +169,4 @@ export type { NavigationBarItemLayout, NavigationBarItemProps, NavigationBarProp
 export { NavigationBar, NavigationBarItem, useNavigationBar };
 ```
 
-<!-- docs-sync: 1c37a943e1a3 -->
+<!-- docs-sync: 0b1be9d3f56b -->
