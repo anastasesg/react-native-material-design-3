@@ -12,6 +12,7 @@ Values live in `src/theme/*.ts` (types and defaults) and in `docs/spec/styles/` 
 
 - `theme.scheme.<role>`: color roles, defined in `src/theme/scheme.ts`. Families: surface (`surface`, `surfaceDim`, `surfaceBright`, `surfaceContainerLowest` … `surfaceContainerHighest`, `onSurface`, `surfaceVariant`, `onSurfaceVariant`, `inverseSurface`, `inverseOnSurface`, `surfaceTint`, `background`, `onBackground`), accents (`primary`, `secondary`, `tertiary`, each with `on…`, `…Container`, `on…Container`; plus `inversePrimary`), fixed (`primaryFixed`, `primaryFixedDim`, `onPrimaryFixed`, `onPrimaryFixedVariant`, same for secondary and tertiary), error (`error`, `onError`, `errorContainer`, `onErrorContainer`), utility (`outline`, `outlineVariant`, `shadow`, `scrim`).
 - `theme.shape.<token>`: corner radii, `src/theme/shape.ts` (`none`, `xsmall`, `small`, `medium`, `large`, `largeIncreased`, `xlarge`, `xlargeIncreased`, `xxlarge`, `full`).
+- `theme.spacing[N]`: the 18 spacing steps in dp, `src/theme/spacing.ts` (`0`, `25`, `50`, `75`, `100`, `125`, `150`, `175`, `200`, `250`, `300`, `400`, `450`, `500`, `600`, `700`, `800`, `900`). Use it for padding, margin and gap.
 - `theme.elevation[0..5]`: shadow styles, `src/theme/elevation.ts`. Spread one into a style, `...theme.elevation[1]`. Elevation is built through `Surface`; see `components.md`.
 - `theme.motion.spring.<speed><Type>`: `fastSpatial`, `fastEffects`, `defaultSpatial`, `defaultEffects`, `slowSpatial`, `slowEffects`, each with `damping`, `stiffness` and `mass`. `theme.motion.springs.expressive` and `.standard` hold both presets. Use them through `useMotionConfig`, as `.claude/rules/motion.md` says. Also `theme.motion.easing.*` (bezier tuples) and `theme.motion.duration.*` (`short1` … `extraLong4`).
 - `theme.state.<state>`: state layer and disabled opacities (`hover`, `focus`, `pressed`, `dragged`, `disabledContainer`, `disabledContent`).
@@ -22,6 +23,7 @@ Values live in `src/theme/*.ts` (types and defaults) and in `docs/spec/styles/` 
 
 - `md.sys.color.<role>` → `theme.scheme.<role>`
 - `md.sys.shape.corner.<size>` → `theme.shape.<size>`
+- `md.sys.measurement.space<N>` → `theme.spacing[N]`
 - `md.sys.elevation.level<N>` → `theme.elevation[N]`
 - `md.sys.motion.spring.<speed>.<type>` → `theme.motion.spring.<speed><Type>`
 - `md.sys.motion.duration.<name>` and `md.sys.motion.easing.<name>` → the camelCase key under `theme.motion.duration` and `theme.motion.easing`

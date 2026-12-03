@@ -153,7 +153,7 @@ configure({ sourceColor: '#00796B' });
 
 `configure()` also takes the motion scheme, font family, breakpoints and theme overrides; see [docs/setup.md](docs/setup.md).
 
-Each theme provides `scheme` (49 color roles), `shape` (border radii), `typography` (17 type styles plus emphasized variants), `elevation` (shadow levels 0-5), `motion` (springs, easing curves and durations), `state` (interaction opacities) and `pallettes` (tonal palettes).
+Each theme provides `scheme` (49 color roles), `shape` (border radii), `spacing` (18 spacing steps), `typography` (17 type styles plus emphasized variants), `elevation` (shadow levels 0-5), `motion` (springs, easing curves and durations), `state` (interaction opacities) and `pallettes` (tonal palettes).
 
 ## Components and roadmap
 

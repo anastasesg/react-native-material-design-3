@@ -203,7 +203,7 @@ These functions only generate theme objects — they do **not** configure unisty
 
 ## Overrides
 
-Overrides are deep-merged into the generated theme. Use the `overrides` option on `configure()`, `generateThemes()`, or `generateTheme()`. They can change `shape`, `state`, and `motion` (`springs`, `easing`, `duration`); colors come from `sourceColor` and the font from `fontFamily`.
+Overrides are deep-merged into the generated theme. Use the `overrides` option on `configure()`, `generateThemes()`, or `generateTheme()`. They can change `shape`, `spacing`, `state`, and `motion` (`springs`, `easing`, `duration`); colors come from `sourceColor` and the font from `fontFamily`.
 
 ### Shape
 
@@ -212,6 +212,17 @@ configure({
   sourceColor: '#1B6B52',
   overrides: {
     shape: { full: 100, xlarge: 20 },
+  },
+});
+```
+
+### Spacing
+
+```tsx
+configure({
+  sourceColor: '#1B6B52',
+  overrides: {
+    spacing: { 100: 10 },
   },
 });
 ```
@@ -286,6 +297,7 @@ light.scheme.primary = '#006B3F';
 Theme
 ├─ scheme        ← 49 color roles derived from source color
 ├─ shape         ← border radius scale (10 tokens)
+├─ spacing       ← spacing scale (18 tokens)
 ├─ elevation     ← shadow configs for levels 0–5
 ├─ motion        ← springs, easing curves, duration tokens
 ├─ state         ← interaction opacity values
@@ -354,6 +366,25 @@ All 49 M3 color roles, generated from the source color via `@material/material-c
 | `xlargeIncreased` | 32     | —                            |
 | `xxlarge`         | 48     | —                            |
 | `full`            | 9999   | Pill shapes (buttons, chips) |
+
+### Spacing Scale (`theme.spacing`)
+
+Keyed by the number in the spec token: `md.sys.measurement.space100` is `theme.spacing[100]`.
+
+```tsx
+const styles = StyleSheet.create((theme) => ({
+  row: { gap: theme.spacing[100], paddingHorizontal: theme.spacing[200] },
+}));
+```
+
+| Key | dp  | Key | dp  | Key | dp  |
+| --- | --- | --- | --- | --- | --- |
+| 0   | 0   | 150 | 12  | 450 | 36  |
+| 25  | 2   | 175 | 14  | 500 | 40  |
+| 50  | 4   | 200 | 16  | 600 | 48  |
+| 75  | 6   | 250 | 20  | 700 | 56  |
+| 100 | 8   | 300 | 24  | 800 | 64  |
+| 125 | 10  | 400 | 32  | 900 | 72  |
 
 ### Elevation Levels (`theme.elevation`)
 
@@ -636,4 +667,4 @@ if (saved) {
 
 Components have no barrel export. Import each one from its own path, such as `react-native-material-design/ui/button`.
 
-<!-- docs-sync: 6b173c6bbaf6 -->
+<!-- docs-sync: 710a3fb764a5 -->

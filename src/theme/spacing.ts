@@ -1,0 +1,4 @@
+export type SpacingKey =
+  0 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 | 250 | 300 | 400 | 450 | 500 | 600 | 700 | 800 | 900;
+
+export type Spacing = Record<SpacingKey, number>;

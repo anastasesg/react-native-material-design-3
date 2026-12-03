@@ -12,6 +12,7 @@ export * from '@/theme/pallette';
 export * from '@/theme/scheme';
 export * from '@/theme/settings';
 export * from '@/theme/shape';
+export * from '@/theme/spacing';
 export * from '@/theme/state';
 export * from '@/theme/theme';
 export * from '@/theme/typography';

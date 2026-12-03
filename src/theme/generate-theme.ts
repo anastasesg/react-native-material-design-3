@@ -3,6 +3,7 @@ import { argbFromHex, themeFromSourceColor } from '@material/material-color-util
 import { buildElevation } from '@/theme/defaults/elevation';
 import { buildMotion } from '@/theme/defaults/motion';
 import { buildShape } from '@/theme/defaults/shape';
+import { buildSpacing } from '@/theme/defaults/spacing';
 import { buildState } from '@/theme/defaults/state';
 import { buildTypography } from '@/theme/defaults/typography';
 import { generatePalettes } from '@/theme/generate-pallettes';
@@ -10,6 +11,7 @@ import { generateScheme } from '@/theme/generate-scheme';
 import { getDynamicScheme } from '@/theme/get-dynamic-scheme';
 import type { Motion, MotionScheme } from '@/theme/motion';
 import type { Shape } from '@/theme/shape';
+import type { Spacing } from '@/theme/spacing';
 import type { State } from '@/theme/state';
 import type { Theme, Themes } from '@/theme/theme';
 import type { Typography } from '@/theme/typography';
@@ -43,6 +45,7 @@ type GenerateThemesOptions = Omit<GenerateThemeOptions, 'dark'> & {
 /** Partial theme structure for deep-merge overrides. */
 type ThemeOverrides = {
   shape?: Partial<Shape>;
+  spacing?: Partial<Spacing>;
   state?: Partial<State>;
   motion?: DeepPartial<Pick<Motion, 'springs' | 'easing' | 'duration'>>;
 };
@@ -94,6 +97,7 @@ function applyFontFamily(typography: Typography, fontFamily: string): void {
 
 function applyOverrides(theme: Theme, overrides: ThemeOverrides): void {
   if (overrides.shape) deepMerge(theme.shape, overrides.shape);
+  if (overrides.spacing) deepMerge(theme.spacing, overrides.spacing);
   if (overrides.state) deepMerge(theme.state, overrides.state);
   if (overrides.motion) {
     deepMerge(theme.motion, overrides.motion);
@@ -115,6 +119,7 @@ function buildTheme(dark: boolean, sourceColor: string, motionScheme: MotionSche
     elevation: buildElevation(),
     motion: buildMotion(motionScheme),
     shape: buildShape(),
+    spacing: buildSpacing(),
     scheme: generateScheme(getDynamicScheme(dark, mcuTheme)),
     state: buildState(),
     pallettes: palettes,
