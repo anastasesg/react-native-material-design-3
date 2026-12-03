@@ -2,7 +2,7 @@ import { useEvent } from 'expo';
 import { Href, useRouter } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import type { ComponentType } from 'react';
-import { Image, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Card } from 'react-native-material-design/ui/card';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
@@ -18,17 +18,39 @@ import {
   IconButtonPreview,
   SplitButtonPreview,
 } from '../../components/home/button-previews';
+import {
+  NavigationBarPreview,
+  NavigationDrawerPreview,
+  NavigationRailPreview,
+} from '../../components/home/navigation-previews';
+import {
+  AppBarPreview,
+  BadgePreview,
+  CardPreview,
+  CarouselPreview,
+  CheckboxPreview,
+  ChipsPreview,
+  DialogPreview,
+  DividerPreview,
+  ListPreview,
+  MenuPreview,
+  RadioButtonPreview,
+  SearchPreview,
+  SliderPreview,
+  SnackbarPreview,
+  SwitchPreview,
+  TabsPreview,
+  TextFieldPreview,
+  ToolbarPreview,
+  TooltipPreview,
+} from '../../components/home/other-previews';
+import { DatePickerPreview, TimePickerPreview } from '../../components/home/picker-previews';
 import { PreviewFrame } from '../../components/home/preview-frame';
+import { LoadingIndicatorPreview, ProgressIndicatorPreview } from '../../components/home/progress-previews';
+import { BottomSheetPreview, SideSheetPreview } from '../../components/home/sheet-previews';
 
 const HERO_VIDEO_URL =
   'https://kstatic.googleusercontent.com/files/957183d66ec5fd675f9aad6974f12fcf231bb370922c3719b74ee95d5b9def6efe2f8ebdff687440c688fd14ffc3da460013010ad90dffd34e05b525acbb65f8';
-
-// ---------------------------------------------------------------------------
-// Firebase Storage base for M3 component preview images
-// ---------------------------------------------------------------------------
-
-const M3_IMG = (id: string) =>
-  `https://firebasestorage.googleapis.com/v0/b/design-spec/o/${encodeURIComponent(id)}?alt=media`;
 
 // ---------------------------------------------------------------------------
 // Component data — organized by category to match the M3 components page
@@ -39,9 +61,8 @@ const M3_IMG = (id: string) =>
 type ComponentItem = {
   label: string;
   description: string;
-  /** The live component the card shows. A card without one shows `image`. */
-  preview?: ComponentType;
-  image?: string;
+  /** The live component the card shows. */
+  preview: ComponentType;
   route?: Href;
 };
 
@@ -105,13 +126,13 @@ const SECTIONS: Section[] = [
         label: 'Date pickers',
         description: 'Let people select a date or range of dates',
         route: '/components/date-picker',
-        image: M3_IMG('projects/m3/images/ma6qpzm4-2x1-light.png'),
+        preview: DatePickerPreview,
       },
       {
         label: 'Time pickers',
         description: 'Help people select and set a specific time',
         route: '/components/time-picker',
-        image: M3_IMG('projects/m3/images/ma6qqz37-2x1-light.png'),
+        preview: TimePickerPreview,
       },
     ],
   },
@@ -122,13 +143,13 @@ const SECTIONS: Section[] = [
         label: 'Loading indicator',
         description: 'Show progress for a short wait time',
         route: '/components/loading-indicator',
-        image: M3_IMG('projects/google-material-3/images/m03xcmsr-1.png'),
+        preview: LoadingIndicatorPreview,
       },
       {
         label: 'Progress indicators',
         description: 'Show the status of a process in real time',
         route: '/components/progress-indicators',
-        image: M3_IMG('projects/google-material-3/images/m0gzxt6f-01.png'),
+        preview: ProgressIndicatorPreview,
       },
     ],
   },
@@ -139,19 +160,19 @@ const SECTIONS: Section[] = [
         label: 'Navigation bar',
         description: 'Switch between views on smaller devices',
         route: '/components/navigation-bar',
-        image: M3_IMG('projects/m3/images/ma6r76gv-2x1-light.png'),
+        preview: NavigationBarPreview,
       },
       {
         label: 'Navigation drawer',
         description: 'Switch between views on larger devices',
         route: '/components/navigation-drawer',
-        image: M3_IMG('projects/m3/images/ma6r82hx-2x1-light.png'),
+        preview: NavigationDrawerPreview,
       },
       {
         label: 'Navigation rail',
         description: 'Switch between views on mid-sized devices',
         route: '/components/navigation-rail',
-        image: M3_IMG('projects/m3/images/ma6r8yf7-2x1-light.png'),
+        preview: NavigationRailPreview,
       },
     ],
   },
@@ -162,13 +183,13 @@ const SECTIONS: Section[] = [
         label: 'Bottom sheets',
         description: 'Secondary content anchored to the bottom',
         route: '/components/bottom-sheets',
-        image: M3_IMG('projects/m3/images/ma6rejmj-2x1-light.png'),
+        preview: BottomSheetPreview,
       },
       {
         label: 'Side sheets',
         description: 'Secondary content anchored to the side',
         route: '/components/side-sheets',
-        image: M3_IMG('projects/m3/images/ma6rfl8x-2x1-light.png'),
+        preview: SideSheetPreview,
       },
     ],
   },
@@ -179,115 +200,115 @@ const SECTIONS: Section[] = [
         label: 'App bars',
         description: 'Help people navigate through a product',
         route: '/components/app-bars',
-        image: M3_IMG('projects/m3/images/ma6pqht6-2x1-light.png'),
+        preview: AppBarPreview,
       },
       {
         label: 'Badges',
         description: 'Show notifications, counts, or status info',
         route: '/components/badges',
-        image: M3_IMG('projects/m3/images/ma6pvsvh-2x1-light.png'),
+        preview: BadgePreview,
       },
       {
         label: 'Cards',
         description: 'Display content and actions about a single subject',
         route: '/components/cards',
-        image: M3_IMG('projects/m3/images/ma6qihzw-2x1-light.png'),
+        preview: CardPreview,
       },
       {
         label: 'Carousel',
         description: 'A collection of items scrolled on and off screen',
         route: '/components/carousel',
-        image: M3_IMG('projects/m3/images/ma6qkltu-2x1-light.png'),
+        preview: CarouselPreview,
       },
       {
         label: 'Checkbox',
         description: 'Select one or more items from a list',
         route: '/components/checkbox',
-        image: M3_IMG('projects/m3/images/ma6qm28q-2x1-light.png'),
+        preview: CheckboxPreview,
       },
       {
         label: 'Chips',
         description: 'Enter info, make selections, filter, or trigger actions',
         route: '/components/chips',
-        image: M3_IMG('projects/m3/images/m0pfid3e-2x1-light.png'),
+        preview: ChipsPreview,
       },
       {
         label: 'Dialogs',
         description: 'Provide important prompts in a user flow',
         route: '/components/dialog',
-        image: M3_IMG('projects/m3/images/ma6qt67v-2x1-light.png'),
+        preview: DialogPreview,
       },
       {
         label: 'Divider',
         description: 'Thin lines that group content in lists or containers',
         route: '/components/divider',
-        image: M3_IMG('projects/m3/images/ma6qux6c-2x1-light.png'),
+        preview: DividerPreview,
       },
       {
         label: 'Lists',
         description: 'Continuous, vertical indexes of text and images',
         route: '/components/lists',
-        image: M3_IMG('projects/m3/images/miz66cct-2x1-light.png'),
+        preview: ListPreview,
       },
       {
         label: 'Menus',
         description: 'Display a list of choices on a temporary surface',
         route: '/components/menus',
-        image: M3_IMG('projects/m3/images/mi48ekpi-3x2-light.png'),
+        preview: MenuPreview,
       },
       {
         label: 'Radio button',
         description: 'Select one option from a set of options',
         route: '/components/radio-button',
-        image: M3_IMG('projects/m3/images/ma6ra76p-2x1-light.png'),
+        preview: RadioButtonPreview,
       },
       {
         label: 'Search',
         description: 'Enter a keyword or phrase to get relevant information',
         route: '/components/search',
-        image: M3_IMG('projects/m3/images/ma6rcvjg-2x1-light.png'),
+        preview: SearchPreview,
       },
       {
         label: 'Sliders',
         description: 'Make selections from a range of values',
         route: '/components/slider',
-        image: M3_IMG('projects/m3/images/ma6rh83z-2x1-light.png'),
+        preview: SliderPreview,
       },
       {
         label: 'Snackbar',
         description: 'Show short updates about app processes',
         route: '/components/snackbar',
-        image: M3_IMG('projects/m3/images/ma6rjaji-2x1-light.png'),
+        preview: SnackbarPreview,
       },
       {
         label: 'Switch',
         description: 'Toggle the selection of an item on and off',
         route: '/components/switch',
-        image: M3_IMG('projects/m3/images/ma6rkt0w-2x1-light.png'),
+        preview: SwitchPreview,
       },
       {
         label: 'Tabs',
         description: 'Organize content across different screens and views',
         route: '/components/tabs',
-        image: M3_IMG('projects/m3/images/ma6rmcwq-2x1-light.png'),
+        preview: TabsPreview,
       },
       {
         label: 'Text fields',
         description: 'Let users enter text into a UI',
         route: '/components/text-field',
-        image: M3_IMG('projects/m3/images/ma6rngen-2x1-light.png'),
+        preview: TextFieldPreview,
       },
       {
         label: 'Toolbars',
         description: 'Display frequently used actions for the current page',
         route: '/components/toolbars',
-        image: M3_IMG('projects/m3/images/maflx6jb-toolbar.png'),
+        preview: ToolbarPreview,
       },
       {
         label: 'Tooltips',
         description: 'Display brief labels or messages',
         route: '/components/tooltip',
-        image: M3_IMG('projects/m3/images/ma6rp36f-2x1-light.png'),
+        preview: TooltipPreview,
       },
     ],
   },
@@ -307,13 +328,9 @@ function ComponentCard({ item }: { item: ComponentItem }) {
       disabled={!implemented}
       onPress={item.route ? () => router.push(item.route!) : undefined}
     >
-      {Preview ? (
-        <PreviewFrame>
-          <Preview />
-        </PreviewFrame>
-      ) : (
-        <Image source={{ uri: item.image }} style={styles.cardPreview} resizeMode="cover" />
-      )}
+      <PreviewFrame>
+        <Preview />
+      </PreviewFrame>
       <View style={styles.cardBody}>
         <Text variant="headline" size="small" style={!implemented ? styles.labelDisabled : undefined} numberOfLines={1}>
           {item.label}
@@ -395,7 +412,7 @@ const styles = StyleSheet.create((theme, rt) => ({
     backgroundColor: theme.scheme.background,
   },
   content: {
-    paddingBottom: rt.insets.bottom + 32,
+    paddingBottom: rt.insets.bottom + theme.spacing[400],
   },
 
   // Hero — two stacked cards: text + video
@@ -454,20 +471,20 @@ const styles = StyleSheet.create((theme, rt) => ({
   // Sections
   sections: {
     flex: 1,
-    gap: 32,
+    gap: theme.spacing[400],
     paddingHorizontal: {
-      compact: 8,
-      medium: 16,
+      compact: theme.spacing[100],
+      medium: theme.spacing[200],
     },
   },
   section: {},
   sectionTitle: {
     fontWeight: '500',
-    padding: 24,
+    padding: theme.spacing[300],
     color: theme.scheme.onSurface,
   },
   sectionContent: {
-    gap: 12,
+    gap: theme.spacing[150],
     flexDirection: {
       compact: 'column',
       medium: 'row',
@@ -487,15 +504,6 @@ const styles = StyleSheet.create((theme, rt) => ({
     flexGrow: {
       medium: 1,
     },
-  },
-  cardPreview: {
-    height: {
-      compact: (rt.screen.width - 16) * (200 / 384), // ~ 2:3.8 aspect ratio
-      medium: 200,
-    },
-    backgroundColor: theme.scheme.surfaceContainerHighest,
-    borderBottomStartRadius: theme.shape.medium,
-    borderBottomEndRadius: theme.shape.medium,
   },
   cardBody: {
     padding: theme.spacing[300],
