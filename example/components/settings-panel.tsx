@@ -29,6 +29,7 @@ import {
   SideSheetHeadline,
   SideSheetView,
 } from 'react-native-material-design/ui/side-sheets';
+import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
 import { Text } from 'react-native-material-design/ui/text';
 import {
   TextField,
@@ -40,6 +41,7 @@ import {
 import { StyleSheet } from 'react-native-unistyles';
 
 import { EXPANDED_BREAKPOINT } from '../constants/breakpoints';
+import { setFrameHudEnabled, useFrameHudEnabled } from './perf/use-frame-stats';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -81,6 +83,7 @@ type SettingsContentProps = {
 function SettingsContent({ onClose }: SettingsContentProps) {
   const router = useRouter();
   const settings = useThemeSettings();
+  const hudEnabled = useFrameHudEnabled();
   const [hexInput, setHexInput] = useState('');
 
   const handleHexSubmit = useCallback(() => {
@@ -205,6 +208,10 @@ function SettingsContent({ onClose }: SettingsContentProps) {
           <Text variant="label" size="large" style={styles.sectionLabel}>
             Development
           </Text>
+          <Switch selected={hudEnabled} onSelectedChange={setFrameHudEnabled}>
+            <SwitchToggle />
+            <Text>Frame HUD</Text>
+          </Switch>
           <Button
             variant="tonal"
             onPress={() => {
