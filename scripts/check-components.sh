@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Checks every file under src/ against the component standard in .claude/rules/components.md.
-# Violations per file: cloneElement, forwardRef, any (all of src); child-type, content-prop (src/components only); no-spec-header, cross-hook (src/components/ui only); barrel.
+# Violations per file: cloneElement, forwardRef, any (all of src); layer-import (src/utilities only); child-type, content-prop, ts-in-components (src/components only); no-spec-header, cross-hook, reset-ambient (src/components/ui only); barrel.
+# layer-import: a utility imports from src/components, types included. Imports point down: ui -> custom -> utilities -> theme.
+# ts-in-components: a .ts file under src/components, which holds .tsx only.
+# reset-ambient: a ui file renders a removed provider (ContentAmbient, EdgesAmbient, SelectionAmbient, LayoutMotionAmbient, ContentReset, SeamScopeReset, HoistInteraction) or passes a JSX `reset` prop. A host publishes one HostFrame instead.
 # Files listed in scripts/legacy-components.txt may violate; every other file must be clean.
 # A legacy file that is clean (or gone) is reported as stale so the list only shrinks.
 # Writes logs/tooling/conformance.tsv and prints one summary line.
@@ -52,6 +55,12 @@ count_cross_hook() {
   ' "$1"
 }
 
+# A string that names src/components, absolute alias or relative: a utility must not import one.
+layer_import_re='[\x27"](@/components|(\.\./)+components)[/\x27"]'
+
+# Removed provider names and a JSX `reset` prop (own line, or inside a component tag).
+reset_ambient_re='\b(ContentAmbient|EdgesAmbient|SelectionAmbient|LayoutMotionAmbient|ContentReset|SeamScopeReset|HoistInteraction)\b|^\s*reset(\s*$|=|\s*/?>)|<[A-Z][A-Za-z0-9_.]*\s[^>]*\breset\b'
+
 # Files exempt from the spec-header rule: not an M3 component page.
 no_header_ok='src/components/ui/icon.tsx'
 
@@ -63,7 +72,11 @@ violations_for() {
   [ "$is_slot" -eq 0 ] && [ "$(count_code '\bcloneElement\b' "$f")" -gt 0 ] && v+=(cloneElement)
   [ "$(count_code '\bforwardRef\b' "$f")" -gt 0 ] && v+=(forwardRef)
   [ "$(count_code ':\s*any\b|\bas any\b|<any[,>]|\bany\[\]' "$f")" -gt 0 ] && v+=(any)
+  case "$f" in "$root/src/utilities/"*)
+    [ "$(count_code "$layer_import_re" "$f")" -gt 0 ] && v+=(layer-import) ;;
+  esac
   case "$f" in "$root/src/components/"*) ;; *) local IFS=,; echo "${v[*]:-}"; return ;; esac
+  case "$f" in *.ts) v+=(ts-in-components) ;; esac
   [ "$is_slot" -eq 0 ] && [ "$(count_child_type "$f")" -gt 0 ] && v+=(child-type)
   local content
   content="$(count_code "^\s+($content_names)\??:\s*(React\.)?(ReactNode|ReactElement|string|MaterialSymbol)\b" "$f")"
@@ -76,6 +89,7 @@ violations_for() {
   case "$f" in
     "$root/src/components/ui/"*)
       [ "$(count_cross_hook "$f")" -gt 0 ] && v+=(cross-hook)
+      [ "$(count_code "$reset_ambient_re" "$f")" -gt 0 ] && v+=(reset-ambient)
       [ "${f#"$root"/}" = "$no_header_ok" ] || head -5 "$f" | rg -q '^/// Material Design ' || v+=(no-spec-header)
       ;;
   esac

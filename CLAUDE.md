@@ -10,7 +10,7 @@ This library is Expressive first. When the M3 spec gives baseline and Expressive
 
 Each check also runs on its own from `package.json` `scripts`:
 
-- `bun run check:components` checks `src/components/` for conformance, `check:demos` the example screens, and `check:docs` the docs against the code (see Docs).
+- `bun run check:components` checks `src/` for conformance and import direction, `check:demos` the example screens, and `check:docs` the docs against the code (see Docs).
 - The `bun run example*` scripts build the library first.
 - Run `bash scripts/check-stack.sh` after a dependency bump. It compares installed versions with the claims in `docs/stack-playbook.md`.
 
@@ -20,7 +20,7 @@ There is no test suite. Do not look for or suggest running tests. A green `verif
 
 - `src/components/ui/`: public M3 components, one file each. `src/components/custom/`: internal building blocks.
 - `src/components/ui/button.tsx` is the reference implementation of the component standard (`.claude/rules/components.md`). `scripts/legacy-components.txt` lists the files exempt from the checker and the ESLint bans until rewritten, and `scripts/legacy-demos.txt` the legacy demo screens.
-- `src/hooks/`, `src/utilities/`, `src/theme/`: shared hooks, shared utilities including the composition primitives, and the theme types and defaults.
+- `src/hooks/`, `src/utilities/`, `src/theme/`: shared hooks, shared utilities including the composition primitives, and the theme types and defaults. Imports point down, `ui` → `custom` → `utilities` → `theme`: a utility never imports from `src/components/`, and `check:components` fails one that does.
 - `src/navigation/`, `src/navigation/expo/`: React Navigation and Expo Router adapters.
 - `example/`: Expo Router app with one screen per component. Reference screen: `example/app/components/buttons.tsx`.
 - `docs/spec/components/`, `docs/spec/styles/`: the M3 specs, one `.md` and one `.tokens.json` each, generated from the material-spec-extractor project by `bash scripts/sync-spec.sh` (never edit them by hand). Read the component's spec before changing it, through `bash scripts/spec.sh outline|section|tokens <slug>` rather than whole.
