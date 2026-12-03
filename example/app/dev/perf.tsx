@@ -10,6 +10,14 @@
  * rows outside a `List`, so no scope and no registration gate, and `list-bare` renders segmented rows with a
  * label only. "Log baseline" also prints the first commits of each section, with their start and commit times.
  *
+ * Effect timing explains what a commit spends outside render (B11). A `Mark` probe sits at the start and the end of
+ * every section and stamps `performance.now()` from a layout effect and from a passive effect, in tree order, so the
+ * two stamps bracket that section's own effects. `onLayout` on each section's wrapper stamps when the native side laid
+ * it out. The stamps go to a module-level list, never to state, so they cause no commit. The view buttons mount all
+ * sections or one, and "Measure sections" runs every view in turn (unmounting between runs, so a run holds no
+ * previous unmount) and prints one block per run. "Log baseline" prints the stamps of what is mounted now; "Reset" and
+ * "Remount all" clear them, so Reset before a Remount all to keep the stats and the stamps from the same mount.
+ *
  * Profiler timings exist only in development builds: compare runs on the same build and device.
  */
 import { useRouter } from 'expo-router';
@@ -21,6 +29,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -109,6 +118,49 @@ const ACTION_GAP_MS = 150;
 
 const ProfileContext = createContext<ProfilerOnRenderCallback>(() => {});
 
+/** What the screen mounts: every section, one of them, or nothing (B11). */
+type ViewId = SectionId | 'all' | 'none';
+const VIEWS: readonly ViewId[] = ['none', 'all', ...SECTIONS];
+
+/** One run of "Measure sections" per view, `all` last. Three rounds show the spread. */
+const MEASURE_VIEWS: readonly ViewId[] = [...SECTIONS, 'all'];
+const MEASURE_ROUNDS = 3;
+/** Long enough for a native unmount, and for a section to mount, run its effects and settle after its nested update. */
+const UNMOUNT_WAIT_MS = 600;
+const SETTLE_MS = 2500;
+const SETTLE_ALL_MS = 5000;
+
+// ---------------------------------------------------------------------------
+// Effect stamps (B11)
+// ---------------------------------------------------------------------------
+
+/** `<section>:<start|end>:<layout|passive>` from a `Mark`, or `<section>:onLayout`, with a `performance.now()` time. */
+type MarkEvent = { key: string; t: number };
+
+const timeline: MarkEvent[] = [];
+
+function stamp(key: string) {
+  timeline.push({ key, t: performance.now() });
+}
+
+function clearTimeline() {
+  timeline.length = 0;
+}
+
+/**
+ * Stamps once from a layout effect and once from a passive effect, and renders nothing. Effects run child first and
+ * siblings in order, so the start and end marks of a section bracket every effect of the section between them.
+ */
+function Mark({ id, edge }: { id: SectionId; edge: 'start' | 'end' }) {
+  useLayoutEffect(() => {
+    stamp(`${id}:${edge}:layout`);
+  }, [id, edge]);
+  useEffect(() => {
+    stamp(`${id}:${edge}:passive`);
+  }, [id, edge]);
+  return null;
+}
+
 const ms = (n: number) => n.toFixed(2);
 
 function formatStats(stats: Stats, remounts: number): string {
@@ -161,6 +213,87 @@ function formatStats(stats: Stats, remounts: number): string {
         );
       });
     }
+  }
+  return lines.join('\n');
+}
+
+function defined(values: readonly (number | undefined)[]): number[] {
+  return values.filter((v): v is number => v !== undefined);
+}
+
+function earliest(values: readonly (number | undefined)[]): number | undefined {
+  const present = defined(values);
+  return present.length === 0 ? undefined : Math.min(...present);
+}
+
+function latest(values: readonly (number | undefined)[]): number | undefined {
+  const present = defined(values);
+  return present.length === 0 ? undefined : Math.max(...present);
+}
+
+/** The time of the first and the last stamp with this key, or `undefined` when there is none. */
+function stampsOf(events: readonly MarkEvent[], key: string) {
+  const times = events.filter((e) => e.key === key).map((e) => e.t);
+  return times.length === 0 ? undefined : { first: Math.min(...times), last: Math.max(...times) };
+}
+
+const gap = (from: number | undefined, to: number | undefined) =>
+  from === undefined || to === undefined ? '-' : ms(to - from);
+
+/**
+ * One mount, read from the stamps and the first commits: what the commit spends between the end of render and the
+ * nested render, split into the phase before the first layout effect (mutations and the unmount of a previous
+ * tree), the layout effects, the passive effects, and the time until the native side laid the screen out. Every
+ * time is in ms. `commitTime` is the Profiler's; the end of render (`startTime + actualDuration`) does not depend on it.
+ */
+function formatRun(label: string, stats: Stats, events: readonly MarkEvent[]): string {
+  const ids = SECTIONS.filter((id) => stampsOf(events, `${id}:start:layout`) !== undefined);
+  const at = (id: SectionId, edge: 'start' | 'end', kind: 'layout' | 'passive') =>
+    stampsOf(events, `${id}:${edge}:${kind}`)?.first;
+  const mountOf = (id: SectionId) => stats[id].first.find((r) => r.phase === 'mount');
+
+  const mounts = defined(ids.map((id) => mountOf(id)?.commit));
+  const commitTime = earliest(mounts);
+  const renderEnd = latest(
+    ids.map((id) => {
+      const r = mountOf(id);
+      return r === undefined ? undefined : r.start + r.duration;
+    }),
+  );
+  const layoutFirst = earliest(ids.map((id) => at(id, 'start', 'layout')));
+  const layoutLast = latest(ids.map((id) => at(id, 'end', 'layout')));
+  const passiveFirst = earliest(ids.map((id) => at(id, 'start', 'passive')));
+  const passiveLast = latest(ids.map((id) => at(id, 'end', 'passive')));
+  const nestedStart = earliest(
+    STAT_IDS.flatMap((id) =>
+      stats[id].first
+        .filter((r) => r.phase !== 'mount' && layoutFirst !== undefined && r.start > layoutFirst)
+        .map((r) => r.start)),
+  );
+  const nativeFirst = earliest(ids.map((id) => stampsOf(events, `${id}:onLayout`)?.first));
+  const nativeLast = latest(ids.map((id) => stampsOf(events, `${id}:onLayout`)?.last));
+
+  const lines = [
+    `run: ${label}`,
+    `  render end -> first layout effect: ${gap(renderEnd, layoutFirst)}   (commitTime -> first layout effect: ${gap(commitTime, layoutFirst)})`,
+    `  layout effects, first to last: ${gap(layoutFirst, layoutLast)}`,
+    `  last layout effect -> first passive effect: ${gap(layoutLast, passiveFirst)}`,
+    `  passive effects, first to last: ${gap(passiveFirst, passiveLast)}`,
+    `  last passive effect -> nested render start: ${gap(passiveLast, nestedStart)}`,
+    `  first layout effect -> first onLayout: ${gap(layoutFirst, nativeFirst)}   -> last onLayout: ${gap(layoutFirst, nativeLast)}`,
+    '  section       layout  passive  render  nested',
+  ];
+  for (const id of ids) {
+    const nested = stats[id].first.filter((r) => r.phase !== 'mount').reduce((sum, r) => sum + r.duration, 0);
+    lines.push(
+      [
+        `  ${id.padEnd(13)}`,
+        gap(at(id, 'start', 'layout'), at(id, 'end', 'layout')).padStart(6),
+        gap(at(id, 'start', 'passive'), at(id, 'end', 'passive')).padStart(7),
+        ms(mountOf(id)?.duration ?? 0).padStart(7),
+        ms(nested).padStart(7),
+      ].join(' '),
+    );
   }
   return lines.join('\n');
 }
@@ -388,19 +521,62 @@ const SECTION_VIEWS: Record<SectionId, { title: string; Component: () => React.J
 // Results: its own state, so showing the numbers re-renders no profiled section.
 // ---------------------------------------------------------------------------
 
-type ResultsProps = { stats: React.RefObject<Stats>; remounts: number };
+type ResultsProps = { stats: React.RefObject<Stats>; remounts: number; onView: (view: ViewId) => void };
 
-function Results({ stats, remounts }: ResultsProps) {
+function Results({ stats, remounts, onView }: ResultsProps) {
   const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const running = useRef(false);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const log = () => {
-    const block = formatStats(stats.current, remounts);
+    const block = `${formatStats(stats.current, remounts)}\n\n${formatRun('what is mounted now', stats.current, timeline)}`;
     console.log(`\n${block}\n`);
     setText(block);
   };
   const reset = () => {
     stats.current = emptyStats();
+    clearTimeline();
     setText('');
+  };
+
+  // Each run unmounts everything first, so the unmount of the previous tree is not in the next mount's commit, then
+  // clears the stats and the stamps and mounts one view. The state it sets is this component's own and the screen's
+  // view; no section re-renders for the report.
+  const measure = async () => {
+    if (running.current) return;
+    running.current = true;
+    setBusy(true);
+    setText('');
+    const blocks = [
+      'host-frame perf: effect timing',
+      `platform: ${Platform.OS} ${String(Platform.Version)} | dev: ${String(__DEV__)} | rounds: ${MEASURE_ROUNDS} | at: ${new Date().toISOString()}`,
+    ];
+    for (let round = 1; round <= MEASURE_ROUNDS; round += 1) {
+      for (const view of MEASURE_VIEWS) {
+        if (!mounted.current) break;
+        onView('none');
+        await sleep(UNMOUNT_WAIT_MS);
+        stats.current = emptyStats();
+        clearTimeline();
+        onView(view);
+        await sleep(view === 'all' ? SETTLE_ALL_MS : SETTLE_MS);
+        blocks.push('', formatRun(`round ${round}, view ${view}`, stats.current, timeline));
+      }
+    }
+    running.current = false;
+    if (!mounted.current) return;
+    const report = blocks.join('\n');
+    console.log(`\n${report}\n`);
+    setText(report);
+    setBusy(false);
   };
 
   return (
@@ -411,6 +587,9 @@ function Results({ stats, remounts }: ResultsProps) {
         </Button>
         <Button variant="outlined" onPress={reset}>
           <Text>Reset</Text>
+        </Button>
+        <Button variant="tonal" disabled={busy} onPress={measure}>
+          <Text>{busy ? 'Measuring…' : 'Measure sections'}</Text>
         </Button>
       </View>
       {text !== '' && (
@@ -430,6 +609,7 @@ export default function PerfScreen() {
   const router = useRouter();
   const stats = useRef<Stats>(emptyStats());
   const [remounts, setRemounts] = useState(0);
+  const [view, setView] = useState<ViewId>('all');
 
   const onRender = useCallback<ProfilerOnRenderCallback>((
     id,
@@ -465,24 +645,42 @@ export default function PerfScreen() {
         Development builds only. Compare runs on the same build and device.
       </Text>
       <View style={styles.row}>
-        <Button variant="tonal" onPress={() => setRemounts((n) => n + 1)}>
+        <Button
+          variant="tonal"
+          onPress={() => {
+            clearTimeline();
+            setRemounts((n) => n + 1);
+          }}
+        >
           <Text>Remount all</Text>
         </Button>
       </View>
+      <View style={styles.row}>
+        <Text variant="label" size="large">
+          Mount
+        </Text>
+        {VIEWS.map((v) => (
+          <Button key={v} variant={view === v ? 'filled' : 'outlined'} size="small" onPress={() => setView(v)}>
+            <Text>{v}</Text>
+          </Button>
+        ))}
+      </View>
 
-      <Results stats={stats} remounts={remounts} />
+      <Results stats={stats} remounts={remounts} onView={setView} />
 
-      {SECTIONS.map((id) => {
+      {SECTIONS.filter((id) => view === 'all' || view === id).map((id) => {
         const { title, Component } = SECTION_VIEWS[id];
         return (
-          <View key={id} style={styles.section}>
+          <View key={id} style={styles.section} onLayout={() => stamp(`${id}:onLayout`)}>
             <Divider />
             <Text variant="title" size="small">
               {title}
             </Text>
             <ProfileContext value={onRender}>
               <Profiler key={`${id}-${remounts}`} id={id} onRender={onRender}>
+                <Mark id={id} edge="start" />
                 <Component />
+                <Mark id={id} edge="end" />
               </Profiler>
             </ProfileContext>
           </View>
