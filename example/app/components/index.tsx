@@ -1,12 +1,24 @@
 import { useEvent } from 'expo';
 import { Href, useRouter } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
+import type { ComponentType } from 'react';
 import { Image, ScrollView, View } from 'react-native';
 import { Card } from 'react-native-material-design/ui/card';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
+
+import {
+  ButtonGroupPreview,
+  ButtonPreview,
+  ExtendedFABPreview,
+  FABMenuPreview,
+  FABPreview,
+  IconButtonPreview,
+  SplitButtonPreview,
+} from '../../components/home/button-previews';
+import { PreviewFrame } from '../../components/home/preview-frame';
 
 const HERO_VIDEO_URL =
   'https://kstatic.googleusercontent.com/files/957183d66ec5fd675f9aad6974f12fcf231bb370922c3719b74ee95d5b9def6efe2f8ebdff687440c688fd14ffc3da460013010ad90dffd34e05b525acbb65f8';
@@ -27,7 +39,9 @@ const M3_IMG = (id: string) =>
 type ComponentItem = {
   label: string;
   description: string;
-  image: string;
+  /** The live component the card shows. A card without one shows `image`. */
+  preview?: ComponentType;
+  image?: string;
   route?: Href;
 };
 
@@ -44,43 +58,43 @@ const SECTIONS: Section[] = [
         label: 'Button groups',
         description: 'Organize buttons and add interactions between them',
         route: '/components/button-groups',
-        image: M3_IMG('projects/m3/images/ma6q2gsx-button group.png'),
+        preview: ButtonGroupPreview,
       },
       {
         label: 'Buttons',
         description: 'Prompt most actions in a UI',
         route: '/components/buttons',
-        image: M3_IMG('projects/m3/images/ma6q4px1-2x1-light.png'),
+        preview: ButtonPreview,
       },
       {
         label: 'Extended FABs',
         description: 'Help people take primary actions',
         route: '/components/extended-fabs',
-        image: M3_IMG('projects/m3/images/ma6q6y1e-2x1-light.png'),
+        preview: ExtendedFABPreview,
       },
       {
         label: 'FAB menu',
         description: 'Opens from a FAB to display related actions',
         route: '/components/fab-menu',
-        image: M3_IMG('projects/m3/images/ma6q93rk-fab menu.png'),
+        preview: FABMenuPreview,
       },
       {
         label: 'FABs',
         description: 'Floating action buttons for primary actions',
         route: '/components/fabs',
-        image: M3_IMG('projects/m3/images/ma6qai8w-2x1-light.png'),
+        preview: FABPreview,
       },
       {
         label: 'Icon buttons',
         description: 'Take actions with a single tap',
         route: '/components/icon-buttons',
-        image: M3_IMG('projects/m3/images/ma6qcchq-2x1-light.png'),
+        preview: IconButtonPreview,
       },
       {
         label: 'Split button',
         description: 'Open a menu for more options related to an action',
         route: '/components/split-buttons',
-        image: M3_IMG('projects/m3/images/ma6qg2mt-split-button.png'),
+        preview: SplitButtonPreview,
       },
     ],
   },
@@ -284,6 +298,7 @@ const SECTIONS: Section[] = [
 function ComponentCard({ item }: { item: ComponentItem }) {
   const router = useRouter();
   const implemented = !!item.route;
+  const Preview = item.preview;
 
   return (
     <Card
@@ -292,7 +307,13 @@ function ComponentCard({ item }: { item: ComponentItem }) {
       disabled={!implemented}
       onPress={item.route ? () => router.push(item.route!) : undefined}
     >
-      <Image source={{ uri: item.image }} style={styles.cardPreview} resizeMode="cover" />
+      {Preview ? (
+        <PreviewFrame>
+          <Preview />
+        </PreviewFrame>
+      ) : (
+        <Image source={{ uri: item.image }} style={styles.cardPreview} resizeMode="cover" />
+      )}
       <View style={styles.cardBody}>
         <Text variant="headline" size="small" style={!implemented ? styles.labelDisabled : undefined} numberOfLines={1}>
           {item.label}
@@ -477,8 +498,8 @@ const styles = StyleSheet.create((theme, rt) => ({
     borderBottomEndRadius: theme.shape.medium,
   },
   cardBody: {
-    padding: 24,
-    gap: 4,
+    padding: theme.spacing[300],
+    gap: theme.spacing[50],
   },
   cardDescription: {
     color: theme.scheme.onSurfaceVariant,
