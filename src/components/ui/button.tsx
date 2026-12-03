@@ -10,6 +10,7 @@ import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reani
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Pressable, type PressableProps, type TapEvent } from '@/components/custom/pressable';
+import { NO_EDGES, SeamSlot, useInSeamScope } from '@/components/custom/seam-scope';
 import { StateLayer } from '@/components/custom/state-layer';
 import { type ShapeSpec, type ShapeToken, Surface, type SurfaceInteractions } from '@/components/custom/surface';
 import type { IconProps } from '@/components/ui/icon';
@@ -22,7 +23,6 @@ import { firstDefined } from '@/utilities/create-ambient';
 import { useDefaults } from '@/utilities/defaults';
 import { applySeam, seamInteractions, type SeamState } from '@/utilities/edges';
 import { HostFrame, useHostFrame } from '@/utilities/host-frame';
-import { NO_EDGES, SeamSlot, useInSeamScope } from '@/utilities/seam-scope';
 import { useToggleState } from '@/utilities/selection';
 
 // ---------------------------------------------------------------------------

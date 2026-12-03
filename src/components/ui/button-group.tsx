@@ -10,11 +10,12 @@ import { View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { SeamScope } from '@/components/custom/seam-scope';
 import type { ShapeCorner, ShapeToken } from '@/components/custom/surface';
 import type { ScopePosition } from '@/utilities/create-scope';
 import { Defaults } from '@/utilities/defaults';
 import type { Edges } from '@/utilities/edges';
-import { SeamScope, type SeamShared } from '@/utilities/seam-scope';
+import type { SeamShared } from '@/utilities/seam';
 import { type SelectionGroupInput, type SelectionMode, useSelectionGroup } from '@/utilities/selection';
 
 // =============================================================================

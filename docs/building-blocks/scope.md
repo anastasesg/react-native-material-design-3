@@ -2,7 +2,7 @@
 
 > Siblings that register themselves, so a container can tell each one where it sits without scanning its `children`.
 
-Source: [`src/utilities/create-scope.tsx`](../../src/utilities/create-scope.tsx) · The button scope: [`src/utilities/seam-scope.tsx`](../../src/utilities/seam-scope.tsx)
+Source: [`src/utilities/create-scope.tsx`](../../src/utilities/create-scope.tsx) · The button scope: [`src/components/custom/seam-scope.tsx`](../../src/components/custom/seam-scope.tsx) and its types in [`src/utilities/seam.ts`](../../src/utilities/seam.ts)
 
 ---
 
@@ -83,7 +83,7 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 ## Used by
 
-`seam-scope.tsx` makes the one scope that buttons register in, `SeamScope`. It is built from `useScopeValue` and puts its value in the [host frame](./ambients.md) as `seam`, keeping the rest of the frame, so a button finds it with `useInSeamScope()` and a host's own frame, which replaces the one above it, clears it. A container that is not a host and must cut a group off publishes `EMPTY_FRAME`. Its `shared` is `{ layout, edges, slot, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `slot` map (the `containerStyle` and `hitSlop` of the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, publishes one host frame with `edges`, `selection` and `slot` for the button, and in a standard group adds `holdWidth` and animates the item's width. The containers never read their children, and the buttons never import a container.
+`seam-scope.tsx` makes the one scope that buttons register in, `SeamScope`. It is built from `useScopeValue` and puts its value in the [host frame](./ambients.md) as `seam`, keeping the rest of the frame, so a button finds it with `useInSeamScope()` and a host's own frame, which replaces the one above it, clears it. A container that is not a host and must cut a group off publishes `EMPTY_FRAME`. Its `shared` is a `SeamShared`, declared in `src/utilities/seam.ts` so the host frame can name it without importing a component, `{ layout, edges, slot, selection }`: the layout (`connected`, `standard` with its `grow` list and slack, or `plain`), the `Edges` per position, an optional `slot` map (the `containerStyle` and `hitSlop` of the button in that position only, which the split button uses for the paddings of each half), and the group's selection. `Button` and `IconButton` read `useInSeamScope()` and, inside a scope, wrap their body in a `SeamSlot`, which registers, publishes one host frame with `edges`, `selection` and `slot` for the button, and in a standard group adds `holdWidth` and animates the item's width. The containers never read their children, and the buttons never import a container.
 
 [`ButtonGroup`](../components/button-group.md) and [`SplitButton`](../components/split-button.md) provide it. The group passes the corners per position. The split button gives its first position the leading half's corners and paddings and its last position the trailing half's, and its trailing corner follows `open`. The standard group's slot reads `index` and `count` in its neighbour geometry, in a worklet that finds the pressed item's neighbours without capturing a number that reordering could leave stale.
 
@@ -93,4 +93,4 @@ In RTL a horizontal row runs right to left, and `x` is measured from the left, s
 
 [`List`](../components/lists.md) creates a vertical scope of its own with nothing shared. Each `ListItem` registers in it, reads its `position`, and in a segmented list turns it into the `Edges` for its corners. A `ListItem` outside a `List` finds no scope through `useInScope()` and stands alone.
 
-<!-- docs-sync: 6fabf162ccbe -->
+<!-- docs-sync: 6973b3458f4e -->

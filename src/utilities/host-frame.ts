@@ -6,7 +6,7 @@ import type { Content } from '@/utilities/content';
 import { useStableValue } from '@/utilities/create-ambient';
 import type { Edges } from '@/utilities/edges';
 import type { LayoutMotion } from '@/utilities/layout-motion';
-import type { SeamValue } from '@/utilities/seam-scope';
+import type { SeamValue } from '@/utilities/seam';
 import type { Selection } from '@/utilities/selection';
 
 /**

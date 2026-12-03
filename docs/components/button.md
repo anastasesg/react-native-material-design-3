@@ -286,7 +286,7 @@ When the `selection` of the host frame sets `selected`, the button is a toggle i
 
 ### Group slot
 
-`Button` is a thin outer component around `ButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), `Button` wraps `ButtonBody` in a `SeamSlot` from `src/utilities/seam-scope.tsx`. The slot registers the button with the scope, so it knows its position, and publishes the `edges` and `selection` the body reads, and a `holdWidth` and a `slot` when the group has them, unless an explicit `edges` is already set above the button (an empty one does not count). In a standard group it also animates the item's width. Outside a scope the body renders directly and nothing extra is allocated. A `style` with a `width` makes the button opt out of the width geometry. `value` is read by the slot only: it keys the button in the group's selection, and a dev warning fires when it is set outside a `ButtonGroup`, or in one that manages no selection (and when a selecting group's button has none).
+`Button` is a thin outer component around `ButtonBody`, which is everything documented here. Inside a scope (a `ButtonGroup` or a `SplitButton`), `Button` wraps `ButtonBody` in a `SeamSlot` from `src/components/custom/seam-scope.tsx`. The slot registers the button with the scope, so it knows its position, and publishes the `edges` and `selection` the body reads, and a `holdWidth` and a `slot` when the group has them, unless an explicit `edges` is already set above the button (an empty one does not count). In a standard group it also animates the item's width. Outside a scope the body renders directly and nothing extra is allocated. A `style` with a `width` makes the button opt out of the width geometry. `value` is read by the slot only: it keys the button in the group's selection, and a dev warning fires when it is set outside a `ButtonGroup`, or in one that manages no selection (and when a selecting group's button has none).
 
 The slot mounts the button only once it has registered, which is one commit after the group's first render. A consumer `ref` or `interactionRef` on a button in a group is therefore `null` during the parent's mount effects, and set from the next commit. A standalone button is unaffected.
 
@@ -479,4 +479,4 @@ const elevation = useSharedValue(1);
 </Button>;
 ```
 
-<!-- docs-sync: 9ebc8222761c -->
+<!-- docs-sync: 6b5d1f779fb5 -->

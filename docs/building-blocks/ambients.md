@@ -308,4 +308,4 @@ For their content, both publish one host frame with `content` and `selection` se
 
 See [Button](../components/button.md#ambients) and [IconButton](../components/icon-button.md#ambients).
 
-<!-- docs-sync: 5c26155f5223 -->
+<!-- docs-sync: 6f7ed3b4e2fe -->

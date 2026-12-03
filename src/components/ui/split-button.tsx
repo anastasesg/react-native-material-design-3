@@ -10,6 +10,7 @@ import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSpring } f
 import { StyleSheet } from 'react-native-unistyles';
 
 import type { TapEvent } from '@/components/custom/pressable';
+import { SeamScope } from '@/components/custom/seam-scope';
 import type { ShapeToken } from '@/components/custom/surface';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import { Icon, type IconProps } from '@/components/ui/icon';
@@ -19,7 +20,7 @@ import { createComponentContext } from '@/utilities/create-component-context';
 import { Defaults } from '@/utilities/defaults';
 import type { Edges } from '@/utilities/edges';
 import { HostFrame } from '@/utilities/host-frame';
-import { SeamScope, type SeamShared } from '@/utilities/seam-scope';
+import type { SeamShared } from '@/utilities/seam';
 
 // ---------------------------------------------------------------------------
 // Types

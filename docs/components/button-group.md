@@ -27,7 +27,7 @@ import { Text } from 'react-native-material-design/ui/text';
 </ButtonGroup>;
 ```
 
-The group never reads its children, and they never read the group. It puts what the buttons aim at in a [scope](../building-blocks/scope.md) (`SeamScope`, in `src/utilities/seam-scope.tsx`), and each `Button` or `IconButton` inside wraps itself in a slot that registers there, so it knows where it sits. That is why the buttons carry no `toggle`, no `size` and no corner props.
+The group never reads its children, and they never read the group. It puts what the buttons aim at in a [scope](../building-blocks/scope.md) (`SeamScope`, in `src/components/custom/seam-scope.tsx`), and each `Button` or `IconButton` inside wraps itself in a slot that registers there, so it knows where it sits. That is why the buttons carry no `toggle`, no `size` and no corner props.
 
 - `ButtonGroup` provides `Defaults` for `button` and `iconButton` (`size`, `shape`, `disabled`, and for icon buttons `style` and `hitSlop`), and the scope with the corners per position, the selection and the layout.
 - The slot of each button publishes one host frame with `edges` (the corners for its position, unless an explicit `edges` is already set) and `selection` (its selected state, when the group manages one). In a standard group it also publishes `holdWidth`.
@@ -254,4 +254,4 @@ function PillPair({ children }: { children: ReactNode }) {
 }
 ```
 
-<!-- docs-sync: 6b1ee3c25080 -->
+<!-- docs-sync: 0a22467d7042 -->
