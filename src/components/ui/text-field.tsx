@@ -30,9 +30,9 @@ import { Pressable, type PressableProps, useInteraction } from '@/components/cus
 import { Text } from '@/components/ui/text';
 import { useMotionConfig } from '@/hooks/use-motion-config';
 import type { Scheme } from '@/theme/scheme';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { HostFrame } from '@/utilities/host-frame';
 
 // Themed TextInput: cursor, selection and placeholder colors follow theme changes without a re-render.
 const UniTextInput = withUnistyles(NativeTextInput);
@@ -475,16 +475,16 @@ function TextFieldLeading({ style, children }: TextFieldLeadingProps) {
     };
   }, [leadingInset]);
 
-  const content: Content = {
-    icon: { color: disabled ? 'onSurface' : 'onSurfaceVariant', size: ICON_SIZE },
-    dimmed: disabled,
-  };
+  const frame = React.useMemo<HostFrame>(
+    () => ({
+      content: { icon: { color: disabled ? 'onSurface' : 'onSurfaceVariant', size: ICON_SIZE }, dimmed: disabled },
+    }),
+    [disabled],
+  );
 
   return (
     <View style={[styles.leading, style]}>
-      <ContentAmbient reset value={content}>
-        {children}
-      </ContentAmbient>
+      <HostFrame value={frame}>{children}</HostFrame>
     </View>
   );
 }
@@ -503,16 +503,14 @@ function TextFieldLeading({ style, children }: TextFieldLeadingProps) {
 function TextFieldTrailing({ style, children }: TextFieldTrailingProps) {
   const { disabled, error } = useTextField();
 
-  const content: Content = {
-    icon: { color: getTrailingIconColor(error, disabled), size: ICON_SIZE },
-    dimmed: disabled,
-  };
+  const frame = React.useMemo<HostFrame>(
+    () => ({ content: { icon: { color: getTrailingIconColor(error, disabled), size: ICON_SIZE }, dimmed: disabled } }),
+    [error, disabled],
+  );
 
   return (
     <View style={[styles.trailing, style]}>
-      <ContentAmbient reset value={content}>
-        {children}
-      </ContentAmbient>
+      <HostFrame value={frame}>{children}</HostFrame>
     </View>
   );
 }

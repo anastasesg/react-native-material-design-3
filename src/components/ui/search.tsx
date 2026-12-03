@@ -35,9 +35,9 @@ import { IconButton, type IconButtonProps } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { useMotionConfig } from '@/hooks/use-motion-config';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { HostFrame } from '@/utilities/host-frame';
 
 // Themed TextInput: cursor, selection and placeholder colors follow theme changes without a re-render.
 const UniTextInput = withUnistyles(NativeTextInput);
@@ -507,14 +507,15 @@ function SearchLeading({ style, children }: SearchLeadingProps) {
   useLeadingRegistration();
 
   // md.comp.search-bar.leading-icon.color
-  const content: Content = { icon: { color: 'onSurface', size: ICON_SIZE }, dimmed: disabled };
+  const frame = React.useMemo<HostFrame>(
+    () => ({ content: { icon: { color: 'onSurface', size: ICON_SIZE }, dimmed: disabled } }),
+    [disabled],
+  );
 
   return (
     <View style={[searchStyles.leading, style]}>
       <Defaults value={LEADING_DEFAULTS}>
-        <ContentAmbient reset value={content}>
-          {children}
-        </ContentAmbient>
+        <HostFrame value={frame}>{children}</HostFrame>
       </Defaults>
     </View>
   );

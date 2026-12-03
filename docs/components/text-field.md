@@ -108,9 +108,9 @@ The indicator and the outline animate a border width. That is a layout property,
 
 `TextFieldContainer` sets `Defaults` for `iconButton` to small and standard (and disabled when the field is), with a margin that pulls the button to the end edge like the trailing slot. The `Defaults` sit on the row only, so the supporting text and anything around the field keep their own look. A prop on an icon button still wins.
 
-`TextFieldLeading` and `TextFieldTrailing` publish [`Content`](../building-blocks/ambients.md#content) for their icon: 24dp in `onSurfaceVariant`, `error` for the trailing one while the field is in error, and dimmed `onSurface` while it is disabled.
+`TextFieldLeading` and `TextFieldTrailing` each publish one `HostFrame` with the [`Content`](../building-blocks/ambients.md#content) of their icon: 24dp in `onSurfaceVariant`, `error` for the trailing one while the field is in error, and dimmed `onSurface` while it is disabled.
 
-`TextField` reads and resets no `Edges` or `Selection`.
+`TextField` reads no `Edges` or `Selection`. The frame of each slot replaces the one outside, so what a group around the field gives does not reach the slot's content.
 
 ---
 
@@ -141,4 +141,4 @@ The indicator and the outline animate a border width. That is a layout property,
 - The label's resting position assumes a 56dp container, so a multiline field keeps its label at the 56dp middle.
 - Text areas and a character counter are not built.
 
-<!-- docs-sync: 589c67fa1fd3 -->
+<!-- docs-sync: 7c5b302b9f77 -->

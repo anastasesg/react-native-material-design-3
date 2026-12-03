@@ -157,7 +157,7 @@ The overlay is an RN `Modal`, like the library's other overlays, because the lib
 
 `DialogActions` sets `Defaults` for `button` to the text variant. `DialogHeader` does the same and also sets `iconButton` to standard, so the buttons a consumer places in either row look as the spec draws them. The defaults sit on those two rows only, so a button inside `DialogContent` keeps its own look, and a prop on a button still wins.
 
-`DialogMedia` publishes [`Content`](../building-blocks/ambients.md#content) for its icon: 24dp in `secondary`.
+`DialogMedia` publishes one `HostFrame` with the [`Content`](../building-blocks/ambients.md#content) of its icon: 24dp in `secondary`. The frame replaces the one outside, so nothing a parent set reaches the media.
 
 `DialogView` reads no ambient. Its `OverlayCard` resets `Edges`, `Selection`, `Content` and the seam scope around the container. A `Modal` keeps React context, so without the reset a dialog opened from inside a `ButtonGroup` would give its buttons the group's seam.
 
@@ -196,4 +196,4 @@ In `__DEV__` mode, warnings fire for:
 - A scrim press closes a basic dialog, though the spec says a basic dialog needs an operation to close.
 - The full-screen container is as high as the window (`rt.screen.height`, set by `OverlayCard`), not as high as its parent, because `Surface`'s outer view has no height for a percentage to resolve against.
 
-<!-- docs-sync: 6dd15a120b4d -->
+<!-- docs-sync: 21b274726036 -->

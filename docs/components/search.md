@@ -120,11 +120,11 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 
 `SearchBar` and `SearchHeader` set `Defaults` for `iconButton` to small and standard (and disabled when the search is), so the icon buttons a consumer places in either row look as the spec draws them. The `Defaults` sit on the two rows only, so a button inside `SearchContent` keeps its own look. A prop on an icon button still wins.
 
-`SearchLeading` publishes [`Content`](../building-blocks/ambients.md#content) for its icon: 24dp, `onSurface`, and dimmed while the search is disabled.
+`SearchLeading` publishes one `HostFrame` with the [`Content`](../building-blocks/ambients.md#content) of its icon: 24dp, `onSurface`, and dimmed while the search is disabled.
 
 `SearchLeading` and `SearchBack` also set `Defaults` for `iconButton.standardColor` to `onSurface`, the color of the leading icon. A standard icon button in the slot, and the back button, draw their icon and state layer in it. An icon button placed directly in the row keeps `onSurfaceVariant`, the color of the trailing icons. A `variant` or a nested `Defaults` still wins.
 
-`Search` reads and resets no `Edges` or `Selection`.
+`Search` reads no `Edges` or `Selection`. The frame of `SearchLeading` replaces the one outside, so what a group around the search gives does not reach the slot's content.
 
 ---
 
@@ -153,4 +153,4 @@ The overlay is an RN `Modal`, like the library's other overlays. The library has
 - `usePresence` is not used because it ignores reduced motion; the root keeps its own presence on `useMotionConfig`.
 - The divided style and predictive back are not built.
 
-<!-- docs-sync: 4df90877bd88 -->
+<!-- docs-sync: ce36fae82415 -->

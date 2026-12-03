@@ -16,9 +16,9 @@ import { Divider } from '@/components/ui/divider';
 import { Text, type TextProps } from '@/components/ui/text';
 import { useControllableState } from '@/hooks/use-controllable-state';
 import { childGuard } from '@/utilities/children';
-import { type Content, ContentAmbient } from '@/utilities/content';
 import { createComponentContext } from '@/utilities/create-component-context';
 import { type ComponentDefaults, Defaults } from '@/utilities/defaults';
+import { HostFrame } from '@/utilities/host-frame';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -157,7 +157,7 @@ const BASIC_MAX_WIDTH = 560;
 const BASIC_PADDING = 24;
 
 /** md.comp.dialog.with-icon.icon.size and .icon.color: what a bare `Icon` in the media slot takes. */
-const MEDIA_CONTENT: Content = { icon: { color: 'secondary', size: 24 } };
+const MEDIA_FRAME: HostFrame = { content: { icon: { color: 'secondary', size: 24 } } };
 /** Padding between the media and the headline. */
 const MEDIA_GAP = 16;
 /** Padding between the headline and the body. */
@@ -390,9 +390,7 @@ function DialogMedia({ style, children }: DialogMediaProps) {
 
   return (
     <View style={[dialogStyles.media, style]}>
-      <ContentAmbient reset value={MEDIA_CONTENT}>
-        {children}
-      </ContentAmbient>
+      <HostFrame value={MEDIA_FRAME}>{children}</HostFrame>
     </View>
   );
 }
