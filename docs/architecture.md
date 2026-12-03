@@ -36,7 +36,7 @@ Parent components share state with sub-components via React Context, not `cloneE
 | Factory                                   | Behavior                                 | Use Case                                 |
 | ----------------------------------------- | ---------------------------------------- | ---------------------------------------- |
 | `createComponentContext<T>(name)`         | Hook **throws** if used outside provider | Required parent (Dialog → DialogTrigger) |
-| `createOptionalComponentContext<T>(name)` | Hook returns **null** if no provider     | Optional parent (Pressable → StateLayer) |
+| `createOptionalComponentContext<T>(name)` | Hook returns **null** if no provider     | Optional parent (ChipGroup → Chip)       |
 
 Both return a `[Provider, useHook]` tuple:
 
@@ -510,4 +510,4 @@ Followed by, with `// ----` section dividers as in `button.tsx`:
 | `react-native-material-design/navigation/expo/*` | Expo Router adapters                                                                            |
 | `react-native-material-design/utilities/*`       | Composition primitives: `content`, `create-ambient`, `create-scope`, `defaults`, `edges`, `selection`, `slot` (seven explicit entries) |
 
-<!-- docs-sync: b1af61465c0f -->
+<!-- docs-sync: 2fb7f27428dd -->

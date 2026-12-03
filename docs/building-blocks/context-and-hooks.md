@@ -35,11 +35,11 @@ Error message: `<Dialog> sub-component used outside of <Dialog>.`
 Creates a context where the hook returns **null** when no provider is present. Use for building blocks that can work independently.
 
 ```tsx
-const [InteractionProvider, useInteraction] = createOptionalComponentContext<InteractionProgress>('Interaction');
+const [ChipGroupProvider, useChipGroup] = createOptionalComponentContext<ChipGroupCtx>('ChipGroup');
 
-// In StateLayer (gracefully handles missing Pressable):
-const progress = useInteraction();
-if (!progress) return { backgroundColor: 'transparent', opacity: 0 };
+// In Chip (works on its own and inside a ChipGroup):
+const group = useChipGroup();
+const item = useSelectionItem(group?.selection ?? null, value);
 ```
 
 ### When to Use Which
@@ -52,7 +52,7 @@ if (!progress) return { backgroundColor: 'transparent', opacity: 0 };
 Examples:
 
 - `DialogTrigger` → required (meaningless outside Dialog) → `createComponentContext`
-- `StateLayer` → optional (renders transparent without Pressable) → `createOptionalComponentContext`
+- `Chip` → optional group (works on its own and inside a `ChipGroup`) → `createOptionalComponentContext`
 
 Each such component exports its hook (`useDialog`). The component standard in `.claude/rules/components.md` explains how compound components use these.
 

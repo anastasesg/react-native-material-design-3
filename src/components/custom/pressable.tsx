@@ -1,4 +1,4 @@
-import React, { useImperativeHandle, useMemo } from 'react';
+import React, { createContext, useContext, useImperativeHandle, useMemo } from 'react';
 import type { Insets, NativeSyntheticEvent, StyleProp, TargetedEvent, ViewProps, ViewStyle } from 'react-native';
 import { View } from 'react-native';
 import type {
@@ -23,7 +23,6 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { type MotionSpeed, useMotionConfig } from '@/hooks/use-motion-config';
 import type { MotionScheme } from '@/theme/motion';
-import { createOptionalComponentContext } from '@/utilities/create-component-context';
 
 // ---------------------------------------------------------------------------
 // Event types — re-exported for consumers
@@ -65,15 +64,40 @@ type InteractionProgress = {
   spatial: InteractionSet;
 };
 
-const [InteractionProvider, useInteraction] = createOptionalComponentContext<InteractionProgress>('Interaction');
+/**
+ * What one level gives the components directly inside it: the `progress` they read, and the `drive` the
+ * nearest `Pressable` drives instead of its own. A `Pressable` publishes `{ progress }` alone, so a nested
+ * `Pressable` never picks up the `drive` meant for its parent.
+ */
+type InteractionValue = {
+  progress: InteractionProgress | null;
+  drive?: InteractionProgress;
+};
+
+const InteractionContext = createContext<InteractionValue | null>(null);
+InteractionContext.displayName = 'Interaction';
 
 /**
- * Ambient that hands the nearest `Pressable` a progress object to drive instead of its own.
+ * The progress of the nearest `Pressable`, driven by it: `null` without one.
+ */
+function useInteraction(): InteractionProgress | null {
+  return useContext(InteractionContext)?.progress ?? null;
+}
+
+/**
+ * Hands the nearest `Pressable` a progress object to drive instead of its own.
  * Provide it from a wrapper that must own the press progress of a child it does not know about.
  * `Pressable` clears it for its subtree, so a nested `Pressable` never picks up its parent's.
+ * `value={null}` clears a hoist from above, and keeps the progress that `useInteraction()` returns.
  */
-const [HoistInteraction, useHoistedInteraction] =
-  createOptionalComponentContext<InteractionProgress>('HoistInteraction');
+function HoistInteraction({ value, children }: { value: InteractionProgress | null; children?: React.ReactNode }) {
+  const parent = useContext(InteractionContext)?.progress ?? null;
+  const next = useMemo<InteractionValue>(
+    () => (value ? { progress: parent, drive: value } : { progress: parent }),
+    [parent, value],
+  );
+  return <InteractionContext value={next}>{children}</InteractionContext>;
+}
 
 /**
  * Creates the eight spring-driven shared values a `Pressable` drives (four interactions on
@@ -273,9 +297,10 @@ function Pressable({
   styles.useVariants({ disabled });
 
   // Progress this Pressable drives: the prop, then a hoisting ancestor, then its own.
-  const hoisted = useHoistedInteraction();
+  const hoisted = useContext(InteractionContext)?.drive;
   const own = useInteractionProgress();
   const progress = interaction ?? hoisted ?? own;
+  const published = useMemo<InteractionValue>(() => ({ progress }), [progress]);
   const { press: ePress, hover: eHover, focus: eFocus, drag: eDrag } = progress.effects;
   const { press: sPress, hover: sHover, focus: sFocus, drag: sDrag } = progress.spatial;
 
@@ -468,10 +493,8 @@ function Pressable({
         style={[styles.root, style]}
         {...viewProps}
       >
-        <InteractionProvider value={progress}>
-          {/* A nested Pressable drives its own progress, not the one hoisted to this one. */}
-          <HoistInteraction value={null}>{children}</HoistInteraction>
-        </InteractionProvider>
+        {/* Publishing `{ progress }` alone drops the hoist, so a nested Pressable drives its own progress. */}
+        <InteractionContext value={published}>{children}</InteractionContext>
       </View>
     </GestureDetector>
   );

@@ -57,7 +57,7 @@ On native, `onLayout` on a `Pressable` reports `x` and `y` as 0, because the ges
 
 ## Interaction Progress
 
-Pressable creates 8 SharedValues (4 interactions × 2 spring channels) and provides them to children via `InteractionProvider`:
+Pressable creates 8 SharedValues (4 interactions × 2 spring channels) and provides them to children through one interaction context, which `useInteraction()` reads:
 
 ```
 InteractionProgress
@@ -122,7 +122,7 @@ function Item({ children }: { children: ReactNode }) {
 <Pressable interaction={interaction} onPress={handlePress} />;
 ```
 
-A Pressable drives the first of these that is present: its `interaction` prop, the nearest `HoistInteraction`, its own progress. `HoistInteraction` reaches only the nearest Pressable: every Pressable clears it for its subtree, so a nested Pressable drives its own progress. `useInteraction()` in the children returns whichever object was driven, so `StateLayer` and `Surface` need no change.
+A Pressable drives the first of these that is present: its `interaction` prop, the nearest `HoistInteraction`, its own progress. The progress a component reads and the progress handed down to be driven share one interaction context, `{ progress, drive }`. `HoistInteraction` sets `drive` and keeps the `progress` of the level above. `value={null}` clears `drive` and keeps `progress`. `HoistInteraction` reaches only the nearest Pressable: every Pressable publishes `{ progress }` alone for its subtree, so a nested Pressable drives its own progress. `useInteraction()` in the children returns whichever object was driven, so `StateLayer` and `Surface` need no change.
 
 A Pressable always allocates its own eight shared values, because hooks cannot allocate lazily. When progress is handed in, those stay unused. With no prop and no provider, nothing differs from before.
 
@@ -298,4 +298,4 @@ import { Surface } from '@/components/custom/surface';
 
 The building blocks inside read interaction progress automatically via `useInteraction()` — no wiring needed.
 
-<!-- docs-sync: 7fccb791c657 -->
+<!-- docs-sync: 545b7301aee0 -->
