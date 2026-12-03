@@ -2,13 +2,24 @@
  * Dev-only stress screen for the host frame plan (docs/HOST_FRAME_PLAN.md, D1).
  *
  * Each section renders inside a React `<Profiler>` that sums `actualDuration` per commit,
- * split into mount and update. The totals live in a ref, never in state, so recording a
- * commit does not cause another one. "Log baseline" prints one block to paste into the log.
+ * split into mount and update. The list section also profiles its control buttons and its `List`
+ * on their own, and can memoize its rows and run each press series on a timer (A5). The totals live in a
+ * ref, never in state, so recording a commit does not cause another one. "Log baseline" prints one block to paste into the log.
  *
  * Profiler timings exist only in development builds: compare runs on the same build and device.
  */
 import { useRouter } from 'expo-router';
-import React, { Profiler, type ProfilerOnRenderCallback, useCallback, useRef, useState } from 'react';
+import React, {
+  createContext,
+  memo,
+  Profiler,
+  type ProfilerOnRenderCallback,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Platform, ScrollView, View } from 'react-native';
 import { Button } from 'react-native-material-design/ui/button';
 import { ButtonGroup } from 'react-native-material-design/ui/button-group';
@@ -24,9 +35,14 @@ import { StyleSheet } from 'react-native-unistyles';
 const SECTIONS = ['buttons', 'list', 'groups', 'split', 'menu'] as const;
 type SectionId = (typeof SECTIONS)[number];
 
+// `list-controls` and `list-items` nest inside `list`: they split the list's cost into the control buttons
+// and the `List` with its items (A5). Their numbers are part of the `list` row, not additional to it.
+const STAT_IDS = ['buttons', 'list', 'list-controls', 'list-items', 'groups', 'split', 'menu'] as const;
+type StatId = (typeof STAT_IDS)[number];
+
 type PhaseStats = { commits: number; total: number; max: number };
 type SectionStats = { mount: PhaseStats; update: PhaseStats };
-type Stats = Record<SectionId, SectionStats>;
+type Stats = Record<StatId, SectionStats>;
 
 const emptyPhase = (): PhaseStats => ({ commits: 0, total: 0, max: 0 });
 
@@ -34,14 +50,16 @@ function emptyStats(): Stats {
   return {
     buttons: { mount: emptyPhase(), update: emptyPhase() },
     list: { mount: emptyPhase(), update: emptyPhase() },
+    'list-controls': { mount: emptyPhase(), update: emptyPhase() },
+    'list-items': { mount: emptyPhase(), update: emptyPhase() },
     groups: { mount: emptyPhase(), update: emptyPhase() },
     split: { mount: emptyPhase(), update: emptyPhase() },
     menu: { mount: emptyPhase(), update: emptyPhase() },
   };
 }
 
-function isSectionId(id: string): id is SectionId {
-  return SECTIONS.some((s) => s === id);
+function isStatId(id: string): id is StatId {
+  return STAT_IDS.some((s) => s === id);
 }
 
 const BUTTON_COUNT = 100;
@@ -60,21 +78,29 @@ const MENU_LABELS = [
   'Info',
 ] as const;
 
+/** Printed with the numbers: the memoized and the plain list are two different cases. Set by the list section. */
+const listMode = { memoizedRows: false };
+
+/** Gap between two presses of "Run list actions", long enough for the layout effects and `onLayout` to settle. */
+const ACTION_GAP_MS = 150;
+
+const ProfileContext = createContext<ProfilerOnRenderCallback>(() => {});
+
 const ms = (n: number) => n.toFixed(2);
 
 function formatStats(stats: Stats, remounts: number): string {
   const lines = [
     'host-frame perf',
-    `platform: ${Platform.OS} ${String(Platform.Version)} | dev: ${String(__DEV__)} | remounts: ${remounts} | at: ${new Date().toISOString()}`,
-    'section  phase   commits  total_ms  mean_ms  max_ms',
+    `platform: ${Platform.OS} ${String(Platform.Version)} | dev: ${String(__DEV__)} | remounts: ${remounts} | memoized rows: ${String(listMode.memoizedRows)} | at: ${new Date().toISOString()}`,
+    'section       phase   commits  total_ms  mean_ms  max_ms',
   ];
-  for (const id of SECTIONS) {
+  for (const id of STAT_IDS) {
     for (const phase of ['mount', 'update'] as const) {
       const p = stats[id][phase];
       const mean = p.commits === 0 ? 0 : p.total / p.commits;
       lines.push(
         [
-          id.padEnd(8),
+          id.padEnd(13),
           phase.padEnd(7),
           String(p.commits).padStart(7),
           ms(p.total).padStart(9),
@@ -106,9 +132,44 @@ function ButtonsSection() {
   );
 }
 
+type RowProps = { id: number; memoize: boolean };
+
+function RowContent({ id }: RowProps) {
+  return (
+    <ListItem onPress={noop}>
+      <ListItemLeading>
+        <Icon name="person" />
+      </ListItemLeading>
+      <ListItemContent>
+        <ListItemLabel>{`Item ${id}`}</ListItemLabel>
+      </ListItemContent>
+    </ListItem>
+  );
+}
+
+/**
+ * One row component for both modes, so switching the mode re-renders the rows instead of remounting them. With
+ * `memoize` on, a press that keeps an item's id re-renders nothing of it from above; with it off, the row
+ * re-renders with its parent as a plain component does.
+ */
+const Row = memo(RowContent, (prev, next) => next.memoize && prev.memoize && prev.id === next.id);
+
+const sleep = (time: number) => new Promise<void>((resolve) => setTimeout(resolve, time));
+
 function ListSection() {
+  const onRender = useContext(ProfileContext);
   const [ids, setIds] = useState(() => Array.from({ length: LIST_COUNT }, (_, i) => i));
+  const [memoizedRows, setMemoizedRows] = useState(listMode.memoizedRows);
   const nextId = useRef(LIST_COUNT);
+  const running = useRef(false);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const add = () => {
     const id = nextId.current;
@@ -118,32 +179,60 @@ function ListSection() {
   const removeFirst = () => setIds((prev) => prev.slice(1));
   const reverse = () => setIds((prev) => [...prev].reverse());
 
+  // One action repeated, as the baseline's hand-driven run did it (Add x10, Remove first x10, Reverse x5), so
+  // each action's commits and time read on their own after a Reset. A ref guards a second start, because a
+  // state flag would add commits to the numbers.
+  const runSeries = async (step: () => void, times: number) => {
+    if (running.current) return;
+    running.current = true;
+    for (let i = 0; i < times; i += 1) {
+      if (!mounted.current) break;
+      step();
+      await sleep(ACTION_GAP_MS);
+    }
+    running.current = false;
+  };
+
+  const toggleMemoized = () => {
+    listMode.memoizedRows = !listMode.memoizedRows;
+    setMemoizedRows(listMode.memoizedRows);
+  };
+
   return (
     <View style={styles.section}>
-      <View style={styles.row}>
-        <Button variant="tonal" size="small" onPress={add}>
-          <Text>Add</Text>
-        </Button>
-        <Button variant="tonal" size="small" onPress={removeFirst}>
-          <Text>Remove first</Text>
-        </Button>
-        <Button variant="tonal" size="small" onPress={reverse}>
-          <Text>Reverse</Text>
-        </Button>
-        <Text variant="body" size="small">{`${ids.length} items`}</Text>
-      </View>
-      <List variant="segmented" style={styles.stretch}>
-        {ids.map((id) => (
-          <ListItem key={id} onPress={noop}>
-            <ListItemLeading>
-              <Icon name="person" />
-            </ListItemLeading>
-            <ListItemContent>
-              <ListItemLabel>{`Item ${id}`}</ListItemLabel>
-            </ListItemContent>
-          </ListItem>
-        ))}
-      </List>
+      <Profiler id="list-controls" onRender={onRender}>
+        <View style={styles.row}>
+          <Button variant="tonal" size="small" onPress={add}>
+            <Text>Add</Text>
+          </Button>
+          <Button variant="tonal" size="small" onPress={removeFirst}>
+            <Text>Remove first</Text>
+          </Button>
+          <Button variant="tonal" size="small" onPress={reverse}>
+            <Text>Reverse</Text>
+          </Button>
+          <Button variant="outlined" size="small" onPress={() => runSeries(add, 10)}>
+            <Text>Run adds x10</Text>
+          </Button>
+          <Button variant="outlined" size="small" onPress={() => runSeries(removeFirst, 10)}>
+            <Text>Run removes x10</Text>
+          </Button>
+          <Button variant="outlined" size="small" onPress={() => runSeries(reverse, 5)}>
+            <Text>Run reverses x5</Text>
+          </Button>
+          <Button variant="outlined" size="small" toggle selected={memoizedRows} onSelectedChange={toggleMemoized}>
+            <Text>Memoize rows</Text>
+          </Button>
+          <Text variant="body" size="small">{`${ids.length} items`}</Text>
+        </View>
+      </Profiler>
+      <Profiler id="list-items" onRender={onRender}>
+        <List variant="segmented" style={styles.stretch}>
+          {ids.map((id) => (
+            <Row key={id} id={id} memoize={memoizedRows} />
+          ))}
+        </List>
+      </Profiler>
     </View>
   );
 }
@@ -260,7 +349,7 @@ export default function PerfScreen() {
   const [remounts, setRemounts] = useState(0);
 
   const onRender = useCallback<ProfilerOnRenderCallback>((id, phase, actualDuration) => {
-    if (!isSectionId(id)) return;
+    if (!isStatId(id)) return;
     const p = stats.current[id][phase === 'mount' ? 'mount' : 'update'];
     p.commits += 1;
     p.total += actualDuration;
@@ -297,9 +386,11 @@ export default function PerfScreen() {
             <Text variant="title" size="small">
               {title}
             </Text>
-            <Profiler key={`${id}-${remounts}`} id={id} onRender={onRender}>
-              <Component />
-            </Profiler>
+            <ProfileContext value={onRender}>
+              <Profiler key={`${id}-${remounts}`} id={id} onRender={onRender}>
+                <Component />
+              </Profiler>
+            </ProfileContext>
           </View>
         );
       })}
