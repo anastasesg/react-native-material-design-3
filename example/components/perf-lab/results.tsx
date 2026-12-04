@@ -102,15 +102,15 @@ export function Results({ stats, remounts, onView }: ResultsProps) {
   );
 }
 
-const styles = StyleSheet.create(() => ({
+const styles = StyleSheet.create((theme) => ({
   section: {
-    gap: 12,
+    gap: theme.spacing[150],
   },
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 8,
+    gap: theme.spacing[100],
   },
   mono: {
     fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }),

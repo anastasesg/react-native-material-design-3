@@ -23,9 +23,17 @@
 import { useRouter } from 'expo-router';
 import { Profiler, useState } from 'react';
 import { ScrollView, View } from 'react-native';
+import {
+  AppbarContent,
+  AppbarHeader,
+  AppbarLeading,
+  AppbarRow,
+  AppbarTitle,
+} from 'react-native-material-design/ui/app-bar';
 import { Button } from 'react-native-material-design/ui/button';
 import { Divider } from 'react-native-material-design/ui/divider';
 import { Icon } from 'react-native-material-design/ui/icon';
+import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -47,84 +55,92 @@ export default function PerfScreen() {
   const [view, setView] = useState<ViewId>('all');
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <View style={styles.row}>
-        <Button variant="text" onPress={() => router.back()}>
-          <Icon name="arrow_back" />
-          <Text>Back</Text>
-        </Button>
-        <Text variant="title" size="large">
-          Performance lab
+    <View style={styles.screen}>
+      <AppbarHeader variant="small">
+        <AppbarRow>
+          <AppbarLeading>
+            <IconButton accessibilityLabel="Back" tooltip="Back" onPress={() => router.back()}>
+              <Icon name="arrow_back" />
+            </IconButton>
+          </AppbarLeading>
+          <AppbarContent>
+            <AppbarTitle>Performance lab</AppbarTitle>
+          </AppbarContent>
+        </AppbarRow>
+      </AppbarHeader>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <Text variant="body" size="medium" style={styles.hint}>
+          Development builds only. Compare runs on the same build and device.
         </Text>
-      </View>
-      <Text variant="body" size="medium" style={styles.hint}>
-        Development builds only. Compare runs on the same build and device.
-      </Text>
-      <View style={styles.row}>
-        <Button
-          variant="tonal"
-          onPress={() => {
-            clearTimeline();
-            setRemounts((n) => n + 1);
-          }}
-        >
-          <Text>Remount all</Text>
-        </Button>
-      </View>
-      <View style={styles.row}>
-        <Text variant="label" size="large">
-          Mount
-        </Text>
-        {VIEWS.map((v) => (
-          <Button key={v} variant={view === v ? 'filled' : 'outlined'} size="small" onPress={() => setView(v)}>
-            <Text>{v}</Text>
+        <View style={styles.row}>
+          <Button
+            variant="tonal"
+            onPress={() => {
+              clearTimeline();
+              setRemounts((n) => n + 1);
+            }}
+          >
+            <Text>Remount all</Text>
           </Button>
-        ))}
-      </View>
+        </View>
+        <View style={styles.row}>
+          <Text variant="label" size="large">
+            Mount
+          </Text>
+          {VIEWS.map((v) => (
+            <Button key={v} variant={view === v ? 'filled' : 'outlined'} size="small" onPress={() => setView(v)}>
+              <Text>{v}</Text>
+            </Button>
+          ))}
+        </View>
 
-      <Results stats={stats} remounts={remounts} onView={setView} />
+        <Results stats={stats} remounts={remounts} onView={setView} />
 
-      {SECTIONS.filter((id) => view === 'all' || view === id).map((id) => {
-        const { title, Component } = SECTION_VIEWS[id];
-        return (
-          <View key={id} style={styles.section} onLayout={() => stamp(`${id}:onLayout`)}>
-            <Divider />
-            <Text variant="title" size="small">
-              {title}
-            </Text>
-            <ProfileContext value={onRender}>
-              <Profiler key={`${id}-${remounts}`} id={id} onRender={onRender}>
-                <Mark id={id} edge="start" />
-                <Component />
-                <Mark id={id} edge="end" />
-              </Profiler>
-            </ProfileContext>
-          </View>
-        );
-      })}
-    </ScrollView>
+        {SECTIONS.filter((id) => view === 'all' || view === id).map((id) => {
+          const { title, Component } = SECTION_VIEWS[id];
+          return (
+            <View key={id} style={styles.section} onLayout={() => stamp(`${id}:onLayout`)}>
+              <Divider />
+              <Text variant="title" size="small">
+                {title}
+              </Text>
+              <ProfileContext value={onRender}>
+                <Profiler key={`${id}-${remounts}`} id={id} onRender={onRender}>
+                  <Mark id={id} edge="start" />
+                  <Component />
+                  <Mark id={id} edge="end" />
+                </Profiler>
+              </ProfileContext>
+            </View>
+          );
+        })}
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create((theme, rt) => ({
-  root: {
+  screen: {
     flex: 1,
     backgroundColor: theme.scheme.surface,
   },
+  scroll: {
+    flex: 1,
+  },
   content: {
-    gap: 16,
-    paddingTop: rt.insets.top + 8,
-    paddingBottom: rt.insets.bottom + 24,
-    paddingHorizontal: 16,
+    gap: theme.spacing[200],
+    paddingTop: theme.spacing[100],
+    paddingBottom: rt.insets.bottom + theme.spacing[300],
+    paddingHorizontal: theme.spacing[200],
   },
   section: {
-    gap: 12,
+    gap: theme.spacing[150],
   },
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 8,
+    gap: theme.spacing[100],
   },
   hint: {
     color: theme.scheme.onSurfaceVariant,

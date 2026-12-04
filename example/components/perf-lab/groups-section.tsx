@@ -31,8 +31,8 @@ export function GroupsSection() {
   );
 }
 
-const styles = StyleSheet.create(() => ({
+const styles = StyleSheet.create((theme) => ({
   section: {
-    gap: 12,
+    gap: theme.spacing[150],
   },
 }));
