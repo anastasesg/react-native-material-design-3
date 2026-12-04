@@ -47,6 +47,7 @@ export default function ShowcaseScreen() {
           description="A feed of cards that reflows from one to four columns."
           icon="explore"
           tone="secondary"
+          route="/showcase/discover"
         />
         <ShowcaseCard
           title="Plan a trip"

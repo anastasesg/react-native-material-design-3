@@ -1,0 +1,93 @@
+import { useWindowDimensions, View } from 'react-native';
+import { Carousel, CarouselItem } from 'react-native-material-design/ui/carousel';
+import { Icon } from 'react-native-material-design/ui/icon';
+import { Text } from 'react-native-material-design/ui/text';
+import { StyleSheet } from 'react-native-unistyles';
+
+import { MEDIUM_BREAKPOINT } from '../../constants/breakpoints';
+import type { DiscoverItem } from './discover-data';
+
+/**
+ * The content of an item keeps this width however narrow the item gets. A multi-browse carousel squeezes its
+ * outer items to a sliver, and the item clips what does not fit instead of wrapping the title letter by letter.
+ */
+const CONTENT_WIDTH = 160;
+
+type HeroItemProps = {
+  item: DiscoverItem;
+  onPress: () => void;
+};
+
+function HeroItem({ item, onPress }: HeroItemProps) {
+  styles.useVariants({ tone: item.tone });
+
+  return (
+    <CarouselItem style={styles.item} accessibilityLabel={item.title} onPress={onPress}>
+      <View style={styles.content}>
+        <Icon name={item.icon} size={48} style={styles.icon} />
+        <Text variant="title" size="medium" numberOfLines={3} style={styles.title}>
+          {item.title}
+        </Text>
+      </View>
+    </CarouselItem>
+  );
+}
+
+type DiscoverHeroProps = {
+  items: DiscoverItem[];
+  onItemPress: (item: DiscoverItem) => void;
+};
+
+/**
+ * The hero carousel of the Discover feed: multi-browse on a compact window and hero from medium up. The items are
+ * tonal surfaces with a symbol, because the example ships no photos.
+ */
+export function DiscoverHero({ items, onItemPress }: DiscoverHeroProps) {
+  const { width } = useWindowDimensions();
+  const layout = width >= MEDIUM_BREAKPOINT ? 'hero' : 'multi-browse';
+
+  return (
+    // The carousel measures itself once, so a change of layout starts it over.
+    <Carousel key={layout} layout={layout} itemHeight={layout === 'hero' ? 240 : 200}>
+      {items.map((item) => (
+        <HeroItem key={item.id} item={item} onPress={() => onItemPress(item)} />
+      ))}
+    </Carousel>
+  );
+}
+
+const styles = StyleSheet.create((theme) => ({
+  item: {
+    variants: {
+      tone: {
+        primary: { backgroundColor: theme.scheme.primaryContainer },
+        secondary: { backgroundColor: theme.scheme.secondaryContainer },
+        tertiary: { backgroundColor: theme.scheme.tertiaryContainer },
+      },
+    },
+  },
+  content: {
+    width: CONTENT_WIDTH,
+    flex: 1,
+    justifyContent: 'space-between',
+    padding: theme.spacing[200],
+  },
+  icon: {
+    variants: {
+      tone: {
+        primary: { color: theme.scheme.onPrimaryContainer },
+        secondary: { color: theme.scheme.onSecondaryContainer },
+        tertiary: { color: theme.scheme.onTertiaryContainer },
+      },
+    },
+  },
+  title: {
+    variants: {
+      tone: {
+        primary: { color: theme.scheme.onPrimaryContainer },
+        secondary: { color: theme.scheme.onSecondaryContainer },
+        tertiary: { color: theme.scheme.onTertiaryContainer },
+      },
+    },
+  },
+}));
