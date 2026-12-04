@@ -24,9 +24,9 @@ import {
 } from 'react-native-material-design/ui/time-picker';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 const schema = {
   open: { type: 'switch', label: 'Open', default: false },

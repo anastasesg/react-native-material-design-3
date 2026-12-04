@@ -15,7 +15,7 @@ import {
 } from 'react-native-material-design/ui/text-field';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { IconPicker } from './icon-picker';
+import { IconPicker } from '@/components/demo/icon-picker';
 import type {
   ActionField,
   ColorField,
@@ -29,7 +29,8 @@ import type {
   TextField as TextFieldType,
   UntypedConfig,
   UseConfigReturn,
-} from './types';
+} from '@/data/config-types';
+import { capitalize } from '@/utilities/capitalize';
 
 // ---------------------------------------------------------------------------
 // Field renderers
@@ -286,10 +287,6 @@ function FieldRow({ fieldKey, field, config }: { fieldKey: string; field: Config
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function capitalize(s: string) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
 
 // ---------------------------------------------------------------------------
 // Styles

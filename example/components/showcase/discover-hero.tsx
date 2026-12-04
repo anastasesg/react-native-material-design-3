@@ -4,8 +4,8 @@ import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { MEDIUM_BREAKPOINT } from '../../constants/breakpoints';
-import type { DiscoverItem } from './discover-data';
+import { MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
+import type { DiscoverItem } from '@/data/discover-data';
 
 /**
  * The content of an item keeps this width however narrow the item gets. A multi-browse carousel squeezes its

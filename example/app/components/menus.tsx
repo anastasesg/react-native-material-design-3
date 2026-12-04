@@ -20,9 +20,9 @@ import { Text } from 'react-native-material-design/ui/text';
 import type { SelectionGroupInput } from 'react-native-material-design/utilities/selection';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ConfigPanel } from '../../components/demo/config-panel';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { ConfigPanel } from '@/components/demo/config-panel';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 const ITEMS = [
   { icon: 'content_cut', label: 'Cut', shortcut: 'Ctrl+X', description: 'Move to the clipboard' },

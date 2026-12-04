@@ -1,6 +1,13 @@
 import { useCallback, useRef, useState } from 'react';
 
-import type { ActionKeys, ConfigActions, ConfigSchema, ConfigValues, UseConfigReturn, ValueKeys } from './types';
+import type {
+  ActionKeys,
+  ConfigActions,
+  ConfigSchema,
+  ConfigValues,
+  UseConfigReturn,
+  ValueKeys,
+} from '@/data/config-types';
 
 // ---------------------------------------------------------------------------
 // Helpers

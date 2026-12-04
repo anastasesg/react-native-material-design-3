@@ -17,7 +17,7 @@ Creates the example screen for a component, or brings an existing screen in line
 
 1. Run `bash scripts/demo-info.sh <spec-slug>`. Stop if the slug is unknown or the component is not implemented. If the slug has no screen in `scripts/component-map.tsv`, the plan adds the mapping.
 2. Read `.claude/rules/example.md` explicitly. Path-scoped rules do not reliably load for a file that does not exist yet.
-3. Read `example/app/components/buttons.tsx` (the reference), `example/components/demo/types.ts` for the field types, and the screen itself if it exists.
+3. Read `example/app/components/buttons.tsx` (the reference), `example/data/config-types.ts` for the field types, and the screen itself if it exists.
 4. Read the component's source file and `docs/components/<name>.md` for every public prop, variant and size, the sub-components, and which props it can control.
 5. Read `example/app/components/_layout.tsx` (`SCREENS`) and `example/app/components/index.tsx` (`SECTIONS`) for the section names, an icon, and where the entry belongs.
 

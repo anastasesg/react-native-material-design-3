@@ -11,8 +11,8 @@ import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useOpenSettings } from '../../components/shell/app-shell';
-import { ShowcaseCard } from '../../components/showcase/showcase-card';
+import { ShowcaseCard } from '@/components/showcase/showcase-card';
+import { useOpenSettings } from '@/hooks/use-open-settings';
 
 export default function ShowcaseScreen() {
   const openSettings = useOpenSettings();

@@ -4,9 +4,10 @@ import { Icon } from 'react-native-material-design/ui/icon';
 import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
 import { Text } from 'react-native-material-design/ui/text';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
+import { NO_SHAPE_MORPH } from '@/utilities/no-shape-morph';
 
 const schema = {
   variant: {
@@ -33,8 +34,6 @@ const schema = {
   open: { type: 'switch', label: 'Controlled open (trailing)', default: false },
   shapeMorph: { type: 'switch', label: 'Shape morph on press', default: true },
 } as const satisfies ConfigSchema;
-
-const NO_SHAPE_MORPH = {} as const;
 
 export default function SplitButtonsScreen() {
   const config = useConfig(schema);

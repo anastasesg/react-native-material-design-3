@@ -13,7 +13,7 @@ import {
   useFrameHudEnabled,
   useFrameStats,
   useNavigationTiming,
-} from './use-frame-stats';
+} from '@/hooks/use-frame-stats';
 
 // ---------------------------------------------------------------------------
 // Navigation line

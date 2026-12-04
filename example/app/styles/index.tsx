@@ -12,7 +12,7 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useOpenSettings } from '../../components/shell/app-shell';
+import { useOpenSettings } from '@/hooks/use-open-settings';
 
 export default function StylesScreen() {
   const openSettings = useOpenSettings();

@@ -1,17 +1,11 @@
 import type { ReactNode } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { EXPANDED_BREAKPOINT } from '../../constants/breakpoints';
+import { useTwoPanes } from '@/hooks/use-two-panes';
 
 /** Width of the leading pane on expanded windows. */
 const LIST_PANE_WIDTH = 360;
-
-/** Whether the window shows two panes: from the expanded breakpoint up. Below it, one pane shows at a time. */
-export function useTwoPanes(): boolean {
-  const { width } = useWindowDimensions();
-  return width >= EXPANDED_BREAKPOINT;
-}
 
 type TwoPaneProps = {
   /** The leading pane: the list of a list-detail layout. */

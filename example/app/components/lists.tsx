@@ -16,9 +16,10 @@ import {
 } from 'react-native-material-design/ui/lists';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema, ConfigValues } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema, ConfigValues } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
+import { noop } from '@/utilities/noop';
 
 const ITEMS = [
   {
@@ -98,8 +99,6 @@ function toLines(value: string): 1 | 2 | 3 {
   if (value === '2') return 2;
   return 1;
 }
-
-function noop() {}
 
 export default function ListsScreen() {
   const config = useConfig(schema);

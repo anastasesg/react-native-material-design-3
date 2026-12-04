@@ -3,9 +3,9 @@ import { View } from 'react-native';
 import { CircularProgressIndicator, LinearProgressIndicator } from 'react-native-material-design/ui/progress-indicator';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 const schema = {
   type: {

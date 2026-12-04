@@ -11,9 +11,9 @@ import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Text } from 'react-native-material-design/ui/text';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 const schema = {
   variant: {

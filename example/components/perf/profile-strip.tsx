@@ -1,45 +1,12 @@
-import { type ProfilerOnRenderCallback, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import { type RefObject, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-// ---------------------------------------------------------------------------
-// Stats
-// ---------------------------------------------------------------------------
-
-/** What the Profiler reported since the config values last changed. Times are in ms. */
-type RenderStats = { commits: number; last: number; total: number };
-
-const emptyStats = (): RenderStats => ({ commits: 0, last: 0, total: 0 });
+import { emptyRenderStats, type RenderStats } from '@/hooks/use-render-profile';
 
 /** How often the strip looks at the stats. It sets state only when they changed, so an idle screen does not render. */
 const POLL_MS = 250;
-
-/**
- * The `onRender` of the `<Profiler>` around a preview, and the stats it fills. `onRender` closes over the screen's
- * config values: the first commit with values it has not seen clears the tally and is counted in the new one, so the
- * reset does not depend on the order in which effects of siblings run. The stats are read only in callbacks and timers.
- */
-export function useRenderProfile(values: unknown) {
-  const stats = useRef<RenderStats>(emptyStats());
-  const seen = useRef<unknown>(null);
-
-  const onRender = useCallback<ProfilerOnRenderCallback>(
-    (_id, _phase, actualDuration) => {
-      if (seen.current !== values) {
-        seen.current = values;
-        stats.current = emptyStats();
-      }
-      const current = stats.current;
-      current.commits += 1;
-      current.last = actualDuration;
-      current.total += actualDuration;
-    },
-    [values],
-  );
-
-  return { stats, onRender };
-}
 
 // ---------------------------------------------------------------------------
 // ProfileStrip
@@ -54,7 +21,7 @@ type ProfileStripProps = {
  * subtree and updates only its own state, so showing the numbers adds no commit to the tree they measure.
  */
 export function ProfileStrip({ stats }: ProfileStripProps) {
-  const [shown, setShown] = useState<RenderStats>(emptyStats);
+  const [shown, setShown] = useState<RenderStats>(emptyRenderStats);
 
   useEffect(() => {
     const timer = setInterval(() => {

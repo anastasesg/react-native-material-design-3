@@ -41,8 +41,9 @@ import {
 } from 'react-native-material-design/ui/text-field';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { EXPANDED_BREAKPOINT } from '../constants/breakpoints';
-import { setFrameHudEnabled, useFrameHudEnabled } from './perf/use-frame-stats';
+import { EXPANDED_BREAKPOINT } from '@/constants/breakpoints';
+import { setFrameHudEnabled, useFrameHudEnabled } from '@/hooks/use-frame-stats';
+import { capitalize } from '@/utilities/capitalize';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -67,10 +68,6 @@ const REDUCED_MOTION_OPTIONS: readonly { key: string; mode: ReducedMotionMode; l
   { key: 'on', mode: true, label: 'On' },
   { key: 'off', mode: false, label: 'Off' },
 ];
-
-function capitalize(s: string) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
 
 // ---------------------------------------------------------------------------
 // Settings content (shared between Dialog and SideSheet)

@@ -2,10 +2,11 @@ import React, { Profiler } from 'react';
 import { ScrollView } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ProfileStrip, useRenderProfile } from '../perf/profile-strip';
-import { ConfigPanel } from './config-panel';
-import { DemoPreview } from './demo-preview';
-import type { ConfigSchema, ConfigValues, UseConfigReturn } from './types';
+import { ConfigPanel } from '@/components/demo/config-panel';
+import { DemoPreview } from '@/components/demo/demo-preview';
+import { ProfileStrip } from '@/components/perf/profile-strip';
+import type { ConfigSchema, ConfigValues, UseConfigReturn } from '@/data/config-types';
+import { useRenderProfile } from '@/hooks/use-render-profile';
 
 // ---------------------------------------------------------------------------
 // DemoPage

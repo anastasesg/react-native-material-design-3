@@ -4,9 +4,10 @@ import { Button } from 'react-native-material-design/ui/button';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
+import { NO_SHAPE_MORPH } from '@/utilities/no-shape-morph';
 
 const schema = {
   variant: {
@@ -54,8 +55,6 @@ const schema = {
   },
   shapeMorph: { type: 'switch', label: 'Shape morph on press', default: true },
 } as const satisfies ConfigSchema;
-
-const NO_SHAPE_MORPH = {} as const;
 
 /** The schema's number field uses -1 for "variant default"; anything else must be a level 0-5. */
 function toElevationLevel(n: number): ElevationLevel | undefined {

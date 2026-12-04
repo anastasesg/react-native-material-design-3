@@ -3,10 +3,11 @@ import { BackHandler, View } from 'react-native';
 import { Snackbar, SnackbarAction, SnackbarMessage } from 'react-native-material-design/ui/snackbar';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { type Message, MESSAGES } from '../../components/showcase/inbox-data';
-import { InboxDetail } from '../../components/showcase/inbox-detail';
-import { type InboxFilter, InboxList } from '../../components/showcase/inbox-list';
-import { TwoPane, useTwoPanes } from '../../components/showcase/two-pane';
+import { InboxDetail } from '@/components/showcase/inbox-detail';
+import { type InboxFilter, InboxList } from '@/components/showcase/inbox-list';
+import { TwoPane } from '@/components/showcase/two-pane';
+import { type Message, MESSAGES } from '@/data/inbox-data';
+import { useTwoPanes } from '@/hooks/use-two-panes';
 
 type Notice = {
   open: boolean;

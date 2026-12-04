@@ -1,5 +1,5 @@
 import { usePathname, useRouter } from 'expo-router';
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
 import { NavigationBar, NavigationBarItem } from 'react-native-material-design/ui/navigation-bar';
@@ -11,8 +11,9 @@ import {
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { MEDIUM_BREAKPOINT } from '../../constants/breakpoints';
-import { SettingsPanel } from '../settings-panel';
+import { SettingsPanel } from '@/components/settings/settings-panel';
+import { MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
+import { SettingsContext } from '@/hooks/use-open-settings';
 
 type Destination = {
   value: 'components' | 'showcase' | 'styles';
@@ -30,15 +31,6 @@ const DESTINATIONS: Destination[] = [
 function destinationOf(pathname: string): Destination['value'] | undefined {
   const segment = pathname.split('/')[1];
   return DESTINATIONS.find((d) => d.value === segment)?.value;
-}
-
-const SettingsContext = createContext<(() => void) | null>(null);
-
-/** Opens the settings panel, which the shell mounts once for every destination. */
-export function useOpenSettings(): () => void {
-  const open = useContext(SettingsContext);
-  if (!open) throw new Error('useOpenSettings must be used within AppShell');
-  return open;
 }
 
 type AppShellProps = {

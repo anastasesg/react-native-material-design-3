@@ -17,37 +17,33 @@ import {
   FABPreview,
   IconButtonPreview,
   SplitButtonPreview,
-} from '../../components/home/button-previews';
+} from '@/components/home/button-previews';
+import { BadgePreview, DialogPreview, SnackbarPreview, TooltipPreview } from '@/components/home/communication-previews';
+import { CardPreview, CarouselPreview, DividerPreview, ListPreview } from '@/components/home/containment-previews';
+import {
+  AppBarPreview,
+  MenuPreview,
+  SearchPreview,
+  TabsPreview,
+  TextFieldPreview,
+  ToolbarPreview,
+} from '@/components/home/navigation-and-input-previews';
 import {
   NavigationBarPreview,
   NavigationDrawerPreview,
   NavigationRailPreview,
-} from '../../components/home/navigation-previews';
+} from '@/components/home/navigation-previews';
+import { DatePickerPreview, TimePickerPreview } from '@/components/home/picker-previews';
+import { PreviewFrame } from '@/components/home/preview-frame';
+import { LoadingIndicatorPreview, ProgressIndicatorPreview } from '@/components/home/progress-previews';
 import {
-  AppBarPreview,
-  BadgePreview,
-  CardPreview,
-  CarouselPreview,
   CheckboxPreview,
   ChipsPreview,
-  DialogPreview,
-  DividerPreview,
-  ListPreview,
-  MenuPreview,
   RadioButtonPreview,
-  SearchPreview,
   SliderPreview,
-  SnackbarPreview,
   SwitchPreview,
-  TabsPreview,
-  TextFieldPreview,
-  ToolbarPreview,
-  TooltipPreview,
-} from '../../components/home/other-previews';
-import { DatePickerPreview, TimePickerPreview } from '../../components/home/picker-previews';
-import { PreviewFrame } from '../../components/home/preview-frame';
-import { LoadingIndicatorPreview, ProgressIndicatorPreview } from '../../components/home/progress-previews';
-import { BottomSheetPreview, SideSheetPreview } from '../../components/home/sheet-previews';
+} from '@/components/home/selection-previews';
+import { BottomSheetPreview, SideSheetPreview } from '@/components/home/sheet-previews';
 
 const HERO_VIDEO_URL =
   'https://kstatic.googleusercontent.com/files/957183d66ec5fd675f9aad6974f12fcf231bb370922c3719b74ee95d5b9def6efe2f8ebdff687440c688fd14ffc3da460013010ad90dffd34e05b525acbb65f8';

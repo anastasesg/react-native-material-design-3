@@ -30,9 +30,9 @@ import {
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { MEDIUM_BREAKPOINT } from '../../constants/breakpoints';
-import { initialsOf, type Message } from './inbox-data';
-import { useTwoPanes } from './two-pane';
+import { MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
+import { initialsOf, type Message } from '@/data/inbox-data';
+import { useTwoPanes } from '@/hooks/use-two-panes';
 
 export type InboxFilter = 'all' | 'unread' | 'starred';
 

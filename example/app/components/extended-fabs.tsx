@@ -5,9 +5,10 @@ import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ConfigPanel } from '../../components/demo/config-panel';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { ConfigPanel } from '@/components/demo/config-panel';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
+import { NO_SHAPE_MORPH } from '@/utilities/no-shape-morph';
 
 const schema = {
   size: {
@@ -45,8 +46,6 @@ const schema = {
   tooltip: { type: 'text', label: 'Tooltip', default: '' },
   shapeMorph: { type: 'switch', label: 'Shape morph on press', default: true },
 } as const satisfies ConfigSchema;
-
-const NO_SHAPE_MORPH = {} as const;
 
 export default function ExtendedFABsScreen() {
   const config = useConfig(schema);

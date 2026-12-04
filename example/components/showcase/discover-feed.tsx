@@ -4,9 +4,9 @@ import { LoadingIndicator } from 'react-native-material-design/ui/loading-indica
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { EXPANDED_BREAKPOINT, MEDIUM_BREAKPOINT } from '../../constants/breakpoints';
-import { DiscoverCard } from './discover-card';
-import type { DiscoverItem } from './discover-data';
+import { DiscoverCard } from '@/components/showcase/discover-card';
+import { EXPANDED_BREAKPOINT, MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
+import type { DiscoverItem } from '@/data/discover-data';
 
 /** The window width from which the feed shows four columns instead of three. */
 const LARGE_BREAKPOINT = 1200;

@@ -12,7 +12,7 @@ paths:
 
 One file per component in `example/app/components/<route>.tsx`, mapped to its spec slug in `scripts/component-map.tsv`.
 
-- Declare `const schema = { ... } as const satisfies ConfigSchema`. One field per public prop, variant and size of the component, with the component's own default as `default`. Field types are in `example/components/demo/types.ts`: `select`, `switch`, `text`, `slider` (ordered stops such as sizes), `number`, `color`, `symbol` (a Material Symbol picker; `optional: true` allows `''`) and `action`.
+- Declare `const schema = { ... } as const satisfies ConfigSchema`. One field per public prop, variant and size of the component, with the component's own default as `default`. Field types are in `example/data/config-types.ts`: `select`, `switch`, `text`, `slider` (ordered stops such as sizes), `number`, `color`, `symbol` (a Material Symbol picker; `optional: true` allows `''`) and `action`.
 - `const config = useConfig(schema)`, then `<DemoPage schema config renderPreview={(v) => ...} />`. `v` is typed from the schema, so a preview never casts.
 - A screen renders no heading of its own. The app bar shows the `label` and `description` from its `SCREENS` entry.
 - Screens that float an element over the page (menus, sheets, FAB menu) render `ConfigPanel` directly instead of `DemoPage`.
@@ -35,7 +35,7 @@ Use `/new-demo <slug>` to scaffold a screen.
 
 - `any` and `as any` are banned in `example/` (ESLint `no-explicit-any`). The one place that holds untyped access is `useConfig`'s `untyped` accessor, built on `unknown`, which `ConfigPanel` uses to iterate the schema.
 - Import the library through its public entry points: `react-native-material-design/ui/<name>`, `react-native-material-design/navigation/...`, `react-native-material-design` for theme utilities and types. Never import from `../src` or `../lib`.
-- The example keeps relative imports for its own files (`../../components/demo/...`). The `@/*` alias in its tsconfig is unused; the library's `@/`-only rule (`.claude/rules/library-typescript.md`) is for `src/`.
+- The example imports its own files through the `@/*` alias in its tsconfig (`@/hooks/use-config`), never with `../` climbs. Files sit by kind: `app/` (routes only), `components/`, `hooks/`, `data/` and `utilities/`.
 - The example consumes the built library. After changing `src/`, run `bun run build` (or `bun run watch`) before checking the example; `typecheck:example` reads `lib/`.
 - Styles use `StyleSheet.create((theme, rt) => ...)` from unistyles, like the library (`.claude/rules/unistyles.md`).
 

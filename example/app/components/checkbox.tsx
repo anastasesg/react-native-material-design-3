@@ -2,9 +2,9 @@ import React from 'react';
 import { Checkbox, CheckboxToggle } from 'react-native-material-design/ui/checkbox';
 import { Text } from 'react-native-material-design/ui/text';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 const schema = {
   value: {

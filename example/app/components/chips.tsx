@@ -3,9 +3,9 @@ import { Chip, ChipAvatar, ChipGroup, ChipTrailing } from 'react-native-material
 import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
 
-import { DemoPage } from '../../components/demo/demo-page';
-import type { ConfigSchema, ConfigValues } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { DemoPage } from '@/components/demo/demo-page';
+import type { ConfigSchema, ConfigValues } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 const schema = {
   type: {
@@ -50,7 +50,7 @@ function chipParts(v: Values) {
   const checkmark = v.checkmark && v.type === 'filter';
   return [
     v.avatar && v.type === 'input' ? (
-      <ChipAvatar key="avatar" source={require('../../assets/images/react-logo.png')} />
+      <ChipAvatar key="avatar" source={require('@/assets/images/react-logo.png')} />
     ) : null,
     v.icon || checkmark ? (
       <Icon

@@ -1,6 +1,5 @@
 import { usePathname } from 'expo-router';
-import React, { useCallback, useRef } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 import {
   Drawer,
   DrawerAppbar,
@@ -8,21 +7,15 @@ import {
   DrawerTrigger,
 } from 'react-native-material-design/navigation/expo/drawer';
 import { Rail, RailAppbar, RailAppbarTitle } from 'react-native-material-design/navigation/expo/rail';
-import {
-  AppbarActions,
-  AppbarContent,
-  AppbarLeading,
-  AppbarRow,
-  AppbarSubtitle,
-} from 'react-native-material-design/ui/app-bar';
+import { AppbarSubtitle } from 'react-native-material-design/ui/app-bar';
 import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { StyleSheet } from 'react-native-unistyles';
 
-import { markFirstLayout, markRouteChange } from '../../components/perf/use-frame-stats';
-import { useOpenSettings } from '../../components/shell/app-shell';
-import { EXPANDED_BREAKPOINT } from '../../constants/breakpoints';
+import { NavigationTimer, screenLayout } from '@/components/perf/navigation-probes';
+import { ComponentsAppbarBody } from '@/components/shell/components-appbar-body';
+import { EXPANDED_BREAKPOINT } from '@/constants/breakpoints';
+import { useOpenSettings } from '@/hooks/use-open-settings';
 
 type ScreenDef = {
   name: string;
@@ -303,70 +296,24 @@ function ScreenSubtitle() {
   return description ? <AppbarSubtitle>{description}</AppbarSubtitle> : null;
 }
 
-// ---------------------------------------------------------------------------
-// Navigation timing (development builds, for the frame HUD)
-// ---------------------------------------------------------------------------
-
-/**
- * Tells the HUD that the route changed. It renders nothing, and sits ahead of the navigators so that it renders
- * first in the pass that mounts the new screen. Only it re-renders on a route change, not the layout.
- */
-function NavigationTimer() {
-  const pathname = usePathname();
-  markRouteChange(pathname.split('/')[2] ?? 'index');
-  return null;
-}
-
-/** Reports the first layout of one screen to the HUD. */
-function FirstLayoutProbe({ route, children }: { route: string; children: React.ReactNode }) {
-  const reported = useRef(false);
-  const onLayout = useCallback(() => {
-    if (reported.current) return;
-    reported.current = true;
-    markFirstLayout(route);
-  }, [route]);
-
-  return (
-    <View style={styles.screen} onLayout={onLayout}>
-      {children}
-    </View>
-  );
-}
-
-/** Wraps every screen of both navigators. A release build passes nothing, so the screens are not wrapped. */
-const screenLayout = __DEV__
-  ? ({ route, children }: { route: { name: string }; children: React.ReactElement }) => (
-      <FirstLayoutProbe route={route.name}>{children}</FirstLayoutProbe>
-    )
-  : undefined;
-
 function DrawerLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
   return (
     <Drawer
       screenLayout={screenLayout}
       appbar={
         <DrawerAppbar variant="medium-flexible">
-          <AppbarRow>
-            <AppbarLeading>
+          <ComponentsAppbarBody
+            leading={
               <DrawerTrigger asChild>
                 <IconButton accessibilityLabel="Menu">
                   <Icon name="menu" />
                 </IconButton>
               </DrawerTrigger>
-            </AppbarLeading>
-            <AppbarActions>
-              <IconButton accessibilityLabel="Search">
-                <Icon name="search" />
-              </IconButton>
-              <IconButton accessibilityLabel="Settings" onPress={onOpenSettings}>
-                <Icon name="settings" />
-              </IconButton>
-            </AppbarActions>
-          </AppbarRow>
-          <AppbarContent>
-            <DrawerAppbarTitle />
-            <ScreenSubtitle />
-          </AppbarContent>
+            }
+            title={<DrawerAppbarTitle />}
+            subtitle={<ScreenSubtitle />}
+            onOpenSettings={onOpenSettings}
+          />
         </DrawerAppbar>
       }
     >
@@ -388,20 +335,11 @@ function RailLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
       screenLayout={screenLayout}
       appbar={
         <RailAppbar variant="medium-flexible">
-          <AppbarRow>
-            <AppbarActions>
-              <IconButton accessibilityLabel="Search">
-                <Icon name="search" />
-              </IconButton>
-              <IconButton accessibilityLabel="Settings" onPress={onOpenSettings}>
-                <Icon name="settings" />
-              </IconButton>
-            </AppbarActions>
-          </AppbarRow>
-          <AppbarContent>
-            <RailAppbarTitle />
-            <ScreenSubtitle />
-          </AppbarContent>
+          <ComponentsAppbarBody
+            title={<RailAppbarTitle />}
+            subtitle={<ScreenSubtitle />}
+            onOpenSettings={onOpenSettings}
+          />
         </RailAppbar>
       }
     >
@@ -428,9 +366,3 @@ export default function ComponentsLayout() {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-});

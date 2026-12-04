@@ -17,9 +17,9 @@ import {
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ConfigPanel } from '../../components/demo/config-panel';
-import type { ConfigSchema } from '../../components/demo/types';
-import { useConfig } from '../../components/demo/use-config';
+import { ConfigPanel } from '@/components/demo/config-panel';
+import type { ConfigSchema } from '@/data/config-types';
+import { useConfig } from '@/hooks/use-config';
 
 type Destination = {
   value: string;

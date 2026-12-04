@@ -2,8 +2,8 @@ import { Slot } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { FrameHudHost } from '../components/perf/hud';
-import { AppShell } from '../components/shell/app-shell';
+import { FrameHudHost } from '@/components/perf/hud';
+import { AppShell } from '@/components/shell/app-shell';
 
 export default function Layout() {
   return (

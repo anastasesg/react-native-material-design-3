@@ -8,7 +8,7 @@ import { LinearProgressIndicator } from 'react-native-material-design/ui/progres
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { DiscoverItem } from './discover-data';
+import type { DiscoverItem } from '@/data/discover-data';
 
 /** Elevation sets the hierarchy: the lead card lifts, a guide in progress is outlined, the rest sit filled. */
 function variantOf(item: DiscoverItem): CardVariant {

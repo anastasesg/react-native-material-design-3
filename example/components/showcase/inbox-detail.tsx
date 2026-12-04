@@ -16,8 +16,8 @@ import { Text } from 'react-native-material-design/ui/text';
 import { Toolbar, ToolbarContainer } from 'react-native-material-design/ui/toolbars';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { initialsOf, type Message } from './inbox-data';
-import { useTwoPanes } from './two-pane';
+import { initialsOf, type Message } from '@/data/inbox-data';
+import { useTwoPanes } from '@/hooks/use-two-panes';
 
 type InboxDetailProps = {
   /** The open message, or null when nothing is selected, which shows an empty state. */

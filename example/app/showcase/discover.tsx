@@ -24,10 +24,11 @@ import { Tab, Tabs } from 'react-native-material-design/ui/tabs';
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useOpenSettings } from '../../components/shell/app-shell';
-import { categoriesOf, type DiscoverTab, isTab, itemsOf, TABS } from '../../components/showcase/discover-data';
-import { DiscoverFeed } from '../../components/showcase/discover-feed';
-import { DiscoverHero } from '../../components/showcase/discover-hero';
+import { DiscoverFeed } from '@/components/showcase/discover-feed';
+import { DiscoverHero } from '@/components/showcase/discover-hero';
+import { categoriesOf, type DiscoverTab, isTab, itemsOf, TABS } from '@/data/discover-data';
+import { useOpenSettings } from '@/hooks/use-open-settings';
+import { toggled } from '@/utilities/toggled';
 
 /** Items the feed shows before anything loads, and how many each further page adds. */
 const INITIAL_COUNT = 6;
@@ -41,14 +42,6 @@ const LOAD_DISTANCE = 240;
 
 /** The items of the hero carousel: the first few of the tab. */
 const HERO_COUNT = 5;
-
-/** The set with `value` in it or out of it, as a new set. */
-function toggled(set: ReadonlySet<string>, value: string, on: boolean): Set<string> {
-  const next = new Set(set);
-  if (on) next.add(value);
-  else next.delete(value);
-  return next;
-}
 
 /**
  * Discover, the feed canonical layout (m3.material.io/foundations/layout/canonical-examples/feed): a hero carousel
