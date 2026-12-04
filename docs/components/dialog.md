@@ -15,7 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/dialogs/overview) · [Spec
 `Dialog` is state only. A `DialogTrigger` and a `DialogView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens. The dialog's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design-3/ui/button';
 import {
   Dialog,
   DialogActions,
@@ -26,9 +26,9 @@ import {
   DialogMedia,
   DialogTrigger,
   DialogView,
-} from 'react-native-material-design/ui/dialog';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/dialog';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <Dialog>
   <DialogTrigger asChild>

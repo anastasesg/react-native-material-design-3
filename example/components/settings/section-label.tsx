@@ -1,4 +1,4 @@
-import { Text } from 'react-native-material-design/ui/text';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 type SectionLabelProps = {

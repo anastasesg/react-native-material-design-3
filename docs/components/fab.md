@@ -13,8 +13,8 @@ M3 Spec: [Overview](https://m3.material.io/components/floating-action-button/ove
 FAB uses a **compound component** pattern. Instead of passing content via props, consumers place a bare `Icon` inside it:
 
 ```tsx
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 
 <FAB onPress={handleCompose} tooltip="Compose">
   <Icon name="edit" />
@@ -23,7 +23,7 @@ import { Icon } from 'react-native-material-design/ui/icon';
 
 `FAB` publishes one [`HostFrame`](../building-blocks/ambients.md), and the `Icon` takes the icon size for the FAB's `size` (or `fab.iconSize` from [`Defaults`](../building-blocks/ambients.md#defaults)), the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the FAB, and a `style` applies last. The FAB publishes no `text` entry. It has no sub-components, context or hook of its own.
 
-The frame replaces its parent's, so nothing a parent set reaches the FAB's children, and it carries the FAB's own selection: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the FAB is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the FAB's `size`, `colorStyle` or `disabled`.
+The frame replaces its parent's, so nothing a parent set reaches the FAB's children, and it carries the FAB's own selection: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the FAB is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design-3/utilities/selection`. There is no hook for the FAB's `size`, `colorStyle` or `disabled`.
 
 ---
 

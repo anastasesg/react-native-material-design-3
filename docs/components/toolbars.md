@@ -15,10 +15,10 @@ M3 Spec: [Overview](https://m3.material.io/components/toolbars/overview) · [Spe
 `Toolbar` is the layout root. The consumer puts the actions in a `ToolbarContainer` and, for a floating toolbar, a FAB in a `ToolbarFab`. Nothing scans `children`: the slot a child sits in says what it is.
 
 ```tsx
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design/ui/toolbars';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design-3/ui/toolbars';
 
 // Docked: fills the width, along the bottom of the window.
 <Toolbar>

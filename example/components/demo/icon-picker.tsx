@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Icon, Icons, MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design/ui/menus';
-import { Text } from 'react-native-material-design/ui/text';
+import { Icon, Icons, MaterialSymbol } from 'react-native-material-design-3/ui/icon';
+import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design-3/ui/menus';
+import { Text } from 'react-native-material-design-3/ui/text';
 import {
   TextField,
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-} from 'react-native-material-design/ui/text-field';
+} from 'react-native-material-design-3/ui/text-field';
 import { StyleSheet } from 'react-native-unistyles';
 
 type IconPickerProps = {

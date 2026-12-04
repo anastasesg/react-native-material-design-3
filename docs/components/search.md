@@ -15,7 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/search/overview) · [Specs
 `Search` is a compound component with two halves: `SearchBar`, the collapsed pill that sits in the page, and `SearchView`, the expanded overlay. Each half holds its own `SearchInput`, because the bar shows a placeholder and the view's header holds the text field.
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import {
   Search,
   SearchBack,
@@ -25,8 +25,8 @@ import {
   SearchInput,
   SearchLeading,
   SearchView,
-} from 'react-native-material-design/ui/search';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+} from 'react-native-material-design-3/ui/search';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 
 <Search open={open} onOpenChange={setOpen} layout="docked">
   <SearchBar>

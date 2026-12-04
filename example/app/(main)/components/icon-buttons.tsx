@@ -1,6 +1,6 @@
 import React from 'react';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema } from '@/data/config-types';

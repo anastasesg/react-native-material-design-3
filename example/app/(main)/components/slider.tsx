@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { RangeSlider, Slider } from 'react-native-material-design/ui/slider';
+import { RangeSlider, Slider } from 'react-native-material-design-3/ui/slider';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

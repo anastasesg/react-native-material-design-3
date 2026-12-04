@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design-3/ui/button';
 import {
   Dialog,
   DialogActions,
@@ -13,10 +13,10 @@ import {
   DialogMedia,
   DialogTrigger,
   DialogView,
-} from 'react-native-material-design/ui/dialog';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/dialog';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

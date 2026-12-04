@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   Search,
   SearchBack,
@@ -11,8 +11,8 @@ import {
   SearchInput,
   SearchLeading,
   SearchView,
-} from 'react-native-material-design/ui/search';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/search';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

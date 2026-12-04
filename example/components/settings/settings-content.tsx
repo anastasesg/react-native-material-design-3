@@ -1,5 +1,5 @@
 import { ScrollView } from 'react-native';
-import { Divider } from 'react-native-material-design/ui/divider';
+import { Divider } from 'react-native-material-design-3/ui/divider';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DevelopmentSection } from '@/components/settings/development-section';

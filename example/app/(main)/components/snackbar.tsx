@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Snackbar, SnackbarAction, SnackbarClose, SnackbarMessage } from 'react-native-material-design/ui/snackbar';
-import { Text } from 'react-native-material-design/ui/text';
+import { Snackbar, SnackbarAction, SnackbarClose, SnackbarMessage } from 'react-native-material-design-3/ui/snackbar';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

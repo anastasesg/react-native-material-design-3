@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Button } from 'react-native-material-design/ui/button';
-import { Dialog, DialogTrigger } from 'react-native-material-design/ui/dialog';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Snackbar, SnackbarAction, SnackbarMessage } from 'react-native-material-design/ui/snackbar';
-import { Text } from 'react-native-material-design/ui/text';
-import { Tooltip, TooltipTrigger } from 'react-native-material-design/ui/tooltips';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Dialog, DialogTrigger } from 'react-native-material-design-3/ui/dialog';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Snackbar, SnackbarAction, SnackbarMessage } from 'react-native-material-design-3/ui/snackbar';
+import { Text } from 'react-native-material-design-3/ui/text';
+import { Tooltip, TooltipTrigger } from 'react-native-material-design-3/ui/tooltips';
 import { StyleSheet } from 'react-native-unistyles';
 
 // Previews of the Communication components for the All other components section of the home.

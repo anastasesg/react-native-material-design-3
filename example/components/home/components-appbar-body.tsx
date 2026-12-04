@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { AppbarActions, AppbarContent, AppbarLeading, AppbarRow } from 'react-native-material-design/ui/app-bar';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { AppbarActions, AppbarContent, AppbarLeading, AppbarRow } from 'react-native-material-design-3/ui/app-bar';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 
 type ComponentsAppbarBodyProps = {
   /** The menu trigger of the drawer layout. The rail layout has none. */

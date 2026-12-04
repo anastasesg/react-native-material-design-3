@@ -1,8 +1,8 @@
 import React from 'react';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { SplitButton, SplitButtonTrailing } from 'react-native-material-design-3/ui/split-button';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema } from '@/data/config-types';

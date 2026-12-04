@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "react-native-material-design",
+      "name": "react-native-material-design-3",
       "dependencies": {
         "@material/material-color-utilities": "^0.3.0",
         "flubber": "^0.4.2",

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Text } from 'react-native-material-design/ui/text';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

@@ -15,8 +15,8 @@ M3 Spec: [Overview](https://m3.material.io/components/icon-buttons/overview) · 
 IconButton uses a **compound component** pattern. Instead of passing content via props, consumers place a bare `Icon` inside it:
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 
 <IconButton variant="filled" onPress={handleClose} accessibilityLabel="Close">
   <Icon name="close" />
@@ -25,7 +25,7 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 
 `IconButton` publishes `content` in its [host frame](../building-blocks/ambients.md#content), and the `Icon` takes the icon size for the button's `size`, the content color and the disabled opacity from it, with no prop injection or `cloneElement`. The `Icon` is also hidden from screen readers. A prop on the `Icon` wins over the button, and a `style` applies last. The button publishes no `text` entry, so a `Text` inside it keeps its own typography and color. `IconButton` has no sub-components, context or hook of its own.
 
-The button publishes its own `selection` in its [host frame](../building-blocks/ambients.md) for its children: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
+The button publishes its own `selection` in its [host frame](../building-blocks/ambients.md) for its children: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design-3/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
 
 ---
 
@@ -236,7 +236,7 @@ The pressed shape is computed by the module-level helper `getIconButtonPressedSh
 `size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `iconButton` entry, then the built-in default:
 
 ```tsx
-import { Defaults } from 'react-native-material-design/utilities/defaults';
+import { Defaults } from 'react-native-material-design-3/utilities/defaults';
 
 <Defaults value={{ iconButton: { variant: 'tonal', size: 'large' } }}>
   <IconButton tooltip="Add" accessibilityLabel="Add">…</IconButton> {/* large, tonal */}
@@ -430,7 +430,7 @@ export type { IconButtonSelection };
 
 ## Usage Examples
 
-All examples assume `IconButton` from `react-native-material-design/ui/icon-button` and `Icon` from `react-native-material-design/ui/icon`.
+All examples assume `IconButton` from `react-native-material-design-3/ui/icon-button` and `Icon` from `react-native-material-design-3/ui/icon`.
 
 ### Basic Variants
 
@@ -492,8 +492,8 @@ All examples assume `IconButton` from `react-native-material-design/ui/icon-butt
 Put bare icon buttons in the group and give each a `value` when the group manages selection. See [`button-group.md`](./button-group.md). A connected group sets `Defaults` for its icon buttons so their containers sit flush (see [Defaults](#defaults)).
 
 ```tsx
-import { ButtonGroup } from 'react-native-material-design/ui/button-group';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { ButtonGroup } from 'react-native-material-design-3/ui/button-group';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 
 <ButtonGroup size="small" selectionMode="multi">
   <IconButton value="bold" variant="outlined" tooltip="Bold" accessibilityLabel="Bold">

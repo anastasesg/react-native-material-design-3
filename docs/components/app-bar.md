@@ -23,9 +23,9 @@ import {
   AppbarRow,
   AppbarSubtitle,
   AppbarTitle,
-} from 'react-native-material-design/ui/app-bar';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+} from 'react-native-material-design-3/ui/app-bar';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 
 // Small: the title block sits inside the row.
 <Appbar>

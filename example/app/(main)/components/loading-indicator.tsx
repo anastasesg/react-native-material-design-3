@@ -1,5 +1,5 @@
 import React from 'react';
-import { LoadingIndicator } from 'react-native-material-design/ui/loading-indicator';
+import { LoadingIndicator } from 'react-native-material-design-3/ui/loading-indicator';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema } from '@/data/config-types';

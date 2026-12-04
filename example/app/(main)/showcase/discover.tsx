@@ -15,13 +15,13 @@ import {
   AppbarRow,
   AppbarSubtitle,
   AppbarTitle,
-} from 'react-native-material-design/ui/app-bar';
-import { Chip } from 'react-native-material-design/ui/chips';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Snackbar, SnackbarMessage } from 'react-native-material-design/ui/snackbar';
-import { Tab, Tabs } from 'react-native-material-design/ui/tabs';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/app-bar';
+import { Chip } from 'react-native-material-design-3/ui/chips';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Snackbar, SnackbarMessage } from 'react-native-material-design-3/ui/snackbar';
+import { Tab, Tabs } from 'react-native-material-design-3/ui/tabs';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DiscoverFeed } from '@/components/showcase/discover-feed';

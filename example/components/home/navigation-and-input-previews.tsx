@@ -6,22 +6,22 @@ import {
   AppbarLeading,
   AppbarRow,
   AppbarTitle,
-} from 'react-native-material-design/ui/app-bar';
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Menu, MenuTrigger } from 'react-native-material-design/ui/menus';
-import { Search, SearchBar, SearchInput, SearchLeading } from 'react-native-material-design/ui/search';
-import { Tab, Tabs } from 'react-native-material-design/ui/tabs';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/app-bar';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Menu, MenuTrigger } from 'react-native-material-design-3/ui/menus';
+import { Search, SearchBar, SearchInput, SearchLeading } from 'react-native-material-design-3/ui/search';
+import { Tab, Tabs } from 'react-native-material-design-3/ui/tabs';
+import { Text } from 'react-native-material-design-3/ui/text';
 import {
   TextField,
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
   TextFieldSupportingText,
-} from 'react-native-material-design/ui/text-field';
-import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design/ui/toolbars';
+} from 'react-native-material-design-3/ui/text-field';
+import { Toolbar, ToolbarContainer, ToolbarFab } from 'react-native-material-design-3/ui/toolbars';
 import { StyleSheet } from 'react-native-unistyles';
 
 // Previews of the Navigation and input components for the All other components section of the home.

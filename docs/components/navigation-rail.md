@@ -13,9 +13,9 @@ M3 Spec: [Overview](https://m3.material.io/components/navigation-rail/overview) 
 `NavigationRail` holds the expanded state and the active destination. It takes an optional `NavigationRailHeader` and a `NavigationRailItems`. An item holds a bare `Icon`, then a `Text`, then an optional `NavigationRailBadge`. M3 asks for an icon on every item:
 
 ```tsx
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   NavigationRail,
   NavigationRailBadge,
@@ -23,8 +23,8 @@ import {
   NavigationRailItem,
   NavigationRailItems,
   NavigationRailTrigger,
-} from 'react-native-material-design/ui/navigation-rail';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/navigation-rail';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <NavigationRail value={section} onValueChange={setSection}>
   <NavigationRailHeader>
@@ -167,7 +167,7 @@ Pressing an item makes it active, and pressing the active item keeps it active. 
 
 ### Rail navigator
 
-`react-native-material-design/navigation/rail` (React Navigation) and `react-native-material-design/navigation/expo/rail` (Expo Router) draw this rail from the navigator's routes, with a menu button in its header. The navigator takes `mode` (`'standard'` by default), `header` (placed under the menu button), `alignItems`, `expandedWidth` and `appbar`. Each screen takes `railIcon`, `railLabel` (the route name when omitted) and `railSection`, which groups neighbouring screens under a label, with a divider between groups.
+`react-native-material-design-3/navigation/rail` (React Navigation) and `react-native-material-design-3/navigation/expo/rail` (Expo Router) draw this rail from the navigator's routes, with a menu button in its header. The navigator takes `mode` (`'standard'` by default), `header` (placed under the menu button), `alignItems`, `expandedWidth` and `appbar`. Each screen takes `railIcon`, `railLabel` (the route name when omitted) and `railSection`, which groups neighbouring screens under a label, with a divider between groups.
 
 The navigator emits `railItemPress` on every press of an item, the focused one included, and navigates only to a screen that is not focused. Calling `preventDefault()` on the event stops the navigation and leaves a modal rail open. It emits `railOpen` and `railClose` when the rail changes.
 

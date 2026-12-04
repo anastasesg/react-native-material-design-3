@@ -1,8 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon, type MaterialSymbol } from 'react-native-material-design-3/ui/icon';
 import {
   NavigationDrawer,
   NavigationDrawerBadge,
@@ -10,8 +10,8 @@ import {
   NavigationDrawerSection,
   NavigationDrawerTrigger,
   NavigationDrawerView,
-} from 'react-native-material-design/ui/navigation-drawer';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/navigation-drawer';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

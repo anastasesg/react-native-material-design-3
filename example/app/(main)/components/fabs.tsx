@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';

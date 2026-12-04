@@ -19,8 +19,8 @@ A trigger is the part of a component that opens or toggles it: the button that o
 ## Slot
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Slot } from 'react-native-material-design/custom/slot';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Slot } from 'react-native-material-design-3/custom/slot';
 
 <Slot onPress={toggle} aria-expanded={open}>
   <IconButton accessibilityLabel="Menu">
@@ -55,7 +55,7 @@ The child must spread the props it does not know onto its root view. The library
 
 ```tsx
 import { type GestureResponderEvent, Pressable } from 'react-native';
-import { Slot } from 'react-native-material-design/custom/slot';
+import { Slot } from 'react-native-material-design-3/custom/slot';
 
 function MenuTrigger({ asChild = false, onPress, children, ...props }: MenuTriggerProps) {
   const { open, setOpen } = useMenu();

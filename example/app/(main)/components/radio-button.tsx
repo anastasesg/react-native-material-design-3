@@ -1,6 +1,6 @@
 import React from 'react';
-import { RadioButton, RadioButtonGroup, RadioButtonToggle } from 'react-native-material-design/ui/radio-button';
-import { Text } from 'react-native-material-design/ui/text';
+import { RadioButton, RadioButtonGroup, RadioButtonToggle } from 'react-native-material-design-3/ui/radio-button';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema } from '@/data/config-types';

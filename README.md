@@ -83,7 +83,7 @@ module.exports = function (api) {
         'react-native-unistyles/plugin',
         {
           root: 'app', // your app's source directory
-          autoProcessPaths: ['react-native-material-design/lib'],
+          autoProcessPaths: ['react-native-material-design-3/lib'],
         },
       ],
     ],
@@ -91,7 +91,7 @@ module.exports = function (api) {
 };
 ```
 
-The path must be `react-native-material-design/lib`, not the bare package name: `autoProcessPaths` matches by substring of the full file path. In a bare React Native project, also add `'react-native-worklets/plugin'` as the last plugin. See [docs/setup.md](docs/setup.md) for details and the TypeScript setup.
+The path must be `react-native-material-design-3/lib`, not the bare package name: `autoProcessPaths` matches by substring of the full file path. In a bare React Native project, also add `'react-native-worklets/plugin'` as the last plugin. See [docs/setup.md](docs/setup.md) for details and the TypeScript setup.
 
 ### Initialize
 
@@ -99,7 +99,7 @@ Import the init module once at the root of your app. This configures the default
 
 ```tsx
 // App.tsx or _layout.tsx
-import 'react-native-material-design/init';
+import 'react-native-material-design-3/init';
 ```
 
 ### Use a component
@@ -109,9 +109,9 @@ Gesture Handler needs `GestureHandlerRootView` at the root of your app.
 ```tsx
 import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 export default function App() {
   return (
@@ -136,7 +136,7 @@ export default function App() {
 Generate a complete M3 color scheme from a single source color:
 
 ```tsx
-import { generateTheme } from 'react-native-material-design';
+import { generateTheme } from 'react-native-material-design-3';
 
 const light = generateTheme({ dark: false, sourceColor: '#1976D2' }); // light theme from blue
 const dark = generateTheme({ dark: true, sourceColor: '#1976D2' }); // dark theme from blue
@@ -146,7 +146,7 @@ To use a custom source color instead of the default purple, call `configure()` b
 
 ```tsx
 // theme-config.ts — import this before components
-import { configure } from 'react-native-material-design';
+import { configure } from 'react-native-material-design-3';
 
 configure({ sourceColor: '#00796B' });
 ```
@@ -157,7 +157,7 @@ Each theme provides `scheme` (49 color roles), `shape` (border radii), `spacing`
 
 ## Components and roadmap
 
-Components are imported individually from `react-native-material-design/ui/*`.
+Components are imported individually from `react-native-material-design-3/ui/*`.
 
 <!-- roadmap:start -->
 

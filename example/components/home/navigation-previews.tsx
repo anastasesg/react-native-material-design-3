@@ -1,16 +1,16 @@
 import { View } from 'react-native';
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { NavigationBar, NavigationBarItem } from 'react-native-material-design/ui/navigation-bar';
-import { NavigationDrawer, NavigationDrawerTrigger } from 'react-native-material-design/ui/navigation-drawer';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { NavigationBar, NavigationBarItem } from 'react-native-material-design-3/ui/navigation-bar';
+import { NavigationDrawer, NavigationDrawerTrigger } from 'react-native-material-design-3/ui/navigation-drawer';
 import {
   NavigationRail,
   NavigationRailBadge,
   NavigationRailItem,
   NavigationRailItems,
-} from 'react-native-material-design/ui/navigation-rail';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/navigation-rail';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 // ---------------------------------------------------------------------------

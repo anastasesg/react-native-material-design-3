@@ -1,8 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

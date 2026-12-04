@@ -57,7 +57,7 @@ The merged value keeps its identity while its entries stay equal, compared two l
 ## The host frame
 
 ```tsx
-import { EMPTY_FRAME, HostFrame, useHostFrame } from 'react-native-material-design/utilities/host-frame';
+import { EMPTY_FRAME, HostFrame, useHostFrame } from 'react-native-material-design-3/utilities/host-frame';
 ```
 
 A frame is what one level gives the components directly inside it. It is one context (`src/utilities/host-frame.ts`) with one optional field per thing a host can say:
@@ -144,7 +144,7 @@ A component that reads `edges` publishes a frame of its own for its children, wi
 ## Selection
 
 ```tsx
-import { HostFrame } from 'react-native-material-design/utilities/host-frame';
+import { HostFrame } from 'react-native-material-design-3/utilities/host-frame';
 
 <HostFrame extend value={{ selection: { selected, onSelectedChange: setSelected } }}>
   <Button>…</Button>
@@ -203,7 +203,7 @@ Here `useChoiceGroup` reads a context of the consumer's own, which holds what `u
 ## Content
 
 ```tsx
-import { useContent } from 'react-native-material-design/utilities/content';
+import { useContent } from 'react-native-material-design-3/utilities/content';
 ```
 
 The appearance a host gives the [`Icon`](#what-icon-and-text-read) and `Text` placed in it, so a button needs no icon or label part of its own. It travels in the `content` field of the frame and carries appearance only. Selection travels in `selection`.
@@ -282,7 +282,7 @@ A component whose own text or icon must not take a surrounding host's look publi
 ## LayoutMotion
 
 ```tsx
-import { useLayoutMotion } from 'react-native-material-design/utilities/layout-motion';
+import { useLayoutMotion } from 'react-native-material-design-3/utilities/layout-motion';
 ```
 
 How the parts of a host move when the host's own size changes, in the `layoutMotion` field of the frame. It carries one field, `transition`, a Reanimated `LinearTransition`. A host that reflows its children publishes it, and a part passes it as `layout` to an `Animated.View`, so it glides with its siblings instead of jumping.

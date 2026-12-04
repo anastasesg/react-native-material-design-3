@@ -1,6 +1,9 @@
 import { View } from 'react-native';
-import { LoadingIndicator } from 'react-native-material-design/ui/loading-indicator';
-import { CircularProgressIndicator, LinearProgressIndicator } from 'react-native-material-design/ui/progress-indicator';
+import { LoadingIndicator } from 'react-native-material-design-3/ui/loading-indicator';
+import {
+  CircularProgressIndicator,
+  LinearProgressIndicator,
+} from 'react-native-material-design-3/ui/progress-indicator';
 import { StyleSheet } from 'react-native-unistyles';
 
 // ---------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Switch, SwitchToggle } from 'react-native-material-design-3/ui/switch';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { SectionLabel } from '@/components/settings/section-label';
 import { setFrameHudEnabled, useFrameHudEnabled } from '@/hooks/use-frame-stats';

@@ -1,8 +1,8 @@
 import { Link } from 'expo-router';
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 export default function NotFoundScreen() {

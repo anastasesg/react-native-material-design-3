@@ -1,6 +1,6 @@
 import React from 'react';
 import { Alert, ScrollView, View } from 'react-native';
-import { FAB } from 'react-native-material-design/ui/fab';
+import { FAB } from 'react-native-material-design-3/ui/fab';
 import {
   FABMenu,
   FABMenuClose,
@@ -8,9 +8,9 @@ import {
   FABMenuItems,
   FABMenuTrigger,
   FABMenuView,
-} from 'react-native-material-design/ui/fab-menu';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/fab-menu';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';

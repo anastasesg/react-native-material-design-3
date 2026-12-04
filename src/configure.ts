@@ -37,7 +37,7 @@ type ConfigureOptions = GenerateThemesOptions & {
  *
  * @example
  * ```tsx
- * import { configure } from 'react-native-material-design';
+ * import { configure } from 'react-native-material-design-3';
  *
  * // Minimal — uses M3 default purple
  * configure();

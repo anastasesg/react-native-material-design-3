@@ -15,9 +15,9 @@ M3 Spec: [Overview](https://m3.material.io/components/buttons/overview) · [Spec
 Button uses a **compound component** pattern. Instead of passing content via props, consumers place a bare `Icon` and `Text` inside it as children:
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <Button variant="filled" size="medium" onPress={handleSave}>
   <Icon name="save" />
@@ -38,7 +38,7 @@ A prop on the `Icon` or `Text` wins over the button, and a `style` applies last.
 
 ### Selection in the content
 
-The button publishes its own `selection` in its [host frame](../building-blocks/ambients.md) for its children: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
+The button publishes its own `selection` in its [host frame](../building-blocks/ambients.md) for its children: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while the button is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design-3/utilities/selection`. There is no hook for the button's `size`, `variant` or `disabled`.
 
 ### Ordering
 
@@ -259,7 +259,7 @@ An explicit `restShape` or `interactionShapes` is used as given and ignores any 
 `size`, `shape`, `variant` and `disabled` resolve as the prop, then the `Defaults` ambient's `button` entry, then the built-in default. The entry also takes `containerStyle`, which is applied before the button's own `containerStyle`, and `hitSlop`, which a `hitSlop` prop replaces.
 
 ```tsx
-import { Defaults } from 'react-native-material-design/utilities/defaults';
+import { Defaults } from 'react-native-material-design-3/utilities/defaults';
 
 <Defaults value={{ button: { size: 'large', variant: 'tonal' } }}>
   <Button>…</Button> {/* large, tonal */}
@@ -414,7 +414,7 @@ export type { ButtonSelection };
 
 ## Usage Examples
 
-All examples assume `Button` from `react-native-material-design/ui/button`, `Icon` from `react-native-material-design/ui/icon` and `Text` from `react-native-material-design/ui/text`.
+All examples assume `Button` from `react-native-material-design-3/ui/button`, `Icon` from `react-native-material-design-3/ui/icon` and `Text` from `react-native-material-design-3/ui/text`.
 
 ### Basic Variants
 

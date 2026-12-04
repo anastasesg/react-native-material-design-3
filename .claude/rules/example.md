@@ -34,7 +34,7 @@ Use `/new-demo <slug>` to scaffold a screen.
 ## Types and imports
 
 - `any` and `as any` are banned in `example/` (ESLint `no-explicit-any`). The one place that holds untyped access is `useConfig`'s `untyped` accessor, built on `unknown`, which `ConfigPanel` uses to iterate the schema.
-- Import the library through its public entry points: `react-native-material-design/ui/<name>`, `react-native-material-design/navigation/...`, `react-native-material-design` for theme utilities and types. Never import from `../src` or `../lib`.
+- Import the library through its public entry points: `react-native-material-design-3/ui/<name>`, `react-native-material-design-3/navigation/...`, `react-native-material-design-3` for theme utilities and types. Never import from `../src` or `../lib`.
 - The example imports its own files through the `@/*` alias in its tsconfig (`@/hooks/use-config`), never with `../` climbs. Files sit by kind: `app/` (routes only), `components/`, `hooks/`, `data/` and `utilities/`.
 - The example consumes the built library. After changing `src/`, run `bun run build` (or `bun run watch`) before checking the example; `typecheck:example` reads `lib/`.
 - Styles use `StyleSheet.create((theme, rt) => ...)` from unistyles, like the library (`.claude/rules/unistyles.md`).

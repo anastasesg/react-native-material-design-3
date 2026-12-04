@@ -1,6 +1,6 @@
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design/ui/menus';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design-3/ui/menus';
 
 import { MENU_LABELS } from '@/data/perf-lab-sections';
 

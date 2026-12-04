@@ -4,12 +4,12 @@
     "strict": true,
     "paths": {
       "@/*": ["./*"],
-      "react-native-material-design": ["../lib/typescript/src/index.d.ts"],
-      "react-native-material-design/ui/*": ["../lib/typescript/src/components/ui/*.d.ts"],
-      "react-native-material-design/navigation/*": ["../lib/typescript/src/navigation/*.d.ts"],
-      "react-native-material-design/navigation/expo/*": ["../lib/typescript/src/navigation/expo/*.d.ts"],
-      "react-native-material-design/utilities/*": ["../lib/typescript/src/utilities/*.d.ts"],
-      "react-native-material-design/custom/*": ["../lib/typescript/src/components/custom/*.d.ts"]
+      "react-native-material-design-3": ["../lib/typescript/src/index.d.ts"],
+      "react-native-material-design-3/ui/*": ["../lib/typescript/src/components/ui/*.d.ts"],
+      "react-native-material-design-3/navigation/*": ["../lib/typescript/src/navigation/*.d.ts"],
+      "react-native-material-design-3/navigation/expo/*": ["../lib/typescript/src/navigation/expo/*.d.ts"],
+      "react-native-material-design-3/utilities/*": ["../lib/typescript/src/utilities/*.d.ts"],
+      "react-native-material-design-3/custom/*": ["../lib/typescript/src/components/custom/*.d.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]

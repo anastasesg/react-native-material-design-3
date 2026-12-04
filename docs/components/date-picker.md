@@ -15,7 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/date-pickers/overview) · 
 `DatePicker` is state only. A `DatePickerTrigger` and a `DatePickerView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens. The picker's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design-3/ui/button';
 import {
   DatePicker,
   DatePickerActions,
@@ -31,8 +31,8 @@ import {
   DatePickerTrigger,
   DatePickerView,
   DatePickerWeekdays,
-} from 'react-native-material-design/ui/date-picker';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/date-picker';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <DatePicker value={date} onValueChange={setDate}>
   <DatePickerTrigger asChild>

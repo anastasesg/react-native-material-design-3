@@ -1,8 +1,8 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { ExtendedFAB } from 'react-native-material-design-3/ui/extended-fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';

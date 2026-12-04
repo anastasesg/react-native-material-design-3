@@ -15,14 +15,14 @@ M3 Spec: [Overview](https://m3.material.io/components/tooltips/overview) · [Spe
 `Tooltip` owns the open state and draws nothing. A `TooltipTrigger` wraps the element the tooltip describes, and a `TooltipView` holds the content.
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   Tooltip,
   TooltipSupportingText,
   TooltipTrigger,
   TooltipView,
-} from 'react-native-material-design/ui/tooltips';
+} from 'react-native-material-design-3/ui/tooltips';
 
 <Tooltip>
   <TooltipTrigger asChild>

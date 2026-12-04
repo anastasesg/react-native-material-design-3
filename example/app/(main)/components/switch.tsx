@@ -1,6 +1,6 @@
 import React from 'react';
-import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
-import { Text } from 'react-native-material-design/ui/text';
+import { Switch, SwitchToggle } from 'react-native-material-design-3/ui/switch';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema } from '@/data/config-types';

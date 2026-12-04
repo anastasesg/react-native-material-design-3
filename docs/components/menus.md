@@ -15,8 +15,8 @@ M3 Spec: [Overview](https://m3.material.io/components/menus/overview) · [Specs]
 `Menu` holds the open state and the selection, and draws nothing. A `MenuTrigger` wraps what opens the menu, and a `MenuView` holds the content.
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   Menu,
   MenuItem,
@@ -24,7 +24,7 @@ import {
   MenuItemTrailingText,
   MenuTrigger,
   MenuView,
-} from 'react-native-material-design/ui/menus';
+} from 'react-native-material-design-3/ui/menus';
 
 <Menu>
   <MenuTrigger asChild>

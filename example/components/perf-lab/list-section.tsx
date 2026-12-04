@@ -1,9 +1,15 @@
 import { memo, Profiler, useContext, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { List, ListItem, ListItemContent, ListItemLabel, ListItemLeading } from 'react-native-material-design/ui/lists';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import {
+  List,
+  ListItem,
+  ListItemContent,
+  ListItemLabel,
+  ListItemLeading,
+} from 'react-native-material-design-3/ui/lists';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ACTION_GAP_MS, LIST_COUNT, listMode } from '@/data/perf-lab-sections';

@@ -6,14 +6,14 @@ import {
   type ScrollViewInstance,
   View,
 } from 'react-native';
-import { AppbarActions, AppbarHeader, AppbarLeading, AppbarRow } from 'react-native-material-design/ui/app-bar';
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { ListItemLeadingAvatar } from 'react-native-material-design/ui/lists';
-import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design/ui/menus';
-import { Text } from 'react-native-material-design/ui/text';
-import { Toolbar, ToolbarContainer } from 'react-native-material-design/ui/toolbars';
+import { AppbarActions, AppbarHeader, AppbarLeading, AppbarRow } from 'react-native-material-design-3/ui/app-bar';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { ListItemLeadingAvatar } from 'react-native-material-design-3/ui/lists';
+import { Menu, MenuItem, MenuItemLabel, MenuTrigger, MenuView } from 'react-native-material-design-3/ui/menus';
+import { Text } from 'react-native-material-design-3/ui/text';
+import { Toolbar, ToolbarContainer } from 'react-native-material-design-3/ui/toolbars';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { initialsOf, type Message } from '@/data/inbox-data';

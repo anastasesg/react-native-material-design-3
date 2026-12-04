@@ -1,9 +1,9 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { IconButton, type IconButtonProps } from 'react-native-material-design/ui/icon-button';
+import { ExtendedFAB } from 'react-native-material-design-3/ui/extended-fab';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon, type MaterialSymbol } from 'react-native-material-design-3/ui/icon';
+import { IconButton, type IconButtonProps } from 'react-native-material-design-3/ui/icon-button';
 import {
   NavigationRail,
   NavigationRailBadge,
@@ -13,8 +13,8 @@ import {
   NavigationRailSectionLabel,
   NavigationRailTrigger,
   useNavigationRail,
-} from 'react-native-material-design/ui/navigation-rail';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/navigation-rail';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';

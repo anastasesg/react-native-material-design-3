@@ -9,7 +9,7 @@
  * safety. Consumers must add this augmentation in their own entry file:
  *
  * ```tsx
- * import { type Breakpoints, type Themes } from 'react-native-material-design';
+ * import { type Breakpoints, type Themes } from 'react-native-material-design-3';
  *
  * declare module 'react-native-unistyles' {
  *   export interface UnistylesThemes extends Themes {}

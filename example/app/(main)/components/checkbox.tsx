@@ -1,6 +1,6 @@
 import React from 'react';
-import { Checkbox, CheckboxToggle } from 'react-native-material-design/ui/checkbox';
-import { Text } from 'react-native-material-design/ui/text';
+import { Checkbox, CheckboxToggle } from 'react-native-material-design-3/ui/checkbox';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema } from '@/data/config-types';

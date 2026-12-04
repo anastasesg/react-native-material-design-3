@@ -15,10 +15,10 @@ M3 Spec: [Overview](https://m3.material.io/components/fab-menu/overview) · [Spe
 `FABMenu` holds the state and the trigger's place in the page. A `FABMenuTrigger` and a `FABMenuView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens, with the items and the close button.
 
 ```tsx
-import { FAB } from 'react-native-material-design/ui/fab';
-import { FABMenu, FABMenuClose, FABMenuItem, FABMenuItems, FABMenuTrigger, FABMenuView } from 'react-native-material-design/ui/fab-menu';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { FABMenu, FABMenuClose, FABMenuItem, FABMenuItems, FABMenuTrigger, FABMenuView } from 'react-native-material-design-3/ui/fab-menu';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <FABMenu style={styles.corner}>
   <FABMenuTrigger asChild>

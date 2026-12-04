@@ -13,9 +13,9 @@ M3 Spec: [Overview](https://m3.material.io/components/tabs/overview) · [Specs](
 `Tabs` holds the `Tab`s and knows which one is active. A `Tab` holds a bare `Icon`, a `Text`, or both:
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Tab, Tabs } from 'react-native-material-design/ui/tabs';
-import { Text } from 'react-native-material-design/ui/text';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Tab, Tabs } from 'react-native-material-design-3/ui/tabs';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <Tabs value={section} onValueChange={setSection}>
   <Tab value="photos">
@@ -31,7 +31,7 @@ import { Text } from 'react-native-material-design/ui/text';
 
 A tab publishes one [`HostFrame`](../building-blocks/ambients.md), so the icon is 24dp, the text is `title-small` on one line, and both take the tab's color. A prop on the `Icon` or `Text` wins. The frame replaces its parent's, so nothing a parent set reaches the tab's children, and it carries the tab's own selected state, so `<Icon selectedName="…">` swaps the glyph while the tab is active, and a component of your own can read the state through `useSelection()`.
 
-`Tabs` draws the bar only. Render the active content below it yourself, or use the top tabs navigator from `react-native-material-design/navigation/top-tabs` or `react-native-material-design/navigation/expo/top-tabs`.
+`Tabs` draws the bar only. Render the active content below it yourself, or use the top tabs navigator from `react-native-material-design-3/navigation/top-tabs` or `react-native-material-design-3/navigation/expo/top-tabs`.
 
 `useTabs()` returns the surrounding `Tabs` context, with its `selection`, `variant` and `scrollable`, to a component placed inside it. It throws outside `Tabs`.
 

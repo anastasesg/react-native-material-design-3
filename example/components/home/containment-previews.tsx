@@ -1,8 +1,8 @@
 import { View } from 'react-native';
-import { Card } from 'react-native-material-design/ui/card';
-import { Carousel, CarouselItem } from 'react-native-material-design/ui/carousel';
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { Card } from 'react-native-material-design-3/ui/card';
+import { Carousel, CarouselItem } from 'react-native-material-design-3/ui/carousel';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import {
   List,
   ListItem,
@@ -12,8 +12,8 @@ import {
   ListItemSupportingText,
   ListItemTrailing,
   ListItemTrailingText,
-} from 'react-native-material-design/ui/lists';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/lists';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 // Previews of the Containment components for the All other components section of the home.

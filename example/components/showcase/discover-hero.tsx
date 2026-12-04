@@ -1,7 +1,7 @@
 import { View } from 'react-native';
-import { Carousel, CarouselItem } from 'react-native-material-design/ui/carousel';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { Carousel, CarouselItem } from 'react-native-material-design-3/ui/carousel';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { Display, Hide, mq, StyleSheet } from 'react-native-unistyles';
 
 import type { DiscoverItem } from '@/data/discover-data';

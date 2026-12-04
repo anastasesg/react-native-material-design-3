@@ -13,8 +13,8 @@ M3 Spec: [Overview](https://m3.material.io/components/lists/overview) · [Specs]
 A `ListItem` has three slots, `ListItemLeading`, `ListItemContent` and `ListItemTrailing`, and renders them in the order you write them. Icons are bare `Icon`s, which take the item's color and size (20dp) from the item's [`HostFrame`](../building-blocks/ambients.md). The text goes in the item's text parts, because an item has several text styles.
 
 ```tsx
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import {
   List,
   ListItem,
@@ -26,7 +26,7 @@ import {
   ListItemSupportingText,
   ListItemTrailing,
   ListItemTrailingText,
-} from 'react-native-material-design/ui/lists';
+} from 'react-native-material-design-3/ui/lists';
 
 <List variant="segmented" selectionMode="single" value={id} onValueChange={setId}>
   <ListItem value="alice" lines={3}>
@@ -235,7 +235,7 @@ const [chosen, setChosen] = useState<string[]>([]);
 
 ## Exports
 
-From `react-native-material-design/ui/lists`:
+From `react-native-material-design-3/ui/lists`:
 
 - Components: `List`, `ListItem`, `ListItemLeading`, `ListItemContent`, `ListItemTrailing`, `ListItemLabel`, `ListItemSupportingText`, `ListItemOverline`, `ListItemTrailingText`, `ListItemLeadingAvatar`, `ListItemLeadingImage`.
 - Hook: `useListItem`.

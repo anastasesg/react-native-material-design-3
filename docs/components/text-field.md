@@ -15,7 +15,7 @@ M3 Spec: [Overview](https://m3.material.io/components/text-fields/overview) · [
 `TextField` is a compound component. The label, the leading and trailing slots and the prefix and suffix are children, never props:
 
 ```tsx
-import { Icon } from 'react-native-material-design/ui/icon';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import {
   TextField,
   TextFieldContainer,
@@ -25,8 +25,8 @@ import {
   TextFieldPrefix,
   TextFieldSuffix,
   TextFieldSupportingText,
-} from 'react-native-material-design/ui/text-field';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+} from 'react-native-material-design-3/ui/text-field';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 
 <TextField variant="outlined" error={invalid}>
   <TextFieldContainer>

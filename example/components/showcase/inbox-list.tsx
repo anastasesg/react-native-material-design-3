@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 import { type NativeScrollEvent, type NativeSyntheticEvent, ScrollView, View } from 'react-native';
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Chip } from 'react-native-material-design/ui/chips';
-import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
-import { FAB } from 'react-native-material-design/ui/fab';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Chip } from 'react-native-material-design-3/ui/chips';
+import { ExtendedFAB } from 'react-native-material-design-3/ui/extended-fab';
+import { FAB } from 'react-native-material-design-3/ui/fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   List,
   ListItem,
@@ -16,7 +16,7 @@ import {
   ListItemSupportingText,
   ListItemTrailing,
   ListItemTrailingText,
-} from 'react-native-material-design/ui/lists';
+} from 'react-native-material-design-3/ui/lists';
 import {
   Search,
   SearchBack,
@@ -26,8 +26,8 @@ import {
   SearchInput,
   SearchLeading,
   SearchView,
-} from 'react-native-material-design/ui/search';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/search';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { INBOX_FILTERS, initialsOf, passesFilter } from '@/data/inbox-data';

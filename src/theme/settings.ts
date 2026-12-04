@@ -220,7 +220,7 @@ function initThemeSettings(
  *
  * @example
  * ```tsx
- * import { getThemeSettings } from 'react-native-material-design';
+ * import { getThemeSettings } from 'react-native-material-design-3';
  *
  * const current = getThemeSettings();
  * console.log(current.sourceColor); // '#6750A4'
@@ -263,7 +263,7 @@ function subscribeThemeSettings(listener: () => void): () => void {
  *
  * @example
  * ```tsx
- * import { updateThemeSettings } from 'react-native-material-design';
+ * import { updateThemeSettings } from 'react-native-material-design-3';
  *
  * // Single field
  * updateThemeSettings({ sourceColor: '#FF5722' });
@@ -318,7 +318,7 @@ function updateThemeSettings(partial: Partial<ThemeSettings>): void {
  *
  * @example
  * ```tsx
- * import { onThemeSettingsChange } from 'react-native-material-design';
+ * import { onThemeSettingsChange } from 'react-native-material-design-3';
  * import AsyncStorage from '@react-native-async-storage/async-storage';
  *
  * const unsubscribe = onThemeSettingsChange((settings) => {
@@ -355,7 +355,7 @@ function onThemeSettingsChange(callback: ThemeSettingsListener): () => void {
  *
  * @example
  * ```tsx
- * import { useThemeSettings } from 'react-native-material-design';
+ * import { useThemeSettings } from 'react-native-material-design-3';
  *
  * function ThemeIndicator() {
  *   const { sourceColor, themeMode } = useThemeSettings();

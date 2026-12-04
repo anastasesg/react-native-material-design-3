@@ -3,11 +3,11 @@ import {
   type ReducedMotionMode,
   updateThemeSettings,
   useThemeSettings,
-} from 'react-native-material-design';
-import { Chip, ChipGroup } from 'react-native-material-design/ui/chips';
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3';
+import { Chip, ChipGroup } from 'react-native-material-design-3/ui/chips';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { SectionLabel } from '@/components/settings/section-label';
 import { capitalize } from '@/utilities/capitalize';

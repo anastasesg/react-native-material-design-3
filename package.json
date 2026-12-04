@@ -1,5 +1,5 @@
 {
-  "name": "react-native-material-design",
+  "name": "react-native-material-design-3",
   "version": "1.0.0-alpha.01",
   "description": "Cross platform Material Design for React Native",
   "main": "./lib/module/index.js",
@@ -103,9 +103,9 @@
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^9.39.5",
     "@react-native/babel-preset": "0.88.1",
-    "@react-navigation/native": "^7.5.2",
     "@react-native/eslint-config": "^0.88.1",
     "@react-native/eslint-plugin": "^0.88.1",
+    "@react-navigation/native": "^7.5.2",
     "@types/bun": "^1.4.5",
     "@types/flubber": "^0.4.0",
     "@types/react": "^19.3.0",

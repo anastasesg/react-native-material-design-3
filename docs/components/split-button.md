@@ -13,10 +13,10 @@ M3 Spec: [Overview](https://m3.material.io/components/split-button/overview) · 
 The split button is a bare [`Button`](./button.md) for the primary action and a `SplitButtonTrailing` for the menu trigger, inside a `SplitButton`:
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { SplitButton, SplitButtonTrailing } from 'react-native-material-design-3/ui/split-button';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <SplitButton variant="filled" size="medium" onOpenChange={setMenuOpen}>
   <Button onPress={handleSave}>

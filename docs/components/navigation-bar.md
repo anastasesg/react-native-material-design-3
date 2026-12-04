@@ -13,10 +13,10 @@ M3 Spec: [Overview](https://m3.material.io/components/navigation-bar/overview) Â
 `NavigationBar` holds the `NavigationBarItem`s and knows which one is active. An item holds a bare `Icon`, then a `Text`. A vertical item needs the icon, with a `name`:
 
 ```tsx
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { NavigationBar, NavigationBarItem } from 'react-native-material-design/ui/navigation-bar';
-import { Text } from 'react-native-material-design/ui/text';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { NavigationBar, NavigationBarItem } from 'react-native-material-design-3/ui/navigation-bar';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <NavigationBar value={section} onValueChange={setSection}>
   <NavigationBarItem value="home">
@@ -90,7 +90,7 @@ Pressing an item makes it active. Pressing the active item keeps it active. The 
 
 ### Tabs navigator
 
-`react-native-material-design/navigation/tabs` (React Navigation) and `react-native-material-design/navigation/expo/tabs` (Expo Router) draw this bar from the navigator's routes. The navigator takes `itemLayout`, and each screen takes `tabLabel` (the route name when omitted), `tabIcon` and `tabSelectedIcon`, which replaces `tabIcon` while the screen is focused. A `tabSelectedIcon` without a `tabIcon` is not shown, and a screen without a `tabIcon` leaves the icon's room empty in a vertical bar.
+`react-native-material-design-3/navigation/tabs` (React Navigation) and `react-native-material-design-3/navigation/expo/tabs` (Expo Router) draw this bar from the navigator's routes. The navigator takes `itemLayout`, and each screen takes `tabLabel` (the route name when omitted), `tabIcon` and `tabSelectedIcon`, which replaces `tabIcon` while the screen is focused. A `tabSelectedIcon` without a `tabIcon` is not shown, and a screen without a `tabIcon` leaves the icon's room empty in a vertical bar.
 
 The navigator emits `tabPress` on every press of a tab, the focused one included, and navigates only to a tab that is not focused. Calling `preventDefault()` on the event stops the navigation. It emits `tabLongPress` on a long press, which does not switch tabs.
 

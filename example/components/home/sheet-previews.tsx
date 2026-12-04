@@ -1,8 +1,8 @@
-import { BottomSheet, BottomSheetTrigger } from 'react-native-material-design/ui/bottom-sheet';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { SideSheet, SideSheetTrigger } from 'react-native-material-design/ui/side-sheets';
-import { Text } from 'react-native-material-design/ui/text';
+import { BottomSheet, BottomSheetTrigger } from 'react-native-material-design-3/ui/bottom-sheet';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { SideSheet, SideSheetTrigger } from 'react-native-material-design-3/ui/side-sheets';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 // ---------------------------------------------------------------------------
 // Previews for the Sheets section of the home

@@ -1,18 +1,18 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { Chip, ChipGroup } from 'react-native-material-design/ui/chips';
-import { Icon, isIcon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Slider } from 'react-native-material-design/ui/slider';
-import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Chip, ChipGroup } from 'react-native-material-design-3/ui/chips';
+import { Icon, isIcon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Slider } from 'react-native-material-design-3/ui/slider';
+import { Switch, SwitchToggle } from 'react-native-material-design-3/ui/switch';
+import { Text } from 'react-native-material-design-3/ui/text';
 import {
   TextField,
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-} from 'react-native-material-design/ui/text-field';
+} from 'react-native-material-design-3/ui/text-field';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { IconPicker } from '@/components/demo/icon-picker';

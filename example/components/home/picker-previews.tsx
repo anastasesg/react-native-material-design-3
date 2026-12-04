@@ -1,8 +1,8 @@
-import { Button } from 'react-native-material-design/ui/button';
-import { DatePicker, DatePickerTrigger } from 'react-native-material-design/ui/date-picker';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
-import { TimePicker, TimePickerTrigger } from 'react-native-material-design/ui/time-picker';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { DatePicker, DatePickerTrigger } from 'react-native-material-design-3/ui/date-picker';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
+import { TimePicker, TimePickerTrigger } from 'react-native-material-design-3/ui/time-picker';
 
 // ---------------------------------------------------------------------------
 // Previews for the Date & time pickers section of the home

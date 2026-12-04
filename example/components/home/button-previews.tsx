@@ -1,8 +1,8 @@
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { ButtonGroup } from 'react-native-material-design/ui/button-group';
-import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
-import { FAB } from 'react-native-material-design/ui/fab';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { ButtonGroup } from 'react-native-material-design-3/ui/button-group';
+import { ExtendedFAB } from 'react-native-material-design-3/ui/extended-fab';
+import { FAB } from 'react-native-material-design-3/ui/fab';
 import {
   FABMenu,
   FABMenuClose,
@@ -10,11 +10,11 @@ import {
   FABMenuItems,
   FABMenuTrigger,
   FABMenuView,
-} from 'react-native-material-design/ui/fab-menu';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { SplitButton, SplitButtonTrailing } from 'react-native-material-design/ui/split-button';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/fab-menu';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { SplitButton, SplitButtonTrailing } from 'react-native-material-design-3/ui/split-button';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 // ---------------------------------------------------------------------------

@@ -45,7 +45,7 @@ module.exports = function (api) {
         {
           root: 'app', // your app's source directory
           // Process library styles through the unistyles plugin
-          autoProcessPaths: ['react-native-material-design/lib'],
+          autoProcessPaths: ['react-native-material-design-3/lib'],
         },
       ],
     ],
@@ -57,7 +57,7 @@ Reanimated 4 moved its Babel plugin into `react-native-worklets`. `babel-preset-
 
 The `autoProcessPaths` option tells unistyles to process `StyleSheet.create` calls inside the library's compiled output. The path must be specific enough to avoid matching unistyles' own files — see the [unistyles Babel plugin docs](https://www.unistyl.es/v3/reference/babel-plugin) for full configuration options.
 
-**Important:** `autoProcessPaths` does a **substring match on the full filesystem path**. Since the library is named `react-native-material-design`, using just the package name would match every file in the tree (including unistyles' own internals). Always use the more specific `react-native-material-design/lib` path.
+**Important:** `autoProcessPaths` does a **substring match on the full filesystem path**. Since the library is named `react-native-material-design-3`, using just the package name would match every file in the tree (including unistyles' own internals). Always use the more specific `react-native-material-design-3/lib` path.
 
 ### 3. Wrap your app root
 
@@ -80,7 +80,7 @@ There are two ways to initialize the library:
 ### Option A: Zero-config (side-effect import)
 
 ```tsx
-import 'react-native-material-design/init';
+import 'react-native-material-design-3/init';
 ```
 
 This generates light/dark themes from M3's default purple (`#6750A4`), configures unistyles with adaptive theme switching and M3 breakpoints, and starts [font loading](#font-loading).
@@ -88,7 +88,7 @@ This generates light/dark themes from M3's default purple (`#6750A4`), configure
 ### Option B: Custom configuration
 
 ```tsx
-import { configure } from 'react-native-material-design';
+import { configure } from 'react-native-material-design-3';
 
 configure({ sourceColor: '#1B6B52' });
 ```
@@ -100,7 +100,7 @@ Use `configure()` when you need a custom brand color, motion scheme, font, or ov
 Both approaches require a `declare module` block in your entry file for full theme type coverage in `StyleSheet.create((theme) => ...)`:
 
 ```tsx
-import type { Breakpoints, Themes } from 'react-native-material-design';
+import type { Breakpoints, Themes } from 'react-native-material-design-3';
 
 declare module 'react-native-unistyles' {
   export interface UnistylesThemes extends Themes {}
@@ -114,8 +114,8 @@ This is required because TypeScript only applies module augmentations from files
 
 ```tsx
 // index.ts
-import type { Breakpoints, Themes } from 'react-native-material-design';
-import { configure } from 'react-native-material-design';
+import type { Breakpoints, Themes } from 'react-native-material-design-3';
+import { configure } from 'react-native-material-design-3';
 
 configure({
   sourceColor: '#1B6B52',
@@ -165,7 +165,7 @@ For advanced use cases where you need direct access to theme objects (e.g., pass
 ### generateThemes() — both themes at once
 
 ```tsx
-import { generateThemes } from 'react-native-material-design';
+import { generateThemes } from 'react-native-material-design-3';
 
 const { light, dark } = generateThemes({ sourceColor: '#1B6B52' });
 
@@ -181,7 +181,7 @@ const { light, dark } = generateThemes({
 ### generateTheme() — single theme with per-scheme control
 
 ```tsx
-import { generateTheme } from 'react-native-material-design';
+import { generateTheme } from 'react-native-material-design-3';
 
 const light = generateTheme({
   dark: false,
@@ -578,7 +578,7 @@ The library provides a unified store for all runtime-mutable theme settings. Eve
 ### Reading Settings
 
 ```tsx
-import { useThemeSettings } from 'react-native-material-design';
+import { useThemeSettings } from 'react-native-material-design-3';
 
 function ThemeIndicator() {
   const { sourceColor, themeMode, motionScheme, reducedMotion } = useThemeSettings();
@@ -595,7 +595,7 @@ For non-React contexts (event handlers, middleware), use `getThemeSettings()` in
 ### Updating Settings
 
 ```tsx
-import { updateThemeSettings } from 'react-native-material-design';
+import { updateThemeSettings } from 'react-native-material-design-3';
 
 // Single field
 updateThemeSettings({ sourceColor: '#FF5722' });
@@ -624,7 +624,7 @@ Updates are efficient — full theme regeneration (the expensive `@material/mate
 The settings store is ephemeral — it resets on app restart. To persist settings, register a callback with `onThemeSettingsChange`:
 
 ```tsx
-import { onThemeSettingsChange, updateThemeSettings } from 'react-native-material-design';
+import { onThemeSettingsChange, updateThemeSettings } from 'react-native-material-design-3';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Save on every change
@@ -655,16 +655,16 @@ if (saved) {
 
 | Import Path                                      | Contents                                                                                                                                                                                                   |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `react-native-material-design`                   | `configure`, `generateTheme`, `generateThemes`, `updateThemeSettings`, `useThemeSettings`, `getThemeSettings`, `onThemeSettingsChange`, `loadFonts`, theme types, and the `createComponentContext` helpers |
-| `react-native-material-design/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                                                                    |
-| `react-native-material-design/ui/*`              | UI components (per-component imports)                                                                                                                                                                      |
-| `react-native-material-design/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                            |
-| `react-native-material-design/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                              |
-| `react-native-material-design/utilities/*`       | Composition primitives, one entry per file of `src/utilities/`, such as `content`, `create-ambient`, `defaults`, `edges`, `host-frame`, `layout-motion` and `selection` |
-| `react-native-material-design/custom/*`          | Building blocks, one entry per file of `src/components/custom/`, such as `slot`, `create-scope` and `seam-scope` |
+| `react-native-material-design-3`                   | `configure`, `generateTheme`, `generateThemes`, `updateThemeSettings`, `useThemeSettings`, `getThemeSettings`, `onThemeSettingsChange`, `loadFonts`, theme types, and the `createComponentContext` helpers |
+| `react-native-material-design-3/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                                                                    |
+| `react-native-material-design-3/ui/*`              | UI components (per-component imports)                                                                                                                                                                      |
+| `react-native-material-design-3/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                            |
+| `react-native-material-design-3/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                              |
+| `react-native-material-design-3/utilities/*`       | Composition primitives, one entry per file of `src/utilities/`, such as `content`, `create-ambient`, `defaults`, `edges`, `host-frame`, `layout-motion` and `selection` |
+| `react-native-material-design-3/custom/*`          | Building blocks, one entry per file of `src/components/custom/`, such as `slot`, `create-scope` and `seam-scope` |
 
 ### Why Per-Component Imports?
 
-Components have no barrel export. Import each one from its own path, such as `react-native-material-design/ui/button`.
+Components have no barrel export. Import each one from its own path, such as `react-native-material-design-3/ui/button`.
 
-<!-- docs-sync: 710a3fb764a5 -->
+<!-- docs-sync: a5032e9cfa3e -->

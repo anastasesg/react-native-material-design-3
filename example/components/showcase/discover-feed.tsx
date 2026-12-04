@@ -1,6 +1,6 @@
 import { View } from 'react-native';
-import { LoadingIndicator } from 'react-native-material-design/ui/loading-indicator';
-import { Text } from 'react-native-material-design/ui/text';
+import { LoadingIndicator } from 'react-native-material-design-3/ui/loading-indicator';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DiscoverCard } from '@/components/showcase/discover-card';

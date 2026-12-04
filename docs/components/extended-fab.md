@@ -13,9 +13,9 @@ M3 Spec: [Overview](https://m3.material.io/components/extended-fab/overview) · 
 ExtendedFAB uses a **compound component** pattern. Consumers place a bare `Icon` and `Text` inside it as children:
 
 ```tsx
-import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { ExtendedFAB } from 'react-native-material-design-3/ui/extended-fab';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 // accessibilityLabel is optional — the visible label text provides the accessible name
 <ExtendedFAB onPress={handleCompose}>
@@ -33,7 +33,7 @@ import { Text } from 'react-native-material-design/ui/text';
 
 A prop on the `Icon` or `Text` wins over the Extended FAB, and a `style` applies last. A `variant` or `size` on the `Text` therefore leaves the typography for that size. Place the `Icon` before the `Text`: the container is a row, so this puts the icon on the left in LTR and on the right in RTL.
 
-The Extended FAB publishes one [`HostFrame`](../building-blocks/ambients.md) that replaces its parent's, so nothing a parent set reaches its children. The frame carries its own selection: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while it is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design/utilities/selection`. There is no hook for its `size`, `colorStyle` or `disabled`.
+The Extended FAB publishes one [`HostFrame`](../building-blocks/ambients.md) that replaces its parent's, so nothing a parent set reaches its children. The frame carries its own selection: `{ selected }` on a toggle and empty otherwise. `<Icon selectedName="…">` draws that glyph while it is selected, and a custom child reads the state through `useSelection()` from `react-native-material-design-3/utilities/selection`. There is no hook for its `size`, `colorStyle` or `disabled`.
 
 ---
 

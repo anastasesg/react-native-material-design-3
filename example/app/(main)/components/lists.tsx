@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import {
   List,
   ListItem,
@@ -13,7 +13,7 @@ import {
   ListItemSupportingText,
   ListItemTrailing,
   ListItemTrailingText,
-} from 'react-native-material-design/ui/lists';
+} from 'react-native-material-design-3/ui/lists';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

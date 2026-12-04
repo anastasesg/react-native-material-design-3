@@ -1,9 +1,9 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { NavigationBar, NavigationBarItem } from 'react-native-material-design/ui/navigation-bar';
-import { Text } from 'react-native-material-design/ui/text';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Icon, type MaterialSymbol } from 'react-native-material-design-3/ui/icon';
+import { NavigationBar, NavigationBarItem } from 'react-native-material-design-3/ui/navigation-bar';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';

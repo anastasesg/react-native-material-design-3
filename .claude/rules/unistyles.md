@@ -40,8 +40,8 @@ The hook re-renders the component whenever anything it reads changes, so it is t
 ## Library-author notes
 
 - The package is New Architecture only: react-native >=0.85, React 19, TypeScript >5.0. This matches the peer ranges in `package.json`.
-- `StyleSheet.configure` must run before any user code references a library `StyleSheet`; this is why `react-native-material-design/init` exists.
-- Consumers need the Babel plugin's `autoProcessPaths` to include this package's compiled output. Match a path narrow enough not to hit unistyles' own files (`react-native-material-design/lib`, never the bare package name), because the match is a substring on the full filesystem path.
+- `StyleSheet.configure` must run before any user code references a library `StyleSheet`; this is why `react-native-material-design-3/init` exists.
+- Consumers need the Babel plugin's `autoProcessPaths` to include this package's compiled output. Match a path narrow enough not to hit unistyles' own files (`react-native-material-design-3/lib`, never the bare package name), because the match is a substring on the full filesystem path.
 - The experimental Metro integration (`react-native-unistyles/metro`, `withUnistylesConfig(config)` in `metro.config.js`) replaces the Babel plugin and needs no options; setting up both throws. With it, `styles.useVariants()` returns the styles to read (`const s = styles.useVariants({...})`); the Babel plugin form this library uses also works. Do not migrate without being asked.
 - If the React Compiler is added through `babel.config.js` in a bare project, it must run after the unistyles plugin, and the Metro integration cannot be combined with that setup. The example app enables `reactCompiler` through Expo, which needs no extra config.
 - `initialTheme` together with `adaptiveThemes: true` in `StyleSheet.configure` throws. Pick one.

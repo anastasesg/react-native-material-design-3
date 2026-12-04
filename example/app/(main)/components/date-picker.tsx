@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design-3/ui/button';
 import {
   DatePicker,
   DatePickerActions,
@@ -16,8 +16,8 @@ import {
   DatePickerTrigger,
   DatePickerView,
   DatePickerWeekdays,
-} from 'react-native-material-design/ui/date-picker';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/date-picker';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

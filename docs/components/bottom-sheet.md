@@ -21,9 +21,9 @@ import {
   BottomSheetDragHandle,
   BottomSheetTrigger,
   BottomSheetView,
-} from 'react-native-material-design/ui/bottom-sheet';
-import { Button } from 'react-native-material-design/ui/button';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/bottom-sheet';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <BottomSheet>
   <BottomSheetTrigger asChild>

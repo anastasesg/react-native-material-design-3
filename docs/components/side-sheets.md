@@ -15,9 +15,9 @@ M3 Spec: [Overview](https://m3.material.io/components/side-sheets/overview) · [
 `SideSheet` is state only. A `SideSheetTrigger` and a `SideSheetView` go under it: the trigger stays in the page, and the view is the sheet that opens. The sheet's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   SideSheet,
   SideSheetActions,
@@ -27,8 +27,8 @@ import {
   SideSheetHeadline,
   SideSheetTrigger,
   SideSheetView,
-} from 'react-native-material-design/ui/side-sheets';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/side-sheets';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <SideSheet>
   <SideSheetTrigger asChild>

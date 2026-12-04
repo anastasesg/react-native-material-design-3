@@ -15,8 +15,8 @@ M3 Spec: [Overview](https://m3.material.io/components/time-pickers/overview) · 
 `TimePicker` is state only. A `TimePickerTrigger` and a `TimePickerView` sit side by side inside it: the trigger stays in the page, and the view is the overlay that opens. The picker's parts go inside the view, in the order they should appear.
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Text } from 'react-native-material-design-3/ui/text';
 import {
   TimePicker,
   TimePickerActions,
@@ -35,7 +35,7 @@ import {
   TimePickerSeparator,
   TimePickerTrigger,
   TimePickerView,
-} from 'react-native-material-design/ui/time-picker';
+} from 'react-native-material-design-3/ui/time-picker';
 
 <TimePicker value={time} onValueChange={setTime}>
   <TimePickerTrigger asChild>

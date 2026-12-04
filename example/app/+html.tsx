@@ -1,4 +1,4 @@
-import 'react-native-material-design/init';
+import 'react-native-material-design-3/init';
 
 import { ScrollViewStyleReset } from 'expo-router/html';
 import { type PropsWithChildren } from 'react';

@@ -1,7 +1,7 @@
 import React from 'react';
-import { Chip, ChipAvatar, ChipGroup, ChipTrailing } from 'react-native-material-design/ui/chips';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { Chip, ChipAvatar, ChipGroup, ChipTrailing } from 'react-native-material-design-3/ui/chips';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 import { DemoPage } from '@/components/demo/demo-page';
 import type { ConfigSchema, ConfigValues } from '@/data/config-types';

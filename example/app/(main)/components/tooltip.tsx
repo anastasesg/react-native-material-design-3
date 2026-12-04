@@ -1,9 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { Text } from 'react-native-material-design-3/ui/text';
 import {
   Tooltip,
   TooltipActions,
@@ -11,7 +11,7 @@ import {
   TooltipSupportingText,
   TooltipTrigger,
   TooltipView,
-} from 'react-native-material-design/ui/tooltips';
+} from 'react-native-material-design-3/ui/tooltips';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

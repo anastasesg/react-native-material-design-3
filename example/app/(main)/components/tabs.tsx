@@ -1,8 +1,8 @@
 import React from 'react';
-import { Badge } from 'react-native-material-design/ui/badge';
-import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
-import { Tab, Tabs } from 'react-native-material-design/ui/tabs';
-import { Text } from 'react-native-material-design/ui/text';
+import { Badge } from 'react-native-material-design-3/ui/badge';
+import { Icon, type MaterialSymbol } from 'react-native-material-design-3/ui/icon';
+import { Tab, Tabs } from 'react-native-material-design-3/ui/tabs';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { DemoPage } from '@/components/demo/demo-page';

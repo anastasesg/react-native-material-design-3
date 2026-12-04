@@ -15,9 +15,9 @@ M3 Spec: [Overview](https://m3.material.io/components/navigation-drawer/overview
 `NavigationDrawer` holds the open state and the active destination, and draws nothing. A `NavigationDrawerTrigger` and a `NavigationDrawerView` go under it: the trigger stays in the page, and the view is the drawer that opens. Sections, items and dividers go inside the view, in the order they should appear.
 
 ```tsx
-import { Divider } from 'react-native-material-design/ui/divider';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Divider } from 'react-native-material-design-3/ui/divider';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   NavigationDrawer,
   NavigationDrawerBadge,
@@ -25,8 +25,8 @@ import {
   NavigationDrawerSection,
   NavigationDrawerTrigger,
   NavigationDrawerView,
-} from 'react-native-material-design/ui/navigation-drawer';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/navigation-drawer';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <NavigationDrawer value={folder} onValueChange={setFolder}>
   <NavigationDrawerTrigger asChild>
@@ -168,7 +168,7 @@ A modal drawer slides in from the start edge. A standard drawer grows from nothi
 
 ### Drawer navigator
 
-`react-native-material-design/navigation/drawer` (React Navigation) and `react-native-material-design/navigation/expo/drawer` (Expo Router) draw this drawer from the navigator's routes, with a `variant` of `'modal'` (default) or `'standard'`. Each screen takes `drawerLabel`, `drawerIcon` and `drawerSection` options, and consecutive screens with the same `drawerSection` share one section and its title.
+`react-native-material-design-3/navigation/drawer` (React Navigation) and `react-native-material-design-3/navigation/expo/drawer` (Expo Router) draw this drawer from the navigator's routes, with a `variant` of `'modal'` (default) or `'standard'`. Each screen takes `drawerLabel`, `drawerIcon` and `drawerSection` options, and consecutive screens with the same `drawerSection` share one section and its title.
 
 - Every press on an item emits `drawerItemPress`, a press on the focused one included. Calling `preventDefault()` on the event stops the navigation and leaves the drawer open. Otherwise a press on another screen's item goes to that screen and closes the drawer, in both variants. A press on the focused screen's item does not navigate, so the screen keeps its params: it closes a modal drawer and leaves a standard one open.
 - `drawerOpen` and `drawerClose` fire when the drawer opens and closes.

@@ -1,11 +1,11 @@
 import { View } from 'react-native';
-import { Button } from 'react-native-material-design/ui/button';
-import { ButtonGroup } from 'react-native-material-design/ui/button-group';
-import { Card, type CardVariant } from 'react-native-material-design/ui/card';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { LinearProgressIndicator } from 'react-native-material-design/ui/progress-indicator';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { ButtonGroup } from 'react-native-material-design-3/ui/button-group';
+import { Card, type CardVariant } from 'react-native-material-design-3/ui/card';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
+import { LinearProgressIndicator } from 'react-native-material-design-3/ui/progress-indicator';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import type { DiscoverItem } from '@/data/discover-data';

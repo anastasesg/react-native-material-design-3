@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { Text } from 'react-native-material-design/ui/text';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { emptyRenderStats, type RenderStats } from '@/hooks/use-render-profile';

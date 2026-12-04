@@ -1,11 +1,11 @@
 import { View } from 'react-native';
-import { Checkbox, CheckboxToggle } from 'react-native-material-design/ui/checkbox';
-import { Chip } from 'react-native-material-design/ui/chips';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { RadioButton, RadioButtonToggle } from 'react-native-material-design/ui/radio-button';
-import { RangeSlider, Slider } from 'react-native-material-design/ui/slider';
-import { Switch, SwitchToggle } from 'react-native-material-design/ui/switch';
-import { Text } from 'react-native-material-design/ui/text';
+import { Checkbox, CheckboxToggle } from 'react-native-material-design-3/ui/checkbox';
+import { Chip } from 'react-native-material-design-3/ui/chips';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { RadioButton, RadioButtonToggle } from 'react-native-material-design-3/ui/radio-button';
+import { RangeSlider, Slider } from 'react-native-material-design-3/ui/slider';
+import { Switch, SwitchToggle } from 'react-native-material-design-3/ui/switch';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 // Previews of the Selection components for the All other components section of the home.

@@ -1,6 +1,6 @@
-import { Rail } from 'react-native-material-design/navigation/expo/rail';
-import { Tabs } from 'react-native-material-design/navigation/expo/tabs';
-import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
+import { Rail } from 'react-native-material-design-3/navigation/expo/rail';
+import { Tabs } from 'react-native-material-design-3/navigation/expo/tabs';
+import type { MaterialSymbol } from 'react-native-material-design-3/ui/icon';
 import { Display, Hide, mq } from 'react-native-unistyles';
 
 type Root = { name: string; label: string; icon: MaterialSymbol };

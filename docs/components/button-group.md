@@ -13,9 +13,9 @@ M3 Spec: [Overview](https://m3.material.io/components/button-groups/overview) ·
 A group holds bare [`Button`](./button.md)s and [`IconButton`](./icon-button.md)s. Give each a `value` when the group manages selection:
 
 ```tsx
-import { Button } from 'react-native-material-design/ui/button';
-import { ButtonGroup } from 'react-native-material-design/ui/button-group';
-import { Text } from 'react-native-material-design/ui/text';
+import { Button } from 'react-native-material-design-3/ui/button';
+import { ButtonGroup } from 'react-native-material-design-3/ui/button-group';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <ButtonGroup variant="connected" size="large" selectionMode="single" value={view} onValueChange={setView}>
   <Button value="day" variant="tonal">

@@ -1,5 +1,5 @@
 import { type ReactNode, useRef, useState } from 'react';
-import { Snackbar, SnackbarAction, SnackbarMessage } from 'react-native-material-design/ui/snackbar';
+import { Snackbar, SnackbarAction, SnackbarMessage } from 'react-native-material-design-3/ui/snackbar';
 
 import { type Message, MESSAGES } from '@/data/inbox-data';
 import { type Inbox, InboxContext, type InboxNotice } from '@/hooks/use-inbox';

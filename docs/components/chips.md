@@ -15,9 +15,9 @@ M3 Spec: [Overview](https://m3.material.io/components/chips/overview) · [Specs]
 Chips use a **compound component** pattern. Content is children, never props:
 
 ```tsx
-import { Chip } from 'react-native-material-design/ui/chips';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { Text } from 'react-native-material-design/ui/text';
+import { Chip } from 'react-native-material-design-3/ui/chips';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { Text } from 'react-native-material-design-3/ui/text';
 
 <Chip type="filter" defaultSelected>
   <Icon selectedName="check" />

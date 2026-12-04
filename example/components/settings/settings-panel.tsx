@@ -1,4 +1,4 @@
-import { Button } from 'react-native-material-design/ui/button';
+import { Button } from 'react-native-material-design-3/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -6,9 +6,9 @@ import {
   DialogHeader,
   DialogHeadline,
   DialogView,
-} from 'react-native-material-design/ui/dialog';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+} from 'react-native-material-design-3/ui/dialog';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   SideSheet,
   SideSheetClose,
@@ -16,8 +16,8 @@ import {
   SideSheetHeader,
   SideSheetHeadline,
   SideSheetView,
-} from 'react-native-material-design/ui/side-sheets';
-import { Text } from 'react-native-material-design/ui/text';
+} from 'react-native-material-design-3/ui/side-sheets';
+import { Text } from 'react-native-material-design-3/ui/text';
 import { Display, Hide, mq } from 'react-native-unistyles';
 
 import { SettingsContent } from '@/components/settings/settings-content';

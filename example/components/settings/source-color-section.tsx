@@ -1,15 +1,15 @@
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import { updateThemeSettings, useThemeSettings } from 'react-native-material-design';
-import { Pressable } from 'react-native-material-design/custom/pressable';
-import { Icon } from 'react-native-material-design/ui/icon';
+import { updateThemeSettings, useThemeSettings } from 'react-native-material-design-3';
+import { Pressable } from 'react-native-material-design-3/custom/pressable';
+import { Icon } from 'react-native-material-design-3/ui/icon';
 import {
   TextField,
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
   TextFieldLeading,
-} from 'react-native-material-design/ui/text-field';
+} from 'react-native-material-design-3/ui/text-field';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { SectionLabel } from '@/components/settings/section-label';

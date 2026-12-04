@@ -31,7 +31,7 @@ config.resolver.extraNodeModules = Object.fromEntries(
 );
 
 // Alias the library itself to the parent root (so exports map resolves from ../package.json)
-config.resolver.extraNodeModules['react-native-material-design'] = libraryRoot;
+config.resolver.extraNodeModules['react-native-material-design-3'] = libraryRoot;
 
 // Block peer deps in the parent's node_modules (avoid duplicate instances)
 // but allow non-peer deps like @material/material-color-utilities to resolve

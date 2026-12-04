@@ -4,11 +4,11 @@ import {
   DrawerAppbar,
   DrawerAppbarTitle,
   DrawerTrigger,
-} from 'react-native-material-design/navigation/expo/drawer';
-import { Rail, RailAppbar, RailAppbarTitle } from 'react-native-material-design/navigation/expo/rail';
-import { AppbarSubtitle } from 'react-native-material-design/ui/app-bar';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+} from 'react-native-material-design-3/navigation/expo/drawer';
+import { Rail, RailAppbar, RailAppbarTitle } from 'react-native-material-design-3/navigation/expo/rail';
+import { AppbarSubtitle } from 'react-native-material-design-3/ui/app-bar';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import { Display, Hide, mq } from 'react-native-unistyles';
 
 import { COMPONENTS } from '@/components/home/components';

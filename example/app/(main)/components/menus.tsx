@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Icon } from 'react-native-material-design/ui/icon';
-import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Icon } from 'react-native-material-design-3/ui/icon';
+import { IconButton } from 'react-native-material-design-3/ui/icon-button';
 import {
   Menu,
   MenuDivider,
@@ -15,9 +15,9 @@ import {
   MenuSectionLabel,
   MenuTrigger,
   MenuView,
-} from 'react-native-material-design/ui/menus';
-import { Text } from 'react-native-material-design/ui/text';
-import type { SelectionGroupInput } from 'react-native-material-design/utilities/selection';
+} from 'react-native-material-design-3/ui/menus';
+import { Text } from 'react-native-material-design-3/ui/text';
+import type { SelectionGroupInput } from 'react-native-material-design-3/utilities/selection';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';

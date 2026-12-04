@@ -1,4 +1,4 @@
-import type { MaterialSymbol } from 'react-native-material-design/ui/icon';
+import type { MaterialSymbol } from 'react-native-material-design-3/ui/icon';
 
 // ---------------------------------------------------------------------------
 // Config field definitions
