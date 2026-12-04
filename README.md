@@ -310,7 +310,7 @@ The library builds via `react-native-builder-bob`. Run `bun run watch` during de
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License — see [LICENSE](LICENSE) for details. The Material Design material in [`docs/spec/`](docs/spec/) is Google's, adapted under CC BY 4.0 — see [NOTICE](NOTICE).
 
 ## Resources
 

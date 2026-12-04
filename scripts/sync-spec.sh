@@ -9,6 +9,7 @@
 # so an agent with only Grep can find a token without reading the JSON.
 # The dropped sections are `## Tokens`, `## Deprecated tokens`, `## Type scale tokens` and `## Easing and duration: Tokens specs`.
 # The heading stays, with a pointer to `bash scripts/spec.sh tokens <name>`.
+# Writes docs/spec/NOTICE, a copy of the `Material Design material in docs/spec/` section of the root NOTICE, where the credit is edited.
 # Builds into logs/tooling/spec-stage/ first and swaps only when every file was written.
 # Full output is also written to logs/tooling/sync-spec.txt.
 
@@ -55,8 +56,17 @@ for group in components styles; do
   done
 done
 
-rm -rf "$root/docs/spec"
-mv "$stage" "$root/docs/spec"
+# The section runs from its title to the second `=` rule after it: the first one underlines the title.
+credit="$(awk -v title="Material Design material in docs/spec/" '
+  $0 == title { on = 1 }
+  on && /^=+$/ && ++rules == 2 { closed = 1; exit }
+  on { print }
+  END { exit !closed }
+' "$root/NOTICE")" || { echo "sync-spec: no complete Material Design section in $root/NOTICE" >&2; exit 1; }
+printf '%s\n' "$credit" >"$stage/NOTICE" || exit 1
+
+rm -rf "$root/docs/spec" || exit 1
+mv "$stage" "$root/docs/spec" || exit 1
 
 {
   echo "sync-spec: $n_md specs and $n_json token files copied from $src"
