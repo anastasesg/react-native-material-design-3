@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import {
   type MotionScheme,
   type ReducedMotionMode,
@@ -8,6 +8,7 @@ import {
   updateThemeSettings,
   useThemeSettings,
 } from 'react-native-material-design';
+import { Pressable } from 'react-native-material-design/custom/pressable';
 import { Button } from 'react-native-material-design/ui/button';
 import { Chip, ChipGroup } from 'react-native-material-design/ui/chips';
 import {
@@ -132,6 +133,7 @@ function SettingsContent({ onClose }: SettingsContentProps) {
             onPress={() => updateThemeSettings({ sourceColor: c.hex })}
             accessibilityLabel={c.label}
             accessibilityRole="button"
+            accessibilityState={{ selected: settings.sourceColor === c.hex }}
             style={styles.swatchOuter(settings.sourceColor === c.hex)}
           >
             <View style={styles.swatch(c.hex)} />
@@ -291,8 +293,8 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
 
 const styles = StyleSheet.create((theme) => ({
   content: {
-    gap: 20,
-    paddingBottom: 24,
+    gap: theme.spacing[250],
+    paddingBottom: theme.spacing[300],
   },
   sectionLabel: {
     color: theme.scheme.onSurfaceVariant,
@@ -300,24 +302,26 @@ const styles = StyleSheet.create((theme) => ({
   swatchRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
+    gap: theme.spacing[150],
   },
   swatchOuter: (selected: boolean) => ({
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: theme.spacing[500],
+    height: theme.spacing[500],
+    borderRadius: theme.shape.full,
+    // Selected ring: 3dp matches no spacing token.
     borderWidth: selected ? 3 : 0,
     borderColor: theme.scheme.primary,
     justifyContent: 'center' as const,
     alignItems: 'center' as const,
   }),
   swatch: (color: string) => ({
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: theme.spacing[400],
+    height: theme.spacing[400],
+    borderRadius: theme.shape.full,
     backgroundColor: color,
   }),
   hexField: {
+    // A field width, not spacing: no token covers 200dp.
     maxWidth: 200,
   },
 }));
