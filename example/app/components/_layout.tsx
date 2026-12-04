@@ -1,5 +1,5 @@
 import { usePathname } from 'expo-router';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import {
   Drawer,
@@ -21,7 +21,7 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { markFirstLayout, markRouteChange } from '../../components/perf/use-frame-stats';
-import { SettingsPanel } from '../../components/settings-panel';
+import { useOpenSettings } from '../../components/shell/app-shell';
 import { EXPANDED_BREAKPOINT } from '../../constants/breakpoints';
 
 type ScreenDef = {
@@ -419,14 +419,12 @@ function RailLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
 export default function ComponentsLayout() {
   const { width } = useWindowDimensions();
   const useRailLayout = width >= EXPANDED_BREAKPOINT;
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const openSettings = React.useCallback(() => setSettingsOpen(true), []);
+  const openSettings = useOpenSettings();
 
   return (
     <>
       {__DEV__ && <NavigationTimer />}
       {useRailLayout ? <RailLayout onOpenSettings={openSettings} /> : <DrawerLayout onOpenSettings={openSettings} />}
-      <SettingsPanel open={settingsOpen} onOpenChange={setSettingsOpen} />
     </>
   );
 }
