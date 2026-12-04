@@ -6,7 +6,7 @@
 
 ## Installation
 
-> This library isn't published to npm yet. The `react-native-material-design` package on npm is a different library, so don't install it by name.
+> This library isn't published to npm yet.
 
 ### 1. Install peer dependencies
 
@@ -55,9 +55,9 @@ module.exports = function (api) {
 
 Reanimated 4 moved its Babel plugin into `react-native-worklets`. `babel-preset-expo` already includes it. In a bare React Native project, add `'react-native-worklets/plugin'` as the last entry in `plugins`.
 
-The `autoProcessPaths` option tells unistyles to process `StyleSheet.create` calls inside the library's compiled output. The path must be specific enough to avoid matching unistyles' own files — see the [unistyles Babel plugin docs](https://www.unistyl.es/v3/reference/babel-plugin) for full configuration options.
+The `autoProcessPaths` option tells unistyles to process `StyleSheet.create` calls inside the library's compiled output. The path must be specific enough to avoid matching files outside the library — see the [unistyles Babel plugin docs](https://www.unistyl.es/v3/reference/babel-plugin) for full configuration options.
 
-**Important:** `autoProcessPaths` does a **substring match on the full filesystem path**. Since the library is named `react-native-material-design-3`, using just the package name would match every file in the tree (including unistyles' own internals). Always use the more specific `react-native-material-design-3/lib` path.
+**Important:** `autoProcessPaths` does a **substring match on the full filesystem path**. Using just the package name would also match every file in a project whose folder name contains it. Always use the more specific `react-native-material-design-3/lib` path.
 
 ### 3. Wrap your app root
 
@@ -653,15 +653,15 @@ if (saved) {
 
 ## Entry Points
 
-| Import Path                                      | Contents                                                                                                                                                                                                   |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Import Path                                        | Contents                                                                                                                                                                                                   |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `react-native-material-design-3`                   | `configure`, `generateTheme`, `generateThemes`, `updateThemeSettings`, `useThemeSettings`, `getThemeSettings`, `onThemeSettingsChange`, `loadFonts`, theme types, and the `createComponentContext` helpers |
 | `react-native-material-design-3/init`              | Side-effect only — calls `configure()` with defaults. No named exports.                                                                                                                                    |
 | `react-native-material-design-3/ui/*`              | UI components (per-component imports)                                                                                                                                                                      |
 | `react-native-material-design-3/navigation/*`      | React Navigation adapters (requires `@react-navigation/native`)                                                                                                                                            |
 | `react-native-material-design-3/navigation/expo/*` | Expo Router adapters (requires `expo-router`)                                                                                                                                                              |
-| `react-native-material-design-3/utilities/*`       | Composition primitives, one entry per file of `src/utilities/`, such as `content`, `create-ambient`, `defaults`, `edges`, `host-frame`, `layout-motion` and `selection` |
-| `react-native-material-design-3/custom/*`          | Building blocks, one entry per file of `src/components/custom/`, such as `slot`, `create-scope` and `seam-scope` |
+| `react-native-material-design-3/utilities/*`       | Composition primitives, one entry per file of `src/utilities/`, such as `content`, `create-ambient`, `defaults`, `edges`, `host-frame`, `layout-motion` and `selection`                                    |
+| `react-native-material-design-3/custom/*`          | Building blocks, one entry per file of `src/components/custom/`, such as `slot`, `create-scope` and `seam-scope`                                                                                           |
 
 ### Why Per-Component Imports?
 

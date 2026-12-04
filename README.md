@@ -1,4 +1,4 @@
-# React Native Material Design
+# React Native Material Design 3
 
 A cross-platform **Material Design 3** component library for React Native.
 
@@ -51,7 +51,7 @@ One source color generates an entire Material Design 3 color scheme — 49 seman
 
 ### Install
 
-> This library isn't published to npm yet. The `react-native-material-design` package on npm is a different library, so don't install it by name.
+> This library isn't published to npm yet.
 
 Install the peer dependencies:
 
@@ -91,7 +91,7 @@ module.exports = function (api) {
 };
 ```
 
-The path must be `react-native-material-design-3/lib`, not the bare package name: `autoProcessPaths` matches by substring of the full file path. In a bare React Native project, also add `'react-native-worklets/plugin'` as the last plugin. See [docs/setup.md](docs/setup.md) for details and the TypeScript setup.
+The path must be `react-native-material-design-3/lib`, not the bare package name: `autoProcessPaths` matches by substring of the full file path, so the bare name also matches every file in a project whose folder name contains it. In a bare React Native project, also add `'react-native-worklets/plugin'` as the last plugin. See [docs/setup.md](docs/setup.md) for details and the TypeScript setup.
 
 ### Initialize
 

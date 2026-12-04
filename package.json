@@ -1,7 +1,7 @@
 {
   "name": "react-native-material-design-3",
   "version": "1.0.0-alpha.01",
-  "description": "Cross platform Material Design for React Native",
+  "description": "Cross platform Material Design 3 for React Native",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
