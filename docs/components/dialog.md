@@ -2,7 +2,7 @@
 
 > Dialogs provide important prompts in a user flow. This document describes the library's `Dialog` implementation, its API, its motion, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/dialog.tsx`](../../src/components/ui/dialog.tsx) · Example screen: [`example/app/components/dialog.tsx`](../../example/app/components/dialog.tsx) · Local spec: [`docs/spec/components/dialogs.md`](../spec/components/dialogs.md)
+Source: [`src/components/ui/dialog.tsx`](../../src/components/ui/dialog.tsx) · Example screen: [`example/app/(main)/components/dialog.tsx`](../../example/app/(main)/components/dialog.tsx) · Local spec: [`docs/spec/components/dialogs.md`](../spec/components/dialogs.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md), [`Surface`](../building-blocks/surface.md), [`slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md). The actions are the library's [`Button`](./button.md), and the full-screen close button is an [`IconButton`](./icon-button.md).
 

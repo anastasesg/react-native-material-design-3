@@ -2,7 +2,7 @@
 
 > M3 tabs organize related content into peer views. A row of `Tab`s shows which one is active with a sliding indicator.
 
-Source: [`src/components/ui/tabs.tsx`](../../src/components/ui/tabs.tsx) · Example screen: [`example/app/components/tabs.tsx`](../../example/app/components/tabs.tsx)
+Source: [`src/components/ui/tabs.tsx`](../../src/components/ui/tabs.tsx) · Example screen: [`example/app/(main)/components/tabs.tsx`](../../example/app/(main)/components/tabs.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/tabs/overview) · [Specs](https://m3.material.io/components/tabs/specs) · [Guidelines](https://m3.material.io/components/tabs/guidelines) · [Accessibility](https://m3.material.io/components/tabs/accessibility)
 

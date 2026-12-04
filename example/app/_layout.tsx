@@ -3,14 +3,14 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { FrameHudHost } from '@/components/perf/hud';
-import { AppShell } from '@/components/shell/app-shell';
+import { SettingsHost } from '@/components/settings/settings-host';
 
 export default function Layout() {
   return (
     <GestureHandlerRootView style={styles.root}>
-      <AppShell>
+      <SettingsHost>
         <Slot />
-      </AppShell>
+      </SettingsHost>
       {__DEV__ && <FrameHudHost />}
     </GestureHandlerRootView>
   );

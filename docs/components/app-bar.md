@@ -2,7 +2,7 @@
 
 > App bars display navigation, actions and the title of the page at the top of the screen. This document describes the library's `Appbar` implementation, its API, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/app-bar.tsx`](../../src/components/ui/app-bar.tsx) · Example screen: [`example/app/components/app-bars.tsx`](../../example/app/components/app-bars.tsx) · Local spec: [`docs/spec/components/app-bars.md`](../spec/components/app-bars.md)
+Source: [`src/components/ui/app-bar.tsx`](../../src/components/ui/app-bar.tsx) · Example screen: [`example/app/(main)/components/app-bars.tsx`](../../example/app/(main)/components/app-bars.tsx) · Local spec: [`docs/spec/components/app-bars.md`](../spec/components/app-bars.md)
 
 Building blocks: [`ambients`](../building-blocks/ambients.md). The app bar has no motion of its own, and its icon buttons are the library's [`IconButton`](./icon-button.md).
 

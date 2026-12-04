@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks the example app's screens against .claude/rules/example.md.
-# - every screen file in example/app/components/ has an entry in the component registry (example/components/home/components.ts), and the reverse
+# - every screen file in example/app/(main)/components/ has an entry in the component registry (example/components/home/components.ts), and the reverse
 # - every screen renders through DemoPage or ConfigPanel, unless it is listed in scripts/legacy-demos.txt
 # - a screen with DemoPage declares `schema ... as const satisfies ConfigSchema`
 # - a legacy entry whose screen now complies (or is gone) is reported as stale, so the list only shrinks
@@ -9,7 +9,7 @@
 set -u -o pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-dir="$root/example/app/components"
+dir="$root/example/app/(main)/components"
 registry="$root/example/components/home/components.ts"
 legacy_file="$root/scripts/legacy-demos.txt"
 log="$root/logs/tooling/demos.txt"

@@ -2,7 +2,7 @@
 
 > M3 chips help people enter information, make selections, filter content or trigger actions. This document describes the library's `Chip` and `ChipGroup`, their API surface, internal architecture, and how they map to the M3 spec.
 
-Source: [`src/components/ui/chips.tsx`](../../src/components/ui/chips.tsx) · Example screen: [`example/app/components/chips.tsx`](../../example/app/components/chips.tsx) · Local spec: [`docs/spec/components/chips.md`](../spec/components/chips.md)
+Source: [`src/components/ui/chips.tsx`](../../src/components/ui/chips.tsx) · Example screen: [`example/app/(main)/components/chips.tsx`](../../example/app/(main)/components/chips.tsx) · Local spec: [`docs/spec/components/chips.md`](../spec/components/chips.md)
 
 Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`ambients`](../building-blocks/ambients.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
 

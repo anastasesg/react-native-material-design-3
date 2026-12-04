@@ -2,7 +2,7 @@
 
 > An M3 navigation bar sits at the bottom of the window and switches between three to five destinations, one of them active.
 
-Source: [`src/components/ui/navigation-bar.tsx`](../../src/components/ui/navigation-bar.tsx) · Example screen: [`example/app/components/navigation-bar.tsx`](../../example/app/components/navigation-bar.tsx)
+Source: [`src/components/ui/navigation-bar.tsx`](../../src/components/ui/navigation-bar.tsx) · Example screen: [`example/app/(main)/components/navigation-bar.tsx`](../../example/app/(main)/components/navigation-bar.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/navigation-bar/overview) · [Specs](https://m3.material.io/components/navigation-bar/specs) · [Guidelines](https://m3.material.io/components/navigation-bar/guidelines) · [Accessibility](https://m3.material.io/components/navigation-bar/accessibility)
 

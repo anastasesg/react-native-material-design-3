@@ -2,7 +2,7 @@
 
 > M3 FABs represent the most important action on a screen. This document describes the library's icon-only `FAB` implementation, its API surface, internal architecture, and how it maps to the M3 Expressive spec. For labeled FABs, see `ExtendedFAB`.
 
-Source: [`src/components/ui/fab.tsx`](../../src/components/ui/fab.tsx) · Example screen: [`example/app/components/fabs.tsx`](../../example/app/components/fabs.tsx)
+Source: [`src/components/ui/fab.tsx`](../../src/components/ui/fab.tsx) · Example screen: [`example/app/(main)/components/fabs.tsx`](../../example/app/(main)/components/fabs.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/floating-action-button/overview) · [Specs](https://m3.material.io/components/floating-action-button/specs) · [Guidelines](https://m3.material.io/components/floating-action-button/guidelines) · [Accessibility](https://m3.material.io/components/floating-action-button/accessibility)
 

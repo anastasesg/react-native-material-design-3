@@ -2,7 +2,7 @@
 
 > M3 Icon Buttons enable actions with a single icon tap. This document describes the library's `IconButton` implementation, its API surface, internal architecture, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/icon-button.tsx`](../../src/components/ui/icon-button.tsx) · Example screen: [`example/app/components/icon-buttons.tsx`](../../example/app/components/icon-buttons.tsx) · Local spec: [`docs/spec/components/icon-buttons.md`](../spec/components/icon-buttons.md)
+Source: [`src/components/ui/icon-button.tsx`](../../src/components/ui/icon-button.tsx) · Example screen: [`example/app/(main)/components/icon-buttons.tsx`](../../example/app/(main)/components/icon-buttons.tsx) · Local spec: [`docs/spec/components/icon-buttons.md`](../spec/components/icon-buttons.md)
 
 Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`context-and-hooks`](../building-blocks/context-and-hooks.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md). See also the [Button doc](./button.md).
 

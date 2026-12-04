@@ -2,7 +2,7 @@
 
 > A menu shows a list of choices on a temporary surface. This document describes the library's `Menu`, its API, its motion, and how it maps to the M3 Expressive spec.
 
-Source: [`src/components/ui/menus.tsx`](../../src/components/ui/menus.tsx) · Example screen: [`example/app/components/menus.tsx`](../../example/app/components/menus.tsx) · Local spec: [`docs/spec/components/menus.md`](../spec/components/menus.md)
+Source: [`src/components/ui/menus.tsx`](../../src/components/ui/menus.tsx) · Example screen: [`example/app/(main)/components/menus.tsx`](../../example/app/(main)/components/menus.tsx) · Local spec: [`docs/spec/components/menus.md`](../spec/components/menus.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md), [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md), [`scope`](../building-blocks/scope.md).
 

@@ -2,7 +2,7 @@
 
 > Text fields let people enter text. This document describes the library's `TextField` implementation, its API, its motion, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/text-field.tsx`](../../src/components/ui/text-field.tsx) · Example screen: [`example/app/components/text-field.tsx`](../../example/app/components/text-field.tsx) · Local spec: [`docs/spec/components/text-fields.md`](../spec/components/text-fields.md)
+Source: [`src/components/ui/text-field.tsx`](../../src/components/ui/text-field.tsx) · Example screen: [`example/app/(main)/components/text-field.tsx`](../../example/app/(main)/components/text-field.tsx) · Local spec: [`docs/spec/components/text-fields.md`](../spec/components/text-fields.md)
 
 Building blocks: [`Pressable`](../building-blocks/pressable.md), [`ambients`](../building-blocks/ambients.md), [`context-and-hooks`](../building-blocks/context-and-hooks.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
 

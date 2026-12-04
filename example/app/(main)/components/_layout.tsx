@@ -12,8 +12,8 @@ import { IconButton } from 'react-native-material-design/ui/icon-button';
 import { Display, Hide, mq } from 'react-native-unistyles';
 
 import { COMPONENTS } from '@/components/home/components';
+import { ComponentsAppbarBody } from '@/components/home/components-appbar-body';
 import { NavigationTimer, screenLayout } from '@/components/perf/navigation-probes';
-import { ComponentsAppbarBody } from '@/components/shell/components-appbar-body';
 import { useOpenSettings } from '@/hooks/use-open-settings';
 
 /** The navigators' title components know only the screen label, so the subtitle is looked up by route. */

@@ -2,7 +2,7 @@
 
 > Search lets people enter a keyword or phrase and see results. This document describes the library's `Search` implementation, its API, its motion, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/search.tsx`](../../src/components/ui/search.tsx) · Example screen: [`example/app/components/search.tsx`](../../example/app/components/search.tsx) · Local spec: [`docs/spec/components/search.md`](../spec/components/search.md)
+Source: [`src/components/ui/search.tsx`](../../src/components/ui/search.tsx) · Example screen: [`example/app/(main)/components/search.tsx`](../../example/app/(main)/components/search.tsx) · Local spec: [`docs/spec/components/search.md`](../spec/components/search.md)
 
 Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`ambients`](../building-blocks/ambients.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
 

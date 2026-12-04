@@ -37,10 +37,10 @@ IFS=$'\t' read -r _ source example _ <<<"$row"
   if [ "$example" = "-" ]; then
     # No screen mapped yet: propose the route name from the component file (or the slug).
     route="${source/#-/$slug}"
-    echo "screen:      none mapped (propose example/app/components/$route.tsx and a row in scripts/component-map.tsv)"
+    echo "screen:      none mapped (propose example/app/(main)/components/$route.tsx and a row in scripts/component-map.tsv)"
   else
     route="$example"
-    f="example/app/components/$example.tsx"
+    f="example/app/(main)/components/$example.tsx"
     if [ -f "$root/$f" ]; then
       echo "screen:      $f ($(wc -l <"$root/$f" | tr -d ' ') lines)"
     else
@@ -64,7 +64,7 @@ IFS=$'\t' read -r _ source example _ <<<"$row"
 
   echo
   echo "screens that exist (reference: buttons.tsx):"
-  fd -t f -e tsx . "$root/example/app/components" -d 1 -x basename {} | rg -v '^(_layout|index)\.tsx$' | sort | paste -sd' ' - | fold -s -w 100 | sed 's/^/  /'
+  fd -t f -e tsx . "$root/example/app/(main)/components" -d 1 -x basename {} | rg -v '^(_layout|index)\.tsx$' | sort | paste -sd' ' - | fold -s -w 100 | sed 's/^/  /'
 } 2>&1 | tee "$logs/demo-info-$slug.txt"
 
 echo

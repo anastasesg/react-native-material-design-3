@@ -1,5 +1,5 @@
 import { useEvent } from 'expo';
-import { useRouter } from 'expo-router';
+import { Link } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { ScrollView, View } from 'react-native';
 import { Card } from 'react-native-material-design/ui/card';
@@ -17,24 +17,25 @@ const HERO_VIDEO_URL =
 // ---------------------------------------------------------------------------
 
 function ComponentCard({ item }: { item: RegisteredComponent }) {
-  const router = useRouter();
   const Preview = item.preview;
 
   return (
     <View style={styles.cell}>
-      <Card variant="elevated" onPress={() => router.push(`/components/${item.route}`)}>
-        <PreviewFrame>
-          <Preview />
-        </PreviewFrame>
-        <View style={styles.cardBody}>
-          <Text variant="headline" size="small" numberOfLines={1}>
-            {item.label}
-          </Text>
-          <Text variant="body" size="medium" style={styles.cardDescription} numberOfLines={2}>
-            {item.description}
-          </Text>
-        </View>
-      </Card>
+      <Link href={`/components/${item.route}`} asChild>
+        <Card variant="elevated">
+          <PreviewFrame>
+            <Preview />
+          </PreviewFrame>
+          <View style={styles.cardBody}>
+            <Text variant="headline" size="small" numberOfLines={1}>
+              {item.label}
+            </Text>
+            <Text variant="body" size="medium" style={styles.cardDescription} numberOfLines={2}>
+              {item.description}
+            </Text>
+          </View>
+        </Card>
+      </Link>
     </View>
   );
 }

@@ -22,7 +22,7 @@ There is no test suite. Do not look for or suggest running tests. A green `verif
 - `src/components/ui/button.tsx` is the reference implementation of the component standard (`.claude/rules/components.md`). `scripts/legacy-components.txt` lists the files exempt from the checker and the ESLint bans until rewritten, and `scripts/legacy-demos.txt` the legacy demo screens.
 - `src/hooks/`, `src/utilities/`, `src/theme/`: shared hooks, shared utilities including the composition primitives, and the theme types and defaults. Imports point down, `ui` → `custom` → `utilities` → `theme`: a utility never imports from `src/components/`, and `check:components` fails one that does.
 - `src/navigation/`, `src/navigation/expo/`: React Navigation and Expo Router adapters.
-- `example/`: Expo Router app with one screen per component. Reference screen: `example/app/components/buttons.tsx`.
+- `example/`: Expo Router app with one screen per component. Reference screen: `example/app/(main)/components/buttons.tsx`.
 - `docs/spec/components/`, `docs/spec/styles/`: the M3 specs, one `.md` and one `.tokens.json` each, generated from the material-spec-extractor project by `bash scripts/sync-spec.sh` (never edit them by hand). Read the component's spec before changing it, through `bash scripts/spec.sh outline|section|tokens <slug>` rather than whole.
 - `docs/stack-playbook.md`: which Reanimated, worklets, gesture-handler and RN primitive to use for each motion pattern, with evidence.
 - `docs/building-blocks/`: the shared building blocks. `docs/components/<name>.md`: component pages for library users (`.claude/rules/library-docs.md`). Files matching `docs/*_PLAN.md` are plans, not documentation.

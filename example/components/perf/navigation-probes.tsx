@@ -11,11 +11,15 @@ import { markFirstLayout, markRouteChange } from '@/hooks/use-frame-stats';
 
 /**
  * Tells the HUD that the route changed. It renders nothing, and sits ahead of the navigators so that it renders
- * first in the pass that mounts the new screen. Only it re-renders on a route change, not the layout.
+ * first in the pass that mounts the new screen. Only it re-renders on a route change, not the layout. The
+ * destinations stay mounted while another is open, so it ignores a path outside `/components`, whose screens
+ * are the only ones the probes wrap.
  */
 export function NavigationTimer() {
   const pathname = usePathname();
-  markRouteChange(pathname.split('/')[2] ?? 'index');
+  if (pathname === '/components' || pathname.startsWith('/components/')) {
+    markRouteChange(pathname.split('/')[2] ?? 'index');
+  }
   return null;
 }
 

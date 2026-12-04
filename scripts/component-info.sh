@@ -23,7 +23,7 @@ if [ "${1:-}" = "--check" ]; then
       [ -f "$root/src/components/ui/$source.tsx" ] || { echo "map: no source src/components/ui/$source.tsx for '$slug'"; bad=$((bad + 1)); }
     fi
     if [ "$example" != "-" ]; then
-      [ -f "$root/example/app/components/$example.tsx" ] || { echo "map: no example screen $example.tsx for '$slug'"; bad=$((bad + 1)); }
+      [ -f "$root/example/app/(main)/components/$example.tsx" ] || { echo "map: no example screen $example.tsx for '$slug'"; bad=$((bad + 1)); }
     fi
   done < <(rows)
   while IFS= read -r spec; do
@@ -97,7 +97,7 @@ log="$logs/component-info-$slug.txt"
   if [ "$example" = "-" ]; then
     echo "example:     none"
   else
-    echo "example:     example/app/components/$example.tsx"
+    echo "example:     example/app/(main)/components/$example.tsx"
   fi
 
   if [ "$source" != "-" ]; then

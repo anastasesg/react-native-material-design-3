@@ -4,7 +4,7 @@
 
 M3 Expressive no longer recommends the navigation drawer. It recommends the expanded [navigation rail](https://m3.material.io/components/navigation-rail/overview).
 
-Source: [`src/components/ui/navigation-drawer.tsx`](../../src/components/ui/navigation-drawer.tsx) · Example screen: [`example/app/components/navigation-drawer.tsx`](../../example/app/components/navigation-drawer.tsx)
+Source: [`src/components/ui/navigation-drawer.tsx`](../../src/components/ui/navigation-drawer.tsx) · Example screen: [`example/app/(main)/components/navigation-drawer.tsx`](../../example/app/(main)/components/navigation-drawer.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/navigation-drawer/overview) · [Specs](https://m3.material.io/components/navigation-drawer/specs) · [Guidelines](https://m3.material.io/components/navigation-drawer/guidelines) · [Accessibility](https://m3.material.io/components/navigation-drawer/accessibility)
 

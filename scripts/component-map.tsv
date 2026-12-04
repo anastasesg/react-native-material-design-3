@@ -1,5 +1,5 @@
 # Maps each M3 spec slug (docs/spec/components/<slug>.md) to its source file, example screen and README roadmap entry. Read by scripts/component-info.sh, scripts/demo-info.sh and scripts/readme-roadmap.sh.
-# source: basename in src/components/ui/ without .tsx, or "-" when the library does not implement the component. example: basename in example/app/components/ without .tsx, or "-".
+# source: basename in src/components/ui/ without .tsx, or "-" when the library does not implement the component. example: basename in example/app/(main)/components/ without .tsx, or "-".
 # name and category: how the README roadmap lists the component. category is one of the categories in scripts/readme-roadmap.sh.
 # audit: the value `bash scripts/readme-roadmap.sh --fingerprint <slug>` printed when the component was audited, or "-". replacement: what to use instead of a component Material 3 no longer recommends, or "-".
 # Every column holds a value: Bash merges consecutive tabs, so an empty one would shift the columns after it.

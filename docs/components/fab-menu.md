@@ -2,7 +2,7 @@
 
 > A FAB menu opens two to six related actions from a floating action button. This document describes the library's `FABMenu`, its API, its motion, and how it maps to the M3 Expressive spec.
 
-Source: [`src/components/ui/fab-menu.tsx`](../../src/components/ui/fab-menu.tsx) · Example screen: [`example/app/components/fab-menu.tsx`](../../example/app/components/fab-menu.tsx) · Local spec: [`docs/spec/components/fab-menu.md`](../spec/components/fab-menu.md)
+Source: [`src/components/ui/fab-menu.tsx`](../../src/components/ui/fab-menu.tsx) · Example screen: [`example/app/(main)/components/fab-menu.tsx`](../../example/app/(main)/components/fab-menu.tsx) · Local spec: [`docs/spec/components/fab-menu.md`](../spec/components/fab-menu.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md), [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md), [`scope`](../building-blocks/scope.md). The trigger and the close button are the library's [`FAB`](./fab.md).
 

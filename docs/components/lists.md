@@ -2,7 +2,7 @@
 
 > M3 lists present a column of items that each hold a few lines of text and a little media. A `List` holds `ListItem`s and, if you want, which of them are selected.
 
-Source: [`src/components/ui/lists.tsx`](../../src/components/ui/lists.tsx) · Example screen: [`example/app/components/lists.tsx`](../../example/app/components/lists.tsx) · Local spec: [`docs/spec/components/lists.md`](../spec/components/lists.md)
+Source: [`src/components/ui/lists.tsx`](../../src/components/ui/lists.tsx) · Example screen: [`example/app/(main)/components/lists.tsx`](../../example/app/(main)/components/lists.tsx) · Local spec: [`docs/spec/components/lists.md`](../spec/components/lists.md)
 
 M3 Spec: [Overview](https://m3.material.io/components/lists/overview) · [Specs](https://m3.material.io/components/lists/specs) · [Guidelines](https://m3.material.io/components/lists/guidelines) · [Accessibility](https://m3.material.io/components/lists/accessibility)
 

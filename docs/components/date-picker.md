@@ -2,7 +2,7 @@
 
 > Date pickers let people choose a date from a calendar. This document describes the library's `DatePicker` implementation (the modal date picker, single date), its API, its motion, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/date-picker.tsx`](../../src/components/ui/date-picker.tsx) · Example screen: [`example/app/components/date-picker.tsx`](../../example/app/components/date-picker.tsx) · Local spec: [`docs/spec/components/date-pickers.md`](../spec/components/date-pickers.md)
+Source: [`src/components/ui/date-picker.tsx`](../../src/components/ui/date-picker.tsx) · Example screen: [`example/app/(main)/components/date-picker.tsx`](../../example/app/(main)/components/date-picker.tsx) · Local spec: [`docs/spec/components/date-pickers.md`](../spec/components/date-pickers.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md) (the scrim, the `Modal` and the presence motion, and `OverlayCard`, the container), [`Surface`](../building-blocks/surface.md), [`Pressable`](../building-blocks/pressable.md), [`StateLayer`](../building-blocks/state-layer.md), [`slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md). The actions are the library's [`Button`](./button.md), and the month buttons are [`IconButton`](./icon-button.md).
 

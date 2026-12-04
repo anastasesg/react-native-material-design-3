@@ -129,7 +129,7 @@ note() { echo "DRIFT   $*"; drift=$((drift + 1)); }
 
   echo "== paths (files mentioned in docs must exist)"
   while IFS= read -r d; do
-    rg -o -n --no-heading -e '(src|example|scripts|docs)/[A-Za-z0-9_./@-]+\.(tsv|tsx?|mdx?|sh|mjs|json|txt)' "$root/$d" 2>/dev/null |
+    rg -o -n --no-heading -e '(src|example|scripts|docs)/[A-Za-z0-9_./@()-]+\.(tsv|tsx?|mdx?|sh|mjs|json|txt)' "$root/$d" 2>/dev/null |
       while IFS=: read -r line path; do
         [ -e "$root/$path" ] && continue
         [ -f "$ignore" ] && rg -qxF -e "$path" "$ignore" && continue

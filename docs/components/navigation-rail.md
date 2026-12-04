@@ -2,7 +2,7 @@
 
 > An M3 navigation rail stands at the start edge of the window and switches between destinations, collapsed to icons over their names or expanded to icons beside them.
 
-Source: [`src/components/ui/navigation-rail.tsx`](../../src/components/ui/navigation-rail.tsx) · Example screen: [`example/app/components/navigation-rail.tsx`](../../example/app/components/navigation-rail.tsx)
+Source: [`src/components/ui/navigation-rail.tsx`](../../src/components/ui/navigation-rail.tsx) · Example screen: [`example/app/(main)/components/navigation-rail.tsx`](../../example/app/(main)/components/navigation-rail.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/navigation-rail/overview) · [Specs](https://m3.material.io/components/navigation-rail/specs) · [Guidelines](https://m3.material.io/components/navigation-rail/guidelines) · [Accessibility](https://m3.material.io/components/navigation-rail/accessibility)
 

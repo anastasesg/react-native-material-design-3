@@ -1,4 +1,4 @@
-import { type Href, useRouter } from 'expo-router';
+import { type Href, Link } from 'expo-router';
 import { View } from 'react-native';
 import { Card } from 'react-native-material-design/ui/card';
 import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
@@ -18,17 +18,11 @@ type ShowcaseCardProps = {
 
 /** A large card of the Showcase index: tonal artwork, the screen's name, its layout and a line about it. */
 export function ShowcaseCard({ title, layout, description, icon, tone, route }: ShowcaseCardProps) {
-  const router = useRouter();
   const built = route !== undefined;
   styles.useVariants({ tone });
 
-  return (
-    <Card
-      style={styles.card}
-      variant="elevated"
-      disabled={!built}
-      onPress={built ? () => router.push(route) : undefined}
-    >
+  const card = (
+    <Card style={styles.card} variant="elevated" disabled={!built}>
       <View style={styles.art}>
         <Icon name={icon} size={48} />
       </View>
@@ -44,6 +38,14 @@ export function ShowcaseCard({ title, layout, description, icon, tone, route }: 
         </Text>
       </View>
     </Card>
+  );
+
+  return built ? (
+    <Link href={route} asChild>
+      {card}
+    </Link>
+  ) : (
+    card
   );
 }
 

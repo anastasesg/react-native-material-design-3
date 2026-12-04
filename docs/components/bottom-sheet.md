@@ -2,7 +2,7 @@
 
 > Bottom sheets show secondary content anchored to the bottom of the window. This document describes the library's `BottomSheet` implementation, its API, its motion, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/bottom-sheet.tsx`](../../src/components/ui/bottom-sheet.tsx) · Example screen: [`example/app/components/bottom-sheets.tsx`](../../example/app/components/bottom-sheets.tsx) · Local spec: [`docs/spec/components/bottom-sheets.md`](../spec/components/bottom-sheets.md)
+Source: [`src/components/ui/bottom-sheet.tsx`](../../src/components/ui/bottom-sheet.tsx) · Example screen: [`example/app/(main)/components/bottom-sheets.tsx`](../../example/app/(main)/components/bottom-sheets.tsx) · Local spec: [`docs/spec/components/bottom-sheets.md`](../spec/components/bottom-sheets.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md), [`Surface`](../building-blocks/surface.md), [`Pressable`](../building-blocks/pressable.md), [`slot`](../building-blocks/slot.md).
 

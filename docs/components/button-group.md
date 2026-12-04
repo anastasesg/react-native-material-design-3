@@ -2,7 +2,7 @@
 
 > M3 Button Groups place buttons side by side and give them shared spacing, corners and selection. This document describes the library's `ButtonGroup` implementation, its API surface, how it reaches the buttons inside it, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/button-group.tsx`](../../src/components/ui/button-group.tsx) · Example screen: [`example/app/components/button-groups.tsx`](../../example/app/components/button-groups.tsx)
+Source: [`src/components/ui/button-group.tsx`](../../src/components/ui/button-group.tsx) · Example screen: [`example/app/(main)/components/button-groups.tsx`](../../example/app/(main)/components/button-groups.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/button-groups/overview) · [Specs](https://m3.material.io/components/button-groups/specs) · [Guidelines](https://m3.material.io/components/button-groups/guidelines) · [Accessibility](https://m3.material.io/components/button-groups/accessibility)
 

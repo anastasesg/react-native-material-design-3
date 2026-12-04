@@ -2,7 +2,7 @@
 
 > Time pickers help people choose a time. This document describes the library's `TimePicker` implementation (the modal dial and input pickers), its API, its motion, and how it maps to the M3 Expressive spec.
 
-Source: [`src/components/ui/time-picker.tsx`](../../src/components/ui/time-picker.tsx) · Example screen: [`example/app/components/time-picker.tsx`](../../example/app/components/time-picker.tsx) · Local spec: [`docs/spec/components/time-pickers.md`](../spec/components/time-pickers.md)
+Source: [`src/components/ui/time-picker.tsx`](../../src/components/ui/time-picker.tsx) · Example screen: [`example/app/(main)/components/time-picker.tsx`](../../example/app/(main)/components/time-picker.tsx) · Local spec: [`docs/spec/components/time-pickers.md`](../spec/components/time-pickers.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md) (the scrim, the `Modal` and the presence motion, and `OverlayCard`, the container), [`Surface`](../building-blocks/surface.md), [`Pressable`](../building-blocks/pressable.md), [`StateLayer`](../building-blocks/state-layer.md), [`slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md). The actions are the library's [`Button`](./button.md), and the mode toggle is an [`IconButton`](./icon-button.md).
 

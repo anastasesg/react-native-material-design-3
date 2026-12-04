@@ -2,7 +2,7 @@
 
 > Side sheets show secondary content anchored to the side of the window. This document describes the library's `SideSheet` implementation, its API, its motion, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/side-sheets.tsx`](../../src/components/ui/side-sheets.tsx) · Example screen: [`example/app/components/side-sheets.tsx`](../../example/app/components/side-sheets.tsx) · Local spec: [`docs/spec/components/side-sheets.md`](../spec/components/side-sheets.md)
+Source: [`src/components/ui/side-sheets.tsx`](../../src/components/ui/side-sheets.tsx) · Example screen: [`example/app/(main)/components/side-sheets.tsx`](../../example/app/(main)/components/side-sheets.tsx) · Local spec: [`docs/spec/components/side-sheets.md`](../spec/components/side-sheets.md)
 
 Building blocks: [`Overlay`](../building-blocks/overlay.md), [`Surface`](../building-blocks/surface.md), [`slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md). The back and close buttons are the library's [`IconButton`](./icon-button.md), and the actions are its [`Button`](./button.md).
 

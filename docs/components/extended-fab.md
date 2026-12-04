@@ -2,7 +2,7 @@
 
 > M3 Extended FABs are the labeled variant of FABs, combining an icon with a text label for the most important action on a screen. This document describes the library's `ExtendedFAB` implementation, its API surface, internal architecture, and how it maps to the M3 Expressive spec. For icon-only FABs, see `FAB`.
 
-Source: [`src/components/ui/extended-fab.tsx`](../../src/components/ui/extended-fab.tsx) · Example screen: [`example/app/components/extended-fabs.tsx`](../../example/app/components/extended-fabs.tsx)
+Source: [`src/components/ui/extended-fab.tsx`](../../src/components/ui/extended-fab.tsx) · Example screen: [`example/app/(main)/components/extended-fabs.tsx`](../../example/app/(main)/components/extended-fabs.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/extended-fab/overview) · [Specs](https://m3.material.io/components/extended-fab/specs) · [Guidelines](https://m3.material.io/components/extended-fab/guidelines) · [Accessibility](https://m3.material.io/components/extended-fab/accessibility)
 

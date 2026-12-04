@@ -2,7 +2,7 @@
 
 > A tooltip is a short label or explanation that hangs from an element. This document describes the library's `Tooltip` implementation, its API, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/tooltips.tsx`](../../src/components/ui/tooltips.tsx) · Example screen: [`example/app/components/tooltip.tsx`](../../example/app/components/tooltip.tsx) · Local spec: [`docs/spec/components/tooltips.md`](../spec/components/tooltips.md)
+Source: [`src/components/ui/tooltips.tsx`](../../src/components/ui/tooltips.tsx) · Example screen: [`example/app/(main)/components/tooltip.tsx`](../../example/app/(main)/components/tooltip.tsx) · Local spec: [`docs/spec/components/tooltips.md`](../spec/components/tooltips.md)
 
 Building blocks: [`FloatingLayer`](../building-blocks/floating-layer.md), [`Surface`](../building-blocks/surface.md), [`Slot`](../building-blocks/slot.md), [`ambients`](../building-blocks/ambients.md), [`context-and-hooks`](../building-blocks/context-and-hooks.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
 

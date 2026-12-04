@@ -2,7 +2,7 @@
 
 > M3 Buttons prompt most actions in a UI. This document describes the library's `Button` implementation, its API surface, internal architecture, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/button.tsx`](../../src/components/ui/button.tsx) · Example screen: [`example/app/components/buttons.tsx`](../../example/app/components/buttons.tsx) · Local spec: [`docs/spec/components/buttons.md`](../spec/components/buttons.md)
+Source: [`src/components/ui/button.tsx`](../../src/components/ui/button.tsx) · Example screen: [`example/app/(main)/components/buttons.tsx`](../../example/app/(main)/components/buttons.tsx) · Local spec: [`docs/spec/components/buttons.md`](../spec/components/buttons.md)
 
 Building blocks: [`Pressable`](../building-blocks/pressable.md), [`Surface`](../building-blocks/surface.md), [`StateLayer`](../building-blocks/state-layer.md), [`context-and-hooks`](../building-blocks/context-and-hooks.md). Motion choices are explained in [`docs/stack-playbook.md`](../stack-playbook.md).
 

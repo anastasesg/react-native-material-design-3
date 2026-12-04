@@ -2,7 +2,7 @@
 
 > Toolbars hold the common actions of the active page. This document describes the library's `Toolbar` implementation, its API, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/toolbars.tsx`](../../src/components/ui/toolbars.tsx) · Example screen: [`example/app/components/toolbars.tsx`](../../example/app/components/toolbars.tsx) · Local spec: [`docs/spec/components/toolbars.md`](../spec/components/toolbars.md)
+Source: [`src/components/ui/toolbars.tsx`](../../src/components/ui/toolbars.tsx) · Example screen: [`example/app/(main)/components/toolbars.tsx`](../../example/app/(main)/components/toolbars.tsx) · Local spec: [`docs/spec/components/toolbars.md`](../spec/components/toolbars.md)
 
 Building blocks: [`surface`](../building-blocks/surface.md) and [`ambients`](../building-blocks/ambients.md). The toolbar has no motion of its own, and the actions inside it are the library's [`IconButton`](./icon-button.md), [`Button`](./button.md) and [`FAB`](./fab.md).
 

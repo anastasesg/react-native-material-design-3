@@ -2,7 +2,7 @@
 
 > M3 Split Buttons combine a primary action with a secondary menu trigger in a single component. This document describes the library's `SplitButton` implementation, its API surface, internal architecture, and how it maps to the M3 spec.
 
-Source: [`src/components/ui/split-button.tsx`](../../src/components/ui/split-button.tsx) · Example screen: [`example/app/components/split-buttons.tsx`](../../example/app/components/split-buttons.tsx)
+Source: [`src/components/ui/split-button.tsx`](../../src/components/ui/split-button.tsx) · Example screen: [`example/app/(main)/components/split-buttons.tsx`](../../example/app/(main)/components/split-buttons.tsx)
 
 M3 Spec: [Overview](https://m3.material.io/components/split-button/overview) · [Specs](https://m3.material.io/components/split-button/specs) · [Guidelines](https://m3.material.io/components/split-button/guidelines) · [Accessibility](https://m3.material.io/components/split-button/accessibility)
 

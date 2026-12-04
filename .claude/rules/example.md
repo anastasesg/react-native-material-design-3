@@ -6,11 +6,11 @@ paths:
 
 # Example app
 
-`example/` is an Expo Router app that shows every library component. `example/app/components/buttons.tsx` is the reference screen. It is not published and has no tests; its job is to let a person try every prop, variant and size of a component. Build and check it with `bun run typecheck:example` and `bun run check:demos`; both run in `bun run verify`.
+`example/` is an Expo Router app that shows every library component. `example/app/(main)/components/buttons.tsx` is the reference screen. It is not published and has no tests; its job is to let a person try every prop, variant and size of a component. Build and check it with `bun run typecheck:example` and `bun run check:demos`; both run in `bun run verify`.
 
 ## A screen
 
-One file per component in `example/app/components/<route>.tsx`, mapped to its spec slug in `scripts/component-map.tsv`.
+One file per component in `example/app/(main)/components/<route>.tsx`, mapped to its spec slug in `scripts/component-map.tsv`.
 
 - Declare `const schema = { ... } as const satisfies ConfigSchema`. One field per public prop, variant and size of the component, with the component's own default as `default`. Field types are in `example/data/config-types.ts`: `select`, `switch`, `text`, `slider` (ordered stops such as sizes), `number`, `color`, `symbol` (a Material Symbol picker; `optional: true` allows `''`) and `action`.
 - `const config = useConfig(schema)`, then `<DemoPage schema config renderPreview={(v) => ...} />`. `v` is typed from the schema, so a preview never casts.
@@ -47,4 +47,4 @@ Use `/new-demo <slug>` to scaffold a screen.
 
 ## Lab screens
 
-For a throwaway experiment, add `example/app/components/lab.tsx` and open it by its URL, and delete it before the work ends. `check:demos` flags a screen that has no `COMPONENTS` entry, so a lab screen left behind fails `verify`. Record what the lab showed under `logs/`, because the source is not kept.
+For a throwaway experiment, add `example/app/(main)/components/lab.tsx` and open it by its URL, and delete it before the work ends. `check:demos` flags a screen that has no `COMPONENTS` entry, so a lab screen left behind fails `verify`. Record what the lab showed under `logs/`, because the source is not kept.
