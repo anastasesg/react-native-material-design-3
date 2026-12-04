@@ -280,8 +280,8 @@ This project is open to contributions. It's early — things will break, APIs wi
 ### Getting started
 
 ```bash
-git clone https://github.com/anastasesg/react-native-material-design.git
-cd react-native-material-design
+git clone https://github.com/anastasesg/react-native-material-design-3.git
+cd react-native-material-design-3
 bun install
 bun run build
 ```

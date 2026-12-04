@@ -41,7 +41,7 @@ Use `/new-demo <slug>` to scaffold a screen.
 
 ## Linking gotchas
 
-- `example/babel.config.js` sets `autoProcessPaths` for the unistyles Babel plugin. It matches by **substring of the full file path**. The project folder is named `react-native-material-design`, so `autoProcessPaths: ['react-native-material-design']` matches every file, including unistyles' own, and crashes with `Cannot convert undefined value to object`. Keep it at `'react-native-material-design/lib'`.
+- `example/babel.config.js` sets `autoProcessPaths` for the unistyles Babel plugin. It matches by **substring of the full file path**. The project folder is named `react-native-material-design-3`, so `autoProcessPaths: ['react-native-material-design-3']` matches every file, including unistyles' own, and crashes with `Cannot convert undefined value to object`. Keep it at `'react-native-material-design-3/lib'`.
 - `example/metro.config.js` pins a list of peer dependencies (`peerDeps`) to `example/node_modules` and blocks the parent's copies, so there is one instance of each. When the library gains a peer dependency, add it to `peerDeps`, or two copies load and hooks or native modules break.
 - The example resolves the library from `link:../` and the parent's `exports` map. A new public entry in `package.json` `exports` needs a matching path in `example/tsconfig.json` `paths`.
 

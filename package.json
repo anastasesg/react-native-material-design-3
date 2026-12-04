@@ -87,14 +87,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anastasesg/react-native-material-design.git"
+    "url": "git+https://github.com/anastasesg/react-native-material-design-3.git"
   },
   "author": "Anastases Giannikopoulos <anastasesgiannikopoulos@gmail.com> (https://github.com/anastasesg)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/anastasesg/react-native-material-design/issues"
+    "url": "https://github.com/anastasesg/react-native-material-design-3/issues"
   },
-  "homepage": "https://github.com/anastasesg/react-native-material-design#readme",
+  "homepage": "https://github.com/anastasesg/react-native-material-design-3#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },

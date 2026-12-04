@@ -11,7 +11,7 @@ module.exports = function (api) {
           // if you need to include more folders, or customize discovery process
           // check available babel options
           root: 'app',
-          autoProcessPaths: ['react-native-material-design/lib'],
+          autoProcessPaths: ['react-native-material-design-3/lib'],
         },
       ],
     ],
