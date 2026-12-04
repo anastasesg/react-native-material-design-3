@@ -222,3 +222,24 @@ export function initialsOf(sender: string): string {
     .map((part) => part.charAt(0))
     .join('');
 }
+
+export type InboxFilter = 'all' | 'unread' | 'starred';
+
+export const INBOX_FILTERS: { value: InboxFilter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'unread', label: 'Unread' },
+  { value: 'starred', label: 'Starred' },
+];
+
+/** The filter a search param names, or `all` when it names none. */
+export function parseInboxFilter(value: string | string[] | undefined): InboxFilter {
+  const found = INBOX_FILTERS.find((filter) => filter.value === value);
+  return found ? found.value : 'all';
+}
+
+/** Whether the filter lets the message through. */
+export function passesFilter(message: Message, filter: InboxFilter): boolean {
+  if (filter === 'unread') return message.unread;
+  if (filter === 'starred') return message.starred;
+  return true;
+}

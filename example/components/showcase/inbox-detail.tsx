@@ -17,41 +17,41 @@ import { Toolbar, ToolbarContainer } from 'react-native-material-design/ui/toolb
 import { StyleSheet } from 'react-native-unistyles';
 
 import { initialsOf, type Message } from '@/data/inbox-data';
+import { useInbox } from '@/hooks/use-inbox';
+import { useInboxRoute } from '@/hooks/use-inbox-route';
 
 type InboxDetailProps = {
   /** The open message, or null when nothing is selected, which shows an empty state. */
   message: Message | null;
   /** Whether the app bar shows a back button: on a single pane only. */
   showBack: boolean;
-  onBack: () => void;
-  /** Where the body of a message was last scrolled to, per message id. */
-  scrollOffsets: RefObject<Map<string, number>>;
-  onReply: () => void;
-  onArchive: (id: string) => void;
-  onDelete: (id: string) => void;
-  onToggleStar: (id: string) => void;
-  onMarkUnread: (id: string) => void;
 };
 
 /** The detail pane of the Inbox: the open message with an app bar, an overflow menu and a floating toolbar. */
-export function InboxDetail({
-  message,
-  showBack,
-  onBack,
-  scrollOffsets,
-  onReply,
-  onArchive,
-  onDelete,
-  onToggleStar,
-  onMarkUnread,
-}: InboxDetailProps) {
+export function InboxDetail({ message, showBack }: InboxDetailProps) {
+  const { scrollOffsets, toggleStar, markUnread, remove, say } = useInbox();
+  const { close } = useInboxRoute();
+
+  const archive = (id: string) => {
+    remove([id], 'Conversation archived');
+    close();
+  };
+  const discard = (id: string) => {
+    remove([id], 'Conversation deleted');
+    close();
+  };
+  const unread = (id: string) => {
+    markUnread(id);
+    close();
+  };
+
   return (
     <View style={styles.pane}>
       <AppbarHeader variant="small">
         <AppbarRow>
           {showBack && (
             <AppbarLeading>
-              <IconButton accessibilityLabel="Back to the list" tooltip="Back" onPress={onBack}>
+              <IconButton accessibilityLabel="Back to the list" tooltip="Back" onPress={close}>
                 <Icon name="arrow_back" />
               </IconButton>
             </AppbarLeading>
@@ -61,7 +61,7 @@ export function InboxDetail({
               <IconButton
                 toggle
                 selected={message.starred}
-                onSelectedChange={() => onToggleStar(message.id)}
+                onSelectedChange={() => toggleStar(message.id)}
                 accessibilityLabel="Star"
                 tooltip={message.starred ? 'Remove star' : 'Star'}
               >
@@ -74,11 +74,11 @@ export function InboxDetail({
                   </IconButton>
                 </MenuTrigger>
                 <MenuView>
-                  <MenuItem onPress={() => onMarkUnread(message.id)}>
+                  <MenuItem onPress={() => unread(message.id)}>
                     <Icon name="mark_email_unread" />
                     <MenuItemLabel>Mark as unread</MenuItemLabel>
                   </MenuItem>
-                  <MenuItem onPress={() => onDelete(message.id)}>
+                  <MenuItem onPress={() => discard(message.id)}>
                     <Icon name="delete" />
                     <MenuItemLabel>Delete</MenuItemLabel>
                   </MenuItem>
@@ -95,13 +95,17 @@ export function InboxDetail({
           <View pointerEvents="box-none" style={styles.toolbarHost}>
             <Toolbar variant="floating">
               <ToolbarContainer>
-                <IconButton accessibilityLabel="Reply" tooltip="Reply" onPress={onReply}>
+                <IconButton
+                  accessibilityLabel="Reply"
+                  tooltip="Reply"
+                  onPress={() => say('Replying is not part of this example')}
+                >
                   <Icon name="reply" />
                 </IconButton>
-                <IconButton accessibilityLabel="Archive" tooltip="Archive" onPress={() => onArchive(message.id)}>
+                <IconButton accessibilityLabel="Archive" tooltip="Archive" onPress={() => archive(message.id)}>
                   <Icon name="archive" />
                 </IconButton>
-                <IconButton accessibilityLabel="Delete" tooltip="Delete" onPress={() => onDelete(message.id)}>
+                <IconButton accessibilityLabel="Delete" tooltip="Delete" onPress={() => discard(message.id)}>
                   <Icon name="delete" />
                 </IconButton>
               </ToolbarContainer>

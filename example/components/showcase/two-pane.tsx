@@ -2,9 +2,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useTwoPanes } from '@/hooks/use-two-panes';
-
-/** Width of the leading pane on expanded windows. */
+/** Width of the leading pane. */
 const LIST_PANE_WIDTH = 360;
 
 type TwoPaneProps = {
@@ -12,23 +10,14 @@ type TwoPaneProps = {
   list: ReactNode;
   /** The trailing pane: the detail of a list-detail layout. */
   detail: ReactNode;
-  /** Below the expanded breakpoint only one pane shows: the detail when this is true, the list when it is not. */
-  detailOpen: boolean;
 };
 
 /**
- * The two-pane scaffold of the canonical list-detail layout. From the expanded breakpoint the list sits at 360dp
- * beside the detail with 24dp margins and a 24dp gap between the panes (`space300`). Below it one pane fills the
- * window, edge to edge. A pane keeps its own state when it is hidden and shown again, because the screen that
- * renders `TwoPane` owns that state.
+ * The two-pane scaffold of the canonical list-detail layout: the list at 360dp beside the detail, with 24dp margins
+ * and a 24dp gap between the panes (`space300`). The screen renders it from the expanded breakpoint up and keeps the
+ * state of both panes above it, so a pane that is hidden and shown again keeps what it showed.
  */
-export function TwoPane({ list, detail, detailOpen }: TwoPaneProps) {
-  const twoPanes = useTwoPanes();
-
-  if (!twoPanes) {
-    return <View style={styles.single}>{detailOpen ? detail : list}</View>;
-  }
-
+export function TwoPane({ list, detail }: TwoPaneProps) {
   return (
     <View style={styles.row}>
       <View style={styles.listPane}>{list}</View>
@@ -38,9 +27,6 @@ export function TwoPane({ list, detail, detailOpen }: TwoPaneProps) {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  single: {
-    flex: 1,
-  },
   row: {
     flex: 1,
     flexDirection: 'row',

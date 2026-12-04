@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
   type NativeScrollEvent,
@@ -45,13 +45,15 @@ const HERO_COUNT = 5;
 
 /**
  * Discover, the feed canonical layout (m3.material.io/foundations/layout/canonical-examples/feed): a hero carousel
- * and a grid of cards that adds columns as the window widens and loads more as it scrolls. The screen owns what
- * the person chose, so a resize reflows the same items.
+ * and a grid of cards that adds columns as the window widens and loads more as it scrolls. The tab is the search
+ * param `?tab=`, so a link or a reload restores it. The screen owns the rest of what the person chose, so a resize
+ * reflows the same items.
  */
 export default function DiscoverScreen() {
   const router = useRouter();
   const openSettings = useOpenSettings();
-  const [tab, setTab] = useState<DiscoverTab>('for-you');
+  const { tab: tabParam } = useLocalSearchParams<{ tab?: string }>();
+  const tab: DiscoverTab = tabParam !== undefined && isTab(tabParam) ? tabParam : 'for-you';
   const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
   const [favourites, setFavourites] = useState<ReadonlySet<string>>(new Set());
   const [saved, setSaved] = useState<ReadonlySet<string>>(new Set());
@@ -80,7 +82,7 @@ export default function DiscoverScreen() {
 
   const changeTab = (value: string) => {
     if (!isTab(value)) return;
-    setTab(value);
+    router.setParams({ tab: value });
     setFilters(new Set());
     resetPaging();
   };

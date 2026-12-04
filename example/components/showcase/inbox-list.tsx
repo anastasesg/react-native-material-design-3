@@ -30,60 +30,31 @@ import {
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { initialsOf, type Message } from '@/data/inbox-data';
+import { INBOX_FILTERS, initialsOf, passesFilter } from '@/data/inbox-data';
 import { useBreakpointUp } from '@/hooks/use-breakpoint-up';
-import { useTwoPanes } from '@/hooks/use-two-panes';
-
-export type InboxFilter = 'all' | 'unread' | 'starred';
-
-const FILTERS: { value: InboxFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'unread', label: 'Unread' },
-  { value: 'starred', label: 'Starred' },
-];
+import { useInbox } from '@/hooks/use-inbox';
+import { useInboxRoute } from '@/hooks/use-inbox-route';
 
 /** A scroll of more than this many dp in one direction collapses or restores the compose button. */
 const SCROLL_THRESHOLD = 4;
 
 type InboxListProps = {
-  /** The messages the current filter lets through. */
-  messages: Message[];
-  /** Every message, the source of the search results. */
-  everything: Message[];
-  filter: InboxFilter;
-  onFilterChange: (filter: InboxFilter) => void;
-  /** The open message. The list shows it selected on two panes only. */
-  selectedId: string | null;
-  /** The messages picked with a long press. */
-  marked: ReadonlySet<string>;
-  onOpen: (id: string) => void;
-  onToggleMark: (id: string) => void;
-  onArchiveMarked: () => void;
-  onClearMarked: () => void;
-  onCompose: () => void;
+  /** The open message, which the list shows selected. Only the two-pane layout passes it. */
+  selectedId?: string;
 };
 
 /** The list pane of the Inbox: a search bar, filter chips, the messages and a compose button. */
-export function InboxList({
-  messages,
-  everything,
-  filter,
-  onFilterChange,
-  selectedId,
-  marked,
-  onOpen,
-  onToggleMark,
-  onArchiveMarked,
-  onClearMarked,
-  onCompose,
-}: InboxListProps) {
-  const twoPanes = useTwoPanes();
+export function InboxList({ selectedId }: InboxListProps) {
+  const { messages: everything, marked, toggleMark, clearMarked, remove, say } = useInbox();
+  const { filter, setFilter, open, close } = useInboxRoute();
   const docked = useBreakpointUp('medium');
+  const wide = useBreakpointUp('expanded');
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [scrolledDown, setScrolledDown] = useState(false);
   const lastOffset = useRef(0);
 
+  const messages = everything.filter((m) => passesFilter(m, filter));
   const needle = query.trim().toLowerCase();
   const results = needle
     ? everything.filter((m) => `${m.sender} ${m.subject} ${m.preview}`.toLowerCase().includes(needle))
@@ -101,10 +72,17 @@ export function InboxList({
   const openFromSearch = (id: string) => {
     setSearchOpen(false);
     setQuery('');
-    onOpen(id);
+    open(id);
   };
 
+  const compose = () => say('Composing is not part of this example');
+
   const picking = marked.size > 0;
+
+  const archiveMarked = () => {
+    remove([...marked], marked.size === 1 ? 'Conversation archived' : `${marked.size} archived`);
+    if (selectedId !== undefined && marked.has(selectedId)) close();
+  };
 
   return (
     <View style={styles.pane}>
@@ -150,25 +128,25 @@ export function InboxList({
 
       {picking ? (
         <View style={styles.pickRow}>
-          <IconButton accessibilityLabel="Clear selection" onPress={onClearMarked}>
+          <IconButton accessibilityLabel="Clear selection" onPress={clearMarked}>
             <Icon name="close" />
           </IconButton>
           <Text variant="title" size="medium" style={styles.pickCount}>
             {marked.size} selected
           </Text>
-          <IconButton accessibilityLabel="Archive selected" onPress={onArchiveMarked}>
+          <IconButton accessibilityLabel="Archive selected" onPress={archiveMarked}>
             <Icon name="archive" />
           </IconButton>
         </View>
       ) : (
         <View style={styles.chips}>
-          {FILTERS.map((f) => (
+          {INBOX_FILTERS.map((f) => (
             <Chip
               key={f.value}
               type="filter"
               selected={filter === f.value}
               onSelectedChange={(selected) => {
-                if (selected) onFilterChange(f.value);
+                if (selected) setFilter(f.value);
               }}
             >
               <Icon selectedName="check" />
@@ -196,9 +174,9 @@ export function InboxList({
               <ListItem
                 key={m.id}
                 lines={2}
-                selected={marked.has(m.id) || (twoPanes && selectedId === m.id)}
-                onPress={() => (picking ? onToggleMark(m.id) : onOpen(m.id))}
-                onLongPress={() => onToggleMark(m.id)}
+                selected={marked.has(m.id) || selectedId === m.id}
+                onPress={() => (picking ? toggleMark(m.id) : open(m.id))}
+                onLongPress={() => toggleMark(m.id)}
               >
                 <ListItemLeading>
                   <ListItemLeadingAvatar>{initialsOf(m.sender)}</ListItemLeadingAvatar>
@@ -219,12 +197,12 @@ export function InboxList({
         )}
       </ScrollView>
 
-      {twoPanes || scrolledDown ? (
-        <FAB style={styles.fab} accessibilityLabel="Compose" onPress={onCompose}>
+      {wide || scrolledDown ? (
+        <FAB style={styles.fab} accessibilityLabel="Compose" onPress={compose}>
           <Icon name="edit" />
         </FAB>
       ) : (
-        <ExtendedFAB style={styles.fab} onPress={onCompose}>
+        <ExtendedFAB style={styles.fab} onPress={compose}>
           <Icon name="edit" />
           <Text>Compose</Text>
         </ExtendedFAB>
