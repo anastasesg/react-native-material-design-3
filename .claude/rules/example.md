@@ -14,7 +14,7 @@ One file per component in `example/app/components/<route>.tsx`, mapped to its sp
 
 - Declare `const schema = { ... } as const satisfies ConfigSchema`. One field per public prop, variant and size of the component, with the component's own default as `default`. Field types are in `example/data/config-types.ts`: `select`, `switch`, `text`, `slider` (ordered stops such as sizes), `number`, `color`, `symbol` (a Material Symbol picker; `optional: true` allows `''`) and `action`.
 - `const config = useConfig(schema)`, then `<DemoPage schema config renderPreview={(v) => ...} />`. `v` is typed from the schema, so a preview never casts.
-- A screen renders no heading of its own. The app bar shows the `label` and `description` from its `SCREENS` entry.
+- A screen renders no heading of its own. The app bar shows the `label` and `description` from its `COMPONENTS` entry.
 - Screens that float an element over the page (menus, sheets, FAB menu) render `ConfigPanel` directly instead of `DemoPage`.
 - The preview is written the way a consumer would write it: compound sub-components, content as children. Icon-only controls carry an `accessibilityLabel`.
 - Controlled props (`open`, `selected`) get a `switch` field so the person can drive them; uncontrolled ones stay uncontrolled.
@@ -22,10 +22,10 @@ One file per component in `example/app/components/<route>.tsx`, mapped to its sp
 
 ## Registering a screen
 
-A new screen is wired in two places, and `bun run check:demos` fails if either is missing:
+`COMPONENTS` in `example/components/home/components.ts` is the one list of component screens. The component layout (drawer or rail and the app bar subtitle), the home cards and `check:demos` read it, and no file keeps its own list. A new screen is one entry, `{ route, label, icon, section, description, preview }`, and `bun run check:demos` fails if a screen file and its entry do not match:
 
-1. `SCREENS` in `example/app/components/_layout.tsx`: `{ name: '<route>', label, icon, section, description }`. `name` is the file's basename. `section` is one of the existing section strings.
-2. `SECTIONS` in `example/app/components/index.tsx`: an item with `route: '/components/<route>'`. An item without `route` is a not-yet-implemented card, shown greyed out.
+- `route` is the file's basename, `section` is one of `COMPONENT_SECTIONS`, and the label and description are the home card's wording. Entries run in the order of the m3.material.io components page, alphabetical within a section.
+- `preview` is a component that renders the live component in its simplest form. It sits in the home file for the component's category (`example/components/home/*-previews.tsx`).
 
 `scripts/legacy-demos.txt` lists screens that predate the pattern and may skip `DemoPage`/`ConfigPanel`. Remove an entry when its screen is converted; the checker reports a stale entry. Do not add to the list.
 
@@ -47,4 +47,4 @@ Use `/new-demo <slug>` to scaffold a screen.
 
 ## Lab screens
 
-For a throwaway experiment, add `example/app/components/lab.tsx`, register it in `SCREENS` only, and delete both before the work ends. `check:demos` flags a screen that is not linked from `SECTIONS`, so a lab screen left behind fails `verify`. Record what the lab showed under `logs/`, because the source is not kept.
+For a throwaway experiment, add `example/app/components/lab.tsx` and open it by its URL, and delete it before the work ends. `check:demos` flags a screen that has no `COMPONENTS` entry, so a lab screen left behind fails `verify`. Record what the lab showed under `logs/`, because the source is not kept.

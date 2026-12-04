@@ -19,7 +19,7 @@ Creates the example screen for a component, or brings an existing screen in line
 2. Read `.claude/rules/example.md` explicitly. Path-scoped rules do not reliably load for a file that does not exist yet.
 3. Read `example/app/components/buttons.tsx` (the reference), `example/data/config-types.ts` for the field types, and the screen itself if it exists.
 4. Read the component's source file and `docs/components/<name>.md` for every public prop, variant and size, the sub-components, and which props it can control.
-5. Read `example/app/components/_layout.tsx` (`SCREENS`) and `example/app/components/index.tsx` (`SECTIONS`) for the section names, an icon, and where the entry belongs.
+5. Read `example/components/home/components.ts` (`COMPONENTS`) for the section names, an icon, and where the entry belongs, and the home file of the component's category (`example/components/home/*-previews.tsx`) for how a card preview is written.
 
 ## 2. Plan, then stop
 
@@ -28,7 +28,7 @@ Present a plan and end the turn. The plan message contains no Edit, Write or Age
 - The schema as a table of field key, type, options or stops, and default, with the component prop each field drives. Props left out are listed with the reason.
 - The preview as a short JSX example, the way a consumer would write it.
 - Any guard needed to narrow a schema value to a prop type, and any new field type `types.ts` would need (propose it as a separate change).
-- Registration: the `SCREENS` entry (name, label, icon, section, description) and the `SECTIONS` entry, and the `scripts/component-map.tsv` row if one is missing.
+- Registration: the `COMPONENTS` entry (route, label, icon, section, description, preview) and the card's preview component, and the `scripts/component-map.tsv` row if one is missing.
 - For an existing screen, what changes and what stays.
 
 Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate the full plan and wait again.
@@ -36,7 +36,7 @@ Wait for an explicit yes. A reply that adjusts the plan is not a yes: restate th
 ## 3. Implement (after the yes)
 
 1. Write or update `example/app/components/<route>.tsx` following `buttons.tsx`: `schema ... as const satisfies ConfigSchema`, `useConfig`, `DemoPage` (or `ConfigPanel` for a floating element). No `any`, no `as`.
-2. Register it in `SCREENS` and `SECTIONS`.
+2. Register it in `COMPONENTS`, with its card preview.
 3. Check the screen against the component's source: `select` options and `slider` stops list every value of the prop's union type and no others, and a person can reach the disabled state, the selected or toggled state, and every state specific to the component.
 4. Run `bun run verify` and read the log on failure (`logs/tooling/`). A failing check stops the work and is reported as a blocker, whoever caused it.
 

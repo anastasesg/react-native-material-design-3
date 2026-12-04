@@ -48,8 +48,7 @@ IFS=$'\t' read -r _ source example _ <<<"$row"
     fi
   fi
 
-  rg -q "name: '$route'" "$root/example/app/components/_layout.tsx" && echo "SCREENS:     registered in _layout.tsx" || echo "SCREENS:     NOT registered in example/app/components/_layout.tsx"
-  rg -q "route: '/components/$route'" "$root/example/app/components/index.tsx" && echo "SECTIONS:    linked in index.tsx" || echo "SECTIONS:    NOT linked in example/app/components/index.tsx"
+  rg -q "route: '$route'" "$root/example/components/home/components.ts" && echo "COMPONENTS:  registered in example/components/home/components.ts" || echo "COMPONENTS:  NOT registered in example/components/home/components.ts"
 
   if [ "$source" != "-" ] && [ -f "$root/src/components/ui/$source.tsx" ]; then
     echo

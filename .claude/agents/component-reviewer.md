@@ -80,7 +80,7 @@ Read `.claude/rules/example.md`, `example/app/components/buttons.tsx` (the refer
 - states: a person can reach disabled, selected or toggled, every controllable value and every state specific to the component, such as error, loading or expanded
 - preview: written the way a consumer would write it, with icon-only controls labelled and nothing reaching into internals
 - casts that hide a mismatch between a schema value and a prop
-- registration: the screen is in `SCREENS` and `SECTIONS`, and its label and section fit the component
+- registration: the screen has a `COMPONENTS` entry with a card preview, and its label and section fit the component
 
 ## 7. Component page
 
