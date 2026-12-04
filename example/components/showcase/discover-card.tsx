@@ -19,8 +19,6 @@ function variantOf(item: DiscoverItem): CardVariant {
 
 type DiscoverCardProps = {
   item: DiscoverItem;
-  /** The card's width in dp, set by the feed from its column count. */
-  width: number;
   favourite: boolean;
   saved: boolean;
   onFavouriteChange: (selected: boolean) => void;
@@ -32,19 +30,11 @@ type DiscoverCardProps = {
  * One card of the Discover feed: tonal artwork, a title and meta, the progress of a guide, and its actions. The
  * card itself is not pressable, so the buttons inside it receive every touch.
  */
-export function DiscoverCard({
-  item,
-  width,
-  favourite,
-  saved,
-  onFavouriteChange,
-  onSavedChange,
-  onShare,
-}: DiscoverCardProps) {
+export function DiscoverCard({ item, favourite, saved, onFavouriteChange, onSavedChange, onShare }: DiscoverCardProps) {
   styles.useVariants({ tone: item.tone });
 
   return (
-    <Card variant={variantOf(item)} style={styles.card(width)}>
+    <Card variant={variantOf(item)}>
       <View style={[styles.art, item.feature && styles.artFeature]}>
         <Icon name={item.icon} size={48} style={styles.artIcon} />
       </View>
@@ -97,9 +87,6 @@ export function DiscoverCard({
 }
 
 const styles = StyleSheet.create((theme) => ({
-  card: (width: number) => ({
-    width,
-  }),
   // The card clips nothing, so the artwork rounds its own top corners to the card's `medium` corners.
   art: {
     height: 120,

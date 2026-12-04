@@ -1,23 +1,10 @@
-import { useState } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { View } from 'react-native';
 import { LoadingIndicator } from 'react-native-material-design/ui/loading-indicator';
 import { Text } from 'react-native-material-design/ui/text';
-import { StyleSheet, useUnistyles } from 'react-native-unistyles';
+import { StyleSheet } from 'react-native-unistyles';
 
 import { DiscoverCard } from '@/components/showcase/discover-card';
-import { EXPANDED_BREAKPOINT, MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
 import type { DiscoverItem } from '@/data/discover-data';
-
-/** The window width from which the feed shows four columns instead of three. */
-const LARGE_BREAKPOINT = 1200;
-
-/** How many columns the feed has at a window width: 1 compact, 2 medium, 3 expanded and 4 from 1200dp. */
-export function columnsFor(windowWidth: number): number {
-  if (windowWidth >= LARGE_BREAKPOINT) return 4;
-  if (windowWidth >= EXPANDED_BREAKPOINT) return 3;
-  if (windowWidth >= MEDIUM_BREAKPOINT) return 2;
-  return 1;
-}
 
 type DiscoverFeedProps = {
   /** The items to show, in position order. */
@@ -35,7 +22,8 @@ type DiscoverFeedProps = {
 
 /**
  * The grid of the Discover feed (m3.material.io/foundations/layout/canonical-examples/feed). Items fill the rows in
- * position order, so a change of width reflows them. The lead item spans two columns from three columns up.
+ * position order, so a change of width reflows them. The columns come from breakpoint-keyed widths: 1 compact, 2
+ * medium, 3 expanded and 4 large. The lead item spans two columns from three columns up.
  */
 export function DiscoverFeed({
   items,
@@ -47,31 +35,21 @@ export function DiscoverFeed({
   loading,
   done,
 }: DiscoverFeedProps) {
-  const { width: windowWidth } = useWindowDimensions();
-  const { theme } = useUnistyles();
-  const [width, setWidth] = useState(0);
-
-  const gap = theme.spacing[200];
-  const columns = columnsFor(windowWidth);
-  // Rounded down, so the cards of a row never add up to more than the row and wrap early.
-  const column = Math.floor((width - gap * (columns - 1)) / columns);
-
   return (
     <View>
-      <View style={styles.grid} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-        {width > 0 &&
-          items.map((item) => (
+      <View style={styles.grid}>
+        {items.map((item) => (
+          <View key={item.id} style={item.feature ? styles.featureCell : styles.cell}>
             <DiscoverCard
-              key={item.id}
               item={item}
-              width={item.feature && columns >= 3 ? column * 2 + gap : column}
               favourite={favourites.has(item.id)}
               saved={saved.has(item.id)}
               onFavouriteChange={(selected) => onFavouriteChange(item.id, selected)}
               onSavedChange={(selected) => onSavedChange(item.id, selected)}
               onShare={onShare}
             />
-          ))}
+          </View>
+        ))}
       </View>
       <View style={styles.footer}>
         {loading && <LoadingIndicator accessibilityLabel="Loading more" />}
@@ -91,10 +69,30 @@ export function DiscoverFeed({
 }
 
 const styles = StyleSheet.create((theme) => ({
+  // Each cell pads half the gutter on every side and the grid pulls the outer half back, so the gutter between
+  // cards is `space200` and the columns are exact fractions of the row.
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.spacing[200],
+    margin: -theme.spacing[100],
+  },
+  cell: {
+    padding: theme.spacing[100],
+    width: {
+      compact: '100%',
+      medium: '50%',
+      expanded: '33.3333%',
+      large: '25%',
+    },
+  },
+  featureCell: {
+    padding: theme.spacing[100],
+    width: {
+      compact: '100%',
+      medium: '50%',
+      expanded: '66.6667%',
+      large: '50%',
+    },
   },
   footer: {
     alignItems: 'center',

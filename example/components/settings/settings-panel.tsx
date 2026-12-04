@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import {
   type MotionScheme,
   type ReducedMotionMode,
@@ -39,9 +39,8 @@ import {
   TextFieldLabel,
   TextFieldLeading,
 } from 'react-native-material-design/ui/text-field';
-import { StyleSheet } from 'react-native-unistyles';
+import { Display, Hide, mq, StyleSheet } from 'react-native-unistyles';
 
-import { EXPANDED_BREAKPOINT } from '@/constants/breakpoints';
 import { setFrameHudEnabled, useFrameHudEnabled } from '@/hooks/use-frame-stats';
 import { capitalize } from '@/utilities/capitalize';
 
@@ -237,50 +236,48 @@ type SettingsPanelProps = {
 };
 
 export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
-  const { width } = useWindowDimensions();
-  const useSheet = width >= EXPANDED_BREAKPOINT;
-
-  if (useSheet) {
-    return (
-      <SideSheet open={open} onOpenChange={onOpenChange}>
-        <SideSheetView accessibilityLabel="Settings">
-          <SideSheetHeader>
-            <SideSheetHeadline>Settings</SideSheetHeadline>
-            <SideSheetClose asChild>
-              <IconButton accessibilityLabel="Close settings">
-                <Icon name="close" />
-              </IconButton>
-            </SideSheetClose>
-          </SideSheetHeader>
-          <SideSheetContent>
-            <SettingsContent onClose={() => onOpenChange(false)} />
-          </SideSheetContent>
-        </SideSheetView>
-      </SideSheet>
-    );
-  }
-
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogView variant="full-screen">
-        <DialogHeader>
-          <DialogClose asChild>
-            <IconButton accessibilityLabel="Close settings">
-              <Icon name="close" />
-            </IconButton>
-          </DialogClose>
-          <DialogHeadline>Settings</DialogHeadline>
-          <DialogClose asChild>
-            <Button>
-              <Text>Done</Text>
-            </Button>
-          </DialogClose>
-        </DialogHeader>
-        <DialogContent>
-          <SettingsContent onClose={() => onOpenChange(false)} />
-        </DialogContent>
-      </DialogView>
-    </Dialog>
+    <>
+      <Display mq={mq.only.width('expanded')}>
+        <SideSheet open={open} onOpenChange={onOpenChange}>
+          <SideSheetView accessibilityLabel="Settings">
+            <SideSheetHeader>
+              <SideSheetHeadline>Settings</SideSheetHeadline>
+              <SideSheetClose asChild>
+                <IconButton accessibilityLabel="Close settings">
+                  <Icon name="close" />
+                </IconButton>
+              </SideSheetClose>
+            </SideSheetHeader>
+            <SideSheetContent>
+              <SettingsContent onClose={() => onOpenChange(false)} />
+            </SideSheetContent>
+          </SideSheetView>
+        </SideSheet>
+      </Display>
+      <Hide mq={mq.only.width('expanded')}>
+        <Dialog open={open} onOpenChange={onOpenChange}>
+          <DialogView variant="full-screen">
+            <DialogHeader>
+              <DialogClose asChild>
+                <IconButton accessibilityLabel="Close settings">
+                  <Icon name="close" />
+                </IconButton>
+              </DialogClose>
+              <DialogHeadline>Settings</DialogHeadline>
+              <DialogClose asChild>
+                <Button>
+                  <Text>Done</Text>
+                </Button>
+              </DialogClose>
+            </DialogHeader>
+            <DialogContent>
+              <SettingsContent onClose={() => onOpenChange(false)} />
+            </DialogContent>
+          </DialogView>
+        </Dialog>
+      </Hide>
+    </>
   );
 }
 

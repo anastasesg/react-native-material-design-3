@@ -1,5 +1,4 @@
 import { usePathname } from 'expo-router';
-import { useWindowDimensions } from 'react-native';
 import {
   Drawer,
   DrawerAppbar,
@@ -10,11 +9,11 @@ import { Rail, RailAppbar, RailAppbarTitle } from 'react-native-material-design/
 import { AppbarSubtitle } from 'react-native-material-design/ui/app-bar';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
+import { Display, Hide, mq } from 'react-native-unistyles';
 
 import { COMPONENTS } from '@/components/home/components';
 import { NavigationTimer, screenLayout } from '@/components/perf/navigation-probes';
 import { ComponentsAppbarBody } from '@/components/shell/components-appbar-body';
-import { EXPANDED_BREAKPOINT } from '@/constants/breakpoints';
 import { useOpenSettings } from '@/hooks/use-open-settings';
 
 /** The navigators' title components know only the screen label, so the subtitle is looked up by route. */
@@ -86,14 +85,17 @@ function RailLayout({ onOpenSettings }: { onOpenSettings: () => void }) {
 }
 
 export default function ComponentsLayout() {
-  const { width } = useWindowDimensions();
-  const useRailLayout = width >= EXPANDED_BREAKPOINT;
   const openSettings = useOpenSettings();
 
   return (
     <>
       {__DEV__ && <NavigationTimer />}
-      {useRailLayout ? <RailLayout onOpenSettings={openSettings} /> : <DrawerLayout onOpenSettings={openSettings} />}
+      <Display mq={mq.only.width('expanded')}>
+        <RailLayout onOpenSettings={openSettings} />
+      </Display>
+      <Hide mq={mq.only.width('expanded')}>
+        <DrawerLayout onOpenSettings={openSettings} />
+      </Hide>
     </>
   );
 }

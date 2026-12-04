@@ -1,10 +1,9 @@
-import { useWindowDimensions, View } from 'react-native';
+import { View } from 'react-native';
 import { Carousel, CarouselItem } from 'react-native-material-design/ui/carousel';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { Text } from 'react-native-material-design/ui/text';
-import { StyleSheet } from 'react-native-unistyles';
+import { Display, Hide, mq, StyleSheet } from 'react-native-unistyles';
 
-import { MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
 import type { DiscoverItem } from '@/data/discover-data';
 
 /**
@@ -43,16 +42,22 @@ type DiscoverHeroProps = {
  * tonal surfaces with a symbol, because the example ships no photos.
  */
 export function DiscoverHero({ items, onItemPress }: DiscoverHeroProps) {
-  const { width } = useWindowDimensions();
-  const layout = width >= MEDIUM_BREAKPOINT ? 'hero' : 'multi-browse';
+  const heroItems = items.map((item) => <HeroItem key={item.id} item={item} onPress={() => onItemPress(item)} />);
 
+  // The carousel measures itself once, so each layout is its own carousel and a change of breakpoint starts it over.
   return (
-    // The carousel measures itself once, so a change of layout starts it over.
-    <Carousel key={layout} layout={layout} itemHeight={layout === 'hero' ? 240 : 200}>
-      {items.map((item) => (
-        <HeroItem key={item.id} item={item} onPress={() => onItemPress(item)} />
-      ))}
-    </Carousel>
+    <>
+      <Display mq={mq.only.width('medium')}>
+        <Carousel layout="hero" itemHeight={240}>
+          {heroItems}
+        </Carousel>
+      </Display>
+      <Hide mq={mq.only.width('medium')}>
+        <Carousel layout="multi-browse" itemHeight={200}>
+          {heroItems}
+        </Carousel>
+      </Hide>
+    </>
   );
 }
 

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { type NativeScrollEvent, type NativeSyntheticEvent, ScrollView, useWindowDimensions, View } from 'react-native';
+import { type NativeScrollEvent, type NativeSyntheticEvent, ScrollView, View } from 'react-native';
 import { Badge } from 'react-native-material-design/ui/badge';
 import { Chip } from 'react-native-material-design/ui/chips';
 import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
@@ -30,8 +30,8 @@ import {
 import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
 import { initialsOf, type Message } from '@/data/inbox-data';
+import { useBreakpointUp } from '@/hooks/use-breakpoint-up';
 import { useTwoPanes } from '@/hooks/use-two-panes';
 
 export type InboxFilter = 'all' | 'unread' | 'starred';
@@ -78,7 +78,7 @@ export function InboxList({
   onCompose,
 }: InboxListProps) {
   const twoPanes = useTwoPanes();
-  const { width } = useWindowDimensions();
+  const docked = useBreakpointUp('medium');
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [scrolledDown, setScrolledDown] = useState(false);
@@ -107,13 +107,9 @@ export function InboxList({
   const picking = marked.size > 0;
 
   return (
-    <View style={styles.pane(twoPanes)}>
+    <View style={styles.pane}>
       <View style={styles.search}>
-        <Search
-          open={searchOpen}
-          onOpenChange={setSearchOpen}
-          layout={width >= MEDIUM_BREAKPOINT ? 'docked' : 'full-screen'}
-        >
+        <Search open={searchOpen} onOpenChange={setSearchOpen} layout={docked ? 'docked' : 'full-screen'}>
           <SearchBar>
             <SearchLeading>
               <Icon name="search" />
@@ -238,15 +234,30 @@ export function InboxList({
 }
 
 const styles = StyleSheet.create((theme, rt) => ({
-  pane: (twoPanes: boolean) => ({
+  pane: {
     flex: 1,
-    backgroundColor: twoPanes ? theme.scheme.surfaceContainerLow : theme.scheme.surface,
-    borderRadius: twoPanes ? theme.shape.large : 0,
+    backgroundColor: {
+      compact: theme.scheme.surface,
+      expanded: theme.scheme.surfaceContainerLow,
+    },
+    borderRadius: {
+      compact: 0,
+      expanded: theme.shape.large,
+    },
     overflow: 'hidden',
-    marginTop: twoPanes ? rt.insets.top + theme.spacing[200] : 0,
-    marginBottom: twoPanes ? rt.insets.bottom + theme.spacing[300] : 0,
-    paddingTop: twoPanes ? 0 : rt.insets.top,
-  }),
+    marginTop: {
+      compact: 0,
+      expanded: rt.insets.top + theme.spacing[200],
+    },
+    marginBottom: {
+      compact: 0,
+      expanded: rt.insets.bottom + theme.spacing[300],
+    },
+    paddingTop: {
+      compact: rt.insets.top,
+      expanded: 0,
+    },
+  },
   search: {
     paddingHorizontal: {
       compact: theme.spacing[200],

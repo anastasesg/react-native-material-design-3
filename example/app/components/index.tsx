@@ -21,19 +21,21 @@ function ComponentCard({ item }: { item: RegisteredComponent }) {
   const Preview = item.preview;
 
   return (
-    <Card style={styles.componentCard} variant="elevated" onPress={() => router.push(`/components/${item.route}`)}>
-      <PreviewFrame>
-        <Preview />
-      </PreviewFrame>
-      <View style={styles.cardBody}>
-        <Text variant="headline" size="small" numberOfLines={1}>
-          {item.label}
-        </Text>
-        <Text variant="body" size="medium" style={styles.cardDescription} numberOfLines={2}>
-          {item.description}
-        </Text>
-      </View>
-    </Card>
+    <View style={styles.cell}>
+      <Card variant="elevated" onPress={() => router.push(`/components/${item.route}`)}>
+        <PreviewFrame>
+          <Preview />
+        </PreviewFrame>
+        <View style={styles.cardBody}>
+          <Text variant="headline" size="small" numberOfLines={1}>
+            {item.label}
+          </Text>
+          <Text variant="body" size="medium" style={styles.cardDescription} numberOfLines={2}>
+            {item.description}
+          </Text>
+        </View>
+      </Card>
+    </View>
   );
 }
 
@@ -177,26 +179,21 @@ const styles = StyleSheet.create((theme, rt) => ({
     padding: theme.spacing[300],
     color: theme.scheme.onSurface,
   },
+  // Each cell pads half the gutter on every side and the grid pulls the outer half back, so the gutter between
+  // cards is `space150` and the columns are exact fractions of the row: 1 compact, 2 medium, 3 large.
   sectionContent: {
-    gap: theme.spacing[150],
-    flexDirection: {
-      compact: 'column',
-      medium: 'row',
-    },
-    flexWrap: {
-      medium: 'wrap',
-    },
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    margin: -theme.spacing[75],
   },
 
   // Individual card
-  componentCard: {
+  cell: {
+    padding: theme.spacing[75],
     width: {
       compact: '100%',
-      medium: '48%',
-      large: '31%',
-    },
-    flexGrow: {
-      medium: 1,
+      medium: '50%',
+      large: '33.3333%',
     },
   },
   cardBody: {

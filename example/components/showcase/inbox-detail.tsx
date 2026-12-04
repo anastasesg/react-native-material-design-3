@@ -17,7 +17,6 @@ import { Toolbar, ToolbarContainer } from 'react-native-material-design/ui/toolb
 import { StyleSheet } from 'react-native-unistyles';
 
 import { initialsOf, type Message } from '@/data/inbox-data';
-import { useTwoPanes } from '@/hooks/use-two-panes';
 
 type InboxDetailProps = {
   /** The open message, or null when nothing is selected, which shows an empty state. */
@@ -46,8 +45,6 @@ export function InboxDetail({
   onToggleStar,
   onMarkUnread,
 }: InboxDetailProps) {
-  const twoPanes = useTwoPanes();
-
   return (
     <View style={styles.pane}>
       <AppbarHeader variant="small">
@@ -95,7 +92,7 @@ export function InboxDetail({
       {message ? (
         <>
           <MessageBody key={message.id} message={message} scrollOffsets={scrollOffsets} />
-          <View pointerEvents="box-none" style={styles.toolbarHost(twoPanes)}>
+          <View pointerEvents="box-none" style={styles.toolbarHost}>
             <Toolbar variant="floating">
               <ToolbarContainer>
                 <IconButton accessibilityLabel="Reply" tooltip="Reply" onPress={onReply}>
@@ -211,11 +208,14 @@ const styles = StyleSheet.create((theme, rt) => ({
     justifyContent: 'center',
     gap: theme.spacing[200],
   },
-  toolbarHost: (twoPanes: boolean) => ({
+  toolbarHost: {
     position: 'absolute',
     left: 0,
     right: 0,
-    bottom: theme.spacing[200] + (twoPanes ? rt.insets.bottom + theme.spacing[300] : 0),
+    bottom: {
+      compact: theme.spacing[200],
+      expanded: theme.spacing[200] + rt.insets.bottom + theme.spacing[300],
+    },
     alignItems: 'center',
-  }),
+  },
 }));

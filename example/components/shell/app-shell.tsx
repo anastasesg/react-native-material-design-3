@@ -1,6 +1,6 @@
 import { usePathname, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { View } from 'react-native';
 import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
 import { NavigationBar, NavigationBarItem } from 'react-native-material-design/ui/navigation-bar';
 import {
@@ -9,10 +9,9 @@ import {
   NavigationRailItems,
 } from 'react-native-material-design/ui/navigation-rail';
 import { Text } from 'react-native-material-design/ui/text';
-import { StyleSheet } from 'react-native-unistyles';
+import { Display, Hide, mq, StyleSheet } from 'react-native-unistyles';
 
 import { SettingsPanel } from '@/components/settings/settings-panel';
-import { MEDIUM_BREAKPOINT } from '@/constants/breakpoints';
 import { SettingsContext } from '@/hooks/use-open-settings';
 
 type Destination = {
@@ -46,41 +45,43 @@ type AppShellProps = {
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { width } = useWindowDimensions();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const openSettings = useCallback(() => setSettingsOpen(true), []);
 
   const active = destinationOf(pathname);
-  const wide = width >= MEDIUM_BREAKPOINT;
 
   // Every choice opens the destination's top, the active one included.
   const go = (value: Destination['value']) => router.navigate(`/${value}`);
 
   return (
     <SettingsContext.Provider value={openSettings}>
-      <View style={[styles.root, wide && styles.row]}>
-        {active && wide && (
-          <NavigationRail value={active}>
-            <NavigationRailItems>
-              {DESTINATIONS.map((d) => (
-                <NavigationRailItem key={d.value} value={d.value} onPress={() => go(d.value)}>
-                  <Icon name={d.icon} />
-                  <Text>{d.label}</Text>
-                </NavigationRailItem>
-              ))}
-            </NavigationRailItems>
-          </NavigationRail>
+      <View style={styles.root}>
+        {active && (
+          <Display mq={mq.only.width('medium')}>
+            <NavigationRail value={active}>
+              <NavigationRailItems>
+                {DESTINATIONS.map((d) => (
+                  <NavigationRailItem key={d.value} value={d.value} onPress={() => go(d.value)}>
+                    <Icon name={d.icon} />
+                    <Text>{d.label}</Text>
+                  </NavigationRailItem>
+                ))}
+              </NavigationRailItems>
+            </NavigationRail>
+          </Display>
         )}
         <View style={styles.content}>{children}</View>
-        {active && !wide && (
-          <NavigationBar value={active}>
-            {DESTINATIONS.map((d) => (
-              <NavigationBarItem key={d.value} value={d.value} onPress={() => go(d.value)}>
-                <Icon name={d.icon} />
-                <Text>{d.label}</Text>
-              </NavigationBarItem>
-            ))}
-          </NavigationBar>
+        {active && (
+          <Hide mq={mq.only.width('medium')}>
+            <NavigationBar value={active}>
+              {DESTINATIONS.map((d) => (
+                <NavigationBarItem key={d.value} value={d.value} onPress={() => go(d.value)}>
+                  <Icon name={d.icon} />
+                  <Text>{d.label}</Text>
+                </NavigationBarItem>
+              ))}
+            </NavigationBar>
+          </Hide>
         )}
       </View>
       <SettingsPanel open={settingsOpen} onOpenChange={setSettingsOpen} />
@@ -91,9 +92,10 @@ export function AppShell({ children }: AppShellProps) {
 const styles = StyleSheet.create(() => ({
   root: {
     flex: 1,
-  },
-  row: {
-    flexDirection: 'row',
+    flexDirection: {
+      compact: 'column',
+      medium: 'row',
+    },
   },
   content: {
     flex: 1,

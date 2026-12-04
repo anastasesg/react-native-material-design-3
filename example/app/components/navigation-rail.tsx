@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { ExtendedFAB } from 'react-native-material-design/ui/extended-fab';
 import { FAB } from 'react-native-material-design/ui/fab';
 import { Icon, type MaterialSymbol } from 'react-native-material-design/ui/icon';
@@ -15,7 +15,7 @@ import {
   useNavigationRail,
 } from 'react-native-material-design/ui/navigation-rail';
 import { Text } from 'react-native-material-design/ui/text';
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { ConfigPanel } from '@/components/demo/config-panel';
 import type { ConfigSchema } from '@/data/config-types';
@@ -130,7 +130,7 @@ export default function NavigationRailScreen() {
   const config = useConfig(schema);
   const v = config.values;
   const [active, setActive] = React.useState('home');
-  const { width: windowWidth } = useWindowDimensions();
+  const { rt } = useUnistyles();
 
   return (
     <View style={styles.container}>
@@ -144,7 +144,7 @@ export default function NavigationRailScreen() {
         narrow={v.narrow}
         // At most half the window while it is beside the controls, so they stay usable on a phone.
         expandedWidth={
-          v.mode === 'standard' ? Math.min(Number(v.expandedWidth), windowWidth / 2) : Number(v.expandedWidth)
+          v.mode === 'standard' ? Math.min(Number(v.expandedWidth), rt.screen.width / 2) : Number(v.expandedWidth)
         }
         expandedIndicator={v.expandedIndicator}
         dismissOnSelect={v.dismissOnSelect}
