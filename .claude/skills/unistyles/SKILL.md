@@ -6,7 +6,7 @@ description: >-
 
 # Unistyles docs lookup
 
-The pitfalls, theme-access patterns and library notes live in `.claude/rules/unistyles.md`. This skill is only the deep reference: a local copy of `https://unistyl.es/llms-full.txt` with a generated heading index.
+The pitfalls, theme-access patterns and library notes live in `.claude/rules/unistyles.md`. This skill is only the deep reference: a local copy of `https://unistyl.es/llms-full.txt` with a generated heading index. Git ignores the copy. `refresh` creates it under `references/`, so run it first if `section` or `index` reports no index.
 
 Run the script by path; nothing needs to be read by line offset.
 
@@ -15,7 +15,7 @@ S=.claude/skills/unistyles/scripts/unistyles-docs.sh
 
 $S section "Scoped Theme"        # print one section (exact heading first, then regex over the heading path)
 $S index | rg -i "variant"       # find headings: start_line, end_line, level, path
-$S refresh                       # re-download the docs and rebuild the index
+$S refresh                       # download the docs and build the index
 ```
 
 - A pattern that matches several headings prints the candidates and exits 2; refine it with the path form, for example `"Reanimated > Merging styles"`.

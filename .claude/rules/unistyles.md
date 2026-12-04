@@ -6,7 +6,7 @@ paths:
 
 # Unistyles (react-native-unistyles 3.8.x)
 
-Source of truth is the official docs, mirrored at `.claude/skills/unistyles/references/llms-full.txt`. For anything below that needs more detail, load the `unistyles` skill and run `unistyles-docs.sh section "<heading>"` instead of guessing.
+Source of truth is the official docs. `unistyles-docs.sh refresh`, in the `unistyles` skill, mirrors them at `.claude/skills/unistyles/references/llms-full.txt`, which git ignores. For anything below that needs more detail, load the `unistyles` skill and run `unistyles-docs.sh section "<heading>"` instead of guessing.
 
 ## Pitfalls
 

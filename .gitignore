@@ -127,3 +127,6 @@ nitrogen/
 # Extracted M3 docs and audit output (local reference only)
 material/docs/
 material/audits/
+
+# Local copy of the unistyles docs (unistyles-docs.sh refresh)
+.claude/skills/unistyles/references/
