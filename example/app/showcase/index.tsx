@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import {
   AppbarActions,
   AppbarContent,
@@ -9,10 +9,10 @@ import {
 } from 'react-native-material-design/ui/app-bar';
 import { Icon } from 'react-native-material-design/ui/icon';
 import { IconButton } from 'react-native-material-design/ui/icon-button';
-import { Text } from 'react-native-material-design/ui/text';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { useOpenSettings } from '../../components/shell/app-shell';
+import { ShowcaseCard } from '../../components/showcase/showcase-card';
 
 export default function ShowcaseScreen() {
   const openSettings = useOpenSettings();
@@ -32,11 +32,30 @@ export default function ShowcaseScreen() {
           <AppbarSubtitle>Canonical layouts built from the library</AppbarSubtitle>
         </AppbarContent>
       </AppbarHeader>
-      <View style={styles.body}>
-        <Text variant="body" size="large">
-          The inbox, discover and plan-a-trip screens arrive here.
-        </Text>
-      </View>
+      <ScrollView contentContainerStyle={styles.cards}>
+        <ShowcaseCard
+          title="Inbox"
+          layout="List-detail"
+          description="Browse a list and read one item beside it, or in place of it on a small window."
+          icon="mail"
+          tone="primary"
+          route="/showcase/inbox"
+        />
+        <ShowcaseCard
+          title="Discover"
+          layout="Feed"
+          description="A feed of cards that reflows from one to four columns."
+          icon="explore"
+          tone="secondary"
+        />
+        <ShowcaseCard
+          title="Plan a trip"
+          layout="Supporting pane"
+          description="A form with a live summary that follows the window size."
+          icon="flight"
+          tone="tertiary"
+        />
+      </ScrollView>
     </View>
   );
 }
@@ -46,7 +65,13 @@ const styles = StyleSheet.create((theme) => ({
     flex: 1,
     backgroundColor: theme.scheme.surface,
   },
-  body: {
-    padding: theme.spacing[200],
+  cards: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.spacing[200],
+    padding: {
+      compact: theme.spacing[200],
+      medium: theme.spacing[300],
+    },
   },
 }));
